@@ -336,50 +336,6 @@ module List_direction = struct
     Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Create_body_title = struct
-  type t = String of string | Int of int64 | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body_title" ~dec ~enc Jsont.json
-end
-
-module Create_body_milestone = struct
-  type t = String of string | Int of int64 | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body_milestone" ~dec ~enc Jsont.json
-end
-
 module Create_body_labels_item_with_id = struct
   type t = {
     id : int64 option;
@@ -489,10 +445,10 @@ end
 
 module Create_body = struct
   type t = {
-    title : Create_body_title.t;
+    title : string;
     body : string option;
     status : string option;
-    milestone : Create_body_milestone.t option option;
+    milestone : int option;
     labels : Create_body_labels_item.t list option;
     assignees : string list option;
     issue_field_values : Create_body_issue_field_values_item.t list option;
@@ -524,16 +480,15 @@ module Create_body = struct
           type_;
           parent_issue_id;
         })
-    |> Jsont.Object.mem "title" Create_body_title.jsont ~enc:(fun (r : t) ->
-        r.title)
+    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.body)
     |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "milestone"
-         (Openapi_runtime.nullable Create_body_milestone.jsont)
+    |> Jsont.Object.mem "milestone" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.milestone)
     |> Jsont.Object.mem "labels"
@@ -612,28 +567,6 @@ module Update_comment_body = struct
   let make ~body () = { body }
 end
 
-module Update_body_title = struct
-  type t = String of string | Int of int64 | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body_title" ~dec ~enc Jsont.json
-end
-
 module Update_body_state = struct
   type t = Open | Closed | Other of string
 
@@ -665,28 +598,6 @@ module Update_body_state_reason = struct
   let jsont =
     Jsont.map ~kind:"Update_body_state_reason" ~dec:of_string ~enc:to_string
       Jsont.string
-end
-
-module Update_body_milestone = struct
-  type t = String of string | Int of int64 | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body_milestone" ~dec ~enc Jsont.json
 end
 
 module Update_body_labels_item_with_id_confidence = struct
@@ -1008,13 +919,13 @@ end
 
 module Update_body = struct
   type t = {
-    title : Update_body_title.t option option;
+    title : string option;
     body : string option option;
     state : Update_body_state.t option;
     status : string option;
     state_reason : Update_body_state_reason.t option option;
     duplicate_issue_id : int64 option;
-    milestone : Update_body_milestone.t option option;
+    milestone : int option option;
     labels : Update_body_labels_item.t list option;
     assignees : Update_body_assignees_item.t list option;
     issue_field_values : Update_body_issue_field_values_item.t list option;
@@ -1049,8 +960,7 @@ module Update_body = struct
           issue_field_values;
           type_;
         })
-    |> Jsont.Object.mem "title"
-         (Openapi_runtime.nullable Update_body_title.jsont)
+    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "body" (Openapi_runtime.nullable Jsont.string)
@@ -1070,8 +980,7 @@ module Update_body = struct
          (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.duplicate_issue_id)
-    |> Jsont.Object.mem "milestone"
-         (Openapi_runtime.nullable Update_body_milestone.jsont)
+    |> Jsont.Object.mem "milestone" (Openapi_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.milestone)
     |> Jsont.Object.mem "labels"

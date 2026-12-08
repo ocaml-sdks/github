@@ -1,5 +1,6 @@
-(* github-gen SPEC OUTDIR WEBHOOKS_DIR: the library github_api, GitHub's
-   REST API, from its OpenAPI description (gen/spec/api.github.com.json),
+(* github-gen SPEC OVERRIDES OUTDIR WEBHOOKS_DIR: the library github_api,
+   GitHub's REST API, from its OpenAPI description
+   (gen/spec/api.github.com.json) with corrections (gen/overrides.json),
    with the payloads of its webhooks, and the module Event of the library
    github_webhooks, which tells the webhooks' events apart. *)
 
@@ -62,8 +63,8 @@ let rec mkdir_p d =
 
 let () =
   match Sys.argv with
-  | [| _; spec; outdir; webhooks_dir |] ->
-      let spec = Library.prepare (Yojson.Safe.from_file spec) in
+  | [| _; spec; overrides; outdir; webhooks_dir |] ->
+      let spec = Library.prepare ~overrides (Yojson.Safe.from_file spec) in
       let webhooks = Webhooks.of_spec spec in
       let r =
         Library.generate ~public_name:"github-api"
@@ -88,5 +89,5 @@ let () =
         (List.length (List.sort_uniq compare (List.map (fun (w : Webhooks.t) -> w.event) webhooks)));
       if r.skipped <> [] then exit 1
   | _ ->
-      prerr_endline "usage: github-gen SPEC OUTDIR WEBHOOKS_DIR";
+      prerr_endline "usage: github-gen SPEC OVERRIDES OUTDIR WEBHOOKS_DIR";
       exit 2

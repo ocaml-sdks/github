@@ -7978,6 +7978,30 @@ To download the asset's binary content:
 
 @param asset_id The unique identifier of the asset. *)
 
+val get_release_asset_bytes :
+  owner:string ->
+  repo:string ->
+  asset_id:int64 ->
+  unit ->
+  string Openapi_runtime.op
+(** Get a release asset.
+
+Asks for the response as [application/octet-stream] (the request's [Accept]).
+
+To download the asset's binary content:
+
+{ul
+{- If within a browser, fetch the location specified in the [browser_download_url] key provided in the response.}
+{- Alternatively, set the [Accept] header of the request to {{:https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types} [application/octet-stream]}. The API will either redirect the client to the location, or stream it directly if possible. API clients should handle both a [200] or [302] response.}}
+
+{b Request:} [GET /repos/{owner}/{repo}/releases/assets/{asset_id}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param asset_id The unique identifier of the asset. *)
+
 val update_release_asset :
   owner:string ->
   repo:string ->

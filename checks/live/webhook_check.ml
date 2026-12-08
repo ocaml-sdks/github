@@ -85,7 +85,7 @@ let main () =
       let* issue =
         rest client "issues.create"
           (A.Issues.create ~owner ~repo
-             ~body:(A.Issues.Create_body.make ~title:(String ("SDK webhook check " ^ stamp)) ~body:"Made and closed by github-api's webhook check." ())
+             ~body:(A.Issues.Create_body.make ~title:("SDK webhook check " ^ stamp) ~body:"Made and closed by github-api's webhook check." ())
              ())
           (fun (i : A.Issue.t) -> Printf.sprintf "#%d" i.number)
       in

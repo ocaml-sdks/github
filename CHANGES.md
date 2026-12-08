@@ -2,7 +2,7 @@
 
 First release.
 
-- `github-api`: GitHub's whole REST API, version 2026-03-10: 1,288
+- `github-api`: GitHub's whole REST API, version 2026-03-10: 1,297
   operations in 46 modules, generated from GitHub's OpenAPI description
   with openapi-gen, with their documentation. Integers are `int`s,
   except ids, Unix times, sizes in bytes or KB, durations in
@@ -11,7 +11,11 @@ First release.
   repository starred?" give a `bool`. Release assets are uploaded to
   `uploads.github.com`, with their own media type. Operations that
   answer in other media types have a function for each, such as
-  `Repos.get_commit_diff`, `get_commit_patch` and `get_commit_sha`. The
+  `Repos.get_commit_diff`, `get_commit_patch` and `get_commit_sha`, and
+  `Repos.get_release_asset_bytes` gives a release's file, which
+  `Client.download` streams. A few corrections to the description,
+  `gen/overrides.json`, make an issue's title a string and its
+  milestone a number. The
   payloads of GitHub's 276 webhooks are types too, such as
   `Github_api.Webhook_issues_opened`.
 - `github-graphql`: GitHub's GraphQL API, one module per type of its

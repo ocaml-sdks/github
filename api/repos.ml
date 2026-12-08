@@ -8117,6 +8117,21 @@ let get_release_asset ~owner ~repo ~asset_id () =
          ])
     ~response:(Openapi_runtime.Json Release_asset.jsont) ()
 
+let get_release_asset_bytes ~owner ~repo ~asset_id () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/releases/assets/";
+           Openapi_runtime.path_segment (Stdlib.Int64.to_string asset_id);
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/octet-stream") ] ])
+    ~response:Openapi_runtime.Text ()
+
 let update_release_asset ~owner ~repo ~asset_id ~body () =
   Openapi_runtime.make ~meth:`PATCH
     ~path:

@@ -2,7 +2,7 @@
 
 This repository lets you use GitHub's APIs from OCaml:
 
-- **The REST API**, all 1,288 operations, in 46 modules such as
+- **The REST API**, all 1,297 operations, in 46 modules such as
   `Github_api.Repos` and `Github_api.Issues`, generated from GitHub's
   [OpenAPI description](https://github.com/github/rest-api-description)
   with its documentation.
@@ -84,6 +84,30 @@ let open_issues client =
 
 GitHub lists pull requests among issues. A pull request's
 `Issue.t` has a `pull_request` field.
+
+### Diffs, files and other formats
+
+Some operations answer in other formats than JSON on request, and get a
+function for each, named after the format: `Repos.get_commit_diff`
+gives a commit as a diff, `Repos.get_commit_patch` as a patch, and
+`Repos.get_release_asset_bytes` gives the file of a release:
+
+```ocaml
+let commit_diff client ~sha =
+  Github_lwt.Client.run client (Github_api.Repos.get_commit_diff ~owner:"ocaml" ~repo:"dune" ~ref:sha ())
+```
+
+GitHub sends a release's files from another host, to which the client
+follows the redirect, without the token. `Client.run` returns the whole
+file as a string. For a large file, `Client.download` hands over the
+body as it arrives, here written to a file:
+
+```ocaml
+let save_asset client ~owner ~repo ~asset_id path =
+  let open Lwt.Syntax in
+  let* d = Github_lwt.Client.download client (Github_api.Repos.get_release_asset_bytes ~owner ~repo ~asset_id ()) in
+  Lwt_io.with_file ~mode:Output path (fun oc -> Lwt_stream.iter_s (Lwt_io.write oc) d.body)
+```
 
 ### Queries to the GraphQL API
 

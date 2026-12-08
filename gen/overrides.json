@@ -1,0 +1,35 @@
+{
+  "_": "Corrections to GitHub's description (gen/spec/api.github.com.json), applied by gen/src/github_gen.ml: a JSON pointer, and a JSON Merge Patch for the object there.",
+  "_title": "An issue's title: a string. The description also allows an integer, so that the title was a variant whose every call wrapped the string.",
+  "/paths/~1repos~1{owner}~1{repo}~1issues/post/requestBody/content/application~1json/schema/properties/title": {
+    "oneOf": null,
+    "type": "string"
+  },
+  "/paths/~1repos~1{owner}~1{repo}~1issues~1{issue_number}/patch/requestBody/content/application~1json/schema/properties/title": {
+    "oneOf": null,
+    "type": "string"
+  },
+  "_milestone": "An issue's milestone: its number, as the description's integer alternative says (its string alternative says nothing), and null to remove it from an issue.",
+  "/paths/~1repos~1{owner}~1{repo}~1issues/post/requestBody/content/application~1json/schema/properties/milestone": {
+    "oneOf": null,
+    "type": "integer",
+    "description": "The `number` of the milestone to associate this issue with. _NOTE: Only users with push access can set the milestone for new issues. The milestone is silently dropped otherwise._"
+  },
+  "/paths/~1repos~1{owner}~1{repo}~1issues~1{issue_number}/patch/requestBody/content/application~1json/schema/properties/milestone": {
+    "oneOf": null,
+    "type": [
+      "integer",
+      "null"
+    ],
+    "description": "The `number` of the milestone to associate this issue with or use `null` to remove the current milestone. Only users with push access can set the milestone for issues. Without push access to the repository, milestone changes are silently dropped."
+  },
+  "_asset": "A release asset's bytes: the description says in prose that Accept: application/octet-stream gives them, after a redirect to storage, but lists only the JSON response. With this media type, Repos.get_release_asset_bytes asks for them.",
+  "/paths/~1repos~1{owner}~1{repo}~1releases~1assets~1{asset_id}/get/responses/200/content": {
+    "application/octet-stream": {
+      "schema": {
+        "type": "string",
+        "format": "binary"
+      }
+    }
+  }
+}

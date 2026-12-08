@@ -1,6 +1,6 @@
 {0 github-api}
 
-Bindings for GitHub's whole REST API, version 2026-03-10: all 1,288
+Bindings for GitHub's whole REST API, version 2026-03-10: all 1,297
 operations, generated from GitHub's OpenAPI description. A function
 describes a request and decodes its response; a runner sends it:
 {{:https://ocaml-sdks.github.io/github/github-api-lwt/index.html}github-api-lwt},

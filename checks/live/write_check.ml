@@ -17,7 +17,7 @@ let issue () =
   let* issue =
     rest client "issues.create (REST)"
       (A.Issues.create ~owner ~repo
-         ~body:(A.Issues.Create_body.make ~title:(String ("SDK check " ^ stamp)) ~body:"Made and closed by github-api's write check." ())
+         ~body:(A.Issues.Create_body.make ~title:("SDK check " ^ stamp) ~body:"Made and closed by github-api's write check." ())
          ())
       (fun (i : A.Issue.t) -> Printf.sprintf "#%d" i.number)
   in
@@ -63,13 +63,11 @@ let release () =
         match asset with
         | None -> Lwt.return_unit
         | Some a ->
-            let download =
-              Openapi_runtime.make ~meth:`GET
-                ~path:(Printf.sprintf "/repos/%s/%s/releases/assets/%Ld" owner repo a.id)
-                ~headers:[ ("Accept", "application/octet-stream") ]
-                ~response:Openapi_runtime.Text ()
+            let* d =
+              rest client "repos.get_release_asset_bytes"
+                (A.Repos.get_release_asset_bytes ~owner ~repo ~asset_id:a.id ())
+                (fun s -> Printf.sprintf "%d bytes" (String.length s))
             in
-            let* d = rest client "the asset's bytes" download (fun s -> Printf.sprintf "%d bytes" (String.length s)) in
             (match d with
             | Some s when s = data -> ok "the asset's bytes" "the same as those uploaded"
             | Some _ -> fail "the asset's bytes" Format.pp_print_string "not those uploaded"

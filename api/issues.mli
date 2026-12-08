@@ -332,29 +332,6 @@ module List_direction : sig
   (** JSON codec. *)
 end
 
-(** The title of the issue. *)
-module Create_body_title : sig
-  type t =
-    | String of string
-    | Int of int64
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [milestone] member of {!Create_body.t}. *)
-module Create_body_milestone : sig
-  type t =
-    | String of string
-    | Int of int64
-        (** The [number] of the milestone to associate this issue with. {e NOTE: Only users with push access can set the milestone for new issues. The milestone is silently dropped otherwise.} *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** An alternative of {!Create_body_labels_item.t}. *)
 module Create_body_labels_item_with_id : sig
   type t = {
@@ -424,14 +401,14 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    title : Create_body_title.t;  (** The title of the issue. *)
+    title : string;  (** The title of the issue. *)
     body : string option;  (** The contents of the issue. *)
     status : string option;
         (** The initial status of the issue. Can be [Backlog], [Todo], [In progress], or [In review]. If omitted, the issue starts in [Backlog]. If you do not have permission to set the status, the supplied value is ignored and the issue starts in [Backlog]. Cannot be [null] or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.
 
 Example: [In progress]. *)
-    milestone : Create_body_milestone.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    milestone : int option;
+        (** The [number] of the milestone to associate this issue with. {e NOTE: Only users with push access can set the milestone for new issues. The milestone is silently dropped otherwise.} *)
     labels : Create_body_labels_item.t list option;
         (** Labels to associate with this issue. {e NOTE: Only users with push access can set labels for new issues. Labels are silently dropped otherwise.} *)
     assignees : string list option;
@@ -452,10 +429,10 @@ Example: [Epic].
   (** JSON codec. *)
 
   val make :
-    title:Create_body_title.t ->
+    title:string ->
     ?body:string ->
     ?status:string ->
-    ?milestone:Create_body_milestone.t option ->
+    ?milestone:int ->
     ?labels:Create_body_labels_item.t list ->
     ?assignees:string list ->
     ?issue_field_values:Create_body_issue_field_values_item.t list ->
@@ -511,17 +488,6 @@ module Update_comment_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The title of the issue. *)
-module Update_body_title : sig
-  type t =
-    | String of string
-    | Int of int64
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** The open or closed state of the issue. *)
 module Update_body_state : sig
   type t =
@@ -553,18 +519,6 @@ module Update_body_state_reason : sig
   (** The JSON (and query string) representation. *)
 
   val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [milestone] member of {!Update_body.t}. *)
-module Update_body_milestone : sig
-  type t =
-    | String of string
-    | Int of int64
-        (** The [number] of the milestone to associate this issue with or use [null] to remove the current milestone. Only users with push access can set the milestone for issues. Without push access to the repository, milestone changes are silently dropped. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -795,10 +749,7 @@ end
 (** Request body of {!val-update}. *)
 module Update_body : sig
   type t = {
-    title : Update_body_title.t option option;
-        (** The title of the issue.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    title : string option;  (** The title of the issue. *)
     body : string option option;
         (** The contents of the issue.
 
@@ -817,8 +768,10 @@ Example: [not_planned].
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     duplicate_issue_id : int64 option;
         (** The ID of the issue that this issue duplicates, used when marking this issue as a duplicate with [status: Duplicate] or [state_reason: duplicate]. The issue must exist and be accessible to the authenticated user. *)
-    milestone : Update_body_milestone.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    milestone : int option option;
+        (** The [number] of the milestone to associate this issue with or use [null] to remove the current milestone. Only users with push access can set the milestone for issues. Without push access to the repository, milestone changes are silently dropped.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     labels : Update_body_labels_item.t list option;
         (** Labels to associate with this issue. Pass one or more labels to {e replace} the set of labels on this issue. Send an empty array ([[]]) to clear all labels from the issue. Only users with push access can set labels for issues. Without push access to the repository, label changes are silently dropped. *)
     assignees : Update_body_assignees_item.t list option;
@@ -835,13 +788,13 @@ Example: [not_planned].
   (** JSON codec. *)
 
   val make :
-    ?title:Update_body_title.t option ->
+    ?title:string ->
     ?body:string option ->
     ?state:Update_body_state.t ->
     ?status:string ->
     ?state_reason:Update_body_state_reason.t option ->
     ?duplicate_issue_id:int64 ->
-    ?milestone:Update_body_milestone.t option ->
+    ?milestone:int option ->
     ?labels:Update_body_labels_item.t list ->
     ?assignees:Update_body_assignees_item.t list ->
     ?issue_field_values:Update_body_issue_field_values_item.t list ->
