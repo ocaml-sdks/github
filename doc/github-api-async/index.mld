@@ -1,0 +1,7 @@
+{0 github-api-async}
+
+Send GitHub's REST operations and GraphQL queries with Async, with
+GitHub's base URL, API version, retry rules and pacing. See
+{!Github_async} and the {{:https://github.com/ocaml-sdks/github#readme}README}.
+
+{!modules: Github_async}

@@ -1,0 +1,187 @@
+# OCaml bindings for GitHub
+
+This repository lets you use GitHub's APIs from OCaml:
+
+- **The REST API**, all 1,288 operations, in 46 modules such as
+  `Github_api.Repos` and `Github_api.Issues`, generated from GitHub's
+  [OpenAPI description](https://github.com/github/rest-api-description)
+  with its documentation.
+- **The GraphQL API**, as typed queries: one module per type of GitHub's
+  schema, such as `Github_graphql.Repository`, generated from the
+  schema.
+
+One client sends both, with Lwt, Eio or Async, natively or, with Lwt,
+in JavaScript and WebAssembly. It retries failed requests and paces
+them as GitHub asks.
+
+The generators, the runtime and the runners are separate projects,
+[openapi-gen](https://github.com/ocaml-sdks/openapi-gen) and
+[graphql-gen](https://github.com/ocaml-sdks/graphql-gen).
+
+## Getting started
+
+The packages are not released yet. Pin them from this repository, from
+openapi-gen and from graphql-gen:
+
+<!-- $MDX skip -->
+```sh
+opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git
+opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git
+opam pin add -n git+https://github.com/ocaml-sdks/github.git
+opam install github-api-lwt openapi-lwt-curl
+```
+
+### Calling the REST API
+
+This program prints a repository's description and its number of stars.
+Its `dune` file:
+
+<!-- $MDX skip -->
+```dune
+(executable
+ (name main)
+ (libraries github-api github-api-lwt openapi-lwt-curl lwt.unix))
+```
+
+and `main.ml`:
+
+```ocaml
+let () =
+  let client = Github_lwt.Client.make (Openapi_runner.Headers []) in
+  Lwt_main.run
+    (let open Lwt.Syntax in
+     let+ r = Github_lwt.Client.run client (Github_api.Repos.get ~owner:"ocaml" ~repo:"dune" ()) in
+     Printf.printf "%s: %Ld stars\n" (Option.value r.description ~default:"") r.stargazers_count)
+```
+
+`Github_api.Repos.get` describes the request, and
+`Github_lwt.Client.run` sends it and decodes the response, a
+`Github_api.Full_repository.t`. `openapi-lwt-curl` sends requests with
+libcurl.
+
+This client has no token. GitHub serves public data without one, 60
+requests an hour. With a token, the limit is 5,000 an hour, and private
+data and changes are allowed: `Github_lwt.Client.from_env ()` reads the
+token in `GITHUB_TOKEN`.
+
+### Pages
+
+GitHub's lists come in pages. `Client.run` gets one page, and
+`Client.all` follows the pages to the end:
+
+```ocaml
+let open_issues client =
+  let open Lwt.Syntax in
+  let+ issues =
+    Github_lwt.Client.all client
+      (Github_api.Issues.list_for_repo ~owner:"ocaml" ~repo:"dune" ~state:Open ~per_page:100 ())
+  in
+  List.map (fun (i : Github_api.Issue.t) -> (i.number, i.title)) issues
+```
+
+GitHub lists pull requests among issues. A pull request's
+`Issue.t` has a `pull_request` field.
+
+### Queries to the GraphQL API
+
+A GraphQL query picks the fields it wants. Here, the number, title and
+author of a repository's first 20 open issues:
+
+```ocaml
+let query =
+  let open Github_graphql in
+  let open Graphql_select.Selection in
+  Query.repository ~owner:"ocaml" ~name:"dune"
+    (Repository.issues ~first:20 ~states:[ `OPEN ]
+       (Connection.nodes
+          (let+ number = Issue.number
+           and+ title = Issue.title
+           and+ author = Issue.author Actor.login in
+           (number, title, author))))
+
+let print_issues () =
+  let client = Github_lwt.Client.from_env () in
+  Lwt_main.run
+    (let open Lwt.Syntax in
+     let+ r = Github_lwt.Graphql.run client (Graphql_select_openapi.Query.op query) in
+     match r with
+     | Ok (Some issues) ->
+         List.iter
+           (fun (n, title, author) -> Printf.printf "#%Ld %s (%s)\n" n title (Option.value author ~default:"ghost"))
+           issues
+     | Ok None -> print_endline "No such repository"
+     | Error e -> Format.eprintf "%a@." Graphql_select_openapi.pp_failure e)
+```
+
+The query's type follows the schema: `repository` may be `null`, so the
+result is an option, and so is an issue's author, which may be a deleted
+account. The program needs `github-graphql` and `graphql-select-openapi`
+too. GitHub's GraphQL API needs a token, even for public data.
+[`examples/issues.ml`](examples/issues.ml) follows the pages of the
+issues.
+
+### Errors
+
+A request that fails makes `Client.run` fail with
+`Openapi_runner.Error`. `Runner.run` gives a result instead:
+
+```ocaml
+let starred client ~owner ~repo =
+  let open Lwt.Syntax in
+  let+ r =
+    Github_lwt.Runner.run client
+      (Github_api.Activity.check_repo_is_starred_by_authenticated_user ~owner ~repo ())
+  in
+  match r with
+  | Ok yes -> yes
+  | Error e ->
+      Format.eprintf "%a@." Openapi_runner.pp_error e;
+      false
+```
+
+GitHub's checks, such as whether you starred a repository, answer yes
+or no: here a `bool`, where a 404 means no.
+
+## Eio and Async
+
+`Github_eio` and `Github_async`, in the packages `github-api-eio` and
+`github-api-async`, have the same functions as `Github_lwt`. With Eio,
+`Client.from_env` also takes the Eio environment's network. See
+openapi-gen's [guide to running
+operations](https://github.com/ocaml-sdks/openapi-gen/blob/main/doc/runners.md).
+
+## Packages
+
+| Package | Contents |
+|---|---|
+| `github-api` | `Github_api`, the REST API: a module per group of operations, and a type with a jsont codec for each schema |
+| `github-graphql` | `Github_graphql`, the GraphQL API: a module per type, for graphql-select's typed queries |
+| `github-api-lwt` | `Github_lwt`, which sends REST operations and GraphQL queries with Lwt. Link one of openapi-lwt's backends: `openapi-lwt-curl`, `openapi-lwt-cohttp` or, in JavaScript, `openapi-lwt-js` |
+| `github-api-eio` | `Github_eio`, the same with Eio |
+| `github-api-async` | `Github_async`, the same with Async |
+
+`github-api-eio` and `github-api-async` need OCaml 5.1 or later. The
+other packages work with OCaml 4.14 or later.
+
+The API version is 2026-03-10: each request asks for it, and the
+bindings are generated from its description.
+
+## Not done yet
+
+- **Webhooks**: the payloads of GitHub's events, and the check of their
+  signature.
+- **GitHub Apps**: signing in as an app, and its installation tokens.
+- The other media types of some operations, such as a commit as a diff.
+
+## Repository layout
+
+- `api/`, `graphql/`: the generated bindings. Do not edit them:
+  `gen/gen.sh` writes them again from `gen/spec/`.
+- `gen/`: GitHub's front end of openapi-gen, `gen/src/github_gen.ml`,
+  and the specifications, at the commits that `gen/spec/VERSION` gives.
+- `lwt/`, `eio/`, `async/`: the runners.
+- `examples/`, `test/`: example programs, and tests without network.
+
+For development, check out openapi-gen and graphql-gen next to this
+repository, and link them here as `openapi-gen` and `graphql-gen`: dune
+then builds everything together.

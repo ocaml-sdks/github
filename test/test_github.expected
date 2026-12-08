@@ -1,0 +1,16 @@
+Requests:
+GET https://api.github.com/repos/ocaml/dune
+GET https://api.github.com/repos/ocaml/dune/issues?per_page=100&page=2
+GET https://api.github.com/repos/ocaml/dune/issues/comments/3000000000
+GET https://api.github.com/repos/ocaml/dune/git/ref/heads/main
+GET https://api.github.com/repos/ocaml/dune/contents/src/dune_rules/dune
+POST https://uploads.github.com/repos/o/r/releases/1/assets?name=a.zip
+  Content-Type: application/zip
+Responses:
+repository: octocat/Hello-World, 80 stars
+issues: #1347 Found a bug; next page: page=2
+workflow runs: 1 runs of 1
+content: file README.md
+release asset: example.zip, application/zip
+starred, 204: true
+starred, 404: false

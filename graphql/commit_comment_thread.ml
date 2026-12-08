@@ -1,0 +1,49 @@
+(** The object type [CommitCommentThread].
+
+A thread of comments on a commit. *)
+
+open Graphql_select
+
+type t = Types.commit_comment_thread
+
+(** The comments that exist in this thread.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [before]: Returns the elements in the list that come before the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [last]: Returns the last {e n} elements from the list.}} *)
+let comments ?after ?before ?first ?last
+    (sel : ('a, Types.commit_comment_connection) Selection.t) :
+    ('a, t) Selection.t =
+  Field.obj "comments" "CommitCommentConnection"
+    Field.(non_null named)
+    ~args:
+      [
+        Field.opt "after" "String" Jsont.string after;
+        Field.opt "before" "String" Jsont.string before;
+        Field.opt "first" "Int" Jsont.int first;
+        Field.opt "last" "Int" Jsont.int last;
+      ]
+    sel
+
+(** The commit the comments were made on. *)
+let commit (sel : ('a, Types.commit) Selection.t) : ('a option, t) Selection.t =
+  Field.obj "commit" "Commit" Field.named sel
+
+(** The Node ID of the CommitCommentThread object *)
+let id : (t Id.t, t) Selection.t =
+  Field.scalar "id" "ID" Field.(non_null named) Id.jsont
+
+(** The file the comments were made on. *)
+let path : (string option, t) Selection.t =
+  Field.scalar "path" "String" Field.named Jsont.string
+
+(** The position in the diff for the commit that the comment was made on. *)
+let position : (int64 option, t) Selection.t =
+  Field.scalar "position" "Int" Field.named Scalar.int
+
+(** The repository associated with this node. *)
+let repository (sel : ('a, Types.repository) Selection.t) : ('a, t) Selection.t
+    =
+  Field.obj "repository" "Repository" Field.(non_null named) sel

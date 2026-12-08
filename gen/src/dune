@@ -1,0 +1,5 @@
+; GitHub's front end of openapi-gen: its profile and the REST library.
+; Run by gen/gen.sh; not installed.
+(executable
+ (name github_gen)
+ (libraries openapi-gen yojson))

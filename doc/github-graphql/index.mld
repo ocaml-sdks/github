@@ -1,0 +1,31 @@
+{0 github-graphql}
+
+GitHub's GraphQL API as typed queries: one module per type of GitHub's
+schema, with a value per field, for
+{{:https://github.com/ocaml-sdks/graphql-gen}graphql-select}. A query
+picks the fields it wants, and its result has a type that follows the
+schema. The runners of
+{{:https://ocaml-sdks.github.io/github/github-api-lwt/index.html}github-api-lwt},
+{{:https://ocaml-sdks.github.io/github/github-api-eio/index.html}github-api-eio} and
+{{:https://ocaml-sdks.github.io/github/github-api-async/index.html}github-api-async} send it.
+
+{[
+let query =
+  let open Github_graphql in
+  let open Graphql_select.Selection in
+  Query.repository ~owner:"ocaml" ~name:"dune"
+    (Repository.issues ~first:20 ~states:[ `OPEN ]
+       (Connection.nodes
+          (let+ number = Issue.number and+ title = Issue.title in
+           (number, title))))
+]}
+
+{1 Where to start}
+
+{ul
+{- {{:https://github.com/ocaml-sdks/github#queries-to-the-graphql-api}The README}: a query, and how to
+   send it.}
+{- {!Github_graphql.Query} and {!Github_graphql.Mutation}: the roots of
+   queries and mutations.}}
+
+{!modules: Github_graphql}

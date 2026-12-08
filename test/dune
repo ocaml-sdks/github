@@ -1,0 +1,8 @@
+; The REST bindings without network: requests built from operations, and
+; the examples of GitHub's description decoded with their operation's
+; codec.
+(test
+ (name test_github)
+ (package github-api)
+ (deps ../gen/spec/api.github.com.json)
+ (libraries github_api openapi-runtime openapi-runtime.runner jsont jsont.bytesrw))

@@ -1,0 +1,5 @@
+; GitHub's API with openapi-eio.
+(library
+ (name github_eio)
+ (public_name github-api-eio)
+ (libraries github_api openapi-runtime openapi-runtime.runner openapi-eio graphql-select-openapi))

@@ -1,0 +1,28 @@
+(** The object type [CommentDeletedEvent].
+
+Represents a 'comment_deleted' event on a given issue or pull request. *)
+
+open Graphql_select
+
+type t = Types.comment_deleted_event
+
+(** Identifies the actor who performed the event. *)
+let actor (sel : ('a, Types.actor) Selection.t) : ('a option, t) Selection.t =
+  Field.obj "actor" "Actor" Field.named sel
+
+(** Identifies the date and time when the object was created. *)
+let created_at : (Ptime.t, t) Selection.t =
+  Field.scalar "createdAt" "DateTime" Field.(non_null named) Scalar.date_time
+
+(** Identifies the primary key from the database. *)
+let database_id : (int64 option, t) Selection.t =
+  Field.scalar "databaseId" "Int" Field.named Scalar.int
+
+(** The user who authored the deleted comment. *)
+let deleted_comment_author (sel : ('a, Types.actor) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.obj "deletedCommentAuthor" "Actor" Field.named sel
+
+(** The Node ID of the CommentDeletedEvent object *)
+let id : (t Id.t, t) Selection.t =
+  Field.scalar "id" "ID" Field.(non_null named) Id.jsont

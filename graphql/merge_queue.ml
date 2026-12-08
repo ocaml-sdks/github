@@ -1,0 +1,53 @@
+(** The object type [MergeQueue].
+
+The queue of pull request entries to be merged into a protected branch in a repository. *)
+
+open Graphql_select
+
+type t = Types.merge_queue
+
+(** The configuration for this merge queue *)
+let configuration (sel : ('a, Types.merge_queue_configuration) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.obj "configuration" "MergeQueueConfiguration" Field.named sel
+
+(** The entries in the queue
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [before]: Returns the elements in the list that come before the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [last]: Returns the last {e n} elements from the list.}} *)
+let entries ?after ?before ?first ?last
+    (sel : ('a, Types.merge_queue_entry_connection) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.obj "entries" "MergeQueueEntryConnection" Field.named
+    ~args:
+      [
+        Field.opt "after" "String" Jsont.string after;
+        Field.opt "before" "String" Jsont.string before;
+        Field.opt "first" "Int" Jsont.int first;
+        Field.opt "last" "Int" Jsont.int last;
+      ]
+    sel
+
+(** The Node ID of the MergeQueue object *)
+let id : (t Id.t, t) Selection.t =
+  Field.scalar "id" "ID" Field.(non_null named) Id.jsont
+
+(** The estimated time in seconds until a newly added entry would be merged *)
+let next_entry_estimated_time_to_merge : (int64 option, t) Selection.t =
+  Field.scalar "nextEntryEstimatedTimeToMerge" "Int" Field.named Scalar.int
+
+(** The repository this merge queue belongs to *)
+let repository (sel : ('a, Types.repository) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.obj "repository" "Repository" Field.named sel
+
+(** The HTTP path for this merge queue *)
+let resource_path : (Types.uri, t) Selection.t =
+  Field.scalar "resourcePath" "URI" Field.(non_null named) Uri.jsont
+
+(** The HTTP URL for this merge queue *)
+let url : (Types.uri, t) Selection.t =
+  Field.scalar "url" "URI" Field.(non_null named) Uri.jsont

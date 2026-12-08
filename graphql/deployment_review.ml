@@ -1,0 +1,50 @@
+(** The object type [DeploymentReview].
+
+A deployment review. *)
+
+open Graphql_select
+
+type t = Types.deployment_review
+
+(** The comment the user left. *)
+let comment : (string, t) Selection.t =
+  Field.scalar "comment" "String" Field.(non_null named) Jsont.string
+
+(** Identifies the primary key from the database. *)
+let database_id : (int64 option, t) Selection.t =
+  Field.scalar "databaseId" "Int" Field.named Scalar.int
+
+(** The environments approved or rejected
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [before]: Returns the elements in the list that come before the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [last]: Returns the last {e n} elements from the list.}} *)
+let environments ?after ?before ?first ?last
+    (sel : ('a, Types.environment_connection) Selection.t) : ('a, t) Selection.t
+    =
+  Field.obj "environments" "EnvironmentConnection"
+    Field.(non_null named)
+    ~args:
+      [
+        Field.opt "after" "String" Jsont.string after;
+        Field.opt "before" "String" Jsont.string before;
+        Field.opt "first" "Int" Jsont.int first;
+        Field.opt "last" "Int" Jsont.int last;
+      ]
+    sel
+
+(** The Node ID of the DeploymentReview object *)
+let id : (t Id.t, t) Selection.t =
+  Field.scalar "id" "ID" Field.(non_null named) Id.jsont
+
+(** The decision of the user. *)
+let state : (Types.deployment_review_state, t) Selection.t =
+  Field.scalar "state" "DeploymentReviewState"
+    Field.(non_null named)
+    Deployment_review_state.jsont
+
+(** The user that reviewed the deployment. *)
+let user (sel : ('a, Types.user) Selection.t) : ('a, t) Selection.t =
+  Field.obj "user" "User" Field.(non_null named) sel

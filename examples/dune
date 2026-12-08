@@ -1,0 +1,7 @@
+; Example programs, built in the dev profile only (they use libraries
+; of several packages).
+(executables
+ (names repo issues)
+ (enabled_if (= %{profile} dev))
+ (libraries github_api github_graphql github_lwt graphql-select graphql-select-openapi openapi-runtime
+  openapi-runtime.runner openapi-lwt-curl lwt lwt.unix))

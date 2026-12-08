@@ -1,0 +1,7 @@
+{0 github-api-eio}
+
+Send GitHub's REST operations and GraphQL queries with Eio, with
+GitHub's base URL, API version, retry rules and pacing. See
+{!Github_eio} and the {{:https://github.com/ocaml-sdks/github#readme}README}.
+
+{!modules: Github_eio}

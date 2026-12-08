@@ -1,0 +1,65 @@
+(** The object type [Workflow].
+
+A workflow contains meta information about an Actions workflow file. *)
+
+open Graphql_select
+
+type t = Types.workflow
+
+(** Identifies the date and time when the object was created. *)
+let created_at : (Ptime.t, t) Selection.t =
+  Field.scalar "createdAt" "DateTime" Field.(non_null named) Scalar.date_time
+
+(** Identifies the primary key from the database. *)
+let database_id : (int64 option, t) Selection.t =
+  Field.scalar "databaseId" "Int" Field.named Scalar.int
+
+(** The Node ID of the Workflow object *)
+let id : (t Id.t, t) Selection.t =
+  Field.scalar "id" "ID" Field.(non_null named) Id.jsont
+
+(** The name of the workflow. *)
+let name : (string, t) Selection.t =
+  Field.scalar "name" "String" Field.(non_null named) Jsont.string
+
+(** The HTTP path for this workflow *)
+let resource_path : (Types.uri, t) Selection.t =
+  Field.scalar "resourcePath" "URI" Field.(non_null named) Uri.jsont
+
+(** The runs of the workflow.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [before]: Returns the elements in the list that come before the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [last]: Returns the last {e n} elements from the list.}
+ {- [order_by]: Ordering options for the connection}} *)
+let runs ?after ?before ?first ?last ?order_by
+    (sel : ('a, Types.workflow_run_connection) Selection.t) :
+    ('a, t) Selection.t =
+  Field.obj "runs" "WorkflowRunConnection"
+    Field.(non_null named)
+    ~args:
+      [
+        Field.opt "after" "String" Jsont.string after;
+        Field.opt "before" "String" Jsont.string before;
+        Field.opt "first" "Int" Jsont.int first;
+        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "orderBy" "WorkflowRunOrder" Input.jsont
+          (order_by : Types.workflow_run_order option);
+      ]
+    sel
+
+(** The state of the workflow. *)
+let state : (Types.workflow_state, t) Selection.t =
+  Field.scalar "state" "WorkflowState"
+    Field.(non_null named)
+    Workflow_state.jsont
+
+(** Identifies the date and time when the object was last updated. *)
+let updated_at : (Ptime.t, t) Selection.t =
+  Field.scalar "updatedAt" "DateTime" Field.(non_null named) Scalar.date_time
+
+(** The HTTP URL for this workflow *)
+let url : (Types.uri, t) Selection.t =
+  Field.scalar "url" "URI" Field.(non_null named) Uri.jsont

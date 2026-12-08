@@ -1,0 +1,39 @@
+(** The object type [IssueFieldNumber].
+
+Represents a number issue field. *)
+
+open Graphql_select
+
+type t = Types.issue_field_number
+
+(** The issue field's creation timestamp. *)
+let created_at : (Ptime.t, t) Selection.t =
+  Field.scalar "createdAt" "DateTime" Field.(non_null named) Scalar.date_time
+
+(** The issue field's data type. *)
+let data_type : (Types.issue_field_data_type, t) Selection.t =
+  Field.scalar "dataType" "IssueFieldDataType"
+    Field.(non_null named)
+    Issue_field_data_type.jsont
+
+(** The issue field's description. *)
+let description : (string option, t) Selection.t =
+  Field.scalar "description" "String" Field.named Jsont.string
+
+(** Identifies the primary key from the database as a BigInt. *)
+let full_database_id : (int64 option, t) Selection.t =
+  Field.scalar "fullDatabaseId" "BigInt" Field.named Scalar.big_int
+
+(** The Node ID of the IssueFieldNumber object *)
+let id : (t Id.t, t) Selection.t =
+  Field.scalar "id" "ID" Field.(non_null named) Id.jsont
+
+(** The issue field's name. *)
+let name : (string, t) Selection.t =
+  Field.scalar "name" "String" Field.(non_null named) Jsont.string
+
+(** The issue field's visibility. *)
+let visibility : (Types.issue_field_visibility, t) Selection.t =
+  Field.scalar "visibility" "IssueFieldVisibility"
+    Field.(non_null named)
+    Issue_field_visibility.jsont

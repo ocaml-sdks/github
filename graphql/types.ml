@@ -1,0 +1,4313 @@
+(** The schema's types, with no values: the phantom types of its objects, interfaces and unions, its connections, enums, custom scalars and input objects. The modules of the types refer to each other through these, without recursive modules. *)
+
+type query = Graphql_select.query
+type mutation = Graphql_select.mutation
+
+type any
+(** The type of the identifiers that the schema does not tie to a type. *)
+
+(* Objects, interfaces and unions. *)
+
+type abort_queued_migrations_payload
+type abort_repository_migration_payload
+type accept_enterprise_administrator_invitation_payload
+type accept_enterprise_member_invitation_payload
+type accept_topic_suggestion_payload
+type access_user_namespace_repository_payload
+type actor
+type actor_edge
+type actor_location
+type add_assignees_to_assignable_payload
+type add_blocked_by_payload
+type add_close_issue_references_payload
+type add_comment_payload
+type add_discussion_comment_payload
+type add_discussion_poll_vote_payload
+type add_enterprise_organization_member_payload
+type add_enterprise_support_entitlement_payload
+type add_labels_to_labelable_payload
+type add_project_card_payload
+type add_project_column_payload
+type add_project_v2_draft_issue_payload
+type add_project_v2_item_by_id_payload
+type add_pull_request_creation_cap_bypass_users_payload
+type add_pull_request_review_comment_payload
+type add_pull_request_review_payload
+type add_pull_request_review_thread_payload
+type add_pull_request_review_thread_reply_payload
+type add_reaction_payload
+type add_relates_to_payload
+type add_star_payload
+type add_sub_issue_payload
+type add_upvote_payload
+type add_verifiable_domain_payload
+type added_to_merge_queue_event
+type added_to_project_event
+type added_to_project_v2_event
+type added_to_stack_event
+type agentic
+type announcement_banner
+type app
+type apply_pending_issue_suggestions_payload
+type approve_deployments_payload
+type approve_verifiable_domain_payload
+type archive_project_v2_item_payload
+type archive_pull_request_payload
+type archive_repository_payload
+type assignable
+type assigned_event
+type assignee
+type assignee_edge
+type audit_entry
+type audit_entry_actor
+type auto_merge_disabled_event
+type auto_merge_enabled_event
+type auto_merge_request
+type auto_rebase_enabled_event
+type auto_squash_enabled_event
+type automatic_base_change_failed_event
+type automatic_base_change_succeeded_event
+type base_ref_changed_event
+type base_ref_deleted_event
+type base_ref_force_pushed_event
+type blame
+type blame_range
+type blob
+type blocked_by_added_event
+type blocked_by_removed_event
+type blocking_added_event
+type blocking_removed_event
+type bot
+type branch_actor_allowance_actor
+type branch_name_pattern_parameters
+type branch_protection_rule
+type branch_protection_rule_conflict
+type branch_protection_rule_conflict_edge
+type branch_protection_rule_edge
+type bypass_actor
+type bypass_force_push_allowance
+type bypass_force_push_allowance_edge
+type bypass_pull_request_allowance
+type bypass_pull_request_allowance_edge
+type cvss
+type cwe
+type cwe_edge
+type cancel_enterprise_admin_invitation_payload
+type cancel_enterprise_member_invitation_payload
+type cancel_sponsorship_payload
+type change_user_status_payload
+type check_annotation
+type check_annotation_edge
+type check_annotation_position
+type check_annotation_span
+type check_run
+type check_run_edge
+type check_run_state_count
+type check_step
+type check_step_edge
+type check_suite
+type check_suite_edge
+type claimable
+type clear_labels_from_labelable_payload
+type clear_project_v2_item_field_value_payload
+type clone_project_payload
+type clone_template_repository_payload
+type closable
+type close_discussion_payload
+type close_issue_payload
+type close_pull_request_payload
+type closed_event
+type closer
+type code_coverage_parameters
+type code_of_conduct
+type code_quality_parameters
+type code_scanning_parameters
+type code_scanning_tool
+type comment
+type comment_deleted_event
+type commit
+type commit_author_email_pattern_parameters
+type commit_comment
+type commit_comment_edge
+type commit_comment_thread
+type commit_contributions_by_repository
+type commit_edge
+type commit_message_pattern_parameters
+type committer_email_pattern_parameters
+type comparison
+type connected_event
+type content_warning
+type contributing_guidelines
+type contribution
+type contribution_calendar
+type contribution_calendar_day
+type contribution_calendar_month
+type contribution_calendar_week
+type contributions_collection
+type convert_project_card_note_to_issue_payload
+type convert_project_v2_draft_issue_item_to_issue_payload
+type convert_pull_request_to_draft_payload
+type convert_to_draft_event
+type converted_from_draft_event
+type converted_note_to_issue_event
+type converted_to_discussion_event
+type copilot_code_review_parameters
+type copilot_code_review_source
+type copilot_endpoints
+type copy_project_v2_payload
+type create_attribution_invitation_payload
+type create_branch_protection_rule_payload
+type create_check_run_payload
+type create_check_suite_payload
+type create_commit_on_branch_payload
+type create_deployment_payload
+type create_deployment_status_payload
+type create_discussion_payload
+type create_enterprise_organization_payload
+type create_environment_payload
+type create_ip_allow_list_entry_payload
+type create_issue_field_payload
+type create_issue_field_value_payload
+type create_issue_payload
+type create_issue_type_payload
+type create_label_payload
+type create_linked_branch_payload
+type create_migration_source_payload
+type create_project_payload
+type create_project_v2_field_payload
+type create_project_v2_issue_field_payload
+type create_project_v2_payload
+type create_project_v2_status_update_payload
+type create_project_v2_view_payload
+type create_pull_request_payload
+type create_ref_payload
+type create_repository_custom_property_payload
+type create_repository_payload
+type create_repository_ruleset_payload
+type create_sponsors_listing_payload
+type create_sponsors_tier_payload
+type create_sponsorship_payload
+type create_sponsorships_payload
+type create_user_list_payload
+type created_commit_contribution
+type created_commit_contribution_edge
+type created_issue_contribution
+type created_issue_contribution_edge
+type created_issue_or_restricted_contribution
+type created_pull_request_contribution
+type created_pull_request_contribution_edge
+type created_pull_request_or_restricted_contribution
+type created_pull_request_review_contribution
+type created_pull_request_review_contribution_edge
+type created_repository_contribution
+type created_repository_contribution_edge
+type created_repository_or_restricted_contribution
+type cross_referenced_event
+type custom_property_source
+type cvss_severities
+type decline_topic_suggestion_payload
+type deletable
+type delete_branch_protection_rule_payload
+type delete_deployment_payload
+type delete_discussion_comment_payload
+type delete_discussion_payload
+type delete_environment_payload
+type delete_ip_allow_list_entry_payload
+type delete_issue_comment_payload
+type delete_issue_field_payload
+type delete_issue_field_value_payload
+type delete_issue_payload
+type delete_issue_type_payload
+type delete_label_payload
+type delete_linked_branch_payload
+type delete_package_version_payload
+type delete_project_card_payload
+type delete_project_column_payload
+type delete_project_payload
+type delete_project_v2_field_payload
+type delete_project_v2_item_payload
+type delete_project_v2_payload
+type delete_project_v2_status_update_payload
+type delete_project_v2_view_payload
+type delete_project_v2_workflow_payload
+type delete_pull_request_review_comment_payload
+type delete_pull_request_review_payload
+type delete_ref_payload
+type delete_repository_custom_property_payload
+type delete_repository_ruleset_payload
+type delete_user_list_payload
+type delete_verifiable_domain_payload
+type demilestoned_event
+type dependabot_update
+type dependabot_update_error
+type dependency_graph_dependency
+type dependency_graph_dependency_edge
+type dependency_graph_manifest
+type dependency_graph_manifest_edge
+type deploy_key
+type deploy_key_edge
+type deployed_event
+type deployment
+type deployment_edge
+type deployment_environment_changed_event
+type deployment_protection_rule
+type deployment_protection_rule_edge
+type deployment_request
+type deployment_request_edge
+type deployment_review
+type deployment_review_edge
+type deployment_reviewer
+type deployment_reviewer_edge
+type deployment_status
+type deployment_status_edge
+type dequeue_pull_request_payload
+type disable_pull_request_auto_merge_payload
+type disconnected_event
+type discussion
+type discussion_category
+type discussion_category_edge
+type discussion_comment
+type discussion_comment_edge
+type discussion_edge
+type discussion_poll
+type discussion_poll_option
+type discussion_poll_option_edge
+type dismiss_pull_request_review_payload
+type dismiss_repository_vulnerability_alert_payload
+type dismissal_restriction
+type draft_issue
+type epss
+type enable_pull_request_auto_merge_payload
+type enqueue_pull_request_payload
+type enterprise
+type enterprise_administrator_edge
+type enterprise_administrator_invitation
+type enterprise_administrator_invitation_edge
+type enterprise_audit_entry_data
+type enterprise_billing_info
+type enterprise_copilot_code_review_policy
+type enterprise_edge
+type enterprise_failed_invitation_edge
+type enterprise_identity_provider
+type enterprise_member
+type enterprise_member_edge
+type enterprise_member_invitation
+type enterprise_member_invitation_edge
+type enterprise_organization_membership_edge
+type enterprise_outside_collaborator_edge
+type enterprise_owner_info
+type enterprise_pending_member_invitation_edge
+type enterprise_repository_info
+type enterprise_repository_info_edge
+type enterprise_server_installation
+type enterprise_server_installation_edge
+type enterprise_server_installation_membership_edge
+type enterprise_server_user_account
+type enterprise_server_user_account_edge
+type enterprise_server_user_account_email
+type enterprise_server_user_account_email_edge
+type enterprise_server_user_accounts_upload
+type enterprise_server_user_accounts_upload_edge
+type enterprise_team
+type enterprise_team_assigned_organization_edge
+type enterprise_team_edge
+type enterprise_team_member_edge
+type enterprise_user_account
+type environment
+type environment_edge
+type external_identity
+type external_identity_attribute
+type external_identity_edge
+type external_identity_saml_attributes
+type external_identity_scim_attributes
+type file_extension_restriction_parameters
+type file_path_restriction_parameters
+type follow_organization_payload
+type follow_user_payload
+type funding_link
+type generic_hovercard_context
+type gist
+type gist_comment
+type gist_comment_edge
+type gist_edge
+type gist_file
+type git_actor
+type git_actor_edge
+type git_hub_metadata
+type git_object
+type git_signature
+type gpg_signature
+type grant_enterprise_organizations_migrator_role_payload
+type grant_migrator_role_payload
+type head_ref_deleted_event
+type head_ref_force_pushed_event
+type head_ref_restored_event
+type hovercard
+type hovercard_context
+type import_project_payload
+type invite_enterprise_admin_payload
+type invite_enterprise_member_payload
+type ip_allow_list_entry
+type ip_allow_list_entry_edge
+type ip_allow_list_owner
+type issue
+type issue_comment
+type issue_comment_edge
+type issue_comment_pinned_event
+type issue_comment_unpinned_event
+type issue_contributions_by_repository
+type issue_dependencies_summary
+type issue_edge
+type issue_field_added_event
+type issue_field_changed_event
+type issue_field_common
+type issue_field_date
+type issue_field_date_value
+type issue_field_multi_select
+type issue_field_multi_select_value
+type issue_field_number
+type issue_field_number_value
+type issue_field_removed_event
+type issue_field_single_select
+type issue_field_single_select_option
+type issue_field_single_select_value
+type issue_field_text
+type issue_field_text_value
+type issue_field_timeline_option
+type issue_field_value
+type issue_field_value_common
+type issue_field_value_edge
+type issue_fields
+type issue_fields_edge
+type issue_or_pull_request
+type issue_template
+type issue_timeline_item
+type issue_timeline_item_edge
+type issue_timeline_items
+type issue_timeline_items_edge
+type issue_type
+type issue_type_added_event
+type issue_type_changed_event
+type issue_type_edge
+type issue_type_removed_event
+type issue_update_intent
+type joined_git_hub_contribution
+type label
+type label_edge
+type labelable
+type labeled_event
+type language
+type language_edge
+type license
+type license_rule
+type link_project_v2_to_repository_payload
+type link_project_v2_to_team_payload
+type link_repository_to_project_payload
+type linked_branch
+type linked_branch_edge
+type lock_lockable_payload
+type lockable
+type locked_event
+type mannequin
+type mannequin_edge
+type mark_discussion_comment_as_answer_payload
+type mark_file_as_viewed_payload
+type mark_project_v2_as_template_payload
+type mark_pull_request_ready_for_review_payload
+type marked_as_duplicate_event
+type marketplace_category
+type marketplace_listing
+type marketplace_listing_edge
+type max_file_path_length_parameters
+type max_file_size_parameters
+type member_feature_request_notification
+type member_statusable
+type members_can_delete_repos_clear_audit_entry
+type members_can_delete_repos_disable_audit_entry
+type members_can_delete_repos_enable_audit_entry
+type mentioned_event
+type merge_branch_payload
+type merge_pull_request_payload
+type merge_queue
+type merge_queue_configuration
+type merge_queue_entry
+type merge_queue_entry_edge
+type merge_queue_parameters
+type merged_event
+type migration
+type migration_source
+type milestone
+type milestone_edge
+type milestone_item
+type milestoned_event
+type minimizable
+type minimize_comment_payload
+type move_project_card_payload
+type move_project_column_payload
+type moved_columns_in_project_event
+type node
+type oidc_provider
+type oauth_application_audit_entry_data
+type oauth_application_create_audit_entry
+type org_add_billing_manager_audit_entry
+type org_add_member_audit_entry
+type org_block_user_audit_entry
+type org_config_disable_collaborators_only_audit_entry
+type org_config_enable_collaborators_only_audit_entry
+type org_create_audit_entry
+type org_disable_oauth_app_restrictions_audit_entry
+type org_disable_saml_audit_entry
+type org_disable_two_factor_requirement_audit_entry
+type org_enable_oauth_app_restrictions_audit_entry
+type org_enable_saml_audit_entry
+type org_enable_two_factor_requirement_audit_entry
+type org_invite_member_audit_entry
+type org_invite_to_business_audit_entry
+type org_oauth_app_access_approved_audit_entry
+type org_oauth_app_access_blocked_audit_entry
+type org_oauth_app_access_denied_audit_entry
+type org_oauth_app_access_requested_audit_entry
+type org_oauth_app_access_unblocked_audit_entry
+type org_remove_billing_manager_audit_entry
+type org_remove_member_audit_entry
+type org_remove_outside_collaborator_audit_entry
+type org_restore_member_audit_entry
+type org_restore_member_audit_entry_membership
+type org_restore_member_membership_organization_audit_entry_data
+type org_restore_member_membership_repository_audit_entry_data
+type org_restore_member_membership_team_audit_entry_data
+type org_unblock_user_audit_entry
+type org_update_default_repository_permission_audit_entry
+type org_update_member_audit_entry
+type org_update_member_repository_creation_permission_audit_entry
+type org_update_member_repository_invitation_permission_audit_entry
+type organization
+type organization_audit_entry
+type organization_audit_entry_data
+type organization_audit_entry_edge
+type organization_copilot_code_review_default_effort
+type organization_copilot_code_review_policy
+type organization_copilot_code_review_runner_configuration
+type organization_copilot_code_review_settings
+type organization_edge
+type organization_enterprise_owner_edge
+type organization_identity_provider
+type organization_invitation
+type organization_invitation_edge
+type organization_member_edge
+type organization_migration
+type organization_or_user
+type organization_property_condition_target
+type organization_property_target_definition
+type organization_teams_hovercard_context
+type organizations_hovercard_context
+type package
+type package_edge
+type package_file
+type package_file_edge
+type package_owner
+type package_statistics
+type package_tag
+type package_version
+type package_version_edge
+type package_version_statistics
+type page_info
+type parent_issue_added_event
+type parent_issue_removed_event
+type pending_assignee_suggestion
+type pending_close_suggestion
+type pending_field_suggestion
+type pending_issue_suggestion
+type pending_label_suggestion
+type pending_type_suggestion
+type permission_granter
+type permission_source
+type pin_environment_payload
+type pin_issue_comment_payload
+type pin_issue_payload
+type pinnable
+type pinnable_item
+type pinnable_item_edge
+type pinned_discussion
+type pinned_discussion_edge
+type pinned_environment
+type pinned_environment_edge
+type pinned_event
+type pinned_issue
+type pinned_issue_comment
+type pinned_issue_edge
+type planning_status
+type planning_status_category
+type planning_status_edge
+type private_repository_forking_disable_audit_entry
+type private_repository_forking_enable_audit_entry
+type profile_item_showcase
+type profile_owner
+type project
+type project_card
+type project_card_edge
+type project_card_item
+type project_column
+type project_column_edge
+type project_edge
+type project_owner
+type project_progress
+type project_v2
+type project_v2_actor
+type project_v2_actor_edge
+type project_v2_edge
+type project_v2_event
+type project_v2_field
+type project_v2_field_common
+type project_v2_field_configuration
+type project_v2_field_configuration_edge
+type project_v2_field_edge
+type project_v2_issue_field_values
+type project_v2_item
+type project_v2_item_content
+type project_v2_item_edge
+type project_v2_item_field_date_value
+type project_v2_item_field_iteration_value
+type project_v2_item_field_label_value
+type project_v2_item_field_milestone_value
+type project_v2_item_field_multi_select_value
+type project_v2_item_field_number_value
+type project_v2_item_field_pull_request_value
+type project_v2_item_field_repository_value
+type project_v2_item_field_reviewer_value
+type project_v2_item_field_single_select_value
+type project_v2_item_field_text_value
+type project_v2_item_field_user_value
+type project_v2_item_field_value
+type project_v2_item_field_value_common
+type project_v2_item_field_value_edge
+type project_v2_item_issue_field_value
+type project_v2_item_status_changed_event
+type project_v2_iteration_field
+type project_v2_iteration_field_configuration
+type project_v2_iteration_field_iteration
+type project_v2_multi_select_field
+type project_v2_multi_select_field_option
+type project_v2_owner
+type project_v2_recent
+type project_v2_single_select_field
+type project_v2_single_select_field_option
+type project_v2_sort_by
+type project_v2_sort_by_edge
+type project_v2_sort_by_field
+type project_v2_sort_by_field_edge
+type project_v2_status_update
+type project_v2_status_update_edge
+type project_v2_view
+type project_v2_view_configuration
+type project_v2_view_edge
+type project_v2_workflow
+type project_v2_workflow_edge
+type promote_repository_custom_property_payload
+type property_target_definition
+type public_key
+type public_key_edge
+type publish_sponsors_tier_payload
+type pull_request
+type pull_request_changed_file
+type pull_request_changed_file_edge
+type pull_request_commit
+type pull_request_commit_comment_thread
+type pull_request_commit_edge
+type pull_request_contributions_by_repository
+type pull_request_creation_cap_config
+type pull_request_edge
+type pull_request_parameters
+type pull_request_review
+type pull_request_review_comment
+type pull_request_review_comment_edge
+type pull_request_review_contributions_by_repository
+type pull_request_review_edge
+type pull_request_review_thread
+type pull_request_review_thread_edge
+type pull_request_revision_marker
+type pull_request_stack
+type pull_request_stack_entry
+type pull_request_stack_entry_edge
+type pull_request_template
+type pull_request_thread
+type pull_request_timeline_item
+type pull_request_timeline_item_edge
+type pull_request_timeline_items
+type pull_request_timeline_items_edge
+type push
+type push_allowance
+type push_allowance_actor
+type push_allowance_edge
+type rate_limit
+type reactable
+type reacting_user_edge
+type reaction
+type reaction_edge
+type reaction_group
+type reactor
+type reactor_edge
+type ready_for_review_event
+type ref_2
+type ref_edge
+type ref_name_condition_target
+type ref_update_rule
+type referenced_event
+type referenced_subject
+type regenerate_enterprise_identity_provider_recovery_codes_payload
+type regenerate_verifiable_domain_token_payload
+type reject_deployments_payload
+type reject_pending_issue_suggestions_payload
+type release
+type release_asset
+type release_asset_edge
+type release_edge
+type remove_assignees_from_assignable_payload
+type remove_blocked_by_payload
+type remove_close_issue_references_payload
+type remove_enterprise_admin_payload
+type remove_enterprise_identity_provider_payload
+type remove_enterprise_member_payload
+type remove_enterprise_organization_payload
+type remove_enterprise_support_entitlement_payload
+type remove_labels_from_labelable_payload
+type remove_outside_collaborator_payload
+type remove_pull_request_creation_cap_bypass_users_payload
+type remove_reaction_payload
+type remove_relates_to_payload
+type remove_star_payload
+type remove_sub_issue_payload
+type remove_upvote_payload
+type removed_from_merge_queue_event
+type removed_from_project_event
+type removed_from_project_v2_event
+type removed_from_stack_event
+type renamed_title_event
+type renamed_title_subject
+type reopen_discussion_payload
+type reopen_issue_payload
+type reopen_pull_request_payload
+type reopened_event
+type reorder_environment_payload
+type replace_actors_for_assignable_payload
+type repo_access_audit_entry
+type repo_add_member_audit_entry
+type repo_add_topic_audit_entry
+type repo_archived_audit_entry
+type repo_change_merge_setting_audit_entry
+type repo_config_disable_anonymous_git_access_audit_entry
+type repo_config_disable_collaborators_only_audit_entry
+type repo_config_disable_contributors_only_audit_entry
+type repo_config_disable_sockpuppet_disallowed_audit_entry
+type repo_config_enable_anonymous_git_access_audit_entry
+type repo_config_enable_collaborators_only_audit_entry
+type repo_config_enable_contributors_only_audit_entry
+type repo_config_enable_sockpuppet_disallowed_audit_entry
+type repo_config_lock_anonymous_git_access_audit_entry
+type repo_config_unlock_anonymous_git_access_audit_entry
+type repo_create_audit_entry
+type repo_destroy_audit_entry
+type repo_remove_member_audit_entry
+type repo_remove_topic_audit_entry
+type repository
+type repository_audit_entry_data
+type repository_codeowners
+type repository_codeowners_error
+type repository_collaborator_edge
+type repository_contact_link
+type repository_copilot_code_review_effort
+type repository_copilot_code_review_settings
+type repository_custom_property
+type repository_custom_property_edge
+type repository_custom_property_value
+type repository_custom_property_value_edge
+type repository_discussion_author
+type repository_discussion_comment_author
+type repository_edge
+type repository_id_condition_target
+type repository_info
+type repository_interaction_ability
+type repository_invitation
+type repository_invitation_edge
+type repository_migration
+type repository_migration_edge
+type repository_name_condition_target
+type repository_node
+type repository_owner
+type repository_plan_features
+type repository_property_condition_target
+type repository_rule
+type repository_rule_conditions
+type repository_rule_edge
+type repository_ruleset
+type repository_ruleset_bypass_actor
+type repository_ruleset_bypass_actor_edge
+type repository_ruleset_edge
+type repository_topic
+type repository_topic_edge
+type repository_visibility_change_disable_audit_entry
+type repository_visibility_change_enable_audit_entry
+type repository_vulnerability_alert
+type repository_vulnerability_alert_edge
+type reprioritize_sub_issue_payload
+type request_copilot_code_review_payload
+type request_reviews_by_login_payload
+type request_reviews_payload
+type requested_reviewer
+type requested_reviewer_edge
+type requirable_by_pull_request
+type required_deployments_parameters
+type required_reviewer_configuration
+type required_status_check_description
+type required_status_checks_parameters
+type rerequest_check_suite_payload
+type rerequest_reviews_payload
+type resolve_review_thread_payload
+type restricted_contribution
+type retire_sponsors_tier_payload
+type revert_pull_request_payload
+type review_dismissal_allowance
+type review_dismissal_allowance_actor
+type review_dismissal_allowance_edge
+type review_dismissed_event
+type review_request
+type review_request_edge
+type review_request_removed_event
+type review_requested_event
+type review_status_hovercard_context
+type revoke_enterprise_organizations_migrator_role_payload
+type revoke_migrator_role_payload
+type rule_parameters
+type rule_source
+type saved_reply
+type saved_reply_edge
+type search_result_item
+type search_result_item_edge
+type security_advisory
+type security_advisory_edge
+type security_advisory_identifier
+type security_advisory_package
+type security_advisory_package_version
+type security_advisory_reference
+type security_vulnerability
+type security_vulnerability_edge
+type set_enterprise_identity_provider_payload
+type set_issue_field_value_payload
+type set_issue_status_payload
+type set_organization_interaction_limit_payload
+type set_repository_custom_property_values_payload
+type set_repository_interaction_limit_payload
+type set_user_interaction_limit_payload
+type smime_signature
+type social_account
+type social_account_edge
+type sponsor
+type sponsor_and_lifetime_value
+type sponsor_and_lifetime_value_edge
+type sponsor_edge
+type sponsorable
+type sponsorable_item
+type sponsorable_item_edge
+type sponsors_activity
+type sponsors_activity_edge
+type sponsors_goal
+type sponsors_listing
+type sponsors_listing_featureable_item
+type sponsors_listing_featured_item
+type sponsors_tier
+type sponsors_tier_admin_info
+type sponsors_tier_edge
+type sponsorship
+type sponsorship_edge
+type sponsorship_newsletter
+type sponsorship_newsletter_edge
+type ssh_signature
+type stargazer_edge
+type starrable
+type starred_repository_edge
+type start_organization_migration_payload
+type start_repository_migration_payload
+type status
+type status_check_configuration
+type status_check_rollup
+type status_check_rollup_context
+type status_check_rollup_context_edge
+type status_context
+type status_context_state_count
+type stripe_connect_account
+type sub_issue_added_event
+type sub_issue_removed_event
+type sub_issues_summary
+type submit_pull_request_review_payload
+type submodule
+type submodule_edge
+type subscribable
+type subscribable_thread
+type subscribed_event
+type suggested_reviewer
+type suggested_reviewer_actor
+type suggested_reviewer_actor_edge
+type tag
+type tag_name_pattern_parameters
+type team
+type team_add_member_audit_entry
+type team_add_repository_audit_entry
+type team_audit_entry_data
+type team_change_parent_team_audit_entry
+type team_edge
+type team_member_edge
+type team_remove_member_audit_entry
+type team_remove_repository_audit_entry
+type team_repository_edge
+type team_review_requestable
+type text_match
+type text_match_highlight
+type topic
+type topic_audit_entry_data
+type transfer_enterprise_organization_payload
+type transfer_issue_payload
+type transferred_event
+type tree
+type tree_entry
+type unarchive_project_v2_item_payload
+type unarchive_pull_request_payload
+type unarchive_repository_payload
+type unassigned_event
+type unfollow_organization_payload
+type unfollow_user_payload
+type uniform_resource_locatable
+type unknown_signature
+type unlabeled_event
+type unlink_project_v2_from_repository_payload
+type unlink_project_v2_from_team_payload
+type unlink_repository_from_project_payload
+type unlock_lockable_payload
+type unlocked_event
+type unmark_discussion_comment_as_answer_payload
+type unmark_file_as_viewed_payload
+type unmark_issue_as_duplicate_payload
+type unmark_project_v2_as_template_payload
+type unmarked_as_duplicate_event
+type unminimize_comment_payload
+type unpin_issue_comment_payload
+type unpin_issue_payload
+type unpinned_event
+type unresolve_review_thread_payload
+type unsubscribed_event
+type updatable
+type updatable_comment
+type update_branch_protection_rule_payload
+type update_check_run_payload
+type update_check_suite_preferences_payload
+type update_discussion_comment_payload
+type update_discussion_payload
+type update_enterprise_administrator_role_payload
+type update_enterprise_allow_private_repository_forking_setting_payload
+type update_enterprise_copilot_code_review_policy_payload
+type update_enterprise_default_repository_permission_setting_payload
+type update_enterprise_deploy_key_setting_payload
+type update_enterprise_members_can_change_repository_visibility_setting_payload
+type update_enterprise_members_can_create_repositories_setting_payload
+type update_enterprise_members_can_delete_issues_setting_payload
+type update_enterprise_members_can_delete_repositories_setting_payload
+type update_enterprise_members_can_invite_collaborators_setting_payload
+type update_enterprise_members_can_make_purchases_setting_payload
+type update_enterprise_members_can_update_protected_branches_setting_payload
+type update_enterprise_members_can_view_dependency_insights_setting_payload
+type update_enterprise_organization_projects_setting_payload
+type update_enterprise_owner_organization_role_payload
+type update_enterprise_profile_payload
+type update_enterprise_repository_projects_setting_payload
+
+type update_enterprise_two_factor_authentication_disallowed_methods_setting_payload
+
+type update_enterprise_two_factor_authentication_required_setting_payload
+type update_environment_payload
+type update_ip_allow_list_enabled_setting_payload
+type update_ip_allow_list_entry_payload
+type update_ip_allow_list_for_installed_apps_enabled_setting_payload
+type update_ip_allow_list_user_level_enforcement_enabled_setting_payload
+type update_issue_comment_payload
+type update_issue_field_payload
+type update_issue_field_value_payload
+type update_issue_issue_type_payload
+type update_issue_payload
+type update_issue_type_payload
+type update_label_payload
+type update_notification_restriction_setting_payload
+type update_organization_allow_private_repository_forking_setting_payload
+type update_organization_copilot_code_review_policy_payload
+type update_organization_copilot_code_review_runner_configuration_payload
+type update_organization_copilot_code_review_settings_payload
+type update_organization_web_commit_signoff_setting_payload
+type update_parameters
+type update_patreon_sponsorability_payload
+type update_project_card_payload
+type update_project_column_payload
+type update_project_payload
+type update_project_v2_collaborators_payload
+type update_project_v2_draft_issue_payload
+type update_project_v2_field_payload
+type update_project_v2_item_field_value_payload
+type update_project_v2_item_position_payload
+type update_project_v2_payload
+type update_project_v2_status_update_payload
+type update_project_v2_view_payload
+type update_pull_request_branch_payload
+type update_pull_request_payload
+type update_pull_request_review_comment_payload
+type update_pull_request_review_payload
+type update_ref_payload
+type update_refs_payload
+type update_repository_copilot_code_review_settings_payload
+type update_repository_custom_property_payload
+type update_repository_payload
+type update_repository_ruleset_payload
+type update_repository_web_commit_signoff_setting_payload
+type update_sponsorship_preferences_payload
+type update_subscription_payload
+type update_team_review_assignment_payload
+type update_teams_repository_payload
+type update_topics_payload
+type update_user_list_payload
+type update_user_lists_for_item_payload
+type user
+type user_blocked_event
+type user_content_edit
+type user_content_edit_edge
+type user_edge
+type user_email_metadata
+type user_list
+type user_list_edge
+type user_list_items
+type user_list_items_edge
+type user_list_suggestion
+type user_namespace_repository
+type user_namespace_repository_edge
+type user_status
+type user_status_edge
+type verifiable_domain
+type verifiable_domain_edge
+type verifiable_domain_owner
+type verify_verifiable_domain_payload
+type viewer_hovercard_context
+type votable
+type workflow
+type workflow_file_reference
+type workflow_run
+type workflow_run_edge
+type workflow_run_file
+type workflows_parameters
+type entity
+
+(* Connections. *)
+
+type actor_connection = (actor, [ `ActorConnection ]) Graphql_select.connection
+
+type assignee_connection =
+  (assignee, [ `AssigneeConnection ]) Graphql_select.connection
+
+type branch_protection_rule_conflict_connection =
+  ( branch_protection_rule_conflict,
+    [ `BranchProtectionRuleConflictConnection ] )
+  Graphql_select.connection
+
+type branch_protection_rule_connection =
+  ( branch_protection_rule,
+    [ `BranchProtectionRuleConnection ] )
+  Graphql_select.connection
+
+type bypass_force_push_allowance_connection =
+  ( bypass_force_push_allowance,
+    [ `BypassForcePushAllowanceConnection ] )
+  Graphql_select.connection
+
+type bypass_pull_request_allowance_connection =
+  ( bypass_pull_request_allowance,
+    [ `BypassPullRequestAllowanceConnection ] )
+  Graphql_select.connection
+
+type cwe_connection = (cwe, [ `CWEConnection ]) Graphql_select.connection
+
+type check_annotation_connection =
+  (check_annotation, [ `CheckAnnotationConnection ]) Graphql_select.connection
+
+type check_run_connection =
+  (check_run, [ `CheckRunConnection ]) Graphql_select.connection
+
+type check_step_connection =
+  (check_step, [ `CheckStepConnection ]) Graphql_select.connection
+
+type check_suite_connection =
+  (check_suite, [ `CheckSuiteConnection ]) Graphql_select.connection
+
+type commit_comment_connection =
+  (commit_comment, [ `CommitCommentConnection ]) Graphql_select.connection
+
+type commit_connection =
+  (commit, [ `CommitConnection ]) Graphql_select.connection
+
+type commit_history_connection =
+  (commit, [ `CommitHistoryConnection ]) Graphql_select.connection
+
+type comparison_commit_connection =
+  (commit, [ `ComparisonCommitConnection ]) Graphql_select.connection
+
+type created_commit_contribution_connection =
+  ( created_commit_contribution,
+    [ `CreatedCommitContributionConnection ] )
+  Graphql_select.connection
+
+type created_issue_contribution_connection =
+  ( created_issue_contribution,
+    [ `CreatedIssueContributionConnection ] )
+  Graphql_select.connection
+
+type created_pull_request_contribution_connection =
+  ( created_pull_request_contribution,
+    [ `CreatedPullRequestContributionConnection ] )
+  Graphql_select.connection
+
+type created_pull_request_review_contribution_connection =
+  ( created_pull_request_review_contribution,
+    [ `CreatedPullRequestReviewContributionConnection ] )
+  Graphql_select.connection
+
+type created_repository_contribution_connection =
+  ( created_repository_contribution,
+    [ `CreatedRepositoryContributionConnection ] )
+  Graphql_select.connection
+
+type dependency_graph_dependency_connection =
+  ( dependency_graph_dependency,
+    [ `DependencyGraphDependencyConnection ] )
+  Graphql_select.connection
+
+type dependency_graph_manifest_connection =
+  ( dependency_graph_manifest,
+    [ `DependencyGraphManifestConnection ] )
+  Graphql_select.connection
+
+type deploy_key_connection =
+  (deploy_key, [ `DeployKeyConnection ]) Graphql_select.connection
+
+type deployment_connection =
+  (deployment, [ `DeploymentConnection ]) Graphql_select.connection
+
+type deployment_protection_rule_connection =
+  ( deployment_protection_rule,
+    [ `DeploymentProtectionRuleConnection ] )
+  Graphql_select.connection
+
+type deployment_request_connection =
+  ( deployment_request,
+    [ `DeploymentRequestConnection ] )
+  Graphql_select.connection
+
+type deployment_review_connection =
+  (deployment_review, [ `DeploymentReviewConnection ]) Graphql_select.connection
+
+type deployment_reviewer_connection =
+  ( deployment_reviewer,
+    [ `DeploymentReviewerConnection ] )
+  Graphql_select.connection
+
+type deployment_status_connection =
+  (deployment_status, [ `DeploymentStatusConnection ]) Graphql_select.connection
+
+type discussion_category_connection =
+  ( discussion_category,
+    [ `DiscussionCategoryConnection ] )
+  Graphql_select.connection
+
+type discussion_comment_connection =
+  ( discussion_comment,
+    [ `DiscussionCommentConnection ] )
+  Graphql_select.connection
+
+type discussion_connection =
+  (discussion, [ `DiscussionConnection ]) Graphql_select.connection
+
+type discussion_poll_option_connection =
+  ( discussion_poll_option,
+    [ `DiscussionPollOptionConnection ] )
+  Graphql_select.connection
+
+type enterprise_administrator_connection =
+  (user, [ `EnterpriseAdministratorConnection ]) Graphql_select.connection
+
+type enterprise_administrator_invitation_connection =
+  ( enterprise_administrator_invitation,
+    [ `EnterpriseAdministratorInvitationConnection ] )
+  Graphql_select.connection
+
+type enterprise_connection =
+  (enterprise, [ `EnterpriseConnection ]) Graphql_select.connection
+
+type enterprise_failed_invitation_connection =
+  ( organization_invitation,
+    [ `EnterpriseFailedInvitationConnection ] )
+  Graphql_select.connection
+
+type enterprise_member_connection =
+  (enterprise_member, [ `EnterpriseMemberConnection ]) Graphql_select.connection
+
+type enterprise_member_invitation_connection =
+  ( enterprise_member_invitation,
+    [ `EnterpriseMemberInvitationConnection ] )
+  Graphql_select.connection
+
+type enterprise_organization_membership_connection =
+  ( organization,
+    [ `EnterpriseOrganizationMembershipConnection ] )
+  Graphql_select.connection
+
+type enterprise_outside_collaborator_connection =
+  (user, [ `EnterpriseOutsideCollaboratorConnection ]) Graphql_select.connection
+
+type enterprise_pending_member_invitation_connection =
+  ( organization_invitation,
+    [ `EnterprisePendingMemberInvitationConnection ] )
+  Graphql_select.connection
+
+type enterprise_repository_info_connection =
+  ( enterprise_repository_info,
+    [ `EnterpriseRepositoryInfoConnection ] )
+  Graphql_select.connection
+
+type enterprise_server_installation_connection =
+  ( enterprise_server_installation,
+    [ `EnterpriseServerInstallationConnection ] )
+  Graphql_select.connection
+
+type enterprise_server_installation_membership_connection =
+  ( enterprise_server_installation,
+    [ `EnterpriseServerInstallationMembershipConnection ] )
+  Graphql_select.connection
+
+type enterprise_server_user_account_connection =
+  ( enterprise_server_user_account,
+    [ `EnterpriseServerUserAccountConnection ] )
+  Graphql_select.connection
+
+type enterprise_server_user_account_email_connection =
+  ( enterprise_server_user_account_email,
+    [ `EnterpriseServerUserAccountEmailConnection ] )
+  Graphql_select.connection
+
+type enterprise_server_user_accounts_upload_connection =
+  ( enterprise_server_user_accounts_upload,
+    [ `EnterpriseServerUserAccountsUploadConnection ] )
+  Graphql_select.connection
+
+type enterprise_team_assigned_organization_connection =
+  ( organization,
+    [ `EnterpriseTeamAssignedOrganizationConnection ] )
+  Graphql_select.connection
+
+type enterprise_team_connection =
+  (enterprise_team, [ `EnterpriseTeamConnection ]) Graphql_select.connection
+
+type enterprise_team_member_connection =
+  (user, [ `EnterpriseTeamMemberConnection ]) Graphql_select.connection
+
+type environment_connection =
+  (environment, [ `EnvironmentConnection ]) Graphql_select.connection
+
+type external_identity_connection =
+  (external_identity, [ `ExternalIdentityConnection ]) Graphql_select.connection
+
+type follower_connection =
+  (user, [ `FollowerConnection ]) Graphql_select.connection
+
+type following_connection =
+  (user, [ `FollowingConnection ]) Graphql_select.connection
+
+type gist_comment_connection =
+  (gist_comment, [ `GistCommentConnection ]) Graphql_select.connection
+
+type gist_connection = (gist, [ `GistConnection ]) Graphql_select.connection
+
+type git_actor_connection =
+  (git_actor, [ `GitActorConnection ]) Graphql_select.connection
+
+type ip_allow_list_entry_connection =
+  ( ip_allow_list_entry,
+    [ `IpAllowListEntryConnection ] )
+  Graphql_select.connection
+
+type issue_comment_connection =
+  (issue_comment, [ `IssueCommentConnection ]) Graphql_select.connection
+
+type issue_connection = (issue, [ `IssueConnection ]) Graphql_select.connection
+
+type issue_field_value_connection =
+  (issue_field_value, [ `IssueFieldValueConnection ]) Graphql_select.connection
+
+type issue_fields_connection =
+  (issue_fields, [ `IssueFieldsConnection ]) Graphql_select.connection
+
+type issue_timeline_connection =
+  (issue_timeline_item, [ `IssueTimelineConnection ]) Graphql_select.connection
+
+type issue_timeline_items_connection =
+  ( issue_timeline_items,
+    [ `IssueTimelineItemsConnection ] )
+  Graphql_select.connection
+
+type issue_type_connection =
+  (issue_type, [ `IssueTypeConnection ]) Graphql_select.connection
+
+type label_connection = (label, [ `LabelConnection ]) Graphql_select.connection
+
+type language_connection =
+  (language, [ `LanguageConnection ]) Graphql_select.connection
+
+type linked_branch_connection =
+  (linked_branch, [ `LinkedBranchConnection ]) Graphql_select.connection
+
+type mannequin_connection =
+  (mannequin, [ `MannequinConnection ]) Graphql_select.connection
+
+type marketplace_listing_connection =
+  ( marketplace_listing,
+    [ `MarketplaceListingConnection ] )
+  Graphql_select.connection
+
+type merge_queue_entry_connection =
+  (merge_queue_entry, [ `MergeQueueEntryConnection ]) Graphql_select.connection
+
+type milestone_connection =
+  (milestone, [ `MilestoneConnection ]) Graphql_select.connection
+
+type organization_audit_entry_connection =
+  ( organization_audit_entry,
+    [ `OrganizationAuditEntryConnection ] )
+  Graphql_select.connection
+
+type organization_connection =
+  (organization, [ `OrganizationConnection ]) Graphql_select.connection
+
+type organization_enterprise_owner_connection =
+  (user, [ `OrganizationEnterpriseOwnerConnection ]) Graphql_select.connection
+
+type organization_invitation_connection =
+  ( organization_invitation,
+    [ `OrganizationInvitationConnection ] )
+  Graphql_select.connection
+
+type organization_member_connection =
+  (user, [ `OrganizationMemberConnection ]) Graphql_select.connection
+
+type package_connection =
+  (package, [ `PackageConnection ]) Graphql_select.connection
+
+type package_file_connection =
+  (package_file, [ `PackageFileConnection ]) Graphql_select.connection
+
+type package_version_connection =
+  (package_version, [ `PackageVersionConnection ]) Graphql_select.connection
+
+type pinnable_item_connection =
+  (pinnable_item, [ `PinnableItemConnection ]) Graphql_select.connection
+
+type pinned_discussion_connection =
+  (pinned_discussion, [ `PinnedDiscussionConnection ]) Graphql_select.connection
+
+type pinned_environment_connection =
+  ( pinned_environment,
+    [ `PinnedEnvironmentConnection ] )
+  Graphql_select.connection
+
+type pinned_issue_connection =
+  (pinned_issue, [ `PinnedIssueConnection ]) Graphql_select.connection
+
+type planning_status_connection =
+  (planning_status, [ `PlanningStatusConnection ]) Graphql_select.connection
+
+type project_card_connection =
+  (project_card, [ `ProjectCardConnection ]) Graphql_select.connection
+
+type project_column_connection =
+  (project_column, [ `ProjectColumnConnection ]) Graphql_select.connection
+
+type project_connection =
+  (project, [ `ProjectConnection ]) Graphql_select.connection
+
+type project_v2_actor_connection =
+  (project_v2_actor, [ `ProjectV2ActorConnection ]) Graphql_select.connection
+
+type project_v2_connection =
+  (project_v2, [ `ProjectV2Connection ]) Graphql_select.connection
+
+type project_v2_field_configuration_connection =
+  ( project_v2_field_configuration,
+    [ `ProjectV2FieldConfigurationConnection ] )
+  Graphql_select.connection
+
+type project_v2_field_connection =
+  (project_v2_field, [ `ProjectV2FieldConnection ]) Graphql_select.connection
+
+type project_v2_item_connection =
+  (project_v2_item, [ `ProjectV2ItemConnection ]) Graphql_select.connection
+
+type project_v2_item_field_value_connection =
+  ( project_v2_item_field_value,
+    [ `ProjectV2ItemFieldValueConnection ] )
+  Graphql_select.connection
+
+type project_v2_sort_by_connection =
+  (project_v2_sort_by, [ `ProjectV2SortByConnection ]) Graphql_select.connection
+
+type project_v2_sort_by_field_connection =
+  ( project_v2_sort_by_field,
+    [ `ProjectV2SortByFieldConnection ] )
+  Graphql_select.connection
+
+type project_v2_status_update_connection =
+  ( project_v2_status_update,
+    [ `ProjectV2StatusUpdateConnection ] )
+  Graphql_select.connection
+
+type project_v2_view_connection =
+  (project_v2_view, [ `ProjectV2ViewConnection ]) Graphql_select.connection
+
+type project_v2_workflow_connection =
+  ( project_v2_workflow,
+    [ `ProjectV2WorkflowConnection ] )
+  Graphql_select.connection
+
+type public_key_connection =
+  (public_key, [ `PublicKeyConnection ]) Graphql_select.connection
+
+type pull_request_changed_file_connection =
+  ( pull_request_changed_file,
+    [ `PullRequestChangedFileConnection ] )
+  Graphql_select.connection
+
+type pull_request_commit_connection =
+  ( pull_request_commit,
+    [ `PullRequestCommitConnection ] )
+  Graphql_select.connection
+
+type pull_request_connection =
+  (pull_request, [ `PullRequestConnection ]) Graphql_select.connection
+
+type pull_request_review_comment_connection =
+  ( pull_request_review_comment,
+    [ `PullRequestReviewCommentConnection ] )
+  Graphql_select.connection
+
+type pull_request_review_connection =
+  ( pull_request_review,
+    [ `PullRequestReviewConnection ] )
+  Graphql_select.connection
+
+type pull_request_review_thread_connection =
+  ( pull_request_review_thread,
+    [ `PullRequestReviewThreadConnection ] )
+  Graphql_select.connection
+
+type pull_request_stack_entry_connection =
+  ( pull_request_stack_entry,
+    [ `PullRequestStackEntryConnection ] )
+  Graphql_select.connection
+
+type pull_request_timeline_connection =
+  ( pull_request_timeline_item,
+    [ `PullRequestTimelineConnection ] )
+  Graphql_select.connection
+
+type pull_request_timeline_items_connection =
+  ( pull_request_timeline_items,
+    [ `PullRequestTimelineItemsConnection ] )
+  Graphql_select.connection
+
+type push_allowance_connection =
+  (push_allowance, [ `PushAllowanceConnection ]) Graphql_select.connection
+
+type reacting_user_connection =
+  (user, [ `ReactingUserConnection ]) Graphql_select.connection
+
+type reaction_connection =
+  (reaction, [ `ReactionConnection ]) Graphql_select.connection
+
+type reactor_connection =
+  (reactor, [ `ReactorConnection ]) Graphql_select.connection
+
+type ref_connection = (ref_2, [ `RefConnection ]) Graphql_select.connection
+
+type release_asset_connection =
+  (release_asset, [ `ReleaseAssetConnection ]) Graphql_select.connection
+
+type release_connection =
+  (release, [ `ReleaseConnection ]) Graphql_select.connection
+
+type repository_collaborator_connection =
+  (user, [ `RepositoryCollaboratorConnection ]) Graphql_select.connection
+
+type repository_connection =
+  (repository, [ `RepositoryConnection ]) Graphql_select.connection
+
+type repository_custom_property_connection =
+  ( repository_custom_property,
+    [ `RepositoryCustomPropertyConnection ] )
+  Graphql_select.connection
+
+type repository_custom_property_value_connection =
+  ( repository_custom_property_value,
+    [ `RepositoryCustomPropertyValueConnection ] )
+  Graphql_select.connection
+
+type repository_invitation_connection =
+  ( repository_invitation,
+    [ `RepositoryInvitationConnection ] )
+  Graphql_select.connection
+
+type repository_migration_connection =
+  ( repository_migration,
+    [ `RepositoryMigrationConnection ] )
+  Graphql_select.connection
+
+type repository_rule_connection =
+  (repository_rule, [ `RepositoryRuleConnection ]) Graphql_select.connection
+
+type repository_ruleset_bypass_actor_connection =
+  ( repository_ruleset_bypass_actor,
+    [ `RepositoryRulesetBypassActorConnection ] )
+  Graphql_select.connection
+
+type repository_ruleset_connection =
+  ( repository_ruleset,
+    [ `RepositoryRulesetConnection ] )
+  Graphql_select.connection
+
+type repository_topic_connection =
+  (repository_topic, [ `RepositoryTopicConnection ]) Graphql_select.connection
+
+type repository_vulnerability_alert_connection =
+  ( repository_vulnerability_alert,
+    [ `RepositoryVulnerabilityAlertConnection ] )
+  Graphql_select.connection
+
+type requested_reviewer_connection =
+  ( requested_reviewer,
+    [ `RequestedReviewerConnection ] )
+  Graphql_select.connection
+
+type review_dismissal_allowance_connection =
+  ( review_dismissal_allowance,
+    [ `ReviewDismissalAllowanceConnection ] )
+  Graphql_select.connection
+
+type review_request_connection =
+  (review_request, [ `ReviewRequestConnection ]) Graphql_select.connection
+
+type saved_reply_connection =
+  (saved_reply, [ `SavedReplyConnection ]) Graphql_select.connection
+
+type search_result_item_connection =
+  ( search_result_item,
+    [ `SearchResultItemConnection ] )
+  Graphql_select.connection
+
+type security_advisory_connection =
+  (security_advisory, [ `SecurityAdvisoryConnection ]) Graphql_select.connection
+
+type security_vulnerability_connection =
+  ( security_vulnerability,
+    [ `SecurityVulnerabilityConnection ] )
+  Graphql_select.connection
+
+type social_account_connection =
+  (social_account, [ `SocialAccountConnection ]) Graphql_select.connection
+
+type sponsor_and_lifetime_value_connection =
+  ( sponsor_and_lifetime_value,
+    [ `SponsorAndLifetimeValueConnection ] )
+  Graphql_select.connection
+
+type sponsor_connection =
+  (sponsor, [ `SponsorConnection ]) Graphql_select.connection
+
+type sponsorable_item_connection =
+  (sponsorable_item, [ `SponsorableItemConnection ]) Graphql_select.connection
+
+type sponsors_activity_connection =
+  (sponsors_activity, [ `SponsorsActivityConnection ]) Graphql_select.connection
+
+type sponsors_tier_connection =
+  (sponsors_tier, [ `SponsorsTierConnection ]) Graphql_select.connection
+
+type sponsorship_connection =
+  (sponsorship, [ `SponsorshipConnection ]) Graphql_select.connection
+
+type sponsorship_newsletter_connection =
+  ( sponsorship_newsletter,
+    [ `SponsorshipNewsletterConnection ] )
+  Graphql_select.connection
+
+type stargazer_connection =
+  (user, [ `StargazerConnection ]) Graphql_select.connection
+
+type starred_repository_connection =
+  (repository, [ `StarredRepositoryConnection ]) Graphql_select.connection
+
+type status_check_rollup_context_connection =
+  ( status_check_rollup_context,
+    [ `StatusCheckRollupContextConnection ] )
+  Graphql_select.connection
+
+type submodule_connection =
+  (submodule, [ `SubmoduleConnection ]) Graphql_select.connection
+
+type suggested_reviewer_actor_connection =
+  ( suggested_reviewer_actor,
+    [ `SuggestedReviewerActorConnection ] )
+  Graphql_select.connection
+
+type team_connection = (team, [ `TeamConnection ]) Graphql_select.connection
+
+type team_member_connection =
+  (user, [ `TeamMemberConnection ]) Graphql_select.connection
+
+type team_repository_connection =
+  (repository, [ `TeamRepositoryConnection ]) Graphql_select.connection
+
+type user_connection = (user, [ `UserConnection ]) Graphql_select.connection
+
+type user_content_edit_connection =
+  (user_content_edit, [ `UserContentEditConnection ]) Graphql_select.connection
+
+type user_list_connection =
+  (user_list, [ `UserListConnection ]) Graphql_select.connection
+
+type user_list_items_connection =
+  (user_list_items, [ `UserListItemsConnection ]) Graphql_select.connection
+
+type user_namespace_repository_connection =
+  ( user_namespace_repository,
+    [ `UserNamespaceRepositoryConnection ] )
+  Graphql_select.connection
+
+type user_status_connection =
+  (user_status, [ `UserStatusConnection ]) Graphql_select.connection
+
+type verifiable_domain_connection =
+  (verifiable_domain, [ `VerifiableDomainConnection ]) Graphql_select.connection
+
+type workflow_run_connection =
+  (workflow_run, [ `WorkflowRunConnection ]) Graphql_select.connection
+
+(* Enums. *)
+
+type actor_type = [ `USER | `TEAM | `Unknown of string ]
+type audit_log_order_field = [ `CREATED_AT | `Unknown of string ]
+
+type check_annotation_level =
+  [ `FAILURE | `NOTICE | `WARNING | `Unknown of string ]
+
+type check_conclusion_state =
+  [ `ACTION_REQUIRED
+  | `TIMED_OUT
+  | `CANCELLED
+  | `FAILURE
+  | `SUCCESS
+  | `NEUTRAL
+  | `SKIPPED
+  | `STARTUP_FAILURE
+  | `STALE
+  | `Unknown of string ]
+
+type check_run_state =
+  [ `ACTION_REQUIRED
+  | `CANCELLED
+  | `COMPLETED
+  | `FAILURE
+  | `IN_PROGRESS
+  | `NEUTRAL
+  | `PENDING
+  | `QUEUED
+  | `SKIPPED
+  | `STALE
+  | `STARTUP_FAILURE
+  | `SUCCESS
+  | `TIMED_OUT
+  | `WAITING
+  | `Unknown of string ]
+
+type check_run_type = [ `ALL | `LATEST | `Unknown of string ]
+
+type check_status_state =
+  [ `REQUESTED
+  | `QUEUED
+  | `IN_PROGRESS
+  | `COMPLETED
+  | `WAITING
+  | `PENDING
+  | `Unknown of string ]
+
+type code_quality_severity =
+  [ `ERRORS | `WARNINGS | `NOTES | `ALL | `Unknown of string ]
+
+type collaborator_affiliation =
+  [ `OUTSIDE | `DIRECT | `ALL | `Unknown of string ]
+
+type comment_author_association =
+  [ `MEMBER
+  | `OWNER
+  | `MANNEQUIN
+  | `COLLABORATOR
+  | `CONTRIBUTOR
+  | `FIRST_TIME_CONTRIBUTOR
+  | `FIRST_TIMER
+  | `NONE
+  | `Unknown of string ]
+
+type comment_cannot_update_reason =
+  [ `ARCHIVED
+  | `INSUFFICIENT_ACCESS
+  | `LOCKED
+  | `LOGIN_REQUIRED
+  | `MAINTENANCE
+  | `VERIFIED_EMAIL_REQUIRED
+  | `DENIED
+  | `Unknown of string ]
+
+type commit_contribution_order_field =
+  [ `OCCURRED_AT | `COMMIT_COUNT | `Unknown of string ]
+
+type comparison_status =
+  [ `DIVERGED | `AHEAD | `BEHIND | `IDENTICAL | `Unknown of string ]
+
+type contribution_level =
+  [ `NONE
+  | `FIRST_QUARTILE
+  | `SECOND_QUARTILE
+  | `THIRD_QUARTILE
+  | `FOURTH_QUARTILE
+  | `Unknown of string ]
+
+type copilot_code_review_effort =
+  [ `LITE | `BALANCED | `MAX | `ADAPTIVE | `Unknown of string ]
+
+type copilot_code_review_effort_level =
+  [ `LITE | `BALANCED | `MAX | `ADAPTIVE | `Unknown of string ]
+
+type copilot_code_review_request_reason =
+  [ `ACTOR_INELIGIBLE
+  | `REPOSITORY_INELIGIBLE
+  | `APP_NOT_INSTALLED
+  | `NO_QUOTA_REMAINING
+  | `LICENSED_ORGANIZATION_UNAVAILABLE
+  | `REQUEST_CONFLICT
+  | `Unknown of string ]
+
+type copilot_code_review_runner_configured_by =
+  [ `CODE_REVIEW | `CODING_AGENT | `Unknown of string ]
+
+type copilot_code_review_runner_type =
+  [ `STANDARD | `LABELED | `Unknown of string ]
+
+type copilot_code_review_severity =
+  [ `LOW | `MEDIUM | `HIGH | `Unknown of string ]
+
+type copilot_code_review_severity_filter =
+  [ `NO_FILTER | `LOW | `LOW_AND_MEDIUM | `Unknown of string ]
+
+type copilot_code_review_source_kind =
+  [ `CUSTOM_INSTRUCTIONS | `MCP | `SKILL | `Unknown of string ]
+
+type custom_property_value_type =
+  [ `STRING
+  | `MULTI_SELECT
+  | `SINGLE_SELECT
+  | `TRUE_FALSE
+  | `URL
+  | `Unknown of string ]
+
+type default_repository_permission_field =
+  [ `NONE | `READ | `WRITE | `ADMIN | `Unknown of string ]
+
+type dependency_graph_ecosystem =
+  [ `RUBYGEMS
+  | `NPM
+  | `PIP
+  | `MAVEN
+  | `NUGET
+  | `COMPOSER
+  | `GO
+  | `ACTIONS
+  | `RUST
+  | `PUB
+  | `SWIFT
+  | `Unknown of string ]
+
+type deployment_order_field = [ `CREATED_AT | `Unknown of string ]
+
+type deployment_protection_rule_type =
+  [ `REQUIRED_REVIEWERS | `WAIT_TIMER | `BRANCH_POLICY | `Unknown of string ]
+
+type deployment_review_state = [ `APPROVED | `REJECTED | `Unknown of string ]
+
+type deployment_state =
+  [ `ABANDONED
+  | `ACTIVE
+  | `DESTROYED
+  | `ERROR
+  | `FAILURE
+  | `INACTIVE
+  | `PENDING
+  | `SUCCESS
+  | `QUEUED
+  | `IN_PROGRESS
+  | `WAITING
+  | `Unknown of string ]
+
+type deployment_status_state =
+  [ `PENDING
+  | `SUCCESS
+  | `FAILURE
+  | `INACTIVE
+  | `ERROR
+  | `QUEUED
+  | `IN_PROGRESS
+  | `WAITING
+  | `Unknown of string ]
+
+type diff_side = [ `LEFT | `RIGHT | `Unknown of string ]
+
+type discussion_close_reason =
+  [ `RESOLVED | `OUTDATED | `DUPLICATE | `Unknown of string ]
+
+type discussion_order_field = [ `CREATED_AT | `UPDATED_AT | `Unknown of string ]
+
+type discussion_poll_option_order_field =
+  [ `AUTHORED_ORDER | `VOTE_COUNT | `Unknown of string ]
+
+type discussion_state = [ `OPEN | `CLOSED | `Unknown of string ]
+
+type discussion_state_reason =
+  [ `RESOLVED | `OUTDATED | `DUPLICATE | `REOPENED | `Unknown of string ]
+
+type dismiss_reason =
+  [ `FIX_STARTED
+  | `NO_BANDWIDTH
+  | `TOLERABLE_RISK
+  | `INACCURATE
+  | `NOT_USED
+  | `Unknown of string ]
+
+type enterprise_administrator_invitation_order_field =
+  [ `CREATED_AT | `Unknown of string ]
+
+type enterprise_administrator_role =
+  [ `OWNER | `BILLING_MANAGER | `UNAFFILIATED | `Unknown of string ]
+
+type enterprise_allow_private_repository_forking_policy_value =
+  [ `ENTERPRISE_ORGANIZATIONS
+  | `SAME_ORGANIZATION
+  | `SAME_ORGANIZATION_USER_ACCOUNTS
+  | `ENTERPRISE_ORGANIZATIONS_USER_ACCOUNTS
+  | `USER_ACCOUNTS
+  | `EVERYWHERE
+  | `Unknown of string ]
+
+type enterprise_copilot_code_review_policy_state =
+  [ `ENABLED_FOR_ALL_ORGANIZATIONS
+  | `DISABLED_FOR_ALL_ORGANIZATIONS
+  | `CONFIGURED_BY_ORGANIZATION_ADMINS
+  | `Unknown of string ]
+
+type enterprise_default_repository_permission_setting_value =
+  [ `NO_POLICY | `ADMIN | `WRITE | `READ | `NONE | `Unknown of string ]
+
+type enterprise_disallowed_methods_setting_value =
+  [ `INSECURE | `NO_POLICY | `Unknown of string ]
+
+type enterprise_enabled_disabled_setting_value =
+  [ `ENABLED | `DISABLED | `NO_POLICY | `Unknown of string ]
+
+type enterprise_enabled_setting_value =
+  [ `ENABLED | `NO_POLICY | `Unknown of string ]
+
+type enterprise_member_invitation_order_field =
+  [ `CREATED_AT | `Unknown of string ]
+
+type enterprise_member_order_field =
+  [ `LOGIN | `CREATED_AT | `Unknown of string ]
+
+type enterprise_members_can_create_repositories_setting_value =
+  [ `NO_POLICY | `ALL | `PUBLIC | `PRIVATE | `DISABLED | `Unknown of string ]
+
+type enterprise_members_can_make_purchases_setting_value =
+  [ `ENABLED | `DISABLED | `Unknown of string ]
+
+type enterprise_membership_type =
+  [ `ALL | `ADMIN | `BILLING_MANAGER | `ORG_MEMBERSHIP | `Unknown of string ]
+
+type enterprise_order_field = [ `NAME | `Unknown of string ]
+
+type enterprise_server_installation_order_field =
+  [ `HOST_NAME | `CUSTOMER_NAME | `CREATED_AT | `Unknown of string ]
+
+type enterprise_server_user_account_email_order_field =
+  [ `EMAIL | `Unknown of string ]
+
+type enterprise_server_user_account_order_field =
+  [ `LOGIN | `REMOTE_CREATED_AT | `Unknown of string ]
+
+type enterprise_server_user_accounts_upload_order_field =
+  [ `CREATED_AT | `Unknown of string ]
+
+type enterprise_server_user_accounts_upload_sync_state =
+  [ `PENDING | `SUCCESS | `FAILURE | `Unknown of string ]
+
+type enterprise_team_member_order_field =
+  [ `ID | `LOGIN | `CREATED_AT | `Unknown of string ]
+
+type enterprise_team_order_field =
+  [ `ID | `NAME | `CREATED_AT | `Unknown of string ]
+
+type enterprise_team_organization_order_field =
+  [ `ID | `LOGIN | `CREATED_AT | `Unknown of string ]
+
+type enterprise_team_organization_selection_type =
+  [ `DISABLED | `ALL | `SELECTED | `Unknown of string ]
+
+type enterprise_user_account_membership_role =
+  [ `MEMBER | `OWNER | `UNAFFILIATED | `Unknown of string ]
+
+type enterprise_user_deployment = [ `CLOUD | `SERVER | `Unknown of string ]
+type environment_order_field = [ `NAME | `Unknown of string ]
+
+type environment_pinned_filter_field =
+  [ `ALL | `ONLY | `NONE | `Unknown of string ]
+
+type file_viewed_state =
+  [ `DISMISSED | `VIEWED | `UNVIEWED | `Unknown of string ]
+
+type funding_platform =
+  [ `GITHUB
+  | `PATREON
+  | `OPEN_COLLECTIVE
+  | `KO_FI
+  | `TIDELIFT
+  | `COMMUNITY_BRIDGE
+  | `LIBERAPAY
+  | `ISSUEHUNT
+  | `LFX_CROWDFUNDING
+  | `POLAR
+  | `BUY_ME_A_COFFEE
+  | `THANKS_DEV
+  | `CUSTOM
+  | `Unknown of string ]
+
+type gist_order_field =
+  [ `CREATED_AT | `UPDATED_AT | `PUSHED_AT | `Unknown of string ]
+
+type gist_privacy = [ `PUBLIC | `SECRET | `ALL | `Unknown of string ]
+
+type git_signature_state =
+  [ `VALID
+  | `INVALID
+  | `MALFORMED_SIG
+  | `UNKNOWN_KEY
+  | `BAD_EMAIL
+  | `UNVERIFIED_EMAIL
+  | `NO_USER
+  | `UNKNOWN_SIG_TYPE
+  | `UNSIGNED
+  | `GPGVERIFY_UNAVAILABLE
+  | `GPGVERIFY_ERROR
+  | `NOT_SIGNING_KEY
+  | `EXPIRED_KEY
+  | `OCSP_PENDING
+  | `OCSP_ERROR
+  | `BAD_CERT
+  | `OCSP_REVOKED
+  | `Unknown of string ]
+
+type identity_provider_configuration_state =
+  [ `ENFORCED | `CONFIGURED | `UNCONFIGURED | `Unknown of string ]
+
+type ip_allow_list_enabled_setting_value =
+  [ `ENABLED | `DISABLED | `Unknown of string ]
+
+type ip_allow_list_entry_order_field =
+  [ `CREATED_AT | `ALLOW_LIST_VALUE | `Unknown of string ]
+
+type ip_allow_list_for_installed_apps_enabled_setting_value =
+  [ `ENABLED | `DISABLED | `Unknown of string ]
+
+type ip_allow_list_user_level_enforcement_enabled_setting_value =
+  [ `ENABLED | `DISABLED | `Unknown of string ]
+
+type issue_closed_state_reason =
+  [ `COMPLETED | `NOT_PLANNED | `DUPLICATE | `Unknown of string ]
+
+type issue_comment_order_field = [ `UPDATED_AT | `Unknown of string ]
+type issue_creation_policy = [ `ALL | `COLLABORATORS_ONLY | `Unknown of string ]
+
+type issue_dependency_order_field =
+  [ `DEPENDENCY_ADDED_AT | `CREATED_AT | `Unknown of string ]
+
+type issue_event_confidence_level =
+  [ `LOW | `MEDIUM | `HIGH | `Unknown of string ]
+
+type issue_field_data_type =
+  [ `TEXT
+  | `SINGLE_SELECT
+  | `DATE
+  | `NUMBER
+  | `MULTI_SELECT
+  | `Unknown of string ]
+
+type issue_field_order_field = [ `CREATED_AT | `NAME | `Unknown of string ]
+
+type issue_field_single_select_option_color =
+  [ `GRAY
+  | `BLUE
+  | `GREEN
+  | `YELLOW
+  | `ORANGE
+  | `RED
+  | `PINK
+  | `PURPLE
+  | `Unknown of string ]
+
+type issue_field_update_operation =
+  [ `SET | `ADD | `REMOVE | `CLEAR | `Unknown of string ]
+
+type issue_field_visibility =
+  [ `ORG_ONLY | `RESTRICTED | `ALL | `Unknown of string ]
+
+type issue_order_field =
+  [ `CREATED_AT | `UPDATED_AT | `COMMENTS | `Unknown of string ]
+
+type issue_relates_to_order_field =
+  [ `RELATES_TO_ADDED_AT | `CREATED_AT | `Unknown of string ]
+
+type issue_search_type = [ `LEXICAL | `SEMANTIC | `HYBRID | `Unknown of string ]
+type issue_state = [ `OPEN | `CLOSED | `Unknown of string ]
+
+type issue_state_reason =
+  [ `REOPENED | `NOT_PLANNED | `COMPLETED | `DUPLICATE | `Unknown of string ]
+
+type issue_timeline_items_item_type =
+  [ `ISSUE_COMMENT
+  | `CROSS_REFERENCED_EVENT
+  | `ADDED_TO_PROJECT_EVENT
+  | `ADDED_TO_PROJECT_V2_EVENT
+  | `ASSIGNED_EVENT
+  | `CLOSED_EVENT
+  | `COMMENT_DELETED_EVENT
+  | `CONNECTED_EVENT
+  | `CONVERTED_FROM_DRAFT_EVENT
+  | `CONVERTED_NOTE_TO_ISSUE_EVENT
+  | `CONVERTED_TO_DISCUSSION_EVENT
+  | `DEMILESTONED_EVENT
+  | `DISCONNECTED_EVENT
+  | `LABELED_EVENT
+  | `LOCKED_EVENT
+  | `MARKED_AS_DUPLICATE_EVENT
+  | `MENTIONED_EVENT
+  | `MILESTONED_EVENT
+  | `MOVED_COLUMNS_IN_PROJECT_EVENT
+  | `PINNED_EVENT
+  | `PROJECT_V2_ITEM_STATUS_CHANGED_EVENT
+  | `REFERENCED_EVENT
+  | `REMOVED_FROM_PROJECT_EVENT
+  | `REMOVED_FROM_PROJECT_V2_EVENT
+  | `RENAMED_TITLE_EVENT
+  | `REOPENED_EVENT
+  | `SUBSCRIBED_EVENT
+  | `TRANSFERRED_EVENT
+  | `UNASSIGNED_EVENT
+  | `UNLABELED_EVENT
+  | `UNLOCKED_EVENT
+  | `USER_BLOCKED_EVENT
+  | `UNMARKED_AS_DUPLICATE_EVENT
+  | `UNPINNED_EVENT
+  | `UNSUBSCRIBED_EVENT
+  | `ISSUE_COMMENT_PINNED_EVENT
+  | `ISSUE_COMMENT_UNPINNED_EVENT
+  | `ISSUE_TYPE_ADDED_EVENT
+  | `ISSUE_TYPE_REMOVED_EVENT
+  | `ISSUE_TYPE_CHANGED_EVENT
+  | `ISSUE_FIELD_ADDED_EVENT
+  | `ISSUE_FIELD_REMOVED_EVENT
+  | `ISSUE_FIELD_CHANGED_EVENT
+  | `SUB_ISSUE_ADDED_EVENT
+  | `SUB_ISSUE_REMOVED_EVENT
+  | `PARENT_ISSUE_ADDED_EVENT
+  | `PARENT_ISSUE_REMOVED_EVENT
+  | `BLOCKED_BY_ADDED_EVENT
+  | `BLOCKING_ADDED_EVENT
+  | `BLOCKED_BY_REMOVED_EVENT
+  | `BLOCKING_REMOVED_EVENT
+  | `Unknown of string ]
+
+type issue_type_color =
+  [ `GRAY
+  | `BLUE
+  | `GREEN
+  | `YELLOW
+  | `ORANGE
+  | `RED
+  | `PINK
+  | `PURPLE
+  | `Unknown of string ]
+
+type issue_type_order_field = [ `CREATED_AT | `NAME | `Unknown of string ]
+
+type label_order_field =
+  [ `NAME | `CREATED_AT | `ISSUE_COUNT | `Unknown of string ]
+
+type language_order_field = [ `SIZE | `Unknown of string ]
+
+type lexical_fallback_reason =
+  [ `QUOTED_TEXT
+  | `NO_TEXT_TERMS
+  | `SERVER_ERROR
+  | `ONLY_NON_SEMANTIC_FIELDS_REQUESTED
+  | `OR_BOOLEAN_NOT_SUPPORTED
+  | `NON_ISSUE_TARGET
+  | `NO_ACCESSIBLE_REPOS
+  | `Unknown of string ]
+
+type lock_reason =
+  [ `OFF_TOPIC | `TOO_HEATED | `RESOLVED | `SPAM | `Unknown of string ]
+
+type mannequin_order_field = [ `LOGIN | `CREATED_AT | `Unknown of string ]
+
+type merge_commit_message =
+  [ `PR_TITLE | `PR_BODY | `BLANK | `Unknown of string ]
+
+type merge_commit_title = [ `PR_TITLE | `MERGE_MESSAGE | `Unknown of string ]
+
+type merge_queue_entry_state =
+  [ `QUEUED
+  | `AWAITING_CHECKS
+  | `MERGEABLE
+  | `UNMERGEABLE
+  | `LOCKED
+  | `Unknown of string ]
+
+type merge_queue_grouping_strategy =
+  [ `ALLGREEN | `HEADGREEN | `Unknown of string ]
+
+type merge_queue_merge_method =
+  [ `MERGE | `SQUASH | `REBASE | `Unknown of string ]
+
+type merge_queue_merging_strategy =
+  [ `ALLGREEN | `HEADGREEN | `Unknown of string ]
+
+type merge_state_status =
+  [ `DIRTY
+  | `UNKNOWN
+  | `BLOCKED
+  | `BEHIND
+  | `DRAFT
+  | `UNSTABLE
+  | `HAS_HOOKS
+  | `CLEAN
+  | `Unknown of string ]
+
+type mergeable_state =
+  [ `MERGEABLE | `CONFLICTING | `UNKNOWN | `Unknown of string ]
+
+type migration_source_type =
+  [ `AZURE_DEVOPS
+  | `BITBUCKET_SERVER
+  | `GITHUB_ARCHIVE
+  | `GITLAB
+  | `Unknown of string ]
+
+type migration_state =
+  [ `NOT_STARTED
+  | `QUEUED
+  | `IN_PROGRESS
+  | `SUCCEEDED
+  | `FAILED
+  | `PENDING_VALIDATION
+  | `FAILED_VALIDATION
+  | `Unknown of string ]
+
+type milestone_order_field =
+  [ `DUE_DATE | `CREATED_AT | `UPDATED_AT | `NUMBER | `Unknown of string ]
+
+type milestone_state = [ `OPEN | `CLOSED | `Unknown of string ]
+
+type notification_restriction_setting_value =
+  [ `ENABLED | `DISABLED | `Unknown of string ]
+
+type oidc_provider_type = [ `AAD | `Unknown of string ]
+
+type oauth_application_create_audit_entry_state =
+  [ `ACTIVE | `SUSPENDED | `PENDING_DELETION | `Unknown of string ]
+
+type operation_type =
+  [ `ACCESS
+  | `AUTHENTICATION
+  | `CREATE
+  | `MODIFY
+  | `REMOVE
+  | `RESTORE
+  | `TRANSFER
+  | `Unknown of string ]
+
+type order_direction = [ `ASC | `DESC | `Unknown of string ]
+
+type org_add_member_audit_entry_permission =
+  [ `READ | `ADMIN | `Unknown of string ]
+
+type org_create_audit_entry_billing_plan =
+  [ `FREE
+  | `BUSINESS
+  | `BUSINESS_PLUS
+  | `UNLIMITED
+  | `TIERED_PER_SEAT
+  | `Unknown of string ]
+
+type org_enterprise_owner_order_field = [ `LOGIN | `Unknown of string ]
+
+type org_remove_billing_manager_audit_entry_reason =
+  [ `TWO_FACTOR_REQUIREMENT_NON_COMPLIANCE
+  | `SAML_EXTERNAL_IDENTITY_MISSING
+  | `SAML_SSO_ENFORCEMENT_REQUIRES_EXTERNAL_IDENTITY
+  | `Unknown of string ]
+
+type org_remove_member_audit_entry_membership_type =
+  [ `SUSPENDED
+  | `DIRECT_MEMBER
+  | `ADMIN
+  | `BILLING_MANAGER
+  | `UNAFFILIATED
+  | `OUTSIDE_COLLABORATOR
+  | `Unknown of string ]
+
+type org_remove_member_audit_entry_reason =
+  [ `TWO_FACTOR_REQUIREMENT_NON_COMPLIANCE
+  | `SAML_EXTERNAL_IDENTITY_MISSING
+  | `SAML_SSO_ENFORCEMENT_REQUIRES_EXTERNAL_IDENTITY
+  | `USER_ACCOUNT_DELETED
+  | `TWO_FACTOR_ACCOUNT_RECOVERY
+  | `Unknown of string ]
+
+type org_remove_outside_collaborator_audit_entry_membership_type =
+  [ `OUTSIDE_COLLABORATOR
+  | `UNAFFILIATED
+  | `BILLING_MANAGER
+  | `Unknown of string ]
+
+type org_remove_outside_collaborator_audit_entry_reason =
+  [ `TWO_FACTOR_REQUIREMENT_NON_COMPLIANCE
+  | `SAML_EXTERNAL_IDENTITY_MISSING
+  | `Unknown of string ]
+
+type org_update_default_repository_permission_audit_entry_permission =
+  [ `READ | `WRITE | `ADMIN | `NONE | `Unknown of string ]
+
+type org_update_member_audit_entry_permission =
+  [ `READ | `ADMIN | `Unknown of string ]
+
+type org_update_member_repository_creation_permission_audit_entry_visibility =
+  [ `ALL
+  | `PUBLIC
+  | `NONE
+  | `PRIVATE
+  | `INTERNAL
+  | `PUBLIC_INTERNAL
+  | `PRIVATE_INTERNAL
+  | `PUBLIC_PRIVATE
+  | `Unknown of string ]
+
+type organization_copilot_code_review_effort_setting =
+  [ `INHERIT | `LITE | `BALANCED | `MAX | `ADAPTIVE | `Unknown of string ]
+
+type organization_copilot_code_review_policy_conflict =
+  [ `POLICY_MANAGED_BY_ENTERPRISE | `Unknown of string ]
+
+type organization_copilot_code_review_policy_manager =
+  [ `ENTERPRISE | `ORGANIZATION | `Unknown of string ]
+
+type organization_copilot_code_review_policy_state =
+  [ `ENABLED | `DISABLED | `Unknown of string ]
+
+type organization_copilot_code_review_settings_conflict =
+  [ `SETTING_NOT_EDITABLE | `Unknown of string ]
+
+type organization_invitation_role =
+  [ `DIRECT_MEMBER
+  | `ADMIN
+  | `BILLING_MANAGER
+  | `REINSTATE
+  | `Unknown of string ]
+
+type organization_invitation_source =
+  [ `UNKNOWN
+  | `MEMBER
+  | `SCIM
+  | `ENTERPRISE_ORGANIZATION_CREATION
+  | `Unknown of string ]
+
+type organization_invitation_type = [ `USER | `EMAIL | `Unknown of string ]
+type organization_member_role = [ `MEMBER | `ADMIN | `Unknown of string ]
+
+type organization_members_can_create_repositories_setting_value =
+  [ `ALL | `PRIVATE | `INTERNAL | `DISABLED | `Unknown of string ]
+
+type organization_migration_state =
+  [ `NOT_STARTED
+  | `QUEUED
+  | `IN_PROGRESS
+  | `PRE_REPO_MIGRATION
+  | `REPO_MIGRATION
+  | `POST_REPO_MIGRATION
+  | `SUCCEEDED
+  | `FAILED
+  | `PENDING_VALIDATION
+  | `FAILED_VALIDATION
+  | `Unknown of string ]
+
+type organization_order_field = [ `CREATED_AT | `LOGIN | `Unknown of string ]
+type package_file_order_field = [ `CREATED_AT | `Unknown of string ]
+type package_order_field = [ `CREATED_AT | `Unknown of string ]
+
+type package_type =
+  [ `NPM
+  | `RUBYGEMS
+  | `MAVEN
+  | `DOCKER
+  | `DEBIAN
+  | `NUGET
+  | `PYPI
+  | `Unknown of string ]
+
+type package_version_order_field = [ `CREATED_AT | `Unknown of string ]
+
+type patch_status =
+  [ `ADDED
+  | `DELETED
+  | `RENAMED
+  | `COPIED
+  | `MODIFIED
+  | `CHANGED
+  | `Unknown of string ]
+
+type pending_issue_suggestion_kind =
+  [ `TYPE | `LABEL | `FIELD | `ASSIGNEE | `CLOSE | `Unknown of string ]
+
+type pinnable_item_type =
+  [ `REPOSITORY
+  | `GIST
+  | `ISSUE
+  | `PROJECT
+  | `PULL_REQUEST
+  | `USER
+  | `ORGANIZATION
+  | `TEAM
+  | `Unknown of string ]
+
+type pinned_discussion_gradient =
+  [ `RED_ORANGE
+  | `BLUE_MINT
+  | `BLUE_PURPLE
+  | `PINK_BLUE
+  | `PURPLE_CORAL
+  | `Unknown of string ]
+
+type pinned_discussion_pattern =
+  [ `DOT_FILL
+  | `PLUS
+  | `ZAP
+  | `CHEVRON_UP
+  | `DOT
+  | `HEART_FILL
+  | `Unknown of string ]
+
+type pinned_environment_order_field = [ `POSITION | `Unknown of string ]
+type pinned_issue_field_order_field = [ `POSITION | `Unknown of string ]
+
+type project_card_archived_state =
+  [ `ARCHIVED | `NOT_ARCHIVED | `Unknown of string ]
+
+type project_card_state =
+  [ `CONTENT_ONLY | `NOTE_ONLY | `REDACTED | `Unknown of string ]
+
+type project_column_purpose =
+  [ `TODO | `IN_PROGRESS | `DONE | `Unknown of string ]
+
+type project_order_field =
+  [ `CREATED_AT | `UPDATED_AT | `NAME | `Unknown of string ]
+
+type project_state = [ `OPEN | `CLOSED | `Unknown of string ]
+
+type project_template =
+  [ `BASIC_KANBAN
+  | `AUTOMATED_KANBAN_V2
+  | `AUTOMATED_REVIEWS_KANBAN
+  | `BUG_TRIAGE
+  | `Unknown of string ]
+
+type project_v2_custom_field_type =
+  [ `TEXT
+  | `SINGLE_SELECT
+  | `MULTI_SELECT
+  | `NUMBER
+  | `DATE
+  | `ITERATION
+  | `Unknown of string ]
+
+type project_v2_field_order_field =
+  [ `POSITION | `CREATED_AT | `NAME | `Unknown of string ]
+
+type project_v2_field_type =
+  [ `ASSIGNEES
+  | `LINKED_PULL_REQUESTS
+  | `REVIEWERS
+  | `LABELS
+  | `MILESTONE
+  | `REPOSITORY
+  | `TITLE
+  | `TEXT
+  | `SINGLE_SELECT
+  | `MULTI_SELECT
+  | `NUMBER
+  | `DATE
+  | `ITERATION
+  | `TRACKS
+  | `TRACKED_BY
+  | `ISSUE_TYPE
+  | `PARENT_ISSUE
+  | `SUB_ISSUES_PROGRESS
+  | `CREATED
+  | `UPDATED
+  | `CLOSED
+  | `Unknown of string ]
+
+type project_v2_item_archived_state =
+  [ `ARCHIVED | `NOT_ARCHIVED | `Unknown of string ]
+
+type project_v2_item_field_value_order_field = [ `POSITION | `Unknown of string ]
+type project_v2_item_order_field = [ `POSITION | `Unknown of string ]
+
+type project_v2_item_type =
+  [ `ISSUE | `PULL_REQUEST | `DRAFT_ISSUE | `REDACTED | `Unknown of string ]
+
+type project_v2_order_field =
+  [ `TITLE | `NUMBER | `UPDATED_AT | `CREATED_AT | `Unknown of string ]
+
+type project_v2_permission_level =
+  [ `READ | `WRITE | `ADMIN | `Unknown of string ]
+
+type project_v2_roles =
+  [ `NONE | `READER | `WRITER | `ADMIN | `Unknown of string ]
+
+type project_v2_single_select_field_option_color =
+  [ `GRAY
+  | `BLUE
+  | `GREEN
+  | `YELLOW
+  | `ORANGE
+  | `RED
+  | `PINK
+  | `PURPLE
+  | `Unknown of string ]
+
+type project_v2_state = [ `OPEN | `CLOSED | `Unknown of string ]
+type project_v2_status_update_order_field = [ `CREATED_AT | `Unknown of string ]
+
+type project_v2_status_update_status =
+  [ `INACTIVE
+  | `ON_TRACK
+  | `AT_RISK
+  | `OFF_TRACK
+  | `COMPLETE
+  | `Unknown of string ]
+
+type project_v2_view_layout =
+  [ `BOARD_LAYOUT | `TABLE_LAYOUT | `ROADMAP_LAYOUT | `Unknown of string ]
+
+type project_v2_view_order_field =
+  [ `POSITION | `CREATED_AT | `NAME | `Unknown of string ]
+
+type project_v2_workflows_order_field =
+  [ `NAME | `NUMBER | `UPDATED_AT | `CREATED_AT | `Unknown of string ]
+
+type pull_request_allowed_merge_methods =
+  [ `MERGE | `SQUASH | `REBASE | `Unknown of string ]
+
+type pull_request_branch_update_method =
+  [ `MERGE | `REBASE | `Unknown of string ]
+
+type pull_request_creation_policy =
+  [ `ALL | `COLLABORATORS_ONLY | `Unknown of string ]
+
+type pull_request_merge_method =
+  [ `MERGE | `SQUASH | `REBASE | `Unknown of string ]
+
+type pull_request_order_field =
+  [ `CREATED_AT | `UPDATED_AT | `Unknown of string ]
+
+type pull_request_review_comment_state =
+  [ `PENDING | `SUBMITTED | `Unknown of string ]
+
+type pull_request_review_decision =
+  [ `CHANGES_REQUESTED | `APPROVED | `REVIEW_REQUIRED | `Unknown of string ]
+
+type pull_request_review_event =
+  [ `COMMENT | `APPROVE | `REQUEST_CHANGES | `DISMISS | `Unknown of string ]
+
+type pull_request_review_state =
+  [ `PENDING
+  | `COMMENTED
+  | `APPROVED
+  | `CHANGES_REQUESTED
+  | `DISMISSED
+  | `Unknown of string ]
+
+type pull_request_review_thread_resolution_reason =
+  [ `ADDRESSED | `WONT_FIX | `INVALID | `Unknown of string ]
+
+type pull_request_review_thread_subject_type =
+  [ `LINE | `FILE | `Unknown of string ]
+
+type pull_request_state = [ `OPEN | `CLOSED | `MERGED | `Unknown of string ]
+
+type pull_request_timeline_items_item_type =
+  [ `PULL_REQUEST_COMMIT
+  | `PULL_REQUEST_COMMIT_COMMENT_THREAD
+  | `PULL_REQUEST_REVIEW
+  | `PULL_REQUEST_REVIEW_THREAD
+  | `PULL_REQUEST_REVISION_MARKER
+  | `ADDED_TO_MERGE_QUEUE_EVENT
+  | `ADDED_TO_STACK_EVENT
+  | `ARCHIVED_EVENT
+  | `AUTOMATIC_BASE_CHANGE_FAILED_EVENT
+  | `AUTOMATIC_BASE_CHANGE_SUCCEEDED_EVENT
+  | `AUTO_MERGE_DISABLED_EVENT
+  | `AUTO_MERGE_ENABLED_EVENT
+  | `AUTO_REBASE_ENABLED_EVENT
+  | `AUTO_SQUASH_ENABLED_EVENT
+  | `BASE_REF_CHANGED_EVENT
+  | `BASE_REF_FORCE_PUSHED_EVENT
+  | `BASE_REF_DELETED_EVENT
+  | `CONVERT_TO_DRAFT_EVENT
+  | `DEPLOYED_EVENT
+  | `DEPLOYMENT_ENVIRONMENT_CHANGED_EVENT
+  | `HEAD_REF_DELETED_EVENT
+  | `HEAD_REF_FORCE_PUSHED_EVENT
+  | `HEAD_REF_RESTORED_EVENT
+  | `MERGED_EVENT
+  | `READY_FOR_REVIEW_EVENT
+  | `REMOVED_FROM_MERGE_QUEUE_EVENT
+  | `REMOVED_FROM_STACK_EVENT
+  | `REVIEW_DISMISSED_EVENT
+  | `REVIEW_REQUESTED_EVENT
+  | `REVIEW_REQUEST_REMOVED_EVENT
+  | `UNARCHIVED_EVENT
+  | `ISSUE_COMMENT
+  | `CROSS_REFERENCED_EVENT
+  | `ADDED_TO_PROJECT_EVENT
+  | `ADDED_TO_PROJECT_V2_EVENT
+  | `ASSIGNED_EVENT
+  | `CLOSED_EVENT
+  | `COMMENT_DELETED_EVENT
+  | `CONNECTED_EVENT
+  | `CONVERTED_FROM_DRAFT_EVENT
+  | `CONVERTED_NOTE_TO_ISSUE_EVENT
+  | `CONVERTED_TO_DISCUSSION_EVENT
+  | `DEMILESTONED_EVENT
+  | `DISCONNECTED_EVENT
+  | `LABELED_EVENT
+  | `LOCKED_EVENT
+  | `MARKED_AS_DUPLICATE_EVENT
+  | `MENTIONED_EVENT
+  | `MILESTONED_EVENT
+  | `MOVED_COLUMNS_IN_PROJECT_EVENT
+  | `PINNED_EVENT
+  | `PROJECT_V2_ITEM_STATUS_CHANGED_EVENT
+  | `REFERENCED_EVENT
+  | `REMOVED_FROM_PROJECT_EVENT
+  | `REMOVED_FROM_PROJECT_V2_EVENT
+  | `RENAMED_TITLE_EVENT
+  | `REOPENED_EVENT
+  | `SUBSCRIBED_EVENT
+  | `TRANSFERRED_EVENT
+  | `UNASSIGNED_EVENT
+  | `UNLABELED_EVENT
+  | `UNLOCKED_EVENT
+  | `USER_BLOCKED_EVENT
+  | `UNMARKED_AS_DUPLICATE_EVENT
+  | `UNPINNED_EVENT
+  | `UNSUBSCRIBED_EVENT
+  | `ISSUE_COMMENT_PINNED_EVENT
+  | `ISSUE_COMMENT_UNPINNED_EVENT
+  | `ISSUE_TYPE_ADDED_EVENT
+  | `ISSUE_TYPE_REMOVED_EVENT
+  | `ISSUE_TYPE_CHANGED_EVENT
+  | `ISSUE_FIELD_ADDED_EVENT
+  | `ISSUE_FIELD_REMOVED_EVENT
+  | `ISSUE_FIELD_CHANGED_EVENT
+  | `SUB_ISSUE_ADDED_EVENT
+  | `SUB_ISSUE_REMOVED_EVENT
+  | `PARENT_ISSUE_ADDED_EVENT
+  | `PARENT_ISSUE_REMOVED_EVENT
+  | `BLOCKED_BY_ADDED_EVENT
+  | `BLOCKING_ADDED_EVENT
+  | `BLOCKED_BY_REMOVED_EVENT
+  | `BLOCKING_REMOVED_EVENT
+  | `Unknown of string ]
+
+type pull_request_update_state = [ `OPEN | `CLOSED | `Unknown of string ]
+
+type reaction_content =
+  [ `THUMBS_UP
+  | `THUMBS_DOWN
+  | `LAUGH
+  | `HOORAY
+  | `CONFUSED
+  | `HEART
+  | `ROCKET
+  | `EYES
+  | `Unknown of string ]
+
+type reaction_order_field = [ `CREATED_AT | `Unknown of string ]
+type ref_order_field = [ `TAG_COMMIT_DATE | `ALPHABETICAL | `Unknown of string ]
+type release_order_field = [ `CREATED_AT | `NAME | `Unknown of string ]
+
+type repo_access_audit_entry_visibility =
+  [ `INTERNAL | `PRIVATE | `PUBLIC | `Unknown of string ]
+
+type repo_add_member_audit_entry_visibility =
+  [ `INTERNAL | `PRIVATE | `PUBLIC | `Unknown of string ]
+
+type repo_archived_audit_entry_visibility =
+  [ `INTERNAL | `PRIVATE | `PUBLIC | `Unknown of string ]
+
+type repo_change_merge_setting_audit_entry_merge_type =
+  [ `MERGE | `REBASE | `SQUASH | `Unknown of string ]
+
+type repo_create_audit_entry_visibility =
+  [ `INTERNAL | `PRIVATE | `PUBLIC | `Unknown of string ]
+
+type repo_destroy_audit_entry_visibility =
+  [ `INTERNAL | `PRIVATE | `PUBLIC | `Unknown of string ]
+
+type repo_remove_member_audit_entry_visibility =
+  [ `INTERNAL | `PRIVATE | `PUBLIC | `Unknown of string ]
+
+type reported_content_classifiers =
+  [ `SPAM
+  | `ABUSE
+  | `OFF_TOPIC
+  | `OUTDATED
+  | `DUPLICATE
+  | `RESOLVED
+  | `LOW_QUALITY
+  | `Unknown of string ]
+
+type repository_affiliation =
+  [ `OWNER | `COLLABORATOR | `ORGANIZATION_MEMBER | `Unknown of string ]
+
+type repository_contribution_type =
+  [ `COMMIT
+  | `ISSUE
+  | `PULL_REQUEST
+  | `REPOSITORY
+  | `PULL_REQUEST_REVIEW
+  | `Unknown of string ]
+
+type repository_copilot_code_review_effort_setting =
+  [ `INHERIT | `LITE | `BALANCED | `MAX | `ADAPTIVE | `Unknown of string ]
+
+type repository_custom_property_values_editable_by =
+  [ `ORG_ACTORS | `ORG_AND_REPO_ACTORS | `Unknown of string ]
+
+type repository_interaction_limit =
+  [ `EXISTING_USERS
+  | `CONTRIBUTORS_ONLY
+  | `COLLABORATORS_ONLY
+  | `NO_LIMIT
+  | `Unknown of string ]
+
+type repository_interaction_limit_expiry =
+  [ `ONE_DAY
+  | `THREE_DAYS
+  | `ONE_WEEK
+  | `ONE_MONTH
+  | `SIX_MONTHS
+  | `Unknown of string ]
+
+type repository_interaction_limit_origin =
+  [ `REPOSITORY | `ORGANIZATION | `USER | `Unknown of string ]
+
+type repository_invitation_order_field = [ `CREATED_AT | `Unknown of string ]
+
+type repository_lock_reason =
+  [ `MOVING
+  | `BILLING
+  | `RENAME
+  | `MIGRATING
+  | `TRADE_RESTRICTION
+  | `TRANSFERRING_OWNERSHIP
+  | `Unknown of string ]
+
+type repository_migration_order_direction = [ `ASC | `DESC | `Unknown of string ]
+type repository_migration_order_field = [ `CREATED_AT | `Unknown of string ]
+
+type repository_order_field =
+  [ `CREATED_AT
+  | `UPDATED_AT
+  | `PUSHED_AT
+  | `NAME
+  | `STARGAZERS
+  | `Unknown of string ]
+
+type repository_permission =
+  [ `ADMIN
+  | `MAINTAIN
+  | `WRITE
+  | `MODERATE
+  | `TRIAGE_PLUS
+  | `TRIAGE
+  | `READ
+  | `Unknown of string ]
+
+type repository_privacy = [ `PUBLIC | `PRIVATE | `Unknown of string ]
+
+type repository_rule_order_field =
+  [ `UPDATED_AT | `CREATED_AT | `TYPE | `Unknown of string ]
+
+type repository_rule_type =
+  [ `CREATION
+  | `UPDATE
+  | `DELETION
+  | `REQUIRED_LINEAR_HISTORY
+  | `MERGE_QUEUE
+  | `REQUIRED_REVIEW_THREAD_RESOLUTION
+  | `REQUIRED_DEPLOYMENTS
+  | `REQUIRED_SIGNATURES
+  | `PULL_REQUEST
+  | `REQUIRED_STATUS_CHECKS
+  | `REQUIRED_WORKFLOW_STATUS_CHECKS
+  | `NON_FAST_FORWARD
+  | `AUTHORIZATION
+  | `TAG
+  | `MERGE_QUEUE_LOCKED_REF
+  | `LOCK_BRANCH
+  | `MAX_REF_UPDATES
+  | `COMMIT_MESSAGE_PATTERN
+  | `COMMIT_AUTHOR_EMAIL_PATTERN
+  | `COMMITTER_EMAIL_PATTERN
+  | `BRANCH_NAME_PATTERN
+  | `TAG_NAME_PATTERN
+  | `WORKFLOWS
+  | `WORKFLOW_UPDATES
+  | `CODE_SCANNING
+  | `CODE_QUALITY
+  | `CODE_COVERAGE
+  | `COPILOT_CODE_REVIEW
+  | `LICENSE_COMPLIANCE_SCANNING
+  | `FILE_PATH_RESTRICTION
+  | `MAX_FILE_PATH_LENGTH
+  | `FILE_EXTENSION_RESTRICTION
+  | `MAX_FILE_SIZE
+  | `SECRET_SCANNING
+  | `UNKNOWN
+  | `Unknown of string ]
+
+type repository_ruleset_bypass_actor_bypass_mode =
+  [ `ALWAYS | `PULL_REQUEST | `EXEMPT | `Unknown of string ]
+
+type repository_ruleset_target =
+  [ `BRANCH | `TAG | `PUSH | `REPOSITORY | `Unknown of string ]
+
+type repository_suggested_actor_filter =
+  [ `CAN_BE_ASSIGNED | `CAN_BE_AUTHOR | `Unknown of string ]
+
+type repository_visibility =
+  [ `PRIVATE | `PUBLIC | `INTERNAL | `Unknown of string ]
+
+type repository_vulnerability_alert_dependency_relationship =
+  [ `UNKNOWN | `DIRECT | `TRANSITIVE | `INCONCLUSIVE | `Unknown of string ]
+
+type repository_vulnerability_alert_dependency_scope =
+  [ `RUNTIME | `DEVELOPMENT | `Unknown of string ]
+
+type repository_vulnerability_alert_state =
+  [ `OPEN | `FIXED | `DISMISSED | `AUTO_DISMISSED | `Unknown of string ]
+
+type requestable_check_status_state =
+  [ `QUEUED
+  | `IN_PROGRESS
+  | `COMPLETED
+  | `WAITING
+  | `PENDING
+  | `Unknown of string ]
+
+type role_in_organization =
+  [ `OWNER | `DIRECT_MEMBER | `UNAFFILIATED | `Unknown of string ]
+
+type rule_enforcement = [ `DISABLED | `ACTIVE | `EVALUATE | `Unknown of string ]
+
+type saml_digest_algorithm =
+  [ `SHA1 | `SHA256 | `SHA384 | `SHA512 | `Unknown of string ]
+
+type saml_signature_algorithm =
+  [ `RSA_SHA1 | `RSA_SHA256 | `RSA_SHA384 | `RSA_SHA512 | `Unknown of string ]
+
+type saved_reply_order_field = [ `UPDATED_AT | `Unknown of string ]
+
+type search_type =
+  [ `ISSUE
+  | `ISSUE_ADVANCED
+  | `ISSUE_SEMANTIC
+  | `ISSUE_HYBRID
+  | `REPOSITORY
+  | `USER
+  | `DISCUSSION
+  | `Unknown of string ]
+
+type security_advisory_classification =
+  [ `GENERAL | `MALWARE | `Unknown of string ]
+
+type security_advisory_ecosystem =
+  [ `COMPOSER
+  | `ERLANG
+  | `ACTIONS
+  | `GO
+  | `MAVEN
+  | `NPM
+  | `NUGET
+  | `PIP
+  | `PUB
+  | `RUBYGEMS
+  | `RUST
+  | `SWIFT
+  | `Unknown of string ]
+
+type security_advisory_identifier_type = [ `CVE | `GHSA | `Unknown of string ]
+
+type security_advisory_order_field =
+  [ `PUBLISHED_AT
+  | `UPDATED_AT
+  | `EPSS_PERCENTAGE
+  | `EPSS_PERCENTILE
+  | `Unknown of string ]
+
+type security_advisory_severity =
+  [ `LOW | `MODERATE | `HIGH | `CRITICAL | `UNKNOWN | `Unknown of string ]
+
+type security_vulnerability_order_field = [ `UPDATED_AT | `Unknown of string ]
+
+type social_account_provider =
+  [ `GENERIC
+  | `FACEBOOK
+  | `HOMETOWN
+  | `INSTAGRAM
+  | `LINKEDIN
+  | `MASTODON
+  | `REDDIT
+  | `THREADS
+  | `TWITCH
+  | `TWITTER
+  | `YOUTUBE
+  | `BLUESKY
+  | `NPM
+  | `Unknown of string ]
+
+type sponsor_and_lifetime_value_order_field =
+  [ `SPONSOR_LOGIN | `SPONSOR_RELEVANCE | `LIFETIME_VALUE | `Unknown of string ]
+
+type sponsor_order_field = [ `LOGIN | `RELEVANCE | `Unknown of string ]
+type sponsorable_order_field = [ `LOGIN | `Unknown of string ]
+
+type sponsors_activity_action =
+  [ `NEW_SPONSORSHIP
+  | `CANCELLED_SPONSORSHIP
+  | `TIER_CHANGE
+  | `REFUND
+  | `PENDING_CHANGE
+  | `SPONSOR_MATCH_DISABLED
+  | `Unknown of string ]
+
+type sponsors_activity_order_field = [ `TIMESTAMP | `Unknown of string ]
+
+type sponsors_activity_period =
+  [ `DAY | `WEEK | `MONTH | `ALL | `Unknown of string ]
+
+type sponsors_country_or_region_code =
+  [ `AF
+  | `AX
+  | `AL
+  | `DZ
+  | `AS
+  | `AD
+  | `AO
+  | `AI
+  | `AQ
+  | `AG
+  | `AR
+  | `AM
+  | `AW
+  | `AU
+  | `AT
+  | `AZ
+  | `BS
+  | `BH
+  | `BD
+  | `BB
+  | `BY
+  | `BE
+  | `BZ
+  | `BJ
+  | `BM
+  | `BT
+  | `BO
+  | `BQ
+  | `BA
+  | `BW
+  | `BV
+  | `BR
+  | `IO
+  | `BN
+  | `BG
+  | `BF
+  | `BI
+  | `KH
+  | `CM
+  | `CA
+  | `CV
+  | `KY
+  | `CF
+  | `TD
+  | `CL
+  | `CN
+  | `CX
+  | `CC
+  | `CO
+  | `KM
+  | `CG
+  | `CD
+  | `CK
+  | `CR
+  | `CI
+  | `HR
+  | `CW
+  | `CY
+  | `CZ
+  | `DK
+  | `DJ
+  | `DM
+  | `DO
+  | `EC
+  | `EG
+  | `SV
+  | `GQ
+  | `ER
+  | `EE
+  | `ET
+  | `FK
+  | `FO
+  | `FJ
+  | `FI
+  | `FR
+  | `GF
+  | `PF
+  | `TF
+  | `GA
+  | `GM
+  | `GE
+  | `DE
+  | `GH
+  | `GI
+  | `GR
+  | `GL
+  | `GD
+  | `GP
+  | `GU
+  | `GT
+  | `GG
+  | `GN
+  | `GW
+  | `GY
+  | `HT
+  | `HM
+  | `HN
+  | `HK
+  | `HU
+  | `IS
+  | `IN
+  | `ID
+  | `IR
+  | `IQ
+  | `IE
+  | `IM
+  | `IL
+  | `IT
+  | `JM
+  | `JP
+  | `JE
+  | `JO
+  | `KZ
+  | `KE
+  | `KI
+  | `KR
+  | `KW
+  | `KG
+  | `LA
+  | `LV
+  | `LB
+  | `LS
+  | `LR
+  | `LY
+  | `LI
+  | `LT
+  | `LU
+  | `MO
+  | `MK
+  | `MG
+  | `MW
+  | `MY
+  | `MV
+  | `ML
+  | `MT
+  | `MH
+  | `MQ
+  | `MR
+  | `MU
+  | `YT
+  | `MX
+  | `FM
+  | `MD
+  | `MC
+  | `MN
+  | `ME
+  | `MS
+  | `MA
+  | `MZ
+  | `MM
+  | `NA
+  | `NR
+  | `NP
+  | `NL
+  | `NC
+  | `NZ
+  | `NI
+  | `NE
+  | `NG
+  | `NU
+  | `NF
+  | `MP
+  | `NO
+  | `OM
+  | `PK
+  | `PW
+  | `PS
+  | `PA
+  | `PG
+  | `PY
+  | `PE
+  | `PH
+  | `PN
+  | `PL
+  | `PT
+  | `PR
+  | `QA
+  | `RE
+  | `RO
+  | `RU
+  | `RW
+  | `BL
+  | `SH
+  | `KN
+  | `LC
+  | `MF
+  | `PM
+  | `VC
+  | `WS
+  | `SM
+  | `ST
+  | `SA
+  | `SN
+  | `RS
+  | `SC
+  | `SL
+  | `SG
+  | `SX
+  | `SK
+  | `SI
+  | `SB
+  | `SO
+  | `ZA
+  | `GS
+  | `SS
+  | `ES
+  | `LK
+  | `SD
+  | `SR
+  | `SJ
+  | `SZ
+  | `SE
+  | `CH
+  | `SY
+  | `TW
+  | `TJ
+  | `TZ
+  | `TH
+  | `TL
+  | `TG
+  | `TK
+  | `TO
+  | `TT
+  | `TN
+  | `TR
+  | `TM
+  | `TC
+  | `TV
+  | `UG
+  | `UA
+  | `AE
+  | `GB
+  | `UM
+  | `US
+  | `UY
+  | `UZ
+  | `VU
+  | `VA
+  | `VE
+  | `VN
+  | `VG
+  | `VI
+  | `WF
+  | `EH
+  | `YE
+  | `ZM
+  | `ZW
+  | `Unknown of string ]
+
+type sponsors_goal_kind =
+  [ `TOTAL_SPONSORS_COUNT | `MONTHLY_SPONSORSHIP_AMOUNT | `Unknown of string ]
+
+type sponsors_listing_featured_item_featureable_type =
+  [ `REPOSITORY | `USER | `Unknown of string ]
+
+type sponsors_tier_order_field =
+  [ `CREATED_AT | `MONTHLY_PRICE_IN_CENTS | `Unknown of string ]
+
+type sponsorship_newsletter_order_field = [ `CREATED_AT | `Unknown of string ]
+type sponsorship_order_field = [ `CREATED_AT | `Unknown of string ]
+type sponsorship_payment_source = [ `GITHUB | `PATREON | `Unknown of string ]
+type sponsorship_privacy = [ `PUBLIC | `PRIVATE | `Unknown of string ]
+
+type squash_merge_commit_message =
+  [ `PR_BODY | `COMMIT_MESSAGES | `BLANK | `Unknown of string ]
+
+type squash_merge_commit_title =
+  [ `PR_TITLE | `COMMIT_OR_PR_TITLE | `Unknown of string ]
+
+type star_order_field = [ `STARRED_AT | `Unknown of string ]
+
+type status_state =
+  [ `EXPECTED | `ERROR | `FAILURE | `PENDING | `SUCCESS | `Unknown of string ]
+
+type subscription_state =
+  [ `UNSUBSCRIBED | `SUBSCRIBED | `IGNORED | `Unknown of string ]
+
+type team_member_order_field = [ `LOGIN | `CREATED_AT | `Unknown of string ]
+type team_member_role = [ `MAINTAINER | `MEMBER | `Unknown of string ]
+
+type team_membership_type =
+  [ `IMMEDIATE | `CHILD_TEAM | `ALL | `Unknown of string ]
+
+type team_notification_setting =
+  [ `NOTIFICATIONS_ENABLED | `NOTIFICATIONS_DISABLED | `Unknown of string ]
+
+type team_order_field = [ `NAME | `Unknown of string ]
+type team_privacy = [ `SECRET | `VISIBLE | `Unknown of string ]
+
+type team_repository_order_field =
+  [ `CREATED_AT
+  | `UPDATED_AT
+  | `PUSHED_AT
+  | `NAME
+  | `PERMISSION
+  | `STARGAZERS
+  | `Unknown of string ]
+
+type team_review_assignment_algorithm =
+  [ `ROUND_ROBIN | `LOAD_BALANCE | `Unknown of string ]
+
+type team_role = [ `ADMIN | `MEMBER | `Unknown of string ]
+
+type thread_subscription_form_action =
+  [ `NONE | `SUBSCRIBE | `UNSUBSCRIBE | `Unknown of string ]
+
+type thread_subscription_state =
+  [ `UNAVAILABLE
+  | `DISABLED
+  | `IGNORING_LIST
+  | `SUBSCRIBED_TO_THREAD_EVENTS
+  | `IGNORING_THREAD
+  | `SUBSCRIBED_TO_LIST
+  | `SUBSCRIBED_TO_THREAD_TYPE
+  | `SUBSCRIBED_TO_THREAD
+  | `NONE
+  | `Unknown of string ]
+
+type topic_suggestion_decline_reason =
+  [ `NOT_RELEVANT
+  | `TOO_SPECIFIC
+  | `PERSONAL_PREFERENCE
+  | `TOO_GENERAL
+  | `Unknown of string ]
+
+type tracked_issue_states = [ `OPEN | `CLOSED | `Unknown of string ]
+
+type two_factor_credential_security_type =
+  [ `SECURE | `INSECURE | `DISABLED | `Unknown of string ]
+
+type user_block_duration =
+  [ `ONE_DAY
+  | `THREE_DAYS
+  | `ONE_WEEK
+  | `ONE_MONTH
+  | `PERMANENT
+  | `Unknown of string ]
+
+type user_status_order_field = [ `UPDATED_AT | `Unknown of string ]
+type user_view_type = [ `PUBLIC | `PRIVATE | `Unknown of string ]
+
+type verifiable_domain_order_field =
+  [ `DOMAIN | `CREATED_AT | `Unknown of string ]
+
+type workflow_run_order_field = [ `CREATED_AT | `Unknown of string ]
+
+type workflow_state =
+  [ `ACTIVE
+  | `DELETED
+  | `DISABLED_FORK
+  | `DISABLED_INACTIVITY
+  | `DISABLED_MANUALLY
+  | `Unknown of string ]
+
+(* Custom scalars. *)
+
+type base64_string = Base64_string of string [@@unboxed]
+type git_object_id = Git_object_id of string [@@unboxed]
+type git_refname = Git_refname of string [@@unboxed]
+type git_ssh_remote = Git_ssh_remote of string [@@unboxed]
+type html = Html of string [@@unboxed]
+type uri = Uri of string [@@unboxed]
+type x509_certificate = X509_certificate of string [@@unboxed]
+
+(* Input objects. *)
+
+type abort_queued_migrations_input =
+  [ `AbortQueuedMigrationsInput ] Graphql_select.Input.t
+
+type abort_repository_migration_input =
+  [ `AbortRepositoryMigrationInput ] Graphql_select.Input.t
+
+type accept_enterprise_administrator_invitation_input =
+  [ `AcceptEnterpriseAdministratorInvitationInput ] Graphql_select.Input.t
+
+type accept_enterprise_member_invitation_input =
+  [ `AcceptEnterpriseMemberInvitationInput ] Graphql_select.Input.t
+
+type accept_topic_suggestion_input =
+  [ `AcceptTopicSuggestionInput ] Graphql_select.Input.t
+
+type access_user_namespace_repository_input =
+  [ `AccessUserNamespaceRepositoryInput ] Graphql_select.Input.t
+
+type add_assignees_to_assignable_input =
+  [ `AddAssigneesToAssignableInput ] Graphql_select.Input.t
+
+type add_blocked_by_input = [ `AddBlockedByInput ] Graphql_select.Input.t
+
+type add_close_issue_references_input =
+  [ `AddCloseIssueReferencesInput ] Graphql_select.Input.t
+
+type add_comment_input = [ `AddCommentInput ] Graphql_select.Input.t
+
+type add_discussion_comment_input =
+  [ `AddDiscussionCommentInput ] Graphql_select.Input.t
+
+type add_discussion_poll_vote_input =
+  [ `AddDiscussionPollVoteInput ] Graphql_select.Input.t
+
+type add_enterprise_organization_member_input =
+  [ `AddEnterpriseOrganizationMemberInput ] Graphql_select.Input.t
+
+type add_enterprise_support_entitlement_input =
+  [ `AddEnterpriseSupportEntitlementInput ] Graphql_select.Input.t
+
+type add_labels_to_labelable_input =
+  [ `AddLabelsToLabelableInput ] Graphql_select.Input.t
+
+type add_project_card_input = [ `AddProjectCardInput ] Graphql_select.Input.t
+
+type add_project_column_input =
+  [ `AddProjectColumnInput ] Graphql_select.Input.t
+
+type add_project_v2_draft_issue_input =
+  [ `AddProjectV2DraftIssueInput ] Graphql_select.Input.t
+
+type add_project_v2_item_by_id_input =
+  [ `AddProjectV2ItemByIdInput ] Graphql_select.Input.t
+
+type add_pull_request_creation_cap_bypass_users_input =
+  [ `AddPullRequestCreationCapBypassUsersInput ] Graphql_select.Input.t
+
+type add_pull_request_review_comment_input =
+  [ `AddPullRequestReviewCommentInput ] Graphql_select.Input.t
+
+type add_pull_request_review_input =
+  [ `AddPullRequestReviewInput ] Graphql_select.Input.t
+
+type add_pull_request_review_thread_input =
+  [ `AddPullRequestReviewThreadInput ] Graphql_select.Input.t
+
+type add_pull_request_review_thread_reply_input =
+  [ `AddPullRequestReviewThreadReplyInput ] Graphql_select.Input.t
+
+type add_reaction_input = [ `AddReactionInput ] Graphql_select.Input.t
+type add_relates_to_input = [ `AddRelatesToInput ] Graphql_select.Input.t
+type add_star_input = [ `AddStarInput ] Graphql_select.Input.t
+type add_sub_issue_input = [ `AddSubIssueInput ] Graphql_select.Input.t
+type add_upvote_input = [ `AddUpvoteInput ] Graphql_select.Input.t
+
+type add_verifiable_domain_input =
+  [ `AddVerifiableDomainInput ] Graphql_select.Input.t
+
+type agent_assignment_input = [ `AgentAssignmentInput ] Graphql_select.Input.t
+
+type apply_pending_issue_suggestions_input =
+  [ `ApplyPendingIssueSuggestionsInput ] Graphql_select.Input.t
+
+type approve_deployments_input =
+  [ `ApproveDeploymentsInput ] Graphql_select.Input.t
+
+type approve_verifiable_domain_input =
+  [ `ApproveVerifiableDomainInput ] Graphql_select.Input.t
+
+type archive_project_v2_item_input =
+  [ `ArchiveProjectV2ItemInput ] Graphql_select.Input.t
+
+type archive_pull_request_input =
+  [ `ArchivePullRequestInput ] Graphql_select.Input.t
+
+type archive_repository_input =
+  [ `ArchiveRepositoryInput ] Graphql_select.Input.t
+
+type assignee_update_input = [ `AssigneeUpdateInput ] Graphql_select.Input.t
+type audit_log_order = [ `AuditLogOrder ] Graphql_select.Input.t
+
+type branch_name_pattern_parameters_input =
+  [ `BranchNamePatternParametersInput ] Graphql_select.Input.t
+
+type bulk_sponsorship = [ `BulkSponsorship ] Graphql_select.Input.t
+
+type cancel_enterprise_admin_invitation_input =
+  [ `CancelEnterpriseAdminInvitationInput ] Graphql_select.Input.t
+
+type cancel_enterprise_member_invitation_input =
+  [ `CancelEnterpriseMemberInvitationInput ] Graphql_select.Input.t
+
+type cancel_sponsorship_input =
+  [ `CancelSponsorshipInput ] Graphql_select.Input.t
+
+type change_user_status_input =
+  [ `ChangeUserStatusInput ] Graphql_select.Input.t
+
+type check_annotation_data = [ `CheckAnnotationData ] Graphql_select.Input.t
+type check_annotation_range = [ `CheckAnnotationRange ] Graphql_select.Input.t
+type check_run_action = [ `CheckRunAction ] Graphql_select.Input.t
+type check_run_filter = [ `CheckRunFilter ] Graphql_select.Input.t
+type check_run_output = [ `CheckRunOutput ] Graphql_select.Input.t
+type check_run_output_image = [ `CheckRunOutputImage ] Graphql_select.Input.t
+
+type check_suite_auto_trigger_preference =
+  [ `CheckSuiteAutoTriggerPreference ] Graphql_select.Input.t
+
+type check_suite_filter = [ `CheckSuiteFilter ] Graphql_select.Input.t
+
+type clear_labels_from_labelable_input =
+  [ `ClearLabelsFromLabelableInput ] Graphql_select.Input.t
+
+type clear_project_v2_item_field_value_input =
+  [ `ClearProjectV2ItemFieldValueInput ] Graphql_select.Input.t
+
+type clone_project_input = [ `CloneProjectInput ] Graphql_select.Input.t
+
+type clone_template_repository_input =
+  [ `CloneTemplateRepositoryInput ] Graphql_select.Input.t
+
+type close_discussion_input = [ `CloseDiscussionInput ] Graphql_select.Input.t
+type close_issue_input = [ `CloseIssueInput ] Graphql_select.Input.t
+
+type close_pull_request_input =
+  [ `ClosePullRequestInput ] Graphql_select.Input.t
+
+type code_coverage_parameters_input =
+  [ `CodeCoverageParametersInput ] Graphql_select.Input.t
+
+type code_quality_parameters_input =
+  [ `CodeQualityParametersInput ] Graphql_select.Input.t
+
+type code_scanning_parameters_input =
+  [ `CodeScanningParametersInput ] Graphql_select.Input.t
+
+type code_scanning_tool_input =
+  [ `CodeScanningToolInput ] Graphql_select.Input.t
+
+type commit_author = [ `CommitAuthor ] Graphql_select.Input.t
+
+type commit_author_email_pattern_parameters_input =
+  [ `CommitAuthorEmailPatternParametersInput ] Graphql_select.Input.t
+
+type commit_contribution_order =
+  [ `CommitContributionOrder ] Graphql_select.Input.t
+
+type commit_message = [ `CommitMessage ] Graphql_select.Input.t
+
+type commit_message_pattern_parameters_input =
+  [ `CommitMessagePatternParametersInput ] Graphql_select.Input.t
+
+type committable_branch = [ `CommittableBranch ] Graphql_select.Input.t
+
+type committer_email_pattern_parameters_input =
+  [ `CommitterEmailPatternParametersInput ] Graphql_select.Input.t
+
+type contribution_order = [ `ContributionOrder ] Graphql_select.Input.t
+
+type convert_project_card_note_to_issue_input =
+  [ `ConvertProjectCardNoteToIssueInput ] Graphql_select.Input.t
+
+type convert_project_v2_draft_issue_item_to_issue_input =
+  [ `ConvertProjectV2DraftIssueItemToIssueInput ] Graphql_select.Input.t
+
+type convert_pull_request_to_draft_input =
+  [ `ConvertPullRequestToDraftInput ] Graphql_select.Input.t
+
+type copilot_code_review_parameters_input =
+  [ `CopilotCodeReviewParametersInput ] Graphql_select.Input.t
+
+type copy_project_v2_input = [ `CopyProjectV2Input ] Graphql_select.Input.t
+
+type create_attribution_invitation_input =
+  [ `CreateAttributionInvitationInput ] Graphql_select.Input.t
+
+type create_branch_protection_rule_input =
+  [ `CreateBranchProtectionRuleInput ] Graphql_select.Input.t
+
+type create_check_run_input = [ `CreateCheckRunInput ] Graphql_select.Input.t
+
+type create_check_suite_input =
+  [ `CreateCheckSuiteInput ] Graphql_select.Input.t
+
+type create_commit_on_branch_input =
+  [ `CreateCommitOnBranchInput ] Graphql_select.Input.t
+
+type create_deployment_input = [ `CreateDeploymentInput ] Graphql_select.Input.t
+
+type create_deployment_status_input =
+  [ `CreateDeploymentStatusInput ] Graphql_select.Input.t
+
+type create_discussion_input = [ `CreateDiscussionInput ] Graphql_select.Input.t
+
+type create_enterprise_organization_input =
+  [ `CreateEnterpriseOrganizationInput ] Graphql_select.Input.t
+
+type create_environment_input =
+  [ `CreateEnvironmentInput ] Graphql_select.Input.t
+
+type create_ip_allow_list_entry_input =
+  [ `CreateIpAllowListEntryInput ] Graphql_select.Input.t
+
+type create_issue_field_input =
+  [ `CreateIssueFieldInput ] Graphql_select.Input.t
+
+type create_issue_field_value_input =
+  [ `CreateIssueFieldValueInput ] Graphql_select.Input.t
+
+type create_issue_input = [ `CreateIssueInput ] Graphql_select.Input.t
+type create_issue_type_input = [ `CreateIssueTypeInput ] Graphql_select.Input.t
+type create_label_input = [ `CreateLabelInput ] Graphql_select.Input.t
+
+type create_linked_branch_input =
+  [ `CreateLinkedBranchInput ] Graphql_select.Input.t
+
+type create_migration_source_input =
+  [ `CreateMigrationSourceInput ] Graphql_select.Input.t
+
+type create_project_input = [ `CreateProjectInput ] Graphql_select.Input.t
+
+type create_project_v2_field_input =
+  [ `CreateProjectV2FieldInput ] Graphql_select.Input.t
+
+type create_project_v2_input = [ `CreateProjectV2Input ] Graphql_select.Input.t
+
+type create_project_v2_issue_field_input =
+  [ `CreateProjectV2IssueFieldInput ] Graphql_select.Input.t
+
+type create_project_v2_status_update_input =
+  [ `CreateProjectV2StatusUpdateInput ] Graphql_select.Input.t
+
+type create_project_v2_view_input =
+  [ `CreateProjectV2ViewInput ] Graphql_select.Input.t
+
+type create_pull_request_input =
+  [ `CreatePullRequestInput ] Graphql_select.Input.t
+
+type create_ref_input = [ `CreateRefInput ] Graphql_select.Input.t
+
+type create_repository_custom_property_input =
+  [ `CreateRepositoryCustomPropertyInput ] Graphql_select.Input.t
+
+type create_repository_input = [ `CreateRepositoryInput ] Graphql_select.Input.t
+
+type create_repository_ruleset_input =
+  [ `CreateRepositoryRulesetInput ] Graphql_select.Input.t
+
+type create_sponsors_listing_input =
+  [ `CreateSponsorsListingInput ] Graphql_select.Input.t
+
+type create_sponsors_tier_input =
+  [ `CreateSponsorsTierInput ] Graphql_select.Input.t
+
+type create_sponsorship_input =
+  [ `CreateSponsorshipInput ] Graphql_select.Input.t
+
+type create_sponsorships_input =
+  [ `CreateSponsorshipsInput ] Graphql_select.Input.t
+
+type create_user_list_input = [ `CreateUserListInput ] Graphql_select.Input.t
+
+type custom_property_value_input =
+  [ `CustomPropertyValueInput ] Graphql_select.Input.t
+
+type decline_topic_suggestion_input =
+  [ `DeclineTopicSuggestionInput ] Graphql_select.Input.t
+
+type delete_branch_protection_rule_input =
+  [ `DeleteBranchProtectionRuleInput ] Graphql_select.Input.t
+
+type delete_deployment_input = [ `DeleteDeploymentInput ] Graphql_select.Input.t
+
+type delete_discussion_comment_input =
+  [ `DeleteDiscussionCommentInput ] Graphql_select.Input.t
+
+type delete_discussion_input = [ `DeleteDiscussionInput ] Graphql_select.Input.t
+
+type delete_environment_input =
+  [ `DeleteEnvironmentInput ] Graphql_select.Input.t
+
+type delete_ip_allow_list_entry_input =
+  [ `DeleteIpAllowListEntryInput ] Graphql_select.Input.t
+
+type delete_issue_comment_input =
+  [ `DeleteIssueCommentInput ] Graphql_select.Input.t
+
+type delete_issue_field_input =
+  [ `DeleteIssueFieldInput ] Graphql_select.Input.t
+
+type delete_issue_field_value_input =
+  [ `DeleteIssueFieldValueInput ] Graphql_select.Input.t
+
+type delete_issue_input = [ `DeleteIssueInput ] Graphql_select.Input.t
+type delete_issue_type_input = [ `DeleteIssueTypeInput ] Graphql_select.Input.t
+type delete_label_input = [ `DeleteLabelInput ] Graphql_select.Input.t
+
+type delete_linked_branch_input =
+  [ `DeleteLinkedBranchInput ] Graphql_select.Input.t
+
+type delete_package_version_input =
+  [ `DeletePackageVersionInput ] Graphql_select.Input.t
+
+type delete_project_card_input =
+  [ `DeleteProjectCardInput ] Graphql_select.Input.t
+
+type delete_project_column_input =
+  [ `DeleteProjectColumnInput ] Graphql_select.Input.t
+
+type delete_project_input = [ `DeleteProjectInput ] Graphql_select.Input.t
+
+type delete_project_v2_field_input =
+  [ `DeleteProjectV2FieldInput ] Graphql_select.Input.t
+
+type delete_project_v2_input = [ `DeleteProjectV2Input ] Graphql_select.Input.t
+
+type delete_project_v2_item_input =
+  [ `DeleteProjectV2ItemInput ] Graphql_select.Input.t
+
+type delete_project_v2_status_update_input =
+  [ `DeleteProjectV2StatusUpdateInput ] Graphql_select.Input.t
+
+type delete_project_v2_view_input =
+  [ `DeleteProjectV2ViewInput ] Graphql_select.Input.t
+
+type delete_project_v2_workflow_input =
+  [ `DeleteProjectV2WorkflowInput ] Graphql_select.Input.t
+
+type delete_pull_request_review_comment_input =
+  [ `DeletePullRequestReviewCommentInput ] Graphql_select.Input.t
+
+type delete_pull_request_review_input =
+  [ `DeletePullRequestReviewInput ] Graphql_select.Input.t
+
+type delete_ref_input = [ `DeleteRefInput ] Graphql_select.Input.t
+
+type delete_repository_custom_property_input =
+  [ `DeleteRepositoryCustomPropertyInput ] Graphql_select.Input.t
+
+type delete_repository_ruleset_input =
+  [ `DeleteRepositoryRulesetInput ] Graphql_select.Input.t
+
+type delete_user_list_input = [ `DeleteUserListInput ] Graphql_select.Input.t
+
+type delete_verifiable_domain_input =
+  [ `DeleteVerifiableDomainInput ] Graphql_select.Input.t
+
+type deployment_order = [ `DeploymentOrder ] Graphql_select.Input.t
+
+type dequeue_pull_request_input =
+  [ `DequeuePullRequestInput ] Graphql_select.Input.t
+
+type disable_pull_request_auto_merge_input =
+  [ `DisablePullRequestAutoMergeInput ] Graphql_select.Input.t
+
+type discussion_order = [ `DiscussionOrder ] Graphql_select.Input.t
+
+type discussion_poll_option_order =
+  [ `DiscussionPollOptionOrder ] Graphql_select.Input.t
+
+type dismiss_pull_request_review_input =
+  [ `DismissPullRequestReviewInput ] Graphql_select.Input.t
+
+type dismiss_repository_vulnerability_alert_input =
+  [ `DismissRepositoryVulnerabilityAlertInput ] Graphql_select.Input.t
+
+type dismissal_restriction_input =
+  [ `DismissalRestrictionInput ] Graphql_select.Input.t
+
+type draft_pull_request_review_comment =
+  [ `DraftPullRequestReviewComment ] Graphql_select.Input.t
+
+type draft_pull_request_review_thread =
+  [ `DraftPullRequestReviewThread ] Graphql_select.Input.t
+
+type enable_pull_request_auto_merge_input =
+  [ `EnablePullRequestAutoMergeInput ] Graphql_select.Input.t
+
+type enqueue_pull_request_input =
+  [ `EnqueuePullRequestInput ] Graphql_select.Input.t
+
+type enterprise_administrator_invitation_order =
+  [ `EnterpriseAdministratorInvitationOrder ] Graphql_select.Input.t
+
+type enterprise_member_invitation_order =
+  [ `EnterpriseMemberInvitationOrder ] Graphql_select.Input.t
+
+type enterprise_member_order = [ `EnterpriseMemberOrder ] Graphql_select.Input.t
+type enterprise_order = [ `EnterpriseOrder ] Graphql_select.Input.t
+
+type enterprise_server_installation_order =
+  [ `EnterpriseServerInstallationOrder ] Graphql_select.Input.t
+
+type enterprise_server_user_account_email_order =
+  [ `EnterpriseServerUserAccountEmailOrder ] Graphql_select.Input.t
+
+type enterprise_server_user_account_order =
+  [ `EnterpriseServerUserAccountOrder ] Graphql_select.Input.t
+
+type enterprise_server_user_accounts_upload_order =
+  [ `EnterpriseServerUserAccountsUploadOrder ] Graphql_select.Input.t
+
+type enterprise_team_member_order =
+  [ `EnterpriseTeamMemberOrder ] Graphql_select.Input.t
+
+type enterprise_team_order = [ `EnterpriseTeamOrder ] Graphql_select.Input.t
+
+type enterprise_team_organization_order =
+  [ `EnterpriseTeamOrganizationOrder ] Graphql_select.Input.t
+
+type environments = [ `Environments ] Graphql_select.Input.t
+type file_addition = [ `FileAddition ] Graphql_select.Input.t
+type file_changes = [ `FileChanges ] Graphql_select.Input.t
+type file_deletion = [ `FileDeletion ] Graphql_select.Input.t
+
+type file_extension_restriction_parameters_input =
+  [ `FileExtensionRestrictionParametersInput ] Graphql_select.Input.t
+
+type file_path_restriction_parameters_input =
+  [ `FilePathRestrictionParametersInput ] Graphql_select.Input.t
+
+type follow_organization_input =
+  [ `FollowOrganizationInput ] Graphql_select.Input.t
+
+type follow_user_input = [ `FollowUserInput ] Graphql_select.Input.t
+type gist_order = [ `GistOrder ] Graphql_select.Input.t
+
+type grant_enterprise_organizations_migrator_role_input =
+  [ `GrantEnterpriseOrganizationsMigratorRoleInput ] Graphql_select.Input.t
+
+type grant_migrator_role_input =
+  [ `GrantMigratorRoleInput ] Graphql_select.Input.t
+
+type import_project_input = [ `ImportProjectInput ] Graphql_select.Input.t
+
+type invite_enterprise_admin_input =
+  [ `InviteEnterpriseAdminInput ] Graphql_select.Input.t
+
+type invite_enterprise_member_input =
+  [ `InviteEnterpriseMemberInput ] Graphql_select.Input.t
+
+type ip_allow_list_entry_order =
+  [ `IpAllowListEntryOrder ] Graphql_select.Input.t
+
+type issue_comment_order = [ `IssueCommentOrder ] Graphql_select.Input.t
+type issue_dependency_order = [ `IssueDependencyOrder ] Graphql_select.Input.t
+
+type issue_field_create_or_update_input =
+  [ `IssueFieldCreateOrUpdateInput ] Graphql_select.Input.t
+
+type issue_field_order = [ `IssueFieldOrder ] Graphql_select.Input.t
+
+type issue_field_single_select_option_input =
+  [ `IssueFieldSingleSelectOptionInput ] Graphql_select.Input.t
+
+type issue_field_update_input =
+  [ `IssueFieldUpdateInput ] Graphql_select.Input.t
+
+type issue_field_value_filter =
+  [ `IssueFieldValueFilter ] Graphql_select.Input.t
+
+type issue_filters = [ `IssueFilters ] Graphql_select.Input.t
+type issue_order = [ `IssueOrder ] Graphql_select.Input.t
+type issue_relates_to_order = [ `IssueRelatesToOrder ] Graphql_select.Input.t
+
+type issue_state_update_input =
+  [ `IssueStateUpdateInput ] Graphql_select.Input.t
+
+type issue_type_order = [ `IssueTypeOrder ] Graphql_select.Input.t
+type issue_type_update_input = [ `IssueTypeUpdateInput ] Graphql_select.Input.t
+type label_order = [ `LabelOrder ] Graphql_select.Input.t
+type label_update_input = [ `LabelUpdateInput ] Graphql_select.Input.t
+type language_order = [ `LanguageOrder ] Graphql_select.Input.t
+
+type link_project_v2_to_repository_input =
+  [ `LinkProjectV2ToRepositoryInput ] Graphql_select.Input.t
+
+type link_project_v2_to_team_input =
+  [ `LinkProjectV2ToTeamInput ] Graphql_select.Input.t
+
+type link_repository_to_project_input =
+  [ `LinkRepositoryToProjectInput ] Graphql_select.Input.t
+
+type lock_lockable_input = [ `LockLockableInput ] Graphql_select.Input.t
+type mannequin_order = [ `MannequinOrder ] Graphql_select.Input.t
+
+type mark_discussion_comment_as_answer_input =
+  [ `MarkDiscussionCommentAsAnswerInput ] Graphql_select.Input.t
+
+type mark_file_as_viewed_input =
+  [ `MarkFileAsViewedInput ] Graphql_select.Input.t
+
+type mark_project_v2_as_template_input =
+  [ `MarkProjectV2AsTemplateInput ] Graphql_select.Input.t
+
+type mark_pull_request_ready_for_review_input =
+  [ `MarkPullRequestReadyForReviewInput ] Graphql_select.Input.t
+
+type max_file_path_length_parameters_input =
+  [ `MaxFilePathLengthParametersInput ] Graphql_select.Input.t
+
+type max_file_size_parameters_input =
+  [ `MaxFileSizeParametersInput ] Graphql_select.Input.t
+
+type merge_branch_input = [ `MergeBranchInput ] Graphql_select.Input.t
+
+type merge_pull_request_input =
+  [ `MergePullRequestInput ] Graphql_select.Input.t
+
+type merge_queue_parameters_input =
+  [ `MergeQueueParametersInput ] Graphql_select.Input.t
+
+type milestone_order = [ `MilestoneOrder ] Graphql_select.Input.t
+type minimize_comment_input = [ `MinimizeCommentInput ] Graphql_select.Input.t
+type move_project_card_input = [ `MoveProjectCardInput ] Graphql_select.Input.t
+
+type move_project_column_input =
+  [ `MoveProjectColumnInput ] Graphql_select.Input.t
+
+type org_enterprise_owner_order =
+  [ `OrgEnterpriseOwnerOrder ] Graphql_select.Input.t
+
+type organization_order = [ `OrganizationOrder ] Graphql_select.Input.t
+
+type organization_property_condition_target_input =
+  [ `OrganizationPropertyConditionTargetInput ] Graphql_select.Input.t
+
+type organization_property_target_definition_input =
+  [ `OrganizationPropertyTargetDefinitionInput ] Graphql_select.Input.t
+
+type package_file_order = [ `PackageFileOrder ] Graphql_select.Input.t
+type package_order = [ `PackageOrder ] Graphql_select.Input.t
+type package_version_order = [ `PackageVersionOrder ] Graphql_select.Input.t
+
+type pending_issue_suggestion_ref =
+  [ `PendingIssueSuggestionRef ] Graphql_select.Input.t
+
+type pin_environment_input = [ `PinEnvironmentInput ] Graphql_select.Input.t
+type pin_issue_comment_input = [ `PinIssueCommentInput ] Graphql_select.Input.t
+type pin_issue_input = [ `PinIssueInput ] Graphql_select.Input.t
+
+type pinned_environment_order =
+  [ `PinnedEnvironmentOrder ] Graphql_select.Input.t
+
+type pinned_issue_field_order =
+  [ `PinnedIssueFieldOrder ] Graphql_select.Input.t
+
+type project_card_import = [ `ProjectCardImport ] Graphql_select.Input.t
+type project_column_import = [ `ProjectColumnImport ] Graphql_select.Input.t
+type project_order = [ `ProjectOrder ] Graphql_select.Input.t
+type project_v2_collaborator = [ `ProjectV2Collaborator ] Graphql_select.Input.t
+type project_v2_field_order = [ `ProjectV2FieldOrder ] Graphql_select.Input.t
+type project_v2_field_value = [ `ProjectV2FieldValue ] Graphql_select.Input.t
+type project_v2_filters = [ `ProjectV2Filters ] Graphql_select.Input.t
+
+type project_v2_item_field_value_order =
+  [ `ProjectV2ItemFieldValueOrder ] Graphql_select.Input.t
+
+type project_v2_item_order = [ `ProjectV2ItemOrder ] Graphql_select.Input.t
+type project_v2_iteration = [ `ProjectV2Iteration ] Graphql_select.Input.t
+
+type project_v2_iteration_field_configuration_input =
+  [ `ProjectV2IterationFieldConfigurationInput ] Graphql_select.Input.t
+
+type project_v2_multi_select_field_option_input =
+  [ `ProjectV2MultiSelectFieldOptionInput ] Graphql_select.Input.t
+
+type project_v2_order = [ `ProjectV2Order ] Graphql_select.Input.t
+
+type project_v2_single_select_field_option_input =
+  [ `ProjectV2SingleSelectFieldOptionInput ] Graphql_select.Input.t
+
+type project_v2_status_order = [ `ProjectV2StatusOrder ] Graphql_select.Input.t
+
+type project_v2_view_configuration_input =
+  [ `ProjectV2ViewConfigurationInput ] Graphql_select.Input.t
+
+type project_v2_view_order = [ `ProjectV2ViewOrder ] Graphql_select.Input.t
+
+type project_v2_workflow_order =
+  [ `ProjectV2WorkflowOrder ] Graphql_select.Input.t
+
+type promote_repository_custom_property_input =
+  [ `PromoteRepositoryCustomPropertyInput ] Graphql_select.Input.t
+
+type property_target_definition_input =
+  [ `PropertyTargetDefinitionInput ] Graphql_select.Input.t
+
+type publish_sponsors_tier_input =
+  [ `PublishSponsorsTierInput ] Graphql_select.Input.t
+
+type pull_request_order = [ `PullRequestOrder ] Graphql_select.Input.t
+
+type pull_request_parameters_input =
+  [ `PullRequestParametersInput ] Graphql_select.Input.t
+
+type reaction_order = [ `ReactionOrder ] Graphql_select.Input.t
+
+type ref_name_condition_target_input =
+  [ `RefNameConditionTargetInput ] Graphql_select.Input.t
+
+type ref_order = [ `RefOrder ] Graphql_select.Input.t
+type ref_update = [ `RefUpdate ] Graphql_select.Input.t
+
+type regenerate_enterprise_identity_provider_recovery_codes_input =
+  [ `RegenerateEnterpriseIdentityProviderRecoveryCodesInput ]
+  Graphql_select.Input.t
+
+type regenerate_verifiable_domain_token_input =
+  [ `RegenerateVerifiableDomainTokenInput ] Graphql_select.Input.t
+
+type reject_deployments_input =
+  [ `RejectDeploymentsInput ] Graphql_select.Input.t
+
+type reject_pending_issue_suggestions_input =
+  [ `RejectPendingIssueSuggestionsInput ] Graphql_select.Input.t
+
+type release_order = [ `ReleaseOrder ] Graphql_select.Input.t
+
+type remove_assignees_from_assignable_input =
+  [ `RemoveAssigneesFromAssignableInput ] Graphql_select.Input.t
+
+type remove_blocked_by_input = [ `RemoveBlockedByInput ] Graphql_select.Input.t
+
+type remove_close_issue_references_input =
+  [ `RemoveCloseIssueReferencesInput ] Graphql_select.Input.t
+
+type remove_enterprise_admin_input =
+  [ `RemoveEnterpriseAdminInput ] Graphql_select.Input.t
+
+type remove_enterprise_identity_provider_input =
+  [ `RemoveEnterpriseIdentityProviderInput ] Graphql_select.Input.t
+
+type remove_enterprise_member_input =
+  [ `RemoveEnterpriseMemberInput ] Graphql_select.Input.t
+
+type remove_enterprise_organization_input =
+  [ `RemoveEnterpriseOrganizationInput ] Graphql_select.Input.t
+
+type remove_enterprise_support_entitlement_input =
+  [ `RemoveEnterpriseSupportEntitlementInput ] Graphql_select.Input.t
+
+type remove_labels_from_labelable_input =
+  [ `RemoveLabelsFromLabelableInput ] Graphql_select.Input.t
+
+type remove_outside_collaborator_input =
+  [ `RemoveOutsideCollaboratorInput ] Graphql_select.Input.t
+
+type remove_pull_request_creation_cap_bypass_users_input =
+  [ `RemovePullRequestCreationCapBypassUsersInput ] Graphql_select.Input.t
+
+type remove_reaction_input = [ `RemoveReactionInput ] Graphql_select.Input.t
+type remove_relates_to_input = [ `RemoveRelatesToInput ] Graphql_select.Input.t
+type remove_star_input = [ `RemoveStarInput ] Graphql_select.Input.t
+type remove_sub_issue_input = [ `RemoveSubIssueInput ] Graphql_select.Input.t
+type remove_upvote_input = [ `RemoveUpvoteInput ] Graphql_select.Input.t
+type reopen_discussion_input = [ `ReopenDiscussionInput ] Graphql_select.Input.t
+type reopen_issue_input = [ `ReopenIssueInput ] Graphql_select.Input.t
+
+type reopen_pull_request_input =
+  [ `ReopenPullRequestInput ] Graphql_select.Input.t
+
+type reorder_environment_input =
+  [ `ReorderEnvironmentInput ] Graphql_select.Input.t
+
+type replace_actors_for_assignable_input =
+  [ `ReplaceActorsForAssignableInput ] Graphql_select.Input.t
+
+type repository_id_condition_target_input =
+  [ `RepositoryIdConditionTargetInput ] Graphql_select.Input.t
+
+type repository_invitation_order =
+  [ `RepositoryInvitationOrder ] Graphql_select.Input.t
+
+type repository_migration_order =
+  [ `RepositoryMigrationOrder ] Graphql_select.Input.t
+
+type repository_name_condition_target_input =
+  [ `RepositoryNameConditionTargetInput ] Graphql_select.Input.t
+
+type repository_order = [ `RepositoryOrder ] Graphql_select.Input.t
+
+type repository_property_condition_target_input =
+  [ `RepositoryPropertyConditionTargetInput ] Graphql_select.Input.t
+
+type repository_rule_conditions_input =
+  [ `RepositoryRuleConditionsInput ] Graphql_select.Input.t
+
+type repository_rule_input = [ `RepositoryRuleInput ] Graphql_select.Input.t
+type repository_rule_order = [ `RepositoryRuleOrder ] Graphql_select.Input.t
+
+type repository_ruleset_bypass_actor_input =
+  [ `RepositoryRulesetBypassActorInput ] Graphql_select.Input.t
+
+type reprioritize_sub_issue_input =
+  [ `ReprioritizeSubIssueInput ] Graphql_select.Input.t
+
+type request_copilot_code_review_input =
+  [ `RequestCopilotCodeReviewInput ] Graphql_select.Input.t
+
+type request_reviews_by_login_input =
+  [ `RequestReviewsByLoginInput ] Graphql_select.Input.t
+
+type request_reviews_input = [ `RequestReviewsInput ] Graphql_select.Input.t
+
+type required_deployments_parameters_input =
+  [ `RequiredDeploymentsParametersInput ] Graphql_select.Input.t
+
+type required_reviewer_configuration_input =
+  [ `RequiredReviewerConfigurationInput ] Graphql_select.Input.t
+
+type required_status_check_input =
+  [ `RequiredStatusCheckInput ] Graphql_select.Input.t
+
+type required_status_checks_parameters_input =
+  [ `RequiredStatusChecksParametersInput ] Graphql_select.Input.t
+
+type rerequest_check_suite_input =
+  [ `RerequestCheckSuiteInput ] Graphql_select.Input.t
+
+type rerequest_reviews_input = [ `RerequestReviewsInput ] Graphql_select.Input.t
+
+type resolve_review_thread_input =
+  [ `ResolveReviewThreadInput ] Graphql_select.Input.t
+
+type retire_sponsors_tier_input =
+  [ `RetireSponsorsTierInput ] Graphql_select.Input.t
+
+type revert_pull_request_input =
+  [ `RevertPullRequestInput ] Graphql_select.Input.t
+
+type revoke_enterprise_organizations_migrator_role_input =
+  [ `RevokeEnterpriseOrganizationsMigratorRoleInput ] Graphql_select.Input.t
+
+type revoke_migrator_role_input =
+  [ `RevokeMigratorRoleInput ] Graphql_select.Input.t
+
+type rule_parameters_input = [ `RuleParametersInput ] Graphql_select.Input.t
+type saved_reply_order = [ `SavedReplyOrder ] Graphql_select.Input.t
+
+type security_advisory_identifier_filter =
+  [ `SecurityAdvisoryIdentifierFilter ] Graphql_select.Input.t
+
+type security_advisory_order = [ `SecurityAdvisoryOrder ] Graphql_select.Input.t
+
+type security_vulnerability_order =
+  [ `SecurityVulnerabilityOrder ] Graphql_select.Input.t
+
+type set_enterprise_identity_provider_input =
+  [ `SetEnterpriseIdentityProviderInput ] Graphql_select.Input.t
+
+type set_issue_field_value_input =
+  [ `SetIssueFieldValueInput ] Graphql_select.Input.t
+
+type set_issue_status_input = [ `SetIssueStatusInput ] Graphql_select.Input.t
+
+type set_organization_interaction_limit_input =
+  [ `SetOrganizationInteractionLimitInput ] Graphql_select.Input.t
+
+type set_repository_custom_property_values_input =
+  [ `SetRepositoryCustomPropertyValuesInput ] Graphql_select.Input.t
+
+type set_repository_interaction_limit_input =
+  [ `SetRepositoryInteractionLimitInput ] Graphql_select.Input.t
+
+type set_user_interaction_limit_input =
+  [ `SetUserInteractionLimitInput ] Graphql_select.Input.t
+
+type sponsor_and_lifetime_value_order =
+  [ `SponsorAndLifetimeValueOrder ] Graphql_select.Input.t
+
+type sponsor_order = [ `SponsorOrder ] Graphql_select.Input.t
+type sponsorable_order = [ `SponsorableOrder ] Graphql_select.Input.t
+type sponsors_activity_order = [ `SponsorsActivityOrder ] Graphql_select.Input.t
+type sponsors_tier_order = [ `SponsorsTierOrder ] Graphql_select.Input.t
+
+type sponsorship_newsletter_order =
+  [ `SponsorshipNewsletterOrder ] Graphql_select.Input.t
+
+type sponsorship_order = [ `SponsorshipOrder ] Graphql_select.Input.t
+type star_order = [ `StarOrder ] Graphql_select.Input.t
+
+type start_organization_migration_input =
+  [ `StartOrganizationMigrationInput ] Graphql_select.Input.t
+
+type start_repository_migration_input =
+  [ `StartRepositoryMigrationInput ] Graphql_select.Input.t
+
+type status_check_configuration_input =
+  [ `StatusCheckConfigurationInput ] Graphql_select.Input.t
+
+type submit_pull_request_review_input =
+  [ `SubmitPullRequestReviewInput ] Graphql_select.Input.t
+
+type tag_name_pattern_parameters_input =
+  [ `TagNamePatternParametersInput ] Graphql_select.Input.t
+
+type team_member_order = [ `TeamMemberOrder ] Graphql_select.Input.t
+type team_order = [ `TeamOrder ] Graphql_select.Input.t
+type team_repository_order = [ `TeamRepositoryOrder ] Graphql_select.Input.t
+
+type transfer_enterprise_organization_input =
+  [ `TransferEnterpriseOrganizationInput ] Graphql_select.Input.t
+
+type transfer_issue_input = [ `TransferIssueInput ] Graphql_select.Input.t
+
+type unarchive_project_v2_item_input =
+  [ `UnarchiveProjectV2ItemInput ] Graphql_select.Input.t
+
+type unarchive_pull_request_input =
+  [ `UnarchivePullRequestInput ] Graphql_select.Input.t
+
+type unarchive_repository_input =
+  [ `UnarchiveRepositoryInput ] Graphql_select.Input.t
+
+type unfollow_organization_input =
+  [ `UnfollowOrganizationInput ] Graphql_select.Input.t
+
+type unfollow_user_input = [ `UnfollowUserInput ] Graphql_select.Input.t
+
+type unlink_project_v2_from_repository_input =
+  [ `UnlinkProjectV2FromRepositoryInput ] Graphql_select.Input.t
+
+type unlink_project_v2_from_team_input =
+  [ `UnlinkProjectV2FromTeamInput ] Graphql_select.Input.t
+
+type unlink_repository_from_project_input =
+  [ `UnlinkRepositoryFromProjectInput ] Graphql_select.Input.t
+
+type unlock_lockable_input = [ `UnlockLockableInput ] Graphql_select.Input.t
+
+type unmark_discussion_comment_as_answer_input =
+  [ `UnmarkDiscussionCommentAsAnswerInput ] Graphql_select.Input.t
+
+type unmark_file_as_viewed_input =
+  [ `UnmarkFileAsViewedInput ] Graphql_select.Input.t
+
+type unmark_issue_as_duplicate_input =
+  [ `UnmarkIssueAsDuplicateInput ] Graphql_select.Input.t
+
+type unmark_project_v2_as_template_input =
+  [ `UnmarkProjectV2AsTemplateInput ] Graphql_select.Input.t
+
+type unminimize_comment_input =
+  [ `UnminimizeCommentInput ] Graphql_select.Input.t
+
+type unpin_issue_comment_input =
+  [ `UnpinIssueCommentInput ] Graphql_select.Input.t
+
+type unpin_issue_input = [ `UnpinIssueInput ] Graphql_select.Input.t
+
+type unresolve_review_thread_input =
+  [ `UnresolveReviewThreadInput ] Graphql_select.Input.t
+
+type update_branch_protection_rule_input =
+  [ `UpdateBranchProtectionRuleInput ] Graphql_select.Input.t
+
+type update_check_run_input = [ `UpdateCheckRunInput ] Graphql_select.Input.t
+
+type update_check_suite_preferences_input =
+  [ `UpdateCheckSuitePreferencesInput ] Graphql_select.Input.t
+
+type update_discussion_comment_input =
+  [ `UpdateDiscussionCommentInput ] Graphql_select.Input.t
+
+type update_discussion_input = [ `UpdateDiscussionInput ] Graphql_select.Input.t
+
+type update_enterprise_administrator_role_input =
+  [ `UpdateEnterpriseAdministratorRoleInput ] Graphql_select.Input.t
+
+type update_enterprise_allow_private_repository_forking_setting_input =
+  [ `UpdateEnterpriseAllowPrivateRepositoryForkingSettingInput ]
+  Graphql_select.Input.t
+
+type update_enterprise_copilot_code_review_policy_input =
+  [ `UpdateEnterpriseCopilotCodeReviewPolicyInput ] Graphql_select.Input.t
+
+type update_enterprise_default_repository_permission_setting_input =
+  [ `UpdateEnterpriseDefaultRepositoryPermissionSettingInput ]
+  Graphql_select.Input.t
+
+type update_enterprise_deploy_key_setting_input =
+  [ `UpdateEnterpriseDeployKeySettingInput ] Graphql_select.Input.t
+
+type update_enterprise_members_can_change_repository_visibility_setting_input =
+  [ `UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingInput ]
+  Graphql_select.Input.t
+
+type update_enterprise_members_can_create_repositories_setting_input =
+  [ `UpdateEnterpriseMembersCanCreateRepositoriesSettingInput ]
+  Graphql_select.Input.t
+
+type update_enterprise_members_can_delete_issues_setting_input =
+  [ `UpdateEnterpriseMembersCanDeleteIssuesSettingInput ] Graphql_select.Input.t
+
+type update_enterprise_members_can_delete_repositories_setting_input =
+  [ `UpdateEnterpriseMembersCanDeleteRepositoriesSettingInput ]
+  Graphql_select.Input.t
+
+type update_enterprise_members_can_invite_collaborators_setting_input =
+  [ `UpdateEnterpriseMembersCanInviteCollaboratorsSettingInput ]
+  Graphql_select.Input.t
+
+type update_enterprise_members_can_make_purchases_setting_input =
+  [ `UpdateEnterpriseMembersCanMakePurchasesSettingInput ]
+  Graphql_select.Input.t
+
+type update_enterprise_members_can_update_protected_branches_setting_input =
+  [ `UpdateEnterpriseMembersCanUpdateProtectedBranchesSettingInput ]
+  Graphql_select.Input.t
+
+type update_enterprise_members_can_view_dependency_insights_setting_input =
+  [ `UpdateEnterpriseMembersCanViewDependencyInsightsSettingInput ]
+  Graphql_select.Input.t
+
+type update_enterprise_organization_projects_setting_input =
+  [ `UpdateEnterpriseOrganizationProjectsSettingInput ] Graphql_select.Input.t
+
+type update_enterprise_owner_organization_role_input =
+  [ `UpdateEnterpriseOwnerOrganizationRoleInput ] Graphql_select.Input.t
+
+type update_enterprise_profile_input =
+  [ `UpdateEnterpriseProfileInput ] Graphql_select.Input.t
+
+type update_enterprise_repository_projects_setting_input =
+  [ `UpdateEnterpriseRepositoryProjectsSettingInput ] Graphql_select.Input.t
+
+type update_enterprise_two_factor_authentication_disallowed_methods_setting_input =
+  [ `UpdateEnterpriseTwoFactorAuthenticationDisallowedMethodsSettingInput ]
+  Graphql_select.Input.t
+
+type update_enterprise_two_factor_authentication_required_setting_input =
+  [ `UpdateEnterpriseTwoFactorAuthenticationRequiredSettingInput ]
+  Graphql_select.Input.t
+
+type update_environment_input =
+  [ `UpdateEnvironmentInput ] Graphql_select.Input.t
+
+type update_ip_allow_list_enabled_setting_input =
+  [ `UpdateIpAllowListEnabledSettingInput ] Graphql_select.Input.t
+
+type update_ip_allow_list_entry_input =
+  [ `UpdateIpAllowListEntryInput ] Graphql_select.Input.t
+
+type update_ip_allow_list_for_installed_apps_enabled_setting_input =
+  [ `UpdateIpAllowListForInstalledAppsEnabledSettingInput ]
+  Graphql_select.Input.t
+
+type update_ip_allow_list_user_level_enforcement_enabled_setting_input =
+  [ `UpdateIpAllowListUserLevelEnforcementEnabledSettingInput ]
+  Graphql_select.Input.t
+
+type update_issue_comment_input =
+  [ `UpdateIssueCommentInput ] Graphql_select.Input.t
+
+type update_issue_field_input =
+  [ `UpdateIssueFieldInput ] Graphql_select.Input.t
+
+type update_issue_field_value_input =
+  [ `UpdateIssueFieldValueInput ] Graphql_select.Input.t
+
+type update_issue_input = [ `UpdateIssueInput ] Graphql_select.Input.t
+
+type update_issue_issue_type_input =
+  [ `UpdateIssueIssueTypeInput ] Graphql_select.Input.t
+
+type update_issue_type_input = [ `UpdateIssueTypeInput ] Graphql_select.Input.t
+type update_label_input = [ `UpdateLabelInput ] Graphql_select.Input.t
+
+type update_notification_restriction_setting_input =
+  [ `UpdateNotificationRestrictionSettingInput ] Graphql_select.Input.t
+
+type update_organization_allow_private_repository_forking_setting_input =
+  [ `UpdateOrganizationAllowPrivateRepositoryForkingSettingInput ]
+  Graphql_select.Input.t
+
+type update_organization_copilot_code_review_policy_input =
+  [ `UpdateOrganizationCopilotCodeReviewPolicyInput ] Graphql_select.Input.t
+
+type update_organization_copilot_code_review_runner_configuration_input =
+  [ `UpdateOrganizationCopilotCodeReviewRunnerConfigurationInput ]
+  Graphql_select.Input.t
+
+type update_organization_copilot_code_review_settings_input =
+  [ `UpdateOrganizationCopilotCodeReviewSettingsInput ] Graphql_select.Input.t
+
+type update_organization_web_commit_signoff_setting_input =
+  [ `UpdateOrganizationWebCommitSignoffSettingInput ] Graphql_select.Input.t
+
+type update_parameters_input = [ `UpdateParametersInput ] Graphql_select.Input.t
+
+type update_patreon_sponsorability_input =
+  [ `UpdatePatreonSponsorabilityInput ] Graphql_select.Input.t
+
+type update_project_card_input =
+  [ `UpdateProjectCardInput ] Graphql_select.Input.t
+
+type update_project_column_input =
+  [ `UpdateProjectColumnInput ] Graphql_select.Input.t
+
+type update_project_input = [ `UpdateProjectInput ] Graphql_select.Input.t
+
+type update_project_v2_collaborators_input =
+  [ `UpdateProjectV2CollaboratorsInput ] Graphql_select.Input.t
+
+type update_project_v2_draft_issue_input =
+  [ `UpdateProjectV2DraftIssueInput ] Graphql_select.Input.t
+
+type update_project_v2_field_input =
+  [ `UpdateProjectV2FieldInput ] Graphql_select.Input.t
+
+type update_project_v2_input = [ `UpdateProjectV2Input ] Graphql_select.Input.t
+
+type update_project_v2_item_field_value_input =
+  [ `UpdateProjectV2ItemFieldValueInput ] Graphql_select.Input.t
+
+type update_project_v2_item_position_input =
+  [ `UpdateProjectV2ItemPositionInput ] Graphql_select.Input.t
+
+type update_project_v2_status_update_input =
+  [ `UpdateProjectV2StatusUpdateInput ] Graphql_select.Input.t
+
+type update_project_v2_view_input =
+  [ `UpdateProjectV2ViewInput ] Graphql_select.Input.t
+
+type update_pull_request_branch_input =
+  [ `UpdatePullRequestBranchInput ] Graphql_select.Input.t
+
+type update_pull_request_input =
+  [ `UpdatePullRequestInput ] Graphql_select.Input.t
+
+type update_pull_request_review_comment_input =
+  [ `UpdatePullRequestReviewCommentInput ] Graphql_select.Input.t
+
+type update_pull_request_review_input =
+  [ `UpdatePullRequestReviewInput ] Graphql_select.Input.t
+
+type update_ref_input = [ `UpdateRefInput ] Graphql_select.Input.t
+type update_refs_input = [ `UpdateRefsInput ] Graphql_select.Input.t
+
+type update_repository_copilot_code_review_settings_input =
+  [ `UpdateRepositoryCopilotCodeReviewSettingsInput ] Graphql_select.Input.t
+
+type update_repository_custom_property_input =
+  [ `UpdateRepositoryCustomPropertyInput ] Graphql_select.Input.t
+
+type update_repository_input = [ `UpdateRepositoryInput ] Graphql_select.Input.t
+
+type update_repository_ruleset_input =
+  [ `UpdateRepositoryRulesetInput ] Graphql_select.Input.t
+
+type update_repository_web_commit_signoff_setting_input =
+  [ `UpdateRepositoryWebCommitSignoffSettingInput ] Graphql_select.Input.t
+
+type update_sponsorship_preferences_input =
+  [ `UpdateSponsorshipPreferencesInput ] Graphql_select.Input.t
+
+type update_subscription_input =
+  [ `UpdateSubscriptionInput ] Graphql_select.Input.t
+
+type update_team_review_assignment_input =
+  [ `UpdateTeamReviewAssignmentInput ] Graphql_select.Input.t
+
+type update_teams_repository_input =
+  [ `UpdateTeamsRepositoryInput ] Graphql_select.Input.t
+
+type update_topics_input = [ `UpdateTopicsInput ] Graphql_select.Input.t
+type update_user_list_input = [ `UpdateUserListInput ] Graphql_select.Input.t
+
+type update_user_lists_for_item_input =
+  [ `UpdateUserListsForItemInput ] Graphql_select.Input.t
+
+type user_status_order = [ `UserStatusOrder ] Graphql_select.Input.t
+type verifiable_domain_order = [ `VerifiableDomainOrder ] Graphql_select.Input.t
+
+type verify_verifiable_domain_input =
+  [ `VerifyVerifiableDomainInput ] Graphql_select.Input.t
+
+type workflow_file_reference_input =
+  [ `WorkflowFileReferenceInput ] Graphql_select.Input.t
+
+type workflow_run_order = [ `WorkflowRunOrder ] Graphql_select.Input.t
+
+type workflows_parameters_input =
+  [ `WorkflowsParametersInput ] Graphql_select.Input.t

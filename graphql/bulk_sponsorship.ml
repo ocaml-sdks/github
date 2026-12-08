@@ -1,0 +1,27 @@
+(** The input object [BulkSponsorship].
+
+Information about a sponsorship to make for a user or organization with a GitHub Sponsors profile, as part of sponsoring many users or organizations at once. *)
+
+open Graphql_select
+
+type t = Types.bulk_sponsorship
+
+(** [make ()] is the input object with the fields given.
+
+{ul
+ {- [sponsorable_id]: The ID of the user or organization who is receiving the sponsorship. Required if sponsorableLogin is not given.}
+ {- [sponsorable_login]: The username of the user or organization who is receiving the sponsorship. Required if sponsorableId is not given.}
+ {- [amount]: The amount to pay to the sponsorable in US dollars. Valid values: 1-12000.}} *)
+let make ?sponsorable_id ?sponsorable_login ~amount () : t =
+  Input.make
+    [
+      Input.opt "sponsorableId" Id.jsont sponsorable_id;
+      Input.opt "sponsorableLogin" Jsont.string sponsorable_login;
+      Input.field "amount" Scalar.int amount;
+    ]
+
+(** [clear_sponsorable_id t] is [t] with [sponsorableId] set to [null]. *)
+let clear_sponsorable_id (t : t) : t = Input.clear "sponsorableId" t
+
+(** [clear_sponsorable_login t] is [t] with [sponsorableLogin] set to [null]. *)
+let clear_sponsorable_login (t : t) : t = Input.clear "sponsorableLogin" t

@@ -1,0 +1,74 @@
+(** The object type [EnterpriseServerUserAccount].
+
+A user account on an Enterprise Server installation. *)
+
+open Graphql_select
+
+type t = Types.enterprise_server_user_account
+
+(** Identifies the date and time when the object was created. *)
+let created_at : (Ptime.t, t) Selection.t =
+  Field.scalar "createdAt" "DateTime" Field.(non_null named) Scalar.date_time
+
+(** User emails belonging to this user account.
+
+{ul
+ {- [order_by]: Ordering options for Enterprise Server user account emails returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [before]: Returns the elements in the list that come before the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [last]: Returns the last {e n} elements from the list.}} *)
+let emails ?order_by ?after ?before ?first ?last
+    (sel :
+      ('a, Types.enterprise_server_user_account_email_connection) Selection.t) :
+    ('a, t) Selection.t =
+  Field.obj "emails" "EnterpriseServerUserAccountEmailConnection"
+    Field.(non_null named)
+    ~args:
+      [
+        Field.opt "orderBy" "EnterpriseServerUserAccountEmailOrder" Input.jsont
+          (order_by : Types.enterprise_server_user_account_email_order option);
+        Field.opt "after" "String" Jsont.string after;
+        Field.opt "before" "String" Jsont.string before;
+        Field.opt "first" "Int" Jsont.int first;
+        Field.opt "last" "Int" Jsont.int last;
+      ]
+    sel
+
+(** The Enterprise Server installation on which this user account exists. *)
+let enterprise_server_installation
+    (sel : ('a, Types.enterprise_server_installation) Selection.t) :
+    ('a, t) Selection.t =
+  Field.obj "enterpriseServerInstallation" "EnterpriseServerInstallation"
+    Field.(non_null named)
+    sel
+
+(** The Node ID of the EnterpriseServerUserAccount object *)
+let id : (t Id.t, t) Selection.t =
+  Field.scalar "id" "ID" Field.(non_null named) Id.jsont
+
+(** Whether the user account is a site administrator on the Enterprise Server installation. *)
+let is_site_admin : (bool, t) Selection.t =
+  Field.scalar "isSiteAdmin" "Boolean" Field.(non_null named) Jsont.bool
+
+(** The login of the user account on the Enterprise Server installation. *)
+let login : (string, t) Selection.t =
+  Field.scalar "login" "String" Field.(non_null named) Jsont.string
+
+(** The profile name of the user account on the Enterprise Server installation. *)
+let profile_name : (string option, t) Selection.t =
+  Field.scalar "profileName" "String" Field.named Jsont.string
+
+(** The date and time when the user account was created on the Enterprise Server installation. *)
+let remote_created_at : (Ptime.t, t) Selection.t =
+  Field.scalar "remoteCreatedAt" "DateTime"
+    Field.(non_null named)
+    Scalar.date_time
+
+(** The ID of the user account on the Enterprise Server installation. *)
+let remote_user_id : (int64, t) Selection.t =
+  Field.scalar "remoteUserId" "Int" Field.(non_null named) Scalar.int
+
+(** Identifies the date and time when the object was last updated. *)
+let updated_at : (Ptime.t, t) Selection.t =
+  Field.scalar "updatedAt" "DateTime" Field.(non_null named) Scalar.date_time

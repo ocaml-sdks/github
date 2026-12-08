@@ -1,0 +1,25 @@
+{0 github-api}
+
+Bindings for GitHub's whole REST API, version 2026-03-10: all 1,288
+operations, generated from GitHub's OpenAPI description. A function
+describes a request and decodes its response; a runner sends it:
+{{:https://ocaml-sdks.github.io/github/github-api-lwt/index.html}github-api-lwt},
+{{:https://ocaml-sdks.github.io/github/github-api-eio/index.html}github-api-eio} or
+{{:https://ocaml-sdks.github.io/github/github-api-async/index.html}github-api-async}.
+
+{[
+let main () =
+  let client = Github_lwt.Client.make (Openapi_runner.Headers []) in
+  Github_lwt.Client.run client (Github_api.Repos.get ~owner:"ocaml" ~repo:"dune" ())
+]}
+
+{1 Where to start}
+
+{ul
+{- {{:https://github.com/ocaml-sdks/github#readme}The README}: installing, a first program, pages,
+   GraphQL queries and errors.}
+{- {!Github_api}: the groups of operations, such as {!Github_api.Repos}
+   and {!Github_api.Issues}, and every schema's type, such as
+   {!Github_api.Full_repository}.}}
+
+{!modules: Github_api}

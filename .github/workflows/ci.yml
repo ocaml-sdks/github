@@ -1,0 +1,88 @@
+# Build and test the OCaml packages.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# openapi-gen and graphql-gen are not released yet: pinned at a commit,
+# bumped with the code that needs it, so that their pushes do not break
+# this build.
+env:
+  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#0c90683cde79f3261a4a0dc6a1c2ce3718993ed5
+  GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#77c91e65087830aa7e3d0a0607a5848e5ca46404
+  PACKAGES: ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam ./github-api-eio.opam ./github-api-async.opam
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: opam pin add -n "$OPENAPI_GEN"
+      - run: opam pin add -n "$GRAPHQL_GEN"
+      - run: opam install --deps-only --with-test $PACKAGES
+      # Not dependencies of a package: gen/gen.sh needs the generators and
+      # ocamlformat; the examples link the curl backend and need mdx.
+      - run: opam install openapi-gen graphql-gen ocamlformat.0.30.0 openapi-lwt-curl mdx
+      # The opam files (generated from dune-project) as opam-repository
+      # checks them.
+      - run: opam lint *.opam
+      - run: opam exec -- dune build -p github-api,github-graphql,github-api-lwt,github-api-eio,github-api-async @install
+      - run: opam exec -- dune test test
+      # The examples and the README's code must compile.
+      - run: opam exec -- dune build ./examples
+      # api/ and graphql/ must be what gen/gen.sh writes from gen/spec/.
+      - run: opam exec -- ./gen/gen.sh && git diff --stat --exit-code -- api graphql
+
+  ocaml-4_14:
+    # The packages that allow OCaml 4.14.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "4.14"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: opam pin add -n "$OPENAPI_GEN"
+      - run: opam pin add -n "$GRAPHQL_GEN"
+      - run: opam install --deps-only --with-test ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam
+      - run: opam exec -- dune build -p github-api,github-graphql,github-api-lwt @install
+      - run: opam exec -- dune test test
+
+  opam-install:
+    # Each package installed by opam from this checkout, as opam-repository
+    # builds it: on its own, against the others installed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: opam pin add -n "$OPENAPI_GEN"
+      - run: opam pin add -n "$GRAPHQL_GEN"
+      - run: opam install $PACKAGES
+
+  lower-bounds:
+    # The oldest versions the opam files allow, as opam-repository's
+    # lower-bounds check.
+    runs-on: ubuntu-latest
+    env:
+      OPAMCRITERIA: "+removed,+count[version-lag,solution]"
+      OPAMFIXUPCRITERIA: "+removed,+count[version-lag,solution]"
+      OPAMUPGRADECRITERIA: "+removed,+count[version-lag,solution]"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - run: opam pin add -n "$OPENAPI_GEN"
+      - run: opam pin add -n "$GRAPHQL_GEN"
+      - run: opam install --deps-only $PACKAGES
+      - run: opam list --installed --columns=name,version
+      - run: opam exec -- dune build -p github-api,github-graphql,github-api-lwt,github-api-eio,github-api-async @install

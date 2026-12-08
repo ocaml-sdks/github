@@ -1,0 +1,28 @@
+(** The object type [ReopenedEvent].
+
+Represents a 'reopened' event on any [Closable]. *)
+
+open Graphql_select
+
+type t = Types.reopened_event
+
+(** Identifies the actor who performed the event. *)
+let actor (sel : ('a, Types.actor) Selection.t) : ('a option, t) Selection.t =
+  Field.obj "actor" "Actor" Field.named sel
+
+(** Object that was reopened. *)
+let closable (sel : ('a, Types.closable) Selection.t) : ('a, t) Selection.t =
+  Field.obj "closable" "Closable" Field.(non_null named) sel
+
+(** Identifies the date and time when the object was created. *)
+let created_at : (Ptime.t, t) Selection.t =
+  Field.scalar "createdAt" "DateTime" Field.(non_null named) Scalar.date_time
+
+(** The Node ID of the ReopenedEvent object *)
+let id : (t Id.t, t) Selection.t =
+  Field.scalar "id" "ID" Field.(non_null named) Id.jsont
+
+(** The reason the issue state was changed to open. *)
+let state_reason : (Types.issue_state_reason option, t) Selection.t =
+  Field.scalar "stateReason" "IssueStateReason" Field.named
+    Issue_state_reason.jsont

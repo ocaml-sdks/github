@@ -1,0 +1,61 @@
+(** The object type [ConvertedNoteToIssueEvent].
+
+Represents a 'converted_note_to_issue' event on a given issue or pull request. *)
+
+open Graphql_select
+
+type t = Types.converted_note_to_issue_event
+
+(** Identifies the actor who performed the event. *)
+let actor (sel : ('a, Types.actor) Selection.t) : ('a option, t) Selection.t =
+  Field.obj "actor" "Actor" Field.named sel
+
+(** Identifies the date and time when the object was created. *)
+let created_at : (Ptime.t, t) Selection.t =
+  Field.scalar "createdAt" "DateTime" Field.(non_null named) Scalar.date_time
+
+(** Identifies the primary key from the database. *)
+let database_id : (int64 option, t) Selection.t =
+  Field.scalar "databaseId" "Int" Field.named Scalar.int
+
+(** The Node ID of the ConvertedNoteToIssueEvent object *)
+let id : (t Id.t, t) Selection.t =
+  Field.scalar "id" "ID" Field.(non_null named) Id.jsont
+
+include (
+  struct
+    let project (sel : ('a, Types.project) Selection.t) :
+        ('a option, t) Selection.t =
+      Field.obj "project" "Project" Field.named sel
+  end :
+    sig
+      val project :
+        ('a, Types.project) Selection.t -> ('a option, t) Selection.t
+      [@@ocaml.deprecated
+        "Projects (classic) is being deprecated in favor of the new Projects \
+         experience, see: \
+         https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. \
+         Removal on 2025-04-01 UTC."]
+      (** Project referenced by event. *)
+    end)
+
+include (
+  struct
+    let project_card (sel : ('a, Types.project_card) Selection.t) :
+        ('a option, t) Selection.t =
+      Field.obj "projectCard" "ProjectCard" Field.named sel
+  end :
+    sig
+      val project_card :
+        ('a, Types.project_card) Selection.t -> ('a option, t) Selection.t
+      [@@ocaml.deprecated
+        "Projects (classic) is being deprecated in favor of the new Projects \
+         experience, see: \
+         https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. \
+         Removal on 2025-04-01 UTC."]
+      (** Project card referenced by this project event. *)
+    end)
+
+(** Column name referenced by this project event. *)
+let project_column_name : (string, t) Selection.t =
+  Field.scalar "projectColumnName" "String" Field.(non_null named) Jsont.string

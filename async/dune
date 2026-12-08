@@ -1,0 +1,5 @@
+; GitHub's API with openapi-async.
+(library
+ (name github_async)
+ (public_name github-api-async)
+ (libraries github_api openapi-runtime openapi-runtime.runner openapi-async graphql-select-openapi))
