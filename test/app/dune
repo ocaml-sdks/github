@@ -1,0 +1,8 @@
+; GitHub Apps without network: keys, JWTs, and the installation tokens'
+; provider against a fake runner.
+(test
+ (name test_app)
+ (package github-app)
+ (deps app-key.pem)
+ (libraries github_app github_api openapi-runtime openapi-runtime.runner mirage-crypto-pk mirage-crypto-rng x509
+  base64 ptime lwt lwt.unix))

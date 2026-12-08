@@ -1,0 +1,40 @@
+== Keys
+PKCS#8 header: -----BEGIN PRIVATE KEY-----
+PKCS#8: same key: true
+Ed25519: Github_app.key_of_pem: not an RSA key
+Garbage: refused
+== JWT
+header: {"alg":"RS256","typ":"JWT"}
+payload: {"iat":1796687940,"exp":1796688540,"iss":"Iv23li\"x"}
+signature: 256 bytes
+verifies: true
+no padding or URL-unsafe characters: true
+forged payload verifies: false
+same JWT for the same time: true
+== Installation tokens
+First request: a token
+  -> POST https://api.github.com/app/installations/42/access_tokens, signed JWT: true, body: {"repositories":["hello"]}
+  Authorization: Bearer ghs_1
+17 minutes later: the same token
+  Authorization: Bearer ghs_1
+5 minutes and 1 second before it expires: the same token
+  Authorization: Bearer ghs_1
+4 minutes and 59 seconds before: a new one
+  -> POST https://api.github.com/app/installations/42/access_tokens, signed JWT: true, body: {"repositories":["hello"]}
+  Authorization: Bearer ghs_2
+GitHub rejects it: a new one
+  -> POST https://api.github.com/app/installations/42/access_tokens, signed JWT: true, body: {"repositories":["hello"]}
+  Authorization: Bearer ghs_3
+Another request that GitHub rejected it for: the new one
+  Authorization: Bearer ghs_3
+Three requests at once, when the token is due: one renewal
+  -> POST https://api.github.com/app/installations/42/access_tokens, signed JWT: true, body: {"repositories":["hello"]}
+  request 1: Bearer ghs_4
+  request 2: Bearer ghs_4
+  request 3: Bearer ghs_4
+GitHub refuses the JWT: the provider fails
+  -> POST https://api.github.com/app/installations/42/access_tokens, signed JWT: true, body: {"repositories":["hello"]}
+  failed: HTTP 401: A JSON web token could not be decoded
+The next request tries again
+  -> POST https://api.github.com/app/installations/42/access_tokens, signed JWT: true, body: {"repositories":["hello"]}
+  Authorization: Bearer ghs_5

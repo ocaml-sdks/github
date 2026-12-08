@@ -11,7 +11,7 @@ on:
 env:
   OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#264b8fba2ce2f93a77f36d1e142ed96565913d88
   GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#77c91e65087830aa7e3d0a0607a5848e5ca46404
-  PACKAGES: ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam ./github-api-eio.opam ./github-api-async.opam
+  PACKAGES: ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam ./github-api-eio.opam ./github-api-async.opam ./github-app.opam
 
 jobs:
   native:
@@ -31,7 +31,7 @@ jobs:
       # The opam files (generated from dune-project) as opam-repository
       # checks them.
       - run: opam lint *.opam
-      - run: opam exec -- dune build -p github-api,github-graphql,github-api-lwt,github-api-eio,github-api-async @install
+      - run: opam exec -- dune build -p github-api,github-graphql,github-api-lwt,github-api-eio,github-api-async,github-app @install
       - run: opam exec -- dune test test
       # The examples and the README's code must compile.
       - run: opam exec -- dune build ./examples
@@ -49,8 +49,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "$OPENAPI_GEN"
       - run: opam pin add -n "$GRAPHQL_GEN"
-      - run: opam install --deps-only --with-test ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam
-      - run: opam exec -- dune build -p github-api,github-graphql,github-api-lwt @install
+      - run: opam install --deps-only --with-test ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam ./github-app.opam
+      - run: opam exec -- dune build -p github-api,github-graphql,github-api-lwt,github-app @install
       - run: opam exec -- dune test test
 
   opam-install:
@@ -85,4 +85,4 @@ jobs:
       - run: opam pin add -n "$GRAPHQL_GEN"
       - run: opam install --deps-only $PACKAGES
       - run: opam list --installed --columns=name,version
-      - run: opam exec -- dune build -p github-api,github-graphql,github-api-lwt,github-api-eio,github-api-async @install
+      - run: opam exec -- dune build -p github-api,github-graphql,github-api-lwt,github-api-eio,github-api-async,github-app @install

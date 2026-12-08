@@ -11,4 +11,4 @@
  (modules readme)
  (enabled_if (and (= %{profile} dev) %{bin-available:ocaml-mdx}))
  (libraries github_api github_graphql github_lwt graphql-select graphql-select-openapi openapi-runtime
-  openapi-runtime.runner openapi-lwt openapi-lwt-curl lwt lwt.unix github_eio eio))
+  openapi-runtime.runner openapi-lwt openapi-lwt-curl lwt lwt.unix github_eio eio github_app))
