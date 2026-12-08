@@ -152,3 +152,39 @@ let viewer_can_close : (bool, t) Selection.t =
 (** Indicates if the object can be reopened by the viewer. *)
 let viewer_can_reopen : (bool, t) Selection.t =
   Field.scalar "viewerCanReopen" "Boolean" Field.(non_null named) Jsont.bool
+
+(** [issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for issues returned from the connection.}
+ {- [labels]: A list of label names to filter the pull requests by.}
+ {- [states]: A list of states to filter the issues by.}
+ {- [filter_by]: Filtering options for issues returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let issues_paged ?order_by ?labels ?states ?filter_by ?after ?first
+    (sel : ('a, Types.issue) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Milestone"
+    (fun after ->
+      issues ?order_by ?labels ?states ?filter_by ?after ?first
+        (Connection.page sel))
+    after
+
+(** [pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [states]: A list of states to filter the pull requests by.}
+ {- [labels]: A list of label names to filter the pull requests by.}
+ {- [head_ref_name]: The head ref name to filter the pull requests by.}
+ {- [base_ref_name]: The base ref name to filter the pull requests by.}
+ {- [order_by]: Ordering options for pull requests returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let pull_requests_paged ?states ?labels ?head_ref_name ?base_ref_name ?order_by
+    ?after ?first (sel : ('a, Types.pull_request) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Milestone"
+    (fun after ->
+      pull_requests ?states ?labels ?head_ref_name ?base_ref_name ?order_by
+        ?after ?first (Connection.page sel))
+    after

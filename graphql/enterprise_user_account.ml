@@ -114,3 +114,35 @@ let url : (Types.uri, t) Selection.t =
 (** The user within the enterprise. *)
 let user (sel : ('a, Types.user) Selection.t) : ('a option, t) Selection.t =
   Field.obj "user" "User" Field.named sel
+
+(** [enterprise_installations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [query]: The search string to look for.}
+ {- [order_by]: Ordering options for installations returned from the connection.}
+ {- [role]: The role of the user in the installation.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let enterprise_installations_paged ?query ?order_by ?role ?after ?first
+    (sel : ('a, Types.enterprise_server_installation) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"EnterpriseUserAccount"
+    (fun after ->
+      enterprise_installations ?query ?order_by ?role ?after ?first
+        (Connection.page sel))
+    after
+
+(** [organizations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [query]: The search string to look for.}
+ {- [order_by]: Ordering options for organizations returned from the connection.}
+ {- [role]: The role of the user in the enterprise organization.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let organizations_paged ?query ?order_by ?role ?after ?first
+    (sel : ('a, Types.organization) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"EnterpriseUserAccount"
+    (fun after ->
+      organizations ?query ?order_by ?role ?after ?first (Connection.page sel))
+    after

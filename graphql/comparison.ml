@@ -54,3 +54,14 @@ let status : (Types.comparison_status, t) Selection.t =
   Field.scalar "status" "ComparisonStatus"
     Field.(non_null named)
     Comparison_status.jsont
+
+(** [commits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let commits_paged ?after ?first (sel : ('a, Types.commit) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Comparison"
+    (fun after -> commits ?after ?first (Connection.page sel))
+    after

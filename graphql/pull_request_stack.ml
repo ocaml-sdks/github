@@ -42,3 +42,15 @@ let number : (int, t) Selection.t =
 (** The total number of pull requests in the stack *)
 let size : (int64, t) Selection.t =
   Field.scalar "size" "Int" Field.(non_null named) Scalar.int
+
+(** [entries] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let entries_paged ?after ?first
+    (sel : ('a, Types.pull_request_stack_entry) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequestStack"
+    (fun after -> entries ?after ?first (Connection.page sel))
+    after

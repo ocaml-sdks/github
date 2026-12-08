@@ -38,3 +38,15 @@ let id : (t Id.t, t) Selection.t =
 (** The combined status for the commit. *)
 let state : (Types.status_state, t) Selection.t =
   Field.scalar "state" "StatusState" Field.(non_null named) Status_state.jsont
+
+(** [contexts] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let contexts_paged ?after ?first
+    (sel : ('a, Types.status_check_rollup_context) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"StatusCheckRollup"
+    (fun after -> contexts ?after ?first (Connection.page sel))
+    after

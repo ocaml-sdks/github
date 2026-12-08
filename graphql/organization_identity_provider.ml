@@ -62,3 +62,20 @@ let signature_method : (Types.uri option, t) Selection.t =
 (** The URL endpoint for the Identity Provider's SAML SSO. *)
 let sso_url : (Types.uri option, t) Selection.t =
   Field.scalar "ssoUrl" "URI" Field.named Uri.jsont
+
+(** [external_identities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [members_only]: Filter to external identities with valid org membership only}
+ {- [login]: Filter to external identities with the users login}
+ {- [user_name]: Filter to external identities with the users userName/NameID attribute}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let external_identities_paged ?members_only ?login ?user_name ?after ?first
+    (sel : ('a, Types.external_identity) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"OrganizationIdentityProvider"
+    (fun after ->
+      external_identities ?members_only ?login ?user_name ?after ?first
+        (Connection.page sel))
+    after

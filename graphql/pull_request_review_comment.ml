@@ -295,3 +295,31 @@ let viewer_cannot_update_reasons :
 (** Did the viewer author this comment. *)
 let viewer_did_author : (bool, t) Selection.t =
   Field.scalar "viewerDidAuthor" "Boolean" Field.(non_null named) Jsont.bool
+
+(** [reactions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [content]: Allows filtering Reactions by emoji.}
+ {- [order_by]: Allows specifying the order in which reactions are returned.}} *)
+let reactions_paged ?after ?first ?content ?order_by
+    (sel : ('a, Types.reaction) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequestReviewComment"
+    (fun after ->
+      reactions ?after ?first ?content ?order_by (Connection.page sel))
+    after
+
+(** [user_content_edits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let user_content_edits_paged ?after ?first
+    (sel : ('a, Types.user_content_edit) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequestReviewComment"
+    (fun after ->
+      Connection.or_empty
+        (user_content_edits ?after ?first (Connection.page sel)))
+    after

@@ -52,3 +52,14 @@ let pull_request (sel : ('a, Types.pull_request) Selection.t) :
 let repository (sel : ('a, Types.repository) Selection.t) : ('a, t) Selection.t
     =
   Field.obj "repository" "Repository" Field.(non_null named) sel
+
+(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let comments_paged ?after ?first (sel : ('a, Types.commit_comment) Selection.t)
+    : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequestCommitCommentThread"
+    (fun after -> comments ?after ?first (Connection.page sel))
+    after

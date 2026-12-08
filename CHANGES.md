@@ -21,7 +21,10 @@ First release.
 - `github-graphql`: GitHub's GraphQL API, one module per type of its
   schema, for graphql-select's typed queries, generated with
   graphql-gen. Integers follow the same rule as the REST API's: an
-  issue's `number` is an `int` in both.
+  issue's `number` is an `int` in both. Each connection field that
+  takes `first` and `after` has a variant, such as
+  `Repository.issues_paged`, whose pages carry the query of the next
+  one, which the runners' `Graphql.drain` runs.
 - `github-api-lwt`, `github-api-eio`, `github-api-async`: the runners,
   which send REST operations and GraphQL queries with GitHub's base URL,
   API version, retry rules (rate limits, including GraphQL's) and pacing

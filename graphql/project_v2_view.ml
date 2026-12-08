@@ -314,3 +314,60 @@ include (
  {- [last]: Returns the last {e n} elements from the list.}
  {- [order_by]: Ordering options for the project v2 fields returned from the connection.}} *)
     end)
+
+(** [fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for the project v2 fields returned from the connection.}} *)
+let fields_paged ?after ?first ?order_by
+    (sel : ('a, Types.project_v2_field_configuration) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"ProjectV2View"
+    (fun after ->
+      Connection.or_empty (fields ?after ?first ?order_by (Connection.page sel)))
+    after
+
+(** [group_by_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for the project v2 fields returned from the connection.}} *)
+let group_by_fields_paged ?after ?first ?order_by
+    (sel : ('a, Types.project_v2_field_configuration) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"ProjectV2View"
+    (fun after ->
+      Connection.or_empty
+        (group_by_fields ?after ?first ?order_by (Connection.page sel)))
+    after
+
+(** [sort_by_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let sort_by_fields_paged ?after ?first
+    (sel : ('a, Types.project_v2_sort_by_field) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"ProjectV2View"
+    (fun after ->
+      Connection.or_empty (sort_by_fields ?after ?first (Connection.page sel)))
+    after
+
+(** [vertical_group_by_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for the project v2 fields returned from the connection.}} *)
+let vertical_group_by_fields_paged ?after ?first ?order_by
+    (sel : ('a, Types.project_v2_field_configuration) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"ProjectV2View"
+    (fun after ->
+      Connection.or_empty
+        (vertical_group_by_fields ?after ?first ?order_by (Connection.page sel)))
+    after

@@ -78,3 +78,22 @@ let name : (string, t) Selection.t =
 let pinned_fields (sel : ('a, Types.issue_fields) Selection.t) :
     ('a list option, t) Selection.t =
   Field.obj "pinnedFields" "IssueFields" Field.(list (non_null named)) sel
+
+(** [issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for issues returned from the connection.}
+ {- [labels]: A list of label names to filter the pull requests by.}
+ {- [states]: A list of states to filter the issues by.}
+ {- [filter_by]: Filtering options for issues returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [repository_id]: Target repository to load the issues from.}} *)
+let issues_paged ?order_by ?labels ?states ?filter_by ?after ?first
+    ~repository_id (sel : ('a, Types.issue) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"IssueType"
+    (fun after ->
+      issues ?order_by ?labels ?states ?filter_by ?after ?first ~repository_id
+        (Connection.page sel))
+    after

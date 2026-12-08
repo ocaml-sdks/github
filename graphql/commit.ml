@@ -374,3 +374,106 @@ let viewer_subscription : (Types.subscription_state option, t) Selection.t =
 (** Returns a URL to download a zipball archive for a repository. Note: For private repositories, these links are temporary and expire after five minutes. *)
 let zipball_url : (Types.uri, t) Selection.t =
   Field.scalar "zipballUrl" "URI" Field.(non_null named) Uri.jsont
+
+(** [associated_pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for pull requests.}} *)
+let associated_pull_requests_paged ?after ?first ?order_by
+    (sel : ('a, Types.pull_request) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Commit"
+    (fun after ->
+      Connection.or_empty
+        (associated_pull_requests ?after ?first ?order_by (Connection.page sel)))
+    after
+
+(** [authors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let authors_paged ?after ?first (sel : ('a, Types.git_actor) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Commit"
+    (fun after -> authors ?after ?first (Connection.page sel))
+    after
+
+(** [check_suites] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [filter_by]: Filters the check suites by this type.}} *)
+let check_suites_paged ?after ?first ?filter_by
+    (sel : ('a, Types.check_suite) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Commit"
+    (fun after ->
+      Connection.or_empty
+        (check_suites ?after ?first ?filter_by (Connection.page sel)))
+    after
+
+(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let comments_paged ?after ?first (sel : ('a, Types.commit_comment) Selection.t)
+    : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Commit"
+    (fun after -> comments ?after ?first (Connection.page sel))
+    after
+
+(** [deployments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [environments]: Environments to list deployments for}
+ {- [order_by]: Ordering options for deployments returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let deployments_paged ?environments ?order_by ?after ?first
+    (sel : ('a, Types.deployment) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Commit"
+    (fun after ->
+      Connection.or_empty
+        (deployments ?environments ?order_by ?after ?first (Connection.page sel)))
+    after
+
+(** [history] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [path]: If non-null, filters history to only show commits touching files under this path.}
+ {- [author]: If non-null, filters history to only show commits with matching authorship.}
+ {- [since]: Allows specifying a beginning time or date for fetching commits. Unexpected results may be returned for dates not between 1970-01-01 and 2099-12-13 (inclusive).}
+ {- [until]: Allows specifying an ending time or date for fetching commits. Unexpected results may be returned for dates not between 1970-01-01 and 2099-12-13 (inclusive).}} *)
+let history_paged ?after ?first ?path ?author ?since ?until
+    (sel : ('a, Types.commit) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Commit"
+    (fun after ->
+      history ?after ?first ?path ?author ?since ?until (Connection.page sel))
+    after
+
+(** [parents] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let parents_paged ?after ?first (sel : ('a, Types.commit) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Commit"
+    (fun after -> parents ?after ?first (Connection.page sel))
+    after
+
+(** [submodules] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let submodules_paged ?after ?first (sel : ('a, Types.submodule) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Commit"
+    (fun after -> submodules ?after ?first (Connection.page sel))
+    after

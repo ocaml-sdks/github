@@ -120,3 +120,31 @@ let updated_at : (Ptime.t, t) Selection.t =
 (** Whether the viewer can administer this team. *)
 let viewer_can_administer : (bool, t) Selection.t =
   Field.scalar "viewerCanAdminister" "Boolean" Field.(non_null named) Jsont.bool
+
+(** [assigned_organizations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for organizations returned from the connection.}} *)
+let assigned_organizations_paged ?after ?first ?order_by
+    (sel : ('a, Types.organization) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"EnterpriseTeam"
+    (fun after ->
+      assigned_organizations ?after ?first ?order_by (Connection.page sel))
+    after
+
+(** [enterprise_team_members] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [query]: The search string to look for.}
+ {- [order_by]: Order for the connection.}} *)
+let enterprise_team_members_paged ?after ?first ?query ?order_by
+    (sel : ('a, Types.user) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"EnterpriseTeam"
+    (fun after ->
+      enterprise_team_members ?after ?first ?query ?order_by
+        (Connection.page sel))
+    after

@@ -144,8 +144,10 @@ The query's type follows the schema: `repository` may be `null`, so the
 result is an option, and so is an issue's author, which may be a deleted
 account. The program needs `github-graphql` and `graphql-select-openapi`
 too. GitHub's GraphQL API needs a token, even for public data.
-[`examples/issues.ml`](examples/issues.ml) follows the pages of the
-issues, with `Github_lwt.Graphql.fold_pages`.
+[`examples/issues.ml`](examples/issues.ml) gets all the open issues
+with their labels, page after page: `Repository.issues_paged` and
+`Issue.labels_paged` give pages that carry the query of the next one,
+and `Github_lwt.Graphql.drain` runs those queries.
 
 ### Errors
 

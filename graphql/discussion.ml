@@ -276,3 +276,56 @@ let viewer_has_upvoted : (bool, t) Selection.t =
 let viewer_subscription : (Types.subscription_state option, t) Selection.t =
   Field.scalar "viewerSubscription" "SubscriptionState" Field.named
     Subscription_state.jsont
+
+(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let comments_paged ?after ?first
+    (sel : ('a, Types.discussion_comment) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Discussion"
+    (fun after -> comments ?after ?first (Connection.page sel))
+    after
+
+(** [labels] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for labels returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let labels_paged ?order_by ?after ?first (sel : ('a, Types.label) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Discussion"
+    (fun after ->
+      Connection.or_empty (labels ?order_by ?after ?first (Connection.page sel)))
+    after
+
+(** [reactions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [content]: Allows filtering Reactions by emoji.}
+ {- [order_by]: Allows specifying the order in which reactions are returned.}} *)
+let reactions_paged ?after ?first ?content ?order_by
+    (sel : ('a, Types.reaction) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Discussion"
+    (fun after ->
+      reactions ?after ?first ?content ?order_by (Connection.page sel))
+    after
+
+(** [user_content_edits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let user_content_edits_paged ?after ?first
+    (sel : ('a, Types.user_content_edit) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Discussion"
+    (fun after ->
+      Connection.or_empty
+        (user_content_edits ?after ?first (Connection.page sel)))
+    after

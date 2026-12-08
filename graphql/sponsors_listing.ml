@@ -133,3 +133,19 @@ let tiers ?after ?before ?first ?last ?order_by ?include_unpublished
 (** The HTTP URL for this Sponsors listing. *)
 let url : (Types.uri, t) Selection.t =
   Field.scalar "url" "URI" Field.(non_null named) Uri.jsont
+
+(** [tiers] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for Sponsors tiers returned from the connection.}
+ {- [include_unpublished]: Whether to include tiers that aren't published. Only admins of the Sponsors listing can see draft tiers. Only admins of the Sponsors listing and viewers who are currently sponsoring on a retired tier can see those retired tiers. Defaults to including only published tiers, which are visible to anyone who can see the GitHub Sponsors profile.}} *)
+let tiers_paged ?after ?first ?order_by ?include_unpublished
+    (sel : ('a, Types.sponsors_tier) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"SponsorsListing"
+    (fun after ->
+      Connection.or_empty
+        (tiers ?after ?first ?order_by ?include_unpublished
+           (Connection.page sel)))
+    after

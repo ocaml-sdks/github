@@ -53,3 +53,18 @@ let viewer_can_vote : (bool, t) Selection.t =
 (** Indicates if the viewer has voted for any option in this poll. *)
 let viewer_has_voted : (bool, t) Selection.t =
   Field.scalar "viewerHasVoted" "Boolean" Field.(non_null named) Jsont.bool
+
+(** [options] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: How to order the options for the discussion poll.}} *)
+let options_paged ?after ?first ?order_by
+    (sel : ('a, Types.discussion_poll_option) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"DiscussionPoll"
+    (fun after ->
+      Connection.or_empty
+        (options ?after ?first ?order_by (Connection.page sel)))
+    after

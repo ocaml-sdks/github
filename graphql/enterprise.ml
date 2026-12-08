@@ -338,3 +338,122 @@ let viewer_is_admin : (bool, t) Selection.t =
 (** The URL of the enterprise website. *)
 let website_url : (Types.uri option, t) Selection.t =
   Field.scalar "websiteUrl" "URI" Field.named Uri.jsont
+
+(** [enterprise_teams] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [query]: The search string to look for.}
+ {- [user_logins]: User logins to filter by. A maximum of 3 logins can be passed.}
+ {- [order_by]: Ordering options for enterprise teams returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let enterprise_teams_paged ?query ?user_logins ?order_by ?after ?first
+    (sel : ('a, Types.enterprise_team) Selection.t) : ('a Page.t, t) Selection.t
+    =
+  Page.field ~typename:"Enterprise"
+    (fun after ->
+      enterprise_teams ?query ?user_logins ?order_by ?after ?first
+        (Connection.page sel))
+    after
+
+(** [innersource_vulnerabilities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for the returned vulnerabilities.}
+ {- [ecosystem]: An ecosystem to filter vulnerabilities by.}
+ {- [package]: A package name to filter vulnerabilities by.}
+ {- [severities]: A list of severities to filter vulnerabilities by.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let innersource_vulnerabilities_paged ?order_by ?ecosystem ?package ?severities
+    ?after ?first (sel : ('a, Types.security_vulnerability) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Enterprise"
+    (fun after ->
+      innersource_vulnerabilities ?order_by ?ecosystem ?package ?severities
+        ?after ?first (Connection.page sel))
+    after
+
+(** [members] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [organization_logins]: Only return members within the organizations with these logins}
+ {- [query]: The search string to look for.}
+ {- [order_by]: Ordering options for members returned from the connection.}
+ {- [role]: The role of the user in the enterprise organization or server.}
+ {- [deployment]: Only return members within the selected GitHub Enterprise deployment}
+ {- [has_two_factor_enabled]: Only return members with this two-factor authentication status. Does not include members who only have an account on a GitHub Enterprise Server instance.
+
+{b Upcoming Change on 2025-04-01 UTC} {b Description:} [hasTwoFactorEnabled] will be removed. Use [two_factor_method_security] instead. {b Reason:} [has_two_factor_enabled] will be removed.}
+ {- [two_factor_method_security]: Only return members with this type of two-factor authentication method. Does not include members who only have an account on a GitHub Enterprise Server instance.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let members_paged ?organization_logins ?query ?order_by ?role ?deployment
+    ?has_two_factor_enabled ?two_factor_method_security ?after ?first
+    (sel : ('a, Types.enterprise_member) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Enterprise"
+    (fun after ->
+      members ?organization_logins ?query ?order_by ?role ?deployment
+        ?has_two_factor_enabled ?two_factor_method_security ?after ?first
+        (Connection.page sel))
+    after
+
+(** [organizations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [query]: The search string to look for.}
+ {- [viewer_organization_role]: The viewer's role in an organization.}
+ {- [order_by]: Ordering options for organizations returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let organizations_paged ?query ?viewer_organization_role ?order_by ?after ?first
+    (sel : ('a, Types.organization) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Enterprise"
+    (fun after ->
+      organizations ?query ?viewer_organization_role ?order_by ?after ?first
+        (Connection.page sel))
+    after
+
+(** [repository_custom_properties] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let repository_custom_properties_paged ?after ?first
+    (sel : ('a, Types.repository_custom_property) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Enterprise"
+    (fun after ->
+      Connection.or_empty
+        (repository_custom_properties ?after ?first (Connection.page sel)))
+    after
+
+(** [rulesets] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let rulesets_paged ?after ?first
+    (sel : ('a, Types.repository_ruleset) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Enterprise"
+    (fun after ->
+      Connection.or_empty (rulesets ?after ?first (Connection.page sel)))
+    after
+
+(** [user_namespace_repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [query]: The search string to look for.}
+ {- [order_by]: Ordering options for repositories returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let user_namespace_repositories_paged ?query ?order_by ?after ?first
+    (sel : ('a, Types.user_namespace_repository) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Enterprise"
+    (fun after ->
+      user_namespace_repositories ?query ?order_by ?after ?first
+        (Connection.page sel))
+    after

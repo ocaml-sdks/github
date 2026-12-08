@@ -1,6 +1,9 @@
 (* Reads only, with a token: REST requests that need one, the rate
    limits, the response cache (a 304 the second time), and GraphQL,
-   with fold_pages. About 12 requests. Prints no token.
+   with fold_pages, and with the pages of the _paged variants: the labels
+   of a few issues, one a page, against those that one page of 100 gives,
+   and the second pages of issues and of a search. About 30 requests.
+   Prints no token.
 
    GITHUB_TOKEN=... dune exec ./checks/live/token_check.exe *)
 module Gh = Github_lwt
@@ -81,6 +84,96 @@ let main () =
   (match r with
   | Ok n -> Printf.printf "ok    fold_pages, a repository that does not exist: %d issues in %d pages\n%!" n !pages
   | Error e -> Format.printf "note  fold_pages, a repository that does not exist: %a@." G.pp_failure e);
+  print_endline "== GraphQL pages";
+  (* Each issue that has more than one label gets the others with queries
+     of its own, through node(id:): they must be those that a page of 100
+     gives, in the same order. *)
+  let* r =
+    Gh.Graphql.run client
+      (G.Query.op
+         (Query.repository ~owner:"ocaml" ~name:"dune"
+            (Repository.issues_paged ~first:5 ~states:[ `OPEN ]
+               (let+ number = Issue.number
+                and+ all = Issue.labels ~first:100 (Connection.nodes Label.name)
+                and+ labels = Issue.labels_paged ~first:1 Label.name in
+                (number, Option.value all ~default:[], labels)))))
+  in
+  let numbers (l : (int * _ * _) list) = List.map (fun (n, _, _) -> n) l in
+  let* () =
+    match r with
+    | Error e -> Lwt.return (fail "issues_paged" G.pp_failure e)
+    | Ok None -> Lwt.return (fail "issues_paged" Format.pp_print_string "no repository")
+    | Ok (Some issues) -> (
+        let pages = ref 0 and labels = ref 0 in
+        let* () =
+          Lwt_list.iter_s
+            (fun (number, all, page) ->
+              let* r =
+                Gh.Graphql.fold_page client page
+                  (fun acc l ->
+                    incr pages;
+                    Lwt.return (acc @ l))
+                  []
+              in
+              match r with
+              | Ok l when l = all ->
+                  labels := !labels + List.length l;
+                  Lwt.return_unit
+              | Ok l ->
+                  Lwt.return
+                    (fail
+                       (Printf.sprintf "labels_paged, issue #%d" number)
+                       Format.pp_print_string
+                       (Printf.sprintf "[%s], but a page of 100 gives [%s]" (String.concat ", " l) (String.concat ", " all)))
+              | Error e -> Lwt.return (fail (Printf.sprintf "labels_paged, issue #%d" number) G.pp_failure e))
+            issues.items
+        in
+        let n = List.length issues.items in
+        Printf.printf "ok    labels_paged ~first:1: %d labels of %d issues, in %d pages, %d of them through node(id:)\n%!"
+          !labels n !pages (!pages - n);
+        match issues.next with
+        | None -> Lwt.return (fail "issues_paged" Format.pp_print_string "no next page")
+        | Some q -> (
+            let* r = Gh.Graphql.run client (G.Query.op q) in
+            Lwt.return
+            @@
+            match r with
+            | Error e -> fail "issues_paged, the next page" G.pp_failure e
+            | Ok next ->
+                let first = numbers issues.items and second = numbers next.items in
+                if second <> [] && List.for_all (fun n -> not (List.mem n first)) second then
+                  Printf.printf "ok    issues_paged, the next page: #%s\n%!"
+                    (String.concat ", #" (List.map string_of_int second))
+                else
+                  fail "issues_paged, the next page" Format.pp_print_string
+                    (Printf.sprintf "#%s after #%s"
+                       (String.concat ", #" (List.map string_of_int second))
+                       (String.concat ", #" (List.map string_of_int first)))))
+  in
+  (* Under Query: the next page repeats the field with the next cursor. *)
+  let search = Query.search_paged ~first:3 ~query:"repo:ocaml/dune is:issue" ~type_:`ISSUE (Search_result_item.on_issue Issue.number) in
+  let* r = Gh.Graphql.run client (G.Query.op search) in
+  let* () =
+    match r with
+    | Error e -> Lwt.return (fail "search_paged" G.pp_failure e)
+    | Ok first -> (
+        match first.next with
+        | None -> Lwt.return (fail "search_paged" Format.pp_print_string "no next page")
+        | Some q -> (
+            let* r = Gh.Graphql.run client (G.Query.op q) in
+            Lwt.return
+            @@
+            match r with
+            | Error e -> fail "search_paged, the next page" G.pp_failure e
+            | Ok second ->
+                let ids l = List.filter_map Fun.id l in
+                let a = ids first.items and b = ids second.items in
+                if List.length a = 3 && List.length b = 3 && List.for_all (fun n -> not (List.mem n a)) b then
+                  Printf.printf "ok    search_paged: #%s, then #%s\n%!"
+                    (String.concat ", #" (List.map string_of_int a))
+                    (String.concat ", #" (List.map string_of_int b))
+                else fail "search_paged" Format.pp_print_string "pages that overlap, or not of 3 issues"))
+  in
   Lwt.return (Printf.printf "%d failure(s)\n" !failures)
 
 let () = Lwt_main.run (main ())

@@ -51,3 +51,15 @@ let protection_rules ?after ?before ?first ?last
         Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
+
+(** [protection_rules] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let protection_rules_paged ?after ?first
+    (sel : ('a, Types.deployment_protection_rule) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Environment"
+    (fun after -> protection_rules ?after ?first (Connection.page sel))
+    after

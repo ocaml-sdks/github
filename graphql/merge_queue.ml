@@ -52,3 +52,16 @@ let resource_path : (Types.uri, t) Selection.t =
 (** The HTTP URL for this merge queue *)
 let url : (Types.uri, t) Selection.t =
   Field.scalar "url" "URI" Field.(non_null named) Uri.jsont
+
+(** [entries] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let entries_paged ?after ?first
+    (sel : ('a, Types.merge_queue_entry) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"MergeQueue"
+    (fun after ->
+      Connection.or_empty (entries ?after ?first (Connection.page sel)))
+    after

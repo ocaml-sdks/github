@@ -122,3 +122,17 @@ let viewer_cannot_update_reasons :
 (** Did the viewer author this comment. *)
 let viewer_did_author : (bool, t) Selection.t =
   Field.scalar "viewerDidAuthor" "Boolean" Field.(non_null named) Jsont.bool
+
+(** [user_content_edits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let user_content_edits_paged ?after ?first
+    (sel : ('a, Types.user_content_edit) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"GistComment"
+    (fun after ->
+      Connection.or_empty
+        (user_content_edits ?after ?first (Connection.page sel)))
+    after

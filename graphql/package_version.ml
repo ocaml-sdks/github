@@ -68,3 +68,15 @@ let summary : (string option, t) Selection.t =
 (** The version string. *)
 let version : (string, t) Selection.t =
   Field.scalar "version" "String" Field.(non_null named) Jsont.string
+
+(** [files] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering of the returned package files.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let files_paged ?order_by ?after ?first
+    (sel : ('a, Types.package_file) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PackageVersion"
+    (fun after -> files ?order_by ?after ?first (Connection.page sel))
+    after

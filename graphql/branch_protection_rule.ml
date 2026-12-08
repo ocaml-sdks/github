@@ -274,3 +274,79 @@ let review_dismissal_allowances ?after ?before ?first ?last
         Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
+
+(** [branch_protection_rule_conflicts] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let branch_protection_rule_conflicts_paged ?after ?first
+    (sel : ('a, Types.branch_protection_rule_conflict) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"BranchProtectionRule"
+    (fun after ->
+      branch_protection_rule_conflicts ?after ?first (Connection.page sel))
+    after
+
+(** [bypass_force_push_allowances] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let bypass_force_push_allowances_paged ?after ?first
+    (sel : ('a, Types.bypass_force_push_allowance) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"BranchProtectionRule"
+    (fun after ->
+      bypass_force_push_allowances ?after ?first (Connection.page sel))
+    after
+
+(** [bypass_pull_request_allowances] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let bypass_pull_request_allowances_paged ?after ?first
+    (sel : ('a, Types.bypass_pull_request_allowance) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"BranchProtectionRule"
+    (fun after ->
+      bypass_pull_request_allowances ?after ?first (Connection.page sel))
+    after
+
+(** [matching_refs] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [query]: Filters refs with query on name}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let matching_refs_paged ?query ?after ?first
+    (sel : ('a, Types.ref_2) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"BranchProtectionRule"
+    (fun after -> matching_refs ?query ?after ?first (Connection.page sel))
+    after
+
+(** [push_allowances] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let push_allowances_paged ?after ?first
+    (sel : ('a, Types.push_allowance) Selection.t) : ('a Page.t, t) Selection.t
+    =
+  Page.field ~typename:"BranchProtectionRule"
+    (fun after -> push_allowances ?after ?first (Connection.page sel))
+    after
+
+(** [review_dismissal_allowances] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let review_dismissal_allowances_paged ?after ?first
+    (sel : ('a, Types.review_dismissal_allowance) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"BranchProtectionRule"
+    (fun after ->
+      review_dismissal_allowances ?after ?first (Connection.page sel))
+    after

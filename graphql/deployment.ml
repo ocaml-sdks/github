@@ -95,3 +95,16 @@ let task : (string option, t) Selection.t =
 (** Identifies the date and time when the object was last updated. *)
 let updated_at : (Ptime.t, t) Selection.t =
   Field.scalar "updatedAt" "DateTime" Field.(non_null named) Scalar.date_time
+
+(** [statuses] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let statuses_paged ?after ?first
+    (sel : ('a, Types.deployment_status) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Deployment"
+    (fun after ->
+      Connection.or_empty (statuses ?after ?first (Connection.page sel)))
+    after

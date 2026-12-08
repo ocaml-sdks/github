@@ -1689,3 +1689,542 @@ let web_commit_signoff_required : (bool, t) Selection.t =
   Field.scalar "webCommitSignoffRequired" "Boolean"
     Field.(non_null named)
     Jsont.bool
+
+(** [assignable_users] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [query]: Filters users with query on user name and login.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let assignable_users_paged ?query ?after ?first
+    (sel : ('a, Types.user) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after -> assignable_users ?query ?after ?first (Connection.page sel))
+    after
+
+(** [branch_protection_rules] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let branch_protection_rules_paged ?after ?first
+    (sel : ('a, Types.branch_protection_rule) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after -> branch_protection_rules ?after ?first (Connection.page sel))
+    after
+
+(** [collaborators] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [affiliation]: Collaborators affiliation level with a repository.}
+ {- [login]: The login of one specific collaborator.}
+ {- [query]: Filters users with query on user name and login}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let collaborators_paged ?affiliation ?login ?query ?after ?first
+    (sel : ('a, Types.user) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (collaborators ?affiliation ?login ?query ?after ?first
+           (Connection.page sel)))
+    after
+
+(** [commit_comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let commit_comments_paged ?after ?first
+    (sel : ('a, Types.commit_comment) Selection.t) : ('a Page.t, t) Selection.t
+    =
+  Page.field ~typename:"Repository"
+    (fun after -> commit_comments ?after ?first (Connection.page sel))
+    after
+
+(** [dependency_graph_manifests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [with_dependencies]: Flag to scope to only manifests with dependencies}
+ {- [dependencies_first]: Number of dependencies to fetch}
+ {- [dependencies_after]: Cursor to paginate dependencies}} *)
+let dependency_graph_manifests_paged ?after ?first ?with_dependencies
+    ?dependencies_first ?dependencies_after
+    (sel : ('a, Types.dependency_graph_manifest) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (dependency_graph_manifests ?after ?first ?with_dependencies
+           ?dependencies_first ?dependencies_after (Connection.page sel)))
+    after
+
+(** [deploy_keys] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let deploy_keys_paged ?after ?first (sel : ('a, Types.deploy_key) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after -> deploy_keys ?after ?first (Connection.page sel))
+    after
+
+(** [deployments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [environments]: Environments to list deployments for}
+ {- [order_by]: Ordering options for deployments returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let deployments_paged ?environments ?order_by ?after ?first
+    (sel : ('a, Types.deployment) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      deployments ?environments ?order_by ?after ?first (Connection.page sel))
+    after
+
+(** [discussion_categories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [filter_by_assignable]: Filter by categories that are assignable by the viewer.}} *)
+let discussion_categories_paged ?after ?first ?filter_by_assignable
+    (sel : ('a, Types.discussion_category) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      discussion_categories ?after ?first ?filter_by_assignable
+        (Connection.page sel))
+    after
+
+(** [discussions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [category_id]: Only include discussions that belong to the category with this ID.}
+ {- [states]: A list of states to filter the discussions by.}
+ {- [order_by]: Ordering options for discussions returned from the connection.}
+ {- [answered]: Only show answered or unanswered discussions}} *)
+let discussions_paged ?after ?first ?category_id ?states ?order_by ?answered
+    (sel : ('a, Types.discussion) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      discussions ?after ?first ?category_id ?states ?order_by ?answered
+        (Connection.page sel))
+    after
+
+(** [environments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for the environments}
+ {- [pinned_environment_filter]: Filter to control pinned environments return}
+ {- [names]: The names of the environments to be returned.}} *)
+let environments_paged ?after ?first ?order_by ?pinned_environment_filter ?names
+    (sel : ('a, Types.environment) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      environments ?after ?first ?order_by ?pinned_environment_filter ?names
+        (Connection.page sel))
+    after
+
+(** [forks] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [privacy]: If non-null, filters repositories according to privacy. Internal repositories are considered private; consider using the visibility argument if only internal repositories are needed. Cannot be combined with the visibility argument.}
+ {- [visibility]: If non-null, filters repositories according to visibility. Cannot be combined with the privacy argument.}
+ {- [order_by]: Ordering options for repositories returned from the connection}
+ {- [affiliations]: Array of viewer's affiliation options for repositories returned from the connection. For example, OWNER will include only repositories that the current viewer owns.}
+ {- [owner_affiliations]: Array of owner's affiliation options for repositories returned from the connection. For example, OWNER will include only repositories that the organization or user being viewed owns.}
+ {- [is_locked]: If non-null, filters repositories according to whether they have been locked}
+ {- [has_issues_enabled]: If non-null, filters repositories according to whether they have issues enabled}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let forks_paged ?privacy ?visibility ?order_by ?affiliations ?owner_affiliations
+    ?is_locked ?has_issues_enabled ?after ?first
+    (sel : ('a, Types.repository) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      forks ?privacy ?visibility ?order_by ?affiliations ?owner_affiliations
+        ?is_locked ?has_issues_enabled ?after ?first (Connection.page sel))
+    after
+
+(** [issue_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for issue fields returned from the connection.}} *)
+let issue_fields_paged ?after ?first ?order_by
+    (sel : ('a, Types.issue_fields) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (issue_fields ?after ?first ?order_by (Connection.page sel)))
+    after
+
+(** [issue_types] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for issue types returned from the connection.}} *)
+let issue_types_paged ?after ?first ?order_by
+    (sel : ('a, Types.issue_type) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (issue_types ?after ?first ?order_by (Connection.page sel)))
+    after
+
+(** [issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for issues returned from the connection.}
+ {- [labels]: A list of label names to filter the pull requests by.}
+ {- [states]: A list of states to filter the issues by.}
+ {- [filter_by]: Filtering options for issues returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let issues_paged ?order_by ?labels ?states ?filter_by ?after ?first
+    (sel : ('a, Types.issue) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      issues ?order_by ?labels ?states ?filter_by ?after ?first
+        (Connection.page sel))
+    after
+
+(** [labels] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for labels returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [query]: If provided, searches labels by name and description.}} *)
+let labels_paged ?order_by ?after ?first ?query
+    (sel : ('a, Types.label) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (labels ?order_by ?after ?first ?query (Connection.page sel)))
+    after
+
+(** [languages] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Order for connection}} *)
+let languages_paged ?after ?first ?order_by
+    (sel : ('a, Types.language) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (languages ?after ?first ?order_by (Connection.page sel)))
+    after
+
+(** [mentionable_users] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [query]: Filters users with query on user name and login}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let mentionable_users_paged ?query ?after ?first
+    (sel : ('a, Types.user) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after -> mentionable_users ?query ?after ?first (Connection.page sel))
+    after
+
+(** [milestones] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [states]: Filter by the state of the milestones.}
+ {- [order_by]: Ordering options for milestones.}
+ {- [query]: Filters milestones with a query on the title}} *)
+let milestones_paged ?after ?first ?states ?order_by ?query
+    (sel : ('a, Types.milestone) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (milestones ?after ?first ?states ?order_by ?query (Connection.page sel)))
+    after
+
+(** [packages] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [names]: Find packages by their names.}
+ {- [repository_id]: Find packages in a repository by ID.}
+ {- [package_type]: Filter registry package by type.}
+ {- [order_by]: Ordering of the returned packages.}} *)
+let packages_paged ?after ?first ?names ?repository_id ?package_type ?order_by
+    (sel : ('a, Types.package) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      packages ?after ?first ?names ?repository_id ?package_type ?order_by
+        (Connection.page sel))
+    after
+
+(** [pinned_discussions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let pinned_discussions_paged ?after ?first
+    (sel : ('a, Types.pinned_discussion) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after -> pinned_discussions ?after ?first (Connection.page sel))
+    after
+
+(** [pinned_environments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for the environments}} *)
+let pinned_environments_paged ?after ?first ?order_by
+    (sel : ('a, Types.pinned_environment) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (pinned_environments ?after ?first ?order_by (Connection.page sel)))
+    after
+
+(** [pinned_issue_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: The order in which to return pinned issue fields.}} *)
+let pinned_issue_fields_paged ?after ?first ?order_by
+    (sel : ('a, Types.issue_fields) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (pinned_issue_fields ?after ?first ?order_by (Connection.page sel)))
+    after
+
+(** [pinned_issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let pinned_issues_paged ?after ?first
+    (sel : ('a, Types.pinned_issue) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty (pinned_issues ?after ?first (Connection.page sel)))
+    after
+
+(** [planning_statuses] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let planning_statuses_paged ?after ?first
+    (sel : ('a, Types.planning_status) Selection.t) : ('a Page.t, t) Selection.t
+    =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (planning_statuses ?after ?first (Connection.page sel)))
+    after
+
+(** [projects_v2] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [query]: A project to search for linked to the repo.}
+ {- [order_by]: How to order the returned projects.}
+ {- [min_permission_level]: Filter projects based on user role.}} *)
+let projects_v2_paged ?after ?first ?query ?order_by ?min_permission_level
+    (sel : ('a, Types.project_v2) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      projects_v2 ?after ?first ?query ?order_by ?min_permission_level
+        (Connection.page sel))
+    after
+
+(** [pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [states]: A list of states to filter the pull requests by.}
+ {- [labels]: A list of label names to filter the pull requests by.}
+ {- [head_ref_name]: The head ref name to filter the pull requests by.}
+ {- [base_ref_name]: The base ref name to filter the pull requests by.}
+ {- [order_by]: Ordering options for pull requests returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let pull_requests_paged ?states ?labels ?head_ref_name ?base_ref_name ?order_by
+    ?after ?first (sel : ('a, Types.pull_request) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      pull_requests ?states ?labels ?head_ref_name ?base_ref_name ?order_by
+        ?after ?first (Connection.page sel))
+    after
+
+(** [recent_projects] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let recent_projects_paged ?after ?first
+    (sel : ('a, Types.project_v2) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after -> recent_projects ?after ?first (Connection.page sel))
+    after
+
+(** [refs] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [query]: Filters refs with query on name}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [ref_prefix]: A ref name prefix like [refs/heads/], [refs/tags/], etc.}
+ {- [direction]: DEPRECATED: use orderBy. The ordering direction.}
+ {- [order_by]: Ordering options for refs returned from the connection.}} *)
+let refs_paged ?query ?after ?first ~ref_prefix ?direction ?order_by
+    (sel : ('a, Types.ref_2) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (refs ?query ?after ?first ~ref_prefix ?direction ?order_by
+           (Connection.page sel)))
+    after
+
+(** [releases] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Order for connection}} *)
+let releases_paged ?after ?first ?order_by
+    (sel : ('a, Types.release) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after -> releases ?after ?first ?order_by (Connection.page sel))
+    after
+
+(** [repository_custom_property_values] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let repository_custom_property_values_paged ?after ?first
+    (sel : ('a, Types.repository_custom_property_value) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (repository_custom_property_values ?after ?first (Connection.page sel)))
+    after
+
+(** [repository_topics] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let repository_topics_paged ?after ?first
+    (sel : ('a, Types.repository_topic) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after -> repository_topics ?after ?first (Connection.page sel))
+    after
+
+(** [rulesets] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [include_parents]: Return rulesets configured at higher levels that apply to this repository}
+ {- [targets]: Return rulesets that apply to the specified target}} *)
+let rulesets_paged ?after ?first ?include_parents ?targets
+    (sel : ('a, Types.repository_ruleset) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (rulesets ?after ?first ?include_parents ?targets (Connection.page sel)))
+    after
+
+(** [stargazers] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Order for connection}} *)
+let stargazers_paged ?after ?first ?order_by
+    (sel : ('a, Types.user) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after -> stargazers ?after ?first ?order_by (Connection.page sel))
+    after
+
+(** [submodules] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let submodules_paged ?after ?first (sel : ('a, Types.submodule) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after -> submodules ?after ?first (Connection.page sel))
+    after
+
+(** [suggested_actors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [query]: Search actors with query on user name and login.}
+ {- [login_names]: A comma separated list of login names to filter actors by. Only the first 10 logins will be used.}
+ {- [capabilities]: A list of capabilities to filter actors by.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let suggested_actors_paged ?query ?login_names ~capabilities ?after ?first
+    (sel : ('a, Types.actor) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      suggested_actors ?query ?login_names ~capabilities ?after ?first
+        (Connection.page sel))
+    after
+
+(** [vulnerability_alerts] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [states]: Filter by the state of the alert}
+ {- [dependency_scopes]: Filter by the scope of the alert's dependency}
+ {- [classifications]: Filter by the classification of the alert's associated security advisory}} *)
+let vulnerability_alerts_paged ?after ?first ?states ?dependency_scopes
+    ?classifications
+    (sel : ('a, Types.repository_vulnerability_alert) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after ->
+      Connection.or_empty
+        (vulnerability_alerts ?after ?first ?states ?dependency_scopes
+           ?classifications (Connection.page sel)))
+    after
+
+(** [watchers] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let watchers_paged ?after ?first (sel : ('a, Types.user) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Repository"
+    (fun after -> watchers ?after ?first (Connection.page sel))
+    after

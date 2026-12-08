@@ -175,3 +175,34 @@ let vulnerabilities ?order_by ?ecosystem ?package ?severities ?classifications
 (** When the advisory was withdrawn, if it has been withdrawn *)
 let withdrawn_at : (Ptime.t option, t) Selection.t =
   Field.scalar "withdrawnAt" "DateTime" Field.named Scalar.date_time
+
+(** [cwes] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let cwes_paged ?after ?first (sel : ('a, Types.cwe) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"SecurityAdvisory"
+    (fun after -> cwes ?after ?first (Connection.page sel))
+    after
+
+(** [vulnerabilities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for the returned topics.}
+ {- [ecosystem]: An ecosystem to filter vulnerabilities by.}
+ {- [package]: A package name to filter vulnerabilities by.}
+ {- [severities]: A list of severities to filter vulnerabilities by.}
+ {- [classifications]: A list of advisory classifications to filter vulnerabilities by.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let vulnerabilities_paged ?order_by ?ecosystem ?package ?severities
+    ?classifications ?after ?first
+    (sel : ('a, Types.security_vulnerability) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"SecurityAdvisory"
+    (fun after ->
+      vulnerabilities ?order_by ?ecosystem ?package ?severities ?classifications
+        ?after ?first (Connection.page sel))
+    after

@@ -299,3 +299,96 @@ let workflows ?after ?before ?first ?last ?order_by
           (order_by : Types.project_v2_workflow_order option);
       ]
     sel
+
+(** [fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for project v2 fields returned from the connection}} *)
+let fields_paged ?after ?first ?order_by
+    (sel : ('a, Types.project_v2_field_configuration) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"ProjectV2"
+    (fun after -> fields ?after ?first ?order_by (Connection.page sel))
+    after
+
+(** [items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for project v2 items returned from the connection}
+ {- [archived_states]: Filter items by their archived state. Defaults to only returning items that are not archived.}
+ {- [query]: Search query for filtering items}} *)
+let items_paged ?after ?first ?order_by ?archived_states ?query
+    (sel : ('a, Types.project_v2_item) Selection.t) : ('a Page.t, t) Selection.t
+    =
+  Page.field ~typename:"ProjectV2"
+    (fun after ->
+      items ?after ?first ?order_by ?archived_states ?query
+        (Connection.page sel))
+    after
+
+(** [repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for repositories returned from the connection}} *)
+let repositories_paged ?after ?first ?order_by
+    (sel : ('a, Types.repository) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"ProjectV2"
+    (fun after -> repositories ?after ?first ?order_by (Connection.page sel))
+    after
+
+(** [status_updates] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Order for connection}} *)
+let status_updates_paged ?after ?first ?order_by
+    (sel : ('a, Types.project_v2_status_update) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"ProjectV2"
+    (fun after -> status_updates ?after ?first ?order_by (Connection.page sel))
+    after
+
+(** [teams] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for teams returned from this connection.}} *)
+let teams_paged ?after ?first ?order_by (sel : ('a, Types.team) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"ProjectV2"
+    (fun after -> teams ?after ?first ?order_by (Connection.page sel))
+    after
+
+(** [views] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for project v2 views returned from the connection}} *)
+let views_paged ?after ?first ?order_by
+    (sel : ('a, Types.project_v2_view) Selection.t) : ('a Page.t, t) Selection.t
+    =
+  Page.field ~typename:"ProjectV2"
+    (fun after -> views ?after ?first ?order_by (Connection.page sel))
+    after
+
+(** [workflows] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for project v2 workflows returned from the connection}} *)
+let workflows_paged ?after ?first ?order_by
+    (sel : ('a, Types.project_v2_workflow) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"ProjectV2"
+    (fun after -> workflows ?after ?first ?order_by (Connection.page sel))
+    after

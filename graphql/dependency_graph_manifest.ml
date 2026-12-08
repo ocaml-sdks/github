@@ -54,3 +54,16 @@ let parseable : (bool, t) Selection.t =
 let repository (sel : ('a, Types.repository) Selection.t) : ('a, t) Selection.t
     =
   Field.obj "repository" "Repository" Field.(non_null named) sel
+
+(** [dependencies] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let dependencies_paged ?after ?first
+    (sel : ('a, Types.dependency_graph_dependency) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"DependencyGraphManifest"
+    (fun after ->
+      Connection.or_empty (dependencies ?after ?first (Connection.page sel)))
+    after

@@ -99,3 +99,37 @@ let title : (string, t) Selection.t =
 (** Identifies the date and time when the object was last updated. *)
 let updated_at : (Ptime.t, t) Selection.t =
   Field.scalar "updatedAt" "DateTime" Field.(non_null named) Scalar.date_time
+
+(** [assignees] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let assignees_paged ?after ?first (sel : ('a, Types.user) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"DraftIssue"
+    (fun after -> assignees ?after ?first (Connection.page sel))
+    after
+
+(** [project_v2_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let project_v2_items_paged ?after ?first
+    (sel : ('a, Types.project_v2_item) Selection.t) : ('a Page.t, t) Selection.t
+    =
+  Page.field ~typename:"DraftIssue"
+    (fun after -> project_v2_items ?after ?first (Connection.page sel))
+    after
+
+(** [projects_v2] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let projects_v2_paged ?after ?first (sel : ('a, Types.project_v2) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"DraftIssue"
+    (fun after -> projects_v2 ?after ?first (Connection.page sel))
+    after

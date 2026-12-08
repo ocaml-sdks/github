@@ -1019,3 +1019,276 @@ let viewer_merge_headline_text ?merge_type () : (string, t) Selection.t =
 let viewer_subscription : (Types.subscription_state option, t) Selection.t =
   Field.scalar "viewerSubscription" "SubscriptionState" Field.named
     Subscription_state.jsont
+
+(** [assigned_actors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let assigned_actors_paged ?after ?first (sel : ('a, Types.assignee) Selection.t)
+    : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after -> assigned_actors ?after ?first (Connection.page sel))
+    after
+
+(** [assignees] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let assignees_paged ?after ?first (sel : ('a, Types.user) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after -> assignees ?after ?first (Connection.page sel))
+    after
+
+(** [closing_issues_references] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [user_linked_only]: Return only manually linked Issues}
+ {- [exclude_user_linked]: Exclude manually linked Issues}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for issues returned from the connection}} *)
+let closing_issues_references_paged ?user_linked_only ?exclude_user_linked
+    ?after ?first ?order_by (sel : ('a, Types.issue) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      Connection.or_empty
+        (closing_issues_references ?user_linked_only ?exclude_user_linked ?after
+           ?first ?order_by (Connection.page sel)))
+    after
+
+(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for issue comments returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let comments_paged ?order_by ?after ?first
+    (sel : ('a, Types.issue_comment) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after -> comments ?order_by ?after ?first (Connection.page sel))
+    after
+
+(** [commits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let commits_paged ?after ?first
+    (sel : ('a, Types.pull_request_commit) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after -> commits ?after ?first (Connection.page sel))
+    after
+
+(** [files] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let files_paged ?after ?first
+    (sel : ('a, Types.pull_request_changed_file) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      Connection.or_empty (files ?after ?first (Connection.page sel)))
+    after
+
+(** [labels] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for labels returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let labels_paged ?order_by ?after ?first (sel : ('a, Types.label) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      Connection.or_empty (labels ?order_by ?after ?first (Connection.page sel)))
+    after
+
+(** [latest_opinionated_reviews] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [writers_only]: Only return reviews from user who have write access to the repository}} *)
+let latest_opinionated_reviews_paged ?after ?first ?writers_only
+    (sel : ('a, Types.pull_request_review) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      Connection.or_empty
+        (latest_opinionated_reviews ?after ?first ?writers_only
+           (Connection.page sel)))
+    after
+
+(** [latest_reviews] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let latest_reviews_paged ?after ?first
+    (sel : ('a, Types.pull_request_review) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      Connection.or_empty (latest_reviews ?after ?first (Connection.page sel)))
+    after
+
+(** [participants] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let participants_paged ?after ?first (sel : ('a, Types.user) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after -> participants ?after ?first (Connection.page sel))
+    after
+
+(** [project_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [include_archived]: Include archived items.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let project_items_paged ?include_archived ?after ?first
+    (sel : ('a, Types.project_v2_item) Selection.t) : ('a Page.t, t) Selection.t
+    =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      Connection.or_empty
+        (project_items ?include_archived ?after ?first (Connection.page sel)))
+    after
+
+(** [projects_v2] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [query]: A project to search for under the owner.}
+ {- [order_by]: How to order the returned projects.}
+ {- [min_permission_level]: Filter projects based on user role.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let projects_v2_paged ?query ?order_by ?min_permission_level ?after ?first
+    (sel : ('a, Types.project_v2) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      projects_v2 ?query ?order_by ?min_permission_level ?after ?first
+        (Connection.page sel))
+    after
+
+(** [reactions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [content]: Allows filtering Reactions by emoji.}
+ {- [order_by]: Allows specifying the order in which reactions are returned.}} *)
+let reactions_paged ?after ?first ?content ?order_by
+    (sel : ('a, Types.reaction) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      reactions ?after ?first ?content ?order_by (Connection.page sel))
+    after
+
+(** [review_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let review_requests_paged ?after ?first
+    (sel : ('a, Types.review_request) Selection.t) : ('a Page.t, t) Selection.t
+    =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      Connection.or_empty (review_requests ?after ?first (Connection.page sel)))
+    after
+
+(** [review_threads] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let review_threads_paged ?after ?first
+    (sel : ('a, Types.pull_request_review_thread) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after -> review_threads ?after ?first (Connection.page sel))
+    after
+
+(** [reviews] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [states]: A list of states to filter the reviews.}
+ {- [author]: Filter by author of the review.}} *)
+let reviews_paged ?after ?first ?states ?author
+    (sel : ('a, Types.pull_request_review) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      Connection.or_empty
+        (reviews ?after ?first ?states ?author (Connection.page sel)))
+    after
+
+(** [suggested_actors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [query]: If provided, searches users by login or profile name}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let suggested_actors_paged ?query ?after ?first
+    (sel : ('a, Types.assignee) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after -> suggested_actors ?query ?after ?first (Connection.page sel))
+    after
+
+(** [suggested_reviewer_actors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [query]: Search actors with query on user name and login.}} *)
+let suggested_reviewer_actors_paged ?after ?first ?query
+    (sel : ('a, Types.suggested_reviewer_actor) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      suggested_reviewer_actors ?after ?first ?query (Connection.page sel))
+    after
+
+(** [timeline_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [since]: Filter timeline items by a [since] timestamp.}
+ {- [skip]: Skips the first {e n} elements in the list.}
+ {- [item_types]: Filter timeline items by type.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let timeline_items_paged ?since ?skip ?item_types ?after ?first
+    (sel : ('a, Types.pull_request_timeline_items) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      timeline_items ?since ?skip ?item_types ?after ?first
+        (Connection.page sel))
+    after
+
+(** [user_content_edits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let user_content_edits_paged ?after ?first
+    (sel : ('a, Types.user_content_edit) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequest"
+    (fun after ->
+      Connection.or_empty
+        (user_content_edits ?after ?first (Connection.page sel)))
+    after

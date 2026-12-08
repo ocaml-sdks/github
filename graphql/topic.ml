@@ -100,3 +100,39 @@ let stargazers ?after ?before ?first ?last ?order_by
 (** Returns a boolean indicating whether the viewing user has starred this starrable. *)
 let viewer_has_starred : (bool, t) Selection.t =
   Field.scalar "viewerHasStarred" "Boolean" Field.(non_null named) Jsont.bool
+
+(** [repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [privacy]: If non-null, filters repositories according to privacy. Internal repositories are considered private; consider using the visibility argument if only internal repositories are needed. Cannot be combined with the visibility argument.}
+ {- [visibility]: If non-null, filters repositories according to visibility. Cannot be combined with the privacy argument.}
+ {- [order_by]: Ordering options for repositories returned from the connection}
+ {- [affiliations]: Array of viewer's affiliation options for repositories returned from the connection. For example, OWNER will include only repositories that the current viewer owns.}
+ {- [owner_affiliations]: Array of owner's affiliation options for repositories returned from the connection. For example, OWNER will include only repositories that the organization or user being viewed owns.}
+ {- [is_locked]: If non-null, filters repositories according to whether they have been locked}
+ {- [has_issues_enabled]: If non-null, filters repositories according to whether they have issues enabled}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [sponsorable_only]: If true, only repositories whose owner can be sponsored via GitHub Sponsors will be returned.}} *)
+let repositories_paged ?privacy ?visibility ?order_by ?affiliations
+    ?owner_affiliations ?is_locked ?has_issues_enabled ?after ?first
+    ?sponsorable_only (sel : ('a, Types.repository) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Topic"
+    (fun after ->
+      repositories ?privacy ?visibility ?order_by ?affiliations
+        ?owner_affiliations ?is_locked ?has_issues_enabled ?after ?first
+        ?sponsorable_only (Connection.page sel))
+    after
+
+(** [stargazers] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Order for connection}} *)
+let stargazers_paged ?after ?first ?order_by
+    (sel : ('a, Types.user) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Topic"
+    (fun after -> stargazers ?after ?first ?order_by (Connection.page sel))
+    after

@@ -51,3 +51,20 @@ let provider_type : (Types.oidc_provider_type, t) Selection.t =
 (** The id of the tenant this provider is attached to *)
 let tenant_id : (string, t) Selection.t =
   Field.scalar "tenantId" "String" Field.(non_null named) Jsont.string
+
+(** [external_identities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [members_only]: Filter to external identities with valid org membership only}
+ {- [login]: Filter to external identities with the users login}
+ {- [user_name]: Filter to external identities with the users userName/NameID attribute}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let external_identities_paged ?members_only ?login ?user_name ?after ?first
+    (sel : ('a, Types.external_identity) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"OIDCProvider"
+    (fun after ->
+      external_identities ?members_only ?login ?user_name ?after ?first
+        (Connection.page sel))
+    after

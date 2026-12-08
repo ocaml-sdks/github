@@ -169,3 +169,41 @@ let url : (Types.uri, t) Selection.t =
 (** Can user react to this subject *)
 let viewer_can_react : (bool, t) Selection.t =
   Field.scalar "viewerCanReact" "Boolean" Field.(non_null named) Jsont.bool
+
+(** [mentions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let mentions_paged ?after ?first (sel : ('a, Types.user) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Release"
+    (fun after ->
+      Connection.or_empty (mentions ?after ?first (Connection.page sel)))
+    after
+
+(** [reactions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [content]: Allows filtering Reactions by emoji.}
+ {- [order_by]: Allows specifying the order in which reactions are returned.}} *)
+let reactions_paged ?after ?first ?content ?order_by
+    (sel : ('a, Types.reaction) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Release"
+    (fun after ->
+      reactions ?after ?first ?content ?order_by (Connection.page sel))
+    after
+
+(** [release_assets] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [name]: A name to filter the assets by.}} *)
+let release_assets_paged ?after ?first ?name
+    (sel : ('a, Types.release_asset) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Release"
+    (fun after -> release_assets ?after ?first ?name (Connection.page sel))
+    after

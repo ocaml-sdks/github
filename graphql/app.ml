@@ -81,3 +81,17 @@ let updated_at : (Ptime.t, t) Selection.t =
 (** The URL to the app's homepage. *)
 let url : (Types.uri, t) Selection.t =
   Field.scalar "url" "URI" Field.(non_null named) Uri.jsont
+
+(** [ip_allow_list_entries] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for IP allow list entries returned.}} *)
+let ip_allow_list_entries_paged ?after ?first ?order_by
+    (sel : ('a, Types.ip_allow_list_entry) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"App"
+    (fun after ->
+      ip_allow_list_entries ?after ?first ?order_by (Connection.page sel))
+    after

@@ -1,4 +1,4 @@
-(* A repository's open issues, with their number, title and author, from
+(* A repository's open issues, with their number, title and labels, from
    GitHub's GraphQL API, page after page. GraphQL needs a token: set
    GITHUB_TOKEN.
 
@@ -7,24 +7,37 @@
 module Gh = Github_lwt
 open Lwt.Syntax
 
-(* A page of the repository's open issues, after [cursor]: the issues,
-   and where the page ends. A repository that does not exist is an
-   error (NOT_FOUND), which fold_pages gives. *)
-let page ~owner ~name cursor =
+(* The first page of the repository's open issues, 50 of them, each with
+   the first page of its labels, 10 of them. Each page carries the query
+   of the next one. *)
+let query ~owner ~name =
   let open Github_graphql in
   let open Graphql_select.Selection in
   Query.repository ~owner ~name
-    (Repository.issues ~first:50 ?after:cursor ~states:[ `OPEN ]
-       (Connection.page
-          (let+ number = Issue.number and+ title = Issue.title and+ author = Issue.author Actor.login in
-           (number, title, author))))
-  |> Connection.or_empty
+    (Repository.issues_paged ~first:50 ~states:[ `OPEN ]
+       (let+ number = Issue.number and+ title = Issue.title and+ labels = Issue.labels_paged ~first:10 Label.name in
+        (number, title, labels)))
 
-(* fold_pages asks for the pages one after the other, each from the
-   previous one's end. *)
+(* drain runs the next queries until the last page. The next pages of an
+   issue's labels, for an issue that has more than 10, come from a query of
+   their own, which asks for that issue's labels alone. *)
 let all client ~owner ~name =
-  Gh.Graphql.fold_pages client (page ~owner ~name) (fun acc issues -> Lwt.return (List.rev_append issues acc)) []
-  |> Lwt.map (Result.map List.rev)
+  let* r = Gh.Graphql.run client (Graphql_select_openapi.Query.op (query ~owner ~name)) in
+  match r with
+  | Error f -> Lwt.return (Error f)
+  | Ok None -> Lwt.return (Ok [])
+  | Ok (Some page) -> (
+      let* issues = Gh.Graphql.drain client page in
+      match issues with
+      | Error f -> Lwt.return (Error f)
+      | Ok issues ->
+          let rec labels acc = function
+            | [] -> Lwt.return (Ok (List.rev acc))
+            | (number, title, page) :: rest -> (
+                let* l = Gh.Graphql.drain client page in
+                match l with Error f -> Lwt.return (Error f) | Ok l -> labels ((number, title, l) :: acc) rest)
+          in
+          labels [] issues)
 
 let main owner name =
   let client = Gh.Client.from_env () in
@@ -32,7 +45,8 @@ let main owner name =
   match r with
   | Ok issues ->
       List.iter
-        (fun (n, title, author) -> Printf.printf "#%d %s (%s)\n" n title (Option.value author ~default:"ghost"))
+        (fun (n, title, labels) ->
+          Printf.printf "#%d %s%s\n" n title (if labels = [] then "" else " [" ^ String.concat ", " labels ^ "]"))
         issues
   | Error f -> Format.eprintf "%a@." Graphql_select_openapi.pp_failure f
 

@@ -491,3 +491,112 @@ let user ~login (sel : ('a, Types.user) Selection.t) :
 let viewer (sel : ('a, Types.user) Selection.t) : ('a, Types.query) Selection.t
     =
   Field.obj "viewer" "User" Field.(non_null named) sel
+
+(** [marketplace_listings] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [category_slug]: Select only listings with the given category.}
+ {- [use_topic_aliases]: Also check topic aliases for the category slug}
+ {- [viewer_can_admin]: Select listings to which user has admin access. If omitted, listings visible to the viewer are returned.}
+ {- [admin_id]: Select listings that can be administered by the specified user.}
+ {- [organization_id]: Select listings for products owned by the specified organization.}
+ {- [all_states]: Select listings visible to the viewer even if they are not approved. If omitted or false, only approved listings will be returned.}
+ {- [slugs]: Select the listings with these slugs, if they are visible to the viewer.}
+ {- [primary_category_only]: Select only listings where the primary category matches the given category slug.}
+ {- [with_free_trials_only]: Select only listings that offer a free trial.}} *)
+let marketplace_listings_paged ?after ?first ?category_slug ?use_topic_aliases
+    ?viewer_can_admin ?admin_id ?organization_id ?all_states ?slugs
+    ?primary_category_only ?with_free_trials_only
+    (sel : ('a, Types.marketplace_listing) Selection.t) :
+    ('a Page.t, Types.query) Selection.t =
+  Page.root
+    (fun after ->
+      marketplace_listings ?after ?first ?category_slug ?use_topic_aliases
+        ?viewer_can_admin ?admin_id ?organization_id ?all_states ?slugs
+        ?primary_category_only ?with_free_trials_only (Connection.page sel))
+    after
+
+(** [search] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [query]: The search string to look for. GitHub search syntax is supported. For more information, see "{{:https://docs.github.com/search-github/searching-on-github} Searching on GitHub}," "{{:https://docs.github.com/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax} Understanding the search syntax}," and "{{:https://docs.github.com/search-github/getting-started-with-searching-on-github/sorting-search-results} Sorting search results}."}
+ {- [type_]: The types of search items to search within.}} *)
+let search_paged ?after ?first ~query ~type_
+    (sel : ('a, Types.search_result_item) Selection.t) :
+    ('a Page.t, Types.query) Selection.t =
+  Page.root
+    (fun after -> search ?after ?first ~query ~type_ (Connection.page sel))
+    after
+
+(** [security_advisories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for the returned topics.}
+ {- [identifier]: Filter advisories by identifier, e.g. GHSA or CVE.}
+ {- [published_since]: Filter advisories to those published since a time in the past.}
+ {- [updated_since]: Filter advisories to those updated since a time in the past.}
+ {- [classifications]: A list of classifications to filter advisories by.}
+ {- [epss_percentage]: The EPSS percentage to filter advisories by.}
+ {- [epss_percentile]: The EPSS percentile to filter advisories by.}
+ {- [severities]: A list of advisory severities to filter advisories by.}
+ {- [is_withdrawn]: Filter advisories by withdrawn status. True returns only withdrawn advisories. False excludes withdrawn advisories.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let security_advisories_paged ?order_by ?identifier ?published_since
+    ?updated_since ?classifications ?epss_percentage ?epss_percentile
+    ?severities ?is_withdrawn ?after ?first
+    (sel : ('a, Types.security_advisory) Selection.t) :
+    ('a Page.t, Types.query) Selection.t =
+  Page.root
+    (fun after ->
+      security_advisories ?order_by ?identifier ?published_since ?updated_since
+        ?classifications ?epss_percentage ?epss_percentile ?severities
+        ?is_withdrawn ?after ?first (Connection.page sel))
+    after
+
+(** [security_vulnerabilities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for the returned topics.}
+ {- [ecosystem]: An ecosystem to filter vulnerabilities by.}
+ {- [package]: A package name to filter vulnerabilities by.}
+ {- [severities]: A list of severities to filter vulnerabilities by.}
+ {- [classifications]: A list of advisory classifications to filter vulnerabilities by.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let security_vulnerabilities_paged ?order_by ?ecosystem ?package ?severities
+    ?classifications ?after ?first
+    (sel : ('a, Types.security_vulnerability) Selection.t) :
+    ('a Page.t, Types.query) Selection.t =
+  Page.root
+    (fun after ->
+      security_vulnerabilities ?order_by ?ecosystem ?package ?severities
+        ?classifications ?after ?first (Connection.page sel))
+    after
+
+(** [sponsorables] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for users and organizations returned from the connection.}
+ {- [only_dependencies]: Whether only sponsorables who own the viewer's dependencies will be returned. Must be authenticated to use. Can check an organization instead for their dependencies owned by sponsorables by passing orgLoginForDependencies.}
+ {- [org_login_for_dependencies]: Optional organization username for whose dependencies should be checked. Used when onlyDependencies = true. Omit to check your own dependencies. If you are not an administrator of the organization, only dependencies from its public repositories will be considered.}
+ {- [dependency_ecosystem]: Optional filter for which dependencies should be checked for sponsorable owners. Only sponsorable owners of dependencies in this ecosystem will be included. Used when onlyDependencies = true.
+
+{b Upcoming Change on 2022-07-01 UTC} {b Description:} [dependencyEcosystem] will be removed. Use the ecosystem argument instead. {b Reason:} The type is switching from SecurityAdvisoryEcosystem to DependencyGraphEcosystem.}
+ {- [ecosystem]: Optional filter for which dependencies should be checked for sponsorable owners. Only sponsorable owners of dependencies in this ecosystem will be included. Used when onlyDependencies = true.}} *)
+let sponsorables_paged ?after ?first ?order_by ?only_dependencies
+    ?org_login_for_dependencies ?dependency_ecosystem ?ecosystem
+    (sel : ('a, Types.sponsorable_item) Selection.t) :
+    ('a Page.t, Types.query) Selection.t =
+  Page.root
+    (fun after ->
+      sponsorables ?after ?first ?order_by ?only_dependencies
+        ?org_login_for_dependencies ?dependency_ecosystem ?ecosystem
+        (Connection.page sel))
+    after

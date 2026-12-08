@@ -101,3 +101,28 @@ let url : (Types.uri, t) Selection.t =
 (** The workflow executed in this workflow run. *)
 let workflow (sel : ('a, Types.workflow) Selection.t) : ('a, t) Selection.t =
   Field.obj "workflow" "Workflow" Field.(non_null named) sel
+
+(** [deployment_reviews] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let deployment_reviews_paged ?after ?first
+    (sel : ('a, Types.deployment_review) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"WorkflowRun"
+    (fun after -> deployment_reviews ?after ?first (Connection.page sel))
+    after
+
+(** [pending_deployment_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let pending_deployment_requests_paged ?after ?first
+    (sel : ('a, Types.deployment_request) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"WorkflowRun"
+    (fun after ->
+      pending_deployment_requests ?after ?first (Connection.page sel))
+    after

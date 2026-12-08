@@ -63,3 +63,15 @@ let updated_at : (Ptime.t, t) Selection.t =
 (** The HTTP URL for this workflow *)
 let url : (Types.uri, t) Selection.t =
   Field.scalar "url" "URI" Field.(non_null named) Uri.jsont
+
+(** [runs] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [order_by]: Ordering options for the connection}} *)
+let runs_paged ?after ?first ?order_by
+    (sel : ('a, Types.workflow_run) Selection.t) : ('a Page.t, t) Selection.t =
+  Page.field ~typename:"Workflow"
+    (fun after -> runs ?after ?first ?order_by (Connection.page sel))
+    after

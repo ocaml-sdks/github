@@ -79,3 +79,30 @@ let user_accounts_uploads ?order_by ?after ?before ?first ?last
         Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
+
+(** [user_accounts] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for Enterprise Server user accounts returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let user_accounts_paged ?order_by ?after ?first
+    (sel : ('a, Types.enterprise_server_user_account) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"EnterpriseServerInstallation"
+    (fun after -> user_accounts ?order_by ?after ?first (Connection.page sel))
+    after
+
+(** [user_accounts_uploads] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering options for Enterprise Server user accounts uploads returned from the connection.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let user_accounts_uploads_paged ?order_by ?after ?first
+    (sel : ('a, Types.enterprise_server_user_accounts_upload) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"EnterpriseServerInstallation"
+    (fun after ->
+      user_accounts_uploads ?order_by ?after ?first (Connection.page sel))
+    after

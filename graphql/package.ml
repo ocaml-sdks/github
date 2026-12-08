@@ -68,3 +68,16 @@ let versions ?order_by ?after ?before ?first ?last
         Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
+
+(** [versions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [order_by]: Ordering of the returned packages.}
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}} *)
+let versions_paged ?order_by ?after ?first
+    (sel : ('a, Types.package_version) Selection.t) : ('a Page.t, t) Selection.t
+    =
+  Page.field ~typename:"Package"
+    (fun after -> versions ?order_by ?after ?first (Connection.page sel))
+    after

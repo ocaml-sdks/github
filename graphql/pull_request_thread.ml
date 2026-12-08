@@ -98,3 +98,16 @@ let viewer_can_resolve : (bool, t) Selection.t =
 (** Whether or not the viewer can unresolve this thread *)
 let viewer_can_unresolve : (bool, t) Selection.t =
   Field.scalar "viewerCanUnresolve" "Boolean" Field.(non_null named) Jsont.bool
+
+(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+
+{ul
+ {- [after]: Returns the elements in the list that come after the specified cursor.}
+ {- [first]: Returns the first {e n} elements from the list.}
+ {- [skip]: Skips the first {e n} elements in the list.}} *)
+let comments_paged ?after ?first ?skip
+    (sel : ('a, Types.pull_request_review_comment) Selection.t) :
+    ('a Page.t, t) Selection.t =
+  Page.field ~typename:"PullRequestThread"
+    (fun after -> comments ?after ?first ?skip (Connection.page sel))
+    after
