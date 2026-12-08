@@ -285,6 +285,8 @@ bindings are generated from its description.
 - `lwt/`, `eio/`, `async/`: the runners.
 - `app/`, `webhooks/`: GitHub Apps and webhooks.
 - `examples/`, `test/`: example programs, and tests without network.
+- `checks/live/`: checks against GitHub itself, run by hand with a
+  token: writes, uploads, webhook deliveries and GitHub Apps.
 
 For development, check out openapi-gen and graphql-gen next to this
 repository, and link them here as `openapi-gen` and `graphql-gen`: dune

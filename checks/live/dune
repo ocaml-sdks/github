@@ -1,0 +1,18 @@
+; Checks against GitHub itself, run by hand: they need a token, and the
+; last three a throwaway repository (CHECK_REPO=owner/repo) on which the
+; token can write issues, contents and webhooks.
+; - token_check: read-only.
+; - write_check: an issue made with REST, commented and closed with
+;   GraphQL; a release asset uploaded, downloaded back, deleted.
+; - webhook_check: a webhook delivered to a local server through a tunnel
+;   (cloudflared tunnel --url http://localhost:8080), signatures and
+;   payloads, JSON and form.
+; - app_check: a GitHub App's JWT and installation token (APP_ID, APP_KEY).
+; Each file says how to run it. Dev profile only, and only when
+; cohttp-lwt-unix is installed: no package depends on it.
+(executables
+ (names token_check write_check webhook_check app_check)
+ (enabled_if (= %{profile} dev))
+ (optional)
+ (libraries github_api github_graphql github_lwt github_app github_webhooks graphql-select graphql-select-openapi
+  openapi-runtime openapi-runtime.runner openapi-lwt-curl lwt lwt.unix cohttp cohttp-lwt cohttp-lwt-unix))
