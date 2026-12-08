@@ -226,28 +226,6 @@ module Code_scanning_alert_state = struct
       Jsont.string
 end
 
-module Code_scanning_alert_rule_summary_severity = struct
-  type t = None | Note | Warning | Error | Other of string
-
-  let of_string = function
-    | "none" -> None
-    | "note" -> Note
-    | "warning" -> Warning
-    | "error" -> Error
-    | s -> Other s
-
-  let to_string = function
-    | None -> "none"
-    | Note -> "note"
-    | Warning -> "warning"
-    | Error -> "error"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Code_scanning_alert_rule_summary_severity" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
 module Code_scanning_alert_rule_summary_security_severity_level = struct
   type t = Low | Medium | High | Critical | Other of string
 
@@ -274,7 +252,8 @@ module Code_scanning_alert_rule_summary = struct
   type t = {
     id : string option;
     name : string option;
-    severity : Code_scanning_alert_rule_summary_severity.t option;
+    severity :
+      Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t option;
     security_severity_level :
       Code_scanning_alert_rule_summary_security_severity_level.t option;
     description : string option;
@@ -315,7 +294,8 @@ module Code_scanning_alert_rule_summary = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "severity"
-         (Jsont.option Code_scanning_alert_rule_summary_severity.jsont)
+         (Jsont.option
+            Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.mem "security_severity_level"
@@ -555,16 +535,16 @@ module Code_scanning_organization_alert_items = struct
     instances_url : string;
     state : Code_scanning_alert_state.t option;
     fixed_at : Ptime.t option;
-    dismissed_by : Schemas_4aaed86b.Simple_user.t option;
+    dismissed_by : Schemas_9dead1de.Simple_user.t option;
     dismissed_at : Ptime.t option;
     dismissed_reason : Code_scanning_alert_dismissed_reason.t option;
     dismissed_comment : string option;
     rule : Code_scanning_alert_rule_summary.t;
     tool : Code_scanning_analysis_tool.t;
     most_recent_instance : Code_scanning_alert_instance.t;
-    repository : Schemas_ffecd695.Simple_repository.t;
-    dismissal_approved_by : Schemas_4aaed86b.Simple_user.t option;
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
+    repository : Schemas_7841dec4.Simple_repository.t;
+    dismissal_approved_by : Schemas_9dead1de.Simple_user.t option;
+    assignees : Schemas_9dead1de.Simple_user.t list option;
   }
 
   let jsont =
@@ -633,7 +613,7 @@ module Code_scanning_organization_alert_items = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fixed_at)
     |> Jsont.Object.mem "dismissed_by"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dismissed_by)
     |> Jsont.Object.mem "dismissed_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
@@ -652,14 +632,14 @@ module Code_scanning_organization_alert_items = struct
     |> Jsont.Object.mem "most_recent_instance"
          Code_scanning_alert_instance.jsont ~enc:(fun (r : t) ->
            r.most_recent_instance)
-    |> Jsont.Object.mem "repository" Schemas_ffecd695.Simple_repository.jsont
+    |> Jsont.Object.mem "repository" Schemas_7841dec4.Simple_repository.jsont
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "dismissal_approved_by"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dismissal_approved_by)
     |> Jsont.Object.mem "assignees"
-         (Jsont.option (Jsont.list Schemas_4aaed86b.Simple_user.jsont))
+         (Jsont.option (Jsont.list Schemas_9dead1de.Simple_user.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -830,7 +810,7 @@ module Pull_requests_on_alerts = struct
   type t = {
     number : int;
     id : int64;
-    repository : Schemas_ffecd695.Simple_repository.t;
+    repository : Schemas_7841dec4.Simple_repository.t;
     title : string;
     state : Pull_requests_on_alerts_state.t;
     merged_at : Ptime.t option;
@@ -857,7 +837,7 @@ module Pull_requests_on_alerts = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "repository" Schemas_ffecd695.Simple_repository.jsont
+    |> Jsont.Object.mem "repository" Schemas_7841dec4.Simple_repository.jsont
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
@@ -887,8 +867,8 @@ module Code_scanning_alert_linked_issue = struct
     state : string;
     url : string;
     html_url : string;
-    repository : Schemas_ffecd695.Simple_repository.t;
-    issue_type : Schemas_f4e7d67a.Issue_type.t option;
+    repository : Schemas_7841dec4.Simple_repository.t;
+    issue_type : Schemas_6ee156b4.Issue_type.t option;
   }
 
   let jsont =
@@ -905,10 +885,10 @@ module Code_scanning_alert_linked_issue = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "repository" Schemas_ffecd695.Simple_repository.jsont
+    |> Jsont.Object.mem "repository" Schemas_7841dec4.Simple_repository.jsont
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "issue_type"
-         (Jsont.option Schemas_f4e7d67a.Issue_type.jsont)
+         (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issue_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -926,15 +906,15 @@ module Code_scanning_alert_items = struct
     instances_url : string;
     state : Code_scanning_alert_state.t option;
     fixed_at : Ptime.t option;
-    dismissed_by : Schemas_4aaed86b.Simple_user.t option;
+    dismissed_by : Schemas_9dead1de.Simple_user.t option;
     dismissed_at : Ptime.t option;
     dismissed_reason : Code_scanning_alert_dismissed_reason.t option;
     dismissed_comment : string option;
     rule : Code_scanning_alert_rule_summary.t;
     tool : Code_scanning_analysis_tool.t;
     most_recent_instance : Code_scanning_alert_instance.t;
-    dismissal_approved_by : Schemas_4aaed86b.Simple_user.t option;
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
+    dismissal_approved_by : Schemas_9dead1de.Simple_user.t option;
+    assignees : Schemas_9dead1de.Simple_user.t list option;
     linked_pull_requests : Pull_requests_on_alerts.t list option;
     linked_issues : Code_scanning_alert_linked_issue.t list option;
   }
@@ -1007,7 +987,7 @@ module Code_scanning_alert_items = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fixed_at)
     |> Jsont.Object.mem "dismissed_by"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dismissed_by)
     |> Jsont.Object.mem "dismissed_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
@@ -1027,11 +1007,11 @@ module Code_scanning_alert_items = struct
          Code_scanning_alert_instance.jsont ~enc:(fun (r : t) ->
            r.most_recent_instance)
     |> Jsont.Object.mem "dismissal_approved_by"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dismissal_approved_by)
     |> Jsont.Object.mem "assignees"
-         (Jsont.option (Jsont.list Schemas_4aaed86b.Simple_user.jsont))
+         (Jsont.option (Jsont.list Schemas_9dead1de.Simple_user.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "linked_pull_requests"
@@ -1076,7 +1056,8 @@ module Code_scanning_alert_rule = struct
   type t = {
     id : string option;
     name : string option;
-    severity : Code_scanning_alert_rule_summary_severity.t option;
+    severity :
+      Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t option;
     security_severity_level :
       Code_scanning_alert_rule_summary_security_severity_level.t option;
     description : string option;
@@ -1117,7 +1098,8 @@ module Code_scanning_alert_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "severity"
-         (Jsont.option Code_scanning_alert_rule_summary_severity.jsont)
+         (Jsont.option
+            Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.mem "security_severity_level"
@@ -1168,15 +1150,15 @@ module Code_scanning_alert = struct
     instances_url : string;
     state : Code_scanning_alert_state.t option;
     fixed_at : Ptime.t option;
-    dismissed_by : Schemas_4aaed86b.Simple_user.t option;
+    dismissed_by : Schemas_9dead1de.Simple_user.t option;
     dismissed_at : Ptime.t option;
     dismissed_reason : Code_scanning_alert_dismissed_reason.t option;
     dismissed_comment : string option;
     rule : Code_scanning_alert_rule.t;
     tool : Code_scanning_analysis_tool.t;
     most_recent_instance : Code_scanning_alert_instance.t;
-    dismissal_approved_by : Schemas_4aaed86b.Simple_user.t option;
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
+    dismissal_approved_by : Schemas_9dead1de.Simple_user.t option;
+    assignees : Schemas_9dead1de.Simple_user.t list option;
     linked_pull_requests : Schemas_bc93caff.Pull_request_simple.t list option;
     linked_issues : Code_scanning_alert_linked_issue.t list option;
   }
@@ -1249,7 +1231,7 @@ module Code_scanning_alert = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fixed_at)
     |> Jsont.Object.mem "dismissed_by"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dismissed_by)
     |> Jsont.Object.mem "dismissed_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
@@ -1269,11 +1251,11 @@ module Code_scanning_alert = struct
          Code_scanning_alert_instance.jsont ~enc:(fun (r : t) ->
            r.most_recent_instance)
     |> Jsont.Object.mem "dismissal_approved_by"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dismissal_approved_by)
     |> Jsont.Object.mem "assignees"
-         (Jsont.option (Jsont.list Schemas_4aaed86b.Simple_user.jsont))
+         (Jsont.option (Jsont.list Schemas_9dead1de.Simple_user.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "linked_pull_requests"
@@ -1423,20 +1405,6 @@ module Code_scanning_alert_instance_state = struct
       ~enc:to_string Jsont.string
 end
 
-module Code_scanning_alert_instance_list_message = struct
-  type t = { text : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Code_scanning_alert_instance_list_message"
-      (fun text -> { text })
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?text () = { text }
-end
-
 module Code_scanning_alert_instance_list = struct
   type t = {
     ref : string option;
@@ -1445,7 +1413,8 @@ module Code_scanning_alert_instance_list = struct
     category : string option;
     state : Code_scanning_alert_instance_state.t option;
     commit_sha : string option;
-    message : Code_scanning_alert_instance_list_message.t option;
+    message :
+      Schemas_c773c5f9.Code_scanning_alert_instance_list_message.t option;
     location : Code_scanning_alert_location.t option;
     html_url : string option;
     classifications : Code_scanning_alert_classification.t option list option;
@@ -1497,7 +1466,8 @@ module Code_scanning_alert_instance_list = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.commit_sha)
     |> Jsont.Object.mem "message"
-         (Jsont.option Code_scanning_alert_instance_list_message.jsont)
+         (Jsont.option
+            Schemas_c773c5f9.Code_scanning_alert_instance_list_message.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "location"
@@ -1669,9 +1639,9 @@ module Code_scanning_codeql_database = struct
     id : int64;
     name : string;
     language : string;
-    uploader : Schemas_4aaed86b.Simple_user.t;
+    uploader : Schemas_9dead1de.Simple_user.t;
     content_type : string;
-    size : int;
+    size : int64;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     url : string;
@@ -1710,12 +1680,13 @@ module Code_scanning_codeql_database = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "language" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.language)
-    |> Jsont.Object.mem "uploader" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "uploader" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.uploader)
     |> Jsont.Object.mem "content_type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "size"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2054,8 +2025,8 @@ end
 module Code_scanning_variant_analysis = struct
   type t = {
     id : int64;
-    controller_repo : Schemas_ffecd695.Simple_repository.t;
-    actor : Schemas_4aaed86b.Simple_user.t;
+    controller_repo : Schemas_7841dec4.Simple_repository.t;
+    actor : Schemas_9dead1de.Simple_user.t;
     query_language : Code_scanning_variant_analysis_language.t;
     query_pack_url : string;
     created_at : Ptime.t option;
@@ -2105,9 +2076,9 @@ module Code_scanning_variant_analysis = struct
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "controller_repo"
-         Schemas_ffecd695.Simple_repository.jsont ~enc:(fun (r : t) ->
+         Schemas_7841dec4.Simple_repository.jsont ~enc:(fun (r : t) ->
            r.controller_repo)
-    |> Jsont.Object.mem "actor" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.actor)
     |> Jsont.Object.mem "query_language"
          Code_scanning_variant_analysis_language.jsont ~enc:(fun (r : t) ->
@@ -2171,7 +2142,7 @@ end
 
 module Code_scanning_variant_analysis_repo_task = struct
   type t = {
-    repository : Schemas_ffecd695.Simple_repository.t;
+    repository : Schemas_7841dec4.Simple_repository.t;
     analysis_status : Code_scanning_variant_analysis_status_2.t;
     artifact_size_in_bytes : int64 option;
     result_count : int option;
@@ -2203,7 +2174,7 @@ module Code_scanning_variant_analysis_repo_task = struct
           source_location_prefix;
           artifact_url;
         })
-    |> Jsont.Object.mem "repository" Schemas_ffecd695.Simple_repository.jsont
+    |> Jsont.Object.mem "repository" Schemas_7841dec4.Simple_repository.jsont
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "analysis_status"
          Code_scanning_variant_analysis_status_2.jsont ~enc:(fun (r : t) ->

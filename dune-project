@@ -50,3 +50,10 @@
  (tags (github jwt))
  (depends (ocaml (>= 4.14)) dune (github-api (= :version)) (openapi-runtime (>= 0.1.0)) (x509 (>= 1.0.0)) (mirage-crypto-pk (>= 1.0.0)) (mirage-crypto-rng (>= 1.2.0)) (base64 (>= 3.0.0)) (ptime (>= 1.2.0))
   (lwt (and (>= 5.7.0) :with-test))))
+
+(package
+ (name github-webhooks)
+ (synopsis "GitHub's webhooks: check a delivery's signature and decode its event")
+ (description "Checks that a webhook delivery comes from GitHub (the HMAC-SHA256 of its body, X-Hub-Signature-256) and decodes its event, by its X-GitHub-Event header and its payload's action, into the payload types of github-api, generated from GitHub's OpenAPI description.")
+ (tags (github webhooks))
+ (depends (ocaml (>= 4.14)) dune (github-api (= :version)) (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0)) (digestif (>= 1.2.0)) (eqaf (>= 0.9))))

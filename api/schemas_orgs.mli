@@ -44,7 +44,7 @@ module Organization_full : sig
     total_private_repos : int option;  (** Example: [100]. *)
     owned_private_repos : int option;  (** Example: [100]. *)
     private_gists : int option;  (** Example: [81]. *)
-    disk_usage : int option;  (** Example: [10000]. *)
+    disk_usage : int64 option;  (** Example: [10000]. *)
     collaborators : int option;
         (** The number of collaborators on private repositories.
 
@@ -191,7 +191,7 @@ Example: [false]. *)
     ?total_private_repos:int ->
     ?owned_private_repos:int ->
     ?private_gists:int ->
-    ?disk_usage:int ->
+    ?disk_usage:int64 ->
     ?collaborators:int ->
     ?billing_email:string ->
     ?plan:Schemas_0c32f198.Organization_full_plan.t ->
@@ -406,7 +406,7 @@ module Issue_field : sig
     node_id : string;  (** The node identifier of the issue field. *)
     name : string;  (** The name of the issue field. *)
     description : string option;  (** The description of the issue field. *)
-    data_type : Schemas_48cbc486.Issue_field_data_type.t;
+    data_type : Schemas_fe68b4c4.Issue_field_data_type.t;
         (** The data type of the issue field. *)
     visibility : Issue_field_visibility.t option;
         (** The visibility of the issue field. Organization-owned fields return [organization_members_only] for restricted visibility (visible to organization members and to collaborators on the repository the field is read through), or [all] (visible to all users who can see issues). For create and update requests, use [restricted] instead of the deprecated [organization_members_only] input. Existing REST API versions continue to return [organization_members_only] for restricted organization-owned fields, even when a request uses [restricted]. Any change to this response spelling will be introduced in a future REST API version. *)
@@ -425,7 +425,7 @@ module Issue_field : sig
     node_id:string ->
     name:string ->
     ?description:string ->
-    data_type:Schemas_48cbc486.Issue_field_data_type.t ->
+    data_type:Schemas_fe68b4c4.Issue_field_data_type.t ->
     ?visibility:Issue_field_visibility.t ->
     ?options:Schemas_48cbc486.Issue_field_options_item.t list ->
     ?created_at:Ptime.t ->
@@ -621,7 +621,7 @@ Example: [ent:team-one]. *)
         (** Example: [https://api.github.com/orgs/octocat]. *)
     organization : Schemas_958624df.Organization_simple.t;
         (** A GitHub organization. *)
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     permissions : Org_membership_permissions.t option;
   }
 
@@ -636,7 +636,7 @@ Example: [ent:team-one]. *)
     ?enterprise_teams_providing_indirect_membership:string list ->
     organization_url:string ->
     organization:Schemas_958624df.Organization_simple.t ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     ?permissions:Org_membership_permissions.t ->
     unit ->
     t
@@ -701,7 +701,7 @@ module Organization_role : sig
         (** Source answers the question, "where did this role come from?" *)
     permissions : string list;
         (** A list of permissions included in this role. *)
-    organization : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    organization : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     created_at : Ptime.t option;  (** The date and time the role was created. *)
     updated_at : Ptime.t option;
         (** The date and time the role was last updated. *)
@@ -717,7 +717,7 @@ module Organization_role : sig
     ?base_role:Organization_role_base_role.t ->
     ?source:Organization_role_source.t ->
     permissions:string list ->
-    ?organization:Schemas_4aaed86b.Simple_user.t ->
+    ?organization:Schemas_9dead1de.Simple_user.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     unit ->
@@ -762,15 +762,15 @@ Example: [direct]. *)
     privacy : string option;
     notification_setting : string option;
     permission : string;
-    permissions : Schemas_35c28a24.Team_permissions.t option;
+    permissions : Schemas_29f80392.Team_permissions.t option;
     url : string;
     html_url : string;
         (** Example: [https://github.com/orgs/rails/teams/core]. *)
     members_url : string;
     repositories_url : string;
-    parent : Schemas_35c28a24.Team_simple.t option;
+    parent : Schemas_29f80392.Team_simple.t option;
         (** Groups of organization members that gives permissions on specified repositories. *)
-    type_ : Schemas_35c28a24.Team_simple_type.t;
+    type_ : Schemas_29f80392.Team_simple_type.t;
         (** The ownership type of the team *)
     organization_id : int64 option;
         (** Unique identifier of the organization to which this team belongs
@@ -795,13 +795,13 @@ Example: [42]. *)
     ?privacy:string ->
     ?notification_setting:string ->
     permission:string ->
-    ?permissions:Schemas_35c28a24.Team_permissions.t ->
+    ?permissions:Schemas_29f80392.Team_permissions.t ->
     url:string ->
     html_url:string ->
     members_url:string ->
     repositories_url:string ->
-    ?parent:Schemas_35c28a24.Team_simple.t ->
-    type_:Schemas_35c28a24.Team_simple_type.t ->
+    ?parent:Schemas_29f80392.Team_simple.t ->
+    type_:Schemas_29f80392.Team_simple_type.t ->
     ?organization_id:int64 ->
     ?enterprise_id:int64 ->
     unit ->
@@ -838,7 +838,7 @@ module User_role_assignment : sig
         (** Determines if the user has a direct, indirect, or mixed relationship to a role
 
 Example: [direct]. *)
-    inherited_from : Schemas_35c28a24.Team_simple.t list option;
+    inherited_from : Schemas_29f80392.Team_simple.t list option;
         (** Team the user has gotten the role through *)
     name : string option;
     email : string option;
@@ -880,7 +880,7 @@ Example: [direct]. *)
 
   val make :
     ?assignment:User_role_assignment_assignment.t ->
-    ?inherited_from:Schemas_35c28a24.Team_simple.t list ->
+    ?inherited_from:Schemas_29f80392.Team_simple.t list ->
     ?name:string ->
     ?email:string ->
     login:string ->
@@ -958,7 +958,7 @@ module Organization_programmatic_access_grant_request : sig
     id : int64;
         (** Unique identifier of the request for access via fine-grained personal access token. The [pat_request_id] used to review PAT requests. *)
     reason : string option;  (** Reason for requesting access. *)
-    owner : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    owner : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     repository_selection :
       Organization_programmatic_access_grant_request_repository_selection.t;
         (** Type of repository selection requested. *)
@@ -986,7 +986,7 @@ module Organization_programmatic_access_grant_request : sig
   val make :
     id:int64 ->
     ?reason:string ->
-    owner:Schemas_4aaed86b.Simple_user.t ->
+    owner:Schemas_9dead1de.Simple_user.t ->
     repository_selection:
       Organization_programmatic_access_grant_request_repository_selection.t ->
     repositories_url:string ->
@@ -1009,7 +1009,7 @@ module Organization_programmatic_access_grant : sig
   type t = {
     id : int64;
         (** Unique identifier of the fine-grained personal access token grant. The [pat_id] used to get details about an approved fine-grained personal access token. *)
-    owner : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    owner : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     repository_selection :
       Organization_programmatic_access_grant_request_repository_selection.t;
         (** Type of repository selection requested. *)
@@ -1036,7 +1036,7 @@ module Organization_programmatic_access_grant : sig
 
   val make :
     id:int64 ->
-    owner:Schemas_4aaed86b.Simple_user.t ->
+    owner:Schemas_9dead1de.Simple_user.t ->
     repository_selection:
       Organization_programmatic_access_grant_request_repository_selection.t ->
     repositories_url:string ->
@@ -1119,133 +1119,6 @@ module Repository_external_property_payload : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The source type of the property
-
-@canonical Github_api.Custom_property_source_type *)
-module Custom_property_source_type : sig
-  type t =
-    | Organization
-    | Enterprise
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The type of the value for the property
-
-@canonical Github_api.Custom_property_value_type *)
-module Custom_property_value_type : sig
-  type t =
-    | String
-    | Single_select
-    | Multi_select
-    | True_false
-    | Url
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Default value of the property
-
-@canonical Github_api.Custom_property_default_value *)
-module Custom_property_default_value : sig
-  type t =
-    | String of string
-    | List of string list
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Who can edit the values of the property
-
-@canonical Github_api.Custom_property_values_editable_by *)
-module Custom_property_values_editable_by : sig
-  type t =
-    | Org_actors
-    | Org_and_repo_actors
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Custom property defined on an organization
-
-@canonical Github_api.Custom_property *)
-module Custom_property : sig
-  type t = {
-    property_name : string;  (** The name of the property *)
-    url : string option;
-        (** The URL that can be used to fetch, update, or delete info about this property via the API. *)
-    source_type : Custom_property_source_type.t option;
-        (** The source type of the property
-
-Example: [organization]. *)
-    value_type : Custom_property_value_type.t;
-        (** The type of the value for the property
-
-Example: [single_select]. *)
-    required : bool option;  (** Whether the property is required. *)
-    default_value : Custom_property_default_value.t option;
-        (** Default value of the property *)
-    description : string option;  (** Short description of the property *)
-    allowed_values : string list option;
-        (** An ordered list of the allowed values of the property. The property can have up to 200 allowed values. *)
-    values_editable_by : Custom_property_values_editable_by.t option;
-        (** Who can edit the values of the property
-
-Example: [org_actors]. *)
-    regex : string option;
-        (** A regular expression (RE2 syntax) that values of the property must match. Only present for properties with a [value_type] of [string] that define a regular expression.
-
-Example: [^[a-z0-9-]+$]. *)
-    require_explicit_values : bool option;
-        (** Whether setting properties values is mandatory *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    property_name:string ->
-    ?url:string ->
-    ?source_type:Custom_property_source_type.t ->
-    value_type:Custom_property_value_type.t ->
-    ?required:bool ->
-    ?default_value:Custom_property_default_value.t ->
-    ?description:string ->
-    ?allowed_values:string list ->
-    ?values_editable_by:Custom_property_values_editable_by.t ->
-    ?regex:string ->
-    ?require_explicit_values:bool ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Default value of the property
 
 @canonical Github_api.Custom_property_batch_item_payload_default_value *)
@@ -1265,7 +1138,7 @@ end
 module Custom_property_batch_item_payload : sig
   type t = {
     property_name : string;  (** The name of the property *)
-    value_type : Custom_property_value_type.t;
+    value_type : Schemas_7330a49a.Custom_property_value_type.t;
         (** The type of the value for the property
 
 Example: [single_select]. *)
@@ -1283,7 +1156,8 @@ Example: [single_select]. *)
         (** An ordered list of the allowed values of the property. The property can have up to 200 allowed values.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    values_editable_by : Custom_property_values_editable_by.t option option;
+    values_editable_by :
+      Schemas_7330a49a.Custom_property_values_editable_by.t option option;
         (** Who can edit the values of the property
 
 Example: [org_actors].
@@ -1304,12 +1178,13 @@ Example: [^[a-z0-9-]+$].
 
   val make :
     property_name:string ->
-    value_type:Custom_property_value_type.t ->
+    value_type:Schemas_7330a49a.Custom_property_value_type.t ->
     ?required:bool ->
     ?default_value:Custom_property_batch_item_payload_default_value.t option ->
     ?description:string option ->
     ?allowed_values:string list option ->
-    ?values_editable_by:Custom_property_values_editable_by.t option ->
+    ?values_editable_by:
+      Schemas_7330a49a.Custom_property_values_editable_by.t option ->
     ?regex:string option ->
     ?require_explicit_values:bool ->
     unit ->
@@ -1322,7 +1197,7 @@ end
 @canonical Github_api.Custom_property_set_payload *)
 module Custom_property_set_payload : sig
   type t = {
-    value_type : Custom_property_value_type.t;
+    value_type : Schemas_7330a49a.Custom_property_value_type.t;
         (** The type of the value for the property
 
 Example: [single_select]. *)
@@ -1340,7 +1215,8 @@ Example: [single_select]. *)
         (** An ordered list of the allowed values of the property. The property can have up to 200 allowed values.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    values_editable_by : Custom_property_values_editable_by.t option option;
+    values_editable_by :
+      Schemas_7330a49a.Custom_property_values_editable_by.t option option;
         (** Who can edit the values of the property
 
 Example: [org_actors].
@@ -1360,12 +1236,13 @@ Example: [^[a-z0-9-]+$].
   (** JSON codec. *)
 
   val make :
-    value_type:Custom_property_value_type.t ->
+    value_type:Schemas_7330a49a.Custom_property_value_type.t ->
     ?required:bool ->
     ?default_value:Custom_property_batch_item_payload_default_value.t option ->
     ?description:string option ->
     ?allowed_values:string list option ->
-    ?values_editable_by:Custom_property_values_editable_by.t option ->
+    ?values_editable_by:
+      Schemas_7330a49a.Custom_property_values_editable_by.t option ->
     ?regex:string option ->
     ?require_explicit_values:bool ->
     unit ->
@@ -1381,7 +1258,7 @@ module Org_repo_custom_property_values : sig
     repository_id : int64;  (** Example: [1296269]. *)
     repository_name : string;  (** Example: [Hello-World]. *)
     repository_full_name : string;  (** Example: [octocat/Hello-World]. *)
-    properties : Schemas_aea00a75.Custom_property_value.t list;
+    properties : Schemas_d9b2954a.Custom_property_value.t list;
         (** List of custom property names and associated values *)
   }
 
@@ -1392,7 +1269,7 @@ module Org_repo_custom_property_values : sig
     repository_id:int64 ->
     repository_name:string ->
     repository_full_name:string ->
-    properties:Schemas_aea00a75.Custom_property_value.t list ->
+    properties:Schemas_d9b2954a.Custom_property_value.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

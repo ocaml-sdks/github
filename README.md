@@ -9,6 +9,9 @@ This repository lets you use GitHub's APIs from OCaml:
 - **The GraphQL API**, as typed queries: one module per type of GitHub's
   schema, such as `Github_graphql.Repository`, generated from the
   schema.
+- **Webhooks**: the check of a delivery's signature, and its event,
+  decoded into the payload types of GitHub's description.
+- **GitHub Apps**: the app's JSON Web Token, and installation tokens.
 
 One client sends both, with Lwt, Eio or Async, natively or, with Lwt,
 in JavaScript and WebAssembly. It retries failed requests and paces
@@ -224,6 +227,37 @@ and with Async, a sequencer, `Async.Throttle.Sequencer.create
 ~continue_on_error:true ()`, with `Async.Throttle.enqueue`.
 `github-app` works natively, not in JavaScript.
 
+## Webhooks
+
+GitHub sends each event to a webhook as a `POST` request, whose body
+is the event's payload, in JSON. Two headers matter:
+`X-Hub-Signature-256`, the signature of the body with the webhook's
+secret, and `X-GitHub-Event`, the event. The package `github-webhooks`
+checks the one and decodes the other. This function takes the headers,
+with names in lower case, and the body as received:
+
+```ocaml
+let handle ~secret ~headers body =
+  let header h = List.assoc_opt h headers in
+  match (header "x-hub-signature-256", header "x-github-event") with
+  | Some signature, Some event when Github_webhooks.verify ~secret ~signature body -> (
+      match Github_webhooks.decode ~event body with
+      | Ok (Issues (Opened p)) -> Printf.printf "#%d opened: %s\n" p.issue.number p.issue.title
+      | Ok (Push p) -> Printf.printf "%s pushed to %s\n" p.pusher.name p.ref
+      | Ok _ -> ()
+      | Error e -> prerr_endline e)
+  | _ -> prerr_endline "Not from GitHub"
+```
+
+An event with actions, such as `issues`, has a variant of its actions:
+`Issues (Opened p)`, where `p` is a `Github_api.Webhook_issues_opened.t`.
+An event or an action that these bindings do not know is `Other`, with
+its payload as JSON. A payload that does not decode is an `Error`: the
+types follow GitHub's description, which is sometimes stricter than
+what GitHub sends. For instance, the description says that an
+installation's `created_at` is a date, and the `installation` events
+send a Unix time.
+
 ## Packages
 
 | Package | Contents |
@@ -234,6 +268,7 @@ and with Async, a sequencer, `Async.Throttle.Sequencer.create
 | `github-api-eio` | `Github_eio`, the same with Eio |
 | `github-api-async` | `Github_async`, the same with Async |
 | `github-app` | `Github_app`, for GitHub Apps: JWTs, and installation tokens as credentials for the clients |
+| `github-webhooks` | `Github_webhooks`, for webhooks: the signature check, and the events with their payloads |
 
 `github-api-eio` and `github-api-async` need OCaml 5.1 or later. The
 other packages work with OCaml 4.14 or later.
@@ -243,17 +278,16 @@ bindings are generated from its description.
 
 ## Not done yet
 
-- **Webhooks**: the payloads of GitHub's events, and the check of their
-  signature.
 - The other media types of some operations, such as a commit as a diff.
 
 ## Repository layout
 
-- `api/`, `graphql/`: the generated bindings. Do not edit them:
-  `gen/gen.sh` writes them again from `gen/spec/`.
+- `api/`, `graphql/`, `webhooks/event.ml(i)`: the generated bindings.
+  Do not edit them: `gen/gen.sh` writes them again from `gen/spec/`.
 - `gen/`: GitHub's front end of openapi-gen, `gen/src/github_gen.ml`,
   and the specifications, at the commits that `gen/spec/VERSION` gives.
 - `lwt/`, `eio/`, `async/`: the runners.
+- `app/`, `webhooks/`: GitHub Apps and webhooks.
 - `examples/`, `test/`: example programs, and tests without network.
 
 For development, check out openapi-gen and graphql-gen next to this

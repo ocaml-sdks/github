@@ -9,7 +9,9 @@ First release.
   which are `int64`s.
   Paginated lists follow the `Link` header. Checks such as "is this
   repository starred?" give a `bool`. Release assets are uploaded to
-  `uploads.github.com`, with their own media type.
+  `uploads.github.com`, with their own media type. The payloads of
+  GitHub's 276 webhooks are types too, such as
+  `Github_api.Webhook_issues_opened`.
 - `github-graphql`: GitHub's GraphQL API, one module per type of its
   schema, for graphql-select's typed queries, generated with
   graphql-gen. Integers follow the same rule as the REST API's: an
@@ -25,3 +27,9 @@ First release.
   installation tokens: it keeps a token until five minutes before it
   expires, gets a new one when GitHub rejects it, and one at a time.
   Native only.
+- `github-webhooks`: GitHub's webhooks. `Github_webhooks.verify` checks
+  a delivery's signature (`X-Hub-Signature-256`) in constant time, and
+  `Github_webhooks.decode` reads its event (`X-GitHub-Event`) into a
+  variant of GitHub's 76 events, each with its payload or a variant of
+  its actions, JSON or form-encoded. Unknown events and actions are
+  `Other`, with their JSON.

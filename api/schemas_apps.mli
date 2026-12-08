@@ -7,8 +7,8 @@
 @canonical Github_api.Integration_installation_request_account *)
 module Integration_installation_request_account : sig
   type t =
-    | Simple_user of Schemas_4aaed86b.Simple_user.t  (** A GitHub user. *)
-    | Enterprise of Schemas_3567c31e.Enterprise.t
+    | Simple_user of Schemas_9dead1de.Simple_user.t  (** A GitHub user. *)
+    | Enterprise of Schemas_e4080804.Enterprise.t
         (** An enterprise on GitHub. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -27,7 +27,7 @@ module Integration_installation_request : sig
 Example: [42]. *)
     node_id : string option;  (** Example: [MDExOkludGVncmF0aW9uMQ==]. *)
     account : Integration_installation_request_account.t;
-    requester : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    requester : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     created_at : Ptime.t option;  (** Example: [2022-07-08T16:18:44-04:00]. *)
   }
 
@@ -38,7 +38,7 @@ Example: [42]. *)
     id:int64 ->
     ?node_id:string ->
     account:Integration_installation_request_account.t ->
-    requester:Schemas_4aaed86b.Simple_user.t ->
+    requester:Schemas_9dead1de.Simple_user.t ->
     ?created_at:Ptime.t ->
     unit ->
     t
@@ -71,12 +71,12 @@ module Installation_token : sig
   type t = {
     token : string;
     expires_at : string;
-    permissions : Schemas_820f645b.App_permissions.t option;
+    permissions : Schemas_a1d62ef6.App_permissions.t option;
         (** The permissions granted to the fine-grained access token.
 
 Example: [{"contents":"read","issues":"read","deployments":"write","single_file":"read"}]. *)
     repository_selection : Installation_token_repository_selection.t option;
-    repositories : Schemas_fa5c9b71.Repository.t list option;
+    repositories : Schemas_9dfdcbde.Repository.t list option;
     single_file : string option;  (** Example: [README.md]. *)
     has_multiple_single_files : bool option;  (** Example: [true]. *)
     single_file_paths : string list option;  (** Example: [config.yml]. *)
@@ -88,9 +88,9 @@ Example: [{"contents":"read","issues":"read","deployments":"write","single_file"
   val make :
     token:string ->
     expires_at:string ->
-    ?permissions:Schemas_820f645b.App_permissions.t ->
+    ?permissions:Schemas_a1d62ef6.App_permissions.t ->
     ?repository_selection:Installation_token_repository_selection.t ->
-    ?repositories:Schemas_fa5c9b71.Repository.t list ->
+    ?repositories:Schemas_9dfdcbde.Repository.t list ->
     ?single_file:string ->
     ?has_multiple_single_files:bool ->
     ?single_file_paths:string list ->
@@ -117,31 +117,31 @@ end
 @canonical Github_api.Scoped_installation *)
 module Scoped_installation : sig
   type t = {
-    permissions : Schemas_820f645b.App_permissions.t;
+    permissions : Schemas_a1d62ef6.App_permissions.t;
         (** The permissions granted to the fine-grained access token.
 
 Example: [{"contents":"read","issues":"read","deployments":"write","single_file":"read"}]. *)
-    repository_selection : Schemas_41bcc4bb.Installation_repository_selection.t;
+    repository_selection : Schemas_f9ab2ec6.Installation_repository_selection.t;
         (** Describe whether all repositories have been selected or there's a selection involved *)
     single_file_name : string option;  (** Example: [config.yaml]. *)
     has_multiple_single_files : bool option;  (** Example: [true]. *)
     single_file_paths : string list option;  (** Example: [config.yml]. *)
     repositories_url : string;
         (** Example: [https://api.github.com/users/octocat/repos]. *)
-    account : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    account : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    permissions:Schemas_820f645b.App_permissions.t ->
-    repository_selection:Schemas_41bcc4bb.Installation_repository_selection.t ->
+    permissions:Schemas_a1d62ef6.App_permissions.t ->
+    repository_selection:Schemas_f9ab2ec6.Installation_repository_selection.t ->
     ?single_file_name:string ->
     ?has_multiple_single_files:bool ->
     ?single_file_paths:string list ->
     repositories_url:string ->
-    account:Schemas_4aaed86b.Simple_user.t ->
+    account:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -165,7 +165,7 @@ module Authorization : sig
     updated_at : Ptime.t option;
     created_at : Ptime.t option;
     fingerprint : string option;
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     installation : Scoped_installation.t option;
     expires_at : Ptime.t option;
   }
@@ -186,7 +186,7 @@ module Authorization : sig
     ?updated_at:Ptime.t ->
     ?created_at:Ptime.t ->
     ?fingerprint:string ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     ?installation:Scoped_installation.t ->
     ?expires_at:Ptime.t ->
     unit ->
@@ -227,8 +227,8 @@ module Marketplace_listing_plan : sig
     number : int;  (** Example: [3]. *)
     name : string;  (** Example: [Pro]. *)
     description : string;  (** Example: [A professional-grade CI solution]. *)
-    monthly_price_in_cents : int;  (** Example: [1099]. *)
-    yearly_price_in_cents : int;  (** Example: [11870]. *)
+    monthly_price_in_cents : int64;  (** Example: [1099]. *)
+    yearly_price_in_cents : int64;  (** Example: [11870]. *)
     price_model : Marketplace_listing_plan_price_model.t;
         (** Example: [FLAT_RATE]. *)
     has_free_trial : bool;  (** Example: [true]. *)
@@ -247,8 +247,8 @@ module Marketplace_listing_plan : sig
     number:int ->
     name:string ->
     description:string ->
-    monthly_price_in_cents:int ->
-    yearly_price_in_cents:int ->
+    monthly_price_in_cents:int64 ->
+    yearly_price_in_cents:int64 ->
     price_model:Marketplace_listing_plan_price_model.t ->
     has_free_trial:bool ->
     ?unit_name:string ->

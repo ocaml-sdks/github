@@ -69,7 +69,7 @@ module Public_user : sig
     private_gists : int option;  (** Example: [1]. *)
     total_private_repos : int option;  (** Example: [2]. *)
     owned_private_repos : int option;  (** Example: [2]. *)
-    disk_usage : int option;  (** Example: [1]. *)
+    disk_usage : int64 option;  (** Example: [1]. *)
     collaborators : int option;  (** Example: [3]. *)
   }
 
@@ -115,7 +115,7 @@ module Public_user : sig
     ?private_gists:int ->
     ?total_private_repos:int ->
     ?owned_private_repos:int ->
-    ?disk_usage:int ->
+    ?disk_usage:int64 ->
     ?collaborators:int ->
     unit ->
     t
@@ -175,7 +175,7 @@ module Private_user : sig
     private_gists : int;  (** Example: [81]. *)
     total_private_repos : int;  (** Example: [100]. *)
     owned_private_repos : int;  (** Example: [100]. *)
-    disk_usage : int;  (** Example: [10000]. *)
+    disk_usage : int64;  (** Example: [10000]. *)
     collaborators : int;  (** Example: [8]. *)
     two_factor_authentication : bool;  (** Example: [true]. *)
     plan : Public_user_plan.t option;
@@ -224,7 +224,7 @@ module Private_user : sig
     private_gists:int ->
     total_private_repos:int ->
     owned_private_repos:int ->
-    disk_usage:int ->
+    disk_usage:int64 ->
     collaborators:int ->
     two_factor_authentication:bool ->
     ?plan:Public_user_plan.t ->
@@ -391,7 +391,7 @@ module User_issue_field : sig
     node_id : string;  (** The node identifier of the issue field. *)
     name : string;  (** The name of the issue field. *)
     description : string option;  (** The description of the issue field. *)
-    data_type : Schemas_48cbc486.Issue_field_data_type.t;
+    data_type : Schemas_fe68b4c4.Issue_field_data_type.t;
         (** The data type of the issue field. *)
     visibility : User_issue_field_visibility.t option;
         (** The visibility of the issue field. Can be [restricted] (visible only to the owner and to collaborators on the repository the field is read through) or [all] (visible to all users who can see issues). *)
@@ -409,7 +409,7 @@ module User_issue_field : sig
     node_id:string ->
     name:string ->
     ?description:string ->
-    data_type:Schemas_48cbc486.Issue_field_data_type.t ->
+    data_type:Schemas_fe68b4c4.Issue_field_data_type.t ->
     ?visibility:User_issue_field_visibility.t ->
     ?options:Schemas_48cbc486.Issue_field_options_item.t list ->
     ?created_at:Ptime.t ->

@@ -71,7 +71,7 @@ module Team_organization = struct
     total_private_repos : int option;
     owned_private_repos : int option;
     private_gists : int option;
-    disk_usage : int option;
+    disk_usage : int64 option;
     collaborators : int option;
     billing_email : string option;
     plan : Schemas_0c32f198.Organization_full_plan.t option;
@@ -272,7 +272,7 @@ module Team_organization = struct
     |> Jsont.Object.mem "private_gists" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_gists)
-    |> Jsont.Object.mem "disk_usage" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "disk_usage" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disk_usage)
     |> Jsont.Object.mem "collaborators" (Jsont.option Jsont.int)
@@ -423,14 +423,14 @@ module Team_full = struct
     permission : string;
     members_url : string;
     repositories_url : string;
-    parent : Schemas_35c28a24.Team_simple.t option;
+    parent : Schemas_29f80392.Team_simple.t option;
     members_count : int;
     repos_count : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     organization : Team_organization.t;
     ldap_dn : string option;
-    type_ : Schemas_35c28a24.Team_simple_type.t;
+    type_ : Schemas_29f80392.Team_simple_type.t;
     organization_id : int64 option;
     enterprise_id : int64 option;
   }
@@ -514,7 +514,7 @@ module Team_full = struct
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.repositories_url)
     |> Jsont.Object.mem "parent"
-         (Jsont.option Schemas_35c28a24.Team_simple.jsont)
+         (Jsont.option Schemas_29f80392.Team_simple.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parent)
     |> Jsont.Object.mem "members_count" (Openapi_runtime.lenient 0 Jsont.int)
@@ -534,7 +534,7 @@ module Team_full = struct
     |> Jsont.Object.mem "ldap_dn" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ldap_dn)
-    |> Jsont.Object.mem "type" Schemas_35c28a24.Team_simple_type.jsont
+    |> Jsont.Object.mem "type" Schemas_29f80392.Team_simple_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "organization_id" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -831,11 +831,11 @@ module Team_repository = struct
     node_id : string;
     name : string;
     full_name : string;
-    license : Schemas_62e6ad9a.License_simple.t option;
+    license : Schemas_2ed823b1.License_simple.t option;
     forks : int;
-    permissions : Schemas_7658fc2c.Repository_permissions.t option;
+    permissions : Schemas_a6ca531f.Repository_permissions.t option;
     role_name : string option;
-    owner : Schemas_4aaed86b.Simple_user.t option;
+    owner : Schemas_9dead1de.Simple_user.t option;
     private_ : bool;
     html_url : string;
     description : string option;
@@ -887,7 +887,7 @@ module Team_repository = struct
     forks_count : int;
     stargazers_count : int;
     watchers_count : int;
-    size : int;
+    size : int64;
     default_branch : string;
     open_issues_count : int;
     is_template : bool option;
@@ -1108,19 +1108,19 @@ module Team_repository = struct
     |> Jsont.Object.mem "full_name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.full_name)
     |> Jsont.Object.mem "license"
-         (Jsont.option Schemas_62e6ad9a.License_simple.jsont)
+         (Jsont.option Schemas_2ed823b1.License_simple.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
     |> Jsont.Object.mem "forks" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.forks)
     |> Jsont.Object.mem "permissions"
-         (Jsont.option Schemas_7658fc2c.Repository_permissions.jsont)
+         (Jsont.option Schemas_a6ca531f.Repository_permissions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.mem "role_name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.role_name)
     |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "private" (Openapi_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.private_)
@@ -1238,8 +1238,9 @@ module Team_repository = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.stargazers_count)
     |> Jsont.Object.mem "watchers_count" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers_count)
-    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "size"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "default_branch"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.default_branch)

@@ -198,9 +198,9 @@ Example: [bookish space pancake]. *)
         (** UUID identifying this codespace's environment.
 
 Example: [26a7c758-7299-4a73-b978-5a92a7ae98a0]. *)
-    owner : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    billable_owner : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    repository : Schemas_4e0e3409.Minimal_repository.t;
+    owner : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+    billable_owner : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+    repository : Schemas_bcba3c72.Minimal_repository.t;
         (** Minimal Repository *)
     machine : Codespace_machine.t option;
         (** A description of the machine powering a codespace. *)
@@ -272,9 +272,9 @@ Example: [you've used 100% of your spending limit for Codespaces]. *)
     name:string ->
     ?display_name:string ->
     ?environment_id:string ->
-    owner:Schemas_4aaed86b.Simple_user.t ->
-    billable_owner:Schemas_4aaed86b.Simple_user.t ->
-    repository:Schemas_4e0e3409.Minimal_repository.t ->
+    owner:Schemas_9dead1de.Simple_user.t ->
+    billable_owner:Schemas_9dead1de.Simple_user.t ->
+    repository:Schemas_bcba3c72.Minimal_repository.t ->
     ?machine:Codespace_machine.t ->
     ?devcontainer_path:string ->
     ?prebuild:bool ->
@@ -553,9 +553,9 @@ Example: [bookish space pancake]. *)
         (** UUID identifying this codespace's environment.
 
 Example: [26a7c758-7299-4a73-b978-5a92a7ae98a0]. *)
-    owner : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    billable_owner : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    repository : Schemas_345763e4.Full_repository.t;  (** Full Repository *)
+    owner : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+    billable_owner : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+    repository : Schemas_e5b0c282.Full_repository.t;  (** Full Repository *)
     machine : Codespace_machine.t option;
         (** A description of the machine powering a codespace. *)
     devcontainer_path : string option;
@@ -622,9 +622,9 @@ Example: [2011-01-26T20:01:12Z]. *)
     name:string ->
     ?display_name:string ->
     ?environment_id:string ->
-    owner:Schemas_4aaed86b.Simple_user.t ->
-    billable_owner:Schemas_4aaed86b.Simple_user.t ->
-    repository:Schemas_345763e4.Full_repository.t ->
+    owner:Schemas_9dead1de.Simple_user.t ->
+    billable_owner:Schemas_9dead1de.Simple_user.t ->
+    repository:Schemas_e5b0c282.Full_repository.t ->
     ?machine:Codespace_machine.t ->
     ?devcontainer_path:string ->
     ?prebuild:bool ->

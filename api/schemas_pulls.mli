@@ -2,225 +2,6 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
-(** State of this Pull Request. Either [open] or [closed].
-
-@canonical Github_api.Pull_request_state *)
-module Pull_request_state : sig
-  type t =
-    | Open
-    | Closed
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [labels] member of {!Github_api.Pull_request.t}.
-
-@canonical Github_api.Pull_request_labels_item *)
-module Pull_request_labels_item : sig
-  type t = {
-    id : int64;
-    node_id : string;
-    url : string;
-    name : string;
-    description : string option;
-    color : string;
-    default : bool;
-    archived_by : Schemas_4aaed86b.Simple_user.t option;
-        (** The user who archived the label, or [null] if it has not been archived. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    id:int64 ->
-    node_id:string ->
-    url:string ->
-    name:string ->
-    ?description:string ->
-    color:string ->
-    default:bool ->
-    ?archived_by:Schemas_4aaed86b.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [head] member of {!Github_api.Pull_request.t}.
-
-@canonical Github_api.Pull_request_head *)
-module Pull_request_head : sig
-  type t = {
-    label : string;
-    ref : string;
-    repo : Schemas_fa5c9b71.Repository.t;  (** A repository on GitHub. *)
-    sha : string;
-    user : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    label:string ->
-    ref:string ->
-    repo:Schemas_fa5c9b71.Repository.t ->
-    sha:string ->
-    user:Schemas_4aaed86b.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Pull requests let you tell others about changes you've pushed to a repository on GitHub. Once a pull request is sent, interested parties can review the set of changes, discuss potential modifications, and even push follow-up commits if necessary.
-
-@canonical Github_api.Pull_request *)
-module Pull_request : sig
-  type t = {
-    url : string;
-        (** Example: [https://api.github.com/repos/octocat/Hello-World/pulls/1347]. *)
-    id : int64;  (** Example: [1]. *)
-    node_id : string;  (** Example: [MDExOlB1bGxSZXF1ZXN0MQ==]. *)
-    html_url : string;
-        (** Example: [https://github.com/octocat/Hello-World/pull/1347]. *)
-    diff_url : string;
-        (** Example: [https://github.com/octocat/Hello-World/pull/1347.diff]. *)
-    patch_url : string;
-        (** Example: [https://github.com/octocat/Hello-World/pull/1347.patch]. *)
-    issue_url : string;
-        (** Example: [https://api.github.com/repos/octocat/Hello-World/issues/1347]. *)
-    commits_url : string;
-        (** Example: [https://api.github.com/repos/octocat/Hello-World/pulls/1347/commits]. *)
-    review_comments_url : string;
-        (** Example: [https://api.github.com/repos/octocat/Hello-World/pulls/1347/comments]. *)
-    review_comment_url : string;
-        (** Example: [https://api.github.com/repos/octocat/Hello-World/pulls/comments{/number}]. *)
-    comments_url : string;
-        (** Example: [https://api.github.com/repos/octocat/Hello-World/issues/1347/comments]. *)
-    statuses_url : string;
-        (** Example: [https://api.github.com/repos/octocat/Hello-World/statuses/6dcb09b5b57875f334f61aebed695e2e4193db5e]. *)
-    number : int;
-        (** Number uniquely identifying the pull request within its repository.
-
-Example: [42]. *)
-    state : Pull_request_state.t;
-        (** State of this Pull Request. Either [open] or [closed].
-
-Example: [open]. *)
-    locked : bool;  (** Example: [true]. *)
-    title : string;
-        (** The title of the pull request.
-
-Example: [Amazing new feature]. *)
-    user : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    body : string option;  (** Example: [Please pull these awesome changes]. *)
-    labels : Pull_request_labels_item.t list;
-    milestone : Schemas_5e2b74ea.Milestone.t option;
-        (** A collection of related issues and pull requests. *)
-    active_lock_reason : string option;  (** Example: [too heated]. *)
-    created_at : Ptime.t option;  (** Example: [2011-01-26T19:01:12Z]. *)
-    updated_at : Ptime.t option;  (** Example: [2011-01-26T19:01:12Z]. *)
-    closed_at : Ptime.t option;  (** Example: [2011-01-26T19:01:12Z]. *)
-    merged_at : Ptime.t option;  (** Example: [2011-01-26T19:01:12Z]. *)
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
-    requested_reviewers : Schemas_4aaed86b.Simple_user.t list option;
-    requested_teams : Schemas_35c28a24.Team_simple.t list option;
-    head : Pull_request_head.t;
-    base : Pull_request_head.t;
-    links : Schemas_bc93caff.Pull_request_simple_links.t;
-    author_association : Schemas_99df5659.Author_association.t;
-        (** How the author is associated with the repository.
-
-Example: [OWNER]. *)
-    auto_merge : Schemas_bc93caff.Auto_merge.t option;
-        (** The status of auto merging a pull request. *)
-    stack : Schemas_bc93caff.Pull_request_stack.t option;
-        (** The stack information associated with a pull request. *)
-    draft : bool option;
-        (** Indicates whether or not the pull request is a draft.
-
-Example: [false]. *)
-    merged : bool;
-    mergeable : bool option;  (** Example: [true]. *)
-    rebaseable : bool option;  (** Example: [true]. *)
-    mergeable_state : string;  (** Example: [clean]. *)
-    merged_by : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    comments : int;  (** Example: [10]. *)
-    review_comments : int;  (** Example: [0]. *)
-    maintainer_can_modify : bool;
-        (** Indicates whether maintainers can modify the pull request.
-
-Example: [true]. *)
-    commits : int;  (** Example: [3]. *)
-    additions : int;  (** Example: [100]. *)
-    deletions : int;  (** Example: [3]. *)
-    changed_files : int;  (** Example: [5]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    url:string ->
-    id:int64 ->
-    node_id:string ->
-    html_url:string ->
-    diff_url:string ->
-    patch_url:string ->
-    issue_url:string ->
-    commits_url:string ->
-    review_comments_url:string ->
-    review_comment_url:string ->
-    comments_url:string ->
-    statuses_url:string ->
-    number:int ->
-    state:Pull_request_state.t ->
-    locked:bool ->
-    title:string ->
-    user:Schemas_4aaed86b.Simple_user.t ->
-    ?body:string ->
-    labels:Pull_request_labels_item.t list ->
-    ?milestone:Schemas_5e2b74ea.Milestone.t ->
-    ?active_lock_reason:string ->
-    ?created_at:Ptime.t ->
-    ?updated_at:Ptime.t ->
-    ?closed_at:Ptime.t ->
-    ?merged_at:Ptime.t ->
-    ?assignees:Schemas_4aaed86b.Simple_user.t list ->
-    ?requested_reviewers:Schemas_4aaed86b.Simple_user.t list ->
-    ?requested_teams:Schemas_35c28a24.Team_simple.t list ->
-    head:Pull_request_head.t ->
-    base:Pull_request_head.t ->
-    links:Schemas_bc93caff.Pull_request_simple_links.t ->
-    author_association:Schemas_99df5659.Author_association.t ->
-    ?auto_merge:Schemas_bc93caff.Auto_merge.t ->
-    ?stack:Schemas_bc93caff.Pull_request_stack.t ->
-    ?draft:bool ->
-    merged:bool ->
-    ?mergeable:bool ->
-    ?rebaseable:bool ->
-    mergeable_state:string ->
-    ?merged_by:Schemas_4aaed86b.Simple_user.t ->
-    comments:int ->
-    review_comments:int ->
-    maintainer_can_modify:bool ->
-    commits:int ->
-    additions:int ->
-    deletions:int ->
-    changed_files:int ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** A request for Copilot to review a pull request.
 
 @canonical Github_api.Copilot_code_review_request *)
@@ -437,16 +218,16 @@ end
 @canonical Github_api.Pull_request_review_request *)
 module Pull_request_review_request : sig
   type t = {
-    users : Schemas_4aaed86b.Simple_user.t list;
-    teams : Schemas_35c28a24.Team.t list;
+    users : Schemas_9dead1de.Simple_user.t list;
+    teams : Schemas_29f80392.Team.t list;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    users:Schemas_4aaed86b.Simple_user.t list ->
-    teams:Schemas_35c28a24.Team.t list ->
+    users:Schemas_9dead1de.Simple_user.t list ->
+    teams:Schemas_29f80392.Team.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -461,7 +242,7 @@ module Pull_request_review : sig
 
 Example: [42]. *)
     node_id : string;  (** Example: [MDE3OlB1bGxSZXF1ZXN0UmV2aWV3ODA=]. *)
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     body : string;
         (** The text of the review.
 
@@ -487,7 +268,7 @@ Example: [null]. *)
 Example: [54bb654c9e6025347f57900a4a5c2313a96b8035]. *)
     body_html : string option;
     body_text : string option;
-    author_association : Schemas_99df5659.Author_association.t;
+    author_association : Schemas_bb59995c.Author_association.t;
         (** How the author is associated with the repository.
 
 Example: [OWNER]. *)
@@ -499,7 +280,7 @@ Example: [OWNER]. *)
   val make :
     id:int64 ->
     node_id:string ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     body:string ->
     state:string ->
     ?is_copilot_code_review:bool ->
@@ -511,7 +292,7 @@ Example: [OWNER]. *)
     ?commit_id:string ->
     ?body_html:string ->
     ?body_text:string ->
-    author_association:Schemas_99df5659.Author_association.t ->
+    author_association:Schemas_bb59995c.Author_association.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -522,18 +303,18 @@ end
 @canonical Github_api.Review_comment_links *)
 module Review_comment_links : sig
   type t = {
-    self : Schemas_bc93caff.Link.t;  (** Hypermedia Link *)
-    html : Schemas_bc93caff.Link.t;  (** Hypermedia Link *)
-    pull_request : Schemas_bc93caff.Link.t;  (** Hypermedia Link *)
+    self : Schemas_c6322d4f.Link.t;  (** Hypermedia Link *)
+    html : Schemas_c6322d4f.Link.t;  (** Hypermedia Link *)
+    pull_request : Schemas_c6322d4f.Link.t;  (** Hypermedia Link *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    self:Schemas_bc93caff.Link.t ->
-    html:Schemas_bc93caff.Link.t ->
-    pull_request:Schemas_bc93caff.Link.t ->
+    self:Schemas_c6322d4f.Link.t ->
+    html:Schemas_c6322d4f.Link.t ->
+    pull_request:Schemas_c6322d4f.Link.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -599,7 +380,7 @@ Example: [{"kind":"SKILL","name":"code-review","path":".github/skills/code-revie
     original_commit_id : string;
         (** Example: [9c48853fa3dc5c1c3d6f1f1cd1f2743e72652840]. *)
     in_reply_to_id : int64 option;  (** Example: [8]. *)
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     body : string;  (** Example: [Great stuff]. *)
     created_at : Ptime.t option;  (** Example: [2011-04-14T16:00:49Z]. *)
     updated_at : Ptime.t option;  (** Example: [2011-04-14T16:00:49Z]. *)
@@ -607,18 +388,18 @@ Example: [{"kind":"SKILL","name":"code-review","path":".github/skills/code-revie
         (** Example: [https://github.com/octocat/Hello-World/pull/1#discussion-diff-1]. *)
     pull_request_url : string;
         (** Example: [https://api.github.com/repos/octocat/Hello-World/pulls/1]. *)
-    author_association : Schemas_99df5659.Author_association.t;
+    author_association : Schemas_bb59995c.Author_association.t;
         (** How the author is associated with the repository.
 
 Example: [OWNER]. *)
     links : Review_comment_links.t;
     body_text : string option;
     body_html : string option;
-    reactions : Schemas_097579a1.Reaction_rollup.t option;
+    reactions : Schemas_ed0096a0.Reaction_rollup.t option;
     side : Review_comment_side.t option;
         (** The side of the first line of the range for a multi-line comment. *)
     start_side :
-      Schemas_3a918658.Pull_request_review_comment_start_side.t option;
+      Schemas_6b33a3dd.Pull_request_review_comment_start_side.t option;
         (** The side of the first line of the range for a multi-line comment. *)
     line : int option;
         (** The line of the blob to which the comment applies. The last line of the range for a multi-line comment
@@ -637,7 +418,7 @@ Example: [2]. *)
 
 Example: [2]. *)
     subject_type :
-      Schemas_3a918658.Pull_request_review_comment_subject_type.t option;
+      Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t option;
         (** The level at which the comment is targeted, can be a diff line or a file. *)
   }
 
@@ -665,24 +446,24 @@ Example: [2]. *)
     commit_id:string ->
     original_commit_id:string ->
     ?in_reply_to_id:int64 ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     body:string ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     html_url:string ->
     pull_request_url:string ->
-    author_association:Schemas_99df5659.Author_association.t ->
+    author_association:Schemas_bb59995c.Author_association.t ->
     links:Review_comment_links.t ->
     ?body_text:string ->
     ?body_html:string ->
-    ?reactions:Schemas_097579a1.Reaction_rollup.t ->
+    ?reactions:Schemas_ed0096a0.Reaction_rollup.t ->
     ?side:Review_comment_side.t ->
-    ?start_side:Schemas_3a918658.Pull_request_review_comment_start_side.t ->
+    ?start_side:Schemas_6b33a3dd.Pull_request_review_comment_start_side.t ->
     ?line:int ->
     ?original_line:int ->
     ?start_line:int ->
     ?original_start_line:int ->
-    ?subject_type:Schemas_3a918658.Pull_request_review_comment_subject_type.t ->
+    ?subject_type:Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -699,25 +480,6 @@ module Pull_request_stack_minimal_base : sig
 
   val make : ref:string -> unit -> t
   (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [state] member of {!Github_api.Pull_request_stack_minimal_pull_requests_item.t}.
-
-@canonical Github_api.Pull_request_stack_minimal_pull_requests_item_state *)
-module Pull_request_stack_minimal_pull_requests_item_state : sig
-  type t =
-    | Open
-    | Closed
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end
 
 (** Type of the [head] member of {!Github_api.Pull_request_stack_minimal_pull_requests_item.t}.
@@ -739,7 +501,8 @@ end
 module Pull_request_stack_minimal_pull_requests_item : sig
   type t = {
     number : int;
-    state : Pull_request_stack_minimal_pull_requests_item_state.t;
+    state :
+      Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t;
     draft : bool;
     merged_at : Ptime.t option;
     head : Pull_request_stack_minimal_pull_requests_item_head.t;
@@ -750,7 +513,7 @@ module Pull_request_stack_minimal_pull_requests_item : sig
 
   val make :
     number:int ->
-    state:Pull_request_stack_minimal_pull_requests_item_state.t ->
+    state:Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t ->
     draft:bool ->
     ?merged_at:Ptime.t ->
     head:Pull_request_stack_minimal_pull_requests_item_head.t ->
@@ -796,15 +559,16 @@ module Pull_request_stack_pull_request : sig
     id : int64;
     number : int;
     url : string;
-    head : Schemas_116d114a.Pull_request_minimal_head.t;
-    base : Schemas_116d114a.Pull_request_minimal_head.t;
+    head : Schemas_2fbbbe91.Pull_request_minimal_head.t;
+    base : Schemas_2fbbbe91.Pull_request_minimal_head.t;
     node_id : string;
     title : string;
-    state : Pull_request_stack_minimal_pull_requests_item_state.t;
+    state :
+      Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t;
     merged_at : Ptime.t option;
     draft : bool;
     html_url : string;
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
   }
 
   val jsont : t Jsont.t
@@ -814,15 +578,15 @@ module Pull_request_stack_pull_request : sig
     id:int64 ->
     number:int ->
     url:string ->
-    head:Schemas_116d114a.Pull_request_minimal_head.t ->
-    base:Schemas_116d114a.Pull_request_minimal_head.t ->
+    head:Schemas_2fbbbe91.Pull_request_minimal_head.t ->
+    base:Schemas_2fbbbe91.Pull_request_minimal_head.t ->
     node_id:string ->
     title:string ->
-    state:Pull_request_stack_minimal_pull_requests_item_state.t ->
+    state:Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t ->
     ?merged_at:Ptime.t ->
     draft:bool ->
     html_url:string ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

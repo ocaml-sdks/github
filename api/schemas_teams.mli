@@ -83,7 +83,7 @@ module Team_organization : sig
     total_private_repos : int option;  (** Example: [100]. *)
     owned_private_repos : int option;  (** Example: [100]. *)
     private_gists : int option;  (** Example: [81]. *)
-    disk_usage : int option;  (** Example: [10000]. *)
+    disk_usage : int64 option;  (** Example: [10000]. *)
     collaborators : int option;  (** Example: [8]. *)
     billing_email : string option;  (** Example: [org@example.com]. *)
     plan : Schemas_0c32f198.Organization_full_plan.t option;
@@ -143,7 +143,7 @@ module Team_organization : sig
     ?total_private_repos:int ->
     ?owned_private_repos:int ->
     ?private_gists:int ->
-    ?disk_usage:int ->
+    ?disk_usage:int64 ->
     ?collaborators:int ->
     ?billing_email:string ->
     ?plan:Schemas_0c32f198.Organization_full_plan.t ->
@@ -202,7 +202,7 @@ Example: [push]. *)
         (** Example: [https://api.github.com/organizations/1/team/1/members{/member}]. *)
     repositories_url : string;
         (** Example: [https://api.github.com/organizations/1/team/1/repos]. *)
-    parent : Schemas_35c28a24.Team_simple.t option;
+    parent : Schemas_29f80392.Team_simple.t option;
         (** Groups of organization members that gives permissions on specified repositories. *)
     members_count : int;  (** Example: [3]. *)
     repos_count : int;  (** Example: [10]. *)
@@ -213,7 +213,7 @@ Example: [push]. *)
         (** The {{:https://www.ldap.com/ldap-dns-and-rdns} distinguished name} (DN) of the LDAP entry to map to a team.
 
 Example: [cn=Enterprise Ops,ou=teams,dc=github,dc=com]. *)
-    type_ : Schemas_35c28a24.Team_simple_type.t;
+    type_ : Schemas_29f80392.Team_simple_type.t;
         (** The ownership type of the team *)
     organization_id : int64 option;
         (** Unique identifier of the organization to which this team belongs
@@ -241,14 +241,14 @@ Example: [42]. *)
     permission:string ->
     members_url:string ->
     repositories_url:string ->
-    ?parent:Schemas_35c28a24.Team_simple.t ->
+    ?parent:Schemas_29f80392.Team_simple.t ->
     members_count:int ->
     repos_count:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     organization:Team_organization.t ->
     ?ldap_dn:string ->
-    type_:Schemas_35c28a24.Team_simple_type.t ->
+    type_:Schemas_29f80392.Team_simple_type.t ->
     ?organization_id:int64 ->
     ?enterprise_id:int64 ->
     unit ->
@@ -434,11 +434,11 @@ Example: [42]. *)
 
 Example: [Team Environment]. *)
     full_name : string;  (** Example: [octocat/Hello-World]. *)
-    license : Schemas_62e6ad9a.License_simple.t option;  (** License Simple *)
+    license : Schemas_2ed823b1.License_simple.t option;  (** License Simple *)
     forks : int;
-    permissions : Schemas_7658fc2c.Repository_permissions.t option;
+    permissions : Schemas_a6ca531f.Repository_permissions.t option;
     role_name : string option;  (** Example: [admin]. *)
-    owner : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    owner : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     private_ : bool;  (** Whether the repository is private or public. *)
     html_url : string;
         (** Example: [https://github.com/octocat/Hello-World]. *)
@@ -531,7 +531,7 @@ Example: [Team Environment]. *)
     forks_count : int;  (** Example: [9]. *)
     stargazers_count : int;  (** Example: [80]. *)
     watchers_count : int;  (** Example: [80]. *)
-    size : int;  (** Example: [108]. *)
+    size : int64;  (** Example: [108]. *)
     default_branch : string;
         (** The default branch of the repository.
 
@@ -604,11 +604,11 @@ Example: [false]. *)
     node_id:string ->
     name:string ->
     full_name:string ->
-    ?license:Schemas_62e6ad9a.License_simple.t ->
+    ?license:Schemas_2ed823b1.License_simple.t ->
     forks:int ->
-    ?permissions:Schemas_7658fc2c.Repository_permissions.t ->
+    ?permissions:Schemas_a6ca531f.Repository_permissions.t ->
     ?role_name:string ->
-    ?owner:Schemas_4aaed86b.Simple_user.t ->
+    ?owner:Schemas_9dead1de.Simple_user.t ->
     private_:bool ->
     html_url:string ->
     ?description:string ->
@@ -660,7 +660,7 @@ Example: [false]. *)
     forks_count:int ->
     stargazers_count:int ->
     watchers_count:int ->
-    size:int ->
+    size:int64 ->
     default_branch:string ->
     open_issues_count:int ->
     ?is_template:bool ->

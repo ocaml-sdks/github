@@ -22,13 +22,13 @@ module Release = struct
     created_at : Ptime.t option;
     published_at : Ptime.t option;
     updated_at : Ptime.t option;
-    author : Schemas_4aaed86b.Simple_user.t;
+    author : Schemas_9dead1de.Simple_user.t;
     assets : Schemas_622496a3.Release_asset.t list;
     body_html : string option;
     body_text : string option;
     mentions_count : int option;
     discussion_url : string option;
-    reactions : Schemas_097579a1.Reaction_rollup.t option;
+    reactions : Schemas_ed0096a0.Reaction_rollup.t option;
   }
 
   let jsont =
@@ -132,7 +132,7 @@ module Release = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "author" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "author" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.author)
     |> Jsont.Object.mem "assets"
          (Openapi_runtime.lenient []
@@ -152,7 +152,7 @@ module Release = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.discussion_url)
     |> Jsont.Object.mem "reactions"
-         (Jsont.option Schemas_097579a1.Reaction_rollup.jsont)
+         (Jsont.option Schemas_ed0096a0.Reaction_rollup.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reactions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -190,205 +190,15 @@ module Release = struct
     }
 end
 
-module Repository_ruleset_bypass_actor_actor_type = struct
-  type t =
-    | Integration
-    | Organization_admin
-    | Repository_role
-    | Team
-    | Deploy_key
-    | User
-    | Other of string
-
-  let of_string = function
-    | "Integration" -> Integration
-    | "OrganizationAdmin" -> Organization_admin
-    | "RepositoryRole" -> Repository_role
-    | "Team" -> Team
-    | "DeployKey" -> Deploy_key
-    | "User" -> User
-    | s -> Other s
-
-  let to_string = function
-    | Integration -> "Integration"
-    | Organization_admin -> "OrganizationAdmin"
-    | Repository_role -> "RepositoryRole"
-    | Team -> "Team"
-    | Deploy_key -> "DeployKey"
-    | User -> "User"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Repository_ruleset_bypass_actor_actor_type" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Repository_ruleset_bypass_actor_bypass_mode = struct
-  type t = Always | Pull_request | Exempt | Other of string
-
-  let of_string = function
-    | "always" -> Always
-    | "pull_request" -> Pull_request
-    | "exempt" -> Exempt
-    | s -> Other s
-
-  let to_string = function
-    | Always -> "always"
-    | Pull_request -> "pull_request"
-    | Exempt -> "exempt"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Repository_ruleset_bypass_actor_bypass_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Repository_ruleset_bypass_actor = struct
-  type t = {
-    actor_id : int64 option option;
-    actor_type : Repository_ruleset_bypass_actor_actor_type.t;
-    bypass_mode : Repository_ruleset_bypass_actor_bypass_mode.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_ruleset_bypass_actor"
-      (fun actor_id actor_type bypass_mode ->
-        { actor_id; actor_type; bypass_mode })
-    |> Jsont.Object.mem "actor_id"
-         (Openapi_runtime.nullable Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor_id)
-    |> Jsont.Object.mem "actor_type"
-         Repository_ruleset_bypass_actor_actor_type.jsont ~enc:(fun (r : t) ->
-           r.actor_type)
-    |> Jsont.Object.mem "bypass_mode"
-         (Jsont.option Repository_ruleset_bypass_actor_bypass_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bypass_mode)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?actor_id ~actor_type ?bypass_mode () =
-    { actor_id; actor_type; bypass_mode }
-end
-
-module Repository_ruleset_conditions_ref_name = struct
-  type t = { include_ : string list option; exclude : string list option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_ruleset_conditions_ref_name"
-      (fun include_ exclude -> { include_; exclude })
-    |> Jsont.Object.mem "include"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_)
-    |> Jsont.Object.mem "exclude"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?include_ ?exclude () = { include_; exclude }
-end
-
-module Repository_ruleset_conditions = struct
-  type t = { ref_name : Repository_ruleset_conditions_ref_name.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_ruleset_conditions" (fun ref_name ->
-        { ref_name })
-    |> Jsont.Object.mem "ref_name"
-         (Jsont.option Repository_ruleset_conditions_ref_name.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?ref_name () = { ref_name }
-end
-
-module Org_ruleset_conditions_repository_name_and_ref_name = struct
-  type t = {
-    ref_name : Repository_ruleset_conditions_ref_name.t option;
-    repository_name :
-      Schemas_15e226ac
-      .Actions_policy_org_conditions_with_repository_name_repository_name
-      .t;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Org_ruleset_conditions_repository_name_and_ref_name"
-      (fun ref_name repository_name -> { ref_name; repository_name })
-    |> Jsont.Object.mem "ref_name"
-         (Jsont.option Repository_ruleset_conditions_ref_name.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref_name)
-    |> Jsont.Object.mem "repository_name"
-         Schemas_15e226ac
-         .Actions_policy_org_conditions_with_repository_name_repository_name
-         .jsont ~enc:(fun (r : t) -> r.repository_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?ref_name ~repository_name () = { ref_name; repository_name }
-end
-
-module Org_ruleset_conditions_repository_id_and_ref_name = struct
-  type t = {
-    ref_name : Repository_ruleset_conditions_ref_name.t option;
-    repository_id :
-      Schemas_15e226ac
-      .Actions_policy_org_conditions_with_repository_id_repository_id
-      .t;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Org_ruleset_conditions_repository_id_and_ref_name"
-      (fun ref_name repository_id -> { ref_name; repository_id })
-    |> Jsont.Object.mem "ref_name"
-         (Jsont.option Repository_ruleset_conditions_ref_name.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref_name)
-    |> Jsont.Object.mem "repository_id"
-         Schemas_15e226ac
-         .Actions_policy_org_conditions_with_repository_id_repository_id
-         .jsont ~enc:(fun (r : t) -> r.repository_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?ref_name ~repository_id () = { ref_name; repository_id }
-end
-
-module Org_ruleset_conditions_repository_property_and_ref_name = struct
-  type t = {
-    ref_name : Repository_ruleset_conditions_ref_name.t option;
-    repository_property :
-      Schemas_15e226ac
-      .Actions_policy_org_conditions_with_repository_property_repository_property
-      .t;
-  }
-
-  let jsont =
-    Jsont.Object.map
-      ~kind:"Org_ruleset_conditions_repository_property_and_ref_name"
-      (fun ref_name repository_property -> { ref_name; repository_property })
-    |> Jsont.Object.mem "ref_name"
-         (Jsont.option Repository_ruleset_conditions_ref_name.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref_name)
-    |> Jsont.Object.mem "repository_property"
-         Schemas_15e226ac
-         .Actions_policy_org_conditions_with_repository_property_repository_property
-         .jsont ~enc:(fun (r : t) -> r.repository_property)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?ref_name ~repository_property () = { ref_name; repository_property }
-end
-
 module Org_ruleset_conditions = struct
   type t =
     | Repository_name_and_ref_name of
-        Org_ruleset_conditions_repository_name_and_ref_name.t
+        Schemas_d9f6d092.Org_ruleset_conditions_repository_name_and_ref_name.t
     | Repository_id_and_ref_name of
-        Org_ruleset_conditions_repository_id_and_ref_name.t
+        Schemas_d9f6d092.Org_ruleset_conditions_repository_id_and_ref_name.t
     | Repository_property_and_ref_name of
-        Org_ruleset_conditions_repository_property_and_ref_name.t
+        Schemas_d9f6d092.Org_ruleset_conditions_repository_property_and_ref_name
+        .t
     | Other of Jsont.json
 
   let jsont =
@@ -399,1705 +209,76 @@ module Org_ruleset_conditions = struct
           Openapi_runtime.Untagged.case
             (Openapi_runtime.Untagged.Object
                ([ "ref_name"; "repository_name" ], [ "repository_name" ]))
-            Org_ruleset_conditions_repository_name_and_ref_name.jsont
+            Schemas_d9f6d092.Org_ruleset_conditions_repository_name_and_ref_name
+            .jsont
             (fun x -> Repository_name_and_ref_name x);
           Openapi_runtime.Untagged.case
             (Openapi_runtime.Untagged.Object
                ([ "ref_name"; "repository_id" ], [ "repository_id" ]))
-            Org_ruleset_conditions_repository_id_and_ref_name.jsont
+            Schemas_d9f6d092.Org_ruleset_conditions_repository_id_and_ref_name
+            .jsont
             (fun x -> Repository_id_and_ref_name x);
           Openapi_runtime.Untagged.case
             (Openapi_runtime.Untagged.Object
                ([ "ref_name"; "repository_property" ], [ "repository_property" ]))
-            Org_ruleset_conditions_repository_property_and_ref_name.jsont
+            Schemas_d9f6d092
+            .Org_ruleset_conditions_repository_property_and_ref_name
+            .jsont
             (fun x -> Repository_property_and_ref_name x);
         ]
     in
     let enc = function
       | Repository_name_and_ref_name x ->
           Openapi_runtime.Untagged.encode
-            Org_ruleset_conditions_repository_name_and_ref_name.jsont x
+            Schemas_d9f6d092.Org_ruleset_conditions_repository_name_and_ref_name
+            .jsont x
       | Repository_id_and_ref_name x ->
           Openapi_runtime.Untagged.encode
-            Org_ruleset_conditions_repository_id_and_ref_name.jsont x
+            Schemas_d9f6d092.Org_ruleset_conditions_repository_id_and_ref_name
+            .jsont x
       | Repository_property_and_ref_name x ->
           Openapi_runtime.Untagged.encode
-            Org_ruleset_conditions_repository_property_and_ref_name.jsont x
+            Schemas_d9f6d092
+            .Org_ruleset_conditions_repository_property_and_ref_name
+            .jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Org_ruleset_conditions" ~dec ~enc Jsont.json
 end
 
-module Repository_rule_update_parameters = struct
-  type t = { update_allows_fetch_and_merge : bool }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_update_parameters"
-      (fun update_allows_fetch_and_merge -> { update_allows_fetch_and_merge })
-    |> Jsont.Object.mem "update_allows_fetch_and_merge"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.update_allows_fetch_and_merge)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~update_allows_fetch_and_merge () = { update_allows_fetch_and_merge }
-end
-
-module Repository_rule_update = struct
-  type t = { parameters : Repository_rule_update_parameters.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_update" (fun parameters ->
-        { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_update_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_merge_queue_parameters_grouping_strategy = struct
-  type t = ALLGREEN | HEADGREEN | Other of string
-
-  let of_string = function
-    | "ALLGREEN" -> ALLGREEN
-    | "HEADGREEN" -> HEADGREEN
-    | s -> Other s
-
-  let to_string = function
-    | ALLGREEN -> "ALLGREEN"
-    | HEADGREEN -> "HEADGREEN"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Repository_rule_merge_queue_parameters_grouping_strategy"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Repository_rule_merge_queue_parameters_merge_method = struct
-  type t = MERGE | SQUASH | REBASE | Other of string
-
-  let of_string = function
-    | "MERGE" -> MERGE
-    | "SQUASH" -> SQUASH
-    | "REBASE" -> REBASE
-    | s -> Other s
-
-  let to_string = function
-    | MERGE -> "MERGE"
-    | SQUASH -> "SQUASH"
-    | REBASE -> "REBASE"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Repository_rule_merge_queue_parameters_merge_method"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Repository_rule_merge_queue_parameters = struct
-  type t = {
-    check_response_timeout_minutes : int;
-    grouping_strategy :
-      Repository_rule_merge_queue_parameters_grouping_strategy.t;
-    max_entries_to_build : int;
-    max_entries_to_merge : int;
-    merge_method : Repository_rule_merge_queue_parameters_merge_method.t;
-    min_entries_to_merge : int;
-    min_entries_to_merge_wait_minutes : int;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_merge_queue_parameters"
-      (fun
-        check_response_timeout_minutes
-        grouping_strategy
-        max_entries_to_build
-        max_entries_to_merge
-        merge_method
-        min_entries_to_merge
-        min_entries_to_merge_wait_minutes
-      ->
-        {
-          check_response_timeout_minutes;
-          grouping_strategy;
-          max_entries_to_build;
-          max_entries_to_merge;
-          merge_method;
-          min_entries_to_merge;
-          min_entries_to_merge_wait_minutes;
-        })
-    |> Jsont.Object.mem "check_response_timeout_minutes"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.check_response_timeout_minutes)
-    |> Jsont.Object.mem "grouping_strategy"
-         Repository_rule_merge_queue_parameters_grouping_strategy.jsont
-         ~enc:(fun (r : t) -> r.grouping_strategy)
-    |> Jsont.Object.mem "max_entries_to_build"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.max_entries_to_build)
-    |> Jsont.Object.mem "max_entries_to_merge"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.max_entries_to_merge)
-    |> Jsont.Object.mem "merge_method"
-         Repository_rule_merge_queue_parameters_merge_method.jsont
-         ~enc:(fun (r : t) -> r.merge_method)
-    |> Jsont.Object.mem "min_entries_to_merge"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.min_entries_to_merge)
-    |> Jsont.Object.mem "min_entries_to_merge_wait_minutes"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.min_entries_to_merge_wait_minutes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~check_response_timeout_minutes ~grouping_strategy
-      ~max_entries_to_build ~max_entries_to_merge ~merge_method
-      ~min_entries_to_merge ~min_entries_to_merge_wait_minutes () =
-    {
-      check_response_timeout_minutes;
-      grouping_strategy;
-      max_entries_to_build;
-      max_entries_to_merge;
-      merge_method;
-      min_entries_to_merge;
-      min_entries_to_merge_wait_minutes;
-    }
-end
-
-module Repository_rule_merge_queue = struct
-  type t = { parameters : Repository_rule_merge_queue_parameters.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_merge_queue" (fun parameters ->
-        { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_merge_queue_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_required_deployments_parameters = struct
-  type t = { required_deployment_environments : string list }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_required_deployments_parameters"
-      (fun required_deployment_environments ->
-        { required_deployment_environments })
-    |> Jsont.Object.mem "required_deployment_environments"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.required_deployment_environments)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~required_deployment_environments () =
-    { required_deployment_environments }
-end
-
-module Repository_rule_required_deployments = struct
-  type t = {
-    parameters : Repository_rule_required_deployments_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_required_deployments"
-      (fun parameters -> { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_required_deployments_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_pull_request_parameters_allowed_merge_methods_item =
-struct
-  type t = Merge | Squash | Rebase | Other of string
-
-  let of_string = function
-    | "merge" -> Merge
-    | "squash" -> Squash
-    | "rebase" -> Rebase
-    | s -> Other s
-
-  let to_string = function
-    | Merge -> "merge"
-    | Squash -> "squash"
-    | Rebase -> "rebase"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:"Repository_rule_pull_request_parameters_allowed_merge_methods_item"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Repository_rule_params_actor_type = struct
-  type t =
-    | User
-    | Team
-    | Integration_installation
-    | Repository_role
-    | Other of string
-
-  let of_string = function
-    | "User" -> User
-    | "Team" -> Team
-    | "IntegrationInstallation" -> Integration_installation
-    | "RepositoryRole" -> Repository_role
-    | s -> Other s
-
-  let to_string = function
-    | User -> "User"
-    | Team -> "Team"
-    | Integration_installation -> "IntegrationInstallation"
-    | Repository_role -> "RepositoryRole"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Repository_rule_params_actor_type" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Repository_rule_params_actor = struct
-  type t = { id : int64; type_ : Repository_rule_params_actor_type.t }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_params_actor" (fun id type_ ->
-        { id; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" Repository_rule_params_actor_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~id ~type_ () = { id; type_ }
-end
-
-module Repository_rule_params_dismissal_restriction = struct
-  type t = {
-    allowed_actors : Repository_rule_params_actor.t list option;
-    enabled : bool;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_params_dismissal_restriction"
-      (fun allowed_actors enabled -> { allowed_actors; enabled })
-    |> Jsont.Object.mem "allowed_actors"
-         (Jsont.option (Jsont.list Repository_rule_params_actor.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_actors)
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?allowed_actors ~enabled () = { allowed_actors; enabled }
-end
-
-module Repository_rule_params_reviewer = struct
-  type t = { id : int64; type_ : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_params_reviewer" (fun id type_ ->
-        { id; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~id ~type_ () = { id; type_ }
-end
-
-module Repository_rule_params_required_reviewer_configuration = struct
-  type t = {
-    file_patterns : string list;
-    minimum_approvals : int;
-    reviewer : Repository_rule_params_reviewer.t;
-  }
-
-  let jsont =
-    Jsont.Object.map
-      ~kind:"Repository_rule_params_required_reviewer_configuration"
-      (fun file_patterns minimum_approvals reviewer ->
-        { file_patterns; minimum_approvals; reviewer })
-    |> Jsont.Object.mem "file_patterns"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.file_patterns)
-    |> Jsont.Object.mem "minimum_approvals"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.minimum_approvals)
-    |> Jsont.Object.mem "reviewer" Repository_rule_params_reviewer.jsont
-         ~enc:(fun (r : t) -> r.reviewer)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~file_patterns ~minimum_approvals ~reviewer () =
-    { file_patterns; minimum_approvals; reviewer }
-end
-
-module Repository_rule_pull_request_parameters = struct
-  type t = {
-    allowed_merge_methods :
-      Repository_rule_pull_request_parameters_allowed_merge_methods_item.t list
-      option;
-    dismiss_stale_reviews_on_push : bool;
-    dismissal_restriction :
-      Repository_rule_params_dismissal_restriction.t option;
-    require_code_owner_review : bool;
-    require_extra_approval_for_unattributed_changes : bool option;
-    require_last_push_approval : bool;
-    required_approving_review_count : int;
-    required_review_thread_resolution : bool;
-    required_reviewers :
-      Repository_rule_params_required_reviewer_configuration.t list option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_pull_request_parameters"
-      (fun
-        allowed_merge_methods
-        dismiss_stale_reviews_on_push
-        dismissal_restriction
-        require_code_owner_review
-        require_extra_approval_for_unattributed_changes
-        require_last_push_approval
-        required_approving_review_count
-        required_review_thread_resolution
-        required_reviewers
-      ->
-        {
-          allowed_merge_methods;
-          dismiss_stale_reviews_on_push;
-          dismissal_restriction;
-          require_code_owner_review;
-          require_extra_approval_for_unattributed_changes;
-          require_last_push_approval;
-          required_approving_review_count;
-          required_review_thread_resolution;
-          required_reviewers;
-        })
-    |> Jsont.Object.mem "allowed_merge_methods"
-         (Jsont.option
-            (Jsont.list
-               Repository_rule_pull_request_parameters_allowed_merge_methods_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_merge_methods)
-    |> Jsont.Object.mem "dismiss_stale_reviews_on_push"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.dismiss_stale_reviews_on_push)
-    |> Jsont.Object.mem "dismissal_restriction"
-         (Jsont.option Repository_rule_params_dismissal_restriction.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dismissal_restriction)
-    |> Jsont.Object.mem "require_code_owner_review"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.require_code_owner_review)
-    |> Jsont.Object.mem "require_extra_approval_for_unattributed_changes"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_extra_approval_for_unattributed_changes)
-    |> Jsont.Object.mem "require_last_push_approval"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.require_last_push_approval)
-    |> Jsont.Object.mem "required_approving_review_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.required_approving_review_count)
-    |> Jsont.Object.mem "required_review_thread_resolution"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.required_review_thread_resolution)
-    |> Jsont.Object.mem "required_reviewers"
-         (Jsont.option
-            (Jsont.list
-               Repository_rule_params_required_reviewer_configuration.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required_reviewers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?allowed_merge_methods ~dismiss_stale_reviews_on_push
-      ?dismissal_restriction ~require_code_owner_review
-      ?require_extra_approval_for_unattributed_changes
-      ~require_last_push_approval ~required_approving_review_count
-      ~required_review_thread_resolution ?required_reviewers () =
-    {
-      allowed_merge_methods;
-      dismiss_stale_reviews_on_push;
-      dismissal_restriction;
-      require_code_owner_review;
-      require_extra_approval_for_unattributed_changes;
-      require_last_push_approval;
-      required_approving_review_count;
-      required_review_thread_resolution;
-      required_reviewers;
-    }
-end
-
-module Repository_rule_pull_request = struct
-  type t = { parameters : Repository_rule_pull_request_parameters.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_pull_request" (fun parameters ->
-        { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_pull_request_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_params_status_check_configuration = struct
-  type t = { context : string; integration_id : int64 option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_params_status_check_configuration"
-      (fun context integration_id -> { context; integration_id })
-    |> Jsont.Object.mem "context" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.mem "integration_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.integration_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~context ?integration_id () = { context; integration_id }
-end
-
-module Repository_rule_required_status_checks_parameters = struct
-  type t = {
-    do_not_enforce_on_create : bool option;
-    required_status_checks :
-      Repository_rule_params_status_check_configuration.t list;
-    strict_required_status_checks_policy : bool;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_required_status_checks_parameters"
-      (fun
-        do_not_enforce_on_create
-        required_status_checks
-        strict_required_status_checks_policy
-      ->
-        {
-          do_not_enforce_on_create;
-          required_status_checks;
-          strict_required_status_checks_policy;
-        })
-    |> Jsont.Object.mem "do_not_enforce_on_create" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.do_not_enforce_on_create)
-    |> Jsont.Object.mem "required_status_checks"
-         (Openapi_runtime.lenient []
-            (Jsont.list Repository_rule_params_status_check_configuration.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.required_status_checks)
-    |> Jsont.Object.mem "strict_required_status_checks_policy"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.strict_required_status_checks_policy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?do_not_enforce_on_create ~required_status_checks
-      ~strict_required_status_checks_policy () =
-    {
-      do_not_enforce_on_create;
-      required_status_checks;
-      strict_required_status_checks_policy;
-    }
-end
-
-module Repository_rule_required_status_checks = struct
-  type t = {
-    parameters : Repository_rule_required_status_checks_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_required_status_checks"
-      (fun parameters -> { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_required_status_checks_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_commit_message_pattern_parameters_operator = struct
-  type t = Starts_with | Ends_with | Contains | Regex | Other of string
-
-  let of_string = function
-    | "starts_with" -> Starts_with
-    | "ends_with" -> Ends_with
-    | "contains" -> Contains
-    | "regex" -> Regex
-    | s -> Other s
-
-  let to_string = function
-    | Starts_with -> "starts_with"
-    | Ends_with -> "ends_with"
-    | Contains -> "contains"
-    | Regex -> "regex"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Repository_rule_commit_message_pattern_parameters_operator"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Repository_rule_commit_message_pattern_parameters = struct
-  type t = {
-    name : string option;
-    negate : bool option;
-    operator : Repository_rule_commit_message_pattern_parameters_operator.t;
-    pattern : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_commit_message_pattern_parameters"
-      (fun name negate operator pattern -> { name; negate; operator; pattern })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "negate" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.negate)
-    |> Jsont.Object.mem "operator"
-         Repository_rule_commit_message_pattern_parameters_operator.jsont
-         ~enc:(fun (r : t) -> r.operator)
-    |> Jsont.Object.mem "pattern" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?name ?negate ~operator ~pattern () =
-    { name; negate; operator; pattern }
-end
-
-module Repository_rule_commit_message_pattern = struct
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_commit_message_pattern"
-      (fun parameters -> { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_commit_message_pattern_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_commit_author_email_pattern = struct
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_commit_author_email_pattern"
-      (fun parameters -> { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_commit_message_pattern_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_committer_email_pattern = struct
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_committer_email_pattern"
-      (fun parameters -> { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_commit_message_pattern_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_branch_name_pattern = struct
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_branch_name_pattern"
-      (fun parameters -> { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_commit_message_pattern_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_tag_name_pattern = struct
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_tag_name_pattern" (fun parameters ->
-        { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_commit_message_pattern_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_params_workflow_file_reference = struct
-  type t = {
-    path : string;
-    ref : string option;
-    repository_id : int64;
-    sha : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_params_workflow_file_reference"
-      (fun path ref repository_id sha -> { path; ref; repository_id; sha })
-    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "repository_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.repository_id)
-    |> Jsont.Object.mem "sha" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~path ?ref ~repository_id ?sha () = { path; ref; repository_id; sha }
-end
-
-module Repository_rule_workflows_parameters = struct
-  type t = {
-    do_not_enforce_on_create : bool option;
-    workflows : Repository_rule_params_workflow_file_reference.t list;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_workflows_parameters"
-      (fun do_not_enforce_on_create workflows ->
-        { do_not_enforce_on_create; workflows })
-    |> Jsont.Object.mem "do_not_enforce_on_create" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.do_not_enforce_on_create)
-    |> Jsont.Object.mem "workflows"
-         (Openapi_runtime.lenient []
-            (Jsont.list Repository_rule_params_workflow_file_reference.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.workflows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?do_not_enforce_on_create ~workflows () =
-    { do_not_enforce_on_create; workflows }
-end
-
-module Repository_rule_workflows = struct
-  type t = { parameters : Repository_rule_workflows_parameters.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_workflows" (fun parameters ->
-        { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_workflows_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_params_code_scanning_tool_alerts_threshold = struct
-  type t = None | Errors | Errors_and_warnings | All | Other of string
-
-  let of_string = function
-    | "none" -> None
-    | "errors" -> Errors
-    | "errors_and_warnings" -> Errors_and_warnings
-    | "all" -> All
-    | s -> Other s
-
-  let to_string = function
-    | None -> "none"
-    | Errors -> "errors"
-    | Errors_and_warnings -> "errors_and_warnings"
-    | All -> "all"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Repository_rule_params_code_scanning_tool_alerts_threshold"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Repository_rule_params_code_scanning_tool_security_alerts_threshold =
-struct
-  type t =
-    | None
-    | Critical
-    | High_or_higher
-    | Medium_or_higher
-    | All
-    | Other of string
-
-  let of_string = function
-    | "none" -> None
-    | "critical" -> Critical
-    | "high_or_higher" -> High_or_higher
-    | "medium_or_higher" -> Medium_or_higher
-    | "all" -> All
-    | s -> Other s
-
-  let to_string = function
-    | None -> "none"
-    | Critical -> "critical"
-    | High_or_higher -> "high_or_higher"
-    | Medium_or_higher -> "medium_or_higher"
-    | All -> "all"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Repository_rule_params_code_scanning_tool_security_alerts_threshold"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Repository_rule_params_code_scanning_tool = struct
-  type t = {
-    alerts_threshold :
-      Repository_rule_params_code_scanning_tool_alerts_threshold.t;
-    security_alerts_threshold :
-      Repository_rule_params_code_scanning_tool_security_alerts_threshold.t;
-    tool : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_params_code_scanning_tool"
-      (fun alerts_threshold security_alerts_threshold tool ->
-        { alerts_threshold; security_alerts_threshold; tool })
-    |> Jsont.Object.mem "alerts_threshold"
-         Repository_rule_params_code_scanning_tool_alerts_threshold.jsont
-         ~enc:(fun (r : t) -> r.alerts_threshold)
-    |> Jsont.Object.mem "security_alerts_threshold"
-         Repository_rule_params_code_scanning_tool_security_alerts_threshold
-         .jsont ~enc:(fun (r : t) -> r.security_alerts_threshold)
-    |> Jsont.Object.mem "tool" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tool)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~alerts_threshold ~security_alerts_threshold ~tool () =
-    { alerts_threshold; security_alerts_threshold; tool }
-end
-
-module Repository_rule_code_scanning_parameters = struct
-  type t = {
-    code_scanning_tools : Repository_rule_params_code_scanning_tool.t list;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_code_scanning_parameters"
-      (fun code_scanning_tools -> { code_scanning_tools })
-    |> Jsont.Object.mem "code_scanning_tools"
-         (Openapi_runtime.lenient []
-            (Jsont.list Repository_rule_params_code_scanning_tool.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.code_scanning_tools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~code_scanning_tools () = { code_scanning_tools }
-end
-
-module Repository_rule_code_scanning = struct
-  type t = { parameters : Repository_rule_code_scanning_parameters.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_code_scanning" (fun parameters ->
-        { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_code_scanning_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_code_quality_parameters_severity = struct
-  type t = Errors | Warnings | Notes | All | Other of string
-
-  let of_string = function
-    | "errors" -> Errors
-    | "warnings" -> Warnings
-    | "notes" -> Notes
-    | "all" -> All
-    | s -> Other s
-
-  let to_string = function
-    | Errors -> "errors"
-    | Warnings -> "warnings"
-    | Notes -> "notes"
-    | All -> "all"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Repository_rule_code_quality_parameters_severity"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Repository_rule_code_quality_parameters = struct
-  type t = { severity : Repository_rule_code_quality_parameters_severity.t }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_code_quality_parameters"
-      (fun severity -> { severity })
-    |> Jsont.Object.mem "severity"
-         Repository_rule_code_quality_parameters_severity.jsont
-         ~enc:(fun (r : t) -> r.severity)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~severity () = { severity }
-end
-
-module Repository_rule_code_quality = struct
-  type t = { parameters : Repository_rule_code_quality_parameters.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_code_quality" (fun parameters ->
-        { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_code_quality_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_code_coverage_parameters = struct
-  type t = { max_coverage_drop : float option; minimum_coverage : float option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_code_coverage_parameters"
-      (fun max_coverage_drop minimum_coverage ->
-        { max_coverage_drop; minimum_coverage })
-    |> Jsont.Object.mem "max_coverage_drop" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_coverage_drop)
-    |> Jsont.Object.mem "minimum_coverage" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minimum_coverage)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?max_coverage_drop ?minimum_coverage () =
-    { max_coverage_drop; minimum_coverage }
-end
-
-module Repository_rule_code_coverage = struct
-  type t = { parameters : Repository_rule_code_coverage_parameters.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_code_coverage" (fun parameters ->
-        { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_code_coverage_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_copilot_code_review_parameters = struct
-  type t = {
-    review_draft_pull_requests : bool option;
-    review_on_push : bool option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_copilot_code_review_parameters"
-      (fun review_draft_pull_requests review_on_push ->
-        { review_draft_pull_requests; review_on_push })
-    |> Jsont.Object.mem "review_draft_pull_requests" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.review_draft_pull_requests)
-    |> Jsont.Object.mem "review_on_push" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.review_on_push)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?review_draft_pull_requests ?review_on_push () =
-    { review_draft_pull_requests; review_on_push }
-end
-
-module Repository_rule_copilot_code_review = struct
-  type t = {
-    parameters : Repository_rule_copilot_code_review_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_copilot_code_review"
-      (fun parameters -> { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_copilot_code_review_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_file_path_restriction_parameters = struct
-  type t = {
-    ignored_file_paths : string list option;
-    restricted_file_paths : string list;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_file_path_restriction_parameters"
-      (fun ignored_file_paths restricted_file_paths ->
-        { ignored_file_paths; restricted_file_paths })
-    |> Jsont.Object.mem "ignored_file_paths"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ignored_file_paths)
-    |> Jsont.Object.mem "restricted_file_paths"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.restricted_file_paths)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?ignored_file_paths ~restricted_file_paths () =
-    { ignored_file_paths; restricted_file_paths }
-end
-
-module Repository_rule_file_path_restriction = struct
-  type t = {
-    parameters : Repository_rule_file_path_restriction_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_file_path_restriction"
-      (fun parameters -> { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_file_path_restriction_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_max_file_path_length_parameters = struct
-  type t = { max_file_path_length : int }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_max_file_path_length_parameters"
-      (fun max_file_path_length -> { max_file_path_length })
-    |> Jsont.Object.mem "max_file_path_length"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.max_file_path_length)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~max_file_path_length () = { max_file_path_length }
-end
-
-module Repository_rule_max_file_path_length = struct
-  type t = {
-    parameters : Repository_rule_max_file_path_length_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_max_file_path_length"
-      (fun parameters -> { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_max_file_path_length_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_file_extension_restriction_parameters = struct
-  type t = { restricted_file_extensions : string list }
-
-  let jsont =
-    Jsont.Object.map
-      ~kind:"Repository_rule_file_extension_restriction_parameters"
-      (fun restricted_file_extensions -> { restricted_file_extensions })
-    |> Jsont.Object.mem "restricted_file_extensions"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.restricted_file_extensions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~restricted_file_extensions () = { restricted_file_extensions }
-end
-
-module Repository_rule_file_extension_restriction = struct
-  type t = {
-    parameters : Repository_rule_file_extension_restriction_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_file_extension_restriction"
-      (fun parameters -> { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option
-            Repository_rule_file_extension_restriction_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_max_file_size_parameters = struct
-  type t = { ignored_file_paths : string list option; max_file_size : int64 }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_max_file_size_parameters"
-      (fun ignored_file_paths max_file_size ->
-        { ignored_file_paths; max_file_size })
-    |> Jsont.Object.mem "ignored_file_paths"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ignored_file_paths)
-    |> Jsont.Object.mem "max_file_size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.max_file_size)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?ignored_file_paths ~max_file_size () =
-    { ignored_file_paths; max_file_size }
-end
-
-module Repository_rule_max_file_size = struct
-  type t = { parameters : Repository_rule_max_file_size_parameters.t option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_max_file_size" (fun parameters ->
-        { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_max_file_size_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule = struct
-  type case =
-    | Creation
-    | Update of Repository_rule_update.t
-    | Deletion
-    | Required_linear_history
-    | Merge_queue of Repository_rule_merge_queue.t
-    | Required_deployments of Repository_rule_required_deployments.t
-    | Required_signatures
-    | Pull_request of Repository_rule_pull_request.t
-    | Required_status_checks of Repository_rule_required_status_checks.t
-    | Non_fast_forward
-    | Commit_message_pattern of Repository_rule_commit_message_pattern.t
-    | Commit_author_email_pattern of
-        Repository_rule_commit_author_email_pattern.t
-    | Committer_email_pattern of Repository_rule_committer_email_pattern.t
-    | Branch_name_pattern of Repository_rule_branch_name_pattern.t
-    | Tag_name_pattern of Repository_rule_tag_name_pattern.t
-    | Workflows of Repository_rule_workflows.t
-    | Code_scanning of Repository_rule_code_scanning.t
-    | Code_quality of Repository_rule_code_quality.t
-    | Code_coverage of Repository_rule_code_coverage.t
-    | Copilot_code_review of Repository_rule_copilot_code_review.t
-    | License_compliance_scanning
-    | File_path_restriction of Repository_rule_file_path_restriction.t
-    | Max_file_path_length of Repository_rule_max_file_path_length.t
-    | File_extension_restriction of Repository_rule_file_extension_restriction.t
-    | Max_file_size of Repository_rule_max_file_size.t
-    | Other of Jsont.json
-
-  type t = { type_ : case }
-
-  let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known =
-      [
-        "creation";
-        "update";
-        "deletion";
-        "required_linear_history";
-        "merge_queue";
-        "required_deployments";
-        "required_signatures";
-        "pull_request";
-        "required_status_checks";
-        "non_fast_forward";
-        "commit_message_pattern";
-        "commit_author_email_pattern";
-        "committer_email_pattern";
-        "branch_name_pattern";
-        "tag_name_pattern";
-        "workflows";
-        "code_scanning";
-        "code_quality";
-        "code_coverage";
-        "copilot_code_review";
-        "license_compliance_scanning";
-        "file_path_restriction";
-        "max_file_path_length";
-        "file_extension_restriction";
-        "max_file_size";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Creation =
-      Jsont.Object.Case.map (Stdlib.Option.Some "creation")
-        (Jsont.Object.map ~kind:"creation" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Creation)
-    in
-    let case_Update =
-      Jsont.Object.Case.map (Stdlib.Option.Some "update")
-        Repository_rule_update.jsont ~dec:(fun x -> Update x)
-    in
-    let case_Deletion =
-      Jsont.Object.Case.map (Stdlib.Option.Some "deletion")
-        (Jsont.Object.map ~kind:"deletion" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Deletion)
-    in
-    let case_Required_linear_history =
-      Jsont.Object.Case.map (Stdlib.Option.Some "required_linear_history")
-        (Jsont.Object.map ~kind:"required_linear_history" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Required_linear_history)
-    in
-    let case_Merge_queue =
-      Jsont.Object.Case.map (Stdlib.Option.Some "merge_queue")
-        Repository_rule_merge_queue.jsont ~dec:(fun x -> Merge_queue x)
-    in
-    let case_Required_deployments =
-      Jsont.Object.Case.map (Stdlib.Option.Some "required_deployments")
-        Repository_rule_required_deployments.jsont ~dec:(fun x ->
-          Required_deployments x)
-    in
-    let case_Required_signatures =
-      Jsont.Object.Case.map (Stdlib.Option.Some "required_signatures")
-        (Jsont.Object.map ~kind:"required_signatures" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Required_signatures)
-    in
-    let case_Pull_request =
-      Jsont.Object.Case.map (Stdlib.Option.Some "pull_request")
-        Repository_rule_pull_request.jsont ~dec:(fun x -> Pull_request x)
-    in
-    let case_Required_status_checks =
-      Jsont.Object.Case.map (Stdlib.Option.Some "required_status_checks")
-        Repository_rule_required_status_checks.jsont ~dec:(fun x ->
-          Required_status_checks x)
-    in
-    let case_Non_fast_forward =
-      Jsont.Object.Case.map (Stdlib.Option.Some "non_fast_forward")
-        (Jsont.Object.map ~kind:"non_fast_forward" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Non_fast_forward)
-    in
-    let case_Commit_message_pattern =
-      Jsont.Object.Case.map (Stdlib.Option.Some "commit_message_pattern")
-        Repository_rule_commit_message_pattern.jsont ~dec:(fun x ->
-          Commit_message_pattern x)
-    in
-    let case_Commit_author_email_pattern =
-      Jsont.Object.Case.map (Stdlib.Option.Some "commit_author_email_pattern")
-        Repository_rule_commit_author_email_pattern.jsont ~dec:(fun x ->
-          Commit_author_email_pattern x)
-    in
-    let case_Committer_email_pattern =
-      Jsont.Object.Case.map (Stdlib.Option.Some "committer_email_pattern")
-        Repository_rule_committer_email_pattern.jsont ~dec:(fun x ->
-          Committer_email_pattern x)
-    in
-    let case_Branch_name_pattern =
-      Jsont.Object.Case.map (Stdlib.Option.Some "branch_name_pattern")
-        Repository_rule_branch_name_pattern.jsont ~dec:(fun x ->
-          Branch_name_pattern x)
-    in
-    let case_Tag_name_pattern =
-      Jsont.Object.Case.map (Stdlib.Option.Some "tag_name_pattern")
-        Repository_rule_tag_name_pattern.jsont ~dec:(fun x ->
-          Tag_name_pattern x)
-    in
-    let case_Workflows =
-      Jsont.Object.Case.map (Stdlib.Option.Some "workflows")
-        Repository_rule_workflows.jsont ~dec:(fun x -> Workflows x)
-    in
-    let case_Code_scanning =
-      Jsont.Object.Case.map (Stdlib.Option.Some "code_scanning")
-        Repository_rule_code_scanning.jsont ~dec:(fun x -> Code_scanning x)
-    in
-    let case_Code_quality =
-      Jsont.Object.Case.map (Stdlib.Option.Some "code_quality")
-        Repository_rule_code_quality.jsont ~dec:(fun x -> Code_quality x)
-    in
-    let case_Code_coverage =
-      Jsont.Object.Case.map (Stdlib.Option.Some "code_coverage")
-        Repository_rule_code_coverage.jsont ~dec:(fun x -> Code_coverage x)
-    in
-    let case_Copilot_code_review =
-      Jsont.Object.Case.map (Stdlib.Option.Some "copilot_code_review")
-        Repository_rule_copilot_code_review.jsont ~dec:(fun x ->
-          Copilot_code_review x)
-    in
-    let case_License_compliance_scanning =
-      Jsont.Object.Case.map (Stdlib.Option.Some "license_compliance_scanning")
-        (Jsont.Object.map ~kind:"license_compliance_scanning" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> License_compliance_scanning)
-    in
-    let case_File_path_restriction =
-      Jsont.Object.Case.map (Stdlib.Option.Some "file_path_restriction")
-        Repository_rule_file_path_restriction.jsont ~dec:(fun x ->
-          File_path_restriction x)
-    in
-    let case_Max_file_path_length =
-      Jsont.Object.Case.map (Stdlib.Option.Some "max_file_path_length")
-        Repository_rule_max_file_path_length.jsont ~dec:(fun x ->
-          Max_file_path_length x)
-    in
-    let case_File_extension_restriction =
-      Jsont.Object.Case.map (Stdlib.Option.Some "file_extension_restriction")
-        Repository_rule_file_extension_restriction.jsont ~dec:(fun x ->
-          File_extension_restriction x)
-    in
-    let case_Max_file_size =
-      Jsont.Object.Case.map (Stdlib.Option.Some "max_file_size")
-        Repository_rule_max_file_size.jsont ~dec:(fun x -> Max_file_size x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Repository_rule" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Creation -> Jsont.Object.Case.value case_Creation ()
-           | Update x -> Jsont.Object.Case.value case_Update x
-           | Deletion -> Jsont.Object.Case.value case_Deletion ()
-           | Required_linear_history ->
-               Jsont.Object.Case.value case_Required_linear_history ()
-           | Merge_queue x -> Jsont.Object.Case.value case_Merge_queue x
-           | Required_deployments x ->
-               Jsont.Object.Case.value case_Required_deployments x
-           | Required_signatures ->
-               Jsont.Object.Case.value case_Required_signatures ()
-           | Pull_request x -> Jsont.Object.Case.value case_Pull_request x
-           | Required_status_checks x ->
-               Jsont.Object.Case.value case_Required_status_checks x
-           | Non_fast_forward ->
-               Jsont.Object.Case.value case_Non_fast_forward ()
-           | Commit_message_pattern x ->
-               Jsont.Object.Case.value case_Commit_message_pattern x
-           | Commit_author_email_pattern x ->
-               Jsont.Object.Case.value case_Commit_author_email_pattern x
-           | Committer_email_pattern x ->
-               Jsont.Object.Case.value case_Committer_email_pattern x
-           | Branch_name_pattern x ->
-               Jsont.Object.Case.value case_Branch_name_pattern x
-           | Tag_name_pattern x ->
-               Jsont.Object.Case.value case_Tag_name_pattern x
-           | Workflows x -> Jsont.Object.Case.value case_Workflows x
-           | Code_scanning x -> Jsont.Object.Case.value case_Code_scanning x
-           | Code_quality x -> Jsont.Object.Case.value case_Code_quality x
-           | Code_coverage x -> Jsont.Object.Case.value case_Code_coverage x
-           | Copilot_code_review x ->
-               Jsont.Object.Case.value case_Copilot_code_review x
-           | License_compliance_scanning ->
-               Jsont.Object.Case.value case_License_compliance_scanning ()
-           | File_path_restriction x ->
-               Jsont.Object.Case.value case_File_path_restriction x
-           | Max_file_path_length x ->
-               Jsont.Object.Case.value case_Max_file_path_length x
-           | File_extension_restriction x ->
-               Jsont.Object.Case.value case_File_extension_restriction x
-           | Max_file_size x -> Jsont.Object.Case.value case_Max_file_size x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_Creation;
-             make case_Update;
-             make case_Deletion;
-             make case_Required_linear_history;
-             make case_Merge_queue;
-             make case_Required_deployments;
-             make case_Required_signatures;
-             make case_Pull_request;
-             make case_Required_status_checks;
-             make case_Non_fast_forward;
-             make case_Commit_message_pattern;
-             make case_Commit_author_email_pattern;
-             make case_Committer_email_pattern;
-             make case_Branch_name_pattern;
-             make case_Tag_name_pattern;
-             make case_Workflows;
-             make case_Code_scanning;
-             make case_Code_quality;
-             make case_Code_coverage;
-             make case_Copilot_code_review;
-             make case_License_compliance_scanning;
-             make case_File_path_restriction;
-             make case_Max_file_path_length;
-             make case_File_extension_restriction;
-             make case_Max_file_size;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
-
-  let make ~type_ () = { type_ }
-end
-
-module Repository_ruleset_target = struct
-  type t = Branch | Tag | Push | Repository | Other of string
-
-  let of_string = function
-    | "branch" -> Branch
-    | "tag" -> Tag
-    | "push" -> Push
-    | "repository" -> Repository
-    | s -> Other s
-
-  let to_string = function
-    | Branch -> "branch"
-    | Tag -> "tag"
-    | Push -> "push"
-    | Repository -> "repository"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Repository_ruleset_target" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Repository_ruleset_source_type = struct
-  type t = Repository | Organization | Enterprise | Other of string
-
-  let of_string = function
-    | "Repository" -> Repository
-    | "Organization" -> Organization
-    | "Enterprise" -> Enterprise
-    | s -> Other s
-
-  let to_string = function
-    | Repository -> "Repository"
-    | Organization -> "Organization"
-    | Enterprise -> "Enterprise"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Repository_ruleset_source_type" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Repository_ruleset_current_user_can_bypass = struct
-  type t = Always | Pull_requests_only | Never | Exempt | Other of string
-
-  let of_string = function
-    | "always" -> Always
-    | "pull_requests_only" -> Pull_requests_only
-    | "never" -> Never
-    | "exempt" -> Exempt
-    | s -> Other s
-
-  let to_string = function
-    | Always -> "always"
-    | Pull_requests_only -> "pull_requests_only"
-    | Never -> "never"
-    | Exempt -> "exempt"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Repository_ruleset_current_user_can_bypass" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Repository_ruleset_links_self = struct
-  type t = { href : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_ruleset_links_self" (fun href ->
-        { href })
-    |> Jsont.Object.mem "href" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.href)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?href () = { href }
-end
-
-module Repository_ruleset_links_html = struct
-  type t = { href : string option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_ruleset_links_html" (fun href ->
-        { href })
-    |> Jsont.Object.mem "href" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.href)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?href () = { href }
-end
-
-module Repository_ruleset_links = struct
-  type t = {
-    self : Repository_ruleset_links_self.t option;
-    html : Repository_ruleset_links_html.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_ruleset_links" (fun self html ->
-        { self; html })
-    |> Jsont.Object.mem "self"
-         (Jsont.option Repository_ruleset_links_self.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self)
-    |> Jsont.Object.mem "html"
-         (Jsont.option Repository_ruleset_links_html.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?self ?html () = { self; html }
-end
-
-module Repository_ruleset_conditions_2 = struct
-  type t =
-    | Repository_ruleset_conditions of Repository_ruleset_conditions.t
-    | Repository_name_and_ref_name of
-        Org_ruleset_conditions_repository_name_and_ref_name.t
-    | Repository_id_and_ref_name of
-        Org_ruleset_conditions_repository_id_and_ref_name.t
-    | Repository_property_and_ref_name of
-        Org_ruleset_conditions_repository_property_and_ref_name.t
-    | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "ref_name" ], []))
-            Repository_ruleset_conditions.jsont
-            (fun x -> Repository_ruleset_conditions x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "ref_name"; "repository_name" ], [ "repository_name" ]))
-            Org_ruleset_conditions_repository_name_and_ref_name.jsont
-            (fun x -> Repository_name_and_ref_name x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "ref_name"; "repository_id" ], [ "repository_id" ]))
-            Org_ruleset_conditions_repository_id_and_ref_name.jsont
-            (fun x -> Repository_id_and_ref_name x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "ref_name"; "repository_property" ], [ "repository_property" ]))
-            Org_ruleset_conditions_repository_property_and_ref_name.jsont
-            (fun x -> Repository_property_and_ref_name x);
-        ]
-    in
-    let enc = function
-      | Repository_ruleset_conditions x ->
-          Openapi_runtime.Untagged.encode Repository_ruleset_conditions.jsont x
-      | Repository_name_and_ref_name x ->
-          Openapi_runtime.Untagged.encode
-            Org_ruleset_conditions_repository_name_and_ref_name.jsont x
-      | Repository_id_and_ref_name x ->
-          Openapi_runtime.Untagged.encode
-            Org_ruleset_conditions_repository_id_and_ref_name.jsont x
-      | Repository_property_and_ref_name x ->
-          Openapi_runtime.Untagged.encode
-            Org_ruleset_conditions_repository_property_and_ref_name.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Repository_ruleset_conditions_2" ~dec ~enc Jsont.json
-end
-
-module Repository_ruleset = struct
-  type t = {
-    id : int64;
-    name : string;
-    target : Repository_ruleset_target.t option;
-    source_type : Repository_ruleset_source_type.t option;
-    source : string;
-    enforcement : Schemas_15e226ac.Repository_rule_enforcement.t;
-    bypass_actors : Repository_ruleset_bypass_actor.t list option;
-    current_user_can_bypass :
-      Repository_ruleset_current_user_can_bypass.t option;
-    node_id : string option;
-    links : Repository_ruleset_links.t option;
-    conditions : Repository_ruleset_conditions_2.t option;
-    rules : Repository_rule.t list option;
-    created_at : Ptime.t option;
-    updated_at : Ptime.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_ruleset"
-      (fun
-        id
-        name
-        target
-        source_type
-        source
-        enforcement
-        bypass_actors
-        current_user_can_bypass
-        node_id
-        links
-        conditions
-        rules
-        created_at
-        updated_at
-      ->
-        {
-          id;
-          name;
-          target;
-          source_type;
-          source;
-          enforcement;
-          bypass_actors;
-          current_user_can_bypass;
-          node_id;
-          links;
-          conditions;
-          rules;
-          created_at;
-          updated_at;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "target" (Jsont.option Repository_ruleset_target.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.mem "source_type"
-         (Jsont.option Repository_ruleset_source_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_type)
-    |> Jsont.Object.mem "source" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "enforcement"
-         Schemas_15e226ac.Repository_rule_enforcement.jsont ~enc:(fun (r : t) ->
-           r.enforcement)
-    |> Jsont.Object.mem "bypass_actors"
-         (Jsont.option (Jsont.list Repository_ruleset_bypass_actor.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bypass_actors)
-    |> Jsont.Object.mem "current_user_can_bypass"
-         (Jsont.option Repository_ruleset_current_user_can_bypass.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.current_user_can_bypass)
-    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "_links" (Jsont.option Repository_ruleset_links.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.links)
-    |> Jsont.Object.mem "conditions"
-         (Jsont.option Repository_ruleset_conditions_2.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "rules"
-         (Jsont.option (Jsont.list Repository_rule.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~id ~name ?target ?source_type ~source ~enforcement ?bypass_actors
-      ?current_user_can_bypass ?node_id ?links ?conditions ?rules ?created_at
-      ?updated_at () =
-    {
-      id;
-      name;
-      target;
-      source_type;
-      source;
-      enforcement;
-      bypass_actors;
-      current_user_can_bypass;
-      node_id;
-      links;
-      conditions;
-      rules;
-      created_at;
-      updated_at;
-    }
-end
-
 module Org_rules = struct
   type case =
     | Creation
-    | Update of Repository_rule_update.t
+    | Update of Schemas_d9f6d092.Repository_rule_update.t
     | Deletion
     | Required_linear_history
-    | Required_deployments of Repository_rule_required_deployments.t
+    | Required_deployments of
+        Schemas_d9f6d092.Repository_rule_required_deployments.t
     | Required_signatures
-    | Pull_request of Repository_rule_pull_request.t
-    | Required_status_checks of Repository_rule_required_status_checks.t
+    | Pull_request of Schemas_d9f6d092.Repository_rule_pull_request.t
+    | Required_status_checks of
+        Schemas_d9f6d092.Repository_rule_required_status_checks.t
     | Non_fast_forward
-    | Commit_message_pattern of Repository_rule_commit_message_pattern.t
+    | Commit_message_pattern of
+        Schemas_d9f6d092.Repository_rule_commit_message_pattern.t
     | Commit_author_email_pattern of
-        Repository_rule_commit_author_email_pattern.t
-    | Committer_email_pattern of Repository_rule_committer_email_pattern.t
-    | Branch_name_pattern of Repository_rule_branch_name_pattern.t
-    | Tag_name_pattern of Repository_rule_tag_name_pattern.t
-    | File_path_restriction of Repository_rule_file_path_restriction.t
-    | Max_file_path_length of Repository_rule_max_file_path_length.t
-    | File_extension_restriction of Repository_rule_file_extension_restriction.t
-    | Max_file_size of Repository_rule_max_file_size.t
-    | Workflows of Repository_rule_workflows.t
-    | Code_scanning of Repository_rule_code_scanning.t
-    | Copilot_code_review of Repository_rule_copilot_code_review.t
+        Schemas_d9f6d092.Repository_rule_commit_author_email_pattern.t
+    | Committer_email_pattern of
+        Schemas_d9f6d092.Repository_rule_committer_email_pattern.t
+    | Branch_name_pattern of
+        Schemas_d9f6d092.Repository_rule_branch_name_pattern.t
+    | Tag_name_pattern of Schemas_d9f6d092.Repository_rule_tag_name_pattern.t
+    | File_path_restriction of
+        Schemas_d9f6d092.Repository_rule_file_path_restriction.t
+    | Max_file_path_length of
+        Schemas_d9f6d092.Repository_rule_max_file_path_length.t
+    | File_extension_restriction of
+        Schemas_d9f6d092.Repository_rule_file_extension_restriction.t
+    | Max_file_size of Schemas_d9f6d092.Repository_rule_max_file_size.t
+    | Workflows of Schemas_d9f6d092.Repository_rule_workflows.t
+    | Code_scanning of Schemas_d9f6d092.Repository_rule_code_scanning.t
+    | Copilot_code_review of
+        Schemas_d9f6d092.Repository_rule_copilot_code_review.t
     | Other of Jsont.json
 
   type t = { type_ : case }
@@ -2138,7 +319,7 @@ module Org_rules = struct
     in
     let case_Update =
       Jsont.Object.Case.map (Stdlib.Option.Some "update")
-        Repository_rule_update.jsont ~dec:(fun x -> Update x)
+        Schemas_d9f6d092.Repository_rule_update.jsont ~dec:(fun x -> Update x)
     in
     let case_Deletion =
       Jsont.Object.Case.map (Stdlib.Option.Some "deletion")
@@ -2154,8 +335,8 @@ module Org_rules = struct
     in
     let case_Required_deployments =
       Jsont.Object.Case.map (Stdlib.Option.Some "required_deployments")
-        Repository_rule_required_deployments.jsont ~dec:(fun x ->
-          Required_deployments x)
+        Schemas_d9f6d092.Repository_rule_required_deployments.jsont
+        ~dec:(fun x -> Required_deployments x)
     in
     let case_Required_signatures =
       Jsont.Object.Case.map (Stdlib.Option.Some "required_signatures")
@@ -2165,12 +346,13 @@ module Org_rules = struct
     in
     let case_Pull_request =
       Jsont.Object.Case.map (Stdlib.Option.Some "pull_request")
-        Repository_rule_pull_request.jsont ~dec:(fun x -> Pull_request x)
+        Schemas_d9f6d092.Repository_rule_pull_request.jsont ~dec:(fun x ->
+          Pull_request x)
     in
     let case_Required_status_checks =
       Jsont.Object.Case.map (Stdlib.Option.Some "required_status_checks")
-        Repository_rule_required_status_checks.jsont ~dec:(fun x ->
-          Required_status_checks x)
+        Schemas_d9f6d092.Repository_rule_required_status_checks.jsont
+        ~dec:(fun x -> Required_status_checks x)
     in
     let case_Non_fast_forward =
       Jsont.Object.Case.map (Stdlib.Option.Some "non_fast_forward")
@@ -2180,60 +362,63 @@ module Org_rules = struct
     in
     let case_Commit_message_pattern =
       Jsont.Object.Case.map (Stdlib.Option.Some "commit_message_pattern")
-        Repository_rule_commit_message_pattern.jsont ~dec:(fun x ->
-          Commit_message_pattern x)
+        Schemas_d9f6d092.Repository_rule_commit_message_pattern.jsont
+        ~dec:(fun x -> Commit_message_pattern x)
     in
     let case_Commit_author_email_pattern =
       Jsont.Object.Case.map (Stdlib.Option.Some "commit_author_email_pattern")
-        Repository_rule_commit_author_email_pattern.jsont ~dec:(fun x ->
-          Commit_author_email_pattern x)
+        Schemas_d9f6d092.Repository_rule_commit_author_email_pattern.jsont
+        ~dec:(fun x -> Commit_author_email_pattern x)
     in
     let case_Committer_email_pattern =
       Jsont.Object.Case.map (Stdlib.Option.Some "committer_email_pattern")
-        Repository_rule_committer_email_pattern.jsont ~dec:(fun x ->
-          Committer_email_pattern x)
+        Schemas_d9f6d092.Repository_rule_committer_email_pattern.jsont
+        ~dec:(fun x -> Committer_email_pattern x)
     in
     let case_Branch_name_pattern =
       Jsont.Object.Case.map (Stdlib.Option.Some "branch_name_pattern")
-        Repository_rule_branch_name_pattern.jsont ~dec:(fun x ->
-          Branch_name_pattern x)
+        Schemas_d9f6d092.Repository_rule_branch_name_pattern.jsont
+        ~dec:(fun x -> Branch_name_pattern x)
     in
     let case_Tag_name_pattern =
       Jsont.Object.Case.map (Stdlib.Option.Some "tag_name_pattern")
-        Repository_rule_tag_name_pattern.jsont ~dec:(fun x ->
+        Schemas_d9f6d092.Repository_rule_tag_name_pattern.jsont ~dec:(fun x ->
           Tag_name_pattern x)
     in
     let case_File_path_restriction =
       Jsont.Object.Case.map (Stdlib.Option.Some "file_path_restriction")
-        Repository_rule_file_path_restriction.jsont ~dec:(fun x ->
-          File_path_restriction x)
+        Schemas_d9f6d092.Repository_rule_file_path_restriction.jsont
+        ~dec:(fun x -> File_path_restriction x)
     in
     let case_Max_file_path_length =
       Jsont.Object.Case.map (Stdlib.Option.Some "max_file_path_length")
-        Repository_rule_max_file_path_length.jsont ~dec:(fun x ->
-          Max_file_path_length x)
+        Schemas_d9f6d092.Repository_rule_max_file_path_length.jsont
+        ~dec:(fun x -> Max_file_path_length x)
     in
     let case_File_extension_restriction =
       Jsont.Object.Case.map (Stdlib.Option.Some "file_extension_restriction")
-        Repository_rule_file_extension_restriction.jsont ~dec:(fun x ->
-          File_extension_restriction x)
+        Schemas_d9f6d092.Repository_rule_file_extension_restriction.jsont
+        ~dec:(fun x -> File_extension_restriction x)
     in
     let case_Max_file_size =
       Jsont.Object.Case.map (Stdlib.Option.Some "max_file_size")
-        Repository_rule_max_file_size.jsont ~dec:(fun x -> Max_file_size x)
+        Schemas_d9f6d092.Repository_rule_max_file_size.jsont ~dec:(fun x ->
+          Max_file_size x)
     in
     let case_Workflows =
       Jsont.Object.Case.map (Stdlib.Option.Some "workflows")
-        Repository_rule_workflows.jsont ~dec:(fun x -> Workflows x)
+        Schemas_d9f6d092.Repository_rule_workflows.jsont ~dec:(fun x ->
+          Workflows x)
     in
     let case_Code_scanning =
       Jsont.Object.Case.map (Stdlib.Option.Some "code_scanning")
-        Repository_rule_code_scanning.jsont ~dec:(fun x -> Code_scanning x)
+        Schemas_d9f6d092.Repository_rule_code_scanning.jsont ~dec:(fun x ->
+          Code_scanning x)
     in
     let case_Copilot_code_review =
       Jsont.Object.Case.map (Stdlib.Option.Some "copilot_code_review")
-        Repository_rule_copilot_code_review.jsont ~dec:(fun x ->
-          Copilot_code_review x)
+        Schemas_d9f6d092.Repository_rule_copilot_code_review.jsont
+        ~dec:(fun x -> Copilot_code_review x)
     in
     let case_other =
       Jsont.Object.Case.map Stdlib.Option.None
@@ -2924,7 +1109,7 @@ module Activity = struct
     ref : string;
     timestamp : Ptime.t option;
     activity_type : Activity_activity_type.t;
-    actor : Schemas_4aaed86b.Simple_user.t option;
+    actor : Schemas_9dead1de.Simple_user.t option;
   }
 
   let jsont =
@@ -2948,7 +1133,7 @@ module Activity = struct
     |> Jsont.Object.mem "activity_type" Activity_activity_type.jsont
          ~enc:(fun (r : t) -> r.activity_type)
     |> Jsont.Object.mem "actor"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.actor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -3021,9 +1206,9 @@ end
 
 module Protected_branch_pull_request_review_dismissal_restrictions = struct
   type t = {
-    users : Schemas_4aaed86b.Simple_user.t list option;
-    teams : Schemas_35c28a24.Team.t list option;
-    apps : Schemas_5629bb55.Integration.t option list option;
+    users : Schemas_9dead1de.Simple_user.t list option;
+    teams : Schemas_29f80392.Team.t list option;
+    apps : Schemas_591687d8.Integration.t option list option;
     url : string option;
     users_url : string option;
     teams_url : string option;
@@ -3035,16 +1220,16 @@ module Protected_branch_pull_request_review_dismissal_restrictions = struct
       (fun users teams apps url users_url teams_url ->
         { users; teams; apps; url; users_url; teams_url })
     |> Jsont.Object.mem "users"
-         (Jsont.option (Jsont.list Schemas_4aaed86b.Simple_user.jsont))
+         (Jsont.option (Jsont.list Schemas_9dead1de.Simple_user.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.users)
     |> Jsont.Object.mem "teams"
-         (Jsont.option (Jsont.list Schemas_35c28a24.Team.jsont))
+         (Jsont.option (Jsont.list Schemas_29f80392.Team.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.teams)
     |> Jsont.Object.mem "apps"
          (Jsont.option
-            (Jsont.list (Jsont.option Schemas_5629bb55.Integration.jsont)))
+            (Jsont.list (Jsont.option Schemas_591687d8.Integration.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.apps)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -3065,9 +1250,9 @@ end
 module Protected_branch_pull_request_review_bypass_pull_request_allowances =
 struct
   type t = {
-    users : Schemas_4aaed86b.Simple_user.t list option;
-    teams : Schemas_35c28a24.Team.t list option;
-    apps : Schemas_5629bb55.Integration.t option list option;
+    users : Schemas_9dead1de.Simple_user.t list option;
+    teams : Schemas_29f80392.Team.t list option;
+    apps : Schemas_591687d8.Integration.t option list option;
   }
 
   let jsont =
@@ -3076,16 +1261,16 @@ struct
         "Protected_branch_pull_request_review_bypass_pull_request_allowances"
       (fun users teams apps -> { users; teams; apps })
     |> Jsont.Object.mem "users"
-         (Jsont.option (Jsont.list Schemas_4aaed86b.Simple_user.jsont))
+         (Jsont.option (Jsont.list Schemas_9dead1de.Simple_user.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.users)
     |> Jsont.Object.mem "teams"
-         (Jsont.option (Jsont.list Schemas_35c28a24.Team.jsont))
+         (Jsont.option (Jsont.list Schemas_29f80392.Team.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.teams)
     |> Jsont.Object.mem "apps"
          (Jsont.option
-            (Jsont.list (Jsont.option Schemas_5629bb55.Integration.jsont)))
+            (Jsont.list (Jsont.option Schemas_591687d8.Integration.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.apps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -3661,7 +1846,7 @@ module Branch_restriction_policy = struct
     teams_url : string;
     apps_url : string;
     users : Branch_restriction_policy_users_item.t list;
-    teams : Schemas_35c28a24.Team.t list;
+    teams : Schemas_29f80392.Team.t list;
     apps : Branch_restriction_policy_apps_item.t list;
   }
 
@@ -3683,7 +1868,7 @@ module Branch_restriction_policy = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.users)
     |> Jsont.Object.mem "teams"
-         (Openapi_runtime.lenient [] (Jsont.list Schemas_35c28a24.Team.jsont))
+         (Openapi_runtime.lenient [] (Jsont.list Schemas_29f80392.Team.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.teams)
     |> Jsont.Object.mem "apps"
@@ -3695,4 +1880,2946 @@ module Branch_restriction_policy = struct
 
   let make ~url ~users_url ~teams_url ~apps_url ~users ~teams ~apps () =
     { url; users_url; teams_url; apps_url; users; teams; apps }
+end
+
+module Protected_branch_required_status_check_checks_item = struct
+  type t = { context : string; app_id : int64 option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Protected_branch_required_status_check_checks_item"
+      (fun context app_id -> { context; app_id })
+    |> Jsont.Object.mem "context" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.context)
+    |> Jsont.Object.mem "app_id" (Jsont.option Openapi_runtime.int64)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.app_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~context ?app_id () = { context; app_id }
+end
+
+module Protected_branch_required_status_check = struct
+  type t = {
+    url : string option;
+    enforcement_level : string option;
+    contexts : string list;
+    checks : Protected_branch_required_status_check_checks_item.t list;
+    contexts_url : string option;
+    strict : bool option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Protected_branch_required_status_check"
+      (fun url enforcement_level contexts checks contexts_url strict ->
+        { url; enforcement_level; contexts; checks; contexts_url; strict })
+    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "enforcement_level" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enforcement_level)
+    |> Jsont.Object.mem "contexts"
+         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.contexts)
+    |> Jsont.Object.mem "checks"
+         (Openapi_runtime.lenient []
+            (Jsont.list Protected_branch_required_status_check_checks_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.checks)
+    |> Jsont.Object.mem "contexts_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.contexts_url)
+    |> Jsont.Object.mem "strict" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.strict)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?url ?enforcement_level ~contexts ~checks ?contexts_url ?strict () =
+    { url; enforcement_level; contexts; checks; contexts_url; strict }
+end
+
+module Branch_protection_required_linear_history = struct
+  type t = { enabled : bool option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Branch_protection_required_linear_history"
+      (fun enabled -> { enabled })
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
+end
+
+module Branch_protection_required_signatures = struct
+  type t = { url : string; enabled : bool }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Branch_protection_required_signatures"
+      (fun url enabled -> { url; enabled })
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url ~enabled () = { url; enabled }
+end
+
+module Branch_protection_lock_branch = struct
+  type t = { enabled : bool option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Branch_protection_lock_branch" (fun enabled ->
+        { enabled })
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
+end
+
+module Branch_protection_allow_fork_syncing = struct
+  type t = { enabled : bool option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Branch_protection_allow_fork_syncing"
+      (fun enabled -> { enabled })
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
+end
+
+module Branch_protection = struct
+  type t = {
+    url : string option;
+    enabled : bool option;
+    required_status_checks : Protected_branch_required_status_check.t option;
+    enforce_admins : Protected_branch_admin_enforced.t option;
+    required_pull_request_reviews :
+      Protected_branch_pull_request_review.t option;
+    restrictions : Branch_restriction_policy.t option;
+    required_linear_history :
+      Branch_protection_required_linear_history.t option;
+    allow_force_pushes : Branch_protection_required_linear_history.t option;
+    allow_deletions : Branch_protection_required_linear_history.t option;
+    block_creations : Branch_protection_required_linear_history.t option;
+    required_conversation_resolution :
+      Branch_protection_required_linear_history.t option;
+    name : string option;
+    protection_url : string option;
+    required_signatures : Branch_protection_required_signatures.t option;
+    lock_branch : Branch_protection_lock_branch.t option;
+    allow_fork_syncing : Branch_protection_allow_fork_syncing.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Branch_protection"
+      (fun
+        url
+        enabled
+        required_status_checks
+        enforce_admins
+        required_pull_request_reviews
+        restrictions
+        required_linear_history
+        allow_force_pushes
+        allow_deletions
+        block_creations
+        required_conversation_resolution
+        name
+        protection_url
+        required_signatures
+        lock_branch
+        allow_fork_syncing
+      ->
+        {
+          url;
+          enabled;
+          required_status_checks;
+          enforce_admins;
+          required_pull_request_reviews;
+          restrictions;
+          required_linear_history;
+          allow_force_pushes;
+          allow_deletions;
+          block_creations;
+          required_conversation_resolution;
+          name;
+          protection_url;
+          required_signatures;
+          lock_branch;
+          allow_fork_syncing;
+        })
+    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "required_status_checks"
+         (Jsont.option Protected_branch_required_status_check.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required_status_checks)
+    |> Jsont.Object.mem "enforce_admins"
+         (Jsont.option Protected_branch_admin_enforced.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enforce_admins)
+    |> Jsont.Object.mem "required_pull_request_reviews"
+         (Jsont.option Protected_branch_pull_request_review.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required_pull_request_reviews)
+    |> Jsont.Object.mem "restrictions"
+         (Jsont.option Branch_restriction_policy.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.restrictions)
+    |> Jsont.Object.mem "required_linear_history"
+         (Jsont.option Branch_protection_required_linear_history.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required_linear_history)
+    |> Jsont.Object.mem "allow_force_pushes"
+         (Jsont.option Branch_protection_required_linear_history.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_force_pushes)
+    |> Jsont.Object.mem "allow_deletions"
+         (Jsont.option Branch_protection_required_linear_history.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_deletions)
+    |> Jsont.Object.mem "block_creations"
+         (Jsont.option Branch_protection_required_linear_history.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.block_creations)
+    |> Jsont.Object.mem "required_conversation_resolution"
+         (Jsont.option Branch_protection_required_linear_history.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required_conversation_resolution)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "protection_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.protection_url)
+    |> Jsont.Object.mem "required_signatures"
+         (Jsont.option Branch_protection_required_signatures.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required_signatures)
+    |> Jsont.Object.mem "lock_branch"
+         (Jsont.option Branch_protection_lock_branch.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.lock_branch)
+    |> Jsont.Object.mem "allow_fork_syncing"
+         (Jsont.option Branch_protection_allow_fork_syncing.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_fork_syncing)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?url ?enabled ?required_status_checks ?enforce_admins
+      ?required_pull_request_reviews ?restrictions ?required_linear_history
+      ?allow_force_pushes ?allow_deletions ?block_creations
+      ?required_conversation_resolution ?name ?protection_url
+      ?required_signatures ?lock_branch ?allow_fork_syncing () =
+    {
+      url;
+      enabled;
+      required_status_checks;
+      enforce_admins;
+      required_pull_request_reviews;
+      restrictions;
+      required_linear_history;
+      allow_force_pushes;
+      allow_deletions;
+      block_creations;
+      required_conversation_resolution;
+      name;
+      protection_url;
+      required_signatures;
+      lock_branch;
+      allow_fork_syncing;
+    }
+end
+
+module Short_branch = struct
+  type t = {
+    name : string;
+    commit : Schemas_f51078a5.Short_branch_commit.t;
+    protected : bool;
+    protection : Branch_protection.t option;
+    protection_url : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Short_branch"
+      (fun name commit protected protection protection_url ->
+        { name; commit; protected; protection; protection_url })
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "commit" Schemas_f51078a5.Short_branch_commit.jsont
+         ~enc:(fun (r : t) -> r.commit)
+    |> Jsont.Object.mem "protected" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.protected)
+    |> Jsont.Object.mem "protection" (Jsont.option Branch_protection.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.protection)
+    |> Jsont.Object.mem "protection_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.protection_url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~commit ~protected ?protection ?protection_url () =
+    { name; commit; protected; protection; protection_url }
+end
+
+module Branch_with_protection_links = struct
+  type t = { html : string; self : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Branch_with_protection_links" (fun html self ->
+        { html; self })
+    |> Jsont.Object.mem "html" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.html)
+    |> Jsont.Object.mem "self" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.self)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~html ~self () = { html; self }
+end
+
+module Branch_with_protection = struct
+  type t = {
+    name : string;
+    commit : Schemas_b65dced7.Commit.t;
+    links : Branch_with_protection_links.t;
+    protected : bool;
+    protection : Branch_protection.t;
+    protection_url : string;
+    pattern : string option;
+    required_approving_review_count : int option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Branch_with_protection"
+      (fun
+        name
+        commit
+        links
+        protected
+        protection
+        protection_url
+        pattern
+        required_approving_review_count
+      ->
+        {
+          name;
+          commit;
+          links;
+          protected;
+          protection;
+          protection_url;
+          pattern;
+          required_approving_review_count;
+        })
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "commit" Schemas_b65dced7.Commit.jsont
+         ~enc:(fun (r : t) -> r.commit)
+    |> Jsont.Object.mem "_links" Branch_with_protection_links.jsont
+         ~enc:(fun (r : t) -> r.links)
+    |> Jsont.Object.mem "protected" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.protected)
+    |> Jsont.Object.mem "protection" Branch_protection.jsont
+         ~enc:(fun (r : t) -> r.protection)
+    |> Jsont.Object.mem "protection_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.protection_url)
+    |> Jsont.Object.mem "pattern" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pattern)
+    |> Jsont.Object.mem "required_approving_review_count"
+         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.required_approving_review_count)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~commit ~links ~protected ~protection ~protection_url ?pattern
+      ?required_approving_review_count () =
+    {
+      name;
+      commit;
+      links;
+      protected;
+      protection;
+      protection_url;
+      pattern;
+      required_approving_review_count;
+    }
+end
+
+module Status_check_policy_checks_item = struct
+  type t = { context : string; app_id : int64 option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Status_check_policy_checks_item"
+      (fun context app_id -> { context; app_id })
+    |> Jsont.Object.mem "context" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.context)
+    |> Jsont.Object.mem "app_id" (Jsont.option Openapi_runtime.int64)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.app_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~context ?app_id () = { context; app_id }
+end
+
+module Status_check_policy = struct
+  type t = {
+    url : string;
+    strict : bool;
+    contexts : string list;
+    checks : Status_check_policy_checks_item.t list;
+    contexts_url : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Status_check_policy"
+      (fun url strict contexts checks contexts_url ->
+        { url; strict; contexts; checks; contexts_url })
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "strict" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.strict)
+    |> Jsont.Object.mem "contexts"
+         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.contexts)
+    |> Jsont.Object.mem "checks"
+         (Openapi_runtime.lenient []
+            (Jsont.list Status_check_policy_checks_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.checks)
+    |> Jsont.Object.mem "contexts_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.contexts_url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url ~strict ~contexts ~checks ~contexts_url () =
+    { url; strict; contexts; checks; contexts_url }
+end
+
+module Protected_branch_required_pull_request_reviews_dismissal_restrictions =
+struct
+  type t = {
+    url : string;
+    users_url : string;
+    teams_url : string;
+    users : Schemas_9dead1de.Simple_user.t list;
+    teams : Schemas_29f80392.Team.t list;
+    apps : Schemas_591687d8.Integration.t option list option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Protected_branch_required_pull_request_reviews_dismissal_restrictions"
+      (fun url users_url teams_url users teams apps ->
+        { url; users_url; teams_url; users; teams; apps })
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "users_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.users_url)
+    |> Jsont.Object.mem "teams_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.teams_url)
+    |> Jsont.Object.mem "users"
+         (Openapi_runtime.lenient []
+            (Jsont.list Schemas_9dead1de.Simple_user.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.users)
+    |> Jsont.Object.mem "teams"
+         (Openapi_runtime.lenient [] (Jsont.list Schemas_29f80392.Team.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.teams)
+    |> Jsont.Object.mem "apps"
+         (Jsont.option
+            (Jsont.list (Jsont.option Schemas_591687d8.Integration.jsont)))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.apps)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url ~users_url ~teams_url ~users ~teams ?apps () =
+    { url; users_url; teams_url; users; teams; apps }
+end
+
+module
+  Protected_branch_required_pull_request_reviews_bypass_pull_request_allowances =
+struct
+  type t = {
+    users : Schemas_9dead1de.Simple_user.t list;
+    teams : Schemas_29f80392.Team.t list;
+    apps : Schemas_591687d8.Integration.t option list option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Protected_branch_required_pull_request_reviews_bypass_pull_request_allowances"
+      (fun users teams apps -> { users; teams; apps })
+    |> Jsont.Object.mem "users"
+         (Openapi_runtime.lenient []
+            (Jsont.list Schemas_9dead1de.Simple_user.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.users)
+    |> Jsont.Object.mem "teams"
+         (Openapi_runtime.lenient [] (Jsont.list Schemas_29f80392.Team.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.teams)
+    |> Jsont.Object.mem "apps"
+         (Jsont.option
+            (Jsont.list (Jsont.option Schemas_591687d8.Integration.jsont)))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.apps)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~users ~teams ?apps () = { users; teams; apps }
+end
+
+module Protected_branch_required_pull_request_reviews = struct
+  type t = {
+    url : string;
+    dismiss_stale_reviews : bool option;
+    require_code_owner_reviews : bool option;
+    required_approving_review_count : int option;
+    require_last_push_approval : bool option;
+    dismissal_restrictions :
+      Protected_branch_required_pull_request_reviews_dismissal_restrictions.t
+      option;
+    bypass_pull_request_allowances :
+      Protected_branch_required_pull_request_reviews_bypass_pull_request_allowances
+      .t
+      option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Protected_branch_required_pull_request_reviews"
+      (fun
+        url
+        dismiss_stale_reviews
+        require_code_owner_reviews
+        required_approving_review_count
+        require_last_push_approval
+        dismissal_restrictions
+        bypass_pull_request_allowances
+      ->
+        {
+          url;
+          dismiss_stale_reviews;
+          require_code_owner_reviews;
+          required_approving_review_count;
+          require_last_push_approval;
+          dismissal_restrictions;
+          bypass_pull_request_allowances;
+        })
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "dismiss_stale_reviews" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dismiss_stale_reviews)
+    |> Jsont.Object.mem "require_code_owner_reviews" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.require_code_owner_reviews)
+    |> Jsont.Object.mem "required_approving_review_count"
+         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.required_approving_review_count)
+    |> Jsont.Object.mem "require_last_push_approval" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.require_last_push_approval)
+    |> Jsont.Object.mem "dismissal_restrictions"
+         (Jsont.option
+            Protected_branch_required_pull_request_reviews_dismissal_restrictions
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dismissal_restrictions)
+    |> Jsont.Object.mem "bypass_pull_request_allowances"
+         (Jsont.option
+            Protected_branch_required_pull_request_reviews_bypass_pull_request_allowances
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bypass_pull_request_allowances)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url ?dismiss_stale_reviews ?require_code_owner_reviews
+      ?required_approving_review_count ?require_last_push_approval
+      ?dismissal_restrictions ?bypass_pull_request_allowances () =
+    {
+      url;
+      dismiss_stale_reviews;
+      require_code_owner_reviews;
+      required_approving_review_count;
+      require_last_push_approval;
+      dismissal_restrictions;
+      bypass_pull_request_allowances;
+    }
+end
+
+module Protected_branch_enforce_admins = struct
+  type t = { url : string; enabled : bool }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Protected_branch_enforce_admins" (fun url enabled ->
+        { url; enabled })
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url ~enabled () = { url; enabled }
+end
+
+module Protected_branch_required_linear_history = struct
+  type t = { enabled : bool }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Protected_branch_required_linear_history"
+      (fun enabled -> { enabled })
+    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~enabled () = { enabled }
+end
+
+module Protected_branch_required_conversation_resolution = struct
+  type t = { enabled : bool option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Protected_branch_required_conversation_resolution"
+      (fun enabled -> { enabled })
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
+end
+
+module Protected_branch_lock_branch = struct
+  type t = { enabled : bool option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Protected_branch_lock_branch" (fun enabled ->
+        { enabled })
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
+end
+
+module Protected_branch_allow_fork_syncing = struct
+  type t = { enabled : bool option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Protected_branch_allow_fork_syncing" (fun enabled ->
+        { enabled })
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
+end
+
+module Protected_branch = struct
+  type t = {
+    url : string;
+    required_status_checks : Status_check_policy.t option;
+    required_pull_request_reviews :
+      Protected_branch_required_pull_request_reviews.t option;
+    required_signatures : Branch_protection_required_signatures.t option;
+    enforce_admins : Protected_branch_enforce_admins.t option;
+    required_linear_history : Protected_branch_required_linear_history.t option;
+    allow_force_pushes : Protected_branch_required_linear_history.t option;
+    allow_deletions : Protected_branch_required_linear_history.t option;
+    restrictions : Branch_restriction_policy.t option;
+    required_conversation_resolution :
+      Protected_branch_required_conversation_resolution.t option;
+    block_creations : Protected_branch_required_linear_history.t option;
+    lock_branch : Protected_branch_lock_branch.t option;
+    allow_fork_syncing : Protected_branch_allow_fork_syncing.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Protected_branch"
+      (fun
+        url
+        required_status_checks
+        required_pull_request_reviews
+        required_signatures
+        enforce_admins
+        required_linear_history
+        allow_force_pushes
+        allow_deletions
+        restrictions
+        required_conversation_resolution
+        block_creations
+        lock_branch
+        allow_fork_syncing
+      ->
+        {
+          url;
+          required_status_checks;
+          required_pull_request_reviews;
+          required_signatures;
+          enforce_admins;
+          required_linear_history;
+          allow_force_pushes;
+          allow_deletions;
+          restrictions;
+          required_conversation_resolution;
+          block_creations;
+          lock_branch;
+          allow_fork_syncing;
+        })
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "required_status_checks"
+         (Jsont.option Status_check_policy.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required_status_checks)
+    |> Jsont.Object.mem "required_pull_request_reviews"
+         (Jsont.option Protected_branch_required_pull_request_reviews.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required_pull_request_reviews)
+    |> Jsont.Object.mem "required_signatures"
+         (Jsont.option Branch_protection_required_signatures.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required_signatures)
+    |> Jsont.Object.mem "enforce_admins"
+         (Jsont.option Protected_branch_enforce_admins.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enforce_admins)
+    |> Jsont.Object.mem "required_linear_history"
+         (Jsont.option Protected_branch_required_linear_history.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required_linear_history)
+    |> Jsont.Object.mem "allow_force_pushes"
+         (Jsont.option Protected_branch_required_linear_history.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_force_pushes)
+    |> Jsont.Object.mem "allow_deletions"
+         (Jsont.option Protected_branch_required_linear_history.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_deletions)
+    |> Jsont.Object.mem "restrictions"
+         (Jsont.option Branch_restriction_policy.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.restrictions)
+    |> Jsont.Object.mem "required_conversation_resolution"
+         (Jsont.option Protected_branch_required_conversation_resolution.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required_conversation_resolution)
+    |> Jsont.Object.mem "block_creations"
+         (Jsont.option Protected_branch_required_linear_history.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.block_creations)
+    |> Jsont.Object.mem "lock_branch"
+         (Jsont.option Protected_branch_lock_branch.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.lock_branch)
+    |> Jsont.Object.mem "allow_fork_syncing"
+         (Jsont.option Protected_branch_allow_fork_syncing.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.allow_fork_syncing)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url ?required_status_checks ?required_pull_request_reviews
+      ?required_signatures ?enforce_admins ?required_linear_history
+      ?allow_force_pushes ?allow_deletions ?restrictions
+      ?required_conversation_resolution ?block_creations ?lock_branch
+      ?allow_fork_syncing () =
+    {
+      url;
+      required_status_checks;
+      required_pull_request_reviews;
+      required_signatures;
+      enforce_admins;
+      required_linear_history;
+      allow_force_pushes;
+      allow_deletions;
+      restrictions;
+      required_conversation_resolution;
+      block_creations;
+      lock_branch;
+      allow_fork_syncing;
+    }
+end
+
+module Codeowners_errors_errors_item = struct
+  type t = {
+    line : int;
+    column : int;
+    source : string option;
+    kind : string;
+    suggestion : string option;
+    message : string;
+    path : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Codeowners_errors_errors_item"
+      (fun line column source kind suggestion message path ->
+        { line; column; source; kind; suggestion; message; path })
+    |> Jsont.Object.mem "line" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.line)
+    |> Jsont.Object.mem "column" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.column)
+    |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source)
+    |> Jsont.Object.mem "kind" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.kind)
+    |> Jsont.Object.mem "suggestion" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.suggestion)
+    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~line ~column ?source ~kind ?suggestion ~message ~path () =
+    { line; column; source; kind; suggestion; message; path }
+end
+
+module Codeowners_errors = struct
+  type t = { errors : Codeowners_errors_errors_item.t list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Codeowners_errors" (fun errors -> { errors })
+    |> Jsont.Object.mem "errors"
+         (Openapi_runtime.lenient []
+            (Jsont.list Codeowners_errors_errors_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors () = { errors }
+end
+
+module Collaborator_permissions = struct
+  type t = {
+    pull : bool;
+    triage : bool option;
+    push : bool;
+    maintain : bool option;
+    admin : bool;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Collaborator_permissions"
+      (fun pull triage push maintain admin ->
+        { pull; triage; push; maintain; admin })
+    |> Jsont.Object.mem "pull" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.pull)
+    |> Jsont.Object.mem "triage" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.triage)
+    |> Jsont.Object.mem "push" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.push)
+    |> Jsont.Object.mem "maintain" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.maintain)
+    |> Jsont.Object.mem "admin" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.admin)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~pull ?triage ~push ?maintain ~admin () =
+    { pull; triage; push; maintain; admin }
+end
+
+module Collaborator = struct
+  type t = {
+    login : string;
+    id : int64;
+    email : string option;
+    name : string option;
+    node_id : string;
+    avatar_url : string;
+    gravatar_id : string option;
+    url : string;
+    html_url : string;
+    followers_url : string;
+    following_url : string;
+    gists_url : string;
+    starred_url : string;
+    subscriptions_url : string;
+    organizations_url : string;
+    repos_url : string;
+    events_url : string;
+    received_events_url : string;
+    type_ : string;
+    site_admin : bool;
+    permissions : Collaborator_permissions.t option;
+    role_name : string;
+    user_view_type : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Collaborator"
+      (fun
+        login
+        id
+        email
+        name
+        node_id
+        avatar_url
+        gravatar_id
+        url
+        html_url
+        followers_url
+        following_url
+        gists_url
+        starred_url
+        subscriptions_url
+        organizations_url
+        repos_url
+        events_url
+        received_events_url
+        type_
+        site_admin
+        permissions
+        role_name
+        user_view_type
+      ->
+        {
+          login;
+          id;
+          email;
+          name;
+          node_id;
+          avatar_url;
+          gravatar_id;
+          url;
+          html_url;
+          followers_url;
+          following_url;
+          gists_url;
+          starred_url;
+          subscriptions_url;
+          organizations_url;
+          repos_url;
+          events_url;
+          received_events_url;
+          type_;
+          site_admin;
+          permissions;
+          role_name;
+          user_view_type;
+        })
+    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.email)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.mem "avatar_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.avatar_url)
+    |> Jsont.Object.mem "gravatar_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.gravatar_id)
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.mem "followers_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.followers_url)
+    |> Jsont.Object.mem "following_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.following_url)
+    |> Jsont.Object.mem "gists_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.gists_url)
+    |> Jsont.Object.mem "starred_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.starred_url)
+    |> Jsont.Object.mem "subscriptions_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.subscriptions_url)
+    |> Jsont.Object.mem "organizations_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.organizations_url)
+    |> Jsont.Object.mem "repos_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.repos_url)
+    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
+    |> Jsont.Object.mem "received_events_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.received_events_url)
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "site_admin" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.site_admin)
+    |> Jsont.Object.mem "permissions"
+         (Jsont.option Collaborator_permissions.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.permissions)
+    |> Jsont.Object.mem "role_name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.role_name)
+    |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.user_view_type)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~login ~id ?email ?name ~node_id ~avatar_url ?gravatar_id ~url
+      ~html_url ~followers_url ~following_url ~gists_url ~starred_url
+      ~subscriptions_url ~organizations_url ~repos_url ~events_url
+      ~received_events_url ~type_ ~site_admin ?permissions ~role_name
+      ?user_view_type () =
+    {
+      login;
+      id;
+      email;
+      name;
+      node_id;
+      avatar_url;
+      gravatar_id;
+      url;
+      html_url;
+      followers_url;
+      following_url;
+      gists_url;
+      starred_url;
+      subscriptions_url;
+      organizations_url;
+      repos_url;
+      events_url;
+      received_events_url;
+      type_;
+      site_admin;
+      permissions;
+      role_name;
+      user_view_type;
+    }
+end
+
+module Repository_invitation_permissions = struct
+  type t =
+    | Read
+    | Write
+    | Admin
+    | Triage
+    | Moderate
+    | Maintain
+    | Other of string
+
+  let of_string = function
+    | "read" -> Read
+    | "write" -> Write
+    | "admin" -> Admin
+    | "triage" -> Triage
+    | "moderate" -> Moderate
+    | "maintain" -> Maintain
+    | s -> Other s
+
+  let to_string = function
+    | Read -> "read"
+    | Write -> "write"
+    | Admin -> "admin"
+    | Triage -> "triage"
+    | Moderate -> "moderate"
+    | Maintain -> "maintain"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Repository_invitation_permissions" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Repository_invitation = struct
+  type t = {
+    id : int64;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
+    invitee : Schemas_9dead1de.Simple_user.t option;
+    inviter : Schemas_9dead1de.Simple_user.t option;
+    permissions : Repository_invitation_permissions.t;
+    created_at : Ptime.t option;
+    expired : bool option;
+    url : string;
+    html_url : string;
+    node_id : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Repository_invitation"
+      (fun
+        id
+        repository
+        invitee
+        inviter
+        permissions
+        created_at
+        expired
+        url
+        html_url
+        node_id
+      ->
+        {
+          id;
+          repository;
+          invitee;
+          inviter;
+          permissions;
+          created_at;
+          expired;
+          url;
+          html_url;
+          node_id;
+        })
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "repository" Schemas_bcba3c72.Minimal_repository.jsont
+         ~enc:(fun (r : t) -> r.repository)
+    |> Jsont.Object.mem "invitee"
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.invitee)
+    |> Jsont.Object.mem "inviter"
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.inviter)
+    |> Jsont.Object.mem "permissions" Repository_invitation_permissions.jsont
+         ~enc:(fun (r : t) -> r.permissions)
+    |> Jsont.Object.mem "created_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "expired" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expired)
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~repository ?invitee ?inviter ~permissions ?created_at ?expired
+      ~url ~html_url ~node_id () =
+    {
+      id;
+      repository;
+      invitee;
+      inviter;
+      permissions;
+      created_at;
+      expired;
+      url;
+      html_url;
+      node_id;
+    }
+end
+
+module Repository_collaborator_permission = struct
+  type t = {
+    permission : string;
+    role_name : string;
+    user : Collaborator.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Repository_collaborator_permission"
+      (fun permission role_name user -> { permission; role_name; user })
+    |> Jsont.Object.mem "permission" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.permission)
+    |> Jsont.Object.mem "role_name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.role_name)
+    |> Jsont.Object.mem "user" (Jsont.option Collaborator.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~permission ~role_name ?user () = { permission; role_name; user }
+end
+
+module Branch_short_commit = struct
+  type t = { sha : string; url : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Branch_short_commit" (fun sha url -> { sha; url })
+    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~sha ~url () = { sha; url }
+end
+
+module Branch_short = struct
+  type t = { name : string; commit : Branch_short_commit.t; protected : bool }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Branch_short" (fun name commit protected ->
+        { name; commit; protected })
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "commit" Branch_short_commit.jsont ~enc:(fun (r : t) ->
+        r.commit)
+    |> Jsont.Object.mem "protected" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.protected)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~commit ~protected () = { name; commit; protected }
+end
+
+module Simple_commit_status = struct
+  type t = {
+    description : string option;
+    id : int64;
+    node_id : string;
+    state : string;
+    context : string;
+    target_url : string option;
+    required : bool option;
+    avatar_url : string option;
+    url : string;
+    created_at : Ptime.t option;
+    updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Simple_commit_status"
+      (fun
+        description
+        id
+        node_id
+        state
+        context
+        target_url
+        required
+        avatar_url
+        url
+        created_at
+        updated_at
+      ->
+        {
+          description;
+          id;
+          node_id;
+          state;
+          context;
+          target_url;
+          required;
+          avatar_url;
+          url;
+          created_at;
+          updated_at;
+        })
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "context" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.context)
+    |> Jsont.Object.mem "target_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.target_url)
+    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required)
+    |> Jsont.Object.mem "avatar_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.avatar_url)
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "created_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "updated_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ~id ~node_id ~state ~context ?target_url ?required
+      ?avatar_url ~url ?created_at ?updated_at () =
+    {
+      description;
+      id;
+      node_id;
+      state;
+      context;
+      target_url;
+      required;
+      avatar_url;
+      url;
+      created_at;
+      updated_at;
+    }
+end
+
+module Combined_commit_status = struct
+  type t = {
+    state : string;
+    statuses : Simple_commit_status.t list;
+    sha : string;
+    total_count : int;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
+    commit_url : string;
+    url : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Combined_commit_status"
+      (fun state statuses sha total_count repository commit_url url ->
+        { state; statuses; sha; total_count; repository; commit_url; url })
+    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "statuses"
+         (Openapi_runtime.lenient [] (Jsont.list Simple_commit_status.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.statuses)
+    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "repository" Schemas_bcba3c72.Minimal_repository.jsont
+         ~enc:(fun (r : t) -> r.repository)
+    |> Jsont.Object.mem "commit_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_url)
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~state ~statuses ~sha ~total_count ~repository ~commit_url ~url () =
+    { state; statuses; sha; total_count; repository; commit_url; url }
+end
+
+module Status = struct
+  type t = {
+    url : string;
+    avatar_url : string option;
+    id : int64;
+    node_id : string;
+    state : string;
+    description : string option;
+    target_url : string option;
+    context : string;
+    created_at : string;
+    updated_at : string;
+    creator : Schemas_9dead1de.Simple_user.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Status"
+      (fun
+        url
+        avatar_url
+        id
+        node_id
+        state
+        description
+        target_url
+        context
+        created_at
+        updated_at
+        creator
+      ->
+        {
+          url;
+          avatar_url;
+          id;
+          node_id;
+          state;
+          description;
+          target_url;
+          context;
+          created_at;
+          updated_at;
+          creator;
+        })
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "avatar_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.avatar_url)
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "target_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.target_url)
+    |> Jsont.Object.mem "context" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.context)
+    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "updated_at" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "creator"
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url ?avatar_url ~id ~node_id ~state ?description ?target_url
+      ~context ~created_at ~updated_at ?creator () =
+    {
+      url;
+      avatar_url;
+      id;
+      node_id;
+      state;
+      description;
+      target_url;
+      context;
+      created_at;
+      updated_at;
+      creator;
+    }
+end
+
+module Community_health_file = struct
+  type t = { url : string; html_url : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Community_health_file" (fun url html_url ->
+        { url; html_url })
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url ~html_url () = { url; html_url }
+end
+
+module Community_profile_files = struct
+  type t = {
+    code_of_conduct : Schemas_e5b0c282.Code_of_conduct_simple.t option;
+    code_of_conduct_file : Community_health_file.t option;
+    license : Schemas_2ed823b1.License_simple.t option;
+    contributing : Community_health_file.t option;
+    readme : Community_health_file.t option;
+    issue_template : Community_health_file.t option;
+    pull_request_template : Community_health_file.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Community_profile_files"
+      (fun
+        code_of_conduct
+        code_of_conduct_file
+        license
+        contributing
+        readme
+        issue_template
+        pull_request_template
+      ->
+        {
+          code_of_conduct;
+          code_of_conduct_file;
+          license;
+          contributing;
+          readme;
+          issue_template;
+          pull_request_template;
+        })
+    |> Jsont.Object.mem "code_of_conduct"
+         (Jsont.option Schemas_e5b0c282.Code_of_conduct_simple.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code_of_conduct)
+    |> Jsont.Object.mem "code_of_conduct_file"
+         (Jsont.option Community_health_file.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.code_of_conduct_file)
+    |> Jsont.Object.mem "license"
+         (Jsont.option Schemas_2ed823b1.License_simple.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
+    |> Jsont.Object.mem "contributing"
+         (Jsont.option Community_health_file.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.contributing)
+    |> Jsont.Object.mem "readme" (Jsont.option Community_health_file.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.readme)
+    |> Jsont.Object.mem "issue_template"
+         (Jsont.option Community_health_file.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issue_template)
+    |> Jsont.Object.mem "pull_request_template"
+         (Jsont.option Community_health_file.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.pull_request_template)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?code_of_conduct ?code_of_conduct_file ?license ?contributing ?readme
+      ?issue_template ?pull_request_template () =
+    {
+      code_of_conduct;
+      code_of_conduct_file;
+      license;
+      contributing;
+      readme;
+      issue_template;
+      pull_request_template;
+    }
+end
+
+module Community_profile = struct
+  type t = {
+    health_percentage : int;
+    description : string option;
+    documentation : string option;
+    files : Community_profile_files.t;
+    updated_at : Ptime.t option;
+    content_reports_enabled : bool option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Community_profile"
+      (fun
+        health_percentage
+        description
+        documentation
+        files
+        updated_at
+        content_reports_enabled
+      ->
+        {
+          health_percentage;
+          description;
+          documentation;
+          files;
+          updated_at;
+          content_reports_enabled;
+        })
+    |> Jsont.Object.mem "health_percentage"
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.health_percentage)
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "documentation" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.documentation)
+    |> Jsont.Object.mem "files" Community_profile_files.jsont
+         ~enc:(fun (r : t) -> r.files)
+    |> Jsont.Object.mem "updated_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "content_reports_enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content_reports_enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~health_percentage ?description ?documentation ~files ?updated_at
+      ?content_reports_enabled () =
+    {
+      health_percentage;
+      description;
+      documentation;
+      files;
+      updated_at;
+      content_reports_enabled;
+    }
+end
+
+module Commit_comparison_status = struct
+  type t = Diverged | Ahead | Behind | Identical | Other of string
+
+  let of_string = function
+    | "diverged" -> Diverged
+    | "ahead" -> Ahead
+    | "behind" -> Behind
+    | "identical" -> Identical
+    | s -> Other s
+
+  let to_string = function
+    | Diverged -> "diverged"
+    | Ahead -> "ahead"
+    | Behind -> "behind"
+    | Identical -> "identical"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Commit_comparison_status" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Commit_comparison = struct
+  type t = {
+    url : string;
+    html_url : string;
+    permalink_url : string;
+    diff_url : string;
+    patch_url : string;
+    base_commit : Schemas_b65dced7.Commit.t;
+    merge_base_commit : Schemas_b65dced7.Commit.t;
+    status : Commit_comparison_status.t;
+    ahead_by : int;
+    behind_by : int;
+    total_commits : int;
+    commits : Schemas_b65dced7.Commit.t list;
+    files : Schemas_b65dced7.Diff_entry.t list option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Commit_comparison"
+      (fun
+        url
+        html_url
+        permalink_url
+        diff_url
+        patch_url
+        base_commit
+        merge_base_commit
+        status
+        ahead_by
+        behind_by
+        total_commits
+        commits
+        files
+      ->
+        {
+          url;
+          html_url;
+          permalink_url;
+          diff_url;
+          patch_url;
+          base_commit;
+          merge_base_commit;
+          status;
+          ahead_by;
+          behind_by;
+          total_commits;
+          commits;
+          files;
+        })
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.mem "permalink_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.permalink_url)
+    |> Jsont.Object.mem "diff_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.diff_url)
+    |> Jsont.Object.mem "patch_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.patch_url)
+    |> Jsont.Object.mem "base_commit" Schemas_b65dced7.Commit.jsont
+         ~enc:(fun (r : t) -> r.base_commit)
+    |> Jsont.Object.mem "merge_base_commit" Schemas_b65dced7.Commit.jsont
+         ~enc:(fun (r : t) -> r.merge_base_commit)
+    |> Jsont.Object.mem "status" Commit_comparison_status.jsont
+         ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "ahead_by" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.ahead_by)
+    |> Jsont.Object.mem "behind_by" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.behind_by)
+    |> Jsont.Object.mem "total_commits" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_commits)
+    |> Jsont.Object.mem "commits"
+         (Openapi_runtime.lenient [] (Jsont.list Schemas_b65dced7.Commit.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.commits)
+    |> Jsont.Object.mem "files"
+         (Jsont.option (Jsont.list Schemas_b65dced7.Diff_entry.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.files)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url ~html_url ~permalink_url ~diff_url ~patch_url ~base_commit
+      ~merge_base_commit ~status ~ahead_by ~behind_by ~total_commits ~commits
+      ?files () =
+    {
+      url;
+      html_url;
+      permalink_url;
+      diff_url;
+      patch_url;
+      base_commit;
+      merge_base_commit;
+      status;
+      ahead_by;
+      behind_by;
+      total_commits;
+      commits;
+      files;
+    }
+end
+
+module Content_file = struct
+  type t = {
+    type_ : string;
+    encoding : string;
+    size : int64;
+    name : string;
+    path : string;
+    content : string;
+    sha : string;
+    url : string;
+    git_url : string option;
+    html_url : string option;
+    download_url : string option;
+    links : Schemas_84ed8e39.Content_file_links.t;
+    target : string option;
+    submodule_git_url : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Content_file"
+      (fun
+        type_
+        encoding
+        size
+        name
+        path
+        content
+        sha
+        url
+        git_url
+        html_url
+        download_url
+        links
+        target
+        submodule_git_url
+      ->
+        {
+          type_;
+          encoding;
+          size;
+          name;
+          path;
+          content;
+          sha;
+          url;
+          git_url;
+          html_url;
+          download_url;
+          links;
+          target;
+          submodule_git_url;
+        })
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "encoding" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.encoding)
+    |> Jsont.Object.mem "size"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+    |> Jsont.Object.mem "content" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
+    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "git_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.git_url)
+    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.download_url)
+    |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
+         ~enc:(fun (r : t) -> r.links)
+    |> Jsont.Object.mem "target" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target)
+    |> Jsont.Object.mem "submodule_git_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.submodule_git_url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ~encoding ~size ~name ~path ~content ~sha ~url ?git_url
+      ?html_url ?download_url ~links ?target ?submodule_git_url () =
+    {
+      type_;
+      encoding;
+      size;
+      name;
+      path;
+      content;
+      sha;
+      url;
+      git_url;
+      html_url;
+      download_url;
+      links;
+      target;
+      submodule_git_url;
+    }
+end
+
+module Content_symlink = struct
+  type t = {
+    type_ : string;
+    target : string;
+    size : int64;
+    name : string;
+    path : string;
+    sha : string;
+    url : string;
+    git_url : string option;
+    html_url : string option;
+    download_url : string option;
+    links : Schemas_84ed8e39.Content_file_links.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Content_symlink"
+      (fun
+        type_
+        target
+        size
+        name
+        path
+        sha
+        url
+        git_url
+        html_url
+        download_url
+        links
+      ->
+        {
+          type_;
+          target;
+          size;
+          name;
+          path;
+          sha;
+          url;
+          git_url;
+          html_url;
+          download_url;
+          links;
+        })
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "target" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.target)
+    |> Jsont.Object.mem "size"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "git_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.git_url)
+    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.download_url)
+    |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
+         ~enc:(fun (r : t) -> r.links)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ~target ~size ~name ~path ~sha ~url ?git_url ?html_url
+      ?download_url ~links () =
+    {
+      type_;
+      target;
+      size;
+      name;
+      path;
+      sha;
+      url;
+      git_url;
+      html_url;
+      download_url;
+      links;
+    }
+end
+
+module Content_submodule = struct
+  type t = {
+    type_ : string;
+    submodule_git_url : string;
+    size : int64;
+    name : string;
+    path : string;
+    sha : string;
+    url : string;
+    git_url : string option;
+    html_url : string option;
+    download_url : string option;
+    links : Schemas_84ed8e39.Content_file_links.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Content_submodule"
+      (fun
+        type_
+        submodule_git_url
+        size
+        name
+        path
+        sha
+        url
+        git_url
+        html_url
+        download_url
+        links
+      ->
+        {
+          type_;
+          submodule_git_url;
+          size;
+          name;
+          path;
+          sha;
+          url;
+          git_url;
+          html_url;
+          download_url;
+          links;
+        })
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "submodule_git_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.submodule_git_url)
+    |> Jsont.Object.mem "size"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "git_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.git_url)
+    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.download_url)
+    |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
+         ~enc:(fun (r : t) -> r.links)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ~submodule_git_url ~size ~name ~path ~sha ~url ?git_url
+      ?html_url ?download_url ~links () =
+    {
+      type_;
+      submodule_git_url;
+      size;
+      name;
+      path;
+      sha;
+      url;
+      git_url;
+      html_url;
+      download_url;
+      links;
+    }
+end
+
+module File_commit_content_links = struct
+  type t = { self : string option; git : string option; html : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"File_commit_content_links" (fun self git html ->
+        { self; git; html })
+    |> Jsont.Object.mem "self" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.self)
+    |> Jsont.Object.mem "git" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.git)
+    |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.html)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?self ?git ?html () = { self; git; html }
+end
+
+module File_commit_content = struct
+  type t = {
+    name : string option;
+    path : string option;
+    sha : string option;
+    size : int64 option;
+    url : string option;
+    html_url : string option;
+    git_url : string option;
+    download_url : string option;
+    type_ : string option;
+    links : File_commit_content_links.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"File_commit_content"
+      (fun name path sha size url html_url git_url download_url type_ links ->
+        {
+          name;
+          path;
+          sha;
+          size;
+          url;
+          html_url;
+          git_url;
+          download_url;
+          type_;
+          links;
+        })
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.path)
+    |> Jsont.Object.mem "sha" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sha)
+    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.mem "git_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.git_url)
+    |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.download_url)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "_links" (Jsont.option File_commit_content_links.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.links)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ?path ?sha ?size ?url ?html_url ?git_url ?download_url ?type_
+      ?links () =
+    {
+      name;
+      path;
+      sha;
+      size;
+      url;
+      html_url;
+      git_url;
+      download_url;
+      type_;
+      links;
+    }
+end
+
+module File_commit_commit_author = struct
+  type t = { date : string option; name : string option; email : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"File_commit_commit_author" (fun date name email ->
+        { date; name; email })
+    |> Jsont.Object.mem "date" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.date)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.email)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?date ?name ?email () = { date; name; email }
+end
+
+module File_commit_commit_tree = struct
+  type t = { url : string option; sha : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"File_commit_commit_tree" (fun url sha ->
+        { url; sha })
+    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "sha" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sha)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?url ?sha () = { url; sha }
+end
+
+module File_commit_commit_verification = struct
+  type t = {
+    verified : bool option;
+    reason : string option;
+    signature : string option;
+    payload : string option;
+    verified_at : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"File_commit_commit_verification"
+      (fun verified reason signature payload verified_at ->
+        { verified; reason; signature; payload; verified_at })
+    |> Jsont.Object.mem "verified" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.verified)
+    |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reason)
+    |> Jsont.Object.mem "signature" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.signature)
+    |> Jsont.Object.mem "payload" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.payload)
+    |> Jsont.Object.mem "verified_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.verified_at)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?verified ?reason ?signature ?payload ?verified_at () =
+    { verified; reason; signature; payload; verified_at }
+end
+
+module File_commit_commit = struct
+  type t = {
+    sha : string option;
+    node_id : string option;
+    url : string option;
+    html_url : string option;
+    author : File_commit_commit_author.t option;
+    committer : File_commit_commit_author.t option;
+    message : string option;
+    tree : File_commit_commit_tree.t option;
+    parents : Schemas_ee80df32.File_commit_commit_parents_item.t list option;
+    verification : File_commit_commit_verification.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"File_commit_commit"
+      (fun
+        sha
+        node_id
+        url
+        html_url
+        author
+        committer
+        message
+        tree
+        parents
+        verification
+      ->
+        {
+          sha;
+          node_id;
+          url;
+          html_url;
+          author;
+          committer;
+          message;
+          tree;
+          parents;
+          verification;
+        })
+    |> Jsont.Object.mem "sha" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sha)
+    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.mem "author" (Jsont.option File_commit_commit_author.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.author)
+    |> Jsont.Object.mem "committer"
+         (Jsont.option File_commit_commit_author.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.committer)
+    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "tree" (Jsont.option File_commit_commit_tree.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tree)
+    |> Jsont.Object.mem "parents"
+         (Jsont.option
+            (Jsont.list Schemas_ee80df32.File_commit_commit_parents_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.parents)
+    |> Jsont.Object.mem "verification"
+         (Jsont.option File_commit_commit_verification.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.verification)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?sha ?node_id ?url ?html_url ?author ?committer ?message ?tree
+      ?parents ?verification () =
+    {
+      sha;
+      node_id;
+      url;
+      html_url;
+      author;
+      committer;
+      message;
+      tree;
+      parents;
+      verification;
+    }
+end
+
+module File_commit = struct
+  type t = {
+    content : File_commit_content.t option;
+    commit : File_commit_commit.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"File_commit" (fun content commit ->
+        { content; commit })
+    |> Jsont.Object.mem "content" (Jsont.option File_commit_content.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.content)
+    |> Jsont.Object.mem "commit" File_commit_commit.jsont ~enc:(fun (r : t) ->
+        r.commit)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?content ~commit () = { content; commit }
+end
+
+module Contributor = struct
+  type t = {
+    login : string option;
+    id : int64 option;
+    node_id : string option;
+    avatar_url : string option;
+    gravatar_id : string option;
+    url : string option;
+    html_url : string option;
+    followers_url : string option;
+    following_url : string option;
+    gists_url : string option;
+    starred_url : string option;
+    subscriptions_url : string option;
+    organizations_url : string option;
+    repos_url : string option;
+    events_url : string option;
+    received_events_url : string option;
+    type_ : string;
+    site_admin : bool option;
+    contributions : int;
+    email : string option;
+    name : string option;
+    user_view_type : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Contributor"
+      (fun
+        login
+        id
+        node_id
+        avatar_url
+        gravatar_id
+        url
+        html_url
+        followers_url
+        following_url
+        gists_url
+        starred_url
+        subscriptions_url
+        organizations_url
+        repos_url
+        events_url
+        received_events_url
+        type_
+        site_admin
+        contributions
+        email
+        name
+        user_view_type
+      ->
+        {
+          login;
+          id;
+          node_id;
+          avatar_url;
+          gravatar_id;
+          url;
+          html_url;
+          followers_url;
+          following_url;
+          gists_url;
+          starred_url;
+          subscriptions_url;
+          organizations_url;
+          repos_url;
+          events_url;
+          received_events_url;
+          type_;
+          site_admin;
+          contributions;
+          email;
+          name;
+          user_view_type;
+        })
+    |> Jsont.Object.mem "login" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.login)
+    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.mem "avatar_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.avatar_url)
+    |> Jsont.Object.mem "gravatar_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.gravatar_id)
+    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.mem "followers_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.followers_url)
+    |> Jsont.Object.mem "following_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.following_url)
+    |> Jsont.Object.mem "gists_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.gists_url)
+    |> Jsont.Object.mem "starred_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.starred_url)
+    |> Jsont.Object.mem "subscriptions_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.subscriptions_url)
+    |> Jsont.Object.mem "organizations_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.organizations_url)
+    |> Jsont.Object.mem "repos_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.repos_url)
+    |> Jsont.Object.mem "events_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.events_url)
+    |> Jsont.Object.mem "received_events_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.received_events_url)
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "site_admin" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.site_admin)
+    |> Jsont.Object.mem "contributions" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.contributions)
+    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.email)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.user_view_type)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?login ?id ?node_id ?avatar_url ?gravatar_id ?url ?html_url
+      ?followers_url ?following_url ?gists_url ?starred_url ?subscriptions_url
+      ?organizations_url ?repos_url ?events_url ?received_events_url ~type_
+      ?site_admin ~contributions ?email ?name ?user_view_type () =
+    {
+      login;
+      id;
+      node_id;
+      avatar_url;
+      gravatar_id;
+      url;
+      html_url;
+      followers_url;
+      following_url;
+      gists_url;
+      starred_url;
+      subscriptions_url;
+      organizations_url;
+      repos_url;
+      events_url;
+      received_events_url;
+      type_;
+      site_admin;
+      contributions;
+      email;
+      name;
+      user_view_type;
+    }
+end
+
+module Deployment_status_state = struct
+  type t =
+    | Error
+    | Failure
+    | Inactive
+    | Pending
+    | Success
+    | Queued
+    | In_progress
+    | Other of string
+
+  let of_string = function
+    | "error" -> Error
+    | "failure" -> Failure
+    | "inactive" -> Inactive
+    | "pending" -> Pending
+    | "success" -> Success
+    | "queued" -> Queued
+    | "in_progress" -> In_progress
+    | s -> Other s
+
+  let to_string = function
+    | Error -> "error"
+    | Failure -> "failure"
+    | Inactive -> "inactive"
+    | Pending -> "pending"
+    | Success -> "success"
+    | Queued -> "queued"
+    | In_progress -> "in_progress"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Deployment_status_state" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Deployment_status = struct
+  type t = {
+    url : string;
+    id : int64;
+    node_id : string;
+    state : Deployment_status_state.t;
+    creator : Schemas_9dead1de.Simple_user.t option;
+    description : string;
+    environment : string option;
+    target_url : string;
+    created_at : Ptime.t option;
+    updated_at : Ptime.t option;
+    deployment_url : string;
+    repository_url : string;
+    environment_url : string option;
+    log_url : string option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Deployment_status"
+      (fun
+        url
+        id
+        node_id
+        state
+        creator
+        description
+        environment
+        target_url
+        created_at
+        updated_at
+        deployment_url
+        repository_url
+        environment_url
+        log_url
+        performed_via_github_app
+      ->
+        {
+          url;
+          id;
+          node_id;
+          state;
+          creator;
+          description;
+          environment;
+          target_url;
+          created_at;
+          updated_at;
+          deployment_url;
+          repository_url;
+          environment_url;
+          log_url;
+          performed_via_github_app;
+        })
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.mem "state" Deployment_status_state.jsont
+         ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "creator"
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
+    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "environment" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.environment)
+    |> Jsont.Object.mem "target_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.target_url)
+    |> Jsont.Object.mem "created_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "updated_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "deployment_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.deployment_url)
+    |> Jsont.Object.mem "repository_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.repository_url)
+    |> Jsont.Object.mem "environment_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.environment_url)
+    |> Jsont.Object.mem "log_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.log_url)
+    |> Jsont.Object.mem "performed_via_github_app"
+         (Jsont.option Schemas_591687d8.Integration.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.performed_via_github_app)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~url ~id ~node_id ~state ?creator ~description ?environment
+      ~target_url ?created_at ?updated_at ~deployment_url ~repository_url
+      ?environment_url ?log_url ?performed_via_github_app () =
+    {
+      url;
+      id;
+      node_id;
+      state;
+      creator;
+      description;
+      environment;
+      target_url;
+      created_at;
+      updated_at;
+      deployment_url;
+      repository_url;
+      environment_url;
+      log_url;
+      performed_via_github_app;
+    }
+end
+
+module Deployment_branch_policy_settings = struct
+  type t = { protected_branches : bool; custom_branch_policies : bool }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Deployment_branch_policy_settings"
+      (fun protected_branches custom_branch_policies ->
+        { protected_branches; custom_branch_policies })
+    |> Jsont.Object.mem "protected_branches"
+         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.protected_branches)
+    |> Jsont.Object.mem "custom_branch_policies"
+         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.custom_branch_policies)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~protected_branches ~custom_branch_policies () =
+    { protected_branches; custom_branch_policies }
+end
+
+module Environment_protection_rules_item_with_wait_timer = struct
+  type t = {
+    id : int64;
+    node_id : string;
+    type_ : string;
+    wait_timer : int option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Environment_protection_rules_item_with_wait_timer"
+      (fun id node_id type_ wait_timer -> { id; node_id; type_; wait_timer })
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "wait_timer" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.wait_timer)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~node_id ~type_ ?wait_timer () =
+    { id; node_id; type_; wait_timer }
+end
+
+module Environment_protection_rules_item_with_prevent_self_review = struct
+  type t = {
+    id : int64;
+    node_id : string;
+    prevent_self_review : bool option;
+    type_ : string;
+    reviewers : Schemas_15e226ac.Pending_deployment_reviewers_item.t list option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Environment_protection_rules_item_with_prevent_self_review"
+      (fun id node_id prevent_self_review type_ reviewers ->
+        { id; node_id; prevent_self_review; type_; reviewers })
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.mem "prevent_self_review" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prevent_self_review)
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "reviewers"
+         (Jsont.option
+            (Jsont.list Schemas_15e226ac.Pending_deployment_reviewers_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.reviewers)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~node_id ?prevent_self_review ~type_ ?reviewers () =
+    { id; node_id; prevent_self_review; type_; reviewers }
+end
+
+module Environment_protection_rules_item_with_id_and_node_id_and_type = struct
+  type t = { id : int64; node_id : string; type_ : string }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Environment_protection_rules_item_with_id_and_node_id_and_type"
+      (fun id node_id type_ -> { id; node_id; type_ })
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~node_id ~type_ () = { id; node_id; type_ }
+end
+
+module Environment_protection_rules_item = struct
+  type t =
+    | With_wait_timer of Environment_protection_rules_item_with_wait_timer.t
+    | With_prevent_self_review of
+        Environment_protection_rules_item_with_prevent_self_review.t
+    | With_id_and_node_id_and_type of
+        Environment_protection_rules_item_with_id_and_node_id_and_type.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Openapi_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Openapi_runtime.Untagged.case
+            (Openapi_runtime.Untagged.Object
+               ( [ "id"; "node_id"; "type"; "wait_timer" ],
+                 [ "id"; "node_id"; "type" ] ))
+            Environment_protection_rules_item_with_wait_timer.jsont
+            (fun x -> With_wait_timer x);
+          Openapi_runtime.Untagged.case
+            (Openapi_runtime.Untagged.Object
+               ( [ "id"; "node_id"; "prevent_self_review"; "type"; "reviewers" ],
+                 [ "id"; "node_id"; "type" ] ))
+            Environment_protection_rules_item_with_prevent_self_review.jsont
+            (fun x -> With_prevent_self_review x);
+          Openapi_runtime.Untagged.case
+            (Openapi_runtime.Untagged.Object
+               ([ "id"; "node_id"; "type" ], [ "id"; "node_id"; "type" ]))
+            Environment_protection_rules_item_with_id_and_node_id_and_type.jsont
+            (fun x -> With_id_and_node_id_and_type x);
+        ]
+    in
+    let enc = function
+      | With_wait_timer x ->
+          Openapi_runtime.Untagged.encode
+            Environment_protection_rules_item_with_wait_timer.jsont x
+      | With_prevent_self_review x ->
+          Openapi_runtime.Untagged.encode
+            Environment_protection_rules_item_with_prevent_self_review.jsont x
+      | With_id_and_node_id_and_type x ->
+          Openapi_runtime.Untagged.encode
+            Environment_protection_rules_item_with_id_and_node_id_and_type.jsont
+            x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Environment_protection_rules_item" ~dec ~enc Jsont.json
+end
+
+module Environment = struct
+  type t = {
+    id : int64;
+    node_id : string;
+    name : string;
+    url : string;
+    html_url : string;
+    created_at : Ptime.t option;
+    updated_at : Ptime.t option;
+    protection_rules : Environment_protection_rules_item.t list option;
+    deployment_branch_policy : Deployment_branch_policy_settings.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Environment"
+      (fun
+        id
+        node_id
+        name
+        url
+        html_url
+        created_at
+        updated_at
+        protection_rules
+        deployment_branch_policy
+      ->
+        {
+          id;
+          node_id;
+          name;
+          url;
+          html_url;
+          created_at;
+          updated_at;
+          protection_rules;
+          deployment_branch_policy;
+        })
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.mem "created_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "updated_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "protection_rules"
+         (Jsont.option (Jsont.list Environment_protection_rules_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.protection_rules)
+    |> Jsont.Object.mem "deployment_branch_policy"
+         (Jsont.option Deployment_branch_policy_settings.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.deployment_branch_policy)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~node_id ~name ~url ~html_url ?created_at ?updated_at
+      ?protection_rules ?deployment_branch_policy () =
+    {
+      id;
+      node_id;
+      name;
+      url;
+      html_url;
+      created_at;
+      updated_at;
+      protection_rules;
+      deployment_branch_policy;
+    }
+end
+
+module Deployment_branch_policy_type = struct
+  type t = Branch | Tag | Other of string
+
+  let of_string = function "branch" -> Branch | "tag" -> Tag | s -> Other s
+  let to_string = function Branch -> "branch" | Tag -> "tag" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Deployment_branch_policy_type" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Deployment_branch_policy = struct
+  type t = {
+    id : int64 option;
+    node_id : string option;
+    name : string option;
+    type_ : Deployment_branch_policy_type.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Deployment_branch_policy"
+      (fun id node_id name type_ -> { id; node_id; name; type_ })
+    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "type"
+         (Jsont.option Deployment_branch_policy_type.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?id ?node_id ?name ?type_ () = { id; node_id; name; type_ }
+end
+
+module Deployment_branch_policy_name_pattern_with_type_type = struct
+  type t = Branch | Tag | Other of string
+
+  let of_string = function "branch" -> Branch | "tag" -> Tag | s -> Other s
+  let to_string = function Branch -> "branch" | Tag -> "tag" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Deployment_branch_policy_name_pattern_with_type_type"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Deployment_branch_policy_name_pattern_with_type = struct
+  type t = {
+    name : string;
+    type_ : Deployment_branch_policy_name_pattern_with_type_type.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Deployment_branch_policy_name_pattern_with_type"
+      (fun name type_ -> { name; type_ })
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "type"
+         (Jsont.option
+            Deployment_branch_policy_name_pattern_with_type_type.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?type_ () = { name; type_ }
+end
+
+module Deployment_branch_policy_name_pattern = struct
+  type t = { name : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Deployment_branch_policy_name_pattern" (fun name ->
+        { name })
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name () = { name }
+end
+
+module Custom_deployment_rule_app = struct
+  type t = {
+    id : int64;
+    slug : string;
+    integration_url : string;
+    node_id : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Custom_deployment_rule_app"
+      (fun id slug integration_url node_id ->
+        { id; slug; integration_url; node_id })
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "slug" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
+    |> Jsont.Object.mem "integration_url"
+         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.integration_url)
+    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~slug ~integration_url ~node_id () =
+    { id; slug; integration_url; node_id }
+end
+
+module Deployment_protection_rule = struct
+  type t = {
+    id : int64;
+    node_id : string;
+    enabled : bool;
+    app : Custom_deployment_rule_app.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Deployment_protection_rule"
+      (fun id node_id enabled app -> { id; node_id; enabled; app })
+    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
+         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "app" Custom_deployment_rule_app.jsont
+         ~enc:(fun (r : t) -> r.app)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~node_id ~enabled ~app () = { id; node_id; enabled; app }
+end
+
+module Repository_hash_algorithm_hash_algorithm = struct
+  type t = Sha1 | Sha256 | Other of string
+
+  let of_string = function "sha1" -> Sha1 | "sha256" -> Sha256 | s -> Other s
+  let to_string = function Sha1 -> "sha1" | Sha256 -> "sha256" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Repository_hash_algorithm_hash_algorithm" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Repository_hash_algorithm = struct
+  type t = { hash_algorithm : Repository_hash_algorithm_hash_algorithm.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Repository_hash_algorithm" (fun hash_algorithm ->
+        { hash_algorithm })
+    |> Jsont.Object.mem "hash_algorithm"
+         Repository_hash_algorithm_hash_algorithm.jsont ~enc:(fun (r : t) ->
+           r.hash_algorithm)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hash_algorithm () = { hash_algorithm }
 end

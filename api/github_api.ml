@@ -64,44 +64,42 @@ module Users = Users
 module Root = Schemas_meta.Root
 
 module Security_advisory_ecosystems =
-  Schemas_security_advisories.Security_advisory_ecosystems
+  Schemas_c4c6d51d.Security_advisory_ecosystems
 
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_user = Schemas_9dead1de.Simple_user
 module Global_advisory_type = Schemas_security_advisories.Global_advisory_type
 
 module Global_advisory_severity =
   Schemas_security_advisories.Global_advisory_severity
 
 module Global_advisory_identifiers_item_type =
-  Schemas_security_advisories.Global_advisory_identifiers_item_type
+  Schemas_c4c6d51d.Global_advisory_identifiers_item_type
 
 module Global_advisory_identifiers_item =
-  Schemas_security_advisories.Global_advisory_identifiers_item
+  Schemas_c4c6d51d.Global_advisory_identifiers_item
 
-module Vulnerability_package = Schemas_security_advisories.Vulnerability_package
+module Vulnerability_package = Schemas_c4c6d51d.Vulnerability_package
 module Vulnerability = Schemas_security_advisories.Vulnerability
-module Cvss_severities_cvss_v3 = Schemas_acfacb0f.Cvss_severities_cvss_v3
-module Cvss_severities_cvss_v4 = Schemas_acfacb0f.Cvss_severities_cvss_v4
-module Cvss_severities = Schemas_acfacb0f.Cvss_severities
-module Security_advisory_epss = Schemas_acfacb0f.Security_advisory_epss
-
-module Global_advisory_cwes_item =
-  Schemas_security_advisories.Global_advisory_cwes_item
+module Cvss_severities_cvss_v3 = Schemas_d3c8831d.Cvss_severities_cvss_v3
+module Cvss_severities_cvss_v4 = Schemas_d3c8831d.Cvss_severities_cvss_v4
+module Cvss_severities = Schemas_d3c8831d.Cvss_severities
+module Security_advisory_epss = Schemas_d3c8831d.Security_advisory_epss
+module Global_advisory_cwes_item = Schemas_c4c6d51d.Global_advisory_cwes_item
 
 module Security_advisory_credit_types =
-  Schemas_security_advisories.Security_advisory_credit_types
+  Schemas_c4c6d51d.Security_advisory_credit_types
 
 module Global_advisory_credits_item =
   Schemas_security_advisories.Global_advisory_credits_item
 
 module Global_advisory = Schemas_security_advisories.Global_advisory
-module Enterprise = Schemas_3567c31e.Enterprise
-module Integration_owner = Schemas_5629bb55.Integration_owner
-module Integration_permissions = Schemas_5629bb55.Integration_permissions
-module Integration = Schemas_5629bb55.Integration
+module Enterprise = Schemas_e4080804.Enterprise
+module Integration_owner = Schemas_591687d8.Integration_owner
+module Integration_permissions = Schemas_591687d8.Integration_permissions
+module Integration = Schemas_591687d8.Integration
 
 module Webhook_config_insecure_ssl =
-  Schemas_066cbf59.Webhook_config_insecure_ssl
+  Schemas_8df18b6e.Webhook_config_insecure_ssl
 
 module Webhook_config = Schemas_066cbf59.Webhook_config
 module Hook_delivery_item = Schemas_066cbf59.Hook_delivery_item
@@ -115,175 +113,175 @@ module Integration_installation_request_account =
 module Integration_installation_request =
   Schemas_apps.Integration_installation_request
 
-module App_permissions_actions = Schemas_820f645b.App_permissions_actions
+module App_permissions_actions = Schemas_a1d62ef6.App_permissions_actions
 
 module App_permissions_administration =
-  Schemas_820f645b.App_permissions_administration
+  Schemas_a1d62ef6.App_permissions_administration
 
 module App_permissions_artifact_metadata =
-  Schemas_820f645b.App_permissions_artifact_metadata
+  Schemas_a1d62ef6.App_permissions_artifact_metadata
 
 module App_permissions_attestations =
-  Schemas_820f645b.App_permissions_attestations
+  Schemas_a1d62ef6.App_permissions_attestations
 
-module App_permissions_checks = Schemas_820f645b.App_permissions_checks
+module App_permissions_checks = Schemas_a1d62ef6.App_permissions_checks
 
 module App_permissions_code_quality =
-  Schemas_820f645b.App_permissions_code_quality
+  Schemas_a1d62ef6.App_permissions_code_quality
 
-module App_permissions_codespaces = Schemas_820f645b.App_permissions_codespaces
-module App_permissions_contents = Schemas_820f645b.App_permissions_contents
+module App_permissions_codespaces = Schemas_a1d62ef6.App_permissions_codespaces
+module App_permissions_contents = Schemas_a1d62ef6.App_permissions_contents
 
 module App_permissions_dependabot_secrets =
-  Schemas_820f645b.App_permissions_dependabot_secrets
+  Schemas_a1d62ef6.App_permissions_dependabot_secrets
 
 module App_permissions_deployments =
-  Schemas_820f645b.App_permissions_deployments
+  Schemas_a1d62ef6.App_permissions_deployments
 
 module App_permissions_discussions =
-  Schemas_820f645b.App_permissions_discussions
+  Schemas_a1d62ef6.App_permissions_discussions
 
 module App_permissions_environments =
-  Schemas_820f645b.App_permissions_environments
+  Schemas_a1d62ef6.App_permissions_environments
 
-module App_permissions_issues = Schemas_820f645b.App_permissions_issues
+module App_permissions_issues = Schemas_a1d62ef6.App_permissions_issues
 
 module App_permissions_merge_queues =
-  Schemas_820f645b.App_permissions_merge_queues
+  Schemas_a1d62ef6.App_permissions_merge_queues
 
-module App_permissions_metadata = Schemas_820f645b.App_permissions_metadata
-module App_permissions_packages = Schemas_820f645b.App_permissions_packages
-module App_permissions_pages = Schemas_820f645b.App_permissions_pages
+module App_permissions_metadata = Schemas_a1d62ef6.App_permissions_metadata
+module App_permissions_packages = Schemas_a1d62ef6.App_permissions_packages
+module App_permissions_pages = Schemas_a1d62ef6.App_permissions_pages
 
 module App_permissions_pull_requests =
-  Schemas_820f645b.App_permissions_pull_requests
+  Schemas_a1d62ef6.App_permissions_pull_requests
 
 module App_permissions_repository_custom_properties =
-  Schemas_820f645b.App_permissions_repository_custom_properties
+  Schemas_a1d62ef6.App_permissions_repository_custom_properties
 
 module App_permissions_repository_hooks =
-  Schemas_820f645b.App_permissions_repository_hooks
+  Schemas_a1d62ef6.App_permissions_repository_hooks
 
 module App_permissions_repository_projects =
-  Schemas_820f645b.App_permissions_repository_projects
+  Schemas_a1d62ef6.App_permissions_repository_projects
 
 module App_permissions_secret_scanning_alerts =
-  Schemas_820f645b.App_permissions_secret_scanning_alerts
+  Schemas_a1d62ef6.App_permissions_secret_scanning_alerts
 
-module App_permissions_secrets = Schemas_820f645b.App_permissions_secrets
+module App_permissions_secrets = Schemas_a1d62ef6.App_permissions_secrets
 
 module App_permissions_security_events =
-  Schemas_820f645b.App_permissions_security_events
+  Schemas_a1d62ef6.App_permissions_security_events
 
 module App_permissions_single_file =
-  Schemas_820f645b.App_permissions_single_file
+  Schemas_a1d62ef6.App_permissions_single_file
 
-module App_permissions_statuses = Schemas_820f645b.App_permissions_statuses
+module App_permissions_statuses = Schemas_a1d62ef6.App_permissions_statuses
 
 module App_permissions_vulnerability_alerts =
-  Schemas_820f645b.App_permissions_vulnerability_alerts
+  Schemas_a1d62ef6.App_permissions_vulnerability_alerts
 
 module App_permissions_custom_properties_for_organizations =
-  Schemas_820f645b.App_permissions_custom_properties_for_organizations
+  Schemas_a1d62ef6.App_permissions_custom_properties_for_organizations
 
-module App_permissions_members = Schemas_820f645b.App_permissions_members
+module App_permissions_members = Schemas_a1d62ef6.App_permissions_members
 
 module App_permissions_organization_administration =
-  Schemas_820f645b.App_permissions_organization_administration
+  Schemas_a1d62ef6.App_permissions_organization_administration
 
 module App_permissions_organization_custom_roles =
-  Schemas_820f645b.App_permissions_organization_custom_roles
+  Schemas_a1d62ef6.App_permissions_organization_custom_roles
 
 module App_permissions_organization_custom_org_roles =
-  Schemas_820f645b.App_permissions_organization_custom_org_roles
+  Schemas_a1d62ef6.App_permissions_organization_custom_org_roles
 
 module App_permissions_organization_custom_properties =
-  Schemas_820f645b.App_permissions_organization_custom_properties
+  Schemas_a1d62ef6.App_permissions_organization_custom_properties
 
 module App_permissions_organization_copilot_seat_management =
-  Schemas_820f645b.App_permissions_organization_copilot_seat_management
+  Schemas_a1d62ef6.App_permissions_organization_copilot_seat_management
 
 module App_permissions_organization_copilot_agent_settings =
-  Schemas_820f645b.App_permissions_organization_copilot_agent_settings
+  Schemas_a1d62ef6.App_permissions_organization_copilot_agent_settings
 
 module App_permissions_organization_external_properties_for_repos =
-  Schemas_820f645b.App_permissions_organization_external_properties_for_repos
+  Schemas_a1d62ef6.App_permissions_organization_external_properties_for_repos
 
 module App_permissions_organization_announcement_banners =
-  Schemas_820f645b.App_permissions_organization_announcement_banners
+  Schemas_a1d62ef6.App_permissions_organization_announcement_banners
 
 module App_permissions_organization_hooks =
-  Schemas_820f645b.App_permissions_organization_hooks
+  Schemas_a1d62ef6.App_permissions_organization_hooks
 
 module App_permissions_organization_personal_access_tokens =
-  Schemas_820f645b.App_permissions_organization_personal_access_tokens
+  Schemas_a1d62ef6.App_permissions_organization_personal_access_tokens
 
 module App_permissions_organization_personal_access_token_requests =
-  Schemas_820f645b.App_permissions_organization_personal_access_token_requests
+  Schemas_a1d62ef6.App_permissions_organization_personal_access_token_requests
 
 module App_permissions_organization_projects =
-  Schemas_820f645b.App_permissions_organization_projects
+  Schemas_a1d62ef6.App_permissions_organization_projects
 
 module App_permissions_organization_packages =
-  Schemas_820f645b.App_permissions_organization_packages
+  Schemas_a1d62ef6.App_permissions_organization_packages
 
 module App_permissions_organization_secrets =
-  Schemas_820f645b.App_permissions_organization_secrets
+  Schemas_a1d62ef6.App_permissions_organization_secrets
 
 module App_permissions_organization_self_hosted_runners =
-  Schemas_820f645b.App_permissions_organization_self_hosted_runners
+  Schemas_a1d62ef6.App_permissions_organization_self_hosted_runners
 
 module App_permissions_organization_user_blocking =
-  Schemas_820f645b.App_permissions_organization_user_blocking
+  Schemas_a1d62ef6.App_permissions_organization_user_blocking
 
 module App_permissions_email_addresses =
-  Schemas_820f645b.App_permissions_email_addresses
+  Schemas_a1d62ef6.App_permissions_email_addresses
 
-module App_permissions_followers = Schemas_820f645b.App_permissions_followers
+module App_permissions_followers = Schemas_a1d62ef6.App_permissions_followers
 
 module App_permissions_git_ssh_keys =
-  Schemas_820f645b.App_permissions_git_ssh_keys
+  Schemas_a1d62ef6.App_permissions_git_ssh_keys
 
-module App_permissions_gpg_keys = Schemas_820f645b.App_permissions_gpg_keys
+module App_permissions_gpg_keys = Schemas_a1d62ef6.App_permissions_gpg_keys
 
 module App_permissions_interaction_limits =
-  Schemas_820f645b.App_permissions_interaction_limits
+  Schemas_a1d62ef6.App_permissions_interaction_limits
 
-module App_permissions_starring = Schemas_820f645b.App_permissions_starring
+module App_permissions_starring = Schemas_a1d62ef6.App_permissions_starring
 
 module App_permissions_enterprise_custom_properties_for_organizations =
-  Schemas_820f645b
+  Schemas_a1d62ef6
   .App_permissions_enterprise_custom_properties_for_organizations
 
-module App_permissions = Schemas_820f645b.App_permissions
-module Installation_account = Schemas_820f645b.Installation_account
+module App_permissions = Schemas_a1d62ef6.App_permissions
+module Installation_account = Schemas_a1d62ef6.Installation_account
 
 module Installation_repository_selection =
-  Schemas_41bcc4bb.Installation_repository_selection
+  Schemas_f9ab2ec6.Installation_repository_selection
 
-module Installation = Schemas_820f645b.Installation
-module License_simple = Schemas_62e6ad9a.License_simple
-module Repository_permissions = Schemas_7658fc2c.Repository_permissions
+module Installation = Schemas_a1d62ef6.Installation
+module License_simple = Schemas_2ed823b1.License_simple
+module Repository_permissions = Schemas_a6ca531f.Repository_permissions
 
 module Repository_pull_request_creation_policy =
-  Schemas_fa5c9b71.Repository_pull_request_creation_policy
+  Schemas_9dfdcbde.Repository_pull_request_creation_policy
 
 module Repository_squash_merge_commit_title =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_title
+  Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
 module Repository_squash_merge_commit_message =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_message
+  Schemas_9dfdcbde.Repository_squash_merge_commit_message
 
 module Repository_merge_commit_title =
-  Schemas_fa5c9b71.Repository_merge_commit_title
+  Schemas_9dfdcbde.Repository_merge_commit_title
 
 module Repository_merge_commit_message =
-  Schemas_fa5c9b71.Repository_merge_commit_message
+  Schemas_9dfdcbde.Repository_merge_commit_message
 
 module Repository_code_search_index_status =
-  Schemas_fa5c9b71.Repository_code_search_index_status
+  Schemas_9dfdcbde.Repository_code_search_index_status
 
-module Repository = Schemas_fa5c9b71.Repository
+module Repository = Schemas_9dfdcbde.Repository
 
 module Installation_token_repository_selection =
   Schemas_apps.Installation_token_repository_selection
@@ -292,7 +290,7 @@ module Installation_token = Schemas_apps.Installation_token
 module Authorization_app = Schemas_apps.Authorization_app
 module Scoped_installation = Schemas_apps.Scoped_installation
 module Authorization = Schemas_apps.Authorization
-module Code_of_conduct = Schemas_c4ea92b8.Code_of_conduct
+module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
 module Actions_cache_retention_limit_for_enterprise =
   Schemas_actions.Actions_cache_retention_limit_for_enterprise
@@ -371,12 +369,12 @@ module Code_security_configuration_secret_scanning_delegated_bypass =
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
 
 module
@@ -431,7 +429,7 @@ module Code_scanning_default_setup_options_runner_type =
 module Code_scanning_default_setup_options =
   Schemas_code_security.Code_scanning_default_setup_options
 
-module Simple_repository = Schemas_ffecd695.Simple_repository
+module Simple_repository = Schemas_7841dec4.Simple_repository
 
 module Code_security_configuration_repositories_status =
   Schemas_code_security.Code_security_configuration_repositories_status
@@ -452,70 +450,69 @@ module Enterprise_copilot_code_review_policy =
   Schemas_copilot.Enterprise_copilot_code_review_policy
 
 module Dependabot_alert_with_repository_state =
-  Schemas_dependabot.Dependabot_alert_with_repository_state
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_state
 
-module Dependabot_alert_package = Schemas_dependabot.Dependabot_alert_package
+module Dependabot_alert_package = Schemas_cfc8bf20.Dependabot_alert_package
 
 module Dependabot_alert_with_repository_dependency_scope =
-  Schemas_dependabot.Dependabot_alert_with_repository_dependency_scope
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency_scope
 
 module Dependabot_alert_with_repository_dependency_relationship =
-  Schemas_dependabot.Dependabot_alert_with_repository_dependency_relationship
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency_relationship
 
 module Dependabot_alert_with_repository_dependency =
-  Schemas_dependabot.Dependabot_alert_with_repository_dependency
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency
 
 module Dependabot_alert_security_vulnerability_severity =
-  Schemas_dependabot.Dependabot_alert_security_vulnerability_severity
+  Schemas_cfc8bf20.Dependabot_alert_security_vulnerability_severity
 
 module Dependabot_alert_security_vulnerability_first_patched_version =
-  Schemas_dependabot
-  .Dependabot_alert_security_vulnerability_first_patched_version
+  Schemas_cfc8bf20.Dependabot_alert_security_vulnerability_first_patched_version
 
 module Dependabot_alert_security_vulnerability =
-  Schemas_dependabot.Dependabot_alert_security_vulnerability
+  Schemas_cfc8bf20.Dependabot_alert_security_vulnerability
 
 module Dependabot_alert_security_advisory_severity =
-  Schemas_dependabot.Dependabot_alert_security_advisory_severity
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory_severity
 
 module Dependabot_alert_security_advisory_classification =
-  Schemas_dependabot.Dependabot_alert_security_advisory_classification
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory_classification
 
 module Dependabot_alert_security_advisory_cwes_item =
-  Schemas_dependabot.Dependabot_alert_security_advisory_cwes_item
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory_cwes_item
 
 module Dependabot_alert_security_advisory_identifiers_item_type =
-  Schemas_dependabot.Dependabot_alert_security_advisory_identifiers_item_type
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory_identifiers_item_type
 
 module Dependabot_alert_security_advisory_identifiers_item =
-  Schemas_dependabot.Dependabot_alert_security_advisory_identifiers_item
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory_identifiers_item
 
 module Dependabot_alert_security_advisory_references_item =
-  Schemas_dependabot.Dependabot_alert_security_advisory_references_item
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory_references_item
 
 module Dependabot_alert_security_advisory =
-  Schemas_dependabot.Dependabot_alert_security_advisory
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory
 
 module Dependabot_alert_with_repository_dismissed_reason =
-  Schemas_dependabot.Dependabot_alert_with_repository_dismissed_reason
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_dismissed_reason
 
 module Dependabot_alert_dismissal_request_simple_status =
-  Schemas_dependabot.Dependabot_alert_dismissal_request_simple_status
+  Schemas_cfc8bf20.Dependabot_alert_dismissal_request_simple_status
 
 module Dependabot_alert_dismissal_request_simple_requester =
-  Schemas_dependabot.Dependabot_alert_dismissal_request_simple_requester
+  Schemas_cfc8bf20.Dependabot_alert_dismissal_request_simple_requester
 
 module Dependabot_alert_dismissal_request_simple =
-  Schemas_dependabot.Dependabot_alert_dismissal_request_simple
+  Schemas_cfc8bf20.Dependabot_alert_dismissal_request_simple
 
 module Dependabot_alert_with_repository_reachability_verdict =
-  Schemas_dependabot.Dependabot_alert_with_repository_reachability_verdict
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_reachability_verdict
 
 module Dependabot_alert_with_repository_reachability_reason =
-  Schemas_dependabot.Dependabot_alert_with_repository_reachability_reason
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_reachability_reason
 
 module Dependabot_alert_with_repository_reachability =
-  Schemas_dependabot.Dependabot_alert_with_repository_reachability
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_reachability
 
 module Dependabot_alert_with_repository =
   Schemas_dependabot.Dependabot_alert_with_repository
@@ -526,37 +523,37 @@ module Dependabot_repository_access_details_default_level =
 module Dependabot_repository_access_details =
   Schemas_dependabot.Dependabot_repository_access_details
 
-module Label = Schemas_ac847a00.Label
-module Milestone_state = Schemas_5e2b74ea.Milestone_state
-module Milestone = Schemas_5e2b74ea.Milestone
-module Issue_type_color = Schemas_f4e7d67a.Issue_type_color
-module Issue_type = Schemas_f4e7d67a.Issue_type
-module Author_association = Schemas_99df5659.Author_association
-module Reaction_rollup = Schemas_097579a1.Reaction_rollup
-module Sub_issues_summary = Schemas_2509a66a.Sub_issues_summary
-module Pinned_issue_comment = Schemas_2509a66a.Pinned_issue_comment
-module Issue_comment_minimized = Schemas_2509a66a.Issue_comment_minimized
-module Issue_comment = Schemas_2509a66a.Issue_comment
-module Issue_dependencies_summary = Schemas_2509a66a.Issue_dependencies_summary
+module Label = Schemas_fe1d2654.Label
+module Milestone_state = Schemas_f2679e2f.Milestone_state
+module Milestone = Schemas_f2679e2f.Milestone
+module Issue_type_color = Schemas_6ee156b4.Issue_type_color
+module Issue_type = Schemas_6ee156b4.Issue_type
+module Author_association = Schemas_bb59995c.Author_association
+module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
+module Sub_issues_summary = Schemas_602fe12b.Sub_issues_summary
+module Pinned_issue_comment = Schemas_602fe12b.Pinned_issue_comment
+module Issue_comment_minimized = Schemas_602fe12b.Issue_comment_minimized
+module Issue_comment = Schemas_602fe12b.Issue_comment
+module Issue_dependencies_summary = Schemas_602fe12b.Issue_dependencies_summary
 
 module Issue_field_value_data_type =
-  Schemas_2509a66a.Issue_field_value_data_type
+  Schemas_602fe12b.Issue_field_value_data_type
 
-module Issue_field_value_value = Schemas_2509a66a.Issue_field_value_value
+module Issue_field_value_value = Schemas_602fe12b.Issue_field_value_value
 
 module Issue_field_value_single_select_option =
-  Schemas_2509a66a.Issue_field_value_single_select_option
+  Schemas_602fe12b.Issue_field_value_single_select_option
 
 module Issue_field_value_multi_select_options_item =
-  Schemas_2509a66a.Issue_field_value_multi_select_options_item
+  Schemas_602fe12b.Issue_field_value_multi_select_options_item
 
-module Issue_field_value = Schemas_2509a66a.Issue_field_value
-module Issue_status = Schemas_2509a66a.Issue_status
-module Issue_state_reason = Schemas_2aaa9c09.Issue_state_reason
-module Issue_labels_item_with_id = Schemas_2aaa9c09.Issue_labels_item_with_id
-module Issue_labels_item = Schemas_2aaa9c09.Issue_labels_item
-module Issue_pull_request = Schemas_2aaa9c09.Issue_pull_request
-module Issue = Schemas_2aaa9c09.Issue
+module Issue_field_value = Schemas_602fe12b.Issue_field_value
+module Issue_status = Schemas_602fe12b.Issue_status
+module Issue_state_reason = Schemas_92fa0394.Issue_state_reason
+module Issue_labels_item_with_id = Schemas_92fa0394.Issue_labels_item_with_id
+module Issue_labels_item = Schemas_92fa0394.Issue_labels_item
+module Issue_pull_request = Schemas_92fa0394.Issue_pull_request
+module Issue = Schemas_92fa0394.Issue
 module Release_asset_state = Schemas_622496a3.Release_asset_state
 module Release_asset = Schemas_622496a3.Release_asset
 module Release = Schemas_repos.Release
@@ -566,26 +563,26 @@ module Create_event = Schemas_activity.Create_event
 module Delete_event = Schemas_activity.Delete_event
 
 module Discussion_answer_chosen_by_type =
-  Schemas_activity.Discussion_answer_chosen_by_type
+  Schemas_4ab6ada6.Discussion_answer_chosen_by_type
 
 module Discussion_answer_chosen_by =
-  Schemas_activity.Discussion_answer_chosen_by
+  Schemas_4ab6ada6.Discussion_answer_chosen_by
 
 module Discussion_author_association =
-  Schemas_activity.Discussion_author_association
+  Schemas_4ab6ada6.Discussion_author_association
 
-module Discussion_category = Schemas_activity.Discussion_category
-module Discussion_reactions = Schemas_activity.Discussion_reactions
-module Discussion_state = Schemas_activity.Discussion_state
-module Discussion_state_reason = Schemas_activity.Discussion_state_reason
-module Discussion_user = Schemas_activity.Discussion_user
-module Discussion = Schemas_activity.Discussion
+module Discussion_category = Schemas_4ab6ada6.Discussion_category
+module Discussion_reactions = Schemas_4ab6ada6.Discussion_reactions
+module Discussion_state = Schemas_4ab6ada6.Discussion_state
+module Discussion_state_reason = Schemas_4ab6ada6.Discussion_state_reason
+module Discussion_user = Schemas_4ab6ada6.Discussion_user
+module Discussion = Schemas_4ab6ada6.Discussion
 module Discussion_event = Schemas_activity.Discussion_event
 module Issues_event = Schemas_activity.Issues_event
 module Issue_comment_event = Schemas_activity.Issue_comment_event
 
 module Fork_event_forkee_pull_request_creation_policy =
-  Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy
+  Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
 
 module Fork_event_forkee = Schemas_activity.Fork_event_forkee
 module Fork_event = Schemas_activity.Fork_event
@@ -595,20 +592,20 @@ module Member_event = Schemas_activity.Member_event
 module Push_event = Schemas_activity.Push_event
 
 module Pull_request_minimal_head_repo =
-  Schemas_116d114a.Pull_request_minimal_head_repo
+  Schemas_2fbbbe91.Pull_request_minimal_head_repo
 
-module Pull_request_minimal_head = Schemas_116d114a.Pull_request_minimal_head
-module Pull_request_minimal = Schemas_450e71c1.Pull_request_minimal
+module Pull_request_minimal_head = Schemas_2fbbbe91.Pull_request_minimal_head
+module Pull_request_minimal = Schemas_a1779a0a.Pull_request_minimal
 module Pull_request_event = Schemas_activity.Pull_request_event
 
 module Pull_request_review_comment_event_comment_user =
   Schemas_activity.Pull_request_review_comment_event_comment_user
 
 module Pull_request_review_comment_event_comment_links_html =
-  Schemas_activity.Pull_request_review_comment_event_comment_links_html
+  Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html
 
 module Pull_request_review_comment_event_comment_links =
-  Schemas_activity.Pull_request_review_comment_event_comment_links
+  Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links
 
 module Pull_request_review_comment_event_comment_reactions =
   Schemas_activity.Pull_request_review_comment_event_comment_reactions
@@ -683,36 +680,36 @@ module Api_overview_domains = Schemas_meta.Api_overview_domains
 module Api_overview = Schemas_meta.Api_overview
 
 module Minimal_repository_permissions =
-  Schemas_4e0e3409.Minimal_repository_permissions
+  Schemas_bcba3c72.Minimal_repository_permissions
 
-module Minimal_repository_license = Schemas_4e0e3409.Minimal_repository_license
+module Minimal_repository_license = Schemas_bcba3c72.Minimal_repository_license
 
 module Security_and_analysis_advanced_security_status =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security_status
+  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
 
 module Security_and_analysis_advanced_security =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security
+  Schemas_4fdb5627.Security_and_analysis_advanced_security
 
 module Security_and_analysis_code_security =
-  Schemas_5c1ea8c8.Security_and_analysis_code_security
+  Schemas_4fdb5627.Security_and_analysis_code_security
 
 module Security_and_analysis_dependabot_security_updates_status =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates_status
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates_status
 
 module Security_and_analysis_dependabot_security_updates =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
 
 module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
 module Security_and_analysis_secret_scanning_delegated_bypass_options =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options
 
-module Security_and_analysis = Schemas_5c1ea8c8.Security_and_analysis
-module Minimal_repository = Schemas_4e0e3409.Minimal_repository
+module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
+module Minimal_repository = Schemas_bcba3c72.Minimal_repository
 module Thread_subject = Schemas_activity.Thread_subject
 module Thread = Schemas_activity.Thread
 module Thread_subscription = Schemas_activity.Thread_subscription
@@ -860,7 +857,7 @@ module Actions_set_default_workflow_permissions =
   Schemas_actions.Actions_set_default_workflow_permissions
 
 module Repository_rule_enforcement =
-  Schemas_15e226ac.Repository_rule_enforcement
+  Schemas_a74f0318.Repository_rule_enforcement
 
 module Actions_policy_workflow_path_condition_workflow_path =
   Schemas_actions.Actions_policy_workflow_path_condition_workflow_path
@@ -872,28 +869,28 @@ module Actions_policy_repo_conditions =
   Schemas_actions.Actions_policy_repo_conditions
 
 module Actions_policy_org_conditions_with_repository_name_repository_name =
-  Schemas_15e226ac
+  Schemas_a74f0318
   .Actions_policy_org_conditions_with_repository_name_repository_name
 
 module Actions_policy_org_conditions_with_repository_name =
   Schemas_actions.Actions_policy_org_conditions_with_repository_name
 
 module Actions_policy_org_conditions_with_repository_id_repository_id =
-  Schemas_15e226ac
+  Schemas_a74f0318
   .Actions_policy_org_conditions_with_repository_id_repository_id
 
 module Actions_policy_org_conditions_with_repository_id =
   Schemas_actions.Actions_policy_org_conditions_with_repository_id
 
 module Repository_ruleset_conditions_repository_property_spec_source =
-  Schemas_15e226ac.Repository_ruleset_conditions_repository_property_spec_source
+  Schemas_a74f0318.Repository_ruleset_conditions_repository_property_spec_source
 
 module Repository_ruleset_conditions_repository_property_spec =
-  Schemas_15e226ac.Repository_ruleset_conditions_repository_property_spec
+  Schemas_a74f0318.Repository_ruleset_conditions_repository_property_spec
 
 module
   Actions_policy_org_conditions_with_repository_property_repository_property =
-  Schemas_15e226ac
+  Schemas_a74f0318
   .Actions_policy_org_conditions_with_repository_property_repository_property
 
 module Actions_policy_org_conditions_with_repository_property =
@@ -998,11 +995,11 @@ module Artifact_deployment_record_runtime_risks_item =
 
 module Artifact_deployment_record = Schemas_orgs.Artifact_deployment_record
 module Campaign_state = Schemas_campaigns.Campaign_state
-module Team_simple_type = Schemas_35c28a24.Team_simple_type
-module Team_simple = Schemas_35c28a24.Team_simple
-module Team_permissions = Schemas_35c28a24.Team_permissions
-module Team_access_source = Schemas_35c28a24.Team_access_source
-module Team = Schemas_35c28a24.Team
+module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_simple = Schemas_29f80392.Team_simple
+module Team_permissions = Schemas_29f80392.Team_permissions
+module Team_access_source = Schemas_29f80392.Team_access_source
+module Team = Schemas_29f80392.Team
 
 module Campaign_summary_alert_stats =
   Schemas_campaigns.Campaign_summary_alert_stats
@@ -1041,7 +1038,7 @@ module Code_scanning_alert_state =
   Schemas_code_scanning.Code_scanning_alert_state
 
 module Code_scanning_alert_rule_summary_severity =
-  Schemas_code_scanning.Code_scanning_alert_rule_summary_severity
+  Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity
 
 module Code_scanning_alert_rule_summary_security_severity_level =
   Schemas_code_scanning.Code_scanning_alert_rule_summary_security_severity_level
@@ -1204,7 +1201,7 @@ module Interaction_limit_response =
 
 module Interaction_expiry = Schemas_interactions.Interaction_expiry
 module Interaction_limit = Schemas_interactions.Interaction_limit
-module Issue_field_data_type = Schemas_48cbc486.Issue_field_data_type
+module Issue_field_data_type = Schemas_fe68b4c4.Issue_field_data_type
 module Issue_field_visibility = Schemas_orgs.Issue_field_visibility
 
 module Issue_field_options_item_color =
@@ -1300,24 +1297,24 @@ module Org_private_registry_configuration_with_selected_repositories =
   Schemas_private_registries
   .Org_private_registry_configuration_with_selected_repositories
 
-module Projects_v2_state = Schemas_projects.Projects_v2_state
+module Projects_v2_state = Schemas_e77cc525.Projects_v2_state
 
 module Projects_v2_status_update_status =
-  Schemas_projects.Projects_v2_status_update_status
+  Schemas_e77cc525.Projects_v2_status_update_status
 
-module Projects_v2_status_update = Schemas_projects.Projects_v2_status_update
-module Projects_v2 = Schemas_projects.Projects_v2
+module Projects_v2_status_update = Schemas_e77cc525.Projects_v2_status_update
+module Projects_v2 = Schemas_e77cc525.Projects_v2
 
 module Pull_request_simple_labels_item =
   Schemas_bc93caff.Pull_request_simple_labels_item
 
 module Pull_request_simple_head = Schemas_bc93caff.Pull_request_simple_head
-module Link = Schemas_bc93caff.Link
-module Pull_request_simple_links = Schemas_bc93caff.Pull_request_simple_links
-module Auto_merge_merge_method = Schemas_bc93caff.Auto_merge_merge_method
-module Auto_merge = Schemas_bc93caff.Auto_merge
-module Pull_request_stack_base = Schemas_bc93caff.Pull_request_stack_base
-module Pull_request_stack = Schemas_bc93caff.Pull_request_stack
+module Link = Schemas_c6322d4f.Link
+module Pull_request_simple_links = Schemas_c6322d4f.Pull_request_simple_links
+module Auto_merge_merge_method = Schemas_c6322d4f.Auto_merge_merge_method
+module Auto_merge = Schemas_c6322d4f.Auto_merge
+module Pull_request_stack_base = Schemas_c6322d4f.Pull_request_stack_base
+module Pull_request_stack = Schemas_c6322d4f.Pull_request_stack
 module Pull_request_simple = Schemas_bc93caff.Pull_request_simple
 module Projects_v2_draft_issue = Schemas_projects.Projects_v2_draft_issue
 
@@ -1325,7 +1322,7 @@ module Projects_v2_item_simple_content =
   Schemas_projects.Projects_v2_item_simple_content
 
 module Projects_v2_item_content_type =
-  Schemas_projects.Projects_v2_item_content_type
+  Schemas_e77cc525.Projects_v2_item_content_type
 
 module Projects_v2_item_simple = Schemas_projects.Projects_v2_item_simple
 
@@ -1370,7 +1367,7 @@ module Projects_v2_item_with_content =
 module Projects_v2_view_layout = Schemas_projects.Projects_v2_view_layout
 
 module Projects_v2_view_sort_by_item_item =
-  Schemas_projects.Projects_v2_view_sort_by_item_item
+  Schemas_e77cc525.Projects_v2_view_sort_by_item_item
 
 module Projects_v2_view = Schemas_projects.Projects_v2_view
 
@@ -1383,23 +1380,25 @@ module Organization_external_property_installation =
 module External_property = Schemas_orgs.External_property
 
 module Custom_property_value_value =
-  Schemas_aea00a75.Custom_property_value_value
+  Schemas_d9b2954a.Custom_property_value_value
 
-module Custom_property_value = Schemas_aea00a75.Custom_property_value
+module Custom_property_value = Schemas_d9b2954a.Custom_property_value
 
 module Repository_external_property_payload =
   Schemas_orgs.Repository_external_property_payload
 
-module Custom_property_source_type = Schemas_orgs.Custom_property_source_type
-module Custom_property_value_type = Schemas_orgs.Custom_property_value_type
+module Custom_property_source_type =
+  Schemas_7330a49a.Custom_property_source_type
+
+module Custom_property_value_type = Schemas_7330a49a.Custom_property_value_type
 
 module Custom_property_default_value =
-  Schemas_orgs.Custom_property_default_value
+  Schemas_7330a49a.Custom_property_default_value
 
 module Custom_property_values_editable_by =
-  Schemas_orgs.Custom_property_values_editable_by
+  Schemas_7330a49a.Custom_property_values_editable_by
 
-module Custom_property = Schemas_orgs.Custom_property
+module Custom_property = Schemas_7330a49a.Custom_property
 
 module Custom_property_batch_item_payload_default_value =
   Schemas_orgs.Custom_property_batch_item_payload_default_value
@@ -1413,213 +1412,217 @@ module Org_repo_custom_property_values =
   Schemas_orgs.Org_repo_custom_property_values
 
 module Full_repository_permissions =
-  Schemas_b066a43a.Full_repository_permissions
+  Schemas_716ddcf9.Full_repository_permissions
 
 module Full_repository_squash_merge_commit_title =
-  Schemas_345763e4.Full_repository_squash_merge_commit_title
+  Schemas_e5b0c282.Full_repository_squash_merge_commit_title
 
 module Full_repository_squash_merge_commit_message =
-  Schemas_345763e4.Full_repository_squash_merge_commit_message
+  Schemas_e5b0c282.Full_repository_squash_merge_commit_message
 
 module Full_repository_merge_commit_title =
-  Schemas_345763e4.Full_repository_merge_commit_title
+  Schemas_e5b0c282.Full_repository_merge_commit_title
 
 module Full_repository_merge_commit_message =
-  Schemas_345763e4.Full_repository_merge_commit_message
+  Schemas_e5b0c282.Full_repository_merge_commit_message
 
-module Code_of_conduct_simple = Schemas_345763e4.Code_of_conduct_simple
-module Full_repository = Schemas_345763e4.Full_repository
+module Code_of_conduct_simple = Schemas_e5b0c282.Code_of_conduct_simple
+module Full_repository = Schemas_e5b0c282.Full_repository
 
 module Repository_ruleset_bypass_actor_actor_type =
-  Schemas_repos.Repository_ruleset_bypass_actor_actor_type
+  Schemas_d9f6d092.Repository_ruleset_bypass_actor_actor_type
 
 module Repository_ruleset_bypass_actor_bypass_mode =
-  Schemas_repos.Repository_ruleset_bypass_actor_bypass_mode
+  Schemas_d9f6d092.Repository_ruleset_bypass_actor_bypass_mode
 
 module Repository_ruleset_bypass_actor =
-  Schemas_repos.Repository_ruleset_bypass_actor
+  Schemas_d9f6d092.Repository_ruleset_bypass_actor
 
 module Repository_ruleset_conditions_ref_name =
-  Schemas_repos.Repository_ruleset_conditions_ref_name
+  Schemas_d9f6d092.Repository_ruleset_conditions_ref_name
 
 module Repository_ruleset_conditions =
-  Schemas_repos.Repository_ruleset_conditions
+  Schemas_d9f6d092.Repository_ruleset_conditions
 
 module Org_ruleset_conditions_repository_name_and_ref_name =
-  Schemas_repos.Org_ruleset_conditions_repository_name_and_ref_name
+  Schemas_d9f6d092.Org_ruleset_conditions_repository_name_and_ref_name
 
 module Org_ruleset_conditions_repository_id_and_ref_name =
-  Schemas_repos.Org_ruleset_conditions_repository_id_and_ref_name
+  Schemas_d9f6d092.Org_ruleset_conditions_repository_id_and_ref_name
 
 module Org_ruleset_conditions_repository_property_and_ref_name =
-  Schemas_repos.Org_ruleset_conditions_repository_property_and_ref_name
+  Schemas_d9f6d092.Org_ruleset_conditions_repository_property_and_ref_name
 
 module Org_ruleset_conditions = Schemas_repos.Org_ruleset_conditions
 
 module Repository_rule_update_parameters =
-  Schemas_repos.Repository_rule_update_parameters
+  Schemas_d9f6d092.Repository_rule_update_parameters
 
-module Repository_rule_update = Schemas_repos.Repository_rule_update
+module Repository_rule_update = Schemas_d9f6d092.Repository_rule_update
 
 module Repository_rule_merge_queue_parameters_grouping_strategy =
-  Schemas_repos.Repository_rule_merge_queue_parameters_grouping_strategy
+  Schemas_d9f6d092.Repository_rule_merge_queue_parameters_grouping_strategy
 
 module Repository_rule_merge_queue_parameters_merge_method =
-  Schemas_repos.Repository_rule_merge_queue_parameters_merge_method
+  Schemas_d9f6d092.Repository_rule_merge_queue_parameters_merge_method
 
 module Repository_rule_merge_queue_parameters =
-  Schemas_repos.Repository_rule_merge_queue_parameters
+  Schemas_d9f6d092.Repository_rule_merge_queue_parameters
 
-module Repository_rule_merge_queue = Schemas_repos.Repository_rule_merge_queue
+module Repository_rule_merge_queue =
+  Schemas_d9f6d092.Repository_rule_merge_queue
 
 module Repository_rule_required_deployments_parameters =
-  Schemas_repos.Repository_rule_required_deployments_parameters
+  Schemas_d9f6d092.Repository_rule_required_deployments_parameters
 
 module Repository_rule_required_deployments =
-  Schemas_repos.Repository_rule_required_deployments
+  Schemas_d9f6d092.Repository_rule_required_deployments
 
 module Repository_rule_pull_request_parameters_allowed_merge_methods_item =
-  Schemas_repos
+  Schemas_d9f6d092
   .Repository_rule_pull_request_parameters_allowed_merge_methods_item
 
 module Repository_rule_params_actor_type =
-  Schemas_repos.Repository_rule_params_actor_type
+  Schemas_d9f6d092.Repository_rule_params_actor_type
 
-module Repository_rule_params_actor = Schemas_repos.Repository_rule_params_actor
+module Repository_rule_params_actor =
+  Schemas_d9f6d092.Repository_rule_params_actor
 
 module Repository_rule_params_dismissal_restriction =
-  Schemas_repos.Repository_rule_params_dismissal_restriction
+  Schemas_d9f6d092.Repository_rule_params_dismissal_restriction
 
 module Repository_rule_params_reviewer =
-  Schemas_repos.Repository_rule_params_reviewer
+  Schemas_d9f6d092.Repository_rule_params_reviewer
 
 module Repository_rule_params_required_reviewer_configuration =
-  Schemas_repos.Repository_rule_params_required_reviewer_configuration
+  Schemas_d9f6d092.Repository_rule_params_required_reviewer_configuration
 
 module Repository_rule_pull_request_parameters =
-  Schemas_repos.Repository_rule_pull_request_parameters
+  Schemas_d9f6d092.Repository_rule_pull_request_parameters
 
-module Repository_rule_pull_request = Schemas_repos.Repository_rule_pull_request
+module Repository_rule_pull_request =
+  Schemas_d9f6d092.Repository_rule_pull_request
 
 module Repository_rule_params_status_check_configuration =
-  Schemas_repos.Repository_rule_params_status_check_configuration
+  Schemas_d9f6d092.Repository_rule_params_status_check_configuration
 
 module Repository_rule_required_status_checks_parameters =
-  Schemas_repos.Repository_rule_required_status_checks_parameters
+  Schemas_d9f6d092.Repository_rule_required_status_checks_parameters
 
 module Repository_rule_required_status_checks =
-  Schemas_repos.Repository_rule_required_status_checks
+  Schemas_d9f6d092.Repository_rule_required_status_checks
 
 module Repository_rule_commit_message_pattern_parameters_operator =
-  Schemas_repos.Repository_rule_commit_message_pattern_parameters_operator
+  Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters_operator
 
 module Repository_rule_commit_message_pattern_parameters =
-  Schemas_repos.Repository_rule_commit_message_pattern_parameters
+  Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters
 
 module Repository_rule_commit_message_pattern =
-  Schemas_repos.Repository_rule_commit_message_pattern
+  Schemas_d9f6d092.Repository_rule_commit_message_pattern
 
 module Repository_rule_commit_author_email_pattern =
-  Schemas_repos.Repository_rule_commit_author_email_pattern
+  Schemas_d9f6d092.Repository_rule_commit_author_email_pattern
 
 module Repository_rule_committer_email_pattern =
-  Schemas_repos.Repository_rule_committer_email_pattern
+  Schemas_d9f6d092.Repository_rule_committer_email_pattern
 
 module Repository_rule_branch_name_pattern =
-  Schemas_repos.Repository_rule_branch_name_pattern
+  Schemas_d9f6d092.Repository_rule_branch_name_pattern
 
 module Repository_rule_tag_name_pattern =
-  Schemas_repos.Repository_rule_tag_name_pattern
+  Schemas_d9f6d092.Repository_rule_tag_name_pattern
 
 module Repository_rule_params_workflow_file_reference =
-  Schemas_repos.Repository_rule_params_workflow_file_reference
+  Schemas_d9f6d092.Repository_rule_params_workflow_file_reference
 
 module Repository_rule_workflows_parameters =
-  Schemas_repos.Repository_rule_workflows_parameters
+  Schemas_d9f6d092.Repository_rule_workflows_parameters
 
-module Repository_rule_workflows = Schemas_repos.Repository_rule_workflows
+module Repository_rule_workflows = Schemas_d9f6d092.Repository_rule_workflows
 
 module Repository_rule_params_code_scanning_tool_alerts_threshold =
-  Schemas_repos.Repository_rule_params_code_scanning_tool_alerts_threshold
+  Schemas_d9f6d092.Repository_rule_params_code_scanning_tool_alerts_threshold
 
 module Repository_rule_params_code_scanning_tool_security_alerts_threshold =
-  Schemas_repos
+  Schemas_d9f6d092
   .Repository_rule_params_code_scanning_tool_security_alerts_threshold
 
 module Repository_rule_params_code_scanning_tool =
-  Schemas_repos.Repository_rule_params_code_scanning_tool
+  Schemas_d9f6d092.Repository_rule_params_code_scanning_tool
 
 module Repository_rule_code_scanning_parameters =
-  Schemas_repos.Repository_rule_code_scanning_parameters
+  Schemas_d9f6d092.Repository_rule_code_scanning_parameters
 
 module Repository_rule_code_scanning =
-  Schemas_repos.Repository_rule_code_scanning
+  Schemas_d9f6d092.Repository_rule_code_scanning
 
 module Repository_rule_code_quality_parameters_severity =
-  Schemas_repos.Repository_rule_code_quality_parameters_severity
+  Schemas_d9f6d092.Repository_rule_code_quality_parameters_severity
 
 module Repository_rule_code_quality_parameters =
-  Schemas_repos.Repository_rule_code_quality_parameters
+  Schemas_d9f6d092.Repository_rule_code_quality_parameters
 
-module Repository_rule_code_quality = Schemas_repos.Repository_rule_code_quality
+module Repository_rule_code_quality =
+  Schemas_d9f6d092.Repository_rule_code_quality
 
 module Repository_rule_code_coverage_parameters =
-  Schemas_repos.Repository_rule_code_coverage_parameters
+  Schemas_d9f6d092.Repository_rule_code_coverage_parameters
 
 module Repository_rule_code_coverage =
-  Schemas_repos.Repository_rule_code_coverage
+  Schemas_d9f6d092.Repository_rule_code_coverage
 
 module Repository_rule_copilot_code_review_parameters =
-  Schemas_repos.Repository_rule_copilot_code_review_parameters
+  Schemas_d9f6d092.Repository_rule_copilot_code_review_parameters
 
 module Repository_rule_copilot_code_review =
-  Schemas_repos.Repository_rule_copilot_code_review
+  Schemas_d9f6d092.Repository_rule_copilot_code_review
 
 module Repository_rule_file_path_restriction_parameters =
-  Schemas_repos.Repository_rule_file_path_restriction_parameters
+  Schemas_d9f6d092.Repository_rule_file_path_restriction_parameters
 
 module Repository_rule_file_path_restriction =
-  Schemas_repos.Repository_rule_file_path_restriction
+  Schemas_d9f6d092.Repository_rule_file_path_restriction
 
 module Repository_rule_max_file_path_length_parameters =
-  Schemas_repos.Repository_rule_max_file_path_length_parameters
+  Schemas_d9f6d092.Repository_rule_max_file_path_length_parameters
 
 module Repository_rule_max_file_path_length =
-  Schemas_repos.Repository_rule_max_file_path_length
+  Schemas_d9f6d092.Repository_rule_max_file_path_length
 
 module Repository_rule_file_extension_restriction_parameters =
-  Schemas_repos.Repository_rule_file_extension_restriction_parameters
+  Schemas_d9f6d092.Repository_rule_file_extension_restriction_parameters
 
 module Repository_rule_file_extension_restriction =
-  Schemas_repos.Repository_rule_file_extension_restriction
+  Schemas_d9f6d092.Repository_rule_file_extension_restriction
 
 module Repository_rule_max_file_size_parameters =
-  Schemas_repos.Repository_rule_max_file_size_parameters
+  Schemas_d9f6d092.Repository_rule_max_file_size_parameters
 
 module Repository_rule_max_file_size =
-  Schemas_repos.Repository_rule_max_file_size
+  Schemas_d9f6d092.Repository_rule_max_file_size
 
-module Repository_rule = Schemas_repos.Repository_rule
-module Repository_ruleset_target = Schemas_repos.Repository_ruleset_target
+module Repository_rule = Schemas_d9f6d092.Repository_rule
+module Repository_ruleset_target = Schemas_d9f6d092.Repository_ruleset_target
 
 module Repository_ruleset_source_type =
-  Schemas_repos.Repository_ruleset_source_type
+  Schemas_d9f6d092.Repository_ruleset_source_type
 
 module Repository_ruleset_current_user_can_bypass =
-  Schemas_repos.Repository_ruleset_current_user_can_bypass
+  Schemas_d9f6d092.Repository_ruleset_current_user_can_bypass
 
 module Repository_ruleset_links_self =
-  Schemas_repos.Repository_ruleset_links_self
+  Schemas_d9f6d092.Repository_ruleset_links_self
 
 module Repository_ruleset_links_html =
-  Schemas_repos.Repository_ruleset_links_html
+  Schemas_d9f6d092.Repository_ruleset_links_html
 
-module Repository_ruleset_links = Schemas_repos.Repository_ruleset_links
+module Repository_ruleset_links = Schemas_d9f6d092.Repository_ruleset_links
 
 module Repository_ruleset_conditions_2 =
-  Schemas_repos.Repository_ruleset_conditions_2
+  Schemas_d9f6d092.Repository_ruleset_conditions_2
 
-module Repository_ruleset = Schemas_repos.Repository_ruleset
+module Repository_ruleset = Schemas_d9f6d092.Repository_ruleset
 module Org_rules = Schemas_repos.Org_rules
 module Rule_suite_result = Schemas_repos.Rule_suite_result
 module Rule_suite_evaluation_result = Schemas_repos.Rule_suite_evaluation_result
@@ -1680,49 +1683,49 @@ module Secret_scanning_alert_resolution =
   Schemas_secret_scanning.Secret_scanning_alert_resolution
 
 module Organization_secret_scanning_alert_validity =
-  Schemas_secret_scanning.Organization_secret_scanning_alert_validity
+  Schemas_96276ea3.Organization_secret_scanning_alert_validity
 
 module Secret_scanning_location_commit =
-  Schemas_secret_scanning.Secret_scanning_location_commit
+  Schemas_96276ea3.Secret_scanning_location_commit
 
 module Secret_scanning_location_wiki_commit =
-  Schemas_secret_scanning.Secret_scanning_location_wiki_commit
+  Schemas_96276ea3.Secret_scanning_location_wiki_commit
 
 module Secret_scanning_location_issue_title =
-  Schemas_secret_scanning.Secret_scanning_location_issue_title
+  Schemas_96276ea3.Secret_scanning_location_issue_title
 
 module Secret_scanning_location_issue_body =
-  Schemas_secret_scanning.Secret_scanning_location_issue_body
+  Schemas_96276ea3.Secret_scanning_location_issue_body
 
 module Secret_scanning_location_issue_comment =
-  Schemas_secret_scanning.Secret_scanning_location_issue_comment
+  Schemas_96276ea3.Secret_scanning_location_issue_comment
 
 module Secret_scanning_location_discussion_title =
-  Schemas_secret_scanning.Secret_scanning_location_discussion_title
+  Schemas_96276ea3.Secret_scanning_location_discussion_title
 
 module Secret_scanning_location_discussion_body =
-  Schemas_secret_scanning.Secret_scanning_location_discussion_body
+  Schemas_96276ea3.Secret_scanning_location_discussion_body
 
 module Secret_scanning_location_discussion_comment =
-  Schemas_secret_scanning.Secret_scanning_location_discussion_comment
+  Schemas_96276ea3.Secret_scanning_location_discussion_comment
 
 module Secret_scanning_location_pull_request_title =
-  Schemas_secret_scanning.Secret_scanning_location_pull_request_title
+  Schemas_96276ea3.Secret_scanning_location_pull_request_title
 
 module Secret_scanning_location_pull_request_body =
-  Schemas_secret_scanning.Secret_scanning_location_pull_request_body
+  Schemas_96276ea3.Secret_scanning_location_pull_request_body
 
 module Secret_scanning_location_pull_request_comment =
-  Schemas_secret_scanning.Secret_scanning_location_pull_request_comment
+  Schemas_96276ea3.Secret_scanning_location_pull_request_comment
 
 module Secret_scanning_location_pull_request_review =
-  Schemas_secret_scanning.Secret_scanning_location_pull_request_review
+  Schemas_96276ea3.Secret_scanning_location_pull_request_review
 
 module Secret_scanning_location_pull_request_review_comment =
-  Schemas_secret_scanning.Secret_scanning_location_pull_request_review_comment
+  Schemas_96276ea3.Secret_scanning_location_pull_request_review_comment
 
 module Secret_scanning_location_actions_log =
-  Schemas_secret_scanning.Secret_scanning_location_actions_log
+  Schemas_96276ea3.Secret_scanning_location_actions_log
 
 module Secret_scanning_first_detected_location =
   Schemas_secret_scanning.Secret_scanning_first_detected_location
@@ -1764,27 +1767,24 @@ module Secret_scanning_pattern_configuration =
   Schemas_secret_scanning.Secret_scanning_pattern_configuration
 
 module Repository_advisory_severity =
-  Schemas_security_advisories.Repository_advisory_severity
+  Schemas_c4c6d51d.Repository_advisory_severity
 
-module Repository_advisory_state =
-  Schemas_security_advisories.Repository_advisory_state
+module Repository_advisory_state = Schemas_c4c6d51d.Repository_advisory_state
 
 module Repository_advisory_submission =
-  Schemas_security_advisories.Repository_advisory_submission
+  Schemas_c4c6d51d.Repository_advisory_submission
 
 module Repository_advisory_vulnerability =
-  Schemas_security_advisories.Repository_advisory_vulnerability
+  Schemas_c4c6d51d.Repository_advisory_vulnerability
 
 module Repository_advisory_credits_item =
-  Schemas_security_advisories.Repository_advisory_credits_item
+  Schemas_c4c6d51d.Repository_advisory_credits_item
 
 module Repository_advisory_credit_state =
-  Schemas_security_advisories.Repository_advisory_credit_state
+  Schemas_c4c6d51d.Repository_advisory_credit_state
 
-module Repository_advisory_credit =
-  Schemas_security_advisories.Repository_advisory_credit
-
-module Repository_advisory = Schemas_security_advisories.Repository_advisory
+module Repository_advisory_credit = Schemas_c4c6d51d.Repository_advisory_credit
+module Repository_advisory = Schemas_c4c6d51d.Repository_advisory
 
 module Immutable_releases_organization_settings_enforced_repositories =
   Schemas_orgs.Immutable_releases_organization_settings_enforced_repositories
@@ -1856,9 +1856,9 @@ module Actions_workflow_access_to_repository =
   Schemas_actions.Actions_workflow_access_to_repository
 
 module Referenced_workflow = Schemas_actions.Referenced_workflow
-module Simple_commit_author = Schemas_9c5b6a99.Simple_commit_author
-module Simple_commit_committer = Schemas_9c5b6a99.Simple_commit_committer
-module Simple_commit = Schemas_9c5b6a99.Simple_commit
+module Simple_commit_author = Schemas_0cc17e76.Simple_commit_author
+module Simple_commit_committer = Schemas_0cc17e76.Simple_commit_committer
+module Simple_commit = Schemas_0cc17e76.Simple_commit
 module Workflow_run = Schemas_actions.Workflow_run
 
 module Environment_approvals_environments_item =
@@ -1888,8 +1888,8 @@ module Pending_deployment_reviewers_item =
   Schemas_15e226ac.Pending_deployment_reviewers_item
 
 module Pending_deployment = Schemas_actions.Pending_deployment
-module Deployment_payload = Schemas_15e226ac.Deployment_payload
-module Deployment = Schemas_15e226ac.Deployment
+module Deployment_payload = Schemas_a74f0318.Deployment_payload
+module Deployment = Schemas_a74f0318.Deployment
 
 module Workflow_run_usage_billable_ubuntu_job_runs_item =
   Schemas_actions.Workflow_run_usage_billable_ubuntu_job_runs_item
@@ -1943,26 +1943,26 @@ module Branch_restriction_policy_apps_item =
 module Branch_restriction_policy = Schemas_repos.Branch_restriction_policy
 
 module Protected_branch_required_status_check_checks_item =
-  Schemas_repos_2.Protected_branch_required_status_check_checks_item
+  Schemas_repos.Protected_branch_required_status_check_checks_item
 
 module Protected_branch_required_status_check =
-  Schemas_repos_2.Protected_branch_required_status_check
+  Schemas_repos.Protected_branch_required_status_check
 
 module Branch_protection_required_linear_history =
-  Schemas_repos_2.Branch_protection_required_linear_history
+  Schemas_repos.Branch_protection_required_linear_history
 
 module Branch_protection_required_signatures =
-  Schemas_repos_2.Branch_protection_required_signatures
+  Schemas_repos.Branch_protection_required_signatures
 
 module Branch_protection_lock_branch =
-  Schemas_repos_2.Branch_protection_lock_branch
+  Schemas_repos.Branch_protection_lock_branch
 
 module Branch_protection_allow_fork_syncing =
-  Schemas_repos_2.Branch_protection_allow_fork_syncing
+  Schemas_repos.Branch_protection_allow_fork_syncing
 
-module Branch_protection = Schemas_repos_2.Branch_protection
-module Short_branch_commit = Schemas_ee80df32.Short_branch_commit
-module Short_branch = Schemas_repos_2.Short_branch
+module Branch_protection = Schemas_repos.Branch_protection
+module Short_branch_commit = Schemas_f51078a5.Short_branch_commit
+module Short_branch = Schemas_repos.Short_branch
 module Diff_entry_status = Schemas_b65dced7.Diff_entry_status
 module Diff_entry = Schemas_b65dced7.Diff_entry
 module Git_user = Schemas_945e40c2.Git_user
@@ -1973,50 +1973,46 @@ module Commit_author = Schemas_b65dced7.Commit_author
 module Commit_parents_item = Schemas_b65dced7.Commit_parents_item
 module Commit_stats = Schemas_b65dced7.Commit_stats
 module Commit = Schemas_b65dced7.Commit
-
-module Branch_with_protection_links =
-  Schemas_repos_2.Branch_with_protection_links
-
-module Branch_with_protection = Schemas_repos_2.Branch_with_protection
+module Branch_with_protection_links = Schemas_repos.Branch_with_protection_links
+module Branch_with_protection = Schemas_repos.Branch_with_protection
 
 module Status_check_policy_checks_item =
-  Schemas_repos_2.Status_check_policy_checks_item
+  Schemas_repos.Status_check_policy_checks_item
 
-module Status_check_policy = Schemas_repos_2.Status_check_policy
+module Status_check_policy = Schemas_repos.Status_check_policy
 
 module Protected_branch_required_pull_request_reviews_dismissal_restrictions =
-  Schemas_repos_2
+  Schemas_repos
   .Protected_branch_required_pull_request_reviews_dismissal_restrictions
 
 module
   Protected_branch_required_pull_request_reviews_bypass_pull_request_allowances =
-  Schemas_repos_2
+  Schemas_repos
   .Protected_branch_required_pull_request_reviews_bypass_pull_request_allowances
 
 module Protected_branch_required_pull_request_reviews =
-  Schemas_repos_2.Protected_branch_required_pull_request_reviews
+  Schemas_repos.Protected_branch_required_pull_request_reviews
 
 module Protected_branch_enforce_admins =
-  Schemas_repos_2.Protected_branch_enforce_admins
+  Schemas_repos.Protected_branch_enforce_admins
 
 module Protected_branch_required_linear_history =
-  Schemas_repos_2.Protected_branch_required_linear_history
+  Schemas_repos.Protected_branch_required_linear_history
 
 module Protected_branch_required_conversation_resolution =
-  Schemas_repos_2.Protected_branch_required_conversation_resolution
+  Schemas_repos.Protected_branch_required_conversation_resolution
 
-module Protected_branch_lock_branch =
-  Schemas_repos_2.Protected_branch_lock_branch
+module Protected_branch_lock_branch = Schemas_repos.Protected_branch_lock_branch
 
 module Protected_branch_allow_fork_syncing =
-  Schemas_repos_2.Protected_branch_allow_fork_syncing
+  Schemas_repos.Protected_branch_allow_fork_syncing
 
-module Protected_branch = Schemas_repos_2.Protected_branch
+module Protected_branch = Schemas_repos.Protected_branch
 module Check_run_status = Schemas_checks.Check_run_status
 module Check_run_conclusion = Schemas_checks.Check_run_conclusion
 module Check_run_output = Schemas_checks.Check_run_output
 module Check_run_check_suite = Schemas_checks.Check_run_check_suite
-module Deployment_simple = Schemas_checks.Deployment_simple
+module Deployment_simple = Schemas_759bab63.Deployment_simple
 module Check_run = Schemas_checks.Check_run
 module Check_annotation = Schemas_checks.Check_annotation
 module Check_suite_status = Schemas_checks.Check_suite_status
@@ -2131,7 +2127,7 @@ module Code_scanning_alert_instance_state =
   Schemas_code_scanning.Code_scanning_alert_instance_state
 
 module Code_scanning_alert_instance_list_message =
-  Schemas_code_scanning.Code_scanning_alert_instance_list_message
+  Schemas_c773c5f9.Code_scanning_alert_instance_list_message
 
 module Code_scanning_alert_instance_list =
   Schemas_code_scanning.Code_scanning_alert_instance_list
@@ -2215,56 +2211,56 @@ module Code_security_configuration_for_repository =
   Schemas_code_security.Code_security_configuration_for_repository
 
 module Codeowners_errors_errors_item =
-  Schemas_repos_2.Codeowners_errors_errors_item
+  Schemas_repos.Codeowners_errors_errors_item
 
-module Codeowners_errors = Schemas_repos_2.Codeowners_errors
+module Codeowners_errors = Schemas_repos.Codeowners_errors
 
 module Codespaces_permissions_check_for_devcontainer =
   Schemas_codespaces.Codespaces_permissions_check_for_devcontainer
 
 module Repo_codespaces_secret = Schemas_codespaces.Repo_codespaces_secret
-module Collaborator_permissions = Schemas_repos_2.Collaborator_permissions
-module Collaborator = Schemas_repos_2.Collaborator
+module Collaborator_permissions = Schemas_repos.Collaborator_permissions
+module Collaborator = Schemas_repos.Collaborator
 
 module Repository_invitation_permissions =
-  Schemas_repos_2.Repository_invitation_permissions
+  Schemas_repos.Repository_invitation_permissions
 
-module Repository_invitation = Schemas_repos_2.Repository_invitation
+module Repository_invitation = Schemas_repos.Repository_invitation
 
 module Repository_collaborator_permission =
-  Schemas_repos_2.Repository_collaborator_permission
+  Schemas_repos.Repository_collaborator_permission
 
 module Commit_comment = Schemas_cd200268.Commit_comment
 module Reaction_content = Schemas_reactions.Reaction_content
 module Reaction = Schemas_reactions.Reaction
-module Branch_short_commit = Schemas_repos_2.Branch_short_commit
-module Branch_short = Schemas_repos_2.Branch_short
-module Simple_commit_status = Schemas_repos_2.Simple_commit_status
-module Combined_commit_status = Schemas_repos_2.Combined_commit_status
-module Status = Schemas_repos_2.Status
-module Community_health_file = Schemas_repos_2.Community_health_file
-module Community_profile_files = Schemas_repos_2.Community_profile_files
-module Community_profile = Schemas_repos_2.Community_profile
-module Commit_comparison_status = Schemas_repos_2.Commit_comparison_status
-module Commit_comparison = Schemas_repos_2.Commit_comparison
+module Branch_short_commit = Schemas_repos.Branch_short_commit
+module Branch_short = Schemas_repos.Branch_short
+module Simple_commit_status = Schemas_repos.Simple_commit_status
+module Combined_commit_status = Schemas_repos.Combined_commit_status
+module Status = Schemas_repos.Status
+module Community_health_file = Schemas_repos.Community_health_file
+module Community_profile_files = Schemas_repos.Community_profile_files
+module Community_profile = Schemas_repos.Community_profile
+module Commit_comparison_status = Schemas_repos.Commit_comparison_status
+module Commit_comparison = Schemas_repos.Commit_comparison
 module Content_file_links = Schemas_84ed8e39.Content_file_links
-module Content_file = Schemas_repos_2.Content_file
-module Content_symlink = Schemas_repos_2.Content_symlink
-module Content_submodule = Schemas_repos_2.Content_submodule
-module File_commit_content_links = Schemas_repos_2.File_commit_content_links
-module File_commit_content = Schemas_repos_2.File_commit_content
-module File_commit_commit_author = Schemas_repos_2.File_commit_commit_author
-module File_commit_commit_tree = Schemas_repos_2.File_commit_commit_tree
+module Content_file = Schemas_repos.Content_file
+module Content_symlink = Schemas_repos.Content_symlink
+module Content_submodule = Schemas_repos.Content_submodule
+module File_commit_content_links = Schemas_repos.File_commit_content_links
+module File_commit_content = Schemas_repos.File_commit_content
+module File_commit_commit_author = Schemas_repos.File_commit_commit_author
+module File_commit_commit_tree = Schemas_repos.File_commit_commit_tree
 
 module File_commit_commit_parents_item =
   Schemas_ee80df32.File_commit_commit_parents_item
 
 module File_commit_commit_verification =
-  Schemas_repos_2.File_commit_commit_verification
+  Schemas_repos.File_commit_commit_verification
 
-module File_commit_commit = Schemas_repos_2.File_commit_commit
-module File_commit = Schemas_repos_2.File_commit
-module Contributor = Schemas_repos_2.Contributor
+module File_commit_commit = Schemas_repos.File_commit_commit
+module File_commit = Schemas_repos.File_commit
+module Contributor = Schemas_repos.Contributor
 
 module Repository_copilot_code_review_settings_review_effort =
   Schemas_copilot.Repository_copilot_code_review_settings_review_effort
@@ -2275,7 +2271,7 @@ module Repository_copilot_code_review_settings_severity_filter =
 module Repository_copilot_code_review_settings =
   Schemas_copilot.Repository_copilot_code_review_settings
 
-module Dependabot_alert = Schemas_dependabot.Dependabot_alert
+module Dependabot_alert = Schemas_cfc8bf20.Dependabot_alert
 
 module Dependabot_runner_settings_runner_type =
   Schemas_dependabot.Dependabot_runner_settings_runner_type
@@ -2322,42 +2318,42 @@ module Dependency_scope = Schemas_dependency_graph.Dependency_scope
 module Dependency = Schemas_dependency_graph.Dependency
 module Manifest = Schemas_dependency_graph.Manifest
 module Snapshot = Schemas_dependency_graph.Snapshot
-module Deployment_status_state = Schemas_repos_2.Deployment_status_state
-module Deployment_status = Schemas_repos_2.Deployment_status
+module Deployment_status_state = Schemas_repos.Deployment_status_state
+module Deployment_status = Schemas_repos.Deployment_status
 
 module Deployment_branch_policy_settings =
-  Schemas_repos_2.Deployment_branch_policy_settings
+  Schemas_repos.Deployment_branch_policy_settings
 
 module Environment_protection_rules_item_with_wait_timer =
-  Schemas_repos_2.Environment_protection_rules_item_with_wait_timer
+  Schemas_repos.Environment_protection_rules_item_with_wait_timer
 
 module Environment_protection_rules_item_with_prevent_self_review =
-  Schemas_repos_2.Environment_protection_rules_item_with_prevent_self_review
+  Schemas_repos.Environment_protection_rules_item_with_prevent_self_review
 
 module Environment_protection_rules_item_with_id_and_node_id_and_type =
-  Schemas_repos_2.Environment_protection_rules_item_with_id_and_node_id_and_type
+  Schemas_repos.Environment_protection_rules_item_with_id_and_node_id_and_type
 
 module Environment_protection_rules_item =
-  Schemas_repos_2.Environment_protection_rules_item
+  Schemas_repos.Environment_protection_rules_item
 
-module Environment = Schemas_repos_2.Environment
+module Environment = Schemas_repos.Environment
 
 module Deployment_branch_policy_type =
-  Schemas_repos_2.Deployment_branch_policy_type
+  Schemas_repos.Deployment_branch_policy_type
 
-module Deployment_branch_policy = Schemas_repos_2.Deployment_branch_policy
+module Deployment_branch_policy = Schemas_repos.Deployment_branch_policy
 
 module Deployment_branch_policy_name_pattern_with_type_type =
-  Schemas_repos_2.Deployment_branch_policy_name_pattern_with_type_type
+  Schemas_repos.Deployment_branch_policy_name_pattern_with_type_type
 
 module Deployment_branch_policy_name_pattern_with_type =
-  Schemas_repos_2.Deployment_branch_policy_name_pattern_with_type
+  Schemas_repos.Deployment_branch_policy_name_pattern_with_type
 
 module Deployment_branch_policy_name_pattern =
-  Schemas_repos_2.Deployment_branch_policy_name_pattern
+  Schemas_repos.Deployment_branch_policy_name_pattern
 
-module Custom_deployment_rule_app = Schemas_repos_2.Custom_deployment_rule_app
-module Deployment_protection_rule = Schemas_repos_2.Deployment_protection_rule
+module Custom_deployment_rule_app = Schemas_repos.Custom_deployment_rule_app
+module Deployment_protection_rule = Schemas_repos.Deployment_protection_rule
 module Short_blob = Schemas_git.Short_blob
 module Blob = Schemas_git.Blob
 module Git_commit_author = Schemas_37793402.Git_commit_author
@@ -2374,10 +2370,10 @@ module Git_tree_tree_item = Schemas_git.Git_tree_tree_item
 module Git_tree = Schemas_git.Git_tree
 
 module Repository_hash_algorithm_hash_algorithm =
-  Schemas_repos_2.Repository_hash_algorithm_hash_algorithm
+  Schemas_repos.Repository_hash_algorithm_hash_algorithm
 
-module Repository_hash_algorithm = Schemas_repos_2.Repository_hash_algorithm
-module Hook_response = Schemas_repos_2.Hook_response
+module Repository_hash_algorithm = Schemas_repos.Repository_hash_algorithm
+module Hook_response = Schemas_d9f6d092.Hook_response
 module Hook = Schemas_repos_2.Hook
 module Check_immutable_releases = Schemas_repos_2.Check_immutable_releases
 module Import_status = Schemas_migrations.Import_status
@@ -2526,13 +2522,13 @@ module Pull_request_review_comment_links =
   Schemas_3a918658.Pull_request_review_comment_links
 
 module Pull_request_review_comment_start_side =
-  Schemas_3a918658.Pull_request_review_comment_start_side
+  Schemas_6b33a3dd.Pull_request_review_comment_start_side
 
 module Pull_request_review_comment_side =
   Schemas_3a918658.Pull_request_review_comment_side
 
 module Pull_request_review_comment_subject_type =
-  Schemas_3a918658.Pull_request_review_comment_subject_type
+  Schemas_6b33a3dd.Pull_request_review_comment_subject_type
 
 module Pull_request_review_comment =
   Schemas_3a918658.Pull_request_review_comment
@@ -2578,7 +2574,7 @@ module Pages_https_certificate_state =
 
 module Pages_https_certificate = Schemas_repos_2.Pages_https_certificate
 module Page = Schemas_repos_2.Page
-module Page_build_error = Schemas_repos_2.Page_build_error
+module Page_build_error = Schemas_d9f6d092.Page_build_error
 module Page_build = Schemas_repos_2.Page_build
 module Page_build_status = Schemas_repos_2.Page_build_status
 module Page_deployment_id = Schemas_repos_2.Page_deployment_id
@@ -2595,10 +2591,10 @@ module Pages_health_check_alt_domain =
 
 module Pages_health_check = Schemas_repos_2.Pages_health_check
 module Planning_status = Schemas_repos_2.Planning_status
-module Pull_request_state = Schemas_pulls.Pull_request_state
-module Pull_request_labels_item = Schemas_pulls.Pull_request_labels_item
-module Pull_request_head = Schemas_pulls.Pull_request_head
-module Pull_request = Schemas_pulls.Pull_request
+module Pull_request_state = Schemas_d8b0f170.Pull_request_state
+module Pull_request_labels_item = Schemas_d8b0f170.Pull_request_labels_item
+module Pull_request_head = Schemas_d8b0f170.Pull_request_head
+module Pull_request = Schemas_d8b0f170.Pull_request
 module Copilot_code_review_request = Schemas_pulls.Copilot_code_review_request
 module Pull_request_merge_result = Schemas_pulls.Pull_request_merge_result
 
@@ -2664,55 +2660,54 @@ module Repository_rule_detailed_Committer_email_pattern =
   Schemas_repos_2.Repository_rule_detailed_Committer_email_pattern
 
 module Repository_rule_detailed_Branch_name_pattern =
-  Schemas_repos_3.Repository_rule_detailed_Branch_name_pattern
+  Schemas_repos_2.Repository_rule_detailed_Branch_name_pattern
 
 module Repository_rule_detailed_Tag_name_pattern =
-  Schemas_repos_3.Repository_rule_detailed_Tag_name_pattern
+  Schemas_repos_2.Repository_rule_detailed_Tag_name_pattern
 
 module Repository_rule_detailed_Workflows =
-  Schemas_repos_3.Repository_rule_detailed_Workflows
+  Schemas_repos_2.Repository_rule_detailed_Workflows
 
 module Repository_rule_detailed_Code_scanning =
-  Schemas_repos_3.Repository_rule_detailed_Code_scanning
+  Schemas_repos_2.Repository_rule_detailed_Code_scanning
 
 module Repository_rule_detailed_Code_quality =
-  Schemas_repos_3.Repository_rule_detailed_Code_quality
+  Schemas_repos_2.Repository_rule_detailed_Code_quality
 
 module Repository_rule_detailed_Code_coverage =
-  Schemas_repos_3.Repository_rule_detailed_Code_coverage
+  Schemas_repos_2.Repository_rule_detailed_Code_coverage
 
 module Repository_rule_detailed_Copilot_code_review =
-  Schemas_repos_3.Repository_rule_detailed_Copilot_code_review
+  Schemas_repos_2.Repository_rule_detailed_Copilot_code_review
 
 module Repository_rule_detailed_File_path_restriction =
-  Schemas_repos_3.Repository_rule_detailed_File_path_restriction
+  Schemas_repos_2.Repository_rule_detailed_File_path_restriction
 
 module Repository_rule_detailed_Max_file_path_length =
-  Schemas_repos_3.Repository_rule_detailed_Max_file_path_length
+  Schemas_repos_2.Repository_rule_detailed_Max_file_path_length
 
 module Repository_rule_detailed_File_extension_restriction =
-  Schemas_repos_3.Repository_rule_detailed_File_extension_restriction
+  Schemas_repos_2.Repository_rule_detailed_File_extension_restriction
 
 module Repository_rule_detailed_Max_file_size =
-  Schemas_repos_3.Repository_rule_detailed_Max_file_size
+  Schemas_repos_2.Repository_rule_detailed_Max_file_size
 
-module Repository_rule_detailed = Schemas_repos_3.Repository_rule_detailed
+module Repository_rule_detailed = Schemas_repos_2.Repository_rule_detailed
 module Secret_scanning_alert = Schemas_secret_scanning.Secret_scanning_alert
 
 module Secret_scanning_alert_metadata_item =
-  Schemas_secret_scanning.Secret_scanning_alert_metadata_item
+  Schemas_96276ea3.Secret_scanning_alert_metadata_item
 
 module Secret_scanning_alert_with_metadata =
   Schemas_secret_scanning.Secret_scanning_alert_with_metadata
 
 module Secret_scanning_location_type =
-  Schemas_secret_scanning.Secret_scanning_location_type
+  Schemas_96276ea3.Secret_scanning_location_type
 
 module Secret_scanning_location_details =
-  Schemas_secret_scanning.Secret_scanning_location_details
+  Schemas_96276ea3.Secret_scanning_location_details
 
-module Secret_scanning_location =
-  Schemas_secret_scanning.Secret_scanning_location
+module Secret_scanning_location = Schemas_96276ea3.Secret_scanning_location
 
 module Secret_scanning_push_protection_bypass_reason =
   Schemas_secret_scanning.Secret_scanning_push_protection_bypass_reason
@@ -2761,7 +2756,7 @@ module Pull_request_stack_minimal_base =
   Schemas_pulls.Pull_request_stack_minimal_base
 
 module Pull_request_stack_minimal_pull_requests_item_state =
-  Schemas_pulls.Pull_request_stack_minimal_pull_requests_item_state
+  Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state
 
 module Pull_request_stack_minimal_pull_requests_item_head =
   Schemas_pulls.Pull_request_stack_minimal_pull_requests_item_head
@@ -2776,21 +2771,21 @@ module Pull_request_stack_pull_request =
 
 module Stargazer = Schemas_activity.Stargazer
 module Stargazer_history = Schemas_activity.Stargazer_history
-module Commit_activity = Schemas_repos_3.Commit_activity
+module Commit_activity = Schemas_repos_2.Commit_activity
 
 module Contributor_activity_weeks_item =
-  Schemas_repos_3.Contributor_activity_weeks_item
+  Schemas_repos_2.Contributor_activity_weeks_item
 
-module Contributor_activity = Schemas_repos_3.Contributor_activity
-module Participation_stats = Schemas_repos_3.Participation_stats
+module Contributor_activity = Schemas_repos_2.Contributor_activity
+module Participation_stats = Schemas_repos_2.Participation_stats
 module Repository_subscription = Schemas_activity.Repository_subscription
-module Tag = Schemas_repos_3.Tag
-module Topic = Schemas_repos_3.Topic
-module Traffic = Schemas_repos_3.Traffic
-module Clone_traffic = Schemas_repos_3.Clone_traffic
-module Content_traffic = Schemas_repos_3.Content_traffic
-module Referrer_traffic = Schemas_repos_3.Referrer_traffic
-module View_traffic = Schemas_repos_3.View_traffic
+module Tag = Schemas_repos_2.Tag
+module Topic = Schemas_repos_2.Topic
+module Traffic = Schemas_repos_2.Traffic
+module Clone_traffic = Schemas_repos_2.Clone_traffic
+module Content_traffic = Schemas_repos_2.Content_traffic
+module Referrer_traffic = Schemas_repos_2.Referrer_traffic
+module View_traffic = Schemas_repos_2.View_traffic
 
 module Search_result_text_matches_item_matches_item =
   Schemas_search.Search_result_text_matches_item_matches_item
@@ -2878,3 +2873,2472 @@ module Billing_usage_report_user = Schemas_billing.Billing_usage_report_user
 
 module Billing_usage_summary_report_user =
   Schemas_billing.Billing_usage_summary_report_user
+
+module Enterprise_webhooks = Schemas_webhooks.Enterprise_webhooks
+module Simple_installation = Schemas_webhooks.Simple_installation
+
+module Organization_simple_webhooks =
+  Schemas_webhooks.Organization_simple_webhooks
+
+module Repository_webhooks_template_repository_owner =
+  Schemas_webhooks.Repository_webhooks_template_repository_owner
+
+module Repository_webhooks_template_repository =
+  Schemas_webhooks.Repository_webhooks_template_repository
+
+module Repository_webhooks = Schemas_webhooks.Repository_webhooks
+
+module Webhook_branch_protection_configuration_disabled =
+  Schemas_webhooks.Webhook_branch_protection_configuration_disabled
+
+module Webhook_branch_protection_configuration_enabled =
+  Schemas_webhooks.Webhook_branch_protection_configuration_enabled
+
+module Webhooks_rule_allow_deletions_enforcement_level =
+  Schemas_webhooks.Webhooks_rule_allow_deletions_enforcement_level
+
+module Webhooks_rule_lock_branch_enforcement_level =
+  Schemas_webhooks.Webhooks_rule_lock_branch_enforcement_level
+
+module Webhooks_rule = Schemas_webhooks.Webhooks_rule
+
+module Webhook_branch_protection_rule_created =
+  Schemas_webhooks.Webhook_branch_protection_rule_created
+
+module Webhook_branch_protection_rule_deleted =
+  Schemas_webhooks.Webhook_branch_protection_rule_deleted
+
+module Webhook_branch_protection_rule_edited_changes_admin_enforced =
+  Schemas_webhooks.Webhook_branch_protection_rule_edited_changes_admin_enforced
+
+module Webhook_branch_protection_rule_edited_changes_authorized_actor_names =
+  Schemas_webhooks
+  .Webhook_branch_protection_rule_edited_changes_authorized_actor_names
+
+module
+  Webhook_branch_protection_rule_edited_changes_linear_history_requirement_enforcement_level =
+  Schemas_webhooks
+  .Webhook_branch_protection_rule_edited_changes_linear_history_requirement_enforcement_level
+
+module Webhook_branch_protection_rule_edited_changes =
+  Schemas_webhooks.Webhook_branch_protection_rule_edited_changes
+
+module Webhook_branch_protection_rule_edited =
+  Schemas_webhooks.Webhook_branch_protection_rule_edited
+
+module Simple_check_suite_conclusion =
+  Schemas_webhooks.Simple_check_suite_conclusion
+
+module Simple_check_suite_status = Schemas_webhooks.Simple_check_suite_status
+module Simple_check_suite = Schemas_webhooks.Simple_check_suite
+
+module Check_run_with_simple_check_suite_conclusion =
+  Schemas_webhooks.Check_run_with_simple_check_suite_conclusion
+
+module Check_run_with_simple_check_suite_output =
+  Schemas_webhooks.Check_run_with_simple_check_suite_output
+
+module Check_run_with_simple_check_suite_status =
+  Schemas_webhooks.Check_run_with_simple_check_suite_status
+
+module Check_run_with_simple_check_suite =
+  Schemas_webhooks.Check_run_with_simple_check_suite
+
+module Webhook_check_run_completed =
+  Schemas_webhooks.Webhook_check_run_completed
+
+module Webhook_check_run_created = Schemas_webhooks.Webhook_check_run_created
+
+module Webhook_check_run_requested_action_requested_action =
+  Schemas_webhooks.Webhook_check_run_requested_action_requested_action
+
+module Webhook_check_run_requested_action =
+  Schemas_webhooks.Webhook_check_run_requested_action
+
+module Webhook_check_run_rerequested =
+  Schemas_webhooks.Webhook_check_run_rerequested
+
+module Webhook_check_suite_completed_check_suite_app_events_item =
+  Schemas_webhooks.Webhook_check_suite_completed_check_suite_app_events_item
+
+module Webhook_check_suite_completed_check_suite_app_permissions_actions =
+  Schemas_webhooks
+  .Webhook_check_suite_completed_check_suite_app_permissions_actions
+
+module
+  Webhook_check_suite_completed_check_suite_app_permissions_organization_projects =
+  Schemas_webhooks
+  .Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+
+module Webhook_check_suite_completed_check_suite_app_permissions =
+  Schemas_webhooks.Webhook_check_suite_completed_check_suite_app_permissions
+
+module Webhook_check_suite_completed_check_suite_app =
+  Schemas_webhooks.Webhook_check_suite_completed_check_suite_app
+
+module Webhook_check_suite_completed_check_suite_conclusion =
+  Schemas_webhooks.Webhook_check_suite_completed_check_suite_conclusion
+
+module Webhook_check_suite_completed_check_suite_head_commit_author =
+  Schemas_webhooks.Webhook_check_suite_completed_check_suite_head_commit_author
+
+module Webhook_check_suite_completed_check_suite_head_commit =
+  Schemas_webhooks.Webhook_check_suite_completed_check_suite_head_commit
+
+module Webhook_check_suite_completed_check_suite_pull_requests_item_base_repo =
+  Schemas_webhooks
+  .Webhook_check_suite_completed_check_suite_pull_requests_item_base_repo
+
+module Webhook_check_suite_completed_check_suite_pull_requests_item_base =
+  Schemas_webhooks
+  .Webhook_check_suite_completed_check_suite_pull_requests_item_base
+
+module Webhook_check_suite_completed_check_suite_pull_requests_item =
+  Schemas_webhooks.Webhook_check_suite_completed_check_suite_pull_requests_item
+
+module Webhook_check_suite_completed_check_suite_status =
+  Schemas_webhooks.Webhook_check_suite_completed_check_suite_status
+
+module Webhook_check_suite_completed_check_suite =
+  Schemas_webhooks.Webhook_check_suite_completed_check_suite
+
+module Webhook_check_suite_completed =
+  Schemas_webhooks.Webhook_check_suite_completed
+
+module Webhook_check_suite_requested_check_suite_app_events_item =
+  Schemas_webhooks.Webhook_check_suite_requested_check_suite_app_events_item
+
+module Webhook_check_suite_requested_check_suite_app_permissions =
+  Schemas_webhooks.Webhook_check_suite_requested_check_suite_app_permissions
+
+module Webhook_check_suite_requested_check_suite_app =
+  Schemas_webhooks.Webhook_check_suite_requested_check_suite_app
+
+module Webhook_check_suite_requested_check_suite_conclusion =
+  Schemas_webhooks.Webhook_check_suite_requested_check_suite_conclusion
+
+module Webhook_check_suite_requested_check_suite_status =
+  Schemas_webhooks.Webhook_check_suite_requested_check_suite_status
+
+module Webhook_check_suite_requested_check_suite =
+  Schemas_webhooks.Webhook_check_suite_requested_check_suite
+
+module Webhook_check_suite_requested =
+  Schemas_webhooks.Webhook_check_suite_requested
+
+module Webhook_check_suite_rerequested_check_suite_app_events_item =
+  Schemas_webhooks.Webhook_check_suite_rerequested_check_suite_app_events_item
+
+module Webhook_check_suite_rerequested_check_suite_app =
+  Schemas_webhooks.Webhook_check_suite_rerequested_check_suite_app
+
+module Webhook_check_suite_rerequested_check_suite_conclusion =
+  Schemas_webhooks.Webhook_check_suite_rerequested_check_suite_conclusion
+
+module Webhook_check_suite_rerequested_check_suite =
+  Schemas_webhooks.Webhook_check_suite_rerequested_check_suite
+
+module Webhook_check_suite_rerequested =
+  Schemas_webhooks.Webhook_check_suite_rerequested
+
+module Webhook_code_scanning_alert_appeared_in_branch_alert_dismissed_reason =
+  Schemas_webhooks
+  .Webhook_code_scanning_alert_appeared_in_branch_alert_dismissed_reason
+
+module
+  Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance_location =
+  Schemas_webhooks
+  .Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance_location
+
+module
+  Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance_state =
+  Schemas_webhooks
+  .Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance_state
+
+module Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance =
+  Schemas_webhooks
+  .Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
+
+module Webhook_code_scanning_alert_appeared_in_branch_alert_rule =
+  Schemas_webhooks.Webhook_code_scanning_alert_appeared_in_branch_alert_rule
+
+module Webhook_code_scanning_alert_appeared_in_branch_alert_state =
+  Schemas_webhooks.Webhook_code_scanning_alert_appeared_in_branch_alert_state
+
+module Webhook_code_scanning_alert_appeared_in_branch_alert_tool =
+  Schemas_webhooks.Webhook_code_scanning_alert_appeared_in_branch_alert_tool
+
+module Webhook_code_scanning_alert_appeared_in_branch_alert =
+  Schemas_webhooks.Webhook_code_scanning_alert_appeared_in_branch_alert
+
+module Webhook_code_scanning_alert_appeared_in_branch =
+  Schemas_webhooks.Webhook_code_scanning_alert_appeared_in_branch
+
+module Webhook_code_scanning_alert_closed_by_user_alert_rule =
+  Schemas_webhooks.Webhook_code_scanning_alert_closed_by_user_alert_rule
+
+module Webhook_code_scanning_alert_closed_by_user_alert_state =
+  Schemas_webhooks.Webhook_code_scanning_alert_closed_by_user_alert_state
+
+module Webhook_code_scanning_alert_closed_by_user_alert_tool =
+  Schemas_webhooks.Webhook_code_scanning_alert_closed_by_user_alert_tool
+
+module Webhook_code_scanning_alert_closed_by_user_alert =
+  Schemas_webhooks.Webhook_code_scanning_alert_closed_by_user_alert
+
+module Webhook_code_scanning_alert_closed_by_user =
+  Schemas_webhooks.Webhook_code_scanning_alert_closed_by_user
+
+module Webhook_code_scanning_alert_created_alert_state =
+  Schemas_webhooks.Webhook_code_scanning_alert_created_alert_state
+
+module Webhook_code_scanning_alert_created_alert_tool =
+  Schemas_webhooks.Webhook_code_scanning_alert_created_alert_tool
+
+module Webhook_code_scanning_alert_created_alert =
+  Schemas_webhooks.Webhook_code_scanning_alert_created_alert
+
+module Webhook_code_scanning_alert_created =
+  Schemas_webhooks.Webhook_code_scanning_alert_created
+
+module Webhook_code_scanning_alert_fixed_alert =
+  Schemas_webhooks.Webhook_code_scanning_alert_fixed_alert
+
+module Webhook_code_scanning_alert_fixed =
+  Schemas_webhooks.Webhook_code_scanning_alert_fixed
+
+module Webhook_code_scanning_alert_reopened_alert =
+  Schemas_webhooks.Webhook_code_scanning_alert_reopened_alert
+
+module Webhook_code_scanning_alert_reopened =
+  Schemas_webhooks.Webhook_code_scanning_alert_reopened
+
+module Webhook_code_scanning_alert_reopened_by_user_alert_state =
+  Schemas_webhooks.Webhook_code_scanning_alert_reopened_by_user_alert_state
+
+module Webhook_code_scanning_alert_reopened_by_user_alert =
+  Schemas_webhooks.Webhook_code_scanning_alert_reopened_by_user_alert
+
+module Webhook_code_scanning_alert_reopened_by_user =
+  Schemas_webhooks.Webhook_code_scanning_alert_reopened_by_user
+
+module Webhook_code_scanning_alert_updated_assignment =
+  Schemas_webhooks.Webhook_code_scanning_alert_updated_assignment
+
+module Webhook_commit_comment_created_comment =
+  Schemas_webhooks.Webhook_commit_comment_created_comment
+
+module Webhook_commit_comment_created =
+  Schemas_webhooks.Webhook_commit_comment_created
+
+module Webhook_create_ref_type = Schemas_webhooks.Webhook_create_ref_type
+module Webhook_create = Schemas_webhooks.Webhook_create
+
+module Webhook_custom_property_created =
+  Schemas_webhooks.Webhook_custom_property_created
+
+module Webhook_custom_property_deleted_definition =
+  Schemas_webhooks.Webhook_custom_property_deleted_definition
+
+module Webhook_custom_property_deleted =
+  Schemas_webhooks.Webhook_custom_property_deleted
+
+module Webhook_custom_property_promoted_to_enterprise =
+  Schemas_webhooks.Webhook_custom_property_promoted_to_enterprise
+
+module Webhook_custom_property_updated =
+  Schemas_webhooks.Webhook_custom_property_updated
+
+module Webhook_custom_property_values_updated =
+  Schemas_webhooks.Webhook_custom_property_values_updated
+
+module Webhook_delete_ref_type = Schemas_webhooks.Webhook_delete_ref_type
+module Webhook_delete = Schemas_webhooks.Webhook_delete
+
+module Webhook_dependabot_alert_assignees_changed =
+  Schemas_webhooks.Webhook_dependabot_alert_assignees_changed
+
+module Webhook_dependabot_alert_auto_dismissed =
+  Schemas_webhooks.Webhook_dependabot_alert_auto_dismissed
+
+module Webhook_dependabot_alert_auto_reopened =
+  Schemas_webhooks.Webhook_dependabot_alert_auto_reopened
+
+module Webhook_dependabot_alert_created =
+  Schemas_webhooks.Webhook_dependabot_alert_created
+
+module Webhook_dependabot_alert_dismissed =
+  Schemas_webhooks.Webhook_dependabot_alert_dismissed
+
+module Webhook_dependabot_alert_fixed =
+  Schemas_webhooks.Webhook_dependabot_alert_fixed
+
+module Webhook_dependabot_alert_reintroduced =
+  Schemas_webhooks_2.Webhook_dependabot_alert_reintroduced
+
+module Webhook_dependabot_alert_reopened =
+  Schemas_webhooks_2.Webhook_dependabot_alert_reopened
+
+module Dependabot_alert_withdrawn_webhook_dependency =
+  Schemas_webhooks_2.Dependabot_alert_withdrawn_webhook_dependency
+
+module Dependabot_alert_withdrawn_webhook_security_advisory =
+  Schemas_webhooks_2.Dependabot_alert_withdrawn_webhook_security_advisory
+
+module Dependabot_alert_withdrawn_webhook =
+  Schemas_webhooks_2.Dependabot_alert_withdrawn_webhook
+
+module Webhook_dependabot_alert_withdrawn =
+  Schemas_webhooks_2.Webhook_dependabot_alert_withdrawn
+
+module Webhooks_deploy_key = Schemas_webhooks_2.Webhooks_deploy_key
+
+module Webhook_deploy_key_created =
+  Schemas_webhooks_2.Webhook_deploy_key_created
+
+module Webhook_deploy_key_deleted =
+  Schemas_webhooks_2.Webhook_deploy_key_deleted
+
+module Webhook_deployment_created_deployment_payload =
+  Schemas_webhooks_2.Webhook_deployment_created_deployment_payload
+
+module
+  Webhook_deployment_created_deployment_performed_via_github_app_events_item =
+  Schemas_webhooks_2
+  .Webhook_deployment_created_deployment_performed_via_github_app_events_item
+
+module
+  Webhook_deployment_created_deployment_performed_via_github_app_permissions =
+  Schemas_webhooks_2
+  .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+
+module Webhook_deployment_created_deployment_performed_via_github_app =
+  Schemas_webhooks_2
+  .Webhook_deployment_created_deployment_performed_via_github_app
+
+module Webhook_deployment_created_deployment =
+  Schemas_webhooks_2.Webhook_deployment_created_deployment
+
+module Webhooks_workflow = Schemas_webhooks_2.Webhooks_workflow
+
+module Webhook_deployment_created_workflow_run_conclusion =
+  Schemas_webhooks_2.Webhook_deployment_created_workflow_run_conclusion
+
+module Webhook_deployment_created_workflow_run_head_repository_owner =
+  Schemas_webhooks_2
+  .Webhook_deployment_created_workflow_run_head_repository_owner
+
+module Webhook_deployment_created_workflow_run_head_repository =
+  Schemas_webhooks_2.Webhook_deployment_created_workflow_run_head_repository
+
+module Webhook_deployment_created_workflow_run_referenced_workflows_item =
+  Schemas_webhooks_2
+  .Webhook_deployment_created_workflow_run_referenced_workflows_item
+
+module Webhook_deployment_created_workflow_run_status =
+  Schemas_webhooks_2.Webhook_deployment_created_workflow_run_status
+
+module Webhook_deployment_created_workflow_run =
+  Schemas_webhooks_2.Webhook_deployment_created_workflow_run
+
+module Webhook_deployment_created =
+  Schemas_webhooks_2.Webhook_deployment_created
+
+module Webhook_deployment_protection_rule_requested =
+  Schemas_webhooks_2.Webhook_deployment_protection_rule_requested
+
+module Webhooks_approver = Schemas_webhooks_2.Webhooks_approver
+
+module Webhooks_reviewers_item_reviewer =
+  Schemas_webhooks_2.Webhooks_reviewers_item_reviewer
+
+module Webhooks_reviewers_item = Schemas_webhooks_2.Webhooks_reviewers_item
+module Webhooks_workflow_job_run = Schemas_webhooks_2.Webhooks_workflow_job_run
+
+module Webhook_deployment_review_approved_workflow_job_runs_item =
+  Schemas_webhooks_2.Webhook_deployment_review_approved_workflow_job_runs_item
+
+module Webhook_deployment_review_approved_workflow_run_head_repository_owner =
+  Schemas_webhooks_2
+  .Webhook_deployment_review_approved_workflow_run_head_repository_owner
+
+module Webhook_deployment_review_approved_workflow_run_head_repository =
+  Schemas_webhooks_2
+  .Webhook_deployment_review_approved_workflow_run_head_repository
+
+module Webhook_deployment_review_approved_workflow_run =
+  Schemas_webhooks_2.Webhook_deployment_review_approved_workflow_run
+
+module Webhook_deployment_review_approved =
+  Schemas_webhooks_2.Webhook_deployment_review_approved
+
+module Webhook_deployment_review_rejected_workflow_job_runs_item =
+  Schemas_webhooks_2.Webhook_deployment_review_rejected_workflow_job_runs_item
+
+module Webhook_deployment_review_rejected_workflow_run_status =
+  Schemas_webhooks_2.Webhook_deployment_review_rejected_workflow_run_status
+
+module Webhook_deployment_review_rejected_workflow_run =
+  Schemas_webhooks_2.Webhook_deployment_review_rejected_workflow_run
+
+module Webhook_deployment_review_rejected =
+  Schemas_webhooks_2.Webhook_deployment_review_rejected
+
+module Webhooks_user = Schemas_webhooks_2.Webhooks_user
+
+module Webhook_deployment_review_requested_reviewers_item_reviewer =
+  Schemas_webhooks_2.Webhook_deployment_review_requested_reviewers_item_reviewer
+
+module Webhook_deployment_review_requested_reviewers_item_type =
+  Schemas_webhooks_2.Webhook_deployment_review_requested_reviewers_item_type
+
+module Webhook_deployment_review_requested_reviewers_item =
+  Schemas_webhooks_2.Webhook_deployment_review_requested_reviewers_item
+
+module Webhook_deployment_review_requested_workflow_job_run =
+  Schemas_webhooks_2.Webhook_deployment_review_requested_workflow_job_run
+
+module Webhook_deployment_review_requested_workflow_run =
+  Schemas_webhooks_2.Webhook_deployment_review_requested_workflow_run
+
+module Webhook_deployment_review_requested =
+  Schemas_webhooks_2.Webhook_deployment_review_requested
+
+module Webhook_deployment_status_created_check_run_conclusion =
+  Schemas_webhooks_2.Webhook_deployment_status_created_check_run_conclusion
+
+module Webhook_deployment_status_created_check_run_status =
+  Schemas_webhooks_2.Webhook_deployment_status_created_check_run_status
+
+module Webhook_deployment_status_created_check_run =
+  Schemas_webhooks_2.Webhook_deployment_status_created_check_run
+
+module Webhook_deployment_status_created_deployment_payload =
+  Schemas_webhooks_2.Webhook_deployment_status_created_deployment_payload
+
+module
+  Webhook_deployment_status_created_deployment_performed_via_github_app_events_item =
+  Schemas_webhooks_2
+  .Webhook_deployment_status_created_deployment_performed_via_github_app_events_item
+
+module Webhook_deployment_status_created_deployment_performed_via_github_app =
+  Schemas_webhooks_2
+  .Webhook_deployment_status_created_deployment_performed_via_github_app
+
+module Webhook_deployment_status_created_deployment =
+  Schemas_webhooks_2.Webhook_deployment_status_created_deployment
+
+module
+  Webhook_deployment_status_created_deployment_status_performed_via_github_app_events_item =
+  Schemas_webhooks_2
+  .Webhook_deployment_status_created_deployment_status_performed_via_github_app_events_item
+
+module
+  Webhook_deployment_status_created_deployment_status_performed_via_github_app =
+  Schemas_webhooks_2
+  .Webhook_deployment_status_created_deployment_status_performed_via_github_app
+
+module Webhook_deployment_status_created_deployment_status =
+  Schemas_webhooks_2.Webhook_deployment_status_created_deployment_status
+
+module Webhook_deployment_status_created_workflow_run_conclusion =
+  Schemas_webhooks_2.Webhook_deployment_status_created_workflow_run_conclusion
+
+module Webhook_deployment_status_created_workflow_run =
+  Schemas_webhooks_2.Webhook_deployment_status_created_workflow_run
+
+module Webhook_deployment_status_created =
+  Schemas_webhooks_2.Webhook_deployment_status_created
+
+module Webhooks_answer = Schemas_webhooks_2.Webhooks_answer
+
+module Webhook_discussion_answered =
+  Schemas_webhooks_2.Webhook_discussion_answered
+
+module Webhook_discussion_category_changed_changes_category =
+  Schemas_webhooks_2.Webhook_discussion_category_changed_changes_category
+
+module Webhook_discussion_category_changed_changes =
+  Schemas_webhooks_2.Webhook_discussion_category_changed_changes
+
+module Webhook_discussion_category_changed =
+  Schemas_webhooks_2.Webhook_discussion_category_changed
+
+module Webhook_discussion_closed = Schemas_webhooks_2.Webhook_discussion_closed
+module Webhooks_comment = Schemas_webhooks_2.Webhooks_comment
+
+module Webhook_discussion_comment_created =
+  Schemas_webhooks_2.Webhook_discussion_comment_created
+
+module Webhook_discussion_comment_deleted =
+  Schemas_webhooks_2.Webhook_discussion_comment_deleted
+
+module Webhook_discussion_comment_edited_changes_body =
+  Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body
+
+module Webhook_discussion_comment_edited_changes =
+  Schemas_webhooks_2.Webhook_discussion_comment_edited_changes
+
+module Webhook_discussion_comment_edited =
+  Schemas_webhooks_2.Webhook_discussion_comment_edited
+
+module Webhook_discussion_created =
+  Schemas_webhooks_2.Webhook_discussion_created
+
+module Webhook_discussion_deleted =
+  Schemas_webhooks_2.Webhook_discussion_deleted
+
+module Webhook_discussion_edited_changes =
+  Schemas_webhooks_2.Webhook_discussion_edited_changes
+
+module Webhook_discussion_edited = Schemas_webhooks_2.Webhook_discussion_edited
+module Webhooks_label = Schemas_webhooks_2.Webhooks_label
+
+module Webhook_discussion_labeled =
+  Schemas_webhooks_2.Webhook_discussion_labeled
+
+module Webhook_discussion_locked = Schemas_webhooks_2.Webhook_discussion_locked
+module Webhook_discussion_pinned = Schemas_webhooks_2.Webhook_discussion_pinned
+
+module Webhook_discussion_reopened =
+  Schemas_webhooks_2.Webhook_discussion_reopened
+
+module Webhook_discussion_transferred_changes =
+  Schemas_webhooks_2.Webhook_discussion_transferred_changes
+
+module Webhook_discussion_transferred =
+  Schemas_webhooks_2.Webhook_discussion_transferred
+
+module Webhook_discussion_unanswered =
+  Schemas_webhooks_2.Webhook_discussion_unanswered
+
+module Webhook_discussion_unlabeled =
+  Schemas_webhooks_2.Webhook_discussion_unlabeled
+
+module Webhook_discussion_unlocked =
+  Schemas_webhooks_2.Webhook_discussion_unlocked
+
+module Webhook_discussion_unpinned =
+  Schemas_webhooks_2.Webhook_discussion_unpinned
+
+module Webhook_fork_forkee_owner = Schemas_webhooks_2.Webhook_fork_forkee_owner
+
+module Webhook_fork_forkee_permissions =
+  Schemas_webhooks_2.Webhook_fork_forkee_permissions
+
+module Webhook_fork_forkee = Schemas_webhooks_2.Webhook_fork_forkee
+module Webhook_fork = Schemas_webhooks_2.Webhook_fork
+
+module Webhook_github_app_authorization_revoked =
+  Schemas_webhooks_2.Webhook_github_app_authorization_revoked
+
+module Webhook_gollum_pages_item_action =
+  Schemas_webhooks_2.Webhook_gollum_pages_item_action
+
+module Webhook_gollum_pages_item = Schemas_webhooks_2.Webhook_gollum_pages_item
+module Webhook_gollum = Schemas_webhooks_2.Webhook_gollum
+
+module Webhooks_repositories_item =
+  Schemas_webhooks_2.Webhooks_repositories_item
+
+module Webhook_installation_created =
+  Schemas_webhooks_2.Webhook_installation_created
+
+module Webhook_installation_deleted =
+  Schemas_webhooks_2.Webhook_installation_deleted
+
+module Webhook_installation_new_permissions_accepted =
+  Schemas_webhooks_2.Webhook_installation_new_permissions_accepted
+
+module Webhook_installation_repositories_added_repositories_removed_item =
+  Schemas_webhooks_2
+  .Webhook_installation_repositories_added_repositories_removed_item
+
+module Webhooks_repository_selection =
+  Schemas_webhooks_2.Webhooks_repository_selection
+
+module Webhook_installation_repositories_added =
+  Schemas_webhooks_2.Webhook_installation_repositories_added
+
+module Webhook_installation_repositories_removed =
+  Schemas_webhooks_2.Webhook_installation_repositories_removed
+
+module Webhook_installation_suspend =
+  Schemas_webhooks_2.Webhook_installation_suspend
+
+module Webhook_installation_target_renamed_account =
+  Schemas_webhooks_3.Webhook_installation_target_renamed_account
+
+module Webhook_installation_target_renamed_changes =
+  Schemas_webhooks_3.Webhook_installation_target_renamed_changes
+
+module Webhook_installation_target_renamed =
+  Schemas_webhooks_3.Webhook_installation_target_renamed
+
+module Webhook_installation_unsuspend =
+  Schemas_webhooks_3.Webhook_installation_unsuspend
+
+module Webhook_issue_comment_created_comment =
+  Schemas_webhooks_3.Webhook_issue_comment_created_comment
+
+module Webhook_issue_comment_created_issue_assignee_type =
+  Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee_type
+
+module Webhook_issue_comment_created_issue_assignee =
+  Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee
+
+module Webhook_issue_comment_created_issue_labels_item =
+  Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item
+
+module Webhook_issue_comment_created_issue_pull_request =
+  Schemas_webhooks_3.Webhook_issue_comment_created_issue_pull_request
+
+module Webhook_issue_comment_created_issue_reactions =
+  Schemas_webhooks_3.Webhook_issue_comment_created_issue_reactions
+
+module Webhook_issue_comment_created_issue_state =
+  Schemas_webhooks_3.Webhook_issue_comment_created_issue_state
+
+module Webhook_issue_comment_created_issue_user =
+  Schemas_webhooks_3.Webhook_issue_comment_created_issue_user
+
+module Webhook_issue_comment_created_issue =
+  Schemas_webhooks_3.Webhook_issue_comment_created_issue
+
+module Webhook_issue_comment_created =
+  Schemas_webhooks_3.Webhook_issue_comment_created
+
+module Webhooks_issue_comment_user =
+  Schemas_webhooks_3.Webhooks_issue_comment_user
+
+module Webhooks_issue_comment = Schemas_webhooks_3.Webhooks_issue_comment
+
+module Webhook_issue_comment_deleted_issue_user =
+  Schemas_webhooks_3.Webhook_issue_comment_deleted_issue_user
+
+module Webhook_issue_comment_deleted_issue =
+  Schemas_webhooks_3.Webhook_issue_comment_deleted_issue
+
+module Webhook_issue_comment_deleted =
+  Schemas_webhooks_3.Webhook_issue_comment_deleted
+
+module Webhooks_changes_body = Schemas_webhooks_3.Webhooks_changes_body
+module Webhooks_changes = Schemas_webhooks_3.Webhooks_changes
+
+module Webhook_issue_comment_edited_issue =
+  Schemas_webhooks_3.Webhook_issue_comment_edited_issue
+
+module Webhook_issue_comment_edited =
+  Schemas_webhooks_3.Webhook_issue_comment_edited
+
+module Webhook_issue_comment_pinned_issue =
+  Schemas_webhooks_3.Webhook_issue_comment_pinned_issue
+
+module Webhook_issue_comment_pinned =
+  Schemas_webhooks_3.Webhook_issue_comment_pinned
+
+module Webhook_issue_comment_unpinned =
+  Schemas_webhooks_3.Webhook_issue_comment_unpinned
+
+module Webhook_issue_dependencies_blocked_by_added =
+  Schemas_webhooks_3.Webhook_issue_dependencies_blocked_by_added
+
+module Webhook_issue_dependencies_blocked_by_removed =
+  Schemas_webhooks_3.Webhook_issue_dependencies_blocked_by_removed
+
+module Webhook_issue_dependencies_blocking_added =
+  Schemas_webhooks_3.Webhook_issue_dependencies_blocking_added
+
+module Webhook_issue_dependencies_blocking_removed =
+  Schemas_webhooks_3.Webhook_issue_dependencies_blocking_removed
+
+module Webhook_issue_relates_to_added =
+  Schemas_webhooks_3.Webhook_issue_relates_to_added
+
+module Webhook_issue_relates_to_removed =
+  Schemas_webhooks_3.Webhook_issue_relates_to_removed
+
+module Webhooks_issue_active_lock_reason =
+  Schemas_webhooks_3.Webhooks_issue_active_lock_reason
+
+module Webhooks_issue_milestone_state =
+  Schemas_webhooks_3.Webhooks_issue_milestone_state
+
+module Webhooks_issue_milestone = Schemas_webhooks_3.Webhooks_issue_milestone
+
+module Webhooks_issue_performed_via_github_app_events_item =
+  Schemas_webhooks_3.Webhooks_issue_performed_via_github_app_events_item
+
+module Webhooks_issue_performed_via_github_app_permissions =
+  Schemas_webhooks_3.Webhooks_issue_performed_via_github_app_permissions
+
+module Webhooks_issue_performed_via_github_app =
+  Schemas_webhooks_3.Webhooks_issue_performed_via_github_app
+
+module Webhooks_issue_status = Schemas_webhooks_3.Webhooks_issue_status
+module Webhooks_issue = Schemas_webhooks_3.Webhooks_issue
+module Webhook_issues_assigned = Schemas_webhooks_3.Webhook_issues_assigned
+
+module Webhook_issues_closed_issue_state =
+  Schemas_webhooks_3.Webhook_issues_closed_issue_state
+
+module Webhook_issues_closed_issue =
+  Schemas_webhooks_3.Webhook_issues_closed_issue
+
+module Webhook_issues_closed = Schemas_webhooks_3.Webhook_issues_closed
+
+module Webhook_issues_deleted_issue_milestone =
+  Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone
+
+module Webhook_issues_deleted_issue_performed_via_github_app_events_item =
+  Schemas_webhooks_3
+  .Webhook_issues_deleted_issue_performed_via_github_app_events_item
+
+module Webhook_issues_deleted_issue_performed_via_github_app =
+  Schemas_webhooks_3.Webhook_issues_deleted_issue_performed_via_github_app
+
+module Webhook_issues_deleted_issue =
+  Schemas_webhooks_3.Webhook_issues_deleted_issue
+
+module Webhook_issues_deleted = Schemas_webhooks_3.Webhook_issues_deleted
+
+module Webhook_issues_demilestoned_issue_assignee =
+  Schemas_webhooks_3.Webhook_issues_demilestoned_issue_assignee
+
+module Webhook_issues_demilestoned_issue_labels_item =
+  Schemas_webhooks_3.Webhook_issues_demilestoned_issue_labels_item
+
+module Webhook_issues_demilestoned_issue_milestone_creator =
+  Schemas_webhooks_3.Webhook_issues_demilestoned_issue_milestone_creator
+
+module Webhook_issues_demilestoned_issue_milestone =
+  Schemas_webhooks_3.Webhook_issues_demilestoned_issue_milestone
+
+module Webhook_issues_demilestoned_issue_performed_via_github_app_events_item =
+  Schemas_webhooks_3
+  .Webhook_issues_demilestoned_issue_performed_via_github_app_events_item
+
+module Webhook_issues_demilestoned_issue_performed_via_github_app_owner =
+  Schemas_webhooks_3
+  .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
+
+module Webhook_issues_demilestoned_issue_performed_via_github_app =
+  Schemas_webhooks_3.Webhook_issues_demilestoned_issue_performed_via_github_app
+
+module Webhook_issues_demilestoned_issue_reactions =
+  Schemas_webhooks_3.Webhook_issues_demilestoned_issue_reactions
+
+module Webhook_issues_demilestoned_issue_user =
+  Schemas_webhooks_3.Webhook_issues_demilestoned_issue_user
+
+module Webhook_issues_demilestoned_issue =
+  Schemas_webhooks_3.Webhook_issues_demilestoned_issue
+
+module Webhooks_milestone = Schemas_webhooks_3.Webhooks_milestone
+
+module Webhook_issues_demilestoned =
+  Schemas_webhooks_3.Webhook_issues_demilestoned
+
+module Webhook_issues_edited_changes_title =
+  Schemas_webhooks_3.Webhook_issues_edited_changes_title
+
+module Webhook_issues_edited_changes =
+  Schemas_webhooks_3.Webhook_issues_edited_changes
+
+module Webhook_issues_edited_issue_assignees_item =
+  Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item
+
+module Webhook_issues_edited_issue_performed_via_github_app_events_item =
+  Schemas_webhooks_3
+  .Webhook_issues_edited_issue_performed_via_github_app_events_item
+
+module Webhook_issues_edited_issue_performed_via_github_app =
+  Schemas_webhooks_3.Webhook_issues_edited_issue_performed_via_github_app
+
+module Webhook_issues_edited_issue =
+  Schemas_webhooks_3.Webhook_issues_edited_issue
+
+module Webhook_issues_edited = Schemas_webhooks_3.Webhook_issues_edited
+
+module Webhook_issues_field_added_issue_field =
+  Schemas_webhooks_3.Webhook_issues_field_added_issue_field
+
+module Webhook_issues_field_added_issue_field_value_value =
+  Schemas_webhooks_3.Webhook_issues_field_added_issue_field_value_value
+
+module Webhook_issues_field_added_issue_field_value_option =
+  Schemas_webhooks_3.Webhook_issues_field_added_issue_field_value_option
+
+module Webhook_issues_field_added_issue_field_value_options_item =
+  Schemas_webhooks_3.Webhook_issues_field_added_issue_field_value_options_item
+
+module Webhook_issues_field_added_issue_field_value =
+  Schemas_webhooks_3.Webhook_issues_field_added_issue_field_value
+
+module Webhook_issues_field_added_changes_issue_field_value_from_value =
+  Schemas_webhooks_3
+  .Webhook_issues_field_added_changes_issue_field_value_from_value
+
+module Webhook_issues_field_added_changes_issue_field_value_from_option =
+  Schemas_webhooks_3
+  .Webhook_issues_field_added_changes_issue_field_value_from_option
+
+module Webhook_issues_field_added_changes_issue_field_value_from =
+  Schemas_webhooks_3.Webhook_issues_field_added_changes_issue_field_value_from
+
+module Webhook_issues_field_added_changes_issue_field_value =
+  Schemas_webhooks_3.Webhook_issues_field_added_changes_issue_field_value
+
+module Webhook_issues_field_added_changes =
+  Schemas_webhooks_3.Webhook_issues_field_added_changes
+
+module Webhook_issues_field_added =
+  Schemas_webhooks_3.Webhook_issues_field_added
+
+module Webhook_issues_field_removed_issue_field =
+  Schemas_webhooks_3.Webhook_issues_field_removed_issue_field
+
+module Webhook_issues_field_removed_issue_field_value =
+  Schemas_webhooks_3.Webhook_issues_field_removed_issue_field_value
+
+module Webhook_issues_field_removed =
+  Schemas_webhooks_3.Webhook_issues_field_removed
+
+module Webhook_issues_labeled_issue_labels_item =
+  Schemas_webhooks_3.Webhook_issues_labeled_issue_labels_item
+
+module Webhook_issues_labeled_issue_performed_via_github_app_events_item =
+  Schemas_webhooks_3
+  .Webhook_issues_labeled_issue_performed_via_github_app_events_item
+
+module Webhook_issues_labeled_issue_performed_via_github_app =
+  Schemas_webhooks_3.Webhook_issues_labeled_issue_performed_via_github_app
+
+module Webhook_issues_labeled_issue =
+  Schemas_webhooks_3.Webhook_issues_labeled_issue
+
+module Webhook_issues_labeled = Schemas_webhooks_3.Webhook_issues_labeled
+
+module Webhook_issues_locked_issue_milestone =
+  Schemas_webhooks_3.Webhook_issues_locked_issue_milestone
+
+module Webhook_issues_locked_issue_performed_via_github_app_events_item =
+  Schemas_webhooks_3
+  .Webhook_issues_locked_issue_performed_via_github_app_events_item
+
+module Webhook_issues_locked_issue_performed_via_github_app =
+  Schemas_webhooks_3.Webhook_issues_locked_issue_performed_via_github_app
+
+module Webhook_issues_locked_issue_user =
+  Schemas_webhooks_3.Webhook_issues_locked_issue_user
+
+module Webhook_issues_locked_issue =
+  Schemas_webhooks_3.Webhook_issues_locked_issue
+
+module Webhook_issues_locked = Schemas_webhooks_3.Webhook_issues_locked
+
+module Webhook_issues_milestoned_issue_assignee =
+  Schemas_webhooks_3.Webhook_issues_milestoned_issue_assignee
+
+module Webhook_issues_milestoned_issue_performed_via_github_app =
+  Schemas_webhooks_3.Webhook_issues_milestoned_issue_performed_via_github_app
+
+module Webhook_issues_milestoned_issue =
+  Schemas_webhooks_3.Webhook_issues_milestoned_issue
+
+module Webhook_issues_milestoned = Schemas_webhooks_3.Webhook_issues_milestoned
+
+module Webhook_issues_opened_changes_old_issue_performed_via_github_app =
+  Schemas_webhooks_3
+  .Webhook_issues_opened_changes_old_issue_performed_via_github_app
+
+module Webhook_issues_opened_changes_old_issue =
+  Schemas_webhooks_3.Webhook_issues_opened_changes_old_issue
+
+module Webhook_issues_opened_changes_old_repository_created_at =
+  Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
+
+module Webhook_issues_opened_changes_old_repository_license =
+  Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license
+
+module Webhook_issues_opened_changes_old_repository_pushed_at =
+  Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
+
+module Webhook_issues_opened_changes_old_repository_visibility =
+  Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
+
+module Webhook_issues_opened_changes_old_repository =
+  Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository
+
+module Webhook_issues_opened_changes =
+  Schemas_webhooks_4.Webhook_issues_opened_changes
+
+module Webhook_issues_opened_issue =
+  Schemas_webhooks_4.Webhook_issues_opened_issue
+
+module Webhook_issues_opened = Schemas_webhooks_4.Webhook_issues_opened
+module Webhooks_issue_2 = Schemas_webhooks_4.Webhooks_issue_2
+module Webhook_issues_pinned = Schemas_webhooks_4.Webhook_issues_pinned
+
+module Webhook_issues_reopened_issue_labels_item =
+  Schemas_webhooks_4.Webhook_issues_reopened_issue_labels_item
+
+module Webhook_issues_reopened_issue_performed_via_github_app =
+  Schemas_webhooks_4.Webhook_issues_reopened_issue_performed_via_github_app
+
+module Webhook_issues_reopened_issue =
+  Schemas_webhooks_4.Webhook_issues_reopened_issue
+
+module Webhook_issues_reopened = Schemas_webhooks_4.Webhook_issues_reopened
+
+module Webhook_issues_status_changed_changes_status_from =
+  Schemas_webhooks_4.Webhook_issues_status_changed_changes_status_from
+
+module Webhook_issues_status_changed_changes_status =
+  Schemas_webhooks_4.Webhook_issues_status_changed_changes_status
+
+module Webhook_issues_status_changed_changes_state_from =
+  Schemas_webhooks_4.Webhook_issues_status_changed_changes_state_from
+
+module Webhook_issues_status_changed_changes_state =
+  Schemas_webhooks_4.Webhook_issues_status_changed_changes_state
+
+module Webhook_issues_status_changed_changes_state_reason =
+  Schemas_webhooks_4.Webhook_issues_status_changed_changes_state_reason
+
+module Webhook_issues_status_changed_changes =
+  Schemas_webhooks_4.Webhook_issues_status_changed_changes
+
+module Webhook_issues_status_changed_status =
+  Schemas_webhooks_4.Webhook_issues_status_changed_status
+
+module Webhook_issues_status_changed =
+  Schemas_webhooks_4.Webhook_issues_status_changed
+
+module Webhook_issues_transferred_changes_new_issue =
+  Schemas_webhooks_4.Webhook_issues_transferred_changes_new_issue
+
+module Webhook_issues_transferred_changes_new_repository =
+  Schemas_webhooks_4.Webhook_issues_transferred_changes_new_repository
+
+module Webhook_issues_transferred_changes =
+  Schemas_webhooks_4.Webhook_issues_transferred_changes
+
+module Webhook_issues_transferred =
+  Schemas_webhooks_4.Webhook_issues_transferred
+
+module Webhook_issues_typed = Schemas_webhooks_4.Webhook_issues_typed
+module Webhooks_user_mannequin = Schemas_webhooks_4.Webhooks_user_mannequin
+module Webhook_issues_unassigned = Schemas_webhooks_4.Webhook_issues_unassigned
+module Webhook_issues_unlabeled = Schemas_webhooks_4.Webhook_issues_unlabeled
+
+module Webhook_issues_unlocked_issue_performed_via_github_app =
+  Schemas_webhooks_4.Webhook_issues_unlocked_issue_performed_via_github_app
+
+module Webhook_issues_unlocked_issue =
+  Schemas_webhooks_4.Webhook_issues_unlocked_issue
+
+module Webhook_issues_unlocked = Schemas_webhooks_4.Webhook_issues_unlocked
+module Webhook_issues_unpinned = Schemas_webhooks_4.Webhook_issues_unpinned
+module Webhook_issues_untyped = Schemas_webhooks_4.Webhook_issues_untyped
+
+module Webhooks_label_archived_archived_by =
+  Schemas_webhooks_4.Webhooks_label_archived_archived_by
+
+module Webhooks_label_archived = Schemas_webhooks_4.Webhooks_label_archived
+module Webhook_label_archived = Schemas_webhooks_4.Webhook_label_archived
+module Webhook_label_created = Schemas_webhooks_4.Webhook_label_created
+module Webhook_label_deleted = Schemas_webhooks_4.Webhook_label_deleted
+
+module Webhook_label_edited_changes_color =
+  Schemas_webhooks_4.Webhook_label_edited_changes_color
+
+module Webhook_label_edited_changes_description =
+  Schemas_webhooks_4.Webhook_label_edited_changes_description
+
+module Webhook_label_edited_changes_name =
+  Schemas_webhooks_4.Webhook_label_edited_changes_name
+
+module Webhook_label_edited_changes =
+  Schemas_webhooks_4.Webhook_label_edited_changes
+
+module Webhook_label_edited = Schemas_webhooks_4.Webhook_label_edited
+
+module Webhooks_label_unarchived_archived_by =
+  Schemas_webhooks_4.Webhooks_label_unarchived_archived_by
+
+module Webhooks_label_unarchived = Schemas_webhooks_4.Webhooks_label_unarchived
+module Webhook_label_unarchived = Schemas_webhooks_4.Webhook_label_unarchived
+
+module Webhooks_marketplace_purchase_account =
+  Schemas_webhooks_4.Webhooks_marketplace_purchase_account
+
+module Webhooks_marketplace_purchase_plan_price_model =
+  Schemas_webhooks_4.Webhooks_marketplace_purchase_plan_price_model
+
+module Webhooks_marketplace_purchase_plan =
+  Schemas_webhooks_4.Webhooks_marketplace_purchase_plan
+
+module Webhooks_marketplace_purchase =
+  Schemas_webhooks_4.Webhooks_marketplace_purchase
+
+module Webhooks_previous_marketplace_purchase_account =
+  Schemas_webhooks_4.Webhooks_previous_marketplace_purchase_account
+
+module Webhooks_previous_marketplace_purchase_plan =
+  Schemas_webhooks_4.Webhooks_previous_marketplace_purchase_plan
+
+module Webhooks_previous_marketplace_purchase =
+  Schemas_webhooks_4.Webhooks_previous_marketplace_purchase
+
+module Webhook_marketplace_purchase_cancelled =
+  Schemas_webhooks_4.Webhook_marketplace_purchase_cancelled
+
+module Webhook_marketplace_purchase_changed_previous_marketplace_purchase =
+  Schemas_webhooks_4
+  .Webhook_marketplace_purchase_changed_previous_marketplace_purchase
+
+module Webhook_marketplace_purchase_changed =
+  Schemas_webhooks_4.Webhook_marketplace_purchase_changed
+
+module Webhook_marketplace_purchase_pending_change_previous_marketplace_purchase =
+  Schemas_webhooks_4
+  .Webhook_marketplace_purchase_pending_change_previous_marketplace_purchase
+
+module Webhook_marketplace_purchase_pending_change =
+  Schemas_webhooks_4.Webhook_marketplace_purchase_pending_change
+
+module
+  Webhook_marketplace_purchase_pending_change_cancelled_marketplace_purchase_plan =
+  Schemas_webhooks_4
+  .Webhook_marketplace_purchase_pending_change_cancelled_marketplace_purchase_plan
+
+module
+  Webhook_marketplace_purchase_pending_change_cancelled_marketplace_purchase =
+  Schemas_webhooks_4
+  .Webhook_marketplace_purchase_pending_change_cancelled_marketplace_purchase
+
+module Webhook_marketplace_purchase_pending_change_cancelled =
+  Schemas_webhooks_4.Webhook_marketplace_purchase_pending_change_cancelled
+
+module Webhook_marketplace_purchase_purchased =
+  Schemas_webhooks_4.Webhook_marketplace_purchase_purchased
+
+module Webhook_member_added_changes_permission_to =
+  Schemas_webhooks_4.Webhook_member_added_changes_permission_to
+
+module Webhook_member_added_changes_permission =
+  Schemas_webhooks_4.Webhook_member_added_changes_permission
+
+module Webhook_member_added_changes_role_name =
+  Schemas_webhooks_4.Webhook_member_added_changes_role_name
+
+module Webhook_member_added_changes =
+  Schemas_webhooks_4.Webhook_member_added_changes
+
+module Webhook_member_added = Schemas_webhooks_4.Webhook_member_added
+
+module Webhook_member_edited_changes_old_permission =
+  Schemas_webhooks_4.Webhook_member_edited_changes_old_permission
+
+module Webhook_member_edited_changes_permission =
+  Schemas_webhooks_4.Webhook_member_edited_changes_permission
+
+module Webhook_member_edited_changes =
+  Schemas_webhooks_4.Webhook_member_edited_changes
+
+module Webhook_member_edited = Schemas_webhooks_4.Webhook_member_edited
+module Webhook_member_removed = Schemas_webhooks_4.Webhook_member_removed
+
+module Webhooks_team_parent_privacy =
+  Schemas_webhooks_4.Webhooks_team_parent_privacy
+
+module Webhooks_team_parent_notification_setting =
+  Schemas_webhooks_4.Webhooks_team_parent_notification_setting
+
+module Webhooks_team_parent = Schemas_webhooks_4.Webhooks_team_parent
+
+module Webhooks_team_notification_setting =
+  Schemas_webhooks_4.Webhooks_team_notification_setting
+
+module Webhooks_team = Schemas_webhooks_4.Webhooks_team
+module Webhook_membership_added = Schemas_webhooks_4.Webhook_membership_added
+
+module Webhook_membership_removed_scope =
+  Schemas_webhooks_4.Webhook_membership_removed_scope
+
+module Webhook_membership_removed =
+  Schemas_webhooks_4.Webhook_membership_removed
+
+module Merge_group = Schemas_webhooks_4.Merge_group
+
+module Webhook_merge_group_checks_requested =
+  Schemas_webhooks_4.Webhook_merge_group_checks_requested
+
+module Webhook_merge_group_destroyed_reason =
+  Schemas_webhooks_4.Webhook_merge_group_destroyed_reason
+
+module Webhook_merge_group_destroyed =
+  Schemas_webhooks_4.Webhook_merge_group_destroyed
+
+module Webhook_meta_deleted_hook_config_content_type =
+  Schemas_webhooks_4.Webhook_meta_deleted_hook_config_content_type
+
+module Webhook_meta_deleted_hook_config =
+  Schemas_webhooks_4.Webhook_meta_deleted_hook_config
+
+module Webhook_meta_deleted_hook_events_item =
+  Schemas_webhooks_4.Webhook_meta_deleted_hook_events_item
+
+module Webhook_meta_deleted_hook = Schemas_webhooks_4.Webhook_meta_deleted_hook
+module Webhook_meta_deleted = Schemas_webhooks_4.Webhook_meta_deleted
+module Webhook_milestone_closed = Schemas_webhooks_4.Webhook_milestone_closed
+module Webhooks_milestone_3 = Schemas_webhooks_4.Webhooks_milestone_3
+module Webhook_milestone_created = Schemas_webhooks_4.Webhook_milestone_created
+module Webhook_milestone_deleted = Schemas_webhooks_4.Webhook_milestone_deleted
+
+module Webhook_milestone_edited_changes_due_on =
+  Schemas_webhooks_4.Webhook_milestone_edited_changes_due_on
+
+module Webhook_milestone_edited_changes_title =
+  Schemas_webhooks_4.Webhook_milestone_edited_changes_title
+
+module Webhook_milestone_edited_changes =
+  Schemas_webhooks_4.Webhook_milestone_edited_changes
+
+module Webhook_milestone_edited = Schemas_webhooks_4.Webhook_milestone_edited
+module Webhook_milestone_opened = Schemas_webhooks_4.Webhook_milestone_opened
+module Webhook_org_block_blocked = Schemas_webhooks_4.Webhook_org_block_blocked
+
+module Webhook_org_block_unblocked =
+  Schemas_webhooks_5.Webhook_org_block_unblocked
+
+module Webhooks_membership = Schemas_webhooks_5.Webhooks_membership
+
+module Webhook_organization_deleted =
+  Schemas_webhooks_5.Webhook_organization_deleted
+
+module Webhook_organization_member_added =
+  Schemas_webhooks_5.Webhook_organization_member_added
+
+module Webhook_organization_member_invited_invitation =
+  Schemas_webhooks_5.Webhook_organization_member_invited_invitation
+
+module Webhook_organization_member_invited =
+  Schemas_webhooks_5.Webhook_organization_member_invited
+
+module Webhook_organization_member_removed =
+  Schemas_webhooks_5.Webhook_organization_member_removed
+
+module Webhook_organization_renamed_changes_login =
+  Schemas_webhooks_5.Webhook_organization_renamed_changes_login
+
+module Webhook_organization_renamed_changes =
+  Schemas_webhooks_5.Webhook_organization_renamed_changes
+
+module Webhook_organization_renamed =
+  Schemas_webhooks_5.Webhook_organization_renamed
+
+module Webhook_package_published_package_package_version_body =
+  Schemas_webhooks_5.Webhook_package_published_package_package_version_body
+
+module Webhook_package_published_package_package_version_container_metadata_tag =
+  Schemas_webhooks_5
+  .Webhook_package_published_package_package_version_container_metadata_tag
+
+module Webhook_package_published_package_package_version_container_metadata =
+  Schemas_webhooks_5
+  .Webhook_package_published_package_package_version_container_metadata
+
+module Webhook_package_published_package_package_version_docker_metadata_item =
+  Schemas_webhooks_5
+  .Webhook_package_published_package_package_version_docker_metadata_item
+
+module Webhook_package_published_package_package_version_npm_metadata =
+  Schemas_webhooks_5
+  .Webhook_package_published_package_package_version_npm_metadata
+
+module
+  Webhook_package_published_package_package_version_nuget_metadata_item_value_with_url =
+  Schemas_webhooks_5
+  .Webhook_package_published_package_package_version_nuget_metadata_item_value_with_url
+
+module
+  Webhook_package_published_package_package_version_nuget_metadata_item_value =
+  Schemas_webhooks_5
+  .Webhook_package_published_package_package_version_nuget_metadata_item_value
+
+module Webhook_package_published_package_package_version_nuget_metadata_item =
+  Schemas_webhooks_5
+  .Webhook_package_published_package_package_version_nuget_metadata_item
+
+module Webhook_package_published_package_package_version_package_files_item =
+  Schemas_webhooks_5
+  .Webhook_package_published_package_package_version_package_files_item
+
+module Webhook_package_published_package_package_version_release =
+  Schemas_webhooks_5.Webhook_package_published_package_package_version_release
+
+module Webhook_rubygems_metadata_version_info =
+  Schemas_webhooks_5.Webhook_rubygems_metadata_version_info
+
+module Webhook_rubygems_metadata = Schemas_webhooks_5.Webhook_rubygems_metadata
+
+module Webhook_package_published_package_package_version =
+  Schemas_webhooks_5.Webhook_package_published_package_package_version
+
+module Webhook_package_published_package_registry =
+  Schemas_webhooks_5.Webhook_package_published_package_registry
+
+module Webhook_package_published_package =
+  Schemas_webhooks_5.Webhook_package_published_package
+
+module Webhook_package_published = Schemas_webhooks_5.Webhook_package_published
+
+module Webhook_package_updated_package_package_version_package_files_item =
+  Schemas_webhooks_5
+  .Webhook_package_updated_package_package_version_package_files_item
+
+module Webhook_package_updated_package_package_version_release =
+  Schemas_webhooks_5.Webhook_package_updated_package_package_version_release
+
+module Webhook_package_updated_package_package_version =
+  Schemas_webhooks_5.Webhook_package_updated_package_package_version
+
+module Webhook_package_updated_package =
+  Schemas_webhooks_5.Webhook_package_updated_package
+
+module Webhook_package_updated = Schemas_webhooks_5.Webhook_package_updated
+module Webhook_page_build_build = Schemas_webhooks_5.Webhook_page_build_build
+module Webhook_page_build = Schemas_webhooks_5.Webhook_page_build
+
+module Personal_access_token_request_permissions_added =
+  Schemas_webhooks_5.Personal_access_token_request_permissions_added
+
+module Personal_access_token_request_permissions_upgraded =
+  Schemas_webhooks_5.Personal_access_token_request_permissions_upgraded
+
+module Personal_access_token_request_permissions_result =
+  Schemas_webhooks_5.Personal_access_token_request_permissions_result
+
+module Personal_access_token_request_repository_selection =
+  Schemas_webhooks_5.Personal_access_token_request_repository_selection
+
+module Personal_access_token_request =
+  Schemas_webhooks_5.Personal_access_token_request
+
+module Webhook_personal_access_token_request_approved =
+  Schemas_webhooks_5.Webhook_personal_access_token_request_approved
+
+module Webhook_personal_access_token_request_cancelled =
+  Schemas_webhooks_5.Webhook_personal_access_token_request_cancelled
+
+module Webhook_personal_access_token_request_created =
+  Schemas_webhooks_5.Webhook_personal_access_token_request_created
+
+module Webhook_personal_access_token_request_denied =
+  Schemas_webhooks_5.Webhook_personal_access_token_request_denied
+
+module Webhook_ping_hook_config = Schemas_webhooks_5.Webhook_ping_hook_config
+module Webhook_ping_hook = Schemas_webhooks_5.Webhook_ping_hook
+module Webhook_ping = Schemas_webhooks_5.Webhook_ping
+
+module Webhook_project_card_converted_changes =
+  Schemas_webhooks_5.Webhook_project_card_converted_changes
+
+module Webhooks_project_card = Schemas_webhooks_5.Webhooks_project_card
+
+module Webhook_project_card_converted =
+  Schemas_webhooks_5.Webhook_project_card_converted
+
+module Webhook_project_card_created =
+  Schemas_webhooks_5.Webhook_project_card_created
+
+module Webhook_project_card_deleted_project_card =
+  Schemas_webhooks_5.Webhook_project_card_deleted_project_card
+
+module Webhook_project_card_deleted =
+  Schemas_webhooks_5.Webhook_project_card_deleted
+
+module Webhook_project_card_edited_changes_note =
+  Schemas_webhooks_5.Webhook_project_card_edited_changes_note
+
+module Webhook_project_card_edited_changes =
+  Schemas_webhooks_5.Webhook_project_card_edited_changes
+
+module Webhook_project_card_edited =
+  Schemas_webhooks_5.Webhook_project_card_edited
+
+module Webhook_project_card_moved_changes_column_id =
+  Schemas_webhooks_5.Webhook_project_card_moved_changes_column_id
+
+module Webhook_project_card_moved_changes =
+  Schemas_webhooks_5.Webhook_project_card_moved_changes
+
+module Webhook_project_card_moved_project_card_creator =
+  Schemas_webhooks_5.Webhook_project_card_moved_project_card_creator
+
+module Webhook_project_card_moved_project_card =
+  Schemas_webhooks_5.Webhook_project_card_moved_project_card
+
+module Webhook_project_card_moved =
+  Schemas_webhooks_5.Webhook_project_card_moved
+
+module Webhooks_project_state = Schemas_webhooks_5.Webhooks_project_state
+module Webhooks_project = Schemas_webhooks_5.Webhooks_project
+module Webhook_project_closed = Schemas_webhooks_5.Webhook_project_closed
+module Webhooks_project_column = Schemas_webhooks_5.Webhooks_project_column
+
+module Webhook_project_column_created =
+  Schemas_webhooks_5.Webhook_project_column_created
+
+module Webhook_project_column_deleted =
+  Schemas_webhooks_5.Webhook_project_column_deleted
+
+module Webhook_project_column_edited_changes =
+  Schemas_webhooks_5.Webhook_project_column_edited_changes
+
+module Webhook_project_column_edited =
+  Schemas_webhooks_5.Webhook_project_column_edited
+
+module Webhook_project_column_moved =
+  Schemas_webhooks_5.Webhook_project_column_moved
+
+module Webhook_project_created = Schemas_webhooks_5.Webhook_project_created
+module Webhook_project_deleted = Schemas_webhooks_5.Webhook_project_deleted
+
+module Webhook_project_edited_changes_body =
+  Schemas_webhooks_5.Webhook_project_edited_changes_body
+
+module Webhook_project_edited_changes_name =
+  Schemas_webhooks_5.Webhook_project_edited_changes_name
+
+module Webhook_project_edited_changes =
+  Schemas_webhooks_5.Webhook_project_edited_changes
+
+module Webhook_project_edited = Schemas_webhooks_5.Webhook_project_edited
+module Webhook_project_reopened = Schemas_webhooks_5.Webhook_project_reopened
+
+module Webhook_projects_v2_project_closed =
+  Schemas_webhooks_5.Webhook_projects_v2_project_closed
+
+module Webhook_projects_v2_project_created =
+  Schemas_webhooks_5.Webhook_projects_v2_project_created
+
+module Webhook_projects_v2_project_deleted =
+  Schemas_webhooks_5.Webhook_projects_v2_project_deleted
+
+module Webhook_projects_v2_project_edited_changes_public =
+  Schemas_webhooks_5.Webhook_projects_v2_project_edited_changes_public
+
+module Webhook_projects_v2_project_edited_changes_title =
+  Schemas_webhooks_5.Webhook_projects_v2_project_edited_changes_title
+
+module Webhook_projects_v2_project_edited_changes =
+  Schemas_webhooks_5.Webhook_projects_v2_project_edited_changes
+
+module Webhook_projects_v2_project_edited =
+  Schemas_webhooks_5.Webhook_projects_v2_project_edited
+
+module Webhooks_project_changes_archived_at =
+  Schemas_webhooks_5.Webhooks_project_changes_archived_at
+
+module Webhooks_project_changes = Schemas_webhooks_5.Webhooks_project_changes
+module Projects_v2_item = Schemas_webhooks_5.Projects_v2_item
+
+module Webhook_projects_v2_item_archived =
+  Schemas_webhooks_5.Webhook_projects_v2_item_archived
+
+module Webhook_projects_v2_item_converted_changes_content_type =
+  Schemas_webhooks_5.Webhook_projects_v2_item_converted_changes_content_type
+
+module Webhook_projects_v2_item_converted_changes =
+  Schemas_webhooks_5.Webhook_projects_v2_item_converted_changes
+
+module Webhook_projects_v2_item_converted =
+  Schemas_webhooks_5.Webhook_projects_v2_item_converted
+
+module Webhook_projects_v2_item_created =
+  Schemas_webhooks_5.Webhook_projects_v2_item_created
+
+module Webhook_projects_v2_item_deleted =
+  Schemas_webhooks_5.Webhook_projects_v2_item_deleted
+
+module Projects_v2_single_select_option =
+  Schemas_webhooks_5.Projects_v2_single_select_option
+
+module Projects_v2_iteration_setting =
+  Schemas_webhooks_5.Projects_v2_iteration_setting
+
+module Webhook_projects_v2_item_edited_changes_with_field_value_field_value_from =
+  Schemas_webhooks_5
+  .Webhook_projects_v2_item_edited_changes_with_field_value_field_value_from
+
+module Webhook_projects_v2_item_edited_changes_with_field_value_field_value =
+  Schemas_webhooks_5
+  .Webhook_projects_v2_item_edited_changes_with_field_value_field_value
+
+module Webhook_projects_v2_item_edited_changes_with_field_value =
+  Schemas_webhooks_5.Webhook_projects_v2_item_edited_changes_with_field_value
+
+module Webhook_projects_v2_item_edited_changes_with_body =
+  Schemas_webhooks_5.Webhook_projects_v2_item_edited_changes_with_body
+
+module Webhook_projects_v2_item_edited_changes =
+  Schemas_webhooks_5.Webhook_projects_v2_item_edited_changes
+
+module Webhook_projects_v2_item_edited =
+  Schemas_webhooks_5.Webhook_projects_v2_item_edited
+
+module Webhook_projects_v2_item_reordered_changes =
+  Schemas_webhooks_5.Webhook_projects_v2_item_reordered_changes
+
+module Webhook_projects_v2_item_reordered =
+  Schemas_webhooks_6.Webhook_projects_v2_item_reordered
+
+module Webhook_projects_v2_item_restored =
+  Schemas_webhooks_6.Webhook_projects_v2_item_restored
+
+module Webhook_projects_v2_project_reopened =
+  Schemas_webhooks_6.Webhook_projects_v2_project_reopened
+
+module Webhook_projects_v2_status_update_created =
+  Schemas_webhooks_6.Webhook_projects_v2_status_update_created
+
+module Webhook_projects_v2_status_update_deleted =
+  Schemas_webhooks_6.Webhook_projects_v2_status_update_deleted
+
+module Webhook_projects_v2_status_update_edited_changes_status_from =
+  Schemas_webhooks_6
+  .Webhook_projects_v2_status_update_edited_changes_status_from
+
+module Webhook_projects_v2_status_update_edited_changes_status =
+  Schemas_webhooks_6.Webhook_projects_v2_status_update_edited_changes_status
+
+module Webhook_projects_v2_status_update_edited_changes_start_date =
+  Schemas_webhooks_6.Webhook_projects_v2_status_update_edited_changes_start_date
+
+module Webhook_projects_v2_status_update_edited_changes =
+  Schemas_webhooks_6.Webhook_projects_v2_status_update_edited_changes
+
+module Webhook_projects_v2_status_update_edited =
+  Schemas_webhooks_6.Webhook_projects_v2_status_update_edited
+
+module Webhook_public = Schemas_webhooks_6.Webhook_public
+
+module Webhook_pull_request_assigned_pull_request_links =
+  Schemas_webhooks_6.Webhook_pull_request_assigned_pull_request_links
+
+module Webhook_pull_request_assigned_pull_request_auto_merge_merge_method =
+  Schemas_webhooks_6
+  .Webhook_pull_request_assigned_pull_request_auto_merge_merge_method
+
+module Webhook_pull_request_assigned_pull_request_auto_merge =
+  Schemas_webhooks_6.Webhook_pull_request_assigned_pull_request_auto_merge
+
+module Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message =
+  Schemas_webhooks_6
+  .Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
+
+module Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title =
+  Schemas_webhooks_6
+  .Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title
+
+module
+  Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message =
+  Schemas_webhooks_6
+  .Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
+
+module
+  Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title =
+  Schemas_webhooks_6
+  .Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
+
+module Webhook_pull_request_assigned_pull_request_base_repo =
+  Schemas_webhooks_6.Webhook_pull_request_assigned_pull_request_base_repo
+
+module Webhook_pull_request_assigned_pull_request_base =
+  Schemas_webhooks_6.Webhook_pull_request_assigned_pull_request_base
+
+module Webhook_pull_request_assigned_pull_request_head_repo =
+  Schemas_webhooks_6.Webhook_pull_request_assigned_pull_request_head_repo
+
+module Webhook_pull_request_assigned_pull_request_head =
+  Schemas_webhooks_6.Webhook_pull_request_assigned_pull_request_head
+
+module
+  Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team_parent =
+  Schemas_webhooks_6
+  .Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team_parent
+
+module Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team =
+  Schemas_webhooks_6
+  .Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team
+
+module Webhook_pull_request_assigned_pull_request_requested_reviewers_item =
+  Schemas_webhooks_6
+  .Webhook_pull_request_assigned_pull_request_requested_reviewers_item
+
+module Webhook_pull_request_assigned_pull_request_requested_teams_item =
+  Schemas_webhooks_6
+  .Webhook_pull_request_assigned_pull_request_requested_teams_item
+
+module Webhook_pull_request_assigned_pull_request_state =
+  Schemas_webhooks_6.Webhook_pull_request_assigned_pull_request_state
+
+module Webhook_pull_request_assigned_pull_request =
+  Schemas_webhooks_6.Webhook_pull_request_assigned_pull_request
+
+module Webhook_pull_request_assigned =
+  Schemas_webhooks_6.Webhook_pull_request_assigned
+
+module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo =
+  Schemas_webhooks_6
+  .Webhook_pull_request_auto_merge_disabled_pull_request_base_repo
+
+module Webhook_pull_request_auto_merge_disabled_pull_request_base =
+  Schemas_webhooks_6.Webhook_pull_request_auto_merge_disabled_pull_request_base
+
+module Webhook_pull_request_auto_merge_disabled_pull_request =
+  Schemas_webhooks_6.Webhook_pull_request_auto_merge_disabled_pull_request
+
+module Webhook_pull_request_auto_merge_disabled =
+  Schemas_webhooks_6.Webhook_pull_request_auto_merge_disabled
+
+module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo =
+  Schemas_webhooks_6
+  .Webhook_pull_request_auto_merge_enabled_pull_request_head_repo
+
+module Webhook_pull_request_auto_merge_enabled_pull_request_head =
+  Schemas_webhooks_6.Webhook_pull_request_auto_merge_enabled_pull_request_head
+
+module Webhook_pull_request_auto_merge_enabled_pull_request =
+  Schemas_webhooks_6.Webhook_pull_request_auto_merge_enabled_pull_request
+
+module Webhook_pull_request_auto_merge_enabled =
+  Schemas_webhooks_6.Webhook_pull_request_auto_merge_enabled
+
+module Pull_request_webhook_merge_commit_message =
+  Schemas_webhooks_6.Pull_request_webhook_merge_commit_message
+
+module Pull_request_webhook_merge_commit_title =
+  Schemas_webhooks_6.Pull_request_webhook_merge_commit_title
+
+module Pull_request_webhook_squash_merge_commit_message =
+  Schemas_webhooks_6.Pull_request_webhook_squash_merge_commit_message
+
+module Pull_request_webhook_squash_merge_commit_title =
+  Schemas_webhooks_6.Pull_request_webhook_squash_merge_commit_title
+
+module Pull_request_webhook = Schemas_webhooks_6.Pull_request_webhook
+
+module Webhook_pull_request_closed =
+  Schemas_webhooks_6.Webhook_pull_request_closed
+
+module Webhook_pull_request_converted_to_draft =
+  Schemas_webhooks_6.Webhook_pull_request_converted_to_draft
+
+module Webhooks_pull_request_5_base_repo =
+  Schemas_webhooks_6.Webhooks_pull_request_5_base_repo
+
+module Webhooks_pull_request_5_base =
+  Schemas_webhooks_6.Webhooks_pull_request_5_base
+
+module Webhooks_pull_request_5_requested_reviewers_item =
+  Schemas_webhooks_6.Webhooks_pull_request_5_requested_reviewers_item
+
+module Webhooks_pull_request_5 = Schemas_webhooks_6.Webhooks_pull_request_5
+
+module Webhook_pull_request_demilestoned =
+  Schemas_webhooks_6.Webhook_pull_request_demilestoned
+
+module Webhook_pull_request_dequeued_pull_request_base_repo =
+  Schemas_webhooks_6.Webhook_pull_request_dequeued_pull_request_base_repo
+
+module Webhook_pull_request_dequeued_pull_request_base =
+  Schemas_webhooks_6.Webhook_pull_request_dequeued_pull_request_base
+
+module Webhook_pull_request_dequeued_pull_request_requested_reviewers_item =
+  Schemas_webhooks_6
+  .Webhook_pull_request_dequeued_pull_request_requested_reviewers_item
+
+module Webhook_pull_request_dequeued_pull_request =
+  Schemas_webhooks_6.Webhook_pull_request_dequeued_pull_request
+
+module Webhook_pull_request_dequeued_reason =
+  Schemas_webhooks_6.Webhook_pull_request_dequeued_reason
+
+module Webhook_pull_request_dequeued =
+  Schemas_webhooks_6.Webhook_pull_request_dequeued
+
+module Webhook_pull_request_edited_changes_base =
+  Schemas_webhooks_6.Webhook_pull_request_edited_changes_base
+
+module Webhook_pull_request_edited_changes =
+  Schemas_webhooks_6.Webhook_pull_request_edited_changes
+
+module Webhook_pull_request_edited =
+  Schemas_webhooks_6.Webhook_pull_request_edited
+
+module Webhook_pull_request_enqueued_pull_request_base_repo =
+  Schemas_webhooks_6.Webhook_pull_request_enqueued_pull_request_base_repo
+
+module Webhook_pull_request_enqueued_pull_request_base =
+  Schemas_webhooks_6.Webhook_pull_request_enqueued_pull_request_base
+
+module Webhook_pull_request_enqueued_pull_request =
+  Schemas_webhooks_6.Webhook_pull_request_enqueued_pull_request
+
+module Webhook_pull_request_enqueued =
+  Schemas_webhooks_6.Webhook_pull_request_enqueued
+
+module Webhook_pull_request_labeled_pull_request =
+  Schemas_webhooks_6.Webhook_pull_request_labeled_pull_request
+
+module Webhook_pull_request_labeled =
+  Schemas_webhooks_6.Webhook_pull_request_labeled
+
+module Webhook_pull_request_locked_pull_request =
+  Schemas_webhooks_6.Webhook_pull_request_locked_pull_request
+
+module Webhook_pull_request_locked =
+  Schemas_webhooks_6.Webhook_pull_request_locked
+
+module Webhook_pull_request_milestoned =
+  Schemas_webhooks_6.Webhook_pull_request_milestoned
+
+module Webhook_pull_request_opened =
+  Schemas_webhooks_6.Webhook_pull_request_opened
+
+module Webhook_pull_request_ready_for_review =
+  Schemas_webhooks_6.Webhook_pull_request_ready_for_review
+
+module Webhook_pull_request_reopened =
+  Schemas_webhooks_6.Webhook_pull_request_reopened
+
+module Webhook_pull_request_review_comment_created_comment_side =
+  Schemas_webhooks_6.Webhook_pull_request_review_comment_created_comment_side
+
+module Webhook_pull_request_review_comment_created_comment =
+  Schemas_webhooks_6.Webhook_pull_request_review_comment_created_comment
+
+module Webhook_pull_request_review_comment_created_pull_request_head_repo =
+  Schemas_webhooks_6
+  .Webhook_pull_request_review_comment_created_pull_request_head_repo
+
+module Webhook_pull_request_review_comment_created_pull_request_head =
+  Schemas_webhooks_6
+  .Webhook_pull_request_review_comment_created_pull_request_head
+
+module Webhook_pull_request_review_comment_created_pull_request =
+  Schemas_webhooks_6.Webhook_pull_request_review_comment_created_pull_request
+
+module Webhook_pull_request_review_comment_created =
+  Schemas_webhooks_6.Webhook_pull_request_review_comment_created
+
+module Webhooks_review_comment = Schemas_webhooks_6.Webhooks_review_comment
+
+module Webhook_pull_request_review_comment_deleted_pull_request_head =
+  Schemas_webhooks_6
+  .Webhook_pull_request_review_comment_deleted_pull_request_head
+
+module Webhook_pull_request_review_comment_deleted_pull_request =
+  Schemas_webhooks_6.Webhook_pull_request_review_comment_deleted_pull_request
+
+module Webhook_pull_request_review_comment_deleted =
+  Schemas_webhooks_6.Webhook_pull_request_review_comment_deleted
+
+module Webhook_pull_request_review_comment_edited_pull_request_user =
+  Schemas_webhooks_6
+  .Webhook_pull_request_review_comment_edited_pull_request_user
+
+module Webhook_pull_request_review_comment_edited_pull_request =
+  Schemas_webhooks_6.Webhook_pull_request_review_comment_edited_pull_request
+
+module Webhook_pull_request_review_comment_edited =
+  Schemas_webhooks_6.Webhook_pull_request_review_comment_edited
+
+module Webhook_pull_request_review_dismissed_pull_request =
+  Schemas_webhooks_6.Webhook_pull_request_review_dismissed_pull_request
+
+module Webhook_pull_request_review_dismissed_review_links =
+  Schemas_webhooks_6.Webhook_pull_request_review_dismissed_review_links
+
+module Webhook_pull_request_review_dismissed_review_state =
+  Schemas_webhooks_6.Webhook_pull_request_review_dismissed_review_state
+
+module Webhook_pull_request_review_dismissed_review =
+  Schemas_webhooks_6.Webhook_pull_request_review_dismissed_review
+
+module Webhook_pull_request_review_dismissed =
+  Schemas_webhooks_6.Webhook_pull_request_review_dismissed
+
+module Webhook_pull_request_review_edited_changes =
+  Schemas_webhooks_6.Webhook_pull_request_review_edited_changes
+
+module Webhook_pull_request_review_edited_pull_request_base_repo =
+  Schemas_webhooks_6.Webhook_pull_request_review_edited_pull_request_base_repo
+
+module Webhook_pull_request_review_edited_pull_request_base =
+  Schemas_webhooks_6.Webhook_pull_request_review_edited_pull_request_base
+
+module Webhook_pull_request_review_edited_pull_request_head_repo =
+  Schemas_webhooks_6.Webhook_pull_request_review_edited_pull_request_head_repo
+
+module Webhook_pull_request_review_edited_pull_request_head =
+  Schemas_webhooks_6.Webhook_pull_request_review_edited_pull_request_head
+
+module Webhook_pull_request_review_edited_pull_request =
+  Schemas_webhooks_6.Webhook_pull_request_review_edited_pull_request
+
+module Webhooks_review = Schemas_webhooks_6.Webhooks_review
+
+module Webhook_pull_request_review_edited =
+  Schemas_webhooks_6.Webhook_pull_request_review_edited
+
+module
+  Webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request_base_repo_squash_merge_commit_message =
+  Schemas_webhooks_6
+  .Webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request_base_repo_squash_merge_commit_message
+
+module
+  Webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request_base_repo_squash_merge_commit_title =
+  Schemas_webhooks_6
+  .Webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request_base_repo_squash_merge_commit_title
+
+module
+  Webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request_base_repo =
+  Schemas_webhooks_6
+  .Webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request_base_repo
+
+module
+  Webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request_base =
+  Schemas_webhooks_6
+  .Webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request_base
+
+module
+  Webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request_requested_reviewers_item =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request_requested_reviewers_item
+
+module
+  Webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_request_removed_with_requested_reviewer_pull_request
+
+module Webhook_pull_request_review_request_removed_with_requested_reviewer =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_request_removed_with_requested_reviewer
+
+module
+  Webhook_pull_request_review_request_removed_with_requested_team_pull_request =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_request_removed_with_requested_team_pull_request
+
+module Webhook_pull_request_review_request_removed_with_requested_team =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_request_removed_with_requested_team
+
+module Webhook_pull_request_review_request_removed =
+  Schemas_webhooks_7.Webhook_pull_request_review_request_removed
+
+module
+  Webhook_pull_request_review_requested_with_requested_reviewer_pull_request =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_requested_with_requested_reviewer_pull_request
+
+module Webhook_pull_request_review_requested_with_requested_reviewer =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_requested_with_requested_reviewer
+
+module Webhook_pull_request_review_requested_with_requested_team_pull_request =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_requested_with_requested_team_pull_request
+
+module Webhook_pull_request_review_requested_with_requested_team =
+  Schemas_webhooks_7.Webhook_pull_request_review_requested_with_requested_team
+
+module Webhook_pull_request_review_requested =
+  Schemas_webhooks_7.Webhook_pull_request_review_requested
+
+module Webhook_pull_request_review_submitted_pull_request =
+  Schemas_webhooks_7.Webhook_pull_request_review_submitted_pull_request
+
+module Webhook_pull_request_review_submitted =
+  Schemas_webhooks_7.Webhook_pull_request_review_submitted
+
+module Webhook_pull_request_review_thread_resolved_pull_request_base_repo =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_thread_resolved_pull_request_base_repo
+
+module Webhook_pull_request_review_thread_resolved_pull_request_base =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_thread_resolved_pull_request_base
+
+module Webhook_pull_request_review_thread_resolved_pull_request_head_repo =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_thread_resolved_pull_request_head_repo
+
+module Webhook_pull_request_review_thread_resolved_pull_request_head =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_thread_resolved_pull_request_head
+
+module Webhook_pull_request_review_thread_resolved_pull_request =
+  Schemas_webhooks_7.Webhook_pull_request_review_thread_resolved_pull_request
+
+module Webhook_pull_request_review_thread_resolved_thread_comments_item =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_thread_resolved_thread_comments_item
+
+module Webhook_pull_request_review_thread_resolved_thread =
+  Schemas_webhooks_7.Webhook_pull_request_review_thread_resolved_thread
+
+module Webhook_pull_request_review_thread_resolved =
+  Schemas_webhooks_7.Webhook_pull_request_review_thread_resolved
+
+module Webhook_pull_request_review_thread_unresolved_pull_request_auto_merge =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_thread_unresolved_pull_request_auto_merge
+
+module Webhook_pull_request_review_thread_unresolved_pull_request =
+  Schemas_webhooks_7.Webhook_pull_request_review_thread_unresolved_pull_request
+
+module Webhook_pull_request_review_thread_unresolved_thread_comments_item =
+  Schemas_webhooks_7
+  .Webhook_pull_request_review_thread_unresolved_thread_comments_item
+
+module Webhook_pull_request_review_thread_unresolved_thread =
+  Schemas_webhooks_7.Webhook_pull_request_review_thread_unresolved_thread
+
+module Webhook_pull_request_review_thread_unresolved =
+  Schemas_webhooks_7.Webhook_pull_request_review_thread_unresolved
+
+module Webhook_pull_request_stacked_pull_request =
+  Schemas_webhooks_7.Webhook_pull_request_stacked_pull_request
+
+module Webhook_pull_request_stacked =
+  Schemas_webhooks_7.Webhook_pull_request_stacked
+
+module
+  Webhook_pull_request_synchronize_pull_request_head_repo_merge_commit_message =
+  Schemas_webhooks_7
+  .Webhook_pull_request_synchronize_pull_request_head_repo_merge_commit_message
+
+module
+  Webhook_pull_request_synchronize_pull_request_head_repo_merge_commit_title =
+  Schemas_webhooks_7
+  .Webhook_pull_request_synchronize_pull_request_head_repo_merge_commit_title
+
+module Webhook_pull_request_synchronize_pull_request_head_repo =
+  Schemas_webhooks_7.Webhook_pull_request_synchronize_pull_request_head_repo
+
+module Webhook_pull_request_synchronize_pull_request_head =
+  Schemas_webhooks_7.Webhook_pull_request_synchronize_pull_request_head
+
+module Webhook_pull_request_synchronize_pull_request =
+  Schemas_webhooks_7.Webhook_pull_request_synchronize_pull_request
+
+module Webhook_pull_request_synchronize =
+  Schemas_webhooks_7.Webhook_pull_request_synchronize
+
+module Webhook_pull_request_unassigned_pull_request_base =
+  Schemas_webhooks_7.Webhook_pull_request_unassigned_pull_request_base
+
+module Webhook_pull_request_unassigned_pull_request =
+  Schemas_webhooks_7.Webhook_pull_request_unassigned_pull_request
+
+module Webhook_pull_request_unassigned =
+  Schemas_webhooks_7.Webhook_pull_request_unassigned
+
+module Webhook_pull_request_unlabeled_pull_request_head_repo =
+  Schemas_webhooks_7.Webhook_pull_request_unlabeled_pull_request_head_repo
+
+module Webhook_pull_request_unlabeled_pull_request_head =
+  Schemas_webhooks_7.Webhook_pull_request_unlabeled_pull_request_head
+
+module Webhook_pull_request_unlabeled_pull_request =
+  Schemas_webhooks_7.Webhook_pull_request_unlabeled_pull_request
+
+module Webhook_pull_request_unlabeled =
+  Schemas_webhooks_7.Webhook_pull_request_unlabeled
+
+module Webhook_pull_request_unlocked_pull_request =
+  Schemas_webhooks_7.Webhook_pull_request_unlocked_pull_request
+
+module Webhook_pull_request_unlocked =
+  Schemas_webhooks_7.Webhook_pull_request_unlocked
+
+module Webhook_push_commits_item = Schemas_webhooks_7.Webhook_push_commits_item
+module Webhook_push_head_commit = Schemas_webhooks_7.Webhook_push_head_commit
+module Webhook_push_pusher = Schemas_webhooks_7.Webhook_push_pusher
+module Webhook_push = Schemas_webhooks_7.Webhook_push
+
+module Webhook_registry_package_published_registry_package_owner =
+  Schemas_webhooks_7.Webhook_registry_package_published_registry_package_owner
+
+module
+  Webhook_registry_package_published_registry_package_package_version_container_metadata =
+  Schemas_webhooks_7
+  .Webhook_registry_package_published_registry_package_package_version_container_metadata
+
+module
+  Webhook_registry_package_published_registry_package_package_version_npm_metadata =
+  Schemas_webhooks_7
+  .Webhook_registry_package_published_registry_package_package_version_npm_metadata
+
+module
+  Webhook_registry_package_published_registry_package_package_version_nuget_metadata_item_id =
+  Schemas_webhooks_7
+  .Webhook_registry_package_published_registry_package_package_version_nuget_metadata_item_id
+
+module
+  Webhook_registry_package_published_registry_package_package_version_nuget_metadata_item =
+  Schemas_webhooks_7
+  .Webhook_registry_package_published_registry_package_package_version_nuget_metadata_item
+
+module
+  Webhook_registry_package_published_registry_package_package_version_package_files_item =
+  Schemas_webhooks_7
+  .Webhook_registry_package_published_registry_package_package_version_package_files_item
+
+module
+  Webhook_registry_package_published_registry_package_package_version_release =
+  Schemas_webhooks_7
+  .Webhook_registry_package_published_registry_package_package_version_release
+
+module Webhook_registry_package_published_registry_package_package_version =
+  Schemas_webhooks_7
+  .Webhook_registry_package_published_registry_package_package_version
+
+module Webhook_registry_package_published_registry_package_registry =
+  Schemas_webhooks_7
+  .Webhook_registry_package_published_registry_package_registry
+
+module Webhook_registry_package_published_registry_package =
+  Schemas_webhooks_7.Webhook_registry_package_published_registry_package
+
+module Webhook_registry_package_published =
+  Schemas_webhooks_7.Webhook_registry_package_published
+
+module
+  Webhook_registry_package_updated_registry_package_package_version_docker_metadata_item =
+  Schemas_webhooks_7
+  .Webhook_registry_package_updated_registry_package_package_version_docker_metadata_item
+
+module
+  Webhook_registry_package_updated_registry_package_package_version_package_files_item =
+  Schemas_webhooks_7
+  .Webhook_registry_package_updated_registry_package_package_version_package_files_item
+
+module Webhook_registry_package_updated_registry_package_package_version_release =
+  Schemas_webhooks_7
+  .Webhook_registry_package_updated_registry_package_package_version_release
+
+module Webhook_registry_package_updated_registry_package_package_version =
+  Schemas_webhooks_7
+  .Webhook_registry_package_updated_registry_package_package_version
+
+module Webhook_registry_package_updated_registry_package =
+  Schemas_webhooks_7.Webhook_registry_package_updated_registry_package
+
+module Webhook_registry_package_updated =
+  Schemas_webhooks_7.Webhook_registry_package_updated
+
+module Webhooks_release_assets_item =
+  Schemas_webhooks_7.Webhooks_release_assets_item
+
+module Webhooks_release = Schemas_webhooks_7.Webhooks_release
+module Webhook_release_created = Schemas_webhooks_7.Webhook_release_created
+module Webhook_release_deleted = Schemas_webhooks_7.Webhook_release_deleted
+
+module Webhook_release_edited_changes_tag_name =
+  Schemas_webhooks_7.Webhook_release_edited_changes_tag_name
+
+module Webhook_release_edited_changes_make_latest =
+  Schemas_webhooks_7.Webhook_release_edited_changes_make_latest
+
+module Webhook_release_edited_changes =
+  Schemas_webhooks_7.Webhook_release_edited_changes
+
+module Webhook_release_edited = Schemas_webhooks_7.Webhook_release_edited
+
+module Webhook_release_prereleased_release_assets_item =
+  Schemas_webhooks_7.Webhook_release_prereleased_release_assets_item
+
+module Webhook_release_prereleased_release =
+  Schemas_webhooks_7.Webhook_release_prereleased_release
+
+module Webhook_release_prereleased =
+  Schemas_webhooks_7.Webhook_release_prereleased
+
+module Webhooks_release_1_assets_item =
+  Schemas_webhooks_7.Webhooks_release_1_assets_item
+
+module Webhooks_release_1 = Schemas_webhooks_7.Webhooks_release_1
+module Webhook_release_published = Schemas_webhooks_7.Webhook_release_published
+module Webhook_release_released = Schemas_webhooks_7.Webhook_release_released
+
+module Webhook_release_unpublished =
+  Schemas_webhooks_7.Webhook_release_unpublished
+
+module Webhook_repository_advisory_published =
+  Schemas_webhooks_7.Webhook_repository_advisory_published
+
+module Webhook_repository_advisory_reported =
+  Schemas_webhooks_7.Webhook_repository_advisory_reported
+
+module Webhook_repository_archived =
+  Schemas_webhooks_7.Webhook_repository_archived
+
+module Webhook_repository_created =
+  Schemas_webhooks_7.Webhook_repository_created
+
+module Webhook_repository_deleted =
+  Schemas_webhooks_7.Webhook_repository_deleted
+
+module Webhook_repository_dispatch_sample =
+  Schemas_webhooks_7.Webhook_repository_dispatch_sample
+
+module Webhook_repository_edited_changes_topics =
+  Schemas_webhooks_7.Webhook_repository_edited_changes_topics
+
+module Webhook_repository_edited_changes =
+  Schemas_webhooks_7.Webhook_repository_edited_changes
+
+module Webhook_repository_edited = Schemas_webhooks_7.Webhook_repository_edited
+
+module Webhook_repository_import_status =
+  Schemas_webhooks_7.Webhook_repository_import_status
+
+module Webhook_repository_import = Schemas_webhooks_7.Webhook_repository_import
+
+module Webhook_repository_privatized =
+  Schemas_webhooks_7.Webhook_repository_privatized
+
+module Webhook_repository_publicized =
+  Schemas_webhooks_7.Webhook_repository_publicized
+
+module Webhook_repository_renamed_changes_repository =
+  Schemas_webhooks_7.Webhook_repository_renamed_changes_repository
+
+module Webhook_repository_renamed_changes =
+  Schemas_webhooks_7.Webhook_repository_renamed_changes
+
+module Webhook_repository_renamed =
+  Schemas_webhooks_7.Webhook_repository_renamed
+
+module Webhook_repository_ruleset_created =
+  Schemas_webhooks_7.Webhook_repository_ruleset_created
+
+module Webhook_repository_ruleset_deleted =
+  Schemas_webhooks_7.Webhook_repository_ruleset_deleted
+
+module
+  Webhook_repository_ruleset_edited_changes_conditions_updated_item_changes_include =
+  Schemas_webhooks_7
+  .Webhook_repository_ruleset_edited_changes_conditions_updated_item_changes_include
+
+module Webhook_repository_ruleset_edited_changes_conditions_updated_item_changes =
+  Schemas_webhooks_7
+  .Webhook_repository_ruleset_edited_changes_conditions_updated_item_changes
+
+module Webhook_repository_ruleset_edited_changes_conditions_updated_item =
+  Schemas_webhooks_8
+  .Webhook_repository_ruleset_edited_changes_conditions_updated_item
+
+module Webhook_repository_ruleset_edited_changes_conditions =
+  Schemas_webhooks_8.Webhook_repository_ruleset_edited_changes_conditions
+
+module Webhook_repository_ruleset_edited_changes_rules_updated_item_changes =
+  Schemas_webhooks_8
+  .Webhook_repository_ruleset_edited_changes_rules_updated_item_changes
+
+module Webhook_repository_ruleset_edited_changes_rules_updated_item =
+  Schemas_webhooks_8
+  .Webhook_repository_ruleset_edited_changes_rules_updated_item
+
+module Webhook_repository_ruleset_edited_changes_rules =
+  Schemas_webhooks_8.Webhook_repository_ruleset_edited_changes_rules
+
+module Webhook_repository_ruleset_edited_changes =
+  Schemas_webhooks_8.Webhook_repository_ruleset_edited_changes
+
+module Webhook_repository_ruleset_edited =
+  Schemas_webhooks_8.Webhook_repository_ruleset_edited
+
+module Webhook_repository_transferred_changes_owner_from_organization =
+  Schemas_webhooks_8
+  .Webhook_repository_transferred_changes_owner_from_organization
+
+module Webhook_repository_transferred_changes_owner_from =
+  Schemas_webhooks_8.Webhook_repository_transferred_changes_owner_from
+
+module Webhook_repository_transferred_changes_owner =
+  Schemas_webhooks_8.Webhook_repository_transferred_changes_owner
+
+module Webhook_repository_transferred_changes =
+  Schemas_webhooks_8.Webhook_repository_transferred_changes
+
+module Webhook_repository_transferred =
+  Schemas_webhooks_8.Webhook_repository_transferred
+
+module Webhook_repository_unarchived =
+  Schemas_webhooks_8.Webhook_repository_unarchived
+
+module Webhooks_alert_state = Schemas_webhooks_8.Webhooks_alert_state
+module Webhooks_alert = Schemas_webhooks_8.Webhooks_alert
+
+module Webhook_repository_vulnerability_alert_create =
+  Schemas_webhooks_8.Webhook_repository_vulnerability_alert_create
+
+module Webhook_repository_vulnerability_alert_dismiss_alert =
+  Schemas_webhooks_8.Webhook_repository_vulnerability_alert_dismiss_alert
+
+module Webhook_repository_vulnerability_alert_dismiss =
+  Schemas_webhooks_8.Webhook_repository_vulnerability_alert_dismiss
+
+module Webhook_repository_vulnerability_alert_reopen =
+  Schemas_webhooks_8.Webhook_repository_vulnerability_alert_reopen
+
+module Webhook_repository_vulnerability_alert_resolve_alert_state =
+  Schemas_webhooks_8.Webhook_repository_vulnerability_alert_resolve_alert_state
+
+module Webhook_repository_vulnerability_alert_resolve_alert =
+  Schemas_webhooks_8.Webhook_repository_vulnerability_alert_resolve_alert
+
+module Webhook_repository_vulnerability_alert_resolve =
+  Schemas_webhooks_8.Webhook_repository_vulnerability_alert_resolve
+
+module Secret_scanning_alert_resolution_webhook =
+  Schemas_webhooks_8.Secret_scanning_alert_resolution_webhook
+
+module Secret_scanning_alert_webhook_secret_category =
+  Schemas_webhooks_8.Secret_scanning_alert_webhook_secret_category
+
+module Secret_scanning_alert_webhook =
+  Schemas_webhooks_8.Secret_scanning_alert_webhook
+
+module Webhook_secret_scanning_alert_assigned =
+  Schemas_webhooks_8.Webhook_secret_scanning_alert_assigned
+
+module Webhook_secret_scanning_alert_created =
+  Schemas_webhooks_8.Webhook_secret_scanning_alert_created
+
+module Webhook_secret_scanning_alert_location_created =
+  Schemas_webhooks_8.Webhook_secret_scanning_alert_location_created
+
+module Webhook_secret_scanning_alert_metadata_created =
+  Schemas_webhooks_8.Webhook_secret_scanning_alert_metadata_created
+
+module Webhook_secret_scanning_alert_metadata_removed =
+  Schemas_webhooks_8.Webhook_secret_scanning_alert_metadata_removed
+
+module Webhook_secret_scanning_alert_publicly_leaked =
+  Schemas_webhooks_8.Webhook_secret_scanning_alert_publicly_leaked
+
+module Webhook_secret_scanning_alert_reopened =
+  Schemas_webhooks_8.Webhook_secret_scanning_alert_reopened
+
+module Webhook_secret_scanning_alert_resolved =
+  Schemas_webhooks_8.Webhook_secret_scanning_alert_resolved
+
+module Webhook_secret_scanning_alert_unassigned =
+  Schemas_webhooks_8.Webhook_secret_scanning_alert_unassigned
+
+module Webhook_secret_scanning_alert_validated =
+  Schemas_webhooks_8.Webhook_secret_scanning_alert_validated
+
+module Webhook_secret_scanning_scan_completed_type =
+  Schemas_webhooks_8.Webhook_secret_scanning_scan_completed_type
+
+module Webhook_secret_scanning_scan_completed_source =
+  Schemas_webhooks_8.Webhook_secret_scanning_scan_completed_source
+
+module Webhook_secret_scanning_scan_completed_custom_pattern_scope =
+  Schemas_webhooks_8.Webhook_secret_scanning_scan_completed_custom_pattern_scope
+
+module Webhook_secret_scanning_scan_completed =
+  Schemas_webhooks_8.Webhook_secret_scanning_scan_completed
+
+module Webhooks_security_advisory_cwes_item =
+  Schemas_webhooks_8.Webhooks_security_advisory_cwes_item
+
+module Webhooks_security_advisory_identifiers_item =
+  Schemas_webhooks_8.Webhooks_security_advisory_identifiers_item
+
+module Webhooks_security_advisory_references_item =
+  Schemas_webhooks_8.Webhooks_security_advisory_references_item
+
+module Webhooks_security_advisory_vulnerabilities_item_first_patched_version =
+  Schemas_webhooks_8
+  .Webhooks_security_advisory_vulnerabilities_item_first_patched_version
+
+module Webhooks_security_advisory_vulnerabilities_item_package =
+  Schemas_webhooks_8.Webhooks_security_advisory_vulnerabilities_item_package
+
+module Webhooks_security_advisory_vulnerabilities_item =
+  Schemas_webhooks_8.Webhooks_security_advisory_vulnerabilities_item
+
+module Webhooks_security_advisory =
+  Schemas_webhooks_8.Webhooks_security_advisory
+
+module Webhook_security_advisory_published =
+  Schemas_webhooks_8.Webhook_security_advisory_published
+
+module Webhook_security_advisory_updated =
+  Schemas_webhooks_8.Webhook_security_advisory_updated
+
+module Webhook_security_advisory_withdrawn_security_advisory =
+  Schemas_webhooks_8.Webhook_security_advisory_withdrawn_security_advisory
+
+module Webhook_security_advisory_withdrawn =
+  Schemas_webhooks_8.Webhook_security_advisory_withdrawn
+
+module Webhook_security_and_analysis_changes_from =
+  Schemas_webhooks_8.Webhook_security_and_analysis_changes_from
+
+module Webhook_security_and_analysis_changes =
+  Schemas_webhooks_8.Webhook_security_and_analysis_changes
+
+module Webhook_security_and_analysis =
+  Schemas_webhooks_8.Webhook_security_and_analysis
+
+module Webhooks_sponsorship_tier = Schemas_webhooks_8.Webhooks_sponsorship_tier
+module Webhooks_sponsorship = Schemas_webhooks_8.Webhooks_sponsorship
+
+module Webhook_sponsorship_cancelled =
+  Schemas_webhooks_8.Webhook_sponsorship_cancelled
+
+module Webhook_sponsorship_created =
+  Schemas_webhooks_8.Webhook_sponsorship_created
+
+module Webhook_sponsorship_edited_changes_privacy_level =
+  Schemas_webhooks_8.Webhook_sponsorship_edited_changes_privacy_level
+
+module Webhook_sponsorship_edited_changes =
+  Schemas_webhooks_8.Webhook_sponsorship_edited_changes
+
+module Webhook_sponsorship_edited =
+  Schemas_webhooks_8.Webhook_sponsorship_edited
+
+module Webhook_sponsorship_pending_cancellation =
+  Schemas_webhooks_8.Webhook_sponsorship_pending_cancellation
+
+module Webhooks_changes_8_tier = Schemas_webhooks_8.Webhooks_changes_8_tier
+module Webhooks_changes_8 = Schemas_webhooks_8.Webhooks_changes_8
+
+module Webhook_sponsorship_pending_tier_change =
+  Schemas_webhooks_8.Webhook_sponsorship_pending_tier_change
+
+module Webhook_sponsorship_tier_changed =
+  Schemas_webhooks_8.Webhook_sponsorship_tier_changed
+
+module Webhook_star_created = Schemas_webhooks_8.Webhook_star_created
+module Webhook_star_deleted = Schemas_webhooks_8.Webhook_star_deleted
+
+module Webhook_status_branches_item_commit =
+  Schemas_webhooks_8.Webhook_status_branches_item_commit
+
+module Webhook_status_branches_item =
+  Schemas_webhooks_8.Webhook_status_branches_item
+
+module Webhook_status_commit_author =
+  Schemas_webhooks_8.Webhook_status_commit_author
+
+module Webhook_status_commit_commit_author =
+  Schemas_webhooks_8.Webhook_status_commit_commit_author
+
+module Webhook_status_commit_commit_verification_reason =
+  Schemas_webhooks_8.Webhook_status_commit_commit_verification_reason
+
+module Webhook_status_commit_commit_verification =
+  Schemas_webhooks_8.Webhook_status_commit_commit_verification
+
+module Webhook_status_commit_commit =
+  Schemas_webhooks_8.Webhook_status_commit_commit
+
+module Webhook_status_commit_parents_item =
+  Schemas_webhooks_8.Webhook_status_commit_parents_item
+
+module Webhook_status_commit = Schemas_webhooks_8.Webhook_status_commit
+module Webhook_status_state = Schemas_webhooks_8.Webhook_status_state
+module Webhook_status = Schemas_webhooks_8.Webhook_status
+
+module Webhook_sub_issues_parent_issue_added =
+  Schemas_webhooks_8.Webhook_sub_issues_parent_issue_added
+
+module Webhook_sub_issues_parent_issue_removed =
+  Schemas_webhooks_8.Webhook_sub_issues_parent_issue_removed
+
+module Webhook_sub_issues_sub_issue_added =
+  Schemas_webhooks_8.Webhook_sub_issues_sub_issue_added
+
+module Webhook_sub_issues_sub_issue_removed =
+  Schemas_webhooks_8.Webhook_sub_issues_sub_issue_removed
+
+module Webhooks_team_1 = Schemas_webhooks_8.Webhooks_team_1
+module Webhook_team_add = Schemas_webhooks_8.Webhook_team_add
+
+module Webhook_team_added_to_repository_repository =
+  Schemas_webhooks_8.Webhook_team_added_to_repository_repository
+
+module Webhook_team_added_to_repository =
+  Schemas_webhooks_8.Webhook_team_added_to_repository
+
+module Webhook_team_created = Schemas_webhooks_8.Webhook_team_created
+module Webhook_team_deleted = Schemas_webhooks_8.Webhook_team_deleted
+
+module Webhook_team_edited_changes_privacy =
+  Schemas_webhooks_8.Webhook_team_edited_changes_privacy
+
+module Webhook_team_edited_changes_notification_setting =
+  Schemas_webhooks_8.Webhook_team_edited_changes_notification_setting
+
+module Webhook_team_edited_changes_repository_permissions_from =
+  Schemas_webhooks_8.Webhook_team_edited_changes_repository_permissions_from
+
+module Webhook_team_edited_changes_repository_permissions =
+  Schemas_webhooks_8.Webhook_team_edited_changes_repository_permissions
+
+module Webhook_team_edited_changes_repository =
+  Schemas_webhooks_8.Webhook_team_edited_changes_repository
+
+module Webhook_team_edited_changes =
+  Schemas_webhooks_8.Webhook_team_edited_changes
+
+module Webhook_team_edited = Schemas_webhooks_8.Webhook_team_edited
+
+module Webhook_team_removed_from_repository =
+  Schemas_webhooks_8.Webhook_team_removed_from_repository
+
+module Webhook_watch_started = Schemas_webhooks_8.Webhook_watch_started
+module Webhook_workflow_dispatch = Schemas_webhooks_8.Webhook_workflow_dispatch
+
+module Webhook_workflow_job_completed_workflow_job_conclusion =
+  Schemas_webhooks_8.Webhook_workflow_job_completed_workflow_job_conclusion
+
+module Webhook_workflow_job_completed_workflow_job =
+  Schemas_webhooks_8.Webhook_workflow_job_completed_workflow_job
+
+module Webhook_workflow_job_completed =
+  Schemas_webhooks_9.Webhook_workflow_job_completed
+
+module Webhook_workflow_job_in_progress_workflow_job_status =
+  Schemas_webhooks_9.Webhook_workflow_job_in_progress_workflow_job_status
+
+module Webhook_workflow_job_in_progress_workflow_job_steps_item_status =
+  Schemas_webhooks_9
+  .Webhook_workflow_job_in_progress_workflow_job_steps_item_status
+
+module Webhook_workflow_job_in_progress_workflow_job_steps_item =
+  Schemas_webhooks_9.Webhook_workflow_job_in_progress_workflow_job_steps_item
+
+module Webhook_workflow_job_in_progress_workflow_job =
+  Schemas_webhooks_9.Webhook_workflow_job_in_progress_workflow_job
+
+module Webhook_workflow_job_in_progress =
+  Schemas_webhooks_9.Webhook_workflow_job_in_progress
+
+module Webhook_workflow_job_queued_workflow_job_status =
+  Schemas_webhooks_9.Webhook_workflow_job_queued_workflow_job_status
+
+module Webhook_workflow_job_queued_workflow_job_steps_item_conclusion =
+  Schemas_webhooks_9
+  .Webhook_workflow_job_queued_workflow_job_steps_item_conclusion
+
+module Webhook_workflow_job_queued_workflow_job_steps_item_status =
+  Schemas_webhooks_9.Webhook_workflow_job_queued_workflow_job_steps_item_status
+
+module Webhook_workflow_job_queued_workflow_job_steps_item =
+  Schemas_webhooks_9.Webhook_workflow_job_queued_workflow_job_steps_item
+
+module Webhook_workflow_job_queued_workflow_job =
+  Schemas_webhooks_9.Webhook_workflow_job_queued_workflow_job
+
+module Webhook_workflow_job_queued =
+  Schemas_webhooks_9.Webhook_workflow_job_queued
+
+module Webhook_workflow_job_waiting_workflow_job_steps_item_status =
+  Schemas_webhooks_9.Webhook_workflow_job_waiting_workflow_job_steps_item_status
+
+module Webhook_workflow_job_waiting_workflow_job_steps_item =
+  Schemas_webhooks_9.Webhook_workflow_job_waiting_workflow_job_steps_item
+
+module Webhook_workflow_job_waiting_workflow_job =
+  Schemas_webhooks_9.Webhook_workflow_job_waiting_workflow_job
+
+module Webhook_workflow_job_waiting =
+  Schemas_webhooks_9.Webhook_workflow_job_waiting
+
+module Webhook_workflow_run_completed_workflow_run_conclusion =
+  Schemas_webhooks_9.Webhook_workflow_run_completed_workflow_run_conclusion
+
+module Webhook_workflow_run_completed_workflow_run_head_commit_author =
+  Schemas_webhooks_9
+  .Webhook_workflow_run_completed_workflow_run_head_commit_author
+
+module Webhook_workflow_run_completed_workflow_run_head_commit =
+  Schemas_webhooks_9.Webhook_workflow_run_completed_workflow_run_head_commit
+
+module Webhook_workflow_run_completed_workflow_run_head_repository =
+  Schemas_webhooks_9.Webhook_workflow_run_completed_workflow_run_head_repository
+
+module Webhook_workflow_run_completed_workflow_run_pull_requests_item_base_repo =
+  Schemas_webhooks_9
+  .Webhook_workflow_run_completed_workflow_run_pull_requests_item_base_repo
+
+module Webhook_workflow_run_completed_workflow_run_pull_requests_item_base =
+  Schemas_webhooks_9
+  .Webhook_workflow_run_completed_workflow_run_pull_requests_item_base
+
+module Webhook_workflow_run_completed_workflow_run_pull_requests_item =
+  Schemas_webhooks_9
+  .Webhook_workflow_run_completed_workflow_run_pull_requests_item
+
+module Webhook_workflow_run_completed_workflow_run_referenced_workflows_item =
+  Schemas_webhooks_9
+  .Webhook_workflow_run_completed_workflow_run_referenced_workflows_item
+
+module Webhook_workflow_run_completed_workflow_run_status =
+  Schemas_webhooks_9.Webhook_workflow_run_completed_workflow_run_status
+
+module Webhook_workflow_run_completed_workflow_run =
+  Schemas_webhooks_9.Webhook_workflow_run_completed_workflow_run
+
+module Webhook_workflow_run_completed =
+  Schemas_webhooks_9.Webhook_workflow_run_completed
+
+module Webhook_workflow_run_in_progress_workflow_run_conclusion =
+  Schemas_webhooks_9.Webhook_workflow_run_in_progress_workflow_run_conclusion
+
+module Webhook_workflow_run_in_progress_workflow_run_head_repository =
+  Schemas_webhooks_9
+  .Webhook_workflow_run_in_progress_workflow_run_head_repository
+
+module Webhook_workflow_run_in_progress_workflow_run_repository =
+  Schemas_webhooks_9.Webhook_workflow_run_in_progress_workflow_run_repository
+
+module Webhook_workflow_run_in_progress_workflow_run_status =
+  Schemas_webhooks_9.Webhook_workflow_run_in_progress_workflow_run_status
+
+module Webhook_workflow_run_in_progress_workflow_run =
+  Schemas_webhooks_9.Webhook_workflow_run_in_progress_workflow_run
+
+module Webhook_workflow_run_in_progress =
+  Schemas_webhooks_9.Webhook_workflow_run_in_progress
+
+module Webhook_workflow_run_requested_workflow_run_conclusion =
+  Schemas_webhooks_9.Webhook_workflow_run_requested_workflow_run_conclusion
+
+module Webhook_workflow_run_requested_workflow_run_head_repository =
+  Schemas_webhooks_9.Webhook_workflow_run_requested_workflow_run_head_repository
+
+module Webhook_workflow_run_requested_workflow_run_pull_requests_item =
+  Schemas_webhooks_9
+  .Webhook_workflow_run_requested_workflow_run_pull_requests_item
+
+module Webhook_workflow_run_requested_workflow_run =
+  Schemas_webhooks_9.Webhook_workflow_run_requested_workflow_run
+
+module Webhook_workflow_run_requested =
+  Schemas_webhooks_9.Webhook_workflow_run_requested

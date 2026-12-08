@@ -110,7 +110,7 @@ module License_content = struct
     name : string;
     path : string;
     sha : string;
-    size : int;
+    size : int64;
     url : string;
     html_url : string option;
     git_url : string option;
@@ -119,7 +119,7 @@ module License_content = struct
     content : string;
     encoding : string;
     links : Schemas_84ed8e39.Content_file_links.t;
-    license : Schemas_62e6ad9a.License_simple.t option;
+    license : Schemas_2ed823b1.License_simple.t option;
   }
 
   let jsont =
@@ -160,8 +160,9 @@ module License_content = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "size"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
@@ -179,7 +180,7 @@ module License_content = struct
     |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
          ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.mem "license"
-         (Jsont.option Schemas_62e6ad9a.License_simple.jsont)
+         (Jsont.option Schemas_2ed823b1.License_simple.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

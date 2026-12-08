@@ -2,9 +2,9 @@
 
 [@@@warning "-30"]
 
-module Author_association = Schemas_99df5659.Author_association
-module Auto_merge = Schemas_bc93caff.Auto_merge
-module Auto_merge_merge_method = Schemas_bc93caff.Auto_merge_merge_method
+module Author_association = Schemas_bb59995c.Author_association
+module Auto_merge = Schemas_c6322d4f.Auto_merge
+module Auto_merge_merge_method = Schemas_c6322d4f.Auto_merge_merge_method
 
 module Code_quality_setup_runner_type =
   Schemas_caa1d171.Code_quality_setup_runner_type
@@ -64,7 +64,7 @@ module Code_scanning_alert_instance_list =
   Schemas_code_scanning.Code_scanning_alert_instance_list
 
 module Code_scanning_alert_instance_list_message =
-  Schemas_code_scanning.Code_scanning_alert_instance_list_message
+  Schemas_c773c5f9.Code_scanning_alert_instance_list_message
 
 module Code_scanning_alert_instance_message =
   Schemas_code_scanning.Code_scanning_alert_instance_message
@@ -90,7 +90,7 @@ module Code_scanning_alert_rule_summary_security_severity_level =
   Schemas_code_scanning.Code_scanning_alert_rule_summary_security_severity_level
 
 module Code_scanning_alert_rule_summary_severity =
-  Schemas_code_scanning.Code_scanning_alert_rule_summary_severity
+  Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity
 
 module Code_scanning_alert_set_state =
   Schemas_code_scanning.Code_scanning_alert_set_state
@@ -197,55 +197,55 @@ module Code_scanning_variant_analysis_status_2 =
   Schemas_code_scanning.Code_scanning_variant_analysis_status_2
 
 module Empty_object = Schemas_a044a305.Empty_object
-module Issue_type = Schemas_f4e7d67a.Issue_type
-module Issue_type_color = Schemas_f4e7d67a.Issue_type_color
-module License_simple = Schemas_62e6ad9a.License_simple
-module Link = Schemas_bc93caff.Link
-module Milestone = Schemas_5e2b74ea.Milestone
-module Milestone_state = Schemas_5e2b74ea.Milestone_state
+module Issue_type = Schemas_6ee156b4.Issue_type
+module Issue_type_color = Schemas_6ee156b4.Issue_type_color
+module License_simple = Schemas_2ed823b1.License_simple
+module Link = Schemas_c6322d4f.Link
+module Milestone = Schemas_f2679e2f.Milestone
+module Milestone_state = Schemas_f2679e2f.Milestone_state
 module Pull_request_simple = Schemas_bc93caff.Pull_request_simple
 module Pull_request_simple_head = Schemas_bc93caff.Pull_request_simple_head
 
 module Pull_request_simple_labels_item =
   Schemas_bc93caff.Pull_request_simple_labels_item
 
-module Pull_request_simple_links = Schemas_bc93caff.Pull_request_simple_links
-module Pull_request_stack = Schemas_bc93caff.Pull_request_stack
-module Pull_request_stack_base = Schemas_bc93caff.Pull_request_stack_base
+module Pull_request_simple_links = Schemas_c6322d4f.Pull_request_simple_links
+module Pull_request_stack = Schemas_c6322d4f.Pull_request_stack
+module Pull_request_stack_base = Schemas_c6322d4f.Pull_request_stack_base
 module Pull_requests_on_alerts = Schemas_code_scanning.Pull_requests_on_alerts
 
 module Pull_requests_on_alerts_state =
   Schemas_code_scanning.Pull_requests_on_alerts_state
 
-module Repository = Schemas_fa5c9b71.Repository
+module Repository = Schemas_9dfdcbde.Repository
 
 module Repository_code_search_index_status =
-  Schemas_fa5c9b71.Repository_code_search_index_status
+  Schemas_9dfdcbde.Repository_code_search_index_status
 
 module Repository_merge_commit_message =
-  Schemas_fa5c9b71.Repository_merge_commit_message
+  Schemas_9dfdcbde.Repository_merge_commit_message
 
 module Repository_merge_commit_title =
-  Schemas_fa5c9b71.Repository_merge_commit_title
+  Schemas_9dfdcbde.Repository_merge_commit_title
 
-module Repository_permissions = Schemas_7658fc2c.Repository_permissions
+module Repository_permissions = Schemas_a6ca531f.Repository_permissions
 
 module Repository_pull_request_creation_policy =
-  Schemas_fa5c9b71.Repository_pull_request_creation_policy
+  Schemas_9dfdcbde.Repository_pull_request_creation_policy
 
 module Repository_squash_merge_commit_message =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_message
+  Schemas_9dfdcbde.Repository_squash_merge_commit_message
 
 module Repository_squash_merge_commit_title =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_title
+  Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
-module Simple_repository = Schemas_ffecd695.Simple_repository
-module Simple_user = Schemas_4aaed86b.Simple_user
-module Team = Schemas_35c28a24.Team
-module Team_access_source = Schemas_35c28a24.Team_access_source
-module Team_permissions = Schemas_35c28a24.Team_permissions
-module Team_simple = Schemas_35c28a24.Team_simple
-module Team_simple_type = Schemas_35c28a24.Team_simple_type
+module Simple_repository = Schemas_7841dec4.Simple_repository
+module Simple_user = Schemas_9dead1de.Simple_user
+module Team = Schemas_29f80392.Team
+module Team_access_source = Schemas_29f80392.Team_access_source
+module Team_permissions = Schemas_29f80392.Team_permissions
+module Team_simple = Schemas_29f80392.Team_simple
+module Team_simple_type = Schemas_29f80392.Team_simple_type
 
 module List_alerts_for_org_direction = struct
   type t = Asc | Desc | Other of string

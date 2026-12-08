@@ -174,17 +174,6 @@ module Pull_request_review_comment_links = struct
   let make ~self ~html ~pull_request () = { self; html; pull_request }
 end
 
-module Pull_request_review_comment_start_side = struct
-  type t = LEFT | RIGHT | Other of string
-
-  let of_string = function "LEFT" -> LEFT | "RIGHT" -> RIGHT | s -> Other s
-  let to_string = function LEFT -> "LEFT" | RIGHT -> "RIGHT" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Pull_request_review_comment_start_side" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
 module Pull_request_review_comment_side = struct
   type t = LEFT | RIGHT | Other of string
 
@@ -193,17 +182,6 @@ module Pull_request_review_comment_side = struct
 
   let jsont =
     Jsont.map ~kind:"Pull_request_review_comment_side" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Pull_request_review_comment_subject_type = struct
-  type t = Line | File | Other of string
-
-  let of_string = function "line" -> Line | "file" -> File | s -> Other s
-  let to_string = function Line -> "line" | File -> "file" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Pull_request_review_comment_subject_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -225,22 +203,24 @@ module Pull_request_review_comment = struct
     commit_id : string;
     original_commit_id : string;
     in_reply_to_id : int64 option;
-    user : Schemas_4aaed86b.Simple_user.t option;
+    user : Schemas_9dead1de.Simple_user.t option;
     body : string;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     html_url : string;
     pull_request_url : string;
-    author_association : Schemas_99df5659.Author_association.t;
+    author_association : Schemas_bb59995c.Author_association.t;
     links : Pull_request_review_comment_links.t;
     start_line : int option;
     original_start_line : int option;
-    start_side : Pull_request_review_comment_start_side.t option;
+    start_side :
+      Schemas_6b33a3dd.Pull_request_review_comment_start_side.t option;
     line : int option;
     original_line : int option;
     side : Pull_request_review_comment_side.t option;
-    subject_type : Pull_request_review_comment_subject_type.t option;
-    reactions : Schemas_097579a1.Reaction_rollup.t option;
+    subject_type :
+      Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t option;
+    reactions : Schemas_ed0096a0.Reaction_rollup.t option;
     body_html : string option;
     body_text : string option;
   }
@@ -357,7 +337,7 @@ module Pull_request_review_comment = struct
     |> Jsont.Object.mem "in_reply_to_id" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.in_reply_to_id)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
@@ -375,7 +355,7 @@ module Pull_request_review_comment = struct
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.pull_request_url)
     |> Jsont.Object.mem "author_association"
-         Schemas_99df5659.Author_association.jsont ~enc:(fun (r : t) ->
+         Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
            r.author_association)
     |> Jsont.Object.mem "_links" Pull_request_review_comment_links.jsont
          ~enc:(fun (r : t) -> r.links)
@@ -386,7 +366,8 @@ module Pull_request_review_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.original_start_line)
     |> Jsont.Object.mem "start_side"
-         (Jsont.option Pull_request_review_comment_start_side.jsont)
+         (Jsont.option
+            Schemas_6b33a3dd.Pull_request_review_comment_start_side.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_side)
     |> Jsont.Object.mem "line" (Jsont.option Jsont.int)
@@ -400,11 +381,12 @@ module Pull_request_review_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.side)
     |> Jsont.Object.mem "subject_type"
-         (Jsont.option Pull_request_review_comment_subject_type.jsont)
+         (Jsont.option
+            Schemas_6b33a3dd.Pull_request_review_comment_subject_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subject_type)
     |> Jsont.Object.mem "reactions"
-         (Jsont.option Schemas_097579a1.Reaction_rollup.jsont)
+         (Jsont.option Schemas_ed0096a0.Reaction_rollup.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reactions)
     |> Jsont.Object.mem "body_html" (Jsont.option Jsont.string)

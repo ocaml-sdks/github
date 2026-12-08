@@ -124,7 +124,7 @@ end
 @canonical Github_api.Commit_author *)
 module Commit_author : sig
   type t =
-    | Simple_user of Schemas_4aaed86b.Simple_user.t  (** A GitHub user. *)
+    | Simple_user of Schemas_9dead1de.Simple_user.t  (** A GitHub user. *)
     | Empty_object of Schemas_a044a305.Empty_object.t
         (** An object without any properties. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)

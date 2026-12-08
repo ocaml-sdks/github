@@ -2,36 +2,6 @@
 
 [@@@warning "-30"]
 
-module Issue_field_data_type = struct
-  type t =
-    | Text
-    | Date
-    | Single_select
-    | Multi_select
-    | Number
-    | Other of string
-
-  let of_string = function
-    | "text" -> Text
-    | "date" -> Date
-    | "single_select" -> Single_select
-    | "multi_select" -> Multi_select
-    | "number" -> Number
-    | s -> Other s
-
-  let to_string = function
-    | Text -> "text"
-    | Date -> "date"
-    | Single_select -> "single_select"
-    | Multi_select -> "multi_select"
-    | Number -> "number"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Issue_field_data_type" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
 module Issue_field_options_item_color = struct
   type t =
     | Gray

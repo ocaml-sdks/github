@@ -26,7 +26,7 @@ end
 
 module Copilot_space_owner = struct
   type t =
-    | Simple_user of Schemas_4aaed86b.Simple_user.t
+    | Simple_user of Schemas_9dead1de.Simple_user.t
     | Organization_simple of Schemas_958624df.Organization_simple.t
     | Other of Jsont.json
 
@@ -81,7 +81,7 @@ module Copilot_space_owner = struct
                    "type";
                    "url";
                  ] ))
-            Schemas_4aaed86b.Simple_user.jsont
+            Schemas_9dead1de.Simple_user.jsont
             (fun x -> Simple_user x);
           Openapi_runtime.Untagged.case
             (Openapi_runtime.Untagged.Object
@@ -119,7 +119,7 @@ module Copilot_space_owner = struct
     in
     let enc = function
       | Simple_user x ->
-          Openapi_runtime.Untagged.encode Schemas_4aaed86b.Simple_user.jsont x
+          Openapi_runtime.Untagged.encode Schemas_9dead1de.Simple_user.jsont x
       | Organization_simple x ->
           Openapi_runtime.Untagged.encode
             Schemas_958624df.Organization_simple.jsont x
@@ -329,7 +329,7 @@ module Copilot_space = struct
     general_instructions : string option;
     base_role : Copilot_space_base_role.t;
     owner : Copilot_space_owner.t;
-    creator : Schemas_4aaed86b.Simple_user.t;
+    creator : Schemas_9dead1de.Simple_user.t;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     html_url : string;
@@ -385,7 +385,7 @@ module Copilot_space = struct
          ~enc:(fun (r : t) -> r.base_role)
     |> Jsont.Object.mem "owner" Copilot_space_owner.jsont ~enc:(fun (r : t) ->
         r.owner)
-    |> Jsont.Object.mem "creator" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "creator" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)

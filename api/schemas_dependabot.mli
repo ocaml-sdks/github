@@ -2,548 +2,20 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
-(** The state of the Dependabot alert.
-
-@canonical Github_api.Dependabot_alert_with_repository_state *)
-module Dependabot_alert_with_repository_state : sig
-  type t =
-    | Auto_dismissed
-    | Dismissed
-    | Fixed
-    | Open
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Details for the vulnerable package.
-
-@canonical Github_api.Dependabot_alert_package *)
-module Dependabot_alert_package : sig
-  type t = {
-    ecosystem : string;
-        (** The package's language or package management ecosystem. *)
-    name : string;  (** The unique package name within its ecosystem. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?ecosystem:string -> ?name:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The execution scope of the vulnerable dependency.
-
-@canonical Github_api.Dependabot_alert_with_repository_dependency_scope *)
-module Dependabot_alert_with_repository_dependency_scope : sig
-  type t =
-    | Development
-    | Runtime
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The vulnerable dependency's relationship to your project.
-
-{b Note:} We are rolling out support for dependency relationship across ecosystems. This value will be "unknown" for all dependencies in unsupported ecosystems.
-
-@canonical Github_api.Dependabot_alert_with_repository_dependency_relationship *)
-module Dependabot_alert_with_repository_dependency_relationship : sig
-  type t =
-    | Unknown
-    | Direct
-    | Transitive
-    | Inconclusive
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Details for the vulnerable dependency.
-
-@canonical Github_api.Dependabot_alert_with_repository_dependency *)
-module Dependabot_alert_with_repository_dependency : sig
-  type t = {
-    package : Dependabot_alert_package.t option;
-        (** Details for the vulnerable package. *)
-    manifest_path : string option;
-        (** The full path to the dependency manifest file, relative to the root of the repository. *)
-    version_requirement : string option;
-        (** The dependency version or version constraint last recorded for the dependency associated with this alert. For dependencies detected from a lockfile, this can be the resolved version. For manifest-only dependencies, it can be the declared version constraint. Returns [null] when unavailable.
-
-An empty string can indicate an unconstrained dependency. The stored value is limited to 64 bytes; longer requirements may have been truncated and may no longer form a complete, valid version constraint.
-
-When multiple vulnerable versions of a dependency correspond to the same alert, this field contains one recorded version or constraint and may not represent all vulnerable versions. *)
-    scope : Dependabot_alert_with_repository_dependency_scope.t option;
-        (** The execution scope of the vulnerable dependency. *)
-    relationship :
-      Dependabot_alert_with_repository_dependency_relationship.t option;
-        (** The vulnerable dependency's relationship to your project.
-
-{b Note:} We are rolling out support for dependency relationship across ecosystems. This value will be "unknown" for all dependencies in unsupported ecosystems. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?package:Dependabot_alert_package.t ->
-    ?manifest_path:string ->
-    ?version_requirement:string ->
-    ?scope:Dependabot_alert_with_repository_dependency_scope.t ->
-    ?relationship:Dependabot_alert_with_repository_dependency_relationship.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The severity of the vulnerability.
-
-@canonical Github_api.Dependabot_alert_security_vulnerability_severity *)
-module Dependabot_alert_security_vulnerability_severity : sig
-  type t =
-    | Low
-    | Medium
-    | High
-    | Critical
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Details pertaining to the package version that patches this vulnerability.
-
-@canonical Github_api.Dependabot_alert_security_vulnerability_first_patched_version *)
-module Dependabot_alert_security_vulnerability_first_patched_version : sig
-  type t = {
-    identifier : string;
-        (** The package version that patches this vulnerability. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?identifier:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Details pertaining to one vulnerable version range for the advisory.
-
-@canonical Github_api.Dependabot_alert_security_vulnerability *)
-module Dependabot_alert_security_vulnerability : sig
-  type t = {
-    package : Dependabot_alert_package.t;
-        (** Details for the vulnerable package. *)
-    severity : Dependabot_alert_security_vulnerability_severity.t;
-        (** The severity of the vulnerability. *)
-    vulnerable_version_range : string;
-        (** Conditions that identify vulnerable versions of this vulnerability's package. *)
-    first_patched_version :
-      Dependabot_alert_security_vulnerability_first_patched_version.t option;
-        (** Details pertaining to the package version that patches this vulnerability. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    package:Dependabot_alert_package.t ->
-    severity:Dependabot_alert_security_vulnerability_severity.t ->
-    ?vulnerable_version_range:string ->
-    ?first_patched_version:
-      Dependabot_alert_security_vulnerability_first_patched_version.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The severity of the advisory.
-
-@canonical Github_api.Dependabot_alert_security_advisory_severity *)
-module Dependabot_alert_security_advisory_severity : sig
-  type t =
-    | Low
-    | Medium
-    | High
-    | Critical
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The classification of the advisory.
-
-@canonical Github_api.Dependabot_alert_security_advisory_classification *)
-module Dependabot_alert_security_advisory_classification : sig
-  type t =
-    | General
-    | Malware
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A CWE weakness assigned to the advisory.
-
-@canonical Github_api.Dependabot_alert_security_advisory_cwes_item *)
-module Dependabot_alert_security_advisory_cwes_item : sig
-  type t = {
-    cwe_id : string;  (** The unique CWE ID. *)
-    name : string;  (** The short, plain text name of the CWE. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?cwe_id:string -> ?name:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The type of advisory identifier.
-
-@canonical Github_api.Dependabot_alert_security_advisory_identifiers_item_type *)
-module Dependabot_alert_security_advisory_identifiers_item_type : sig
-  type t =
-    | CVE
-    | GHSA
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** An advisory identifier.
-
-@canonical Github_api.Dependabot_alert_security_advisory_identifiers_item *)
-module Dependabot_alert_security_advisory_identifiers_item : sig
-  type t = {
-    type_ : Dependabot_alert_security_advisory_identifiers_item_type.t;
-        (** The type of advisory identifier. *)
-    value : string;  (** The value of the advisory identifer. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    type_:Dependabot_alert_security_advisory_identifiers_item_type.t ->
-    ?value:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A link to additional advisory information.
-
-@canonical Github_api.Dependabot_alert_security_advisory_references_item *)
-module Dependabot_alert_security_advisory_references_item : sig
-  type t = { url : string  (** The URL of the reference. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Details for the GitHub Security Advisory.
-
-@canonical Github_api.Dependabot_alert_security_advisory *)
-module Dependabot_alert_security_advisory : sig
-  type t = {
-    ghsa_id : string;
-        (** The unique GitHub Security Advisory ID assigned to the advisory. *)
-    cve_id : string option;  (** The unique CVE ID assigned to the advisory. *)
-    summary : string;  (** A short, plain text summary of the advisory. *)
-    description : string;
-        (** A long-form Markdown-supported description of the advisory. *)
-    vulnerabilities : Dependabot_alert_security_vulnerability.t list;
-        (** Vulnerable version range information for the advisory. *)
-    severity : Dependabot_alert_security_advisory_severity.t;
-        (** The severity of the advisory. *)
-    classification : Dependabot_alert_security_advisory_classification.t option;
-        (** The classification of the advisory. *)
-    cvss_severities : Schemas_acfacb0f.Cvss_severities.t option;
-    epss : Schemas_acfacb0f.Security_advisory_epss.t option;
-        (** The EPSS scores as calculated by the {{:https://www.first.org/epss} Exploit Prediction Scoring System}. *)
-    cwes : Dependabot_alert_security_advisory_cwes_item.t list;
-        (** Details for the advisory pertaining to Common Weakness Enumeration. *)
-    identifiers : Dependabot_alert_security_advisory_identifiers_item.t list;
-        (** Values that identify this advisory among security information sources. *)
-    references : Dependabot_alert_security_advisory_references_item.t list;
-        (** Links to additional advisory information. *)
-    published_at : Ptime.t option;
-        (** The time that the advisory was published in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    updated_at : Ptime.t option;
-        (** The time that the advisory was last modified in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    withdrawn_at : Ptime.t option;
-        (** The time that the advisory was withdrawn in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?ghsa_id:string ->
-    ?cve_id:string ->
-    ?summary:string ->
-    ?description:string ->
-    ?vulnerabilities:Dependabot_alert_security_vulnerability.t list ->
-    severity:Dependabot_alert_security_advisory_severity.t ->
-    ?classification:Dependabot_alert_security_advisory_classification.t ->
-    ?cvss_severities:Schemas_acfacb0f.Cvss_severities.t ->
-    ?epss:Schemas_acfacb0f.Security_advisory_epss.t ->
-    ?cwes:Dependabot_alert_security_advisory_cwes_item.t list ->
-    ?identifiers:Dependabot_alert_security_advisory_identifiers_item.t list ->
-    ?references:Dependabot_alert_security_advisory_references_item.t list ->
-    ?published_at:Ptime.t ->
-    ?updated_at:Ptime.t ->
-    ?withdrawn_at:Ptime.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The reason that the alert was dismissed.
-
-@canonical Github_api.Dependabot_alert_with_repository_dismissed_reason *)
-module Dependabot_alert_with_repository_dismissed_reason : sig
-  type t =
-    | Fix_started
-    | Inaccurate
-    | No_bandwidth
-    | Not_used
-    | Tolerable_risk
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The current status of the dismissal request.
-
-@canonical Github_api.Dependabot_alert_dismissal_request_simple_status *)
-module Dependabot_alert_dismissal_request_simple_status : sig
-  type t =
-    | Pending
-    | Approved
-    | Rejected
-    | Cancelled
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The user who requested the dismissal.
-
-@canonical Github_api.Dependabot_alert_dismissal_request_simple_requester *)
-module Dependabot_alert_dismissal_request_simple_requester : sig
-  type t = {
-    id : int64 option;  (** The unique identifier of the user. *)
-    login : string option;  (** The login name of the user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?id:int64 -> ?login:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Information about an active dismissal request for this Dependabot alert.
-
-@canonical Github_api.Dependabot_alert_dismissal_request_simple *)
-module Dependabot_alert_dismissal_request_simple : sig
-  type t = {
-    id : int64 option;  (** The unique identifier of the dismissal request. *)
-    status : Dependabot_alert_dismissal_request_simple_status.t option;
-        (** The current status of the dismissal request. *)
-    requester : Dependabot_alert_dismissal_request_simple_requester.t option;
-        (** The user who requested the dismissal. *)
-    created_at : Ptime.t option;
-        (** The date and time when the dismissal request was created. *)
-    url : string option;
-        (** The API URL to get more information about this dismissal request. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?id:int64 ->
-    ?status:Dependabot_alert_dismissal_request_simple_status.t ->
-    ?requester:Dependabot_alert_dismissal_request_simple_requester.t ->
-    ?created_at:Ptime.t ->
-    ?url:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The reachability verdict for the alert.
-
-{ul
-{- [reachable]: a path from the repository's code reaches a vulnerable function.}
-{- [unreachable]: no path from the repository's code reaches a vulnerable function.}
-{- [potentially_reachable]: reachability could not be determined with confidence; review manually.}
-{- [unavailable]: no verdict has been computed for the alert yet.}
-{- [disabled]: reachability analysis is not enabled for the repository.}}
-
-@canonical Github_api.Dependabot_alert_with_repository_reachability_verdict *)
-module Dependabot_alert_with_repository_reachability_verdict : sig
-  type t =
-    | Reachable
-    | Unreachable
-    | Potentially_reachable
-    | Unavailable
-    | Disabled
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The reason for the reachability verdict. This field is omitted when reachability analysis is disabled or no result has been computed.
-
-@canonical Github_api.Dependabot_alert_with_repository_reachability_reason *)
-module Dependabot_alert_with_repository_reachability_reason : sig
-  type t =
-    | Unknown
-    | Unavailable_unsupported_ecosystem
-    | Unavailable_analysis_timed_out
-    | Potentially_reachable_invalid_manifest_path
-    | Potentially_reachable_missing_vulnerable_function_annotation
-    | Potentially_reachable_dependency_not_found
-    | Potentially_reachable_dependency_analysis_incomplete
-    | Potentially_reachable_repository_analysis_incomplete
-    | Potentially_reachable_call_found_outside_manifest_scope
-    | Potentially_reachable_unclassified_analysis_state
-    | Reachable_vulnerable_function_called
-    | Unreachable_vulnerable_function_not_called
-    | Potentially_reachable_unresolved_dynamic_call
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The reachability result for the vulnerability that triggered the alert, indicating whether a vulnerable function is reachable from the repository's own code.
-
-@canonical Github_api.Dependabot_alert_with_repository_reachability *)
-module Dependabot_alert_with_repository_reachability : sig
-  type t = {
-    verdict : Dependabot_alert_with_repository_reachability_verdict.t;
-        (** The reachability verdict for the alert.
-
-{ul
-{- [reachable]: a path from the repository's code reaches a vulnerable function.}
-{- [unreachable]: no path from the repository's code reaches a vulnerable function.}
-{- [potentially_reachable]: reachability could not be determined with confidence; review manually.}
-{- [unavailable]: no verdict has been computed for the alert yet.}
-{- [disabled]: reachability analysis is not enabled for the repository.}} *)
-    reason : Dependabot_alert_with_repository_reachability_reason.t option;
-        (** The reason for the reachability verdict. This field is omitted when reachability analysis is disabled or no result has been computed. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    verdict:Dependabot_alert_with_repository_reachability_verdict.t ->
-    ?reason:Dependabot_alert_with_repository_reachability_reason.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** A Dependabot alert.
 
 @canonical Github_api.Dependabot_alert_with_repository *)
 module Dependabot_alert_with_repository : sig
   type t = {
     number : int;  (** The security alert number. *)
-    state : Dependabot_alert_with_repository_state.t;
+    state : Schemas_cfc8bf20.Dependabot_alert_with_repository_state.t;
         (** The state of the Dependabot alert. *)
-    dependency : Dependabot_alert_with_repository_dependency.t;
+    dependency : Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency.t;
         (** Details for the vulnerable dependency. *)
-    security_advisory : Dependabot_alert_security_advisory.t;
+    security_advisory : Schemas_cfc8bf20.Dependabot_alert_security_advisory.t;
         (** Details for the GitHub Security Advisory. *)
-    security_vulnerability : Dependabot_alert_security_vulnerability.t;
+    security_vulnerability :
+      Schemas_cfc8bf20.Dependabot_alert_security_vulnerability.t;
         (** Details pertaining to one vulnerable version range for the advisory. *)
     url : string;  (** The REST API URL of the alert resource. *)
     html_url : string;  (** The GitHub URL of the alert resource. *)
@@ -553,9 +25,10 @@ module Dependabot_alert_with_repository : sig
         (** The time that the alert was last updated in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     dismissed_at : Ptime.t option;
         (** The time that the alert was dismissed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    dismissed_by : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    dismissed_by : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     dismissed_reason :
-      Dependabot_alert_with_repository_dismissed_reason.t option;
+      Schemas_cfc8bf20.Dependabot_alert_with_repository_dismissed_reason.t
+      option;
         (** The reason that the alert was dismissed. *)
     dismissed_comment : string option;
         (** An optional comment associated with the alert's dismissal. *)
@@ -563,13 +36,15 @@ module Dependabot_alert_with_repository : sig
         (** The time that the alert was no longer detected and was considered fixed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     auto_dismissed_at : Ptime.t option;
         (** The time that the alert was auto-dismissed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    dismissal_request : Dependabot_alert_dismissal_request_simple.t option;
+    dismissal_request :
+      Schemas_cfc8bf20.Dependabot_alert_dismissal_request_simple.t option;
         (** Information about an active dismissal request for this Dependabot alert. *)
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
+    assignees : Schemas_9dead1de.Simple_user.t list option;
         (** The users assigned to this alert. *)
-    reachability : Dependabot_alert_with_repository_reachability.t option;
+    reachability :
+      Schemas_cfc8bf20.Dependabot_alert_with_repository_reachability.t option;
         (** The reachability result for the vulnerability that triggered the alert, indicating whether a vulnerable function is reachable from the repository's own code. *)
-    repository : Schemas_ffecd695.Simple_repository.t;
+    repository : Schemas_7841dec4.Simple_repository.t;
         (** A GitHub repository. *)
   }
 
@@ -578,24 +53,28 @@ module Dependabot_alert_with_repository : sig
 
   val make :
     ?number:int ->
-    state:Dependabot_alert_with_repository_state.t ->
-    dependency:Dependabot_alert_with_repository_dependency.t ->
-    security_advisory:Dependabot_alert_security_advisory.t ->
-    security_vulnerability:Dependabot_alert_security_vulnerability.t ->
+    state:Schemas_cfc8bf20.Dependabot_alert_with_repository_state.t ->
+    dependency:Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency.t ->
+    security_advisory:Schemas_cfc8bf20.Dependabot_alert_security_advisory.t ->
+    security_vulnerability:
+      Schemas_cfc8bf20.Dependabot_alert_security_vulnerability.t ->
     ?url:string ->
     ?html_url:string ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?dismissed_at:Ptime.t ->
-    ?dismissed_by:Schemas_4aaed86b.Simple_user.t ->
-    ?dismissed_reason:Dependabot_alert_with_repository_dismissed_reason.t ->
+    ?dismissed_by:Schemas_9dead1de.Simple_user.t ->
+    ?dismissed_reason:
+      Schemas_cfc8bf20.Dependabot_alert_with_repository_dismissed_reason.t ->
     ?dismissed_comment:string ->
     ?fixed_at:Ptime.t ->
     ?auto_dismissed_at:Ptime.t ->
-    ?dismissal_request:Dependabot_alert_dismissal_request_simple.t ->
-    ?assignees:Schemas_4aaed86b.Simple_user.t list ->
-    ?reachability:Dependabot_alert_with_repository_reachability.t ->
-    repository:Schemas_ffecd695.Simple_repository.t ->
+    ?dismissal_request:
+      Schemas_cfc8bf20.Dependabot_alert_dismissal_request_simple.t ->
+    ?assignees:Schemas_9dead1de.Simple_user.t list ->
+    ?reachability:
+      Schemas_cfc8bf20.Dependabot_alert_with_repository_reachability.t ->
+    repository:Schemas_7841dec4.Simple_repository.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -630,7 +109,7 @@ module Dependabot_repository_access_details : sig
 
 Example: [internal]. *)
     accessible_repositories :
-      Schemas_ffecd695.Simple_repository.t option list option;
+      Schemas_7841dec4.Simple_repository.t option list option;
   }
 
   val jsont : t Jsont.t
@@ -638,7 +117,7 @@ Example: [internal]. *)
 
   val make :
     ?default_level:Dependabot_repository_access_details_default_level.t ->
-    ?accessible_repositories:Schemas_ffecd695.Simple_repository.t option list ->
+    ?accessible_repositories:Schemas_7841dec4.Simple_repository.t option list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -692,73 +171,6 @@ Example: [hBT5WZEj8ZoOv6TYJsfWq7MxTEQopZO5/IT3ZCVQPzs=]. *)
   (** JSON codec. *)
 
   val make : key_id:string -> key:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A Dependabot alert.
-
-@canonical Github_api.Dependabot_alert *)
-module Dependabot_alert : sig
-  type t = {
-    number : int;  (** The security alert number. *)
-    state : Dependabot_alert_with_repository_state.t;
-        (** The state of the Dependabot alert. *)
-    dependency : Dependabot_alert_with_repository_dependency.t;
-        (** Details for the vulnerable dependency. *)
-    security_advisory : Dependabot_alert_security_advisory.t;
-        (** Details for the GitHub Security Advisory. *)
-    security_vulnerability : Dependabot_alert_security_vulnerability.t;
-        (** Details pertaining to one vulnerable version range for the advisory. *)
-    url : string;  (** The REST API URL of the alert resource. *)
-    html_url : string;  (** The GitHub URL of the alert resource. *)
-    created_at : Ptime.t option;
-        (** The time that the alert was created in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    updated_at : Ptime.t option;
-        (** The time that the alert was last updated in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    dismissed_at : Ptime.t option;
-        (** The time that the alert was dismissed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    dismissed_by : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    dismissed_reason :
-      Dependabot_alert_with_repository_dismissed_reason.t option;
-        (** The reason that the alert was dismissed. *)
-    dismissed_comment : string option;
-        (** An optional comment associated with the alert's dismissal. *)
-    fixed_at : Ptime.t option;
-        (** The time that the alert was no longer detected and was considered fixed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    auto_dismissed_at : Ptime.t option;
-        (** The time that the alert was auto-dismissed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    dismissal_request : Dependabot_alert_dismissal_request_simple.t option;
-        (** Information about an active dismissal request for this Dependabot alert. *)
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
-        (** The users assigned to this alert. *)
-    reachability : Dependabot_alert_with_repository_reachability.t option;
-        (** The reachability result for the vulnerability that triggered the alert, indicating whether a vulnerable function is reachable from the repository's own code. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?number:int ->
-    state:Dependabot_alert_with_repository_state.t ->
-    dependency:Dependabot_alert_with_repository_dependency.t ->
-    security_advisory:Dependabot_alert_security_advisory.t ->
-    security_vulnerability:Dependabot_alert_security_vulnerability.t ->
-    ?url:string ->
-    ?html_url:string ->
-    ?created_at:Ptime.t ->
-    ?updated_at:Ptime.t ->
-    ?dismissed_at:Ptime.t ->
-    ?dismissed_by:Schemas_4aaed86b.Simple_user.t ->
-    ?dismissed_reason:Dependabot_alert_with_repository_dismissed_reason.t ->
-    ?dismissed_comment:string ->
-    ?fixed_at:Ptime.t ->
-    ?auto_dismissed_at:Ptime.t ->
-    ?dismissal_request:Dependabot_alert_dismissal_request_simple.t ->
-    ?assignees:Schemas_4aaed86b.Simple_user.t list ->
-    ?reachability:Dependabot_alert_with_repository_reachability.t ->
-    unit ->
-    t
   (** A {!type-t}, from its fields. *)
 end
 

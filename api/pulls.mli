@@ -4,9 +4,9 @@
 
 (** {1 Types} *)
 
-module Author_association = Schemas_99df5659.Author_association
-module Auto_merge = Schemas_bc93caff.Auto_merge
-module Auto_merge_merge_method = Schemas_bc93caff.Auto_merge_merge_method
+module Author_association = Schemas_bb59995c.Author_association
+module Auto_merge = Schemas_c6322d4f.Auto_merge
+module Auto_merge_merge_method = Schemas_c6322d4f.Auto_merge_merge_method
 module Commit = Schemas_b65dced7.Commit
 module Commit_author = Schemas_b65dced7.Commit_author
 module Commit_commit = Schemas_b65dced7.Commit_commit
@@ -18,13 +18,13 @@ module Diff_entry = Schemas_b65dced7.Diff_entry
 module Diff_entry_status = Schemas_b65dced7.Diff_entry_status
 module Empty_object = Schemas_a044a305.Empty_object
 module Git_user = Schemas_945e40c2.Git_user
-module License_simple = Schemas_62e6ad9a.License_simple
-module Link = Schemas_bc93caff.Link
-module Milestone = Schemas_5e2b74ea.Milestone
-module Milestone_state = Schemas_5e2b74ea.Milestone_state
-module Pull_request = Schemas_pulls.Pull_request
-module Pull_request_head = Schemas_pulls.Pull_request_head
-module Pull_request_labels_item = Schemas_pulls.Pull_request_labels_item
+module License_simple = Schemas_2ed823b1.License_simple
+module Link = Schemas_c6322d4f.Link
+module Milestone = Schemas_f2679e2f.Milestone
+module Milestone_state = Schemas_f2679e2f.Milestone_state
+module Pull_request = Schemas_d8b0f170.Pull_request
+module Pull_request_head = Schemas_d8b0f170.Pull_request_head
+module Pull_request_labels_item = Schemas_d8b0f170.Pull_request_labels_item
 
 module Pull_request_merge_async_result =
   Schemas_pulls.Pull_request_merge_async_result
@@ -54,10 +54,10 @@ module Pull_request_merge_async_result_status =
   Schemas_pulls.Pull_request_merge_async_result_status
 
 module Pull_request_merge_result = Schemas_pulls.Pull_request_merge_result
-module Pull_request_minimal_head = Schemas_116d114a.Pull_request_minimal_head
+module Pull_request_minimal_head = Schemas_2fbbbe91.Pull_request_minimal_head
 
 module Pull_request_minimal_head_repo =
-  Schemas_116d114a.Pull_request_minimal_head_repo
+  Schemas_2fbbbe91.Pull_request_minimal_head_repo
 
 module Pull_request_review = Schemas_pulls.Pull_request_review
 
@@ -94,10 +94,10 @@ module Pull_request_review_comment_side =
   Schemas_3a918658.Pull_request_review_comment_side
 
 module Pull_request_review_comment_start_side =
-  Schemas_3a918658.Pull_request_review_comment_start_side
+  Schemas_6b33a3dd.Pull_request_review_comment_start_side
 
 module Pull_request_review_comment_subject_type =
-  Schemas_3a918658.Pull_request_review_comment_subject_type
+  Schemas_6b33a3dd.Pull_request_review_comment_subject_type
 
 module Pull_request_review_event_review_links =
   Schemas_8f1a7ffd.Pull_request_review_event_review_links
@@ -112,9 +112,9 @@ module Pull_request_simple_head = Schemas_bc93caff.Pull_request_simple_head
 module Pull_request_simple_labels_item =
   Schemas_bc93caff.Pull_request_simple_labels_item
 
-module Pull_request_simple_links = Schemas_bc93caff.Pull_request_simple_links
-module Pull_request_stack = Schemas_bc93caff.Pull_request_stack
-module Pull_request_stack_base = Schemas_bc93caff.Pull_request_stack_base
+module Pull_request_simple_links = Schemas_c6322d4f.Pull_request_simple_links
+module Pull_request_stack = Schemas_c6322d4f.Pull_request_stack
+module Pull_request_stack_base = Schemas_c6322d4f.Pull_request_stack_base
 module Pull_request_stack_minimal = Schemas_pulls.Pull_request_stack_minimal
 
 module Pull_request_stack_minimal_base =
@@ -127,44 +127,44 @@ module Pull_request_stack_minimal_pull_requests_item_head =
   Schemas_pulls.Pull_request_stack_minimal_pull_requests_item_head
 
 module Pull_request_stack_minimal_pull_requests_item_state =
-  Schemas_pulls.Pull_request_stack_minimal_pull_requests_item_state
+  Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state
 
 module Pull_request_stack_pull_request =
   Schemas_pulls.Pull_request_stack_pull_request
 
-module Pull_request_state = Schemas_pulls.Pull_request_state
-module Reaction_rollup = Schemas_097579a1.Reaction_rollup
-module Repository = Schemas_fa5c9b71.Repository
+module Pull_request_state = Schemas_d8b0f170.Pull_request_state
+module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
+module Repository = Schemas_9dfdcbde.Repository
 
 module Repository_code_search_index_status =
-  Schemas_fa5c9b71.Repository_code_search_index_status
+  Schemas_9dfdcbde.Repository_code_search_index_status
 
 module Repository_merge_commit_message =
-  Schemas_fa5c9b71.Repository_merge_commit_message
+  Schemas_9dfdcbde.Repository_merge_commit_message
 
 module Repository_merge_commit_title =
-  Schemas_fa5c9b71.Repository_merge_commit_title
+  Schemas_9dfdcbde.Repository_merge_commit_title
 
-module Repository_permissions = Schemas_7658fc2c.Repository_permissions
+module Repository_permissions = Schemas_a6ca531f.Repository_permissions
 
 module Repository_pull_request_creation_policy =
-  Schemas_fa5c9b71.Repository_pull_request_creation_policy
+  Schemas_9dfdcbde.Repository_pull_request_creation_policy
 
 module Repository_squash_merge_commit_message =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_message
+  Schemas_9dfdcbde.Repository_squash_merge_commit_message
 
 module Repository_squash_merge_commit_title =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_title
+  Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
 module Review_comment = Schemas_pulls.Review_comment
 module Review_comment_links = Schemas_pulls.Review_comment_links
 module Review_comment_side = Schemas_pulls.Review_comment_side
-module Simple_user = Schemas_4aaed86b.Simple_user
-module Team = Schemas_35c28a24.Team
-module Team_access_source = Schemas_35c28a24.Team_access_source
-module Team_permissions = Schemas_35c28a24.Team_permissions
-module Team_simple = Schemas_35c28a24.Team_simple
-module Team_simple_type = Schemas_35c28a24.Team_simple_type
+module Simple_user = Schemas_9dead1de.Simple_user
+module Team = Schemas_29f80392.Team
+module Team_access_source = Schemas_29f80392.Team_access_source
+module Team_permissions = Schemas_29f80392.Team_permissions
+module Team_simple = Schemas_29f80392.Team_simple
+module Team_simple_type = Schemas_29f80392.Team_simple_type
 module Verification = Schemas_53ececbf.Verification
 
 (** Type of the [state] parameter of {!val-list}. *)

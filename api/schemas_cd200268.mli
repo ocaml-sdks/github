@@ -16,14 +16,14 @@ module Commit_comment : sig
     position : int option;
     line : int option;
     commit_id : string;
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    author_association : Schemas_99df5659.Author_association.t;
+    author_association : Schemas_bb59995c.Author_association.t;
         (** How the author is associated with the repository.
 
 Example: [OWNER]. *)
-    reactions : Schemas_097579a1.Reaction_rollup.t option;
+    reactions : Schemas_ed0096a0.Reaction_rollup.t option;
   }
 
   val jsont : t Jsont.t
@@ -39,11 +39,11 @@ Example: [OWNER]. *)
     ?position:int ->
     ?line:int ->
     commit_id:string ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
-    author_association:Schemas_99df5659.Author_association.t ->
-    ?reactions:Schemas_097579a1.Reaction_rollup.t ->
+    author_association:Schemas_bb59995c.Author_association.t ->
+    ?reactions:Schemas_ed0096a0.Reaction_rollup.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

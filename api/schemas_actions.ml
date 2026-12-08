@@ -945,7 +945,7 @@ end
 module Actions_policy_org_conditions_with_repository_name = struct
   type t = {
     repository_name :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_name_repository_name
       .t;
     workflow_path :
@@ -956,7 +956,7 @@ module Actions_policy_org_conditions_with_repository_name = struct
     Jsont.Object.map ~kind:"Actions_policy_org_conditions_with_repository_name"
       (fun repository_name workflow_path -> { repository_name; workflow_path })
     |> Jsont.Object.mem "repository_name"
-         Schemas_15e226ac
+         Schemas_a74f0318
          .Actions_policy_org_conditions_with_repository_name_repository_name
          .jsont ~enc:(fun (r : t) -> r.repository_name)
     |> Jsont.Object.mem "workflow_path"
@@ -973,7 +973,7 @@ end
 module Actions_policy_org_conditions_with_repository_id = struct
   type t = {
     repository_id :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_id_repository_id
       .t;
     workflow_path :
@@ -984,7 +984,7 @@ module Actions_policy_org_conditions_with_repository_id = struct
     Jsont.Object.map ~kind:"Actions_policy_org_conditions_with_repository_id"
       (fun repository_id workflow_path -> { repository_id; workflow_path })
     |> Jsont.Object.mem "repository_id"
-         Schemas_15e226ac
+         Schemas_a74f0318
          .Actions_policy_org_conditions_with_repository_id_repository_id
          .jsont ~enc:(fun (r : t) -> r.repository_id)
     |> Jsont.Object.mem "workflow_path"
@@ -1000,7 +1000,7 @@ end
 module Actions_policy_org_conditions_with_repository_property = struct
   type t = {
     repository_property :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_property_repository_property
       .t;
     workflow_path :
@@ -1013,7 +1013,7 @@ module Actions_policy_org_conditions_with_repository_property = struct
       (fun repository_property workflow_path ->
         { repository_property; workflow_path })
     |> Jsont.Object.mem "repository_property"
-         Schemas_15e226ac
+         Schemas_a74f0318
          .Actions_policy_org_conditions_with_repository_property_repository_property
          .jsont ~enc:(fun (r : t) -> r.repository_property)
     |> Jsont.Object.mem "workflow_path"
@@ -1440,7 +1440,7 @@ module Actions_policy_conditions_organization_name_and_repository_name = struct
       Actions_policy_conditions_organization_name_and_repository_name_organization_name
       .t;
     repository_name :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_name_repository_name
       .t;
     workflow_path :
@@ -1456,7 +1456,7 @@ module Actions_policy_conditions_organization_name_and_repository_name = struct
          Actions_policy_conditions_organization_name_and_repository_name_organization_name
          .jsont ~enc:(fun (r : t) -> r.organization_name)
     |> Jsont.Object.mem "repository_name"
-         Schemas_15e226ac
+         Schemas_a74f0318
          .Actions_policy_org_conditions_with_repository_name_repository_name
          .jsont ~enc:(fun (r : t) -> r.repository_name)
     |> Jsont.Object.mem "workflow_path"
@@ -1477,7 +1477,7 @@ struct
       Actions_policy_conditions_organization_name_and_repository_name_organization_name
       .t;
     repository_property :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_property_repository_property
       .t;
     workflow_path :
@@ -1494,7 +1494,7 @@ struct
          Actions_policy_conditions_organization_name_and_repository_name_organization_name
          .jsont ~enc:(fun (r : t) -> r.organization_name)
     |> Jsont.Object.mem "repository_property"
-         Schemas_15e226ac
+         Schemas_a74f0318
          .Actions_policy_org_conditions_with_repository_property_repository_property
          .jsont ~enc:(fun (r : t) -> r.repository_property)
     |> Jsont.Object.mem "workflow_path"
@@ -1533,7 +1533,7 @@ module Actions_policy_conditions_organization_id_and_repository_name = struct
       Actions_policy_conditions_organization_id_and_repository_name_organization_id
       .t;
     repository_name :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_name_repository_name
       .t;
     workflow_path :
@@ -1549,7 +1549,7 @@ module Actions_policy_conditions_organization_id_and_repository_name = struct
          Actions_policy_conditions_organization_id_and_repository_name_organization_id
          .jsont ~enc:(fun (r : t) -> r.organization_id)
     |> Jsont.Object.mem "repository_name"
-         Schemas_15e226ac
+         Schemas_a74f0318
          .Actions_policy_org_conditions_with_repository_name_repository_name
          .jsont ~enc:(fun (r : t) -> r.repository_name)
     |> Jsont.Object.mem "workflow_path"
@@ -1570,7 +1570,7 @@ struct
       Actions_policy_conditions_organization_id_and_repository_name_organization_id
       .t;
     repository_property :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_property_repository_property
       .t;
     workflow_path :
@@ -1586,7 +1586,7 @@ struct
          Actions_policy_conditions_organization_id_and_repository_name_organization_id
          .jsont ~enc:(fun (r : t) -> r.organization_id)
     |> Jsont.Object.mem "repository_property"
-         Schemas_15e226ac
+         Schemas_a74f0318
          .Actions_policy_org_conditions_with_repository_property_repository_property
          .jsont ~enc:(fun (r : t) -> r.repository_property)
     |> Jsont.Object.mem "workflow_path"
@@ -1657,7 +1657,7 @@ struct
       Actions_policy_conditions_organization_property_and_repository_name_organization_property
       .t;
     repository_name :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_name_repository_name
       .t;
     workflow_path :
@@ -1674,7 +1674,7 @@ struct
          Actions_policy_conditions_organization_property_and_repository_name_organization_property
          .jsont ~enc:(fun (r : t) -> r.organization_property)
     |> Jsont.Object.mem "repository_name"
-         Schemas_15e226ac
+         Schemas_a74f0318
          .Actions_policy_org_conditions_with_repository_name_repository_name
          .jsont ~enc:(fun (r : t) -> r.repository_name)
     |> Jsont.Object.mem "workflow_path"
@@ -1695,7 +1695,7 @@ struct
       Actions_policy_conditions_organization_property_and_repository_name_organization_property
       .t;
     repository_property :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_property_repository_property
       .t;
     workflow_path :
@@ -1712,7 +1712,7 @@ struct
          Actions_policy_conditions_organization_property_and_repository_name_organization_property
          .jsont ~enc:(fun (r : t) -> r.organization_property)
     |> Jsont.Object.mem "repository_property"
-         Schemas_15e226ac
+         Schemas_a74f0318
          .Actions_policy_org_conditions_with_repository_property_repository_property
          .jsont ~enc:(fun (r : t) -> r.repository_property)
     |> Jsont.Object.mem "workflow_path"
@@ -1921,7 +1921,7 @@ module Actions_policy = struct
     target : string;
     source_type : Actions_policy_source_type.t;
     source : string;
-    enforcement : Schemas_15e226ac.Repository_rule_enforcement.t;
+    enforcement : Schemas_a74f0318.Repository_rule_enforcement.t;
     conditions : Actions_policy_conditions.t option;
     rules : Actions_rule.t list option;
     node_id : string option;
@@ -1971,7 +1971,7 @@ module Actions_policy = struct
     |> Jsont.Object.mem "source" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "enforcement"
-         Schemas_15e226ac.Repository_rule_enforcement.jsont ~enc:(fun (r : t) ->
+         Schemas_a74f0318.Repository_rule_enforcement.jsont ~enc:(fun (r : t) ->
            r.enforcement)
     |> Jsont.Object.mem "conditions"
          (Jsont.option Actions_policy_conditions.jsont)
@@ -2290,10 +2290,10 @@ module Authentication_token = struct
     token : string;
     expires_at : Ptime.t option;
     permissions : Jsont.json option;
-    repositories : Schemas_fa5c9b71.Repository.t list option;
+    repositories : Schemas_9dfdcbde.Repository.t list option;
     single_file : string option;
     repository_selection :
-      Schemas_41bcc4bb.Installation_repository_selection.t option;
+      Schemas_f9ab2ec6.Installation_repository_selection.t option;
   }
 
   let jsont =
@@ -2324,14 +2324,14 @@ module Authentication_token = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.mem "repositories"
-         (Jsont.option (Jsont.list Schemas_fa5c9b71.Repository.jsont))
+         (Jsont.option (Jsont.list Schemas_9dfdcbde.Repository.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repositories)
     |> Jsont.Object.mem "single_file" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.single_file)
     |> Jsont.Object.mem "repository_selection"
-         (Jsont.option Schemas_41bcc4bb.Installation_repository_selection.jsont)
+         (Jsont.option Schemas_f9ab2ec6.Installation_repository_selection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repository_selection)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -3137,11 +3137,11 @@ module Workflow_run = struct
     workflow_id : int64;
     url : string;
     html_url : string;
-    pull_requests : Schemas_450e71c1.Pull_request_minimal.t list option;
+    pull_requests : Schemas_a1779a0a.Pull_request_minimal.t list option;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    actor : Schemas_4aaed86b.Simple_user.t option;
-    triggering_actor : Schemas_4aaed86b.Simple_user.t option;
+    actor : Schemas_9dead1de.Simple_user.t option;
+    triggering_actor : Schemas_9dead1de.Simple_user.t option;
     run_started_at : Ptime.t option;
     jobs_url : string;
     logs_url : string;
@@ -3151,9 +3151,9 @@ module Workflow_run = struct
     rerun_url : string;
     previous_attempt_url : string option;
     workflow_url : string;
-    head_commit : Schemas_9c5b6a99.Simple_commit.t option;
-    repository : Schemas_4e0e3409.Minimal_repository.t;
-    head_repository : Schemas_4e0e3409.Minimal_repository.t;
+    head_commit : Schemas_0cc17e76.Simple_commit.t option;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
+    head_repository : Schemas_bcba3c72.Minimal_repository.t;
     head_repository_id : int64 option;
     display_title : string;
   }
@@ -3278,7 +3278,7 @@ module Workflow_run = struct
     |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
     |> Jsont.Object.mem "pull_requests"
-         (Jsont.option (Jsont.list Schemas_450e71c1.Pull_request_minimal.jsont))
+         (Jsont.option (Jsont.list Schemas_a1779a0a.Pull_request_minimal.jsont))
          ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.pull_requests)
     |> Jsont.Object.mem "created_at"
@@ -3290,11 +3290,11 @@ module Workflow_run = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "actor"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.actor)
     |> Jsont.Object.mem "triggering_actor"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.triggering_actor)
     |> Jsont.Object.mem "run_started_at"
@@ -3321,12 +3321,12 @@ module Workflow_run = struct
     |> Jsont.Object.mem "workflow_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.workflow_url)
     |> Jsont.Object.mem "head_commit"
-         (Jsont.option Schemas_9c5b6a99.Simple_commit.jsont)
+         (Jsont.option Schemas_0cc17e76.Simple_commit.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.head_commit)
-    |> Jsont.Object.mem "repository" Schemas_4e0e3409.Minimal_repository.jsont
+    |> Jsont.Object.mem "repository" Schemas_bcba3c72.Minimal_repository.jsont
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "head_repository"
-         Schemas_4e0e3409.Minimal_repository.jsont ~enc:(fun (r : t) ->
+         Schemas_bcba3c72.Minimal_repository.jsont ~enc:(fun (r : t) ->
            r.head_repository)
     |> Jsont.Object.mem "head_repository_id"
          (Jsont.option Openapi_runtime.int64)
@@ -3452,7 +3452,7 @@ module Environment_approvals = struct
   type t = {
     environments : Environment_approvals_environments_item.t list;
     state : Environment_approvals_state.t;
-    user : Schemas_4aaed86b.Simple_user.t;
+    user : Schemas_9dead1de.Simple_user.t;
     comment : string;
   }
 
@@ -3467,7 +3467,7 @@ module Environment_approvals = struct
          ~enc:(fun (r : t) -> r.environments)
     |> Jsont.Object.mem "state" Environment_approvals_state.jsont
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "user" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "user" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "comment" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.comment)

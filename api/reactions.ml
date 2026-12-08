@@ -4,7 +4,7 @@
 
 module Reaction = Schemas_reactions.Reaction
 module Reaction_content = Schemas_reactions.Reaction_content
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_user = Schemas_9dead1de.Simple_user
 
 module List_for_commit_comment_content = struct
   type t =

@@ -2,28 +2,6 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
-(** The data type of the issue field.
-
-@canonical Github_api.Issue_field_data_type *)
-module Issue_field_data_type : sig
-  type t =
-    | Text
-    | Date
-    | Single_select
-    | Multi_select
-    | Number
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** The color of the option.
 
 @canonical Github_api.Issue_field_options_item_color *)

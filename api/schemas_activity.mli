@@ -95,366 +95,21 @@ module Delete_event : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [type] member of {!Github_api.Discussion_answer_chosen_by.t}.
-
-@canonical Github_api.Discussion_answer_chosen_by_type *)
-module Discussion_answer_chosen_by_type : sig
-  type t =
-    | Bot
-    | User
-    | Organization
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [answer_chosen_by] member of {!Github_api.Discussion.t}.
-
-@canonical Github_api.Discussion_answer_chosen_by *)
-module Discussion_answer_chosen_by : sig
-  type t = {
-    avatar_url : string option;
-    deleted : bool option;
-    email : string option;
-    events_url : string option;
-    followers_url : string option;
-    following_url : string option;
-    gists_url : string option;
-    gravatar_id : string option;
-    html_url : string option;
-    id : int64;
-    login : string;
-    name : string option;
-    node_id : string option;
-    organizations_url : string option;
-    received_events_url : string option;
-    repos_url : string option;
-    site_admin : bool option;
-    starred_url : string option;
-    subscriptions_url : string option;
-    type_ : Discussion_answer_chosen_by_type.t option;
-    url : string option;
-    user_view_type : string option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?avatar_url:string ->
-    ?deleted:bool ->
-    ?email:string ->
-    ?events_url:string ->
-    ?followers_url:string ->
-    ?following_url:string ->
-    ?gists_url:string ->
-    ?gravatar_id:string ->
-    ?html_url:string ->
-    id:int64 ->
-    login:string ->
-    ?name:string ->
-    ?node_id:string ->
-    ?organizations_url:string ->
-    ?received_events_url:string ->
-    ?repos_url:string ->
-    ?site_admin:bool ->
-    ?starred_url:string ->
-    ?subscriptions_url:string ->
-    ?type_:Discussion_answer_chosen_by_type.t ->
-    ?url:string ->
-    ?user_view_type:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** How the author is associated with the repository.
-
-@canonical Github_api.Discussion_author_association *)
-module Discussion_author_association : sig
-  type t =
-    | COLLABORATOR
-    | CONTRIBUTOR
-    | FIRST_TIMER
-    | FIRST_TIME_CONTRIBUTOR
-    | MANNEQUIN
-    | MEMBER
-    | NONE
-    | OWNER
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [category] member of {!Github_api.Discussion.t}.
-
-@canonical Github_api.Discussion_category *)
-module Discussion_category : sig
-  type t = {
-    created_at : Ptime.t option;
-    description : string;
-    emoji : string;
-    id : int64;
-    is_answerable : bool;
-    name : string;
-    node_id : string option;
-    repository_id : int64;
-    slug : string;
-    updated_at : string;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?created_at:Ptime.t ->
-    description:string ->
-    emoji:string ->
-    id:int64 ->
-    is_answerable:bool ->
-    name:string ->
-    ?node_id:string ->
-    repository_id:int64 ->
-    slug:string ->
-    updated_at:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [reactions] member of {!Github_api.Discussion.t}.
-
-@canonical Github_api.Discussion_reactions *)
-module Discussion_reactions : sig
-  type t = {
-    v1 : int;
-    v1_2 : int;
-    confused : int;
-    eyes : int;
-    heart : int;
-    hooray : int;
-    laugh : int;
-    rocket : int;
-    total_count : int;
-    url : string;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    v1:int ->
-    v1_2:int ->
-    confused:int ->
-    eyes:int ->
-    heart:int ->
-    hooray:int ->
-    laugh:int ->
-    rocket:int ->
-    total_count:int ->
-    url:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The current state of the discussion. [converting] means that the discussion is being converted from an issue. [transferring] means that the discussion is being transferred from another repository.
-
-@canonical Github_api.Discussion_state *)
-module Discussion_state : sig
-  type t =
-    | Open
-    | Closed
-    | Locked
-    | Converting
-    | Transferring
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The reason for the current state
-
-@canonical Github_api.Discussion_state_reason *)
-module Discussion_state_reason : sig
-  type t =
-    | Resolved
-    | Outdated
-    | Duplicate
-    | Reopened
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [user] member of {!Github_api.Discussion.t}.
-
-@canonical Github_api.Discussion_user *)
-module Discussion_user : sig
-  type t = {
-    avatar_url : string option;
-    deleted : bool option;
-    email : string option;
-    events_url : string option;
-    followers_url : string option;
-    following_url : string option;
-    gists_url : string option;
-    gravatar_id : string option;
-    html_url : string option;
-    id : int64;
-    login : string;
-    name : string option;
-    node_id : string option;
-    organizations_url : string option;
-    received_events_url : string option;
-    repos_url : string option;
-    site_admin : bool option;
-    starred_url : string option;
-    subscriptions_url : string option;
-    type_ : Discussion_answer_chosen_by_type.t option;
-    url : string option;
-    user_view_type : string option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?avatar_url:string ->
-    ?deleted:bool ->
-    ?email:string ->
-    ?events_url:string ->
-    ?followers_url:string ->
-    ?following_url:string ->
-    ?gists_url:string ->
-    ?gravatar_id:string ->
-    ?html_url:string ->
-    id:int64 ->
-    login:string ->
-    ?name:string ->
-    ?node_id:string ->
-    ?organizations_url:string ->
-    ?received_events_url:string ->
-    ?repos_url:string ->
-    ?site_admin:bool ->
-    ?starred_url:string ->
-    ?subscriptions_url:string ->
-    ?type_:Discussion_answer_chosen_by_type.t ->
-    ?url:string ->
-    ?user_view_type:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A Discussion in a repository.
-
-@canonical Github_api.Discussion *)
-module Discussion : sig
-  type t = {
-    active_lock_reason : string option;
-    answer_chosen_at : string option;
-    answer_chosen_by : Discussion_answer_chosen_by.t option;
-    answer_html_url : string option;
-    author_association : Discussion_author_association.t option;
-        (** How the author is associated with the repository. *)
-    body : string;
-    category : Discussion_category.t;
-    comments : int;
-    created_at : Ptime.t option;
-    html_url : string;
-    id : int64;
-    locked : bool;
-    node_id : string;
-    number : int;
-    reactions : Discussion_reactions.t option;
-    repository_url : string;
-    state : Discussion_state.t;
-        (** The current state of the discussion. [converting] means that the discussion is being converted from an issue. [transferring] means that the discussion is being transferred from another repository. *)
-    state_reason : Discussion_state_reason.t option;
-        (** The reason for the current state
-
-Example: [resolved]. *)
-    timeline_url : string option;
-    title : string;
-    updated_at : Ptime.t option;
-    user : Discussion_user.t option;
-    labels : Schemas_ac847a00.Label.t list option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?active_lock_reason:string ->
-    ?answer_chosen_at:string ->
-    ?answer_chosen_by:Discussion_answer_chosen_by.t ->
-    ?answer_html_url:string ->
-    ?author_association:Discussion_author_association.t ->
-    body:string ->
-    category:Discussion_category.t ->
-    comments:int ->
-    ?created_at:Ptime.t ->
-    html_url:string ->
-    id:int64 ->
-    locked:bool ->
-    node_id:string ->
-    number:int ->
-    ?reactions:Discussion_reactions.t ->
-    repository_url:string ->
-    state:Discussion_state.t ->
-    ?state_reason:Discussion_state_reason.t ->
-    ?timeline_url:string ->
-    title:string ->
-    ?updated_at:Ptime.t ->
-    ?user:Discussion_user.t ->
-    ?labels:Schemas_ac847a00.Label.t list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** An alternative of {!Github_api.Event_payload.t}.
 
 @canonical Github_api.Discussion_event *)
 module Discussion_event : sig
   type t = {
     action : string;
-    discussion : Discussion.t;  (** A Discussion in a repository. *)
+    discussion : Schemas_4ab6ada6.Discussion.t;
+        (** A Discussion in a repository. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : action:string -> discussion:Discussion.t -> unit -> t
+  val make :
+    action:string -> discussion:Schemas_4ab6ada6.Discussion.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -464,13 +119,13 @@ end
 module Issues_event : sig
   type t = {
     action : string;
-    issue : Schemas_2aaa9c09.Issue.t;
+    issue : Schemas_92fa0394.Issue.t;
         (** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. *)
-    assignee : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
-    label : Schemas_ac847a00.Label.t option;
+    assignee : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
+    assignees : Schemas_9dead1de.Simple_user.t list option;
+    label : Schemas_fe1d2654.Label.t option;
         (** Color-coded labels help you categorize and filter your issues (just like labels in Gmail). *)
-    labels : Schemas_ac847a00.Label.t list option;
+    labels : Schemas_fe1d2654.Label.t list option;
   }
 
   val jsont : t Jsont.t
@@ -478,11 +133,11 @@ module Issues_event : sig
 
   val make :
     action:string ->
-    issue:Schemas_2aaa9c09.Issue.t ->
-    ?assignee:Schemas_4aaed86b.Simple_user.t ->
-    ?assignees:Schemas_4aaed86b.Simple_user.t list ->
-    ?label:Schemas_ac847a00.Label.t ->
-    ?labels:Schemas_ac847a00.Label.t list ->
+    issue:Schemas_92fa0394.Issue.t ->
+    ?assignee:Schemas_9dead1de.Simple_user.t ->
+    ?assignees:Schemas_9dead1de.Simple_user.t list ->
+    ?label:Schemas_fe1d2654.Label.t ->
+    ?labels:Schemas_fe1d2654.Label.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -494,9 +149,9 @@ end
 module Issue_comment_event : sig
   type t = {
     action : string;
-    issue : Schemas_2aaa9c09.Issue.t;
+    issue : Schemas_92fa0394.Issue.t;
         (** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. *)
-    comment : Schemas_2509a66a.Issue_comment.t;
+    comment : Schemas_602fe12b.Issue_comment.t;
         (** Comments provide a way for people to collaborate on an issue. *)
   }
 
@@ -505,8 +160,8 @@ module Issue_comment_event : sig
 
   val make :
     action:string ->
-    issue:Schemas_2aaa9c09.Issue.t ->
-    comment:Schemas_2509a66a.Issue_comment.t ->
+    issue:Schemas_92fa0394.Issue.t ->
+    comment:Schemas_602fe12b.Issue_comment.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -522,7 +177,7 @@ module Fork_event_forkee : sig
     name : string option;
     full_name : string option;
     private_ : bool option;
-    owner : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    owner : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     html_url : string option;
     description : string option;
     fork : bool option;
@@ -571,7 +226,7 @@ module Fork_event_forkee : sig
     clone_url : string option;
     svn_url : string option;
     homepage : string option;
-    size : int option;
+    size : int64 option;
     stargazers_count : int option;
     watchers_count : int option;
     language : string option;
@@ -583,14 +238,14 @@ module Fork_event_forkee : sig
     has_discussions : bool option;
     has_pull_requests : bool option;
     pull_request_creation_policy :
-      Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy.t option;
+      Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
         (** The policy controlling who can create pull requests: all or collaborators_only. *)
     forks_count : int option;
     mirror_url : string option;
     archived : bool option;
     disabled : bool option;
     open_issues_count : int option;
-    license : Schemas_62e6ad9a.License_simple.t option;  (** License Simple *)
+    license : Schemas_2ed823b1.License_simple.t option;  (** License Simple *)
     allow_forking : bool option;
     is_template : bool option;
     web_commit_signoff_required : bool option;
@@ -612,7 +267,7 @@ module Fork_event_forkee : sig
     ?name:string ->
     ?full_name:string ->
     ?private_:bool ->
-    ?owner:Schemas_4aaed86b.Simple_user.t ->
+    ?owner:Schemas_9dead1de.Simple_user.t ->
     ?html_url:string ->
     ?description:string ->
     ?fork:bool ->
@@ -661,7 +316,7 @@ module Fork_event_forkee : sig
     ?clone_url:string ->
     ?svn_url:string ->
     ?homepage:string ->
-    ?size:int ->
+    ?size:int64 ->
     ?stargazers_count:int ->
     ?watchers_count:int ->
     ?language:string ->
@@ -673,13 +328,13 @@ module Fork_event_forkee : sig
     ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
-      Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy.t ->
+      Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
     ?forks_count:int ->
     ?mirror_url:string ->
     ?archived:bool ->
     ?disabled:bool ->
     ?open_issues_count:int ->
-    ?license:Schemas_62e6ad9a.License_simple.t ->
+    ?license:Schemas_2ed823b1.License_simple.t ->
     ?allow_forking:bool ->
     ?is_template:bool ->
     ?web_commit_signoff_required:bool ->
@@ -755,13 +410,13 @@ end
 module Member_event : sig
   type t = {
     action : string;
-    member : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    member : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : action:string -> member:Schemas_4aaed86b.Simple_user.t -> unit -> t
+  val make : action:string -> member:Schemas_9dead1de.Simple_user.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -798,12 +453,12 @@ module Pull_request_event : sig
   type t = {
     action : string;
     number : int;
-    pull_request : Schemas_450e71c1.Pull_request_minimal.t;
-    assignee : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
-    label : Schemas_ac847a00.Label.t option;
+    pull_request : Schemas_a1779a0a.Pull_request_minimal.t;
+    assignee : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
+    assignees : Schemas_9dead1de.Simple_user.t list option;
+    label : Schemas_fe1d2654.Label.t option;
         (** Color-coded labels help you categorize and filter your issues (just like labels in Gmail). *)
-    labels : Schemas_ac847a00.Label.t list option;
+    labels : Schemas_fe1d2654.Label.t list option;
   }
 
   val jsont : t Jsont.t
@@ -812,11 +467,11 @@ module Pull_request_event : sig
   val make :
     action:string ->
     number:int ->
-    pull_request:Schemas_450e71c1.Pull_request_minimal.t ->
-    ?assignee:Schemas_4aaed86b.Simple_user.t ->
-    ?assignees:Schemas_4aaed86b.Simple_user.t list ->
-    ?label:Schemas_ac847a00.Label.t ->
-    ?labels:Schemas_ac847a00.Label.t list ->
+    pull_request:Schemas_a1779a0a.Pull_request_minimal.t ->
+    ?assignee:Schemas_9dead1de.Simple_user.t ->
+    ?assignees:Schemas_9dead1de.Simple_user.t list ->
+    ?label:Schemas_fe1d2654.Label.t ->
+    ?labels:Schemas_fe1d2654.Label.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -846,7 +501,7 @@ module Pull_request_review_comment_event_comment_user : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Discussion_answer_chosen_by_type.t option;
+    type_ : Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -874,44 +529,9 @@ module Pull_request_review_comment_event_comment_user : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Discussion_answer_chosen_by_type.t ->
+    ?type_:Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t ->
     ?url:string ->
     ?user_view_type:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [html] member of {!Github_api.Pull_request_review_comment_event_comment_links.t}.
-
-@canonical Github_api.Pull_request_review_comment_event_comment_links_html *)
-module Pull_request_review_comment_event_comment_links_html : sig
-  type t = { href : string }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : href:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [_links] member of {!Github_api.Pull_request_review_comment_event_comment.t}.
-
-@canonical Github_api.Pull_request_review_comment_event_comment_links *)
-module Pull_request_review_comment_event_comment_links : sig
-  type t = {
-    html : Pull_request_review_comment_event_comment_links_html.t;
-    pull_request : Pull_request_review_comment_event_comment_links_html.t;
-    self : Pull_request_review_comment_event_comment_links_html.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    html:Pull_request_review_comment_event_comment_links_html.t ->
-    pull_request:Pull_request_review_comment_event_comment_links_html.t ->
-    self:Pull_request_review_comment_event_comment_links_html.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -974,7 +594,7 @@ module Pull_request_review_comment_event_comment : sig
     updated_at : Ptime.t option;
     html_url : string;
     pull_request_url : string;
-    links : Pull_request_review_comment_event_comment_links.t;
+    links : Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links.t;
     original_commit_id : string;
     reactions : Pull_request_review_comment_event_comment_reactions.t;
     in_reply_to_id : int64 option;
@@ -1000,7 +620,7 @@ module Pull_request_review_comment_event_comment : sig
     ?updated_at:Ptime.t ->
     html_url:string ->
     pull_request_url:string ->
-    links:Pull_request_review_comment_event_comment_links.t ->
+    links:Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links.t ->
     original_commit_id:string ->
     reactions:Pull_request_review_comment_event_comment_reactions.t ->
     ?in_reply_to_id:int64 ->
@@ -1015,7 +635,7 @@ end
 module Pull_request_review_comment_event : sig
   type t = {
     action : string;
-    pull_request : Schemas_450e71c1.Pull_request_minimal.t;
+    pull_request : Schemas_a1779a0a.Pull_request_minimal.t;
     comment : Pull_request_review_comment_event_comment.t;
   }
 
@@ -1024,7 +644,7 @@ module Pull_request_review_comment_event : sig
 
   val make :
     action:string ->
-    pull_request:Schemas_450e71c1.Pull_request_minimal.t ->
+    pull_request:Schemas_a1779a0a.Pull_request_minimal.t ->
     comment:Pull_request_review_comment_event_comment.t ->
     unit ->
     t
@@ -1038,7 +658,7 @@ module Pull_request_review_event_review : sig
   type t = {
     id : int64 option;
     node_id : string option;
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     body : string option;
     commit_id : string option;
     submitted_at : string option;
@@ -1055,7 +675,7 @@ module Pull_request_review_event_review : sig
   val make :
     ?id:int64 ->
     ?node_id:string ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     ?body:string ->
     ?commit_id:string ->
     ?submitted_at:string ->
@@ -1076,7 +696,7 @@ module Pull_request_review_event : sig
   type t = {
     action : string;
     review : Pull_request_review_event_review.t;
-    pull_request : Schemas_450e71c1.Pull_request_minimal.t;
+    pull_request : Schemas_a1779a0a.Pull_request_minimal.t;
   }
 
   val jsont : t Jsont.t
@@ -1085,7 +705,7 @@ module Pull_request_review_event : sig
   val make :
     action:string ->
     review:Pull_request_review_event_review.t ->
-    pull_request:Schemas_450e71c1.Pull_request_minimal.t ->
+    pull_request:Schemas_a1779a0a.Pull_request_minimal.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1105,10 +725,10 @@ module Commit_comment_event_comment : sig
     position : int option;
     line : int option;
     commit_id : string option;
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    reactions : Schemas_097579a1.Reaction_rollup.t option;
+    reactions : Schemas_ed0096a0.Reaction_rollup.t option;
   }
 
   val jsont : t Jsont.t
@@ -1124,10 +744,10 @@ module Commit_comment_event_comment : sig
     ?position:int ->
     ?line:int ->
     ?commit_id:string ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
-    ?reactions:Schemas_097579a1.Reaction_rollup.t ->
+    ?reactions:Schemas_ed0096a0.Reaction_rollup.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1184,13 +804,13 @@ Example: [false]. *)
     created_at : Ptime.t option;
     published_at : Ptime.t option;
     updated_at : Ptime.t option;
-    author : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    author : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     assets : Schemas_622496a3.Release_asset.t list;
     body_html : string option;
     body_text : string option;
     mentions_count : int option;
     discussion_url : string option;  (** The URL of the release discussion. *)
-    reactions : Schemas_097579a1.Reaction_rollup.t option;
+    reactions : Schemas_ed0096a0.Reaction_rollup.t option;
     is_short_description_html_truncated : bool option;
     short_description_html : string option;
   }
@@ -1217,13 +837,13 @@ Example: [false]. *)
     ?created_at:Ptime.t ->
     ?published_at:Ptime.t ->
     ?updated_at:Ptime.t ->
-    author:Schemas_4aaed86b.Simple_user.t ->
+    author:Schemas_9dead1de.Simple_user.t ->
     assets:Schemas_622496a3.Release_asset.t list ->
     ?body_html:string ->
     ?body_text:string ->
     ?mentions_count:int ->
     ?discussion_url:string ->
-    ?reactions:Schemas_097579a1.Reaction_rollup.t ->
+    ?reactions:Schemas_ed0096a0.Reaction_rollup.t ->
     ?is_short_description_html_truncated:bool ->
     ?short_description_html:string ->
     unit ->
@@ -1453,7 +1073,7 @@ end
 module Thread : sig
   type t = {
     id : string;
-    repository : Schemas_4e0e3409.Minimal_repository.t;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
         (** Minimal Repository *)
     subject : Thread_subject.t;
     reason : string;
@@ -1470,7 +1090,7 @@ module Thread : sig
 
   val make :
     id:string ->
-    repository:Schemas_4e0e3409.Minimal_repository.t ->
+    repository:Schemas_bcba3c72.Minimal_repository.t ->
     subject:Thread_subject.t ->
     reason:string ->
     unread:bool ->
@@ -1522,14 +1142,14 @@ end
 module Stargazer : sig
   type t = {
     starred_at : Ptime.t option;
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?starred_at:Ptime.t -> ?user:Schemas_4aaed86b.Simple_user.t -> unit -> t
+    ?starred_at:Ptime.t -> ?user:Schemas_9dead1de.Simple_user.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1599,13 +1219,13 @@ end
 module Starred_repository : sig
   type t = {
     starred_at : Ptime.t option;
-    repo : Schemas_fa5c9b71.Repository.t;  (** A repository on GitHub. *)
+    repo : Schemas_9dfdcbde.Repository.t;  (** A repository on GitHub. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?starred_at:Ptime.t -> repo:Schemas_fa5c9b71.Repository.t -> unit -> t
+    ?starred_at:Ptime.t -> repo:Schemas_9dfdcbde.Repository.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

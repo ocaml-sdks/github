@@ -219,27 +219,6 @@ module Code_scanning_alert_state : sig
   (** JSON codec. *)
 end
 
-(** The severity of the alert.
-
-@canonical Github_api.Code_scanning_alert_rule_summary_severity *)
-module Code_scanning_alert_rule_summary_severity : sig
-  type t =
-    | None
-    | Note
-    | Warning
-    | Error
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** The security severity of the alert.
 
 @canonical Github_api.Code_scanning_alert_rule_summary_security_severity_level *)
@@ -269,7 +248,8 @@ module Code_scanning_alert_rule_summary : sig
     id : string option;
         (** A unique identifier for the rule used to detect the alert. *)
     name : string option;  (** The name of the rule used to detect the alert. *)
-    severity : Code_scanning_alert_rule_summary_severity.t option;
+    severity :
+      Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t option;
         (** The severity of the alert. *)
     security_severity_level :
       Code_scanning_alert_rule_summary_security_severity_level.t option;
@@ -291,7 +271,7 @@ module Code_scanning_alert_rule_summary : sig
   val make :
     ?id:string ->
     ?name:string ->
-    ?severity:Code_scanning_alert_rule_summary_severity.t ->
+    ?severity:Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t ->
     ?security_severity_level:
       Code_scanning_alert_rule_summary_security_severity_level.t ->
     ?description:string ->
@@ -447,7 +427,7 @@ module Code_scanning_organization_alert_items : sig
         (** State of a code scanning alert. *)
     fixed_at : Ptime.t option;
         (** The time that the alert was no longer detected and was considered fixed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    dismissed_by : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    dismissed_by : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     dismissed_at : Ptime.t option;
         (** The time that the alert was dismissed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     dismissed_reason : Code_scanning_alert_dismissed_reason.t option;
@@ -457,11 +437,11 @@ module Code_scanning_organization_alert_items : sig
     rule : Code_scanning_alert_rule_summary.t;
     tool : Code_scanning_analysis_tool.t;
     most_recent_instance : Code_scanning_alert_instance.t;
-    repository : Schemas_ffecd695.Simple_repository.t;
+    repository : Schemas_7841dec4.Simple_repository.t;
         (** A GitHub repository. *)
-    dismissal_approved_by : Schemas_4aaed86b.Simple_user.t option;
+    dismissal_approved_by : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
+    assignees : Schemas_9dead1de.Simple_user.t list option;
   }
 
   val jsont : t Jsont.t
@@ -476,16 +456,16 @@ module Code_scanning_organization_alert_items : sig
     ?instances_url:string ->
     ?state:Code_scanning_alert_state.t ->
     ?fixed_at:Ptime.t ->
-    ?dismissed_by:Schemas_4aaed86b.Simple_user.t ->
+    ?dismissed_by:Schemas_9dead1de.Simple_user.t ->
     ?dismissed_at:Ptime.t ->
     ?dismissed_reason:Code_scanning_alert_dismissed_reason.t ->
     ?dismissed_comment:string ->
     rule:Code_scanning_alert_rule_summary.t ->
     tool:Code_scanning_analysis_tool.t ->
     most_recent_instance:Code_scanning_alert_instance.t ->
-    repository:Schemas_ffecd695.Simple_repository.t ->
-    ?dismissal_approved_by:Schemas_4aaed86b.Simple_user.t ->
-    ?assignees:Schemas_4aaed86b.Simple_user.t list ->
+    repository:Schemas_7841dec4.Simple_repository.t ->
+    ?dismissal_approved_by:Schemas_9dead1de.Simple_user.t ->
+    ?assignees:Schemas_9dead1de.Simple_user.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -639,7 +619,7 @@ module Pull_requests_on_alerts : sig
   type t = {
     number : int;  (** The number of the linked pull request. *)
     id : int64;  (** The ID of the linked pull request. *)
-    repository : Schemas_ffecd695.Simple_repository.t;
+    repository : Schemas_7841dec4.Simple_repository.t;
         (** A GitHub repository. *)
     title : string;  (** The title of the linked pull request. *)
     state : Pull_requests_on_alerts_state.t;
@@ -657,7 +637,7 @@ module Pull_requests_on_alerts : sig
   val make :
     number:int ->
     id:int64 ->
-    repository:Schemas_ffecd695.Simple_repository.t ->
+    repository:Schemas_7841dec4.Simple_repository.t ->
     title:string ->
     state:Pull_requests_on_alerts_state.t ->
     ?merged_at:Ptime.t ->
@@ -679,9 +659,9 @@ module Code_scanning_alert_linked_issue : sig
     state : string;  (** The state of the issue. *)
     url : string;  (** The REST API URL of the issue. *)
     html_url : string;  (** The URL to view the issue on GitHub. *)
-    repository : Schemas_ffecd695.Simple_repository.t;
+    repository : Schemas_7841dec4.Simple_repository.t;
         (** A GitHub repository. *)
-    issue_type : Schemas_f4e7d67a.Issue_type.t option;
+    issue_type : Schemas_6ee156b4.Issue_type.t option;
         (** The type assigned to the issue. This is only present for issues in repositories where issue types are supported. *)
   }
 
@@ -694,8 +674,8 @@ module Code_scanning_alert_linked_issue : sig
     state:string ->
     url:string ->
     html_url:string ->
-    repository:Schemas_ffecd695.Simple_repository.t ->
-    ?issue_type:Schemas_f4e7d67a.Issue_type.t ->
+    repository:Schemas_7841dec4.Simple_repository.t ->
+    ?issue_type:Schemas_6ee156b4.Issue_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -717,7 +697,7 @@ module Code_scanning_alert_items : sig
         (** State of a code scanning alert. *)
     fixed_at : Ptime.t option;
         (** The time that the alert was no longer detected and was considered fixed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    dismissed_by : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    dismissed_by : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     dismissed_at : Ptime.t option;
         (** The time that the alert was dismissed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     dismissed_reason : Code_scanning_alert_dismissed_reason.t option;
@@ -727,9 +707,9 @@ module Code_scanning_alert_items : sig
     rule : Code_scanning_alert_rule_summary.t;
     tool : Code_scanning_analysis_tool.t;
     most_recent_instance : Code_scanning_alert_instance.t;
-    dismissal_approved_by : Schemas_4aaed86b.Simple_user.t option;
+    dismissal_approved_by : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
+    assignees : Schemas_9dead1de.Simple_user.t list option;
     linked_pull_requests : Pull_requests_on_alerts.t list option;
         (** Pull requests linked to this alert. *)
     linked_issues : Code_scanning_alert_linked_issue.t list option;
@@ -748,15 +728,15 @@ module Code_scanning_alert_items : sig
     ?instances_url:string ->
     ?state:Code_scanning_alert_state.t ->
     ?fixed_at:Ptime.t ->
-    ?dismissed_by:Schemas_4aaed86b.Simple_user.t ->
+    ?dismissed_by:Schemas_9dead1de.Simple_user.t ->
     ?dismissed_at:Ptime.t ->
     ?dismissed_reason:Code_scanning_alert_dismissed_reason.t ->
     ?dismissed_comment:string ->
     rule:Code_scanning_alert_rule_summary.t ->
     tool:Code_scanning_analysis_tool.t ->
     most_recent_instance:Code_scanning_alert_instance.t ->
-    ?dismissal_approved_by:Schemas_4aaed86b.Simple_user.t ->
-    ?assignees:Schemas_4aaed86b.Simple_user.t list ->
+    ?dismissal_approved_by:Schemas_9dead1de.Simple_user.t ->
+    ?assignees:Schemas_9dead1de.Simple_user.t list ->
     ?linked_pull_requests:Pull_requests_on_alerts.t list ->
     ?linked_issues:Code_scanning_alert_linked_issue.t list ->
     unit ->
@@ -772,7 +752,8 @@ module Code_scanning_alert_rule : sig
     id : string option;
         (** A unique identifier for the rule used to detect the alert. *)
     name : string option;  (** The name of the rule used to detect the alert. *)
-    severity : Code_scanning_alert_rule_summary_severity.t option;
+    severity :
+      Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t option;
         (** The severity of the alert. *)
     security_severity_level :
       Code_scanning_alert_rule_summary_security_severity_level.t option;
@@ -794,7 +775,7 @@ module Code_scanning_alert_rule : sig
   val make :
     ?id:string ->
     ?name:string ->
-    ?severity:Code_scanning_alert_rule_summary_severity.t ->
+    ?severity:Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t ->
     ?security_severity_level:
       Code_scanning_alert_rule_summary_security_severity_level.t ->
     ?description:string ->
@@ -823,7 +804,7 @@ module Code_scanning_alert : sig
         (** State of a code scanning alert. *)
     fixed_at : Ptime.t option;
         (** The time that the alert was no longer detected and was considered fixed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    dismissed_by : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    dismissed_by : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     dismissed_at : Ptime.t option;
         (** The time that the alert was dismissed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     dismissed_reason : Code_scanning_alert_dismissed_reason.t option;
@@ -833,9 +814,9 @@ module Code_scanning_alert : sig
     rule : Code_scanning_alert_rule.t;
     tool : Code_scanning_analysis_tool.t;
     most_recent_instance : Code_scanning_alert_instance.t;
-    dismissal_approved_by : Schemas_4aaed86b.Simple_user.t option;
+    dismissal_approved_by : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
+    assignees : Schemas_9dead1de.Simple_user.t list option;
     linked_pull_requests : Schemas_bc93caff.Pull_request_simple.t list option;
         (** Pull requests linked to this alert. *)
     linked_issues : Code_scanning_alert_linked_issue.t list option;
@@ -854,15 +835,15 @@ module Code_scanning_alert : sig
     ?instances_url:string ->
     ?state:Code_scanning_alert_state.t ->
     ?fixed_at:Ptime.t ->
-    ?dismissed_by:Schemas_4aaed86b.Simple_user.t ->
+    ?dismissed_by:Schemas_9dead1de.Simple_user.t ->
     ?dismissed_at:Ptime.t ->
     ?dismissed_reason:Code_scanning_alert_dismissed_reason.t ->
     ?dismissed_comment:string ->
     rule:Code_scanning_alert_rule.t ->
     tool:Code_scanning_analysis_tool.t ->
     most_recent_instance:Code_scanning_alert_instance.t ->
-    ?dismissal_approved_by:Schemas_4aaed86b.Simple_user.t ->
-    ?assignees:Schemas_4aaed86b.Simple_user.t list ->
+    ?dismissal_approved_by:Schemas_9dead1de.Simple_user.t ->
+    ?assignees:Schemas_9dead1de.Simple_user.t list ->
     ?linked_pull_requests:Schemas_bc93caff.Pull_request_simple.t list ->
     ?linked_issues:Code_scanning_alert_linked_issue.t list ->
     unit ->
@@ -982,19 +963,6 @@ module Code_scanning_alert_instance_state : sig
   (** JSON codec. *)
 end
 
-(** Type of the [message] member of {!Github_api.Code_scanning_alert_instance_list.t}.
-
-@canonical Github_api.Code_scanning_alert_instance_list_message *)
-module Code_scanning_alert_instance_list_message : sig
-  type t = { text : string option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?text:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** @canonical Github_api.Code_scanning_alert_instance_list *)
 module Code_scanning_alert_instance_list : sig
   type t = {
@@ -1009,7 +977,8 @@ module Code_scanning_alert_instance_list : sig
     state : Code_scanning_alert_instance_state.t option;
         (** State of a code scanning alert instance. *)
     commit_sha : string option;
-    message : Code_scanning_alert_instance_list_message.t option;
+    message :
+      Schemas_c773c5f9.Code_scanning_alert_instance_list_message.t option;
     location : Code_scanning_alert_location.t option;
         (** Describe a region within a file for the alert. *)
     html_url : string option;
@@ -1027,7 +996,7 @@ module Code_scanning_alert_instance_list : sig
     ?category:string ->
     ?state:Code_scanning_alert_instance_state.t ->
     ?commit_sha:string ->
-    ?message:Code_scanning_alert_instance_list_message.t ->
+    ?message:Schemas_c773c5f9.Code_scanning_alert_instance_list_message.t ->
     ?location:Code_scanning_alert_location.t ->
     ?html_url:string ->
     ?classifications:Code_scanning_alert_classification.t option list ->
@@ -1119,9 +1088,9 @@ module Code_scanning_codeql_database : sig
     id : int64;  (** The ID of the CodeQL database. *)
     name : string;  (** The name of the CodeQL database. *)
     language : string;  (** The language of the CodeQL database. *)
-    uploader : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    uploader : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     content_type : string;  (** The MIME type of the CodeQL database file. *)
-    size : int;  (** The size of the CodeQL database file in bytes. *)
+    size : int64;  (** The size of the CodeQL database file in bytes. *)
     created_at : Ptime.t option;
         (** The date and time at which the CodeQL database was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. *)
     updated_at : Ptime.t option;
@@ -1139,9 +1108,9 @@ module Code_scanning_codeql_database : sig
     id:int64 ->
     name:string ->
     language:string ->
-    uploader:Schemas_4aaed86b.Simple_user.t ->
+    uploader:Schemas_9dead1de.Simple_user.t ->
     content_type:string ->
-    size:int ->
+    size:int64 ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     url:string ->
@@ -1386,9 +1355,9 @@ end
 module Code_scanning_variant_analysis : sig
   type t = {
     id : int64;  (** The ID of the variant analysis. *)
-    controller_repo : Schemas_ffecd695.Simple_repository.t;
+    controller_repo : Schemas_7841dec4.Simple_repository.t;
         (** A GitHub repository. *)
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     query_language : Code_scanning_variant_analysis_language.t;
         (** The language targeted by the CodeQL query *)
     query_pack_url : string;  (** The download url for the query pack. *)
@@ -1415,8 +1384,8 @@ module Code_scanning_variant_analysis : sig
 
   val make :
     id:int64 ->
-    controller_repo:Schemas_ffecd695.Simple_repository.t ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    controller_repo:Schemas_7841dec4.Simple_repository.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     query_language:Code_scanning_variant_analysis_language.t ->
     query_pack_url:string ->
     ?created_at:Ptime.t ->
@@ -1436,7 +1405,7 @@ end
 (** @canonical Github_api.Code_scanning_variant_analysis_repo_task *)
 module Code_scanning_variant_analysis_repo_task : sig
   type t = {
-    repository : Schemas_ffecd695.Simple_repository.t;
+    repository : Schemas_7841dec4.Simple_repository.t;
         (** A GitHub repository. *)
     analysis_status : Code_scanning_variant_analysis_status_2.t;
         (** The new status of the CodeQL variant analysis repository task. *)
@@ -1458,7 +1427,7 @@ module Code_scanning_variant_analysis_repo_task : sig
   (** JSON codec. *)
 
   val make :
-    repository:Schemas_ffecd695.Simple_repository.t ->
+    repository:Schemas_7841dec4.Simple_repository.t ->
     analysis_status:Code_scanning_variant_analysis_status_2.t ->
     ?artifact_size_in_bytes:int64 ->
     ?result_count:int ->

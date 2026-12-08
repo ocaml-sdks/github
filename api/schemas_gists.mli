@@ -11,7 +11,7 @@ module Base_gist_files_value : sig
     type_ : string option;
     language : string option;
     raw_url : string option;
-    size : int option;
+    size : int64 option;
     encoding : string option;
         (** The encoding used for [content]. Currently, ["utf-8"] and ["base64"] are supported. *)
   }
@@ -24,7 +24,7 @@ module Base_gist_files_value : sig
     ?type_:string ->
     ?language:string ->
     ?raw_url:string ->
-    ?size:int ->
+    ?size:int64 ->
     ?encoding:string ->
     unit ->
     t
@@ -52,7 +52,7 @@ module Base_gist : sig
     comments : int;
     comments_enabled : bool option;
     comments_url : string;
-    owner : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    owner : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     truncated : bool option;
   }
 
@@ -76,7 +76,7 @@ module Base_gist : sig
     comments:int ->
     ?comments_enabled:bool ->
     comments_url:string ->
-    ?owner:Schemas_4aaed86b.Simple_user.t ->
+    ?owner:Schemas_9dead1de.Simple_user.t ->
     ?truncated:bool ->
     unit ->
     t
@@ -92,7 +92,7 @@ module Gist_simple_fork_of_files_value : sig
     type_ : string option;
     language : string option;
     raw_url : string option;
-    size : int option;
+    size : int64 option;
   }
 
   val jsont : t Jsont.t
@@ -103,7 +103,7 @@ module Gist_simple_fork_of_files_value : sig
     ?type_:string ->
     ?language:string ->
     ?raw_url:string ->
-    ?size:int ->
+    ?size:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -129,9 +129,9 @@ module Gist_simple_fork_of : sig
     description : string option;
     comments : int;
     comments_enabled : bool option;
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     comments_url : string;
-    owner : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    owner : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     truncated : bool option;
     forks : Jsont.json list option;
     history : Jsont.json list option;
@@ -156,9 +156,9 @@ module Gist_simple_fork_of : sig
     ?description:string ->
     comments:int ->
     ?comments_enabled:bool ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     comments_url:string ->
-    ?owner:Schemas_4aaed86b.Simple_user.t ->
+    ?owner:Schemas_9dead1de.Simple_user.t ->
     ?truncated:bool ->
     ?forks:Jsont.json list ->
     ?history:Jsont.json list ->
@@ -176,7 +176,7 @@ module Gist_simple_files_value : sig
     type_ : string option;
     language : string option;
     raw_url : string option;
-    size : int option;
+    size : int64 option;
     truncated : bool option;
     content : string option;
     encoding : string option;
@@ -191,7 +191,7 @@ module Gist_simple_files_value : sig
     ?type_:string ->
     ?language:string ->
     ?raw_url:string ->
-    ?size:int ->
+    ?size:int64 ->
     ?truncated:bool ->
     ?content:string ->
     ?encoding:string ->
@@ -224,7 +224,7 @@ module Gist_simple : sig
     comments_enabled : bool option;
     user : string option;
     comments_url : string option;
-    owner : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    owner : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     truncated : bool option;
   }
 
@@ -250,7 +250,7 @@ module Gist_simple : sig
     ?comments_enabled:bool ->
     ?user:string ->
     ?comments_url:string ->
-    ?owner:Schemas_4aaed86b.Simple_user.t ->
+    ?owner:Schemas_9dead1de.Simple_user.t ->
     ?truncated:bool ->
     unit ->
     t
@@ -269,10 +269,10 @@ module Gist_comment : sig
     body : string;  (** The comment text.
 
 Example: [Body of the attachment]. *)
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     created_at : Ptime.t option;  (** Example: [2011-04-18T23:23:56Z]. *)
     updated_at : Ptime.t option;  (** Example: [2011-04-18T23:23:56Z]. *)
-    author_association : Schemas_99df5659.Author_association.t;
+    author_association : Schemas_bb59995c.Author_association.t;
         (** How the author is associated with the repository.
 
 Example: [OWNER]. *)
@@ -286,10 +286,10 @@ Example: [OWNER]. *)
     node_id:string ->
     url:string ->
     body:string ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
-    author_association:Schemas_99df5659.Author_association.t ->
+    author_association:Schemas_bb59995c.Author_association.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -321,7 +321,7 @@ module Gist_commit : sig
         (** Example: [https://api.github.com/gists/aa5a315d61ae9438b18d/57a7f021a713b1c5a6a199b54cc514735d2d462f]. *)
     version : string;
         (** Example: [57a7f021a713b1c5a6a199b54cc514735d2d462f]. *)
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     change_status : Gist_commit_change_status.t;
     committed_at : Ptime.t option;  (** Example: [2010-04-14T02:15:15Z]. *)
   }
@@ -332,7 +332,7 @@ module Gist_commit : sig
   val make :
     url:string ->
     version:string ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     change_status:Gist_commit_change_status.t ->
     ?committed_at:Ptime.t ->
     unit ->

@@ -2,20 +2,6 @@
 
 [@@@warning "-30"]
 
-module Short_branch_commit = struct
-  type t = { sha : string; url : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Short_branch_commit" (fun sha url -> { sha; url })
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~sha ~url () = { sha; url }
-end
-
 module File_commit_commit_parents_item = struct
   type t = {
     url : string option;

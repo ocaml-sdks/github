@@ -139,14 +139,14 @@ module Actions_policy_org_conditions_with_repository_id =
   Schemas_actions.Actions_policy_org_conditions_with_repository_id
 
 module Actions_policy_org_conditions_with_repository_id_repository_id =
-  Schemas_15e226ac
+  Schemas_a74f0318
   .Actions_policy_org_conditions_with_repository_id_repository_id
 
 module Actions_policy_org_conditions_with_repository_name =
   Schemas_actions.Actions_policy_org_conditions_with_repository_name
 
 module Actions_policy_org_conditions_with_repository_name_repository_name =
-  Schemas_15e226ac
+  Schemas_a74f0318
   .Actions_policy_org_conditions_with_repository_name_repository_name
 
 module Actions_policy_org_conditions_with_repository_property =
@@ -154,7 +154,7 @@ module Actions_policy_org_conditions_with_repository_property =
 
 module
   Actions_policy_org_conditions_with_repository_property_repository_property =
-  Schemas_15e226ac
+  Schemas_a74f0318
   .Actions_policy_org_conditions_with_repository_property_repository_property
 
 module Actions_policy_repo_conditions =
@@ -212,16 +212,16 @@ module Allowed_actions = Schemas_actions.Allowed_actions
 module Artifact = Schemas_actions.Artifact
 module Artifact_workflow_run = Schemas_actions.Artifact_workflow_run
 module Authentication_token = Schemas_actions.Authentication_token
-module Code_of_conduct = Schemas_c4ea92b8.Code_of_conduct
+module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module Concurrency_group = Schemas_actions.Concurrency_group
@@ -232,12 +232,12 @@ module Concurrency_group_group_members_item =
 module Concurrency_group_group_members_item_status =
   Schemas_actions.Concurrency_group_group_members_item_status
 
-module Deployment = Schemas_15e226ac.Deployment
-module Deployment_payload = Schemas_15e226ac.Deployment_payload
+module Deployment = Schemas_a74f0318.Deployment
+module Deployment_payload = Schemas_a74f0318.Deployment_payload
 module Deployment_reviewer_type = Schemas_15e226ac.Deployment_reviewer_type
 module Empty_object = Schemas_a044a305.Empty_object
 module Enabled_repositories = Schemas_actions.Enabled_repositories
-module Enterprise = Schemas_3567c31e.Enterprise
+module Enterprise = Schemas_e4080804.Enterprise
 
 module Enterprise_ruleset_conditions_organization_property_spec =
   Schemas_actions.Enterprise_ruleset_conditions_organization_property_spec
@@ -250,25 +250,25 @@ module Environment_approvals_environments_item =
 module Environment_approvals_state = Schemas_actions.Environment_approvals_state
 
 module Fork_event_forkee_pull_request_creation_policy =
-  Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy
+  Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
 
 module Installation_repository_selection =
-  Schemas_41bcc4bb.Installation_repository_selection
+  Schemas_f9ab2ec6.Installation_repository_selection
 
-module Integration = Schemas_5629bb55.Integration
-module Integration_owner = Schemas_5629bb55.Integration_owner
-module Integration_permissions = Schemas_5629bb55.Integration_permissions
+module Integration = Schemas_591687d8.Integration
+module Integration_owner = Schemas_591687d8.Integration_owner
+module Integration_permissions = Schemas_591687d8.Integration_permissions
 module Job = Schemas_actions.Job
 module Job_conclusion = Schemas_actions.Job_conclusion
 module Job_status = Schemas_actions.Job_status
 module Job_steps_item = Schemas_actions.Job_steps_item
 module Job_steps_item_status = Schemas_actions.Job_steps_item_status
-module License_simple = Schemas_62e6ad9a.License_simple
-module Minimal_repository = Schemas_4e0e3409.Minimal_repository
-module Minimal_repository_license = Schemas_4e0e3409.Minimal_repository_license
+module License_simple = Schemas_2ed823b1.License_simple
+module Minimal_repository = Schemas_bcba3c72.Minimal_repository
+module Minimal_repository_license = Schemas_bcba3c72.Minimal_repository_license
 
 module Minimal_repository_permissions =
-  Schemas_4e0e3409.Minimal_repository_permissions
+  Schemas_bcba3c72.Minimal_repository_permissions
 
 module Oidc_custom_sub_repo = Schemas_actions.Oidc_custom_sub_repo
 
@@ -296,43 +296,43 @@ module Pending_deployment_reviewers_item_reviewer =
   Schemas_15e226ac.Pending_deployment_reviewers_item_reviewer
 
 module Public_ip = Schemas_actions.Public_ip
-module Pull_request_minimal = Schemas_450e71c1.Pull_request_minimal
-module Pull_request_minimal_head = Schemas_116d114a.Pull_request_minimal_head
+module Pull_request_minimal = Schemas_a1779a0a.Pull_request_minimal
+module Pull_request_minimal_head = Schemas_2fbbbe91.Pull_request_minimal_head
 
 module Pull_request_minimal_head_repo =
-  Schemas_116d114a.Pull_request_minimal_head_repo
+  Schemas_2fbbbe91.Pull_request_minimal_head_repo
 
 module Referenced_workflow = Schemas_actions.Referenced_workflow
-module Repository = Schemas_fa5c9b71.Repository
+module Repository = Schemas_9dfdcbde.Repository
 
 module Repository_code_search_index_status =
-  Schemas_fa5c9b71.Repository_code_search_index_status
+  Schemas_9dfdcbde.Repository_code_search_index_status
 
 module Repository_merge_commit_message =
-  Schemas_fa5c9b71.Repository_merge_commit_message
+  Schemas_9dfdcbde.Repository_merge_commit_message
 
 module Repository_merge_commit_title =
-  Schemas_fa5c9b71.Repository_merge_commit_title
+  Schemas_9dfdcbde.Repository_merge_commit_title
 
-module Repository_permissions = Schemas_7658fc2c.Repository_permissions
+module Repository_permissions = Schemas_a6ca531f.Repository_permissions
 
 module Repository_pull_request_creation_policy =
-  Schemas_fa5c9b71.Repository_pull_request_creation_policy
+  Schemas_9dfdcbde.Repository_pull_request_creation_policy
 
 module Repository_rule_enforcement =
-  Schemas_15e226ac.Repository_rule_enforcement
+  Schemas_a74f0318.Repository_rule_enforcement
 
 module Repository_ruleset_conditions_repository_property_spec =
-  Schemas_15e226ac.Repository_ruleset_conditions_repository_property_spec
+  Schemas_a74f0318.Repository_ruleset_conditions_repository_property_spec
 
 module Repository_ruleset_conditions_repository_property_spec_source =
-  Schemas_15e226ac.Repository_ruleset_conditions_repository_property_spec_source
+  Schemas_a74f0318.Repository_ruleset_conditions_repository_property_spec_source
 
 module Repository_squash_merge_commit_message =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_message
+  Schemas_9dfdcbde.Repository_squash_merge_commit_message
 
 module Repository_squash_merge_commit_title =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_title
+  Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
 module Review_custom_gates_comment_required =
   Schemas_actions.Review_custom_gates_comment_required
@@ -348,30 +348,30 @@ module Runner_application = Schemas_actions.Runner_application
 module Runner_groups_org = Schemas_actions.Runner_groups_org
 module Runner_label = Schemas_actions.Runner_label
 module Runner_label_type = Schemas_actions.Runner_label_type
-module Security_and_analysis = Schemas_5c1ea8c8.Security_and_analysis
+module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 
 module Security_and_analysis_advanced_security =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security
+  Schemas_4fdb5627.Security_and_analysis_advanced_security
 
 module Security_and_analysis_advanced_security_status =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security_status
+  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
 
 module Security_and_analysis_code_security =
-  Schemas_5c1ea8c8.Security_and_analysis_code_security
+  Schemas_4fdb5627.Security_and_analysis_code_security
 
 module Security_and_analysis_dependabot_security_updates =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
 
 module Security_and_analysis_dependabot_security_updates_status =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates_status
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates_status
 
 module Security_and_analysis_secret_scanning_delegated_bypass_options =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options
 
 module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
 module Selected_actions = Schemas_actions.Selected_actions
@@ -382,15 +382,15 @@ module Self_hosted_runners_settings =
 module Self_hosted_runners_settings_enabled_repositories =
   Schemas_actions.Self_hosted_runners_settings_enabled_repositories
 
-module Simple_commit = Schemas_9c5b6a99.Simple_commit
-module Simple_commit_author = Schemas_9c5b6a99.Simple_commit_author
-module Simple_commit_committer = Schemas_9c5b6a99.Simple_commit_committer
-module Simple_user = Schemas_4aaed86b.Simple_user
-module Team = Schemas_35c28a24.Team
-module Team_access_source = Schemas_35c28a24.Team_access_source
-module Team_permissions = Schemas_35c28a24.Team_permissions
-module Team_simple = Schemas_35c28a24.Team_simple
-module Team_simple_type = Schemas_35c28a24.Team_simple_type
+module Simple_commit = Schemas_0cc17e76.Simple_commit
+module Simple_commit_author = Schemas_0cc17e76.Simple_commit_author
+module Simple_commit_committer = Schemas_0cc17e76.Simple_commit_committer
+module Simple_user = Schemas_9dead1de.Simple_user
+module Team = Schemas_29f80392.Team
+module Team_access_source = Schemas_29f80392.Team_access_source
+module Team_permissions = Schemas_29f80392.Team_permissions
+module Team_simple = Schemas_29f80392.Team_simple
+module Team_simple_type = Schemas_29f80392.Team_simple_type
 module Workflow = Schemas_actions_2.Workflow
 module Workflow_dispatch_response = Schemas_actions_2.Workflow_dispatch_response
 module Workflow_run = Schemas_actions.Workflow_run

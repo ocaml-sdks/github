@@ -3,164 +3,164 @@
 [@@@warning "-30"]
 
 module Api_insights_summary_stats = Schemas_orgs.Api_insights_summary_stats
-module App_permissions = Schemas_820f645b.App_permissions
-module App_permissions_actions = Schemas_820f645b.App_permissions_actions
+module App_permissions = Schemas_a1d62ef6.App_permissions
+module App_permissions_actions = Schemas_a1d62ef6.App_permissions_actions
 
 module App_permissions_administration =
-  Schemas_820f645b.App_permissions_administration
+  Schemas_a1d62ef6.App_permissions_administration
 
 module App_permissions_artifact_metadata =
-  Schemas_820f645b.App_permissions_artifact_metadata
+  Schemas_a1d62ef6.App_permissions_artifact_metadata
 
 module App_permissions_attestations =
-  Schemas_820f645b.App_permissions_attestations
+  Schemas_a1d62ef6.App_permissions_attestations
 
-module App_permissions_checks = Schemas_820f645b.App_permissions_checks
+module App_permissions_checks = Schemas_a1d62ef6.App_permissions_checks
 
 module App_permissions_code_quality =
-  Schemas_820f645b.App_permissions_code_quality
+  Schemas_a1d62ef6.App_permissions_code_quality
 
-module App_permissions_codespaces = Schemas_820f645b.App_permissions_codespaces
-module App_permissions_contents = Schemas_820f645b.App_permissions_contents
+module App_permissions_codespaces = Schemas_a1d62ef6.App_permissions_codespaces
+module App_permissions_contents = Schemas_a1d62ef6.App_permissions_contents
 
 module App_permissions_custom_properties_for_organizations =
-  Schemas_820f645b.App_permissions_custom_properties_for_organizations
+  Schemas_a1d62ef6.App_permissions_custom_properties_for_organizations
 
 module App_permissions_dependabot_secrets =
-  Schemas_820f645b.App_permissions_dependabot_secrets
+  Schemas_a1d62ef6.App_permissions_dependabot_secrets
 
 module App_permissions_deployments =
-  Schemas_820f645b.App_permissions_deployments
+  Schemas_a1d62ef6.App_permissions_deployments
 
 module App_permissions_discussions =
-  Schemas_820f645b.App_permissions_discussions
+  Schemas_a1d62ef6.App_permissions_discussions
 
 module App_permissions_email_addresses =
-  Schemas_820f645b.App_permissions_email_addresses
+  Schemas_a1d62ef6.App_permissions_email_addresses
 
 module App_permissions_enterprise_custom_properties_for_organizations =
-  Schemas_820f645b
+  Schemas_a1d62ef6
   .App_permissions_enterprise_custom_properties_for_organizations
 
 module App_permissions_environments =
-  Schemas_820f645b.App_permissions_environments
+  Schemas_a1d62ef6.App_permissions_environments
 
-module App_permissions_followers = Schemas_820f645b.App_permissions_followers
+module App_permissions_followers = Schemas_a1d62ef6.App_permissions_followers
 
 module App_permissions_git_ssh_keys =
-  Schemas_820f645b.App_permissions_git_ssh_keys
+  Schemas_a1d62ef6.App_permissions_git_ssh_keys
 
-module App_permissions_gpg_keys = Schemas_820f645b.App_permissions_gpg_keys
+module App_permissions_gpg_keys = Schemas_a1d62ef6.App_permissions_gpg_keys
 
 module App_permissions_interaction_limits =
-  Schemas_820f645b.App_permissions_interaction_limits
+  Schemas_a1d62ef6.App_permissions_interaction_limits
 
-module App_permissions_issues = Schemas_820f645b.App_permissions_issues
-module App_permissions_members = Schemas_820f645b.App_permissions_members
+module App_permissions_issues = Schemas_a1d62ef6.App_permissions_issues
+module App_permissions_members = Schemas_a1d62ef6.App_permissions_members
 
 module App_permissions_merge_queues =
-  Schemas_820f645b.App_permissions_merge_queues
+  Schemas_a1d62ef6.App_permissions_merge_queues
 
-module App_permissions_metadata = Schemas_820f645b.App_permissions_metadata
+module App_permissions_metadata = Schemas_a1d62ef6.App_permissions_metadata
 
 module App_permissions_organization_administration =
-  Schemas_820f645b.App_permissions_organization_administration
+  Schemas_a1d62ef6.App_permissions_organization_administration
 
 module App_permissions_organization_announcement_banners =
-  Schemas_820f645b.App_permissions_organization_announcement_banners
+  Schemas_a1d62ef6.App_permissions_organization_announcement_banners
 
 module App_permissions_organization_copilot_agent_settings =
-  Schemas_820f645b.App_permissions_organization_copilot_agent_settings
+  Schemas_a1d62ef6.App_permissions_organization_copilot_agent_settings
 
 module App_permissions_organization_copilot_seat_management =
-  Schemas_820f645b.App_permissions_organization_copilot_seat_management
+  Schemas_a1d62ef6.App_permissions_organization_copilot_seat_management
 
 module App_permissions_organization_custom_org_roles =
-  Schemas_820f645b.App_permissions_organization_custom_org_roles
+  Schemas_a1d62ef6.App_permissions_organization_custom_org_roles
 
 module App_permissions_organization_custom_properties =
-  Schemas_820f645b.App_permissions_organization_custom_properties
+  Schemas_a1d62ef6.App_permissions_organization_custom_properties
 
 module App_permissions_organization_custom_roles =
-  Schemas_820f645b.App_permissions_organization_custom_roles
+  Schemas_a1d62ef6.App_permissions_organization_custom_roles
 
 module App_permissions_organization_external_properties_for_repos =
-  Schemas_820f645b.App_permissions_organization_external_properties_for_repos
+  Schemas_a1d62ef6.App_permissions_organization_external_properties_for_repos
 
 module App_permissions_organization_hooks =
-  Schemas_820f645b.App_permissions_organization_hooks
+  Schemas_a1d62ef6.App_permissions_organization_hooks
 
 module App_permissions_organization_packages =
-  Schemas_820f645b.App_permissions_organization_packages
+  Schemas_a1d62ef6.App_permissions_organization_packages
 
 module App_permissions_organization_personal_access_token_requests =
-  Schemas_820f645b.App_permissions_organization_personal_access_token_requests
+  Schemas_a1d62ef6.App_permissions_organization_personal_access_token_requests
 
 module App_permissions_organization_personal_access_tokens =
-  Schemas_820f645b.App_permissions_organization_personal_access_tokens
+  Schemas_a1d62ef6.App_permissions_organization_personal_access_tokens
 
 module App_permissions_organization_projects =
-  Schemas_820f645b.App_permissions_organization_projects
+  Schemas_a1d62ef6.App_permissions_organization_projects
 
 module App_permissions_organization_secrets =
-  Schemas_820f645b.App_permissions_organization_secrets
+  Schemas_a1d62ef6.App_permissions_organization_secrets
 
 module App_permissions_organization_self_hosted_runners =
-  Schemas_820f645b.App_permissions_organization_self_hosted_runners
+  Schemas_a1d62ef6.App_permissions_organization_self_hosted_runners
 
 module App_permissions_organization_user_blocking =
-  Schemas_820f645b.App_permissions_organization_user_blocking
+  Schemas_a1d62ef6.App_permissions_organization_user_blocking
 
-module App_permissions_packages = Schemas_820f645b.App_permissions_packages
-module App_permissions_pages = Schemas_820f645b.App_permissions_pages
+module App_permissions_packages = Schemas_a1d62ef6.App_permissions_packages
+module App_permissions_pages = Schemas_a1d62ef6.App_permissions_pages
 
 module App_permissions_pull_requests =
-  Schemas_820f645b.App_permissions_pull_requests
+  Schemas_a1d62ef6.App_permissions_pull_requests
 
 module App_permissions_repository_custom_properties =
-  Schemas_820f645b.App_permissions_repository_custom_properties
+  Schemas_a1d62ef6.App_permissions_repository_custom_properties
 
 module App_permissions_repository_hooks =
-  Schemas_820f645b.App_permissions_repository_hooks
+  Schemas_a1d62ef6.App_permissions_repository_hooks
 
 module App_permissions_repository_projects =
-  Schemas_820f645b.App_permissions_repository_projects
+  Schemas_a1d62ef6.App_permissions_repository_projects
 
 module App_permissions_secret_scanning_alerts =
-  Schemas_820f645b.App_permissions_secret_scanning_alerts
+  Schemas_a1d62ef6.App_permissions_secret_scanning_alerts
 
-module App_permissions_secrets = Schemas_820f645b.App_permissions_secrets
+module App_permissions_secrets = Schemas_a1d62ef6.App_permissions_secrets
 
 module App_permissions_security_events =
-  Schemas_820f645b.App_permissions_security_events
+  Schemas_a1d62ef6.App_permissions_security_events
 
 module App_permissions_single_file =
-  Schemas_820f645b.App_permissions_single_file
+  Schemas_a1d62ef6.App_permissions_single_file
 
-module App_permissions_starring = Schemas_820f645b.App_permissions_starring
-module App_permissions_statuses = Schemas_820f645b.App_permissions_statuses
+module App_permissions_starring = Schemas_a1d62ef6.App_permissions_starring
+module App_permissions_statuses = Schemas_a1d62ef6.App_permissions_statuses
 
 module App_permissions_vulnerability_alerts =
-  Schemas_820f645b.App_permissions_vulnerability_alerts
+  Schemas_a1d62ef6.App_permissions_vulnerability_alerts
 
 module Artifact_deployment_record = Schemas_orgs.Artifact_deployment_record
 
 module Artifact_deployment_record_runtime_risks_item =
   Schemas_orgs.Artifact_deployment_record_runtime_risks_item
 
-module Code_of_conduct = Schemas_c4ea92b8.Code_of_conduct
+module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
-module Custom_property = Schemas_orgs.Custom_property
+module Custom_property = Schemas_7330a49a.Custom_property
 
 module Custom_property_batch_item_payload =
   Schemas_orgs.Custom_property_batch_item_payload
@@ -169,24 +169,27 @@ module Custom_property_batch_item_payload_default_value =
   Schemas_orgs.Custom_property_batch_item_payload_default_value
 
 module Custom_property_default_value =
-  Schemas_orgs.Custom_property_default_value
+  Schemas_7330a49a.Custom_property_default_value
 
 module Custom_property_set_payload = Schemas_orgs.Custom_property_set_payload
-module Custom_property_source_type = Schemas_orgs.Custom_property_source_type
-module Custom_property_value = Schemas_aea00a75.Custom_property_value
-module Custom_property_value_type = Schemas_orgs.Custom_property_value_type
+
+module Custom_property_source_type =
+  Schemas_7330a49a.Custom_property_source_type
+
+module Custom_property_value = Schemas_d9b2954a.Custom_property_value
+module Custom_property_value_type = Schemas_7330a49a.Custom_property_value_type
 
 module Custom_property_value_value =
-  Schemas_aea00a75.Custom_property_value_value
+  Schemas_d9b2954a.Custom_property_value_value
 
 module Custom_property_values_editable_by =
-  Schemas_orgs.Custom_property_values_editable_by
+  Schemas_7330a49a.Custom_property_values_editable_by
 
-module Enterprise = Schemas_3567c31e.Enterprise
+module Enterprise = Schemas_e4080804.Enterprise
 module External_property = Schemas_orgs.External_property
 
 module Fork_event_forkee_pull_request_creation_policy =
-  Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy
+  Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
 
 module Hook_delivery = Schemas_066cbf59.Hook_delivery
 module Hook_delivery_item = Schemas_066cbf59.Hook_delivery_item
@@ -199,29 +202,29 @@ module Immutable_releases_organization_settings =
 module Immutable_releases_organization_settings_enforced_repositories =
   Schemas_orgs.Immutable_releases_organization_settings_enforced_repositories
 
-module Installation = Schemas_820f645b.Installation
-module Installation_account = Schemas_820f645b.Installation_account
+module Installation = Schemas_a1d62ef6.Installation
+module Installation_account = Schemas_a1d62ef6.Installation_account
 
 module Installation_repository_selection =
-  Schemas_41bcc4bb.Installation_repository_selection
+  Schemas_f9ab2ec6.Installation_repository_selection
 
 module Issue_field = Schemas_orgs.Issue_field
-module Issue_field_data_type = Schemas_48cbc486.Issue_field_data_type
+module Issue_field_data_type = Schemas_fe68b4c4.Issue_field_data_type
 module Issue_field_options_item = Schemas_48cbc486.Issue_field_options_item
 
 module Issue_field_options_item_color =
   Schemas_48cbc486.Issue_field_options_item_color
 
 module Issue_field_visibility = Schemas_orgs.Issue_field_visibility
-module Issue_type = Schemas_f4e7d67a.Issue_type
-module Issue_type_color = Schemas_f4e7d67a.Issue_type_color
+module Issue_type = Schemas_6ee156b4.Issue_type
+module Issue_type_color = Schemas_6ee156b4.Issue_type_color
 module Issue_type_request = Schemas_48cbc486.Issue_type_request
 module Issue_type_request_color = Schemas_48cbc486.Issue_type_request_color
-module Minimal_repository = Schemas_4e0e3409.Minimal_repository
-module Minimal_repository_license = Schemas_4e0e3409.Minimal_repository_license
+module Minimal_repository = Schemas_bcba3c72.Minimal_repository
+module Minimal_repository_license = Schemas_bcba3c72.Minimal_repository_license
 
 module Minimal_repository_permissions =
-  Schemas_4e0e3409.Minimal_repository_permissions
+  Schemas_bcba3c72.Minimal_repository_permissions
 
 module Org_hook = Schemas_orgs.Org_hook
 module Org_hook_config = Schemas_orgs.Org_hook_config
@@ -291,43 +294,43 @@ module Repository_external_property_payload =
 module Ruleset_version = Schemas_aea00a75.Ruleset_version
 module Ruleset_version_actor = Schemas_aea00a75.Ruleset_version_actor
 module Ruleset_version_with_state = Schemas_aea00a75.Ruleset_version_with_state
-module Security_and_analysis = Schemas_5c1ea8c8.Security_and_analysis
+module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 
 module Security_and_analysis_advanced_security =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security
+  Schemas_4fdb5627.Security_and_analysis_advanced_security
 
 module Security_and_analysis_advanced_security_status =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security_status
+  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
 
 module Security_and_analysis_code_security =
-  Schemas_5c1ea8c8.Security_and_analysis_code_security
+  Schemas_4fdb5627.Security_and_analysis_code_security
 
 module Security_and_analysis_dependabot_security_updates =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
 
 module Security_and_analysis_dependabot_security_updates_status =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates_status
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates_status
 
 module Security_and_analysis_secret_scanning_delegated_bypass_options =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options
 
 module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
-module Simple_user = Schemas_4aaed86b.Simple_user
-module Team = Schemas_35c28a24.Team
-module Team_access_source = Schemas_35c28a24.Team_access_source
-module Team_permissions = Schemas_35c28a24.Team_permissions
+module Simple_user = Schemas_9dead1de.Simple_user
+module Team = Schemas_29f80392.Team
+module Team_access_source = Schemas_29f80392.Team_access_source
+module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_role_assignment = Schemas_orgs.Team_role_assignment
 
 module Team_role_assignment_assignment =
   Schemas_orgs.Team_role_assignment_assignment
 
-module Team_simple = Schemas_35c28a24.Team_simple
-module Team_simple_type = Schemas_35c28a24.Team_simple_type
+module Team_simple = Schemas_29f80392.Team_simple
+module Team_simple_type = Schemas_29f80392.Team_simple_type
 module User_role_assignment = Schemas_orgs.User_role_assignment
 
 module User_role_assignment_assignment =
@@ -336,7 +339,7 @@ module User_role_assignment_assignment =
 module Webhook_config = Schemas_066cbf59.Webhook_config
 
 module Webhook_config_insecure_ssl =
-  Schemas_066cbf59.Webhook_config_insecure_ssl
+  Schemas_8df18b6e.Webhook_config_insecure_ssl
 
 module Update_body_default_repository_permission = struct
   type t = Read | Write | Admin | None | Other of string

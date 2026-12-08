@@ -8,12 +8,12 @@ module Campaign_summary = Schemas_campaigns.Campaign_summary
 module Campaign_summary_alert_stats =
   Schemas_campaigns.Campaign_summary_alert_stats
 
-module Simple_user = Schemas_4aaed86b.Simple_user
-module Team = Schemas_35c28a24.Team
-module Team_access_source = Schemas_35c28a24.Team_access_source
-module Team_permissions = Schemas_35c28a24.Team_permissions
-module Team_simple = Schemas_35c28a24.Team_simple
-module Team_simple_type = Schemas_35c28a24.Team_simple_type
+module Simple_user = Schemas_9dead1de.Simple_user
+module Team = Schemas_29f80392.Team
+module Team_access_source = Schemas_29f80392.Team_access_source
+module Team_permissions = Schemas_29f80392.Team_permissions
+module Team_simple = Schemas_29f80392.Team_simple
+module Team_simple_type = Schemas_29f80392.Team_simple_type
 
 module List_org_campaigns_direction = struct
   type t = Asc | Desc | Other of string

@@ -179,7 +179,7 @@ end
 
 module Commit_author = struct
   type t =
-    | Simple_user of Schemas_4aaed86b.Simple_user.t
+    | Simple_user of Schemas_9dead1de.Simple_user.t
     | Empty_object of Schemas_a044a305.Empty_object.t
     | Other of Jsont.json
 
@@ -234,7 +234,7 @@ module Commit_author = struct
                    "type";
                    "url";
                  ] ))
-            Schemas_4aaed86b.Simple_user.jsont
+            Schemas_9dead1de.Simple_user.jsont
             (fun x -> Simple_user x);
           Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
             Schemas_a044a305.Empty_object.jsont (fun x -> Empty_object x);
@@ -242,7 +242,7 @@ module Commit_author = struct
     in
     let enc = function
       | Simple_user x ->
-          Openapi_runtime.Untagged.encode Schemas_4aaed86b.Simple_user.jsont x
+          Openapi_runtime.Untagged.encode Schemas_9dead1de.Simple_user.jsont x
       | Empty_object x ->
           Openapi_runtime.Untagged.encode Schemas_a044a305.Empty_object.jsont x
       | Other j -> j

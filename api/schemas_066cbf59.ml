@@ -2,34 +2,12 @@
 
 [@@@warning "-30"]
 
-module Webhook_config_insecure_ssl = struct
-  type t = String of string | Number of float | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Number x -> Openapi_runtime.Untagged.encode Jsont.number x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Webhook_config_insecure_ssl" ~dec ~enc Jsont.json
-end
-
 module Webhook_config = struct
   type t = {
     url : string option;
     content_type : string option;
     secret : string option;
-    insecure_ssl : Webhook_config_insecure_ssl.t option;
+    insecure_ssl : Schemas_8df18b6e.Webhook_config_insecure_ssl.t option;
   }
 
   let jsont =
@@ -46,7 +24,7 @@ module Webhook_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret)
     |> Jsont.Object.mem "insecure_ssl"
-         (Jsont.option Webhook_config_insecure_ssl.jsont)
+         (Jsont.option Schemas_8df18b6e.Webhook_config_insecure_ssl.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.insecure_ssl)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

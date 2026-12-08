@@ -34,7 +34,7 @@ module Organization_full = struct
     total_private_repos : int option;
     owned_private_repos : int option;
     private_gists : int option;
-    disk_usage : int option;
+    disk_usage : int64 option;
     collaborators : int option;
     billing_email : string option;
     plan : Schemas_0c32f198.Organization_full_plan.t option;
@@ -283,7 +283,7 @@ module Organization_full = struct
     |> Jsont.Object.mem "private_gists" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_gists)
-    |> Jsont.Object.mem "disk_usage" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "disk_usage" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disk_usage)
     |> Jsont.Object.mem "collaborators" (Jsont.option Jsont.int)
@@ -817,7 +817,7 @@ module Issue_field = struct
     node_id : string;
     name : string;
     description : string option;
-    data_type : Schemas_48cbc486.Issue_field_data_type.t;
+    data_type : Schemas_fe68b4c4.Issue_field_data_type.t;
     visibility : Issue_field_visibility.t option;
     options : Schemas_48cbc486.Issue_field_options_item.t list option;
     created_at : Ptime.t option;
@@ -857,7 +857,7 @@ module Issue_field = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "data_type" Schemas_48cbc486.Issue_field_data_type.jsont
+    |> Jsont.Object.mem "data_type" Schemas_fe68b4c4.Issue_field_data_type.jsont
          ~enc:(fun (r : t) -> r.data_type)
     |> Jsont.Object.mem "visibility" (Jsont.option Issue_field_visibility.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1071,7 +1071,7 @@ module Org_membership = struct
     enterprise_teams_providing_indirect_membership : string list option;
     organization_url : string;
     organization : Schemas_958624df.Organization_simple.t;
-    user : Schemas_4aaed86b.Simple_user.t option;
+    user : Schemas_9dead1de.Simple_user.t option;
     permissions : Org_membership_permissions.t option;
   }
 
@@ -1118,7 +1118,7 @@ module Org_membership = struct
     |> Jsont.Object.mem "organization"
          Schemas_958624df.Organization_simple.jsont ~enc:(fun (r : t) ->
            r.organization)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "permissions"
          (Jsont.option Org_membership_permissions.jsont)
@@ -1203,7 +1203,7 @@ module Organization_role = struct
     base_role : Organization_role_base_role.t option;
     source : Organization_role_source.t option;
     permissions : string list;
-    organization : Schemas_4aaed86b.Simple_user.t option;
+    organization : Schemas_9dead1de.Simple_user.t option;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
   }
@@ -1251,7 +1251,7 @@ module Organization_role = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.organization)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
@@ -1309,13 +1309,13 @@ module Team_role_assignment = struct
     privacy : string option;
     notification_setting : string option;
     permission : string;
-    permissions : Schemas_35c28a24.Team_permissions.t option;
+    permissions : Schemas_29f80392.Team_permissions.t option;
     url : string;
     html_url : string;
     members_url : string;
     repositories_url : string;
-    parent : Schemas_35c28a24.Team_simple.t option;
-    type_ : Schemas_35c28a24.Team_simple_type.t;
+    parent : Schemas_29f80392.Team_simple.t option;
+    type_ : Schemas_29f80392.Team_simple_type.t;
     organization_id : int64 option;
     enterprise_id : int64 option;
   }
@@ -1385,7 +1385,7 @@ module Team_role_assignment = struct
     |> Jsont.Object.mem "permission" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.permission)
     |> Jsont.Object.mem "permissions"
-         (Jsont.option Schemas_35c28a24.Team_permissions.jsont)
+         (Jsont.option Schemas_29f80392.Team_permissions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
@@ -1398,9 +1398,9 @@ module Team_role_assignment = struct
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.repositories_url)
     |> Jsont.Object.mem "parent"
-         (Jsont.option Schemas_35c28a24.Team_simple.jsont)
+         (Jsont.option Schemas_29f80392.Team_simple.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "type" Schemas_35c28a24.Team_simple_type.jsont
+    |> Jsont.Object.mem "type" Schemas_29f80392.Team_simple_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "organization_id" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1458,7 +1458,7 @@ end
 module User_role_assignment = struct
   type t = {
     assignment : User_role_assignment_assignment.t option;
-    inherited_from : Schemas_35c28a24.Team_simple.t list option;
+    inherited_from : Schemas_29f80392.Team_simple.t list option;
     name : string option;
     email : string option;
     login : string;
@@ -1542,7 +1542,7 @@ module User_role_assignment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignment)
     |> Jsont.Object.mem "inherited_from"
-         (Jsont.option (Jsont.list Schemas_35c28a24.Team_simple.jsont))
+         (Jsont.option (Jsont.list Schemas_29f80392.Team_simple.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.inherited_from)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -1689,7 +1689,7 @@ module Organization_programmatic_access_grant_request = struct
   type t = {
     id : int64;
     reason : string option;
-    owner : Schemas_4aaed86b.Simple_user.t;
+    owner : Schemas_9dead1de.Simple_user.t;
     repository_selection :
       Organization_programmatic_access_grant_request_repository_selection.t;
     repositories_url : string;
@@ -1736,7 +1736,7 @@ module Organization_programmatic_access_grant_request = struct
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "owner" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "owner" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "repository_selection"
          Organization_programmatic_access_grant_request_repository_selection
@@ -1786,7 +1786,7 @@ end
 module Organization_programmatic_access_grant = struct
   type t = {
     id : int64;
-    owner : Schemas_4aaed86b.Simple_user.t;
+    owner : Schemas_9dead1de.Simple_user.t;
     repository_selection :
       Organization_programmatic_access_grant_request_repository_selection.t;
     repositories_url : string;
@@ -1829,7 +1829,7 @@ module Organization_programmatic_access_grant = struct
         })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "owner" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "owner" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "repository_selection"
          Organization_programmatic_access_grant_request_repository_selection
@@ -1939,193 +1939,6 @@ module Repository_external_property_payload = struct
   let make ~repository_name ?value () = { repository_name; value }
 end
 
-module Custom_property_source_type = struct
-  type t = Organization | Enterprise | Other of string
-
-  let of_string = function
-    | "organization" -> Organization
-    | "enterprise" -> Enterprise
-    | s -> Other s
-
-  let to_string = function
-    | Organization -> "organization"
-    | Enterprise -> "enterprise"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Custom_property_source_type" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Custom_property_value_type = struct
-  type t =
-    | String
-    | Single_select
-    | Multi_select
-    | True_false
-    | Url
-    | Other of string
-
-  let of_string = function
-    | "string" -> String
-    | "single_select" -> Single_select
-    | "multi_select" -> Multi_select
-    | "true_false" -> True_false
-    | "url" -> Url
-    | s -> Other s
-
-  let to_string = function
-    | String -> "string"
-    | Single_select -> "single_select"
-    | Multi_select -> "multi_select"
-    | True_false -> "true_false"
-    | Url -> "url"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Custom_property_value_type" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Custom_property_default_value = struct
-  type t = String of string | List of string list | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Custom_property_default_value" ~dec ~enc Jsont.json
-end
-
-module Custom_property_values_editable_by = struct
-  type t = Org_actors | Org_and_repo_actors | Other of string
-
-  let of_string = function
-    | "org_actors" -> Org_actors
-    | "org_and_repo_actors" -> Org_and_repo_actors
-    | s -> Other s
-
-  let to_string = function
-    | Org_actors -> "org_actors"
-    | Org_and_repo_actors -> "org_and_repo_actors"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Custom_property_values_editable_by" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Custom_property = struct
-  type t = {
-    property_name : string;
-    url : string option;
-    source_type : Custom_property_source_type.t option;
-    value_type : Custom_property_value_type.t;
-    required : bool option;
-    default_value : Custom_property_default_value.t option;
-    description : string option;
-    allowed_values : string list option;
-    values_editable_by : Custom_property_values_editable_by.t option;
-    regex : string option;
-    require_explicit_values : bool option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Custom_property"
-      (fun
-        property_name
-        url
-        source_type
-        value_type
-        required
-        default_value
-        description
-        allowed_values
-        values_editable_by
-        regex
-        require_explicit_values
-      ->
-        {
-          property_name;
-          url;
-          source_type;
-          value_type;
-          required;
-          default_value;
-          description;
-          allowed_values;
-          values_editable_by;
-          regex;
-          require_explicit_values;
-        })
-    |> Jsont.Object.mem "property_name"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.property_name)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "source_type"
-         (Jsont.option Custom_property_source_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_type)
-    |> Jsont.Object.mem "value_type" Custom_property_value_type.jsont
-         ~enc:(fun (r : t) -> r.value_type)
-    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.mem "default_value"
-         (Jsont.option Custom_property_default_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_value)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "allowed_values"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_values)
-    |> Jsont.Object.mem "values_editable_by"
-         (Jsont.option Custom_property_values_editable_by.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.values_editable_by)
-    |> Jsont.Object.mem "regex" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.regex)
-    |> Jsont.Object.mem "require_explicit_values" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_explicit_values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~property_name ?url ?source_type ~value_type ?required ?default_value
-      ?description ?allowed_values ?values_editable_by ?regex
-      ?require_explicit_values () =
-    {
-      property_name;
-      url;
-      source_type;
-      value_type;
-      required;
-      default_value;
-      description;
-      allowed_values;
-      values_editable_by;
-      regex;
-      require_explicit_values;
-    }
-end
-
 module Custom_property_batch_item_payload_default_value = struct
   type t = String of string | List of string list | Other of Jsont.json
 
@@ -2152,13 +1965,14 @@ end
 module Custom_property_batch_item_payload = struct
   type t = {
     property_name : string;
-    value_type : Custom_property_value_type.t;
+    value_type : Schemas_7330a49a.Custom_property_value_type.t;
     required : bool option;
     default_value :
       Custom_property_batch_item_payload_default_value.t option option;
     description : string option option;
     allowed_values : string list option option;
-    values_editable_by : Custom_property_values_editable_by.t option option;
+    values_editable_by :
+      Schemas_7330a49a.Custom_property_values_editable_by.t option option;
     regex : string option option;
     require_explicit_values : bool option;
   }
@@ -2190,8 +2004,9 @@ module Custom_property_batch_item_payload = struct
     |> Jsont.Object.mem "property_name"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.property_name)
-    |> Jsont.Object.mem "value_type" Custom_property_value_type.jsont
-         ~enc:(fun (r : t) -> r.value_type)
+    |> Jsont.Object.mem "value_type"
+         Schemas_7330a49a.Custom_property_value_type.jsont ~enc:(fun (r : t) ->
+           r.value_type)
     |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.required)
@@ -2208,7 +2023,8 @@ module Custom_property_batch_item_payload = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_values)
     |> Jsont.Object.mem "values_editable_by"
-         (Openapi_runtime.nullable Custom_property_values_editable_by.jsont)
+         (Openapi_runtime.nullable
+            Schemas_7330a49a.Custom_property_values_editable_by.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.values_editable_by)
     |> Jsont.Object.mem "regex" (Openapi_runtime.nullable Jsont.string)
@@ -2236,13 +2052,14 @@ end
 
 module Custom_property_set_payload = struct
   type t = {
-    value_type : Custom_property_value_type.t;
+    value_type : Schemas_7330a49a.Custom_property_value_type.t;
     required : bool option;
     default_value :
       Custom_property_batch_item_payload_default_value.t option option;
     description : string option option;
     allowed_values : string list option option;
-    values_editable_by : Custom_property_values_editable_by.t option option;
+    values_editable_by :
+      Schemas_7330a49a.Custom_property_values_editable_by.t option option;
     regex : string option option;
     require_explicit_values : bool option;
   }
@@ -2269,8 +2086,9 @@ module Custom_property_set_payload = struct
           regex;
           require_explicit_values;
         })
-    |> Jsont.Object.mem "value_type" Custom_property_value_type.jsont
-         ~enc:(fun (r : t) -> r.value_type)
+    |> Jsont.Object.mem "value_type"
+         Schemas_7330a49a.Custom_property_value_type.jsont ~enc:(fun (r : t) ->
+           r.value_type)
     |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.required)
@@ -2287,7 +2105,8 @@ module Custom_property_set_payload = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_values)
     |> Jsont.Object.mem "values_editable_by"
-         (Openapi_runtime.nullable Custom_property_values_editable_by.jsont)
+         (Openapi_runtime.nullable
+            Schemas_7330a49a.Custom_property_values_editable_by.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.values_editable_by)
     |> Jsont.Object.mem "regex" (Openapi_runtime.nullable Jsont.string)
@@ -2317,7 +2136,7 @@ module Org_repo_custom_property_values = struct
     repository_id : int64;
     repository_name : string;
     repository_full_name : string;
-    properties : Schemas_aea00a75.Custom_property_value.t list;
+    properties : Schemas_d9b2954a.Custom_property_value.t list;
   }
 
   let jsont =
@@ -2335,7 +2154,7 @@ module Org_repo_custom_property_values = struct
          ~enc:(fun (r : t) -> r.repository_full_name)
     |> Jsont.Object.mem "properties"
          (Openapi_runtime.lenient []
-            (Jsont.list Schemas_aea00a75.Custom_property_value.jsont))
+            (Jsont.list Schemas_d9b2954a.Custom_property_value.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.properties)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

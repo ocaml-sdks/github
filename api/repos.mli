@@ -5,37 +5,37 @@
 (** {1 Types} *)
 
 module Actions_policy_org_conditions_with_repository_id_repository_id =
-  Schemas_15e226ac
+  Schemas_a74f0318
   .Actions_policy_org_conditions_with_repository_id_repository_id
 
 module Actions_policy_org_conditions_with_repository_name_repository_name =
-  Schemas_15e226ac
+  Schemas_a74f0318
   .Actions_policy_org_conditions_with_repository_name_repository_name
 
 module
   Actions_policy_org_conditions_with_repository_property_repository_property =
-  Schemas_15e226ac
+  Schemas_a74f0318
   .Actions_policy_org_conditions_with_repository_property_repository_property
 
 module Activity = Schemas_repos.Activity
 module Activity_activity_type = Schemas_repos.Activity_activity_type
-module Author_association = Schemas_99df5659.Author_association
-module Auto_merge = Schemas_bc93caff.Auto_merge
-module Auto_merge_merge_method = Schemas_bc93caff.Auto_merge_merge_method
+module Author_association = Schemas_bb59995c.Author_association
+module Auto_merge = Schemas_c6322d4f.Auto_merge
+module Auto_merge_merge_method = Schemas_c6322d4f.Auto_merge_merge_method
 module Autolink = Schemas_repos.Autolink
-module Branch_protection = Schemas_repos_2.Branch_protection
+module Branch_protection = Schemas_repos.Branch_protection
 
 module Branch_protection_allow_fork_syncing =
-  Schemas_repos_2.Branch_protection_allow_fork_syncing
+  Schemas_repos.Branch_protection_allow_fork_syncing
 
 module Branch_protection_lock_branch =
-  Schemas_repos_2.Branch_protection_lock_branch
+  Schemas_repos.Branch_protection_lock_branch
 
 module Branch_protection_required_linear_history =
-  Schemas_repos_2.Branch_protection_required_linear_history
+  Schemas_repos.Branch_protection_required_linear_history
 
 module Branch_protection_required_signatures =
-  Schemas_repos_2.Branch_protection_required_signatures
+  Schemas_repos.Branch_protection_required_signatures
 
 module Branch_restriction_policy = Schemas_repos.Branch_restriction_policy
 
@@ -51,145 +51,143 @@ module Branch_restriction_policy_apps_item_permissions =
 module Branch_restriction_policy_users_item =
   Schemas_repos.Branch_restriction_policy_users_item
 
-module Branch_short = Schemas_repos_2.Branch_short
-module Branch_short_commit = Schemas_repos_2.Branch_short_commit
-module Branch_with_protection = Schemas_repos_2.Branch_with_protection
-
-module Branch_with_protection_links =
-  Schemas_repos_2.Branch_with_protection_links
+module Branch_short = Schemas_repos.Branch_short
+module Branch_short_commit = Schemas_repos.Branch_short_commit
+module Branch_with_protection = Schemas_repos.Branch_with_protection
+module Branch_with_protection_links = Schemas_repos.Branch_with_protection_links
 
 module Check_automated_security_fixes =
   Schemas_repos.Check_automated_security_fixes
 
 module Check_immutable_releases = Schemas_repos_2.Check_immutable_releases
-module Clone_traffic = Schemas_repos_3.Clone_traffic
-module Code_of_conduct = Schemas_c4ea92b8.Code_of_conduct
-module Code_of_conduct_simple = Schemas_345763e4.Code_of_conduct_simple
+module Clone_traffic = Schemas_repos_2.Clone_traffic
+module Code_of_conduct = Schemas_3461482c.Code_of_conduct
+module Code_of_conduct_simple = Schemas_e5b0c282.Code_of_conduct_simple
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
-module Codeowners_errors = Schemas_repos_2.Codeowners_errors
+module Codeowners_errors = Schemas_repos.Codeowners_errors
 
 module Codeowners_errors_errors_item =
-  Schemas_repos_2.Codeowners_errors_errors_item
+  Schemas_repos.Codeowners_errors_errors_item
 
-module Collaborator = Schemas_repos_2.Collaborator
-module Collaborator_permissions = Schemas_repos_2.Collaborator_permissions
-module Combined_commit_status = Schemas_repos_2.Combined_commit_status
+module Collaborator = Schemas_repos.Collaborator
+module Collaborator_permissions = Schemas_repos.Collaborator_permissions
+module Combined_commit_status = Schemas_repos.Combined_commit_status
 module Commit = Schemas_b65dced7.Commit
-module Commit_activity = Schemas_repos_3.Commit_activity
+module Commit_activity = Schemas_repos_2.Commit_activity
 module Commit_author = Schemas_b65dced7.Commit_author
 module Commit_comment = Schemas_cd200268.Commit_comment
 module Commit_commit = Schemas_b65dced7.Commit_commit
 module Commit_commit_tree = Schemas_b65dced7.Commit_commit_tree
-module Commit_comparison = Schemas_repos_2.Commit_comparison
-module Commit_comparison_status = Schemas_repos_2.Commit_comparison_status
+module Commit_comparison = Schemas_repos.Commit_comparison
+module Commit_comparison_status = Schemas_repos.Commit_comparison_status
 module Commit_parents_item = Schemas_b65dced7.Commit_parents_item
 module Commit_stats = Schemas_b65dced7.Commit_stats
-module Community_health_file = Schemas_repos_2.Community_health_file
-module Community_profile = Schemas_repos_2.Community_profile
-module Community_profile_files = Schemas_repos_2.Community_profile_files
-module Content_file = Schemas_repos_2.Content_file
+module Community_health_file = Schemas_repos.Community_health_file
+module Community_profile = Schemas_repos.Community_profile
+module Community_profile_files = Schemas_repos.Community_profile_files
+module Content_file = Schemas_repos.Content_file
 module Content_file_links = Schemas_84ed8e39.Content_file_links
-module Content_submodule = Schemas_repos_2.Content_submodule
-module Content_symlink = Schemas_repos_2.Content_symlink
-module Content_traffic = Schemas_repos_3.Content_traffic
-module Contributor = Schemas_repos_2.Contributor
-module Contributor_activity = Schemas_repos_3.Contributor_activity
+module Content_submodule = Schemas_repos.Content_submodule
+module Content_symlink = Schemas_repos.Content_symlink
+module Content_traffic = Schemas_repos_2.Content_traffic
+module Contributor = Schemas_repos.Contributor
+module Contributor_activity = Schemas_repos_2.Contributor_activity
 
 module Contributor_activity_weeks_item =
-  Schemas_repos_3.Contributor_activity_weeks_item
+  Schemas_repos_2.Contributor_activity_weeks_item
 
-module Custom_deployment_rule_app = Schemas_repos_2.Custom_deployment_rule_app
-module Custom_property_value = Schemas_aea00a75.Custom_property_value
+module Custom_deployment_rule_app = Schemas_repos.Custom_deployment_rule_app
+module Custom_property_value = Schemas_d9b2954a.Custom_property_value
 
 module Custom_property_value_value =
-  Schemas_aea00a75.Custom_property_value_value
+  Schemas_d9b2954a.Custom_property_value_value
 
 module Deploy_key = Schemas_repos_2.Deploy_key
-module Deployment = Schemas_15e226ac.Deployment
-module Deployment_branch_policy = Schemas_repos_2.Deployment_branch_policy
+module Deployment = Schemas_a74f0318.Deployment
+module Deployment_branch_policy = Schemas_repos.Deployment_branch_policy
 
 module Deployment_branch_policy_name_pattern =
-  Schemas_repos_2.Deployment_branch_policy_name_pattern
+  Schemas_repos.Deployment_branch_policy_name_pattern
 
 module Deployment_branch_policy_name_pattern_with_type =
-  Schemas_repos_2.Deployment_branch_policy_name_pattern_with_type
+  Schemas_repos.Deployment_branch_policy_name_pattern_with_type
 
 module Deployment_branch_policy_name_pattern_with_type_type =
-  Schemas_repos_2.Deployment_branch_policy_name_pattern_with_type_type
+  Schemas_repos.Deployment_branch_policy_name_pattern_with_type_type
 
 module Deployment_branch_policy_settings =
-  Schemas_repos_2.Deployment_branch_policy_settings
+  Schemas_repos.Deployment_branch_policy_settings
 
 module Deployment_branch_policy_type =
-  Schemas_repos_2.Deployment_branch_policy_type
+  Schemas_repos.Deployment_branch_policy_type
 
-module Deployment_payload = Schemas_15e226ac.Deployment_payload
-module Deployment_protection_rule = Schemas_repos_2.Deployment_protection_rule
+module Deployment_payload = Schemas_a74f0318.Deployment_payload
+module Deployment_protection_rule = Schemas_repos.Deployment_protection_rule
 module Deployment_reviewer_type = Schemas_15e226ac.Deployment_reviewer_type
-module Deployment_status = Schemas_repos_2.Deployment_status
-module Deployment_status_state = Schemas_repos_2.Deployment_status_state
+module Deployment_status = Schemas_repos.Deployment_status
+module Deployment_status_state = Schemas_repos.Deployment_status_state
 module Diff_entry = Schemas_b65dced7.Diff_entry
 module Diff_entry_status = Schemas_b65dced7.Diff_entry_status
 module Empty_object = Schemas_a044a305.Empty_object
-module Enterprise = Schemas_3567c31e.Enterprise
-module Environment = Schemas_repos_2.Environment
+module Enterprise = Schemas_e4080804.Enterprise
+module Environment = Schemas_repos.Environment
 
 module Environment_protection_rules_item =
-  Schemas_repos_2.Environment_protection_rules_item
+  Schemas_repos.Environment_protection_rules_item
 
 module Environment_protection_rules_item_with_id_and_node_id_and_type =
-  Schemas_repos_2.Environment_protection_rules_item_with_id_and_node_id_and_type
+  Schemas_repos.Environment_protection_rules_item_with_id_and_node_id_and_type
 
 module Environment_protection_rules_item_with_prevent_self_review =
-  Schemas_repos_2.Environment_protection_rules_item_with_prevent_self_review
+  Schemas_repos.Environment_protection_rules_item_with_prevent_self_review
 
 module Environment_protection_rules_item_with_wait_timer =
-  Schemas_repos_2.Environment_protection_rules_item_with_wait_timer
+  Schemas_repos.Environment_protection_rules_item_with_wait_timer
 
-module File_commit = Schemas_repos_2.File_commit
-module File_commit_commit = Schemas_repos_2.File_commit_commit
-module File_commit_commit_author = Schemas_repos_2.File_commit_commit_author
+module File_commit = Schemas_repos.File_commit
+module File_commit_commit = Schemas_repos.File_commit_commit
+module File_commit_commit_author = Schemas_repos.File_commit_commit_author
 
 module File_commit_commit_parents_item =
   Schemas_ee80df32.File_commit_commit_parents_item
 
-module File_commit_commit_tree = Schemas_repos_2.File_commit_commit_tree
+module File_commit_commit_tree = Schemas_repos.File_commit_commit_tree
 
 module File_commit_commit_verification =
-  Schemas_repos_2.File_commit_commit_verification
+  Schemas_repos.File_commit_commit_verification
 
-module File_commit_content = Schemas_repos_2.File_commit_content
-module File_commit_content_links = Schemas_repos_2.File_commit_content_links
+module File_commit_content = Schemas_repos.File_commit_content
+module File_commit_content_links = Schemas_repos.File_commit_content_links
 
 module Fork_event_forkee_pull_request_creation_policy =
-  Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy
+  Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
 
-module Full_repository = Schemas_345763e4.Full_repository
+module Full_repository = Schemas_e5b0c282.Full_repository
 
 module Full_repository_merge_commit_message =
-  Schemas_345763e4.Full_repository_merge_commit_message
+  Schemas_e5b0c282.Full_repository_merge_commit_message
 
 module Full_repository_merge_commit_title =
-  Schemas_345763e4.Full_repository_merge_commit_title
+  Schemas_e5b0c282.Full_repository_merge_commit_title
 
 module Full_repository_permissions =
-  Schemas_b066a43a.Full_repository_permissions
+  Schemas_716ddcf9.Full_repository_permissions
 
 module Full_repository_squash_merge_commit_message =
-  Schemas_345763e4.Full_repository_squash_merge_commit_message
+  Schemas_e5b0c282.Full_repository_squash_merge_commit_message
 
 module Full_repository_squash_merge_commit_title =
-  Schemas_345763e4.Full_repository_squash_merge_commit_title
+  Schemas_e5b0c282.Full_repository_squash_merge_commit_title
 
 module Git_user = Schemas_945e40c2.Git_user
 module Hook = Schemas_repos_2.Hook
@@ -197,39 +195,39 @@ module Hook_delivery = Schemas_066cbf59.Hook_delivery
 module Hook_delivery_item = Schemas_066cbf59.Hook_delivery_item
 module Hook_delivery_request = Schemas_066cbf59.Hook_delivery_request
 module Hook_delivery_response = Schemas_066cbf59.Hook_delivery_response
-module Hook_response = Schemas_repos_2.Hook_response
-module Integration = Schemas_5629bb55.Integration
-module Integration_owner = Schemas_5629bb55.Integration_owner
-module Integration_permissions = Schemas_5629bb55.Integration_permissions
-module Issue_type = Schemas_f4e7d67a.Issue_type
-module Issue_type_color = Schemas_f4e7d67a.Issue_type_color
-module License_simple = Schemas_62e6ad9a.License_simple
-module Link = Schemas_bc93caff.Link
+module Hook_response = Schemas_d9f6d092.Hook_response
+module Integration = Schemas_591687d8.Integration
+module Integration_owner = Schemas_591687d8.Integration_owner
+module Integration_permissions = Schemas_591687d8.Integration_permissions
+module Issue_type = Schemas_6ee156b4.Issue_type
+module Issue_type_color = Schemas_6ee156b4.Issue_type_color
+module License_simple = Schemas_2ed823b1.License_simple
+module Link = Schemas_c6322d4f.Link
 module Merged_upstream = Schemas_repos_2.Merged_upstream
 module Merged_upstream_merge_type = Schemas_repos_2.Merged_upstream_merge_type
-module Milestone = Schemas_5e2b74ea.Milestone
-module Milestone_state = Schemas_5e2b74ea.Milestone_state
-module Minimal_repository = Schemas_4e0e3409.Minimal_repository
-module Minimal_repository_license = Schemas_4e0e3409.Minimal_repository_license
+module Milestone = Schemas_f2679e2f.Milestone
+module Milestone_state = Schemas_f2679e2f.Milestone_state
+module Minimal_repository = Schemas_bcba3c72.Minimal_repository
+module Minimal_repository_license = Schemas_bcba3c72.Minimal_repository_license
 
 module Minimal_repository_permissions =
-  Schemas_4e0e3409.Minimal_repository_permissions
+  Schemas_bcba3c72.Minimal_repository_permissions
 
 module Org_rules = Schemas_repos.Org_rules
 module Org_ruleset_conditions = Schemas_repos.Org_ruleset_conditions
 
 module Org_ruleset_conditions_repository_id_and_ref_name =
-  Schemas_repos.Org_ruleset_conditions_repository_id_and_ref_name
+  Schemas_d9f6d092.Org_ruleset_conditions_repository_id_and_ref_name
 
 module Org_ruleset_conditions_repository_name_and_ref_name =
-  Schemas_repos.Org_ruleset_conditions_repository_name_and_ref_name
+  Schemas_d9f6d092.Org_ruleset_conditions_repository_name_and_ref_name
 
 module Org_ruleset_conditions_repository_property_and_ref_name =
-  Schemas_repos.Org_ruleset_conditions_repository_property_and_ref_name
+  Schemas_d9f6d092.Org_ruleset_conditions_repository_property_and_ref_name
 
 module Page = Schemas_repos_2.Page
 module Page_build = Schemas_repos_2.Page_build
-module Page_build_error = Schemas_repos_2.Page_build_error
+module Page_build_error = Schemas_d9f6d092.Page_build_error
 module Page_build_status = Schemas_repos_2.Page_build_status
 module Page_build_type = Schemas_repos_2.Page_build_type
 module Page_deployment = Schemas_repos_2.Page_deployment
@@ -253,7 +251,7 @@ module Pages_https_certificate_state =
   Schemas_repos_2.Pages_https_certificate_state
 
 module Pages_source_hash = Schemas_repos_2.Pages_source_hash
-module Participation_stats = Schemas_repos_3.Participation_stats
+module Participation_stats = Schemas_repos_2.Participation_stats
 
 module Pending_deployment_reviewers_item =
   Schemas_15e226ac.Pending_deployment_reviewers_item
@@ -262,19 +260,18 @@ module Pending_deployment_reviewers_item_reviewer =
   Schemas_15e226ac.Pending_deployment_reviewers_item_reviewer
 
 module Planning_status = Schemas_repos_2.Planning_status
-module Protected_branch = Schemas_repos_2.Protected_branch
+module Protected_branch = Schemas_repos.Protected_branch
 
 module Protected_branch_admin_enforced =
   Schemas_repos.Protected_branch_admin_enforced
 
 module Protected_branch_allow_fork_syncing =
-  Schemas_repos_2.Protected_branch_allow_fork_syncing
+  Schemas_repos.Protected_branch_allow_fork_syncing
 
 module Protected_branch_enforce_admins =
-  Schemas_repos_2.Protected_branch_enforce_admins
+  Schemas_repos.Protected_branch_enforce_admins
 
-module Protected_branch_lock_branch =
-  Schemas_repos_2.Protected_branch_lock_branch
+module Protected_branch_lock_branch = Schemas_repos.Protected_branch_lock_branch
 
 module Protected_branch_pull_request_review =
   Schemas_repos.Protected_branch_pull_request_review
@@ -287,28 +284,28 @@ module Protected_branch_pull_request_review_dismissal_restrictions =
   Schemas_repos.Protected_branch_pull_request_review_dismissal_restrictions
 
 module Protected_branch_required_conversation_resolution =
-  Schemas_repos_2.Protected_branch_required_conversation_resolution
+  Schemas_repos.Protected_branch_required_conversation_resolution
 
 module Protected_branch_required_linear_history =
-  Schemas_repos_2.Protected_branch_required_linear_history
+  Schemas_repos.Protected_branch_required_linear_history
 
 module Protected_branch_required_pull_request_reviews =
-  Schemas_repos_2.Protected_branch_required_pull_request_reviews
+  Schemas_repos.Protected_branch_required_pull_request_reviews
 
 module
   Protected_branch_required_pull_request_reviews_bypass_pull_request_allowances =
-  Schemas_repos_2
+  Schemas_repos
   .Protected_branch_required_pull_request_reviews_bypass_pull_request_allowances
 
 module Protected_branch_required_pull_request_reviews_dismissal_restrictions =
-  Schemas_repos_2
+  Schemas_repos
   .Protected_branch_required_pull_request_reviews_dismissal_restrictions
 
 module Protected_branch_required_status_check =
-  Schemas_repos_2.Protected_branch_required_status_check
+  Schemas_repos.Protected_branch_required_status_check
 
 module Protected_branch_required_status_check_checks_item =
-  Schemas_repos_2.Protected_branch_required_status_check_checks_item
+  Schemas_repos.Protected_branch_required_status_check_checks_item
 
 module Pull_request_simple = Schemas_bc93caff.Pull_request_simple
 module Pull_request_simple_head = Schemas_bc93caff.Pull_request_simple_head
@@ -316,103 +313,104 @@ module Pull_request_simple_head = Schemas_bc93caff.Pull_request_simple_head
 module Pull_request_simple_labels_item =
   Schemas_bc93caff.Pull_request_simple_labels_item
 
-module Pull_request_simple_links = Schemas_bc93caff.Pull_request_simple_links
-module Pull_request_stack = Schemas_bc93caff.Pull_request_stack
-module Pull_request_stack_base = Schemas_bc93caff.Pull_request_stack_base
-module Reaction_rollup = Schemas_097579a1.Reaction_rollup
-module Referrer_traffic = Schemas_repos_3.Referrer_traffic
+module Pull_request_simple_links = Schemas_c6322d4f.Pull_request_simple_links
+module Pull_request_stack = Schemas_c6322d4f.Pull_request_stack
+module Pull_request_stack_base = Schemas_c6322d4f.Pull_request_stack_base
+module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
+module Referrer_traffic = Schemas_repos_2.Referrer_traffic
 module Release = Schemas_repos.Release
 module Release_asset = Schemas_622496a3.Release_asset
 module Release_asset_state = Schemas_622496a3.Release_asset_state
 module Release_notes_content = Schemas_repos_2.Release_notes_content
-module Repository = Schemas_fa5c9b71.Repository
+module Repository = Schemas_9dfdcbde.Repository
 
 module Repository_code_search_index_status =
-  Schemas_fa5c9b71.Repository_code_search_index_status
+  Schemas_9dfdcbde.Repository_code_search_index_status
 
 module Repository_collaborator_permission =
-  Schemas_repos_2.Repository_collaborator_permission
+  Schemas_repos.Repository_collaborator_permission
 
-module Repository_hash_algorithm = Schemas_repos_2.Repository_hash_algorithm
+module Repository_hash_algorithm = Schemas_repos.Repository_hash_algorithm
 
 module Repository_hash_algorithm_hash_algorithm =
-  Schemas_repos_2.Repository_hash_algorithm_hash_algorithm
+  Schemas_repos.Repository_hash_algorithm_hash_algorithm
 
-module Repository_invitation = Schemas_repos_2.Repository_invitation
+module Repository_invitation = Schemas_repos.Repository_invitation
 
 module Repository_invitation_permissions =
-  Schemas_repos_2.Repository_invitation_permissions
+  Schemas_repos.Repository_invitation_permissions
 
 module Repository_merge_commit_message =
-  Schemas_fa5c9b71.Repository_merge_commit_message
+  Schemas_9dfdcbde.Repository_merge_commit_message
 
 module Repository_merge_commit_title =
-  Schemas_fa5c9b71.Repository_merge_commit_title
+  Schemas_9dfdcbde.Repository_merge_commit_title
 
-module Repository_permissions = Schemas_7658fc2c.Repository_permissions
+module Repository_permissions = Schemas_a6ca531f.Repository_permissions
 
 module Repository_pull_request_creation_policy =
-  Schemas_fa5c9b71.Repository_pull_request_creation_policy
+  Schemas_9dfdcbde.Repository_pull_request_creation_policy
 
-module Repository_rule = Schemas_repos.Repository_rule
+module Repository_rule = Schemas_d9f6d092.Repository_rule
 
 module Repository_rule_branch_name_pattern =
-  Schemas_repos.Repository_rule_branch_name_pattern
+  Schemas_d9f6d092.Repository_rule_branch_name_pattern
 
 module Repository_rule_code_coverage =
-  Schemas_repos.Repository_rule_code_coverage
+  Schemas_d9f6d092.Repository_rule_code_coverage
 
 module Repository_rule_code_coverage_parameters =
-  Schemas_repos.Repository_rule_code_coverage_parameters
+  Schemas_d9f6d092.Repository_rule_code_coverage_parameters
 
-module Repository_rule_code_quality = Schemas_repos.Repository_rule_code_quality
+module Repository_rule_code_quality =
+  Schemas_d9f6d092.Repository_rule_code_quality
 
 module Repository_rule_code_quality_parameters =
-  Schemas_repos.Repository_rule_code_quality_parameters
+  Schemas_d9f6d092.Repository_rule_code_quality_parameters
 
 module Repository_rule_code_quality_parameters_severity =
-  Schemas_repos.Repository_rule_code_quality_parameters_severity
+  Schemas_d9f6d092.Repository_rule_code_quality_parameters_severity
 
 module Repository_rule_code_scanning =
-  Schemas_repos.Repository_rule_code_scanning
+  Schemas_d9f6d092.Repository_rule_code_scanning
 
 module Repository_rule_code_scanning_parameters =
-  Schemas_repos.Repository_rule_code_scanning_parameters
+  Schemas_d9f6d092.Repository_rule_code_scanning_parameters
 
 module Repository_rule_commit_author_email_pattern =
-  Schemas_repos.Repository_rule_commit_author_email_pattern
+  Schemas_d9f6d092.Repository_rule_commit_author_email_pattern
 
 module Repository_rule_commit_message_pattern =
-  Schemas_repos.Repository_rule_commit_message_pattern
+  Schemas_d9f6d092.Repository_rule_commit_message_pattern
 
 module Repository_rule_commit_message_pattern_parameters =
-  Schemas_repos.Repository_rule_commit_message_pattern_parameters
+  Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters
 
 module Repository_rule_commit_message_pattern_parameters_operator =
-  Schemas_repos.Repository_rule_commit_message_pattern_parameters_operator
+  Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters_operator
 
 module Repository_rule_committer_email_pattern =
-  Schemas_repos.Repository_rule_committer_email_pattern
+  Schemas_d9f6d092.Repository_rule_committer_email_pattern
 
 module Repository_rule_copilot_code_review =
-  Schemas_repos.Repository_rule_copilot_code_review
+  Schemas_d9f6d092.Repository_rule_copilot_code_review
 
 module Repository_rule_copilot_code_review_parameters =
-  Schemas_repos.Repository_rule_copilot_code_review_parameters
+  Schemas_d9f6d092.Repository_rule_copilot_code_review_parameters
 
-module Repository_rule_detailed = Schemas_repos_3.Repository_rule_detailed
+module Repository_rule_detailed = Schemas_repos_2.Repository_rule_detailed
 
 module Repository_rule_detailed_Branch_name_pattern =
-  Schemas_repos_3.Repository_rule_detailed_Branch_name_pattern
+  Schemas_repos_2.Repository_rule_detailed_Branch_name_pattern
 
 module Repository_rule_detailed_Code_coverage =
-  Schemas_repos_3.Repository_rule_detailed_Code_coverage
+  Schemas_repos_2.Repository_rule_detailed_Code_coverage
 
 module Repository_rule_detailed_Code_quality =
-  Schemas_repos_3.Repository_rule_detailed_Code_quality
+  Schemas_repos_2.Repository_rule_detailed_Code_quality
 
 module Repository_rule_detailed_Code_scanning =
-  Schemas_repos_3.Repository_rule_detailed_Code_scanning
+  Schemas_repos_2.Repository_rule_detailed_Code_scanning
 
 module Repository_rule_detailed_Commit_author_email_pattern =
   Schemas_repos_2.Repository_rule_detailed_Commit_author_email_pattern
@@ -424,19 +422,19 @@ module Repository_rule_detailed_Committer_email_pattern =
   Schemas_repos_2.Repository_rule_detailed_Committer_email_pattern
 
 module Repository_rule_detailed_Copilot_code_review =
-  Schemas_repos_3.Repository_rule_detailed_Copilot_code_review
+  Schemas_repos_2.Repository_rule_detailed_Copilot_code_review
 
 module Repository_rule_detailed_File_extension_restriction =
-  Schemas_repos_3.Repository_rule_detailed_File_extension_restriction
+  Schemas_repos_2.Repository_rule_detailed_File_extension_restriction
 
 module Repository_rule_detailed_File_path_restriction =
-  Schemas_repos_3.Repository_rule_detailed_File_path_restriction
+  Schemas_repos_2.Repository_rule_detailed_File_path_restriction
 
 module Repository_rule_detailed_Max_file_path_length =
-  Schemas_repos_3.Repository_rule_detailed_Max_file_path_length
+  Schemas_repos_2.Repository_rule_detailed_Max_file_path_length
 
 module Repository_rule_detailed_Max_file_size =
-  Schemas_repos_3.Repository_rule_detailed_Max_file_size
+  Schemas_repos_2.Repository_rule_detailed_Max_file_size
 
 module Repository_rule_detailed_Merge_queue =
   Schemas_repos_2.Repository_rule_detailed_Merge_queue
@@ -451,166 +449,169 @@ module Repository_rule_detailed_Required_status_checks =
   Schemas_repos_2.Repository_rule_detailed_Required_status_checks
 
 module Repository_rule_detailed_Tag_name_pattern =
-  Schemas_repos_3.Repository_rule_detailed_Tag_name_pattern
+  Schemas_repos_2.Repository_rule_detailed_Tag_name_pattern
 
 module Repository_rule_detailed_Update =
   Schemas_repos_2.Repository_rule_detailed_Update
 
 module Repository_rule_detailed_Workflows =
-  Schemas_repos_3.Repository_rule_detailed_Workflows
+  Schemas_repos_2.Repository_rule_detailed_Workflows
 
 module Repository_rule_detailed_ruleset_source_type =
   Schemas_repos_2.Repository_rule_detailed_ruleset_source_type
 
 module Repository_rule_enforcement =
-  Schemas_15e226ac.Repository_rule_enforcement
+  Schemas_a74f0318.Repository_rule_enforcement
 
 module Repository_rule_file_extension_restriction =
-  Schemas_repos.Repository_rule_file_extension_restriction
+  Schemas_d9f6d092.Repository_rule_file_extension_restriction
 
 module Repository_rule_file_extension_restriction_parameters =
-  Schemas_repos.Repository_rule_file_extension_restriction_parameters
+  Schemas_d9f6d092.Repository_rule_file_extension_restriction_parameters
 
 module Repository_rule_file_path_restriction =
-  Schemas_repos.Repository_rule_file_path_restriction
+  Schemas_d9f6d092.Repository_rule_file_path_restriction
 
 module Repository_rule_file_path_restriction_parameters =
-  Schemas_repos.Repository_rule_file_path_restriction_parameters
+  Schemas_d9f6d092.Repository_rule_file_path_restriction_parameters
 
 module Repository_rule_max_file_path_length =
-  Schemas_repos.Repository_rule_max_file_path_length
+  Schemas_d9f6d092.Repository_rule_max_file_path_length
 
 module Repository_rule_max_file_path_length_parameters =
-  Schemas_repos.Repository_rule_max_file_path_length_parameters
+  Schemas_d9f6d092.Repository_rule_max_file_path_length_parameters
 
 module Repository_rule_max_file_size =
-  Schemas_repos.Repository_rule_max_file_size
+  Schemas_d9f6d092.Repository_rule_max_file_size
 
 module Repository_rule_max_file_size_parameters =
-  Schemas_repos.Repository_rule_max_file_size_parameters
+  Schemas_d9f6d092.Repository_rule_max_file_size_parameters
 
-module Repository_rule_merge_queue = Schemas_repos.Repository_rule_merge_queue
+module Repository_rule_merge_queue =
+  Schemas_d9f6d092.Repository_rule_merge_queue
 
 module Repository_rule_merge_queue_parameters =
-  Schemas_repos.Repository_rule_merge_queue_parameters
+  Schemas_d9f6d092.Repository_rule_merge_queue_parameters
 
 module Repository_rule_merge_queue_parameters_grouping_strategy =
-  Schemas_repos.Repository_rule_merge_queue_parameters_grouping_strategy
+  Schemas_d9f6d092.Repository_rule_merge_queue_parameters_grouping_strategy
 
 module Repository_rule_merge_queue_parameters_merge_method =
-  Schemas_repos.Repository_rule_merge_queue_parameters_merge_method
+  Schemas_d9f6d092.Repository_rule_merge_queue_parameters_merge_method
 
-module Repository_rule_params_actor = Schemas_repos.Repository_rule_params_actor
+module Repository_rule_params_actor =
+  Schemas_d9f6d092.Repository_rule_params_actor
 
 module Repository_rule_params_actor_type =
-  Schemas_repos.Repository_rule_params_actor_type
+  Schemas_d9f6d092.Repository_rule_params_actor_type
 
 module Repository_rule_params_code_scanning_tool =
-  Schemas_repos.Repository_rule_params_code_scanning_tool
+  Schemas_d9f6d092.Repository_rule_params_code_scanning_tool
 
 module Repository_rule_params_code_scanning_tool_alerts_threshold =
-  Schemas_repos.Repository_rule_params_code_scanning_tool_alerts_threshold
+  Schemas_d9f6d092.Repository_rule_params_code_scanning_tool_alerts_threshold
 
 module Repository_rule_params_code_scanning_tool_security_alerts_threshold =
-  Schemas_repos
+  Schemas_d9f6d092
   .Repository_rule_params_code_scanning_tool_security_alerts_threshold
 
 module Repository_rule_params_dismissal_restriction =
-  Schemas_repos.Repository_rule_params_dismissal_restriction
+  Schemas_d9f6d092.Repository_rule_params_dismissal_restriction
 
 module Repository_rule_params_required_reviewer_configuration =
-  Schemas_repos.Repository_rule_params_required_reviewer_configuration
+  Schemas_d9f6d092.Repository_rule_params_required_reviewer_configuration
 
 module Repository_rule_params_reviewer =
-  Schemas_repos.Repository_rule_params_reviewer
+  Schemas_d9f6d092.Repository_rule_params_reviewer
 
 module Repository_rule_params_status_check_configuration =
-  Schemas_repos.Repository_rule_params_status_check_configuration
+  Schemas_d9f6d092.Repository_rule_params_status_check_configuration
 
 module Repository_rule_params_workflow_file_reference =
-  Schemas_repos.Repository_rule_params_workflow_file_reference
+  Schemas_d9f6d092.Repository_rule_params_workflow_file_reference
 
-module Repository_rule_pull_request = Schemas_repos.Repository_rule_pull_request
+module Repository_rule_pull_request =
+  Schemas_d9f6d092.Repository_rule_pull_request
 
 module Repository_rule_pull_request_parameters =
-  Schemas_repos.Repository_rule_pull_request_parameters
+  Schemas_d9f6d092.Repository_rule_pull_request_parameters
 
 module Repository_rule_pull_request_parameters_allowed_merge_methods_item =
-  Schemas_repos
+  Schemas_d9f6d092
   .Repository_rule_pull_request_parameters_allowed_merge_methods_item
 
 module Repository_rule_required_deployments =
-  Schemas_repos.Repository_rule_required_deployments
+  Schemas_d9f6d092.Repository_rule_required_deployments
 
 module Repository_rule_required_deployments_parameters =
-  Schemas_repos.Repository_rule_required_deployments_parameters
+  Schemas_d9f6d092.Repository_rule_required_deployments_parameters
 
 module Repository_rule_required_status_checks =
-  Schemas_repos.Repository_rule_required_status_checks
+  Schemas_d9f6d092.Repository_rule_required_status_checks
 
 module Repository_rule_required_status_checks_parameters =
-  Schemas_repos.Repository_rule_required_status_checks_parameters
+  Schemas_d9f6d092.Repository_rule_required_status_checks_parameters
 
 module Repository_rule_tag_name_pattern =
-  Schemas_repos.Repository_rule_tag_name_pattern
+  Schemas_d9f6d092.Repository_rule_tag_name_pattern
 
-module Repository_rule_update = Schemas_repos.Repository_rule_update
+module Repository_rule_update = Schemas_d9f6d092.Repository_rule_update
 
 module Repository_rule_update_parameters =
-  Schemas_repos.Repository_rule_update_parameters
+  Schemas_d9f6d092.Repository_rule_update_parameters
 
-module Repository_rule_workflows = Schemas_repos.Repository_rule_workflows
+module Repository_rule_workflows = Schemas_d9f6d092.Repository_rule_workflows
 
 module Repository_rule_workflows_parameters =
-  Schemas_repos.Repository_rule_workflows_parameters
+  Schemas_d9f6d092.Repository_rule_workflows_parameters
 
-module Repository_ruleset = Schemas_repos.Repository_ruleset
+module Repository_ruleset = Schemas_d9f6d092.Repository_ruleset
 
 module Repository_ruleset_bypass_actor =
-  Schemas_repos.Repository_ruleset_bypass_actor
+  Schemas_d9f6d092.Repository_ruleset_bypass_actor
 
 module Repository_ruleset_bypass_actor_actor_type =
-  Schemas_repos.Repository_ruleset_bypass_actor_actor_type
+  Schemas_d9f6d092.Repository_ruleset_bypass_actor_actor_type
 
 module Repository_ruleset_bypass_actor_bypass_mode =
-  Schemas_repos.Repository_ruleset_bypass_actor_bypass_mode
+  Schemas_d9f6d092.Repository_ruleset_bypass_actor_bypass_mode
 
 module Repository_ruleset_conditions =
-  Schemas_repos.Repository_ruleset_conditions
+  Schemas_d9f6d092.Repository_ruleset_conditions
 
 module Repository_ruleset_conditions_2 =
-  Schemas_repos.Repository_ruleset_conditions_2
+  Schemas_d9f6d092.Repository_ruleset_conditions_2
 
 module Repository_ruleset_conditions_ref_name =
-  Schemas_repos.Repository_ruleset_conditions_ref_name
+  Schemas_d9f6d092.Repository_ruleset_conditions_ref_name
 
 module Repository_ruleset_conditions_repository_property_spec =
-  Schemas_15e226ac.Repository_ruleset_conditions_repository_property_spec
+  Schemas_a74f0318.Repository_ruleset_conditions_repository_property_spec
 
 module Repository_ruleset_conditions_repository_property_spec_source =
-  Schemas_15e226ac.Repository_ruleset_conditions_repository_property_spec_source
+  Schemas_a74f0318.Repository_ruleset_conditions_repository_property_spec_source
 
 module Repository_ruleset_current_user_can_bypass =
-  Schemas_repos.Repository_ruleset_current_user_can_bypass
+  Schemas_d9f6d092.Repository_ruleset_current_user_can_bypass
 
-module Repository_ruleset_links = Schemas_repos.Repository_ruleset_links
+module Repository_ruleset_links = Schemas_d9f6d092.Repository_ruleset_links
 
 module Repository_ruleset_links_html =
-  Schemas_repos.Repository_ruleset_links_html
+  Schemas_d9f6d092.Repository_ruleset_links_html
 
 module Repository_ruleset_links_self =
-  Schemas_repos.Repository_ruleset_links_self
+  Schemas_d9f6d092.Repository_ruleset_links_self
 
 module Repository_ruleset_source_type =
-  Schemas_repos.Repository_ruleset_source_type
+  Schemas_d9f6d092.Repository_ruleset_source_type
 
-module Repository_ruleset_target = Schemas_repos.Repository_ruleset_target
+module Repository_ruleset_target = Schemas_d9f6d092.Repository_ruleset_target
 
 module Repository_squash_merge_commit_message =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_message
+  Schemas_9dfdcbde.Repository_squash_merge_commit_message
 
 module Repository_squash_merge_commit_title =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_title
+  Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
 module Rule_suite = Schemas_repos.Rule_suite
 module Rule_suite_evaluation_result = Schemas_repos.Rule_suite_evaluation_result
@@ -663,56 +664,56 @@ module Rule_suite_rule_evaluations_item_rule_source =
 module Ruleset_version = Schemas_aea00a75.Ruleset_version
 module Ruleset_version_actor = Schemas_aea00a75.Ruleset_version_actor
 module Ruleset_version_with_state = Schemas_aea00a75.Ruleset_version_with_state
-module Security_and_analysis = Schemas_5c1ea8c8.Security_and_analysis
+module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 
 module Security_and_analysis_advanced_security =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security
+  Schemas_4fdb5627.Security_and_analysis_advanced_security
 
 module Security_and_analysis_advanced_security_status =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security_status
+  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
 
 module Security_and_analysis_code_security =
-  Schemas_5c1ea8c8.Security_and_analysis_code_security
+  Schemas_4fdb5627.Security_and_analysis_code_security
 
 module Security_and_analysis_dependabot_security_updates =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
 
 module Security_and_analysis_dependabot_security_updates_status =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates_status
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates_status
 
 module Security_and_analysis_secret_scanning_delegated_bypass_options =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options
 
 module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
-module Short_branch = Schemas_repos_2.Short_branch
-module Short_branch_commit = Schemas_ee80df32.Short_branch_commit
-module Simple_commit_status = Schemas_repos_2.Simple_commit_status
-module Simple_user = Schemas_4aaed86b.Simple_user
-module Status = Schemas_repos_2.Status
-module Status_check_policy = Schemas_repos_2.Status_check_policy
+module Short_branch = Schemas_repos.Short_branch
+module Short_branch_commit = Schemas_f51078a5.Short_branch_commit
+module Simple_commit_status = Schemas_repos.Simple_commit_status
+module Simple_user = Schemas_9dead1de.Simple_user
+module Status = Schemas_repos.Status
+module Status_check_policy = Schemas_repos.Status_check_policy
 
 module Status_check_policy_checks_item =
-  Schemas_repos_2.Status_check_policy_checks_item
+  Schemas_repos.Status_check_policy_checks_item
 
-module Tag = Schemas_repos_3.Tag
-module Team = Schemas_35c28a24.Team
-module Team_access_source = Schemas_35c28a24.Team_access_source
-module Team_permissions = Schemas_35c28a24.Team_permissions
-module Team_simple = Schemas_35c28a24.Team_simple
-module Team_simple_type = Schemas_35c28a24.Team_simple_type
-module Topic = Schemas_repos_3.Topic
-module Traffic = Schemas_repos_3.Traffic
+module Tag = Schemas_repos_2.Tag
+module Team = Schemas_29f80392.Team
+module Team_access_source = Schemas_29f80392.Team_access_source
+module Team_permissions = Schemas_29f80392.Team_permissions
+module Team_simple = Schemas_29f80392.Team_simple
+module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Topic = Schemas_repos_2.Topic
+module Traffic = Schemas_repos_2.Traffic
 module Verification = Schemas_53ececbf.Verification
-module View_traffic = Schemas_repos_3.View_traffic
+module View_traffic = Schemas_repos_2.View_traffic
 module Webhook_config = Schemas_066cbf59.Webhook_config
 
 module Webhook_config_insecure_ssl =
-  Schemas_066cbf59.Webhook_config_insecure_ssl
+  Schemas_8df18b6e.Webhook_config_insecure_ssl
 
 (** Type of the [type] parameter of {!val-list_for_org}. *)
 module List_for_org_type : sig
@@ -2341,7 +2342,7 @@ end
 module Content_directory_item : sig
   type t = {
     type_ : Content_directory_item_type.t;
-    size : int;
+    size : int64;
     name : string;
     path : string;
     content : string option;
@@ -2358,7 +2359,7 @@ module Content_directory_item : sig
 
   val make :
     type_:Content_directory_item_type.t ->
-    size:int ->
+    size:int64 ->
     name:string ->
     path:string ->
     ?content:string ->

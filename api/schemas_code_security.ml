@@ -364,11 +364,11 @@ struct
   type t = {
     reviewer_id : int64;
     reviewer_type :
-      Schemas_1c3c447c
+      Schemas_f13e2d82
       .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
       .t;
     mode :
-      Schemas_1c3c447c
+      Schemas_f13e2d82
       .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
       .t
       option;
@@ -385,12 +385,12 @@ struct
          (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.reviewer_id)
     |> Jsont.Object.mem "reviewer_type"
-         Schemas_1c3c447c
+         Schemas_f13e2d82
          .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
          .jsont ~enc:(fun (r : t) -> r.reviewer_type)
     |> Jsont.Object.mem "mode"
          (Jsont.option
-            Schemas_1c3c447c
+            Schemas_f13e2d82
             .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1036,7 +1036,7 @@ end
 module Code_security_configuration_repositories = struct
   type t = {
     status : Code_security_configuration_repositories_status.t option;
-    repository : Schemas_ffecd695.Simple_repository.t option;
+    repository : Schemas_7841dec4.Simple_repository.t option;
   }
 
   let jsont =
@@ -1047,7 +1047,7 @@ module Code_security_configuration_repositories = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_ffecd695.Simple_repository.jsont)
+         (Jsont.option Schemas_7841dec4.Simple_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

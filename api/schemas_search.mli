@@ -52,7 +52,7 @@ module Code_search_result_item : sig
     url : string;
     git_url : string;
     html_url : string;
-    repository : Schemas_4e0e3409.Minimal_repository.t;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
         (** Minimal Repository *)
     score : float;
     file_size : int64 option;
@@ -72,7 +72,7 @@ module Code_search_result_item : sig
     url:string ->
     git_url:string ->
     html_url:string ->
-    repository:Schemas_4e0e3409.Minimal_repository.t ->
+    repository:Schemas_bcba3c72.Minimal_repository.t ->
     score:float ->
     ?file_size:int64 ->
     ?language:string ->
@@ -107,7 +107,7 @@ module Commit_search_result_item_commit : sig
         (** Metaproperties for Git author/committer information. *)
     comment_count : int;
     message : string;
-    tree : Schemas_ee80df32.Short_branch_commit.t;
+    tree : Schemas_f51078a5.Short_branch_commit.t;
     url : string;
     verification : Schemas_53ececbf.Verification.t option;
   }
@@ -120,7 +120,7 @@ module Commit_search_result_item_commit : sig
     ?committer:Schemas_945e40c2.Git_user.t ->
     comment_count:int ->
     message:string ->
-    tree:Schemas_ee80df32.Short_branch_commit.t ->
+    tree:Schemas_f51078a5.Short_branch_commit.t ->
     url:string ->
     ?verification:Schemas_53ececbf.Verification.t ->
     unit ->
@@ -138,11 +138,11 @@ module Commit_search_result_item : sig
     html_url : string;
     comments_url : string;
     commit : Commit_search_result_item_commit.t;
-    author : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    author : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     committer : Schemas_945e40c2.Git_user.t option;
         (** Metaproperties for Git author/committer information. *)
     parents : Schemas_ee80df32.File_commit_commit_parents_item.t list;
-    repository : Schemas_4e0e3409.Minimal_repository.t;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
         (** Minimal Repository *)
     score : float;
     node_id : string;
@@ -158,10 +158,10 @@ module Commit_search_result_item : sig
     html_url:string ->
     comments_url:string ->
     commit:Commit_search_result_item_commit.t ->
-    ?author:Schemas_4aaed86b.Simple_user.t ->
+    ?author:Schemas_9dead1de.Simple_user.t ->
     ?committer:Schemas_945e40c2.Git_user.t ->
     parents:Schemas_ee80df32.File_commit_commit_parents_item.t list ->
-    repository:Schemas_4e0e3409.Minimal_repository.t ->
+    repository:Schemas_bcba3c72.Minimal_repository.t ->
     score:float ->
     node_id:string ->
     ?text_matches:Search_result_text_matches_item.t list ->
@@ -184,7 +184,7 @@ module Issue_search_result_item_labels_item : sig
     description : string option;
     archived_at : Ptime.t option;
         (** Timestamp indicating when the label was archived, or [null] if it has not been archived. *)
-    archived_by : Schemas_4aaed86b.Simple_user.t option;
+    archived_by : Schemas_9dead1de.Simple_user.t option;
         (** The user who archived the label, or [null] if it has not been archived. *)
   }
 
@@ -200,7 +200,7 @@ module Issue_search_result_item_labels_item : sig
     ?default:bool ->
     ?description:string ->
     ?archived_at:Ptime.t ->
-    ?archived_by:Schemas_4aaed86b.Simple_user.t ->
+    ?archived_by:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -237,7 +237,7 @@ end
 @canonical Github_api.Issue_search_result_item *)
 module Issue_search_result_item : sig
   type t = {
-    status : Schemas_2509a66a.Issue_status.t option;
+    status : Schemas_602fe12b.Issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
     url : string;
     repository_url : string;
@@ -251,18 +251,18 @@ module Issue_search_result_item : sig
     title : string;
     locked : bool;
     active_lock_reason : string option;
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    assignees : Schemas_9dead1de.Simple_user.t list option;
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     labels : Issue_search_result_item_labels_item.t list;
-    sub_issues_summary : Schemas_2509a66a.Sub_issues_summary.t option;
+    sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
     parent_issue_url : string option;
         (** URL to get the parent issue of this issue, if it is a sub-issue *)
     issue_dependencies_summary :
-      Schemas_2509a66a.Issue_dependencies_summary.t option;
-    issue_field_values : Schemas_2509a66a.Issue_field_value.t list option;
+      Schemas_602fe12b.Issue_dependencies_summary.t option;
+    issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     state : string;
     state_reason : string option;
-    milestone : Schemas_5e2b74ea.Milestone.t option;
+    milestone : Schemas_f2679e2f.Milestone.t option;
         (** A collection of related issues and pull requests. *)
     comments : int;
     created_at : Ptime.t option;
@@ -272,30 +272,30 @@ module Issue_search_result_item : sig
     pull_request : Issue_search_result_item_pull_request.t option;
     body : string option;
     score : float;
-    author_association : Schemas_99df5659.Author_association.t;
+    author_association : Schemas_bb59995c.Author_association.t;
         (** How the author is associated with the repository.
 
 Example: [OWNER]. *)
     draft : bool option;
-    repository : Schemas_fa5c9b71.Repository.t option;
+    repository : Schemas_9dfdcbde.Repository.t option;
         (** A repository on GitHub. *)
     body_html : string option;
     body_text : string option;
     timeline_url : string option;
-    type_ : Schemas_f4e7d67a.Issue_type.t option;
+    type_ : Schemas_6ee156b4.Issue_type.t option;
         (** The type assigned to the issue. This is only present for issues in repositories where issue types are supported. *)
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pinned_comment : Schemas_2509a66a.Issue_comment.t option;
+    pinned_comment : Schemas_602fe12b.Issue_comment.t option;
         (** Comments provide a way for people to collaborate on an issue. *)
-    reactions : Schemas_097579a1.Reaction_rollup.t option;
+    reactions : Schemas_ed0096a0.Reaction_rollup.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?status:Schemas_2509a66a.Issue_status.t ->
+    ?status:Schemas_602fe12b.Issue_status.t ->
     url:string ->
     repository_url:string ->
     labels_url:string ->
@@ -308,16 +308,16 @@ Example: [OWNER]. *)
     title:string ->
     locked:bool ->
     ?active_lock_reason:string ->
-    ?assignees:Schemas_4aaed86b.Simple_user.t list ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?assignees:Schemas_9dead1de.Simple_user.t list ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     labels:Issue_search_result_item_labels_item.t list ->
-    ?sub_issues_summary:Schemas_2509a66a.Sub_issues_summary.t ->
+    ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
     ?parent_issue_url:string ->
-    ?issue_dependencies_summary:Schemas_2509a66a.Issue_dependencies_summary.t ->
-    ?issue_field_values:Schemas_2509a66a.Issue_field_value.t list ->
+    ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
+    ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     state:string ->
     ?state_reason:string ->
-    ?milestone:Schemas_5e2b74ea.Milestone.t ->
+    ?milestone:Schemas_f2679e2f.Milestone.t ->
     comments:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
@@ -326,16 +326,16 @@ Example: [OWNER]. *)
     ?pull_request:Issue_search_result_item_pull_request.t ->
     ?body:string ->
     score:float ->
-    author_association:Schemas_99df5659.Author_association.t ->
+    author_association:Schemas_bb59995c.Author_association.t ->
     ?draft:bool ->
-    ?repository:Schemas_fa5c9b71.Repository.t ->
+    ?repository:Schemas_9dfdcbde.Repository.t ->
     ?body_html:string ->
     ?body_text:string ->
     ?timeline_url:string ->
-    ?type_:Schemas_f4e7d67a.Issue_type.t ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
-    ?pinned_comment:Schemas_2509a66a.Issue_comment.t ->
-    ?reactions:Schemas_097579a1.Reaction_rollup.t ->
+    ?type_:Schemas_6ee156b4.Issue_type.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
+    ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
+    ?reactions:Schemas_ed0096a0.Reaction_rollup.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -355,7 +355,7 @@ module Label_search_result_item : sig
     description : string option;
     archived_at : Ptime.t option;
         (** Timestamp indicating when the label was archived, or [null] if it has not been archived. *)
-    archived_by : Schemas_4aaed86b.Simple_user.t option;
+    archived_by : Schemas_9dead1de.Simple_user.t option;
         (** The user who archived the label, or [null] if it has not been archived. *)
     score : float;
     text_matches : Search_result_text_matches_item.t list option;
@@ -373,7 +373,7 @@ module Label_search_result_item : sig
     default:bool ->
     ?description:string ->
     ?archived_at:Ptime.t ->
-    ?archived_by:Schemas_4aaed86b.Simple_user.t ->
+    ?archived_by:Schemas_9dead1de.Simple_user.t ->
     score:float ->
     ?text_matches:Search_result_text_matches_item.t list ->
     unit ->
@@ -390,7 +390,7 @@ module Repo_search_result_item : sig
     node_id : string;
     name : string;
     full_name : string;
-    owner : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    owner : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     private_ : bool;
     html_url : string;
     description : string option;
@@ -400,7 +400,7 @@ module Repo_search_result_item : sig
     updated_at : Ptime.t option;
     pushed_at : Ptime.t option;
     homepage : string option;
-    size : int;
+    size : int64;
     stargazers_count : int;
     watchers_count : int;
     language : string option;
@@ -462,14 +462,14 @@ module Repo_search_result_item : sig
     has_discussions : bool option;
     has_pull_requests : bool option;
     pull_request_creation_policy :
-      Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy.t option;
+      Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
         (** The policy controlling who can create pull requests: all or collaborators_only. *)
     archived : bool;
     disabled : bool;  (** Returns whether or not this repository disabled. *)
     visibility : string option;
         (** The repository visibility: public, private, or internal. *)
-    license : Schemas_62e6ad9a.License_simple.t option;  (** License Simple *)
-    permissions : Schemas_b066a43a.Full_repository_permissions.t option;
+    license : Schemas_2ed823b1.License_simple.t option;  (** License Simple *)
+    permissions : Schemas_716ddcf9.Full_repository_permissions.t option;
     text_matches : Search_result_text_matches_item.t list option;
     temp_clone_token : string option;
         (** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. *)
@@ -491,7 +491,7 @@ module Repo_search_result_item : sig
     node_id:string ->
     name:string ->
     full_name:string ->
-    ?owner:Schemas_4aaed86b.Simple_user.t ->
+    ?owner:Schemas_9dead1de.Simple_user.t ->
     private_:bool ->
     html_url:string ->
     ?description:string ->
@@ -501,7 +501,7 @@ module Repo_search_result_item : sig
     ?updated_at:Ptime.t ->
     ?pushed_at:Ptime.t ->
     ?homepage:string ->
-    size:int ->
+    size:int64 ->
     stargazers_count:int ->
     watchers_count:int ->
     ?language:string ->
@@ -563,12 +563,12 @@ module Repo_search_result_item : sig
     ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
-      Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy.t ->
+      Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
     archived:bool ->
     disabled:bool ->
     ?visibility:string ->
-    ?license:Schemas_62e6ad9a.License_simple.t ->
-    ?permissions:Schemas_b066a43a.Full_repository_permissions.t ->
+    ?license:Schemas_2ed823b1.License_simple.t ->
+    ?permissions:Schemas_716ddcf9.Full_repository_permissions.t ->
     ?text_matches:Search_result_text_matches_item.t list ->
     ?temp_clone_token:string ->
     ?allow_merge_commit:bool ->

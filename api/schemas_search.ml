@@ -64,7 +64,7 @@ module Code_search_result_item = struct
     url : string;
     git_url : string;
     html_url : string;
-    repository : Schemas_4e0e3409.Minimal_repository.t;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
     score : float;
     file_size : int64 option;
     language : string option;
@@ -117,7 +117,7 @@ module Code_search_result_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.git_url)
     |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "repository" Schemas_4e0e3409.Minimal_repository.jsont
+    |> Jsont.Object.mem "repository" Schemas_bcba3c72.Minimal_repository.jsont
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "score" (Openapi_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
@@ -185,7 +185,7 @@ module Commit_search_result_item_commit = struct
     committer : Schemas_945e40c2.Git_user.t option;
     comment_count : int;
     message : string;
-    tree : Schemas_ee80df32.Short_branch_commit.t;
+    tree : Schemas_f51078a5.Short_branch_commit.t;
     url : string;
     verification : Schemas_53ececbf.Verification.t option;
   }
@@ -203,7 +203,7 @@ module Commit_search_result_item_commit = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.comment_count)
     |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "tree" Schemas_ee80df32.Short_branch_commit.jsont
+    |> Jsont.Object.mem "tree" Schemas_f51078a5.Short_branch_commit.jsont
          ~enc:(fun (r : t) -> r.tree)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
@@ -225,10 +225,10 @@ module Commit_search_result_item = struct
     html_url : string;
     comments_url : string;
     commit : Commit_search_result_item_commit.t;
-    author : Schemas_4aaed86b.Simple_user.t option;
+    author : Schemas_9dead1de.Simple_user.t option;
     committer : Schemas_945e40c2.Git_user.t option;
     parents : Schemas_ee80df32.File_commit_commit_parents_item.t list;
-    repository : Schemas_4e0e3409.Minimal_repository.t;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
     score : float;
     node_id : string;
     text_matches : Search_result_text_matches_item.t list option;
@@ -275,7 +275,7 @@ module Commit_search_result_item = struct
     |> Jsont.Object.mem "commit" Commit_search_result_item_commit.jsont
          ~enc:(fun (r : t) -> r.commit)
     |> Jsont.Object.mem "author"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.author)
     |> Jsont.Object.mem "committer"
          (Jsont.option Schemas_945e40c2.Git_user.jsont)
@@ -285,7 +285,7 @@ module Commit_search_result_item = struct
             (Jsont.list Schemas_ee80df32.File_commit_commit_parents_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.parents)
-    |> Jsont.Object.mem "repository" Schemas_4e0e3409.Minimal_repository.jsont
+    |> Jsont.Object.mem "repository" Schemas_bcba3c72.Minimal_repository.jsont
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "score" (Openapi_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
@@ -325,7 +325,7 @@ module Issue_search_result_item_labels_item = struct
     default : bool option;
     description : string option;
     archived_at : Ptime.t option;
-    archived_by : Schemas_4aaed86b.Simple_user.t option;
+    archived_by : Schemas_9dead1de.Simple_user.t option;
   }
 
   let jsont =
@@ -369,7 +369,7 @@ module Issue_search_result_item_labels_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.archived_at)
     |> Jsont.Object.mem "archived_by"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.archived_by)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -422,7 +422,7 @@ end
 
 module Issue_search_result_item = struct
   type t = {
-    status : Schemas_2509a66a.Issue_status.t option;
+    status : Schemas_602fe12b.Issue_status.t option;
     url : string;
     repository_url : string;
     labels_url : string;
@@ -435,17 +435,17 @@ module Issue_search_result_item = struct
     title : string;
     locked : bool;
     active_lock_reason : string option;
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
-    user : Schemas_4aaed86b.Simple_user.t option;
+    assignees : Schemas_9dead1de.Simple_user.t list option;
+    user : Schemas_9dead1de.Simple_user.t option;
     labels : Issue_search_result_item_labels_item.t list;
-    sub_issues_summary : Schemas_2509a66a.Sub_issues_summary.t option;
+    sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
     parent_issue_url : string option;
     issue_dependencies_summary :
-      Schemas_2509a66a.Issue_dependencies_summary.t option;
-    issue_field_values : Schemas_2509a66a.Issue_field_value.t list option;
+      Schemas_602fe12b.Issue_dependencies_summary.t option;
+    issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     state : string;
     state_reason : string option;
-    milestone : Schemas_5e2b74ea.Milestone.t option;
+    milestone : Schemas_f2679e2f.Milestone.t option;
     comments : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
@@ -454,16 +454,16 @@ module Issue_search_result_item = struct
     pull_request : Issue_search_result_item_pull_request.t option;
     body : string option;
     score : float;
-    author_association : Schemas_99df5659.Author_association.t;
+    author_association : Schemas_bb59995c.Author_association.t;
     draft : bool option;
-    repository : Schemas_fa5c9b71.Repository.t option;
+    repository : Schemas_9dfdcbde.Repository.t option;
     body_html : string option;
     body_text : string option;
     timeline_url : string option;
-    type_ : Schemas_f4e7d67a.Issue_type.t option;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
-    pinned_comment : Schemas_2509a66a.Issue_comment.t option;
-    reactions : Schemas_097579a1.Reaction_rollup.t option;
+    type_ : Schemas_6ee156b4.Issue_type.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
+    pinned_comment : Schemas_602fe12b.Issue_comment.t option;
+    reactions : Schemas_ed0096a0.Reaction_rollup.t option;
   }
 
   let jsont =
@@ -555,7 +555,7 @@ module Issue_search_result_item = struct
           reactions;
         })
     |> Jsont.Object.mem "status"
-         (Jsont.option Schemas_2509a66a.Issue_status.jsont)
+         (Jsont.option Schemas_602fe12b.Issue_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
@@ -585,10 +585,10 @@ module Issue_search_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.active_lock_reason)
     |> Jsont.Object.mem "assignees"
-         (Jsont.option (Jsont.list Schemas_4aaed86b.Simple_user.jsont))
+         (Jsont.option (Jsont.list Schemas_9dead1de.Simple_user.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignees)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "labels"
          (Openapi_runtime.lenient []
@@ -596,18 +596,18 @@ module Issue_search_result_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "sub_issues_summary"
-         (Jsont.option Schemas_2509a66a.Sub_issues_summary.jsont)
+         (Jsont.option Schemas_602fe12b.Sub_issues_summary.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sub_issues_summary)
     |> Jsont.Object.mem "parent_issue_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parent_issue_url)
     |> Jsont.Object.mem "issue_dependencies_summary"
-         (Jsont.option Schemas_2509a66a.Issue_dependencies_summary.jsont)
+         (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issue_dependencies_summary)
     |> Jsont.Object.mem "issue_field_values"
-         (Jsont.option (Jsont.list Schemas_2509a66a.Issue_field_value.jsont))
+         (Jsont.option (Jsont.list Schemas_602fe12b.Issue_field_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issue_field_values)
     |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
@@ -616,7 +616,7 @@ module Issue_search_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state_reason)
     |> Jsont.Object.mem "milestone"
-         (Jsont.option Schemas_5e2b74ea.Milestone.jsont)
+         (Jsont.option Schemas_f2679e2f.Milestone.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
     |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
@@ -646,13 +646,13 @@ module Issue_search_result_item = struct
     |> Jsont.Object.mem "score" (Openapi_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.mem "author_association"
-         Schemas_99df5659.Author_association.jsont ~enc:(fun (r : t) ->
+         Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
            r.author_association)
     |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.draft)
     |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_fa5c9b71.Repository.jsont)
+         (Jsont.option Schemas_9dfdcbde.Repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "body_html" (Jsont.option Jsont.string)
@@ -664,19 +664,19 @@ module Issue_search_result_item = struct
     |> Jsont.Object.mem "timeline_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeline_url)
-    |> Jsont.Object.mem "type" (Jsont.option Schemas_f4e7d67a.Issue_type.jsont)
+    |> Jsont.Object.mem "type" (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_5629bb55.Integration.jsont)
+         (Jsont.option Schemas_591687d8.Integration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pinned_comment"
-         (Jsont.option Schemas_2509a66a.Issue_comment.jsont)
+         (Jsont.option Schemas_602fe12b.Issue_comment.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pinned_comment)
     |> Jsont.Object.mem "reactions"
-         (Jsont.option Schemas_097579a1.Reaction_rollup.jsont)
+         (Jsont.option Schemas_ed0096a0.Reaction_rollup.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reactions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -744,7 +744,7 @@ module Label_search_result_item = struct
     default : bool;
     description : string option;
     archived_at : Ptime.t option;
-    archived_by : Schemas_4aaed86b.Simple_user.t option;
+    archived_by : Schemas_9dead1de.Simple_user.t option;
     score : float;
     text_matches : Search_result_text_matches_item.t list option;
   }
@@ -796,7 +796,7 @@ module Label_search_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.archived_at)
     |> Jsont.Object.mem "archived_by"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.archived_by)
     |> Jsont.Object.mem "score" (Openapi_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
@@ -829,7 +829,7 @@ module Repo_search_result_item = struct
     node_id : string;
     name : string;
     full_name : string;
-    owner : Schemas_4aaed86b.Simple_user.t option;
+    owner : Schemas_9dead1de.Simple_user.t option;
     private_ : bool;
     html_url : string;
     description : string option;
@@ -839,7 +839,7 @@ module Repo_search_result_item = struct
     updated_at : Ptime.t option;
     pushed_at : Ptime.t option;
     homepage : string option;
-    size : int;
+    size : int64;
     stargazers_count : int;
     watchers_count : int;
     language : string option;
@@ -901,12 +901,12 @@ module Repo_search_result_item = struct
     has_discussions : bool option;
     has_pull_requests : bool option;
     pull_request_creation_policy :
-      Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy.t option;
+      Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
     archived : bool;
     disabled : bool;
     visibility : string option;
-    license : Schemas_62e6ad9a.License_simple.t option;
-    permissions : Schemas_b066a43a.Full_repository_permissions.t option;
+    license : Schemas_2ed823b1.License_simple.t option;
+    permissions : Schemas_716ddcf9.Full_repository_permissions.t option;
     text_matches : Search_result_text_matches_item.t list option;
     temp_clone_token : string option;
     allow_merge_commit : bool option;
@@ -1116,7 +1116,7 @@ module Repo_search_result_item = struct
     |> Jsont.Object.mem "full_name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.full_name)
     |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "private" (Openapi_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.private_)
@@ -1142,8 +1142,9 @@ module Repo_search_result_item = struct
          ~enc:(fun (r : t) -> r.pushed_at)
     |> Jsont.Object.mem "homepage" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.homepage)
-    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "size"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "stargazers_count" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.stargazers_count)
     |> Jsont.Object.mem "watchers_count" (Openapi_runtime.lenient 0 Jsont.int)
@@ -1289,7 +1290,7 @@ module Repo_search_result_item = struct
          ~enc:(fun (r : t) -> r.has_pull_requests)
     |> Jsont.Object.mem "pull_request_creation_policy"
          (Jsont.option
-            Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy
+            Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_creation_policy)
@@ -1301,10 +1302,10 @@ module Repo_search_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.mem "license"
-         (Jsont.option Schemas_62e6ad9a.License_simple.jsont)
+         (Jsont.option Schemas_2ed823b1.License_simple.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
     |> Jsont.Object.mem "permissions"
-         (Jsont.option Schemas_b066a43a.Full_repository_permissions.jsont)
+         (Jsont.option Schemas_716ddcf9.Full_repository_permissions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.mem "text_matches"

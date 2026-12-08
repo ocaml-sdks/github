@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Author_association = Schemas_99df5659.Author_association
+module Author_association = Schemas_bb59995c.Author_association
 module Base_gist = Schemas_gists.Base_gist
 module Base_gist_files_value = Schemas_gists.Base_gist_files_value
 module Gist_comment = Schemas_gists.Gist_comment
@@ -15,7 +15,7 @@ module Gist_simple_fork_of = Schemas_gists.Gist_simple_fork_of
 module Gist_simple_fork_of_files_value =
   Schemas_gists.Gist_simple_fork_of_files_value
 
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_user = Schemas_9dead1de.Simple_user
 
 module Create_body_files_value = struct
   type t = { content : string }

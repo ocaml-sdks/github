@@ -865,7 +865,7 @@ end
 module Actions_policy_org_conditions_with_repository_name : sig
   type t = {
     repository_name :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_name_repository_name
       .t;
     workflow_path :
@@ -877,7 +877,7 @@ module Actions_policy_org_conditions_with_repository_name : sig
 
   val make :
     repository_name:
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_name_repository_name
       .t ->
     ?workflow_path:Actions_policy_workflow_path_condition_workflow_path.t ->
@@ -892,7 +892,7 @@ end
 module Actions_policy_org_conditions_with_repository_id : sig
   type t = {
     repository_id :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_id_repository_id
       .t;
     workflow_path :
@@ -904,7 +904,7 @@ module Actions_policy_org_conditions_with_repository_id : sig
 
   val make :
     repository_id:
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_id_repository_id
       .t ->
     ?workflow_path:Actions_policy_workflow_path_condition_workflow_path.t ->
@@ -919,7 +919,7 @@ end
 module Actions_policy_org_conditions_with_repository_property : sig
   type t = {
     repository_property :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_property_repository_property
       .t;
     workflow_path :
@@ -931,7 +931,7 @@ module Actions_policy_org_conditions_with_repository_property : sig
 
   val make :
     repository_property:
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_property_repository_property
       .t ->
     ?workflow_path:Actions_policy_workflow_path_condition_workflow_path.t ->
@@ -1188,7 +1188,7 @@ module Actions_policy_conditions_organization_name_and_repository_name : sig
       Actions_policy_conditions_organization_name_and_repository_name_organization_name
       .t;
     repository_name :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_name_repository_name
       .t;
     workflow_path :
@@ -1203,7 +1203,7 @@ module Actions_policy_conditions_organization_name_and_repository_name : sig
       Actions_policy_conditions_organization_name_and_repository_name_organization_name
       .t ->
     repository_name:
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_name_repository_name
       .t ->
     ?workflow_path:Actions_policy_workflow_path_condition_workflow_path.t ->
@@ -1221,7 +1221,7 @@ module Actions_policy_conditions_organization_name_and_repository_property : sig
       Actions_policy_conditions_organization_name_and_repository_name_organization_name
       .t;
     repository_property :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_property_repository_property
       .t;
     workflow_path :
@@ -1236,7 +1236,7 @@ module Actions_policy_conditions_organization_name_and_repository_property : sig
       Actions_policy_conditions_organization_name_and_repository_name_organization_name
       .t ->
     repository_property:
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_property_repository_property
       .t ->
     ?workflow_path:Actions_policy_workflow_path_condition_workflow_path.t ->
@@ -1271,7 +1271,7 @@ module Actions_policy_conditions_organization_id_and_repository_name : sig
       Actions_policy_conditions_organization_id_and_repository_name_organization_id
       .t;
     repository_name :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_name_repository_name
       .t;
     workflow_path :
@@ -1286,7 +1286,7 @@ module Actions_policy_conditions_organization_id_and_repository_name : sig
       Actions_policy_conditions_organization_id_and_repository_name_organization_id
       .t ->
     repository_name:
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_name_repository_name
       .t ->
     ?workflow_path:Actions_policy_workflow_path_condition_workflow_path.t ->
@@ -1304,7 +1304,7 @@ module Actions_policy_conditions_organization_id_and_repository_property : sig
       Actions_policy_conditions_organization_id_and_repository_name_organization_id
       .t;
     repository_property :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_property_repository_property
       .t;
     workflow_path :
@@ -1319,7 +1319,7 @@ module Actions_policy_conditions_organization_id_and_repository_property : sig
       Actions_policy_conditions_organization_id_and_repository_name_organization_id
       .t ->
     repository_property:
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_property_repository_property
       .t ->
     ?workflow_path:Actions_policy_workflow_path_condition_workflow_path.t ->
@@ -1379,7 +1379,7 @@ module Actions_policy_conditions_organization_property_and_repository_name : sig
       Actions_policy_conditions_organization_property_and_repository_name_organization_property
       .t;
     repository_name :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_name_repository_name
       .t;
     workflow_path :
@@ -1394,7 +1394,7 @@ module Actions_policy_conditions_organization_property_and_repository_name : sig
       Actions_policy_conditions_organization_property_and_repository_name_organization_property
       .t ->
     repository_name:
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_name_repository_name
       .t ->
     ?workflow_path:Actions_policy_workflow_path_condition_workflow_path.t ->
@@ -1412,7 +1412,7 @@ module Actions_policy_conditions_organization_property_and_repository_property :
       Actions_policy_conditions_organization_property_and_repository_name_organization_property
       .t;
     repository_property :
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_property_repository_property
       .t;
     workflow_path :
@@ -1427,7 +1427,7 @@ module Actions_policy_conditions_organization_property_and_repository_property :
       Actions_policy_conditions_organization_property_and_repository_name_organization_property
       .t ->
     repository_property:
-      Schemas_15e226ac
+      Schemas_a74f0318
       .Actions_policy_org_conditions_with_repository_property_repository_property
       .t ->
     ?workflow_path:Actions_policy_workflow_path_condition_workflow_path.t ->
@@ -1532,7 +1532,7 @@ module Actions_policy : sig
     source_type : Actions_policy_source_type.t;
         (** The type of the source of the policy *)
     source : string;  (** The name of the source *)
-    enforcement : Schemas_15e226ac.Repository_rule_enforcement.t;
+    enforcement : Schemas_a74f0318.Repository_rule_enforcement.t;
         (** The enforcement level of the ruleset. [evaluate] allows admins to test rules before enforcing them. Admins can view insights on the Rule Insights page ([evaluate] is only available with GitHub Enterprise). *)
     conditions : Actions_policy_conditions.t option;
         (** When workflow path targeting is available, detailed responses represent an omitted stored workflow condition as [workflow_path] with [include] set to [["~ALL"]] and [exclude] set to [[]]. When workflow path targeting is unavailable, an omitted stored condition remains omitted. *)
@@ -1553,7 +1553,7 @@ module Actions_policy : sig
     target:string ->
     source_type:Actions_policy_source_type.t ->
     source:string ->
-    enforcement:Schemas_15e226ac.Repository_rule_enforcement.t ->
+    enforcement:Schemas_a74f0318.Repository_rule_enforcement.t ->
     ?conditions:Actions_policy_conditions.t ->
     ?rules:Actions_rule.t list ->
     ?node_id:string ->
@@ -1741,11 +1741,11 @@ Example: [v1.1f699f1069f60xxx]. *)
 Example: [2016-07-11T22:14:10Z]. *)
     permissions : Jsont.json option;
         (** Example: [{"issues":"read","deployments":"write"}]. *)
-    repositories : Schemas_fa5c9b71.Repository.t list option;
+    repositories : Schemas_9dfdcbde.Repository.t list option;
         (** The repositories this token has access to *)
     single_file : string option;  (** Example: [config.yaml]. *)
     repository_selection :
-      Schemas_41bcc4bb.Installation_repository_selection.t option;
+      Schemas_f9ab2ec6.Installation_repository_selection.t option;
         (** Describe whether all repositories have been selected or there's a selection involved *)
   }
 
@@ -1756,9 +1756,9 @@ Example: [2016-07-11T22:14:10Z]. *)
     token:string ->
     ?expires_at:Ptime.t ->
     ?permissions:Jsont.json ->
-    ?repositories:Schemas_fa5c9b71.Repository.t list ->
+    ?repositories:Schemas_9dfdcbde.Repository.t list ->
     ?single_file:string ->
-    ?repository_selection:Schemas_41bcc4bb.Installation_repository_selection.t ->
+    ?repository_selection:Schemas_f9ab2ec6.Installation_repository_selection.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2395,12 +2395,12 @@ Example: [5]. *)
 Example: [https://api.github.com/repos/github/hello-world/actions/runs/5]. *)
     html_url : string;
         (** Example: [https://github.com/github/hello-world/suites/4]. *)
-    pull_requests : Schemas_450e71c1.Pull_request_minimal.t list option;
+    pull_requests : Schemas_a1779a0a.Pull_request_minimal.t list option;
         (** Pull requests that are open with a [head_sha] or [head_branch] that matches the workflow run. The returned pull requests do not necessarily indicate pull requests that triggered the run. *)
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    actor : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    triggering_actor : Schemas_4aaed86b.Simple_user.t option;
+    actor : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
+    triggering_actor : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
     run_started_at : Ptime.t option;
         (** The start time of the latest run. Resets on re-run. *)
@@ -2436,10 +2436,10 @@ Example: [https://api.github.com/repos/github/hello-world/actions/runs/5/attempt
         (** The URL to the workflow.
 
 Example: [https://api.github.com/repos/github/hello-world/actions/workflows/main.yaml]. *)
-    head_commit : Schemas_9c5b6a99.Simple_commit.t option;  (** A commit. *)
-    repository : Schemas_4e0e3409.Minimal_repository.t;
+    head_commit : Schemas_0cc17e76.Simple_commit.t option;  (** A commit. *)
+    repository : Schemas_bcba3c72.Minimal_repository.t;
         (** Minimal Repository *)
-    head_repository : Schemas_4e0e3409.Minimal_repository.t;
+    head_repository : Schemas_bcba3c72.Minimal_repository.t;
         (** Minimal Repository *)
     head_repository_id : int64 option;  (** Example: [5]. *)
     display_title : string;
@@ -2469,11 +2469,11 @@ Example: [Simple Workflow]. *)
     workflow_id:int64 ->
     url:string ->
     html_url:string ->
-    ?pull_requests:Schemas_450e71c1.Pull_request_minimal.t list ->
+    ?pull_requests:Schemas_a1779a0a.Pull_request_minimal.t list ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
-    ?actor:Schemas_4aaed86b.Simple_user.t ->
-    ?triggering_actor:Schemas_4aaed86b.Simple_user.t ->
+    ?actor:Schemas_9dead1de.Simple_user.t ->
+    ?triggering_actor:Schemas_9dead1de.Simple_user.t ->
     ?run_started_at:Ptime.t ->
     jobs_url:string ->
     logs_url:string ->
@@ -2483,9 +2483,9 @@ Example: [Simple Workflow]. *)
     rerun_url:string ->
     ?previous_attempt_url:string ->
     workflow_url:string ->
-    ?head_commit:Schemas_9c5b6a99.Simple_commit.t ->
-    repository:Schemas_4e0e3409.Minimal_repository.t ->
-    head_repository:Schemas_4e0e3409.Minimal_repository.t ->
+    ?head_commit:Schemas_0cc17e76.Simple_commit.t ->
+    repository:Schemas_bcba3c72.Minimal_repository.t ->
+    head_repository:Schemas_bcba3c72.Minimal_repository.t ->
     ?head_repository_id:int64 ->
     display_title:string ->
     unit ->
@@ -2568,7 +2568,7 @@ module Environment_approvals : sig
         (** Whether deployment to the environment(s) was approved or rejected or pending (with comments)
 
 Example: [approved]. *)
-    user : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     comment : string;
         (** The comment submitted with the deployment review
 
@@ -2581,7 +2581,7 @@ Example: [Ship it!]. *)
   val make :
     environments:Environment_approvals_environments_item.t list ->
     state:Environment_approvals_state.t ->
-    user:Schemas_4aaed86b.Simple_user.t ->
+    user:Schemas_9dead1de.Simple_user.t ->
     comment:string ->
     unit ->
     t

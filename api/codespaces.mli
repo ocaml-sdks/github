@@ -4,17 +4,17 @@
 
 (** {1 Types} *)
 
-module Code_of_conduct = Schemas_c4ea92b8.Code_of_conduct
-module Code_of_conduct_simple = Schemas_345763e4.Code_of_conduct_simple
+module Code_of_conduct = Schemas_3461482c.Code_of_conduct
+module Code_of_conduct_simple = Schemas_e5b0c282.Code_of_conduct_simple
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module Codespace = Schemas_codespaces.Codespace
@@ -51,82 +51,82 @@ module Codespaces_user_public_key =
 module Empty_object = Schemas_a044a305.Empty_object
 
 module Fork_event_forkee_pull_request_creation_policy =
-  Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy
+  Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
 
-module Full_repository = Schemas_345763e4.Full_repository
+module Full_repository = Schemas_e5b0c282.Full_repository
 
 module Full_repository_merge_commit_message =
-  Schemas_345763e4.Full_repository_merge_commit_message
+  Schemas_e5b0c282.Full_repository_merge_commit_message
 
 module Full_repository_merge_commit_title =
-  Schemas_345763e4.Full_repository_merge_commit_title
+  Schemas_e5b0c282.Full_repository_merge_commit_title
 
 module Full_repository_permissions =
-  Schemas_b066a43a.Full_repository_permissions
+  Schemas_716ddcf9.Full_repository_permissions
 
 module Full_repository_squash_merge_commit_message =
-  Schemas_345763e4.Full_repository_squash_merge_commit_message
+  Schemas_e5b0c282.Full_repository_squash_merge_commit_message
 
 module Full_repository_squash_merge_commit_title =
-  Schemas_345763e4.Full_repository_squash_merge_commit_title
+  Schemas_e5b0c282.Full_repository_squash_merge_commit_title
 
-module License_simple = Schemas_62e6ad9a.License_simple
-module Minimal_repository = Schemas_4e0e3409.Minimal_repository
-module Minimal_repository_license = Schemas_4e0e3409.Minimal_repository_license
+module License_simple = Schemas_2ed823b1.License_simple
+module Minimal_repository = Schemas_bcba3c72.Minimal_repository
+module Minimal_repository_license = Schemas_bcba3c72.Minimal_repository_license
 
 module Minimal_repository_permissions =
-  Schemas_4e0e3409.Minimal_repository_permissions
+  Schemas_bcba3c72.Minimal_repository_permissions
 
 module Repo_codespaces_secret = Schemas_codespaces.Repo_codespaces_secret
-module Repository = Schemas_fa5c9b71.Repository
+module Repository = Schemas_9dfdcbde.Repository
 
 module Repository_code_search_index_status =
-  Schemas_fa5c9b71.Repository_code_search_index_status
+  Schemas_9dfdcbde.Repository_code_search_index_status
 
 module Repository_merge_commit_message =
-  Schemas_fa5c9b71.Repository_merge_commit_message
+  Schemas_9dfdcbde.Repository_merge_commit_message
 
 module Repository_merge_commit_title =
-  Schemas_fa5c9b71.Repository_merge_commit_title
+  Schemas_9dfdcbde.Repository_merge_commit_title
 
-module Repository_permissions = Schemas_7658fc2c.Repository_permissions
+module Repository_permissions = Schemas_a6ca531f.Repository_permissions
 
 module Repository_pull_request_creation_policy =
-  Schemas_fa5c9b71.Repository_pull_request_creation_policy
+  Schemas_9dfdcbde.Repository_pull_request_creation_policy
 
 module Repository_squash_merge_commit_message =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_message
+  Schemas_9dfdcbde.Repository_squash_merge_commit_message
 
 module Repository_squash_merge_commit_title =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_title
+  Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
-module Security_and_analysis = Schemas_5c1ea8c8.Security_and_analysis
+module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 
 module Security_and_analysis_advanced_security =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security
+  Schemas_4fdb5627.Security_and_analysis_advanced_security
 
 module Security_and_analysis_advanced_security_status =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security_status
+  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
 
 module Security_and_analysis_code_security =
-  Schemas_5c1ea8c8.Security_and_analysis_code_security
+  Schemas_4fdb5627.Security_and_analysis_code_security
 
 module Security_and_analysis_dependabot_security_updates =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
 
 module Security_and_analysis_dependabot_security_updates_status =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates_status
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates_status
 
 module Security_and_analysis_secret_scanning_delegated_bypass_options =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options
 
 module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_user = Schemas_9dead1de.Simple_user
 
 (** Response of {!val-list_in_organization}. *)
 module List_in_organization_response : sig

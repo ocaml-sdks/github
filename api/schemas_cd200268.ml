@@ -13,11 +13,11 @@ module Commit_comment = struct
     position : int option;
     line : int option;
     commit_id : string;
-    user : Schemas_4aaed86b.Simple_user.t option;
+    user : Schemas_9dead1de.Simple_user.t option;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    author_association : Schemas_99df5659.Author_association.t;
-    reactions : Schemas_097579a1.Reaction_rollup.t option;
+    author_association : Schemas_bb59995c.Author_association.t;
+    reactions : Schemas_ed0096a0.Reaction_rollup.t option;
   }
 
   let jsont =
@@ -72,7 +72,7 @@ module Commit_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line)
     |> Jsont.Object.mem "commit_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
@@ -83,10 +83,10 @@ module Commit_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "author_association"
-         Schemas_99df5659.Author_association.jsont ~enc:(fun (r : t) ->
+         Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
            r.author_association)
     |> Jsont.Object.mem "reactions"
-         (Jsont.option Schemas_097579a1.Reaction_rollup.jsont)
+         (Jsont.option Schemas_ed0096a0.Reaction_rollup.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reactions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -24,7 +24,7 @@ module Blob : sig
     encoding : string;
     url : string;
     sha : string;
-    size : int option;
+    size : int64 option;
     node_id : string;
     highlighted_content : string option;
   }
@@ -37,7 +37,7 @@ module Blob : sig
     encoding:string ->
     url:string ->
     sha:string ->
-    ?size:int ->
+    ?size:int64 ->
     node_id:string ->
     ?highlighted_content:string ->
     unit ->
@@ -209,7 +209,7 @@ module Git_tree_tree_item : sig
     mode : string;  (** Example: [040000]. *)
     type_ : string;  (** Example: [tree]. *)
     sha : string;  (** Example: [23f6827669e43831def8a7ad935069c8bd418261]. *)
-    size : int option;  (** Example: [12]. *)
+    size : int64 option;  (** Example: [12]. *)
     url : string option;
   }
 
@@ -221,7 +221,7 @@ module Git_tree_tree_item : sig
     mode:string ->
     type_:string ->
     sha:string ->
-    ?size:int ->
+    ?size:int64 ->
     ?url:string ->
     unit ->
     t

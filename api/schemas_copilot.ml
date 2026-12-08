@@ -484,7 +484,7 @@ end
 
 module Copilot_seat_details_assigning_team = struct
   type t =
-    | Team of Schemas_35c28a24.Team.t
+    | Team of Schemas_29f80392.Team.t
     | Enterprise_team of Enterprise_team.t
     | Other of Jsont.json
 
@@ -529,7 +529,7 @@ module Copilot_seat_details_assigning_team = struct
                    "parent";
                    "type";
                  ] ))
-            Schemas_35c28a24.Team.jsont
+            Schemas_29f80392.Team.jsont
             (fun x -> Team x);
           Openapi_runtime.Untagged.case
             (Openapi_runtime.Untagged.Object
@@ -565,7 +565,7 @@ module Copilot_seat_details_assigning_team = struct
         ]
     in
     let enc = function
-      | Team x -> Openapi_runtime.Untagged.encode Schemas_35c28a24.Team.jsont x
+      | Team x -> Openapi_runtime.Untagged.encode Schemas_29f80392.Team.jsont x
       | Enterprise_team x ->
           Openapi_runtime.Untagged.encode Enterprise_team.jsont x
       | Other j -> j
@@ -597,7 +597,7 @@ end
 
 module Copilot_seat_details = struct
   type t = {
-    assignee : Schemas_4aaed86b.Simple_user.t option;
+    assignee : Schemas_9dead1de.Simple_user.t option;
     organization : Schemas_958624df.Organization_simple.t option;
     assigning_team : Copilot_seat_details_assigning_team.t option;
     pending_cancellation_date : Ptime.date option;
@@ -636,7 +636,7 @@ module Copilot_seat_details = struct
           plan_type;
         })
     |> Jsont.Object.mem "assignee"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignee)
     |> Jsont.Object.mem "organization"

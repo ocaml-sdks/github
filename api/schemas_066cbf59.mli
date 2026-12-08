@@ -2,20 +2,6 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
-(** Type of the [insecure_ssl] member of {!Github_api.Webhook_config.t}.
-
-@canonical Github_api.Webhook_config_insecure_ssl *)
-module Webhook_config_insecure_ssl : sig
-  type t =
-    | String of string
-        (** Determines whether the SSL certificate of the host for [url] will be verified when delivering payloads. Supported values include [0] (verification is performed) and [1] (verification is not performed). The default is [0]. {b We strongly recommend not setting this to [1] as you are subject to man-in-the-middle and other attacks.} *)
-    | Number of float
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Configuration object of the webhook
 
 @canonical Github_api.Webhook_config *)
@@ -33,7 +19,7 @@ Example: ["json"]. *)
         (** If provided, the [secret] will be used as the [key] to generate the HMAC hex digest value for {{:https://docs.github.com/webhooks/event-payloads/#delivery-headers} delivery signature headers}.
 
 Example: ["********"]. *)
-    insecure_ssl : Webhook_config_insecure_ssl.t option;
+    insecure_ssl : Schemas_8df18b6e.Webhook_config_insecure_ssl.t option;
   }
 
   val jsont : t Jsont.t
@@ -43,7 +29,7 @@ Example: ["********"]. *)
     ?url:string ->
     ?content_type:string ->
     ?secret:string ->
-    ?insecure_ssl:Webhook_config_insecure_ssl.t ->
+    ?insecure_ssl:Schemas_8df18b6e.Webhook_config_insecure_ssl.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

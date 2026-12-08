@@ -22,7 +22,7 @@ module Blob = struct
     encoding : string;
     url : string;
     sha : string;
-    size : int option;
+    size : int64 option;
     node_id : string;
     highlighted_content : string option;
   }
@@ -39,7 +39,7 @@ module Blob = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
@@ -255,7 +255,7 @@ module Git_tree_tree_item = struct
     mode : string;
     type_ : string;
     sha : string;
-    size : int option;
+    size : int64 option;
     url : string option;
   }
 
@@ -271,7 +271,7 @@ module Git_tree_tree_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)

@@ -8,7 +8,7 @@
 module Migration : sig
   type t = {
     id : int64;  (** Example: [79]. *)
-    owner : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    owner : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     guid : string;  (** Example: [0b989ba4-242f-11e5-81e1-c7b6966d2516]. *)
     state : string;  (** Example: [pending]. *)
     lock_repositories : bool;  (** Example: [true]. *)
@@ -26,7 +26,7 @@ module Migration : sig
     archive_url : string option;
     exclude : string list option;
         (** Exclude related items from being returned in the response in order to improve performance of the request. The array can include any of: ["repositories"]. *)
-    repositories : Schemas_ffecd695.Simple_repository.t list;
+    repositories : Schemas_7841dec4.Simple_repository.t list;
         (** The repositories included in the migration. Only returned for export migrations. *)
   }
 
@@ -35,7 +35,7 @@ module Migration : sig
 
   val make :
     id:int64 ->
-    ?owner:Schemas_4aaed86b.Simple_user.t ->
+    ?owner:Schemas_9dead1de.Simple_user.t ->
     guid:string ->
     state:string ->
     lock_repositories:bool ->
@@ -51,7 +51,7 @@ module Migration : sig
     node_id:string ->
     ?archive_url:string ->
     ?exclude:string list ->
-    repositories:Schemas_ffecd695.Simple_repository.t list ->
+    repositories:Schemas_7841dec4.Simple_repository.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -204,12 +204,12 @@ end
 
 @canonical Github_api.Porter_large_file *)
 module Porter_large_file : sig
-  type t = { ref_name : string; path : string; oid : string; size : int }
+  type t = { ref_name : string; path : string; oid : string; size : int64 }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ref_name:string -> path:string -> oid:string -> size:int -> unit -> t
+    ref_name:string -> path:string -> oid:string -> size:int64 -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

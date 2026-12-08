@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Code_of_conduct = Schemas_c4ea92b8.Code_of_conduct
+module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
 let get_all_codes_of_conduct () =
   Openapi_runtime.make ~meth:`GET

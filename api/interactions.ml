@@ -12,7 +12,7 @@ module Interaction_limit_pull_request_bypass_list =
 module Interaction_limit_response =
   Schemas_interactions.Interaction_limit_response
 
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_user = Schemas_9dead1de.Simple_user
 
 module Get_restrictions_for_org_response_2 = struct
   type t = Jsont.json

@@ -11,8 +11,8 @@ module Import_status = Schemas_migrations.Import_status
 module Migration = Schemas_migrations.Migration
 module Porter_author = Schemas_migrations.Porter_author
 module Porter_large_file = Schemas_migrations.Porter_large_file
-module Simple_repository = Schemas_ffecd695.Simple_repository
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_repository = Schemas_7841dec4.Simple_repository
+module Simple_user = Schemas_9dead1de.Simple_user
 
 module Start_for_org_body = struct
   type t = {

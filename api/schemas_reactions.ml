@@ -45,7 +45,7 @@ module Reaction = struct
   type t = {
     id : int64;
     node_id : string;
-    user : Schemas_4aaed86b.Simple_user.t option;
+    user : Schemas_9dead1de.Simple_user.t option;
     content : Reaction_content.t;
     created_at : Ptime.t option;
   }
@@ -57,7 +57,7 @@ module Reaction = struct
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "content" Reaction_content.jsont ~enc:(fun (r : t) ->
         r.content)

@@ -1,5 +1,7 @@
-(* github-gen SPEC OUTDIR: the library github_api, GitHub's REST API, from
-   its OpenAPI description (gen/spec/api.github.com.json). *)
+(* github-gen SPEC OUTDIR WEBHOOKS_DIR: the library github_api, GitHub's
+   REST API, from its OpenAPI description (gen/spec/api.github.com.json),
+   with the payloads of its webhooks, and the module Event of the library
+   github_webhooks, which tells the webhooks' events apart. *)
 
 open Openapi_gen
 
@@ -9,17 +11,27 @@ let version = "2026-03-10"
 
 (* The integers that may be beyond 2^30, which an int does not hold with
    wasm_of_ocaml (31 bits) or js_of_ocaml (32): ids (already beyond 2^30),
-   Unix times, sizes in bytes and durations in milliseconds, and the
+   Unix times (the [created_at] of a push event's repository), sizes in
+   bytes or KB, durations in milliseconds, amounts in cents, and the
    integer values of custom fields. The others are ints: counts, numbers of
-   issues and pull requests, lines, pages, sizes in KB, as go-github's. *)
+   issues and pull requests, lines, pages. graphql-gen's github profile has
+   the same rule for GraphQL's fields. *)
 let int64_name n =
+  let contains sub =
+    let k = String.length sub and m = String.length n in
+    let rec go i = i + k <= m && (String.sub n i k = sub || go (i + 1)) in
+    go 0
+  in
   n = "id"
   || String.ends_with ~suffix:"_id" n
-  || String.ends_with ~suffix:"_ids" n
-  || List.mem n [ "since"; "in_reply_to"; "resolved_by"; "runners"; "pushed_at"; "reset"; "week"; "w"; "value"; "maximum"; "minimum" ]
+  || contains "_ids"
+  || List.mem n
+       [ "since"; "in_reply_to"; "resolved_by"; "runners"; "reset"; "week"; "w"; "value"; "maximum"; "minimum"; "size"; "disk_usage" ]
+  || String.ends_with ~suffix:"_at" n
   || String.ends_with ~suffix:"_ms" n
   || String.ends_with ~suffix:"bytes" n
   || String.ends_with ~suffix:"_size" n
+  || String.ends_with ~suffix:"_in_cents" n
 
 let profile =
   {
@@ -50,9 +62,14 @@ let rec mkdir_p d =
 
 let () =
   match Sys.argv with
-  | [| _; spec; outdir |] ->
+  | [| _; spec; outdir; webhooks_dir |] ->
       let spec = Library.prepare (Yojson.Safe.from_file spec) in
-      let r = Library.generate ~public_name:"github-api" ~profile ~spec ~library:"github_api" () in
+      let webhooks = Webhooks.of_spec spec in
+      let r =
+        Library.generate ~public_name:"github-api"
+          ~extra:[ ("webhooks", List.map (fun (w : Webhooks.t) -> w.schema) webhooks) ]
+          ~profile ~spec ~library:"github_api" ()
+      in
       mkdir_p outdir;
       List.iter
         (fun (f, s) -> Out_channel.with_open_bin (Filename.concat outdir f) (fun oc -> output_string oc s))
@@ -63,7 +80,13 @@ let () =
         r.skipped;
       Printf.printf "%d groups, %d operations (%d skipped), %d schemas in %d units\n" r.groups r.operations
         (List.length r.skipped) r.schemas r.units;
+      let mli, ml = Webhooks.generate ~module_of:r.schema_module webhooks in
+      mkdir_p webhooks_dir;
+      Out_channel.with_open_bin (Filename.concat webhooks_dir "event.mli") (fun oc -> output_string oc mli);
+      Out_channel.with_open_bin (Filename.concat webhooks_dir "event.ml") (fun oc -> output_string oc ml);
+      Printf.printf "%d webhooks, %d events\n" (List.length webhooks)
+        (List.length (List.sort_uniq compare (List.map (fun (w : Webhooks.t) -> w.event) webhooks)));
       if r.skipped <> [] then exit 1
   | _ ->
-      prerr_endline "usage: github-gen SPEC OUTDIR";
+      prerr_endline "usage: github-gen SPEC OUTDIR WEBHOOKS_DIR";
       exit 2

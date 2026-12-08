@@ -39,8 +39,8 @@ module Campaign_summary = struct
     updated_at : Ptime.t option;
     name : string option;
     description : string;
-    managers : Schemas_4aaed86b.Simple_user.t list;
-    team_managers : Schemas_35c28a24.Team.t list option;
+    managers : Schemas_9dead1de.Simple_user.t list;
+    team_managers : Schemas_29f80392.Team.t list option;
     published_at : Ptime.t option;
     ends_at : Ptime.t option;
     closed_at : Ptime.t option;
@@ -98,11 +98,11 @@ module Campaign_summary = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "managers"
          (Openapi_runtime.lenient []
-            (Jsont.list Schemas_4aaed86b.Simple_user.jsont))
+            (Jsont.list Schemas_9dead1de.Simple_user.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.managers)
     |> Jsont.Object.mem "team_managers"
-         (Jsont.option (Jsont.list Schemas_35c28a24.Team.jsont))
+         (Jsont.option (Jsont.list Schemas_29f80392.Team.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.team_managers)
     |> Jsont.Object.mem "published_at"

@@ -7,7 +7,7 @@
 module Content_file_links = Schemas_84ed8e39.Content_file_links
 module License = Schemas_licenses.License
 module License_content = Schemas_licenses.License_content
-module License_simple = Schemas_62e6ad9a.License_simple
+module License_simple = Schemas_2ed823b1.License_simple
 
 (** {1 Operations}
 

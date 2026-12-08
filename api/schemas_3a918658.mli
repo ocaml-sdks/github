@@ -170,25 +170,6 @@ module Pull_request_review_comment_links : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The side of the first line of the range for a multi-line comment.
-
-@canonical Github_api.Pull_request_review_comment_start_side *)
-module Pull_request_review_comment_start_side : sig
-  type t =
-    | LEFT
-    | RIGHT
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** The side of the diff to which the comment applies. The side of the last line of the range for a multi-line comment
 
 @canonical Github_api.Pull_request_review_comment_side *)
@@ -196,25 +177,6 @@ module Pull_request_review_comment_side : sig
   type t =
     | LEFT
     | RIGHT
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The level at which the comment is targeted, can be a diff line or a file.
-
-@canonical Github_api.Pull_request_review_comment_subject_type *)
-module Pull_request_review_comment_subject_type : sig
-  type t =
-    | Line
-    | File
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -290,7 +252,7 @@ Example: [9c48853fa3dc5c1c3d6f1f1cd1f2743e72652840]. *)
         (** The comment ID to reply to.
 
 Example: [8]. *)
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     body : string;
         (** The text of the comment.
 
@@ -305,7 +267,7 @@ Example: [https://github.com/octocat/Hello-World/pull/1#discussion-diff-1]. *)
         (** URL for the pull request that the review comment belongs to.
 
 Example: [https://api.github.com/repos/octocat/Hello-World/pulls/1]. *)
-    author_association : Schemas_99df5659.Author_association.t;
+    author_association : Schemas_bb59995c.Author_association.t;
         (** How the author is associated with the repository.
 
 Example: [OWNER]. *)
@@ -318,7 +280,8 @@ Example: [2]. *)
         (** The first line of the range for a multi-line comment.
 
 Example: [2]. *)
-    start_side : Pull_request_review_comment_start_side.t option;
+    start_side :
+      Schemas_6b33a3dd.Pull_request_review_comment_start_side.t option;
         (** The side of the first line of the range for a multi-line comment. *)
     line : int option;
         (** The line of the blob to which the comment applies. The last line of the range for a multi-line comment
@@ -330,9 +293,10 @@ Example: [2]. *)
 Example: [2]. *)
     side : Pull_request_review_comment_side.t option;
         (** The side of the diff to which the comment applies. The side of the last line of the range for a multi-line comment *)
-    subject_type : Pull_request_review_comment_subject_type.t option;
+    subject_type :
+      Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t option;
         (** The level at which the comment is targeted, can be a diff line or a file. *)
-    reactions : Schemas_097579a1.Reaction_rollup.t option;
+    reactions : Schemas_ed0096a0.Reaction_rollup.t option;
     body_html : string option;  (** Example: ["<p>comment body</p>"]. *)
     body_text : string option;  (** Example: ["comment body"]. *)
   }
@@ -357,22 +321,22 @@ Example: [2]. *)
     commit_id:string ->
     original_commit_id:string ->
     ?in_reply_to_id:int64 ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     body:string ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     html_url:string ->
     pull_request_url:string ->
-    author_association:Schemas_99df5659.Author_association.t ->
+    author_association:Schemas_bb59995c.Author_association.t ->
     links:Pull_request_review_comment_links.t ->
     ?start_line:int ->
     ?original_start_line:int ->
-    ?start_side:Pull_request_review_comment_start_side.t ->
+    ?start_side:Schemas_6b33a3dd.Pull_request_review_comment_start_side.t ->
     ?line:int ->
     ?original_line:int ->
     ?side:Pull_request_review_comment_side.t ->
-    ?subject_type:Pull_request_review_comment_subject_type.t ->
-    ?reactions:Schemas_097579a1.Reaction_rollup.t ->
+    ?subject_type:Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t ->
+    ?reactions:Schemas_ed0096a0.Reaction_rollup.t ->
     ?body_html:string ->
     ?body_text:string ->
     unit ->

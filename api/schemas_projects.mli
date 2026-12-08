@@ -2,165 +2,6 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
-(** The current state of the project.
-
-@canonical Github_api.Projects_v2_state *)
-module Projects_v2_state : sig
-  type t =
-    | Open
-    | Closed
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The current status.
-
-@canonical Github_api.Projects_v2_status_update_status *)
-module Projects_v2_status_update_status : sig
-  type t =
-    | INACTIVE
-    | ON_TRACK
-    | AT_RISK
-    | OFF_TRACK
-    | COMPLETE
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** An status update belonging to a project
-
-@canonical Github_api.Projects_v2_status_update *)
-module Projects_v2_status_update : sig
-  type t = {
-    id : float;  (** The unique identifier of the status update. *)
-    node_id : string;  (** The node ID of the status update. *)
-    project_node_id : string option;
-        (** The node ID of the project that this status update belongs to. *)
-    creator : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    created_at : Ptime.t option;
-        (** The time when the status update was created.
-
-Example: [2022-04-28T12:00:00Z]. *)
-    updated_at : Ptime.t option;
-        (** The time when the status update was last updated.
-
-Example: [2022-04-28T12:00:00Z]. *)
-    status : Projects_v2_status_update_status.t option;
-        (** The current status. *)
-    start_date : Ptime.date option;
-        (** The start date of the period covered by the update.
-
-Example: [2022-04-28]. *)
-    target_date : Ptime.date option;
-        (** The target date associated with the update.
-
-Example: [2022-04-28]. *)
-    body : string option;
-        (** Body of the status update
-
-Example: [The project is off to a great start!]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    id:float ->
-    node_id:string ->
-    ?project_node_id:string ->
-    ?creator:Schemas_4aaed86b.Simple_user.t ->
-    ?created_at:Ptime.t ->
-    ?updated_at:Ptime.t ->
-    ?status:Projects_v2_status_update_status.t ->
-    ?start_date:Ptime.date ->
-    ?target_date:Ptime.date ->
-    ?body:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A projects v2 project
-
-@canonical Github_api.Projects_v2 *)
-module Projects_v2 : sig
-  type t = {
-    id : float;  (** The unique identifier of the project. *)
-    node_id : string;  (** The node ID of the project. *)
-    owner : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    creator : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    title : string;  (** The project title. *)
-    description : string option;  (** A short description of the project. *)
-    public : bool;
-        (** Whether the project is visible to anyone with access to the owner. *)
-    closed_at : Ptime.t option;
-        (** The time when the project was closed.
-
-Example: [2022-04-28T12:00:00Z]. *)
-    created_at : Ptime.t option;
-        (** The time when the project was created.
-
-Example: [2022-04-28T12:00:00Z]. *)
-    updated_at : Ptime.t option;
-        (** The time when the project was last updated.
-
-Example: [2022-04-28T12:00:00Z]. *)
-    number : int;  (** The project number. *)
-    short_description : string option;  (** A concise summary of the project. *)
-    deleted_at : Ptime.t option;
-        (** The time when the project was deleted.
-
-Example: [2022-04-28T12:00:00Z]. *)
-    deleted_by : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    state : Projects_v2_state.t option;
-        (** The current state of the project. *)
-    latest_status_update : Projects_v2_status_update.t option;
-        (** An status update belonging to a project *)
-    is_template : bool option;  (** Whether this project is a template *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    id:float ->
-    node_id:string ->
-    owner:Schemas_4aaed86b.Simple_user.t ->
-    creator:Schemas_4aaed86b.Simple_user.t ->
-    title:string ->
-    ?description:string ->
-    public:bool ->
-    ?closed_at:Ptime.t ->
-    ?created_at:Ptime.t ->
-    ?updated_at:Ptime.t ->
-    number:int ->
-    ?short_description:string ->
-    ?deleted_at:Ptime.t ->
-    ?deleted_by:Schemas_4aaed86b.Simple_user.t ->
-    ?state:Projects_v2_state.t ->
-    ?latest_status_update:Projects_v2_status_update.t ->
-    ?is_template:bool ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** A draft issue in a project
 
 @canonical Github_api.Projects_v2_draft_issue *)
@@ -170,7 +11,7 @@ module Projects_v2_draft_issue : sig
     node_id : string;  (** The node ID of the draft issue *)
     title : string;  (** The title of the draft issue *)
     body : string option;  (** The body content of the draft issue *)
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     created_at : Ptime.t option;  (** The time the draft issue was created *)
     updated_at : Ptime.t option;
         (** The time the draft issue was last updated *)
@@ -184,7 +25,7 @@ module Projects_v2_draft_issue : sig
     node_id:string ->
     title:string ->
     ?body:string ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     unit ->
@@ -197,33 +38,13 @@ end
 @canonical Github_api.Projects_v2_item_simple_content *)
 module Projects_v2_item_simple_content : sig
   type t =
-    | Issue of Schemas_2aaa9c09.Issue.t
+    | Issue of Schemas_92fa0394.Issue.t
         (** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. *)
     | Pull_request_simple of Schemas_bc93caff.Pull_request_simple.t
         (** Pull Request Simple *)
     | Projects_v2_draft_issue of Projects_v2_draft_issue.t
         (** A draft issue in a project *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The type of content tracked in a project item
-
-@canonical Github_api.Projects_v2_item_content_type *)
-module Projects_v2_item_content_type : sig
-  type t =
-    | Issue
-    | Pull_request
-    | Draft_issue
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -238,9 +59,9 @@ module Projects_v2_item_simple : sig
     node_id : string option;  (** The node ID of the project item. *)
     content : Projects_v2_item_simple_content.t option;
         (** The content represented by the item. *)
-    content_type : Projects_v2_item_content_type.t;
+    content_type : Schemas_e77cc525.Projects_v2_item_content_type.t;
         (** The type of content tracked in a project item *)
-    creator : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    creator : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     created_at : Ptime.t option;
         (** The time when the item was created.
 
@@ -265,8 +86,8 @@ Example: [2022-04-28T12:00:00Z]. *)
     id:float ->
     ?node_id:string ->
     ?content:Projects_v2_item_simple_content.t ->
-    content_type:Projects_v2_item_content_type.t ->
-    ?creator:Schemas_4aaed86b.Simple_user.t ->
+    content_type:Schemas_e77cc525.Projects_v2_item_content_type.t ->
+    ?creator:Schemas_9dead1de.Simple_user.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?archived_at:Ptime.t ->
@@ -571,11 +392,11 @@ module Projects_v2_item_with_content : sig
         (** The API URL of the project that contains this item.
 
 Example: [https://api.github.com/users/monalisa/2/projectsV2/3]. *)
-    content_type : Projects_v2_item_content_type.t;
+    content_type : Schemas_e77cc525.Projects_v2_item_content_type.t;
         (** The type of content tracked in a project item *)
     content : Jsont.json option;
         (** The content of the item, which varies by content type. *)
-    creator : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    creator : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     created_at : Ptime.t option;
         (** The time when the item was created.
 
@@ -603,9 +424,9 @@ Example: [https://api.github.com/users/monalisa/2/projectsV2/items/3]. *)
     id:float ->
     ?node_id:string ->
     ?project_url:string ->
-    content_type:Projects_v2_item_content_type.t ->
+    content_type:Schemas_e77cc525.Projects_v2_item_content_type.t ->
     ?content:Jsont.json ->
-    ?creator:Schemas_4aaed86b.Simple_user.t ->
+    ?creator:Schemas_9dead1de.Simple_user.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?archived_at:Ptime.t ->
@@ -636,19 +457,6 @@ module Projects_v2_view_layout : sig
   (** JSON codec. *)
 end
 
-(** Type of the [sort_by] member of {!Github_api.Projects_v2_view.t}.
-
-@canonical Github_api.Projects_v2_view_sort_by_item_item *)
-module Projects_v2_view_sort_by_item_item : sig
-  type t =
-    | Int of int64
-    | String of string
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** A view inside a projects v2 project
 
 @canonical Github_api.Projects_v2_view *)
@@ -667,7 +475,7 @@ Example: [https://api.github.com/orgs/octocat/projectsV2/1]. *)
         (** The web URL of the view.
 
 Example: [https://github.com/orgs/octocat/projects/1/views/1]. *)
-    creator : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    creator : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     created_at : Ptime.t option;
         (** The time when the view was created.
 
@@ -682,7 +490,7 @@ Example: [2022-04-28T12:00:00Z]. *)
 Example: [is:issue is:open]. *)
     visible_fields : int64 list;
         (** The list of field IDs that are visible in the view. *)
-    sort_by : Projects_v2_view_sort_by_item_item.t list list;
+    sort_by : Schemas_e77cc525.Projects_v2_view_sort_by_item_item.t list list;
         (** The sorting configuration for the view. Each element is a tuple of \[field_id, direction\] where direction is "asc" or "desc". *)
     group_by : int64 list;
         (** The list of field IDs used for horizontal grouping. *)
@@ -701,12 +509,12 @@ Example: [is:issue is:open]. *)
     node_id:string ->
     project_url:string ->
     html_url:string ->
-    creator:Schemas_4aaed86b.Simple_user.t ->
+    creator:Schemas_9dead1de.Simple_user.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?filter:string ->
     visible_fields:int64 list ->
-    sort_by:Projects_v2_view_sort_by_item_item.t list list ->
+    sort_by:Schemas_e77cc525.Projects_v2_view_sort_by_item_item.t list list ->
     group_by:int64 list ->
     vertical_group_by:int64 list ->
     unit ->

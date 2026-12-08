@@ -34,7 +34,7 @@ module Reaction : sig
   type t = {
     id : int64;  (** Example: [1]. *)
     node_id : string;  (** Example: [MDg6UmVhY3Rpb24x]. *)
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     content : Reaction_content.t;  (** The reaction to use
 
 Example: [heart]. *)
@@ -47,7 +47,7 @@ Example: [heart]. *)
   val make :
     id:int64 ->
     node_id:string ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     content:Reaction_content.t ->
     ?created_at:Ptime.t ->
     unit ->

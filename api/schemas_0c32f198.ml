@@ -42,7 +42,7 @@ module Organization_invitation = struct
     created_at : string;
     failed_at : string option;
     failed_reason : string option;
-    inviter : Schemas_4aaed86b.Simple_user.t;
+    inviter : Schemas_9dead1de.Simple_user.t;
     team_count : int;
     node_id : string;
     invitation_teams_url : string;
@@ -95,7 +95,7 @@ module Organization_invitation = struct
     |> Jsont.Object.mem "failed_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.failed_reason)
-    |> Jsont.Object.mem "inviter" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "inviter" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.inviter)
     |> Jsont.Object.mem "team_count" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.team_count)

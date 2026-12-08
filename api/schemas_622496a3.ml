@@ -30,12 +30,12 @@ module Release_asset = struct
     label : string option;
     state : Release_asset_state.t;
     content_type : string;
-    size : int;
+    size : int64;
     digest : string option;
     download_count : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    uploader : Schemas_4aaed86b.Simple_user.t option;
+    uploader : Schemas_9dead1de.Simple_user.t option;
   }
 
   let jsont =
@@ -89,8 +89,9 @@ module Release_asset = struct
         r.state)
     |> Jsont.Object.mem "content_type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "size"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "digest" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.digest)
     |> Jsont.Object.mem "download_count" (Openapi_runtime.lenient 0 Jsont.int)
@@ -104,7 +105,7 @@ module Release_asset = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "uploader"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.uploader)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

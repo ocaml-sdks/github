@@ -1,0 +1,28 @@
+Signatures:
+  sha256=757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17
+  GitHub's: true
+  in upper case: true
+  one digit off: false
+  truncated: false
+  without sha256=: false
+  empty: false
+The description's examples:
+  check-run-completed: check_run, completed
+  check-run-completed, as a form: check_run, completed
+  check-run-created: check_run, created
+  check-run-created, as a form: check_run, created
+  check-run-requested-action: check_run, requested_action
+  check-run-requested-action, as a form: check_run, requested_action
+  check-run-rerequested: check_run, rerequested
+  check-run-rerequested, as a form: check_run, rerequested
+  ping: ping, no action
+  ping, as a form: ping, no action
+  secret-scanning-alert-location-created: secret_scanning_alert_location, created
+  secret-scanning-alert-location-created, as a form (YAML, in the description): Error
+Others:
+  an unknown event: something_new, no action (Other)
+  an unknown action: check_run, teleported (Other)
+  a known action, a payload that does not decode: Error
+  not JSON: Error
+  a form without payload: Error
+  a form's payload: {"zen":"a b"}

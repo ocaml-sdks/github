@@ -51,9 +51,9 @@ module Campaign_summary : sig
         (** The date and time the campaign was last updated, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. *)
     name : string option;  (** The campaign name *)
     description : string;  (** The campaign description *)
-    managers : Schemas_4aaed86b.Simple_user.t list;
+    managers : Schemas_9dead1de.Simple_user.t list;
         (** The campaign managers *)
-    team_managers : Schemas_35c28a24.Team.t list option;
+    team_managers : Schemas_29f80392.Team.t list option;
         (** The campaign team managers *)
     published_at : Ptime.t option;
         (** The date and time the campaign was published, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. *)
@@ -76,8 +76,8 @@ module Campaign_summary : sig
     ?updated_at:Ptime.t ->
     ?name:string ->
     description:string ->
-    managers:Schemas_4aaed86b.Simple_user.t list ->
-    ?team_managers:Schemas_35c28a24.Team.t list ->
+    managers:Schemas_9dead1de.Simple_user.t list ->
+    ?team_managers:Schemas_29f80392.Team.t list ->
     ?published_at:Ptime.t ->
     ?ends_at:Ptime.t ->
     ?closed_at:Ptime.t ->

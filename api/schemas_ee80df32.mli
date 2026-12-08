@@ -2,19 +2,6 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
-(** Type of the [commit] member of {!Github_api.Short_branch.t}.
-
-@canonical Github_api.Short_branch_commit *)
-module Short_branch_commit : sig
-  type t = { sha : string; url : string }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : sha:string -> url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Type of the [parents] member of {!Github_api.File_commit_commit.t}.
 
 @canonical Github_api.File_commit_commit_parents_item *)

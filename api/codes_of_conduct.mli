@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-module Code_of_conduct = Schemas_c4ea92b8.Code_of_conduct
+module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
 (** {1 Operations}
 

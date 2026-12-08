@@ -20,6 +20,9 @@ let main () =
    GraphQL queries and errors.}
 {- {!Github_api}: the groups of operations, such as {!Github_api.Repos}
    and {!Github_api.Issues}, and every schema's type, such as
-   {!Github_api.Full_repository}.}}
+   {!Github_api.Full_repository}. The payloads of webhooks are there
+   too, such as {!Github_api.Webhook_issues_opened}:
+   {{:https://ocaml-sdks.github.io/github/github-webhooks/index.html}github-webhooks}
+   checks and decodes them.}}
 
 {!modules: Github_api}

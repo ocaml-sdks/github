@@ -53,7 +53,7 @@ module License_content : sig
     name : string;
     path : string;
     sha : string;
-    size : int;
+    size : int64;
     url : string;
     html_url : string option;
     git_url : string option;
@@ -62,7 +62,7 @@ module License_content : sig
     content : string;
     encoding : string;
     links : Schemas_84ed8e39.Content_file_links.t;
-    license : Schemas_62e6ad9a.License_simple.t option;  (** License Simple *)
+    license : Schemas_2ed823b1.License_simple.t option;  (** License Simple *)
   }
 
   val jsont : t Jsont.t
@@ -72,7 +72,7 @@ module License_content : sig
     name:string ->
     path:string ->
     sha:string ->
-    size:int ->
+    size:int64 ->
     url:string ->
     ?html_url:string ->
     ?git_url:string ->
@@ -81,7 +81,7 @@ module License_content : sig
     content:string ->
     encoding:string ->
     links:Schemas_84ed8e39.Content_file_links.t ->
-    ?license:Schemas_62e6ad9a.License_simple.t ->
+    ?license:Schemas_2ed823b1.License_simple.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

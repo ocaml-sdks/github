@@ -14,7 +14,7 @@ module Pull_request_simple_labels_item : sig
     description : string;
     color : string;
     default : bool;
-    archived_by : Schemas_4aaed86b.Simple_user.t option;
+    archived_by : Schemas_9dead1de.Simple_user.t option;
         (** The user who archived the label, or [null] if it has not been archived. *)
   }
 
@@ -29,7 +29,7 @@ module Pull_request_simple_labels_item : sig
     description:string ->
     color:string ->
     default:bool ->
-    ?archived_by:Schemas_4aaed86b.Simple_user.t ->
+    ?archived_by:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -42,9 +42,9 @@ module Pull_request_simple_head : sig
   type t = {
     label : string;
     ref : string;
-    repo : Schemas_fa5c9b71.Repository.t;  (** A repository on GitHub. *)
+    repo : Schemas_9dfdcbde.Repository.t;  (** A repository on GitHub. *)
     sha : string;
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
   }
 
   val jsont : t Jsont.t
@@ -53,144 +53,9 @@ module Pull_request_simple_head : sig
   val make :
     label:string ->
     ref:string ->
-    repo:Schemas_fa5c9b71.Repository.t ->
+    repo:Schemas_9dfdcbde.Repository.t ->
     sha:string ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Hypermedia Link
-
-@canonical Github_api.Link *)
-module Link : sig
-  type t = { href : string }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : href:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [_links] member of {!Github_api.Pull_request_simple.t}.
-
-@canonical Github_api.Pull_request_simple_links *)
-module Pull_request_simple_links : sig
-  type t = {
-    comments : Link.t;  (** Hypermedia Link *)
-    commits : Link.t;  (** Hypermedia Link *)
-    statuses : Link.t;  (** Hypermedia Link *)
-    html : Link.t;  (** Hypermedia Link *)
-    issue : Link.t;  (** Hypermedia Link *)
-    review_comments : Link.t;  (** Hypermedia Link *)
-    review_comment : Link.t;  (** Hypermedia Link *)
-    self : Link.t;  (** Hypermedia Link *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    comments:Link.t ->
-    commits:Link.t ->
-    statuses:Link.t ->
-    html:Link.t ->
-    issue:Link.t ->
-    review_comments:Link.t ->
-    review_comment:Link.t ->
-    self:Link.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The merge method to use.
-
-@canonical Github_api.Auto_merge_merge_method *)
-module Auto_merge_merge_method : sig
-  type t =
-    | Merge
-    | Squash
-    | Rebase
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The status of auto merging a pull request.
-
-@canonical Github_api.Auto_merge *)
-module Auto_merge : sig
-  type t = {
-    enabled_by : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    merge_method : Auto_merge_merge_method.t;  (** The merge method to use. *)
-    commit_title : string;  (** Title for the merge commit message. *)
-    commit_message : string;  (** Commit message for the merge commit. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    enabled_by:Schemas_4aaed86b.Simple_user.t ->
-    merge_method:Auto_merge_merge_method.t ->
-    commit_title:string ->
-    commit_message:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [base] member of {!Github_api.Pull_request_stack.t}.
-
-@canonical Github_api.Pull_request_stack_base *)
-module Pull_request_stack_base : sig
-  type t = {
-    ref : string;
-        (** The base ref of the stack this pull request belongs to. *)
-    sha : string;  (** The base SHA of the stack this pull request belongs to. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ref:string -> sha:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The stack information associated with a pull request.
-
-@canonical Github_api.Pull_request_stack *)
-module Pull_request_stack : sig
-  type t = {
-    base : Pull_request_stack_base.t;
-    size : int option;  (** The total number of pull requests in the stack. *)
-    position : int option;
-        (** The one-based position of this pull request within the stack, where 1 is the bottom of the stack. *)
-    id : int64 option;
-        (** The ID of the stack that this pull request belongs to. *)
-    number : int option;
-        (** The number of the stack that this pull request belongs to. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    base:Pull_request_stack_base.t ->
-    ?size:int ->
-    ?position:int ->
-    ?id:int64 ->
-    ?number:int ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -227,29 +92,29 @@ module Pull_request_simple : sig
     state : string;  (** Example: [open]. *)
     locked : bool;  (** Example: [true]. *)
     title : string;  (** Example: [new-feature]. *)
-    user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     body : string option;  (** Example: [Please pull these awesome changes]. *)
     labels : Pull_request_simple_labels_item.t list;
-    milestone : Schemas_5e2b74ea.Milestone.t option;
+    milestone : Schemas_f2679e2f.Milestone.t option;
         (** A collection of related issues and pull requests. *)
     active_lock_reason : string option;  (** Example: [too heated]. *)
     created_at : Ptime.t option;  (** Example: [2011-01-26T19:01:12Z]. *)
     updated_at : Ptime.t option;  (** Example: [2011-01-26T19:01:12Z]. *)
     closed_at : Ptime.t option;  (** Example: [2011-01-26T19:01:12Z]. *)
     merged_at : Ptime.t option;  (** Example: [2011-01-26T19:01:12Z]. *)
-    assignees : Schemas_4aaed86b.Simple_user.t list option;
-    requested_reviewers : Schemas_4aaed86b.Simple_user.t list option;
-    requested_teams : Schemas_35c28a24.Team.t list option;
+    assignees : Schemas_9dead1de.Simple_user.t list option;
+    requested_reviewers : Schemas_9dead1de.Simple_user.t list option;
+    requested_teams : Schemas_29f80392.Team.t list option;
     head : Pull_request_simple_head.t;
     base : Pull_request_simple_head.t;
-    links : Pull_request_simple_links.t;
-    author_association : Schemas_99df5659.Author_association.t;
+    links : Schemas_c6322d4f.Pull_request_simple_links.t;
+    author_association : Schemas_bb59995c.Author_association.t;
         (** How the author is associated with the repository.
 
 Example: [OWNER]. *)
-    auto_merge : Auto_merge.t option;
+    auto_merge : Schemas_c6322d4f.Auto_merge.t option;
         (** The status of auto merging a pull request. *)
-    stack : Pull_request_stack.t option;
+    stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
     draft : bool option;
         (** Indicates whether or not the pull request is a draft.
@@ -277,24 +142,24 @@ Example: [false]. *)
     state:string ->
     locked:bool ->
     title:string ->
-    ?user:Schemas_4aaed86b.Simple_user.t ->
+    ?user:Schemas_9dead1de.Simple_user.t ->
     ?body:string ->
     labels:Pull_request_simple_labels_item.t list ->
-    ?milestone:Schemas_5e2b74ea.Milestone.t ->
+    ?milestone:Schemas_f2679e2f.Milestone.t ->
     ?active_lock_reason:string ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?closed_at:Ptime.t ->
     ?merged_at:Ptime.t ->
-    ?assignees:Schemas_4aaed86b.Simple_user.t list ->
-    ?requested_reviewers:Schemas_4aaed86b.Simple_user.t list ->
-    ?requested_teams:Schemas_35c28a24.Team.t list ->
+    ?assignees:Schemas_9dead1de.Simple_user.t list ->
+    ?requested_reviewers:Schemas_9dead1de.Simple_user.t list ->
+    ?requested_teams:Schemas_29f80392.Team.t list ->
     head:Pull_request_simple_head.t ->
     base:Pull_request_simple_head.t ->
-    links:Pull_request_simple_links.t ->
-    author_association:Schemas_99df5659.Author_association.t ->
-    ?auto_merge:Auto_merge.t ->
-    ?stack:Pull_request_stack.t ->
+    links:Schemas_c6322d4f.Pull_request_simple_links.t ->
+    author_association:Schemas_bb59995c.Author_association.t ->
+    ?auto_merge:Schemas_c6322d4f.Auto_merge.t ->
+    ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
     ?draft:bool ->
     unit ->
     t

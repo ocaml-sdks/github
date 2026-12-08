@@ -2,281 +2,13 @@
 
 [@@@warning "-30"]
 
-module Projects_v2_state = struct
-  type t = Open | Closed | Other of string
-
-  let of_string = function "open" -> Open | "closed" -> Closed | s -> Other s
-  let to_string = function Open -> "open" | Closed -> "closed" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Projects_v2_state" ~dec:of_string ~enc:to_string
-      Jsont.string
-end
-
-module Projects_v2_status_update_status = struct
-  type t =
-    | INACTIVE
-    | ON_TRACK
-    | AT_RISK
-    | OFF_TRACK
-    | COMPLETE
-    | Other of string
-
-  let of_string = function
-    | "INACTIVE" -> INACTIVE
-    | "ON_TRACK" -> ON_TRACK
-    | "AT_RISK" -> AT_RISK
-    | "OFF_TRACK" -> OFF_TRACK
-    | "COMPLETE" -> COMPLETE
-    | s -> Other s
-
-  let to_string = function
-    | INACTIVE -> "INACTIVE"
-    | ON_TRACK -> "ON_TRACK"
-    | AT_RISK -> "AT_RISK"
-    | OFF_TRACK -> "OFF_TRACK"
-    | COMPLETE -> "COMPLETE"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Projects_v2_status_update_status" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Projects_v2_status_update = struct
-  type t = {
-    id : float;
-    node_id : string;
-    project_node_id : string option;
-    creator : Schemas_4aaed86b.Simple_user.t option;
-    created_at : Ptime.t option;
-    updated_at : Ptime.t option;
-    status : Projects_v2_status_update_status.t option;
-    start_date : Ptime.date option;
-    target_date : Ptime.date option;
-    body : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Projects_v2_status_update"
-      (fun
-        id
-        node_id
-        project_node_id
-        creator
-        created_at
-        updated_at
-        status
-        start_date
-        target_date
-        body
-      ->
-        {
-          id;
-          node_id;
-          project_node_id;
-          creator;
-          created_at;
-          updated_at;
-          status;
-          start_date;
-          target_date;
-          body;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "project_node_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_node_id)
-    |> Jsont.Object.mem "creator"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "status"
-         (Jsont.option Projects_v2_status_update_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "start_date"
-         (Openapi_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_date)
-    |> Jsont.Object.mem "target_date"
-         (Openapi_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_date)
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~id ~node_id ?project_node_id ?creator ?created_at ?updated_at
-      ?status ?start_date ?target_date ?body () =
-    {
-      id;
-      node_id;
-      project_node_id;
-      creator;
-      created_at;
-      updated_at;
-      status;
-      start_date;
-      target_date;
-      body;
-    }
-end
-
-module Projects_v2 = struct
-  type t = {
-    id : float;
-    node_id : string;
-    owner : Schemas_4aaed86b.Simple_user.t;
-    creator : Schemas_4aaed86b.Simple_user.t;
-    title : string;
-    description : string option;
-    public : bool;
-    closed_at : Ptime.t option;
-    created_at : Ptime.t option;
-    updated_at : Ptime.t option;
-    number : int;
-    short_description : string option;
-    deleted_at : Ptime.t option;
-    deleted_by : Schemas_4aaed86b.Simple_user.t option;
-    state : Projects_v2_state.t option;
-    latest_status_update : Projects_v2_status_update.t option;
-    is_template : bool option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Projects_v2"
-      (fun
-        id
-        node_id
-        owner
-        creator
-        title
-        description
-        public
-        closed_at
-        created_at
-        updated_at
-        number
-        short_description
-        deleted_at
-        deleted_by
-        state
-        latest_status_update
-        is_template
-      ->
-        {
-          id;
-          node_id;
-          owner;
-          creator;
-          title;
-          description;
-          public;
-          closed_at;
-          created_at;
-          updated_at;
-          number;
-          short_description;
-          deleted_at;
-          deleted_by;
-          state;
-          latest_status_update;
-          is_template;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "owner" Schemas_4aaed86b.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "creator" Schemas_4aaed86b.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "public" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.public)
-    |> Jsont.Object.mem "closed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.closed_at)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "short_description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.short_description)
-    |> Jsont.Object.mem "deleted_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_at)
-    |> Jsont.Object.mem "deleted_by"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.deleted_by)
-    |> Jsont.Object.mem "state" (Jsont.option Projects_v2_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "latest_status_update"
-         (Jsont.option Projects_v2_status_update.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.latest_status_update)
-    |> Jsont.Object.mem "is_template" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_template)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~id ~node_id ~owner ~creator ~title ?description ~public ?closed_at
-      ?created_at ?updated_at ~number ?short_description ?deleted_at ?deleted_by
-      ?state ?latest_status_update ?is_template () =
-    {
-      id;
-      node_id;
-      owner;
-      creator;
-      title;
-      description;
-      public;
-      closed_at;
-      created_at;
-      updated_at;
-      number;
-      short_description;
-      deleted_at;
-      deleted_by;
-      state;
-      latest_status_update;
-      is_template;
-    }
-end
-
 module Projects_v2_draft_issue = struct
   type t = {
     id : float;
     node_id : string;
     title : string;
     body : string option;
-    user : Schemas_4aaed86b.Simple_user.t option;
+    user : Schemas_9dead1de.Simple_user.t option;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
   }
@@ -294,7 +26,7 @@ module Projects_v2_draft_issue = struct
     |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
@@ -312,7 +44,7 @@ end
 
 module Projects_v2_item_simple_content = struct
   type t =
-    | Issue of Schemas_2aaa9c09.Issue.t
+    | Issue of Schemas_92fa0394.Issue.t
     | Pull_request_simple of Schemas_bc93caff.Pull_request_simple.t
     | Projects_v2_draft_issue of Projects_v2_draft_issue.t
     | Other of Jsont.json
@@ -387,7 +119,7 @@ module Projects_v2_item_simple_content = struct
                    "created_at";
                    "updated_at";
                  ] ))
-            Schemas_2aaa9c09.Issue.jsont
+            Schemas_92fa0394.Issue.jsont
             (fun x -> Issue x);
           Openapi_runtime.Untagged.case
             (Openapi_runtime.Untagged.Object
@@ -481,7 +213,7 @@ module Projects_v2_item_simple_content = struct
     in
     let enc = function
       | Issue x ->
-          Openapi_runtime.Untagged.encode Schemas_2aaa9c09.Issue.jsont x
+          Openapi_runtime.Untagged.encode Schemas_92fa0394.Issue.jsont x
       | Pull_request_simple x ->
           Openapi_runtime.Untagged.encode
             Schemas_bc93caff.Pull_request_simple.jsont x
@@ -492,33 +224,13 @@ module Projects_v2_item_simple_content = struct
     Jsont.map ~kind:"Projects_v2_item_simple_content" ~dec ~enc Jsont.json
 end
 
-module Projects_v2_item_content_type = struct
-  type t = Issue | Pull_request | Draft_issue | Other of string
-
-  let of_string = function
-    | "Issue" -> Issue
-    | "PullRequest" -> Pull_request
-    | "DraftIssue" -> Draft_issue
-    | s -> Other s
-
-  let to_string = function
-    | Issue -> "Issue"
-    | Pull_request -> "PullRequest"
-    | Draft_issue -> "DraftIssue"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Projects_v2_item_content_type" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
 module Projects_v2_item_simple = struct
   type t = {
     id : float;
     node_id : string option;
     content : Projects_v2_item_simple_content.t option;
-    content_type : Projects_v2_item_content_type.t;
-    creator : Schemas_4aaed86b.Simple_user.t option;
+    content_type : Schemas_e77cc525.Projects_v2_item_content_type.t;
+    creator : Schemas_9dead1de.Simple_user.t option;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     archived_at : Ptime.t option;
@@ -561,10 +273,11 @@ module Projects_v2_item_simple = struct
          (Jsont.option Projects_v2_item_simple_content.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "content_type" Projects_v2_item_content_type.jsont
+    |> Jsont.Object.mem "content_type"
+         Schemas_e77cc525.Projects_v2_item_content_type.jsont
          ~enc:(fun (r : t) -> r.content_type)
     |> Jsont.Object.mem "creator"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "created_at"
@@ -997,9 +710,9 @@ module Projects_v2_item_with_content = struct
     id : float;
     node_id : string option;
     project_url : string option;
-    content_type : Projects_v2_item_content_type.t;
+    content_type : Schemas_e77cc525.Projects_v2_item_content_type.t;
     content : Jsont.json option;
-    creator : Schemas_4aaed86b.Simple_user.t option;
+    creator : Schemas_9dead1de.Simple_user.t option;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     archived_at : Ptime.t option;
@@ -1043,13 +756,14 @@ module Projects_v2_item_with_content = struct
     |> Jsont.Object.mem "project_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.project_url)
-    |> Jsont.Object.mem "content_type" Projects_v2_item_content_type.jsont
+    |> Jsont.Object.mem "content_type"
+         Schemas_e77cc525.Projects_v2_item_content_type.jsont
          ~enc:(fun (r : t) -> r.content_type)
     |> Jsont.Object.mem "content" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "creator"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "created_at"
@@ -1110,28 +824,6 @@ module Projects_v2_view_layout = struct
       Jsont.string
 end
 
-module Projects_v2_view_sort_by_item_item = struct
-  type t = Int of int64 | String of string | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Projects_v2_view_sort_by_item_item" ~dec ~enc Jsont.json
-end
-
 module Projects_v2_view = struct
   type t = {
     id : int64;
@@ -1141,12 +833,12 @@ module Projects_v2_view = struct
     node_id : string;
     project_url : string;
     html_url : string;
-    creator : Schemas_4aaed86b.Simple_user.t;
+    creator : Schemas_9dead1de.Simple_user.t;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     filter : string option;
     visible_fields : int64 list;
-    sort_by : Projects_v2_view_sort_by_item_item.t list list;
+    sort_by : Schemas_e77cc525.Projects_v2_view_sort_by_item_item.t list list;
     group_by : int64 list;
     vertical_group_by : int64 list;
   }
@@ -1201,7 +893,7 @@ module Projects_v2_view = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.project_url)
     |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "creator" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "creator" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
@@ -1220,7 +912,9 @@ module Projects_v2_view = struct
          ~enc:(fun (r : t) -> r.visible_fields)
     |> Jsont.Object.mem "sort_by"
          (Openapi_runtime.lenient []
-            (Jsont.list (Jsont.list Projects_v2_view_sort_by_item_item.jsont)))
+            (Jsont.list
+               (Jsont.list
+                  Schemas_e77cc525.Projects_v2_view_sort_by_item_item.jsont)))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.sort_by)
     |> Jsont.Object.mem "group_by"

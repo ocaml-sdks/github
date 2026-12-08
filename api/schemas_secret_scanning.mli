@@ -42,452 +42,52 @@ module Secret_scanning_alert_resolution : sig
   (** JSON codec. *)
 end
 
-(** The token status as of the latest validity check.
-
-@canonical Github_api.Organization_secret_scanning_alert_validity *)
-module Organization_secret_scanning_alert_validity : sig
-  type t =
-    | Active
-    | Inactive
-    | Unknown
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Represents a 'commit' secret scanning location type. This location type shows that a secret was detected inside a commit to a repository.
-
-@canonical Github_api.Secret_scanning_location_commit *)
-module Secret_scanning_location_commit : sig
-  type t = {
-    path : string;
-        (** The file path in the repository
-
-Example: [/example/secrets.txt]. *)
-    start_line : float;
-        (** Line number at which the secret starts in the file *)
-    end_line : float;  (** Line number at which the secret ends in the file *)
-    start_column : float;
-        (** The column at which the secret starts within the start line when the file is interpreted as 8BIT ASCII *)
-    end_column : float;
-        (** The column at which the secret ends within the end line when the file is interpreted as 8BIT ASCII *)
-    blob_sha : string;
-        (** Object ID of the associated blob
-
-Example: [af5626b4a114abcb82d63db7c8082c3c4756e51b]. *)
-    blob_url : string;  (** The API URL to get the associated blob resource *)
-    commit_sha : string;
-        (** Object ID of the associated commit
-
-Example: [af5626b4a114abcb82d63db7c8082c3c4756e51b]. *)
-    commit_url : string;
-        (** The API URL to get the associated commit resource *)
-    html_url : string option;
-        (** The GitHub URL to get the associated commit resource.
-
-Example: [https://github.com/octocat/Hello-World/blob/af5626b/example/secrets.txt#L1-L1]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    path:string ->
-    start_line:float ->
-    end_line:float ->
-    start_column:float ->
-    end_column:float ->
-    blob_sha:string ->
-    blob_url:string ->
-    commit_sha:string ->
-    commit_url:string ->
-    ?html_url:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents a 'wiki_commit' secret scanning location type. This location type shows that a secret was detected inside a commit to a repository wiki.
-
-@canonical Github_api.Secret_scanning_location_wiki_commit *)
-module Secret_scanning_location_wiki_commit : sig
-  type t = {
-    path : string;
-        (** The file path of the wiki page
-
-Example: [/example/Home.md]. *)
-    start_line : float;
-        (** Line number at which the secret starts in the file *)
-    end_line : float;  (** Line number at which the secret ends in the file *)
-    start_column : float;
-        (** The column at which the secret starts within the start line when the file is interpreted as 8-bit ASCII. *)
-    end_column : float;
-        (** The column at which the secret ends within the end line when the file is interpreted as 8-bit ASCII. *)
-    blob_sha : string;
-        (** Object ID of the associated blob
-
-Example: [af5626b4a114abcb82d63db7c8082c3c4756e51b]. *)
-    page_url : string;
-        (** The GitHub URL to get the associated wiki page
-
-Example: [https://github.com/octocat/Hello-World/wiki/Home/302c0b7e200761c9dd9b57e57db540ee0b4293a5]. *)
-    commit_sha : string;
-        (** Object ID of the associated commit
-
-Example: [302c0b7e200761c9dd9b57e57db540ee0b4293a5]. *)
-    commit_url : string;
-        (** The GitHub URL to get the associated wiki commit
-
-Example: [https://github.com/octocat/Hello-World/wiki/_compare/302c0b7e200761c9dd9b57e57db540ee0b4293a5]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    path:string ->
-    start_line:float ->
-    end_line:float ->
-    start_column:float ->
-    end_column:float ->
-    blob_sha:string ->
-    page_url:string ->
-    commit_sha:string ->
-    commit_url:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents an 'issue_title' secret scanning location type. This location type shows that a secret was detected in the title of an issue.
-
-@canonical Github_api.Secret_scanning_location_issue_title *)
-module Secret_scanning_location_issue_title : sig
-  type t = {
-    issue_title_url : string;
-        (** The API URL to get the issue where the secret was detected.
-
-Example: [https://api.github.com/repos/octocat/Hello-World/issues/1347]. *)
-    html_url : string option;
-        (** The GitHub URL for the issue where the secret was detected.
-
-Example: [https://github.com/octocat/Hello-World/issues/1]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : issue_title_url:string -> ?html_url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents an 'issue_body' secret scanning location type. This location type shows that a secret was detected in the body of an issue.
-
-@canonical Github_api.Secret_scanning_location_issue_body *)
-module Secret_scanning_location_issue_body : sig
-  type t = {
-    issue_body_url : string;
-        (** The API URL to get the issue where the secret was detected.
-
-Example: [https://api.github.com/repos/octocat/Hello-World/issues/1347]. *)
-    html_url : string option;
-        (** The GitHub URL for the issue where the secret was detected.
-
-Example: [https://github.com/octocat/Hello-World/issues/1]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : issue_body_url:string -> ?html_url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents an 'issue_comment' secret scanning location type. This location type shows that a secret was detected in a comment on an issue.
-
-@canonical Github_api.Secret_scanning_location_issue_comment *)
-module Secret_scanning_location_issue_comment : sig
-  type t = {
-    issue_comment_url : string;
-        (** The API URL to get the issue comment where the secret was detected.
-
-Example: [https://api.github.com/repos/octocat/Hello-World/issues/comments/1081119451]. *)
-    html_url : string option;
-        (** The GitHub URL for the issue comment where the secret was detected.
-
-Example: [https://github.com/octocat/Hello-World/issues/1#issuecomment-1081119451]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : issue_comment_url:string -> ?html_url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents a 'discussion_title' secret scanning location type. This location type shows that a secret was detected in the title of a discussion.
-
-@canonical Github_api.Secret_scanning_location_discussion_title *)
-module Secret_scanning_location_discussion_title : sig
-  type t = {
-    discussion_title_url : string;
-        (** The URL to the discussion where the secret was detected.
-
-Example: [https://github.com/community/community/discussions/39082]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : discussion_title_url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents a 'discussion_body' secret scanning location type. This location type shows that a secret was detected in the body of a discussion.
-
-@canonical Github_api.Secret_scanning_location_discussion_body *)
-module Secret_scanning_location_discussion_body : sig
-  type t = {
-    discussion_body_url : string;
-        (** The URL to the discussion where the secret was detected.
-
-Example: [https://github.com/community/community/discussions/39082#discussion-4566270]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : discussion_body_url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents a 'discussion_comment' secret scanning location type. This location type shows that a secret was detected in a comment on a discussion.
-
-@canonical Github_api.Secret_scanning_location_discussion_comment *)
-module Secret_scanning_location_discussion_comment : sig
-  type t = {
-    discussion_comment_url : string;
-        (** The API URL to get the discussion comment where the secret was detected.
-
-Example: [https://github.com/community/community/discussions/39082#discussioncomment-4158232]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : discussion_comment_url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents a 'pull_request_title' secret scanning location type. This location type shows that a secret was detected in the title of a pull request.
-
-@canonical Github_api.Secret_scanning_location_pull_request_title *)
-module Secret_scanning_location_pull_request_title : sig
-  type t = {
-    pull_request_title_url : string;
-        (** The API URL to get the pull request where the secret was detected.
-
-Example: [https://api.github.com/repos/octocat/Hello-World/pulls/2846]. *)
-    html_url : string option;
-        (** The GitHub URL for the pull request where the secret was detected.
-
-Example: [https://github.com/octocat/Hello-World/pull/2846]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : pull_request_title_url:string -> ?html_url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents a 'pull_request_body' secret scanning location type. This location type shows that a secret was detected in the body of a pull request.
-
-@canonical Github_api.Secret_scanning_location_pull_request_body *)
-module Secret_scanning_location_pull_request_body : sig
-  type t = {
-    pull_request_body_url : string;
-        (** The API URL to get the pull request where the secret was detected.
-
-Example: [https://api.github.com/repos/octocat/Hello-World/pulls/2846]. *)
-    html_url : string option;
-        (** The GitHub URL for the pull request where the secret was detected.
-
-Example: [https://github.com/octocat/Hello-World/pull/2846]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : pull_request_body_url:string -> ?html_url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents a 'pull_request_comment' secret scanning location type. This location type shows that a secret was detected in a comment on a pull request.
-
-@canonical Github_api.Secret_scanning_location_pull_request_comment *)
-module Secret_scanning_location_pull_request_comment : sig
-  type t = {
-    pull_request_comment_url : string;
-        (** The API URL to get the pull request comment where the secret was detected.
-
-Example: [https://api.github.com/repos/octocat/Hello-World/issues/comments/1081119451]. *)
-    html_url : string option;
-        (** The GitHub URL for the pull request comment where the secret was detected.
-
-Example: [https://github.com/octocat/Hello-World/pull/2846#issuecomment-1081119451]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : pull_request_comment_url:string -> ?html_url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents a 'pull_request_review' secret scanning location type. This location type shows that a secret was detected in a review on a pull request.
-
-@canonical Github_api.Secret_scanning_location_pull_request_review *)
-module Secret_scanning_location_pull_request_review : sig
-  type t = {
-    pull_request_review_url : string;
-        (** The API URL to get the pull request review where the secret was detected.
-
-Example: [https://api.github.com/repos/octocat/Hello-World/pulls/2846/reviews/80]. *)
-    html_url : string option;
-        (** The GitHub URL for the pull request review where the secret was detected.
-
-Example: [https://github.com/octocat/Hello-World/pull/2846#pullrequestreview-80]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : pull_request_review_url:string -> ?html_url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents a 'pull_request_review_comment' secret scanning location type. This location type shows that a secret was detected in a review comment on a pull request.
-
-@canonical Github_api.Secret_scanning_location_pull_request_review_comment *)
-module Secret_scanning_location_pull_request_review_comment : sig
-  type t = {
-    pull_request_review_comment_url : string;
-        (** The API URL to get the pull request review comment where the secret was detected.
-
-Example: [https://api.github.com/repos/octocat/Hello-World/pulls/comments/12]. *)
-    html_url : string option;
-        (** The GitHub URL for the pull request review comment where the secret was detected.
-
-Example: [https://github.com/octocat/Hello-World/pull/2846#discussion_r12]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    pull_request_review_comment_url:string -> ?html_url:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Represents an 'actions_log' secret scanning location type. The path identifies the workflow definition, while line and column positions identify the secret in the raw job log, not in the workflow file.
-
-@canonical Github_api.Secret_scanning_location_actions_log *)
-module Secret_scanning_location_actions_log : sig
-  type t = {
-    path : string;
-        (** The workflow definition path. Dynamically generated workflows can have a synthetic path.
-
-Example: [.github/workflows/build.yml]. *)
-    start_line : float;
-        (** Line number at which the secret starts in the raw job log. *)
-    end_line : float;
-        (** Line number at which the secret ends in the raw job log. *)
-    start_column : float;
-        (** The one-based column at which the secret starts within the start line of the raw job log. *)
-    end_column : float;
-        (** The one-based column at which the secret ends within the end line of the raw job log. *)
-    commit_sha : string option;
-        (** The head commit SHA captured for the workflow run, or null when unavailable. *)
-    workflow_run_id : int64 option;
-        (** The ID of the workflow run containing the log, or null when unavailable. *)
-    job_id : int64 option;  (** The ID of the job containing the log. *)
-    html_url : string option;
-        (** The GitHub URL for the job log, including the step and line fragment when available, or null when the workflow run ID is unavailable.
-
-Example: [https://github.com/octocat/Hello-World/actions/runs/31745613608/job/94599319428#step:4:12]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    path:string ->
-    start_line:float ->
-    end_line:float ->
-    start_column:float ->
-    end_column:float ->
-    ?commit_sha:string ->
-    ?workflow_run_id:int64 ->
-    ?job_id:int64 ->
-    ?html_url:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Details on the location where the token was initially detected. This can be a commit, wiki commit, issue, discussion, pull request, or Actions job log.
 
 @canonical Github_api.Secret_scanning_first_detected_location *)
 module Secret_scanning_first_detected_location : sig
   type t =
-    | Secret_scanning_location_commit of Secret_scanning_location_commit.t
+    | Secret_scanning_location_commit of
+        Schemas_96276ea3.Secret_scanning_location_commit.t
         (** Represents a 'commit' secret scanning location type. This location type shows that a secret was detected inside a commit to a repository. *)
     | Secret_scanning_location_wiki_commit of
-        Secret_scanning_location_wiki_commit.t
+        Schemas_96276ea3.Secret_scanning_location_wiki_commit.t
         (** Represents a 'wiki_commit' secret scanning location type. This location type shows that a secret was detected inside a commit to a repository wiki. *)
     | Secret_scanning_location_issue_title of
-        Secret_scanning_location_issue_title.t
+        Schemas_96276ea3.Secret_scanning_location_issue_title.t
         (** Represents an 'issue_title' secret scanning location type. This location type shows that a secret was detected in the title of an issue. *)
     | Secret_scanning_location_issue_body of
-        Secret_scanning_location_issue_body.t
+        Schemas_96276ea3.Secret_scanning_location_issue_body.t
         (** Represents an 'issue_body' secret scanning location type. This location type shows that a secret was detected in the body of an issue. *)
     | Secret_scanning_location_issue_comment of
-        Secret_scanning_location_issue_comment.t
+        Schemas_96276ea3.Secret_scanning_location_issue_comment.t
         (** Represents an 'issue_comment' secret scanning location type. This location type shows that a secret was detected in a comment on an issue. *)
     | Secret_scanning_location_discussion_title of
-        Secret_scanning_location_discussion_title.t
+        Schemas_96276ea3.Secret_scanning_location_discussion_title.t
         (** Represents a 'discussion_title' secret scanning location type. This location type shows that a secret was detected in the title of a discussion. *)
     | Secret_scanning_location_discussion_body of
-        Secret_scanning_location_discussion_body.t
+        Schemas_96276ea3.Secret_scanning_location_discussion_body.t
         (** Represents a 'discussion_body' secret scanning location type. This location type shows that a secret was detected in the body of a discussion. *)
     | Secret_scanning_location_discussion_comment of
-        Secret_scanning_location_discussion_comment.t
+        Schemas_96276ea3.Secret_scanning_location_discussion_comment.t
         (** Represents a 'discussion_comment' secret scanning location type. This location type shows that a secret was detected in a comment on a discussion. *)
     | Secret_scanning_location_pull_request_title of
-        Secret_scanning_location_pull_request_title.t
+        Schemas_96276ea3.Secret_scanning_location_pull_request_title.t
         (** Represents a 'pull_request_title' secret scanning location type. This location type shows that a secret was detected in the title of a pull request. *)
     | Secret_scanning_location_pull_request_body of
-        Secret_scanning_location_pull_request_body.t
+        Schemas_96276ea3.Secret_scanning_location_pull_request_body.t
         (** Represents a 'pull_request_body' secret scanning location type. This location type shows that a secret was detected in the body of a pull request. *)
     | Secret_scanning_location_pull_request_comment of
-        Secret_scanning_location_pull_request_comment.t
+        Schemas_96276ea3.Secret_scanning_location_pull_request_comment.t
         (** Represents a 'pull_request_comment' secret scanning location type. This location type shows that a secret was detected in a comment on a pull request. *)
     | Secret_scanning_location_pull_request_review of
-        Secret_scanning_location_pull_request_review.t
+        Schemas_96276ea3.Secret_scanning_location_pull_request_review.t
         (** Represents a 'pull_request_review' secret scanning location type. This location type shows that a secret was detected in a review on a pull request. *)
     | Secret_scanning_location_pull_request_review_comment of
-        Secret_scanning_location_pull_request_review_comment.t
+        Schemas_96276ea3.Secret_scanning_location_pull_request_review_comment.t
         (** Represents a 'pull_request_review_comment' secret scanning location type. This location type shows that a secret was detected in a review comment on a pull request. *)
     | Secret_scanning_location_actions_log of
-        Secret_scanning_location_actions_log.t
+        Schemas_96276ea3.Secret_scanning_location_actions_log.t
         (** Represents an 'actions_log' secret scanning location type. The path identifies the workflow definition, while line and column positions identify the secret in the raw job log, not in the workflow file. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -513,7 +113,7 @@ module Organization_secret_scanning_alert : sig
         (** {b Required when the [state] is [resolved].} The reason for resolving the alert. *)
     resolved_at : Ptime.t option;
         (** The time that the alert was resolved in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    resolved_by : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    resolved_by : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     secret_type : string option;
         (** The type of secret that secret scanning detected. *)
     secret_type_display_name : string option;
@@ -523,16 +123,16 @@ module Organization_secret_scanning_alert : sig
     provider_slug : string option;
         (** The slug identifier for the provider of the secret that was detected. Use this value for filtering by provider with the [providers] or [exclude_providers] parameters. *)
     secret : string option;  (** The secret that was detected. *)
-    repository : Schemas_ffecd695.Simple_repository.t option;
+    repository : Schemas_7841dec4.Simple_repository.t option;
         (** A GitHub repository. *)
     push_protection_bypassed : bool option;
         (** Whether push protection was bypassed for the detected secret. *)
-    push_protection_bypassed_by : Schemas_4aaed86b.Simple_user.t option;
+    push_protection_bypassed_by : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
     push_protection_bypassed_at : Ptime.t option;
         (** The time that push protection was bypassed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     push_protection_bypass_request_reviewer :
-      Schemas_4aaed86b.Simple_user.t option;
+      Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
     push_protection_bypass_request_reviewer_comment : string option;
         (** An optional comment when reviewing a push protection bypass. *)
@@ -542,7 +142,8 @@ module Organization_secret_scanning_alert : sig
         (** The URL to a push protection bypass request. *)
     resolution_comment : string option;
         (** The comment that was optionally added when this alert was closed *)
-    validity : Organization_secret_scanning_alert_validity.t option;
+    validity :
+      Schemas_96276ea3.Organization_secret_scanning_alert_validity.t option;
         (** The token status as of the latest validity check. *)
     publicly_leaked : bool option;
         (** Whether the secret was publicly leaked. *)
@@ -554,12 +155,12 @@ module Organization_secret_scanning_alert : sig
         (** Details on the location where the token was initially detected. This can be a commit, wiki commit, issue, discussion, pull request, or Actions job log. *)
     has_more_locations : bool option;
         (** A boolean value representing whether or not the token in the alert was detected in more than one location. *)
-    assigned_to : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    assigned_to : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     closure_request_comment : string option;
         (** An optional comment from the closure request author. *)
     closure_request_reviewer_comment : string option;
         (** An optional comment from the closure request reviewer. *)
-    closure_request_reviewer : Schemas_4aaed86b.Simple_user.t option;
+    closure_request_reviewer : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
   }
 
@@ -576,31 +177,31 @@ module Organization_secret_scanning_alert : sig
     ?state:Secret_scanning_alert_state.t ->
     ?resolution:Secret_scanning_alert_resolution.t ->
     ?resolved_at:Ptime.t ->
-    ?resolved_by:Schemas_4aaed86b.Simple_user.t ->
+    ?resolved_by:Schemas_9dead1de.Simple_user.t ->
     ?secret_type:string ->
     ?secret_type_display_name:string ->
     ?provider:string ->
     ?provider_slug:string ->
     ?secret:string ->
-    ?repository:Schemas_ffecd695.Simple_repository.t ->
+    ?repository:Schemas_7841dec4.Simple_repository.t ->
     ?push_protection_bypassed:bool ->
-    ?push_protection_bypassed_by:Schemas_4aaed86b.Simple_user.t ->
+    ?push_protection_bypassed_by:Schemas_9dead1de.Simple_user.t ->
     ?push_protection_bypassed_at:Ptime.t ->
-    ?push_protection_bypass_request_reviewer:Schemas_4aaed86b.Simple_user.t ->
+    ?push_protection_bypass_request_reviewer:Schemas_9dead1de.Simple_user.t ->
     ?push_protection_bypass_request_reviewer_comment:string ->
     ?push_protection_bypass_request_comment:string ->
     ?push_protection_bypass_request_html_url:string ->
     ?resolution_comment:string ->
-    ?validity:Organization_secret_scanning_alert_validity.t ->
+    ?validity:Schemas_96276ea3.Organization_secret_scanning_alert_validity.t ->
     ?publicly_leaked:bool ->
     ?multi_repo:bool ->
     ?is_base64_encoded:bool ->
     ?first_location_detected:Secret_scanning_first_detected_location.t ->
     ?has_more_locations:bool ->
-    ?assigned_to:Schemas_4aaed86b.Simple_user.t ->
+    ?assigned_to:Schemas_9dead1de.Simple_user.t ->
     ?closure_request_comment:string ->
     ?closure_request_reviewer_comment:string ->
-    ?closure_request_reviewer:Schemas_4aaed86b.Simple_user.t ->
+    ?closure_request_reviewer:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -968,7 +569,7 @@ module Secret_scanning_alert : sig
         (** {b Required when the [state] is [resolved].} The reason for resolving the alert. *)
     resolved_at : Ptime.t option;
         (** The time that the alert was resolved in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    resolved_by : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    resolved_by : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     resolution_comment : string option;
         (** An optional comment to resolve an alert. *)
     secret_type : string option;
@@ -982,12 +583,12 @@ module Secret_scanning_alert : sig
     secret : string option;  (** The secret that was detected. *)
     push_protection_bypassed : bool option;
         (** Whether push protection was bypassed for the detected secret. *)
-    push_protection_bypassed_by : Schemas_4aaed86b.Simple_user.t option;
+    push_protection_bypassed_by : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
     push_protection_bypassed_at : Ptime.t option;
         (** The time that push protection was bypassed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     push_protection_bypass_request_reviewer :
-      Schemas_4aaed86b.Simple_user.t option;
+      Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
     push_protection_bypass_request_reviewer_comment : string option;
         (** An optional comment when reviewing a push protection bypass. *)
@@ -995,7 +596,8 @@ module Secret_scanning_alert : sig
         (** An optional comment when requesting a push protection bypass. *)
     push_protection_bypass_request_html_url : string option;
         (** The URL to a push protection bypass request. *)
-    validity : Organization_secret_scanning_alert_validity.t option;
+    validity :
+      Schemas_96276ea3.Organization_secret_scanning_alert_validity.t option;
         (** The token status as of the latest validity check. *)
     publicly_leaked : bool option;
         (** Whether the detected secret was publicly leaked. *)
@@ -1007,12 +609,12 @@ module Secret_scanning_alert : sig
         (** Details on the location where the token was initially detected. This can be a commit, wiki commit, issue, discussion, pull request, or Actions job log. *)
     has_more_locations : bool option;
         (** A boolean value representing whether or not the token in the alert was detected in more than one location. *)
-    assigned_to : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    assigned_to : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     closure_request_comment : string option;
         (** An optional comment from the closure request author. *)
     closure_request_reviewer_comment : string option;
         (** An optional comment from the closure request reviewer. *)
-    closure_request_reviewer : Schemas_4aaed86b.Simple_user.t option;
+    closure_request_reviewer : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
   }
 
@@ -1029,7 +631,7 @@ module Secret_scanning_alert : sig
     ?state:Secret_scanning_alert_state.t ->
     ?resolution:Secret_scanning_alert_resolution.t ->
     ?resolved_at:Ptime.t ->
-    ?resolved_by:Schemas_4aaed86b.Simple_user.t ->
+    ?resolved_by:Schemas_9dead1de.Simple_user.t ->
     ?resolution_comment:string ->
     ?secret_type:string ->
     ?secret_type_display_name:string ->
@@ -1037,40 +639,24 @@ module Secret_scanning_alert : sig
     ?provider_slug:string ->
     ?secret:string ->
     ?push_protection_bypassed:bool ->
-    ?push_protection_bypassed_by:Schemas_4aaed86b.Simple_user.t ->
+    ?push_protection_bypassed_by:Schemas_9dead1de.Simple_user.t ->
     ?push_protection_bypassed_at:Ptime.t ->
-    ?push_protection_bypass_request_reviewer:Schemas_4aaed86b.Simple_user.t ->
+    ?push_protection_bypass_request_reviewer:Schemas_9dead1de.Simple_user.t ->
     ?push_protection_bypass_request_reviewer_comment:string ->
     ?push_protection_bypass_request_comment:string ->
     ?push_protection_bypass_request_html_url:string ->
-    ?validity:Organization_secret_scanning_alert_validity.t ->
+    ?validity:Schemas_96276ea3.Organization_secret_scanning_alert_validity.t ->
     ?publicly_leaked:bool ->
     ?multi_repo:bool ->
     ?is_base64_encoded:bool ->
     ?first_location_detected:Secret_scanning_first_detected_location.t ->
     ?has_more_locations:bool ->
-    ?assigned_to:Schemas_4aaed86b.Simple_user.t ->
+    ?assigned_to:Schemas_9dead1de.Simple_user.t ->
     ?closure_request_comment:string ->
     ?closure_request_reviewer_comment:string ->
-    ?closure_request_reviewer:Schemas_4aaed86b.Simple_user.t ->
+    ?closure_request_reviewer:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [metadata] member of {!Github_api.Secret_scanning_alert_with_metadata.t}.
-
-@canonical Github_api.Secret_scanning_alert_metadata_item *)
-module Secret_scanning_alert_metadata_item : sig
-  type t = {
-    key : string;  (** The metadata key. *)
-    value : string;  (** The metadata value. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : key:string -> value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1092,7 +678,7 @@ module Secret_scanning_alert_with_metadata : sig
         (** {b Required when the [state] is [resolved].} The reason for resolving the alert. *)
     resolved_at : Ptime.t option;
         (** The time that the alert was resolved in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    resolved_by : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    resolved_by : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     resolution_comment : string option;
         (** An optional comment to resolve an alert. *)
     secret_type : string option;
@@ -1106,12 +692,12 @@ module Secret_scanning_alert_with_metadata : sig
     secret : string option;  (** The secret that was detected. *)
     push_protection_bypassed : bool option;
         (** Whether push protection was bypassed for the detected secret. *)
-    push_protection_bypassed_by : Schemas_4aaed86b.Simple_user.t option;
+    push_protection_bypassed_by : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
     push_protection_bypassed_at : Ptime.t option;
         (** The time that push protection was bypassed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     push_protection_bypass_request_reviewer :
-      Schemas_4aaed86b.Simple_user.t option;
+      Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
     push_protection_bypass_request_reviewer_comment : string option;
         (** An optional comment when reviewing a push protection bypass. *)
@@ -1119,7 +705,8 @@ module Secret_scanning_alert_with_metadata : sig
         (** An optional comment when requesting a push protection bypass. *)
     push_protection_bypass_request_html_url : string option;
         (** The URL to a push protection bypass request. *)
-    validity : Organization_secret_scanning_alert_validity.t option;
+    validity :
+      Schemas_96276ea3.Organization_secret_scanning_alert_validity.t option;
         (** The token status as of the latest validity check. *)
     publicly_leaked : bool option;
         (** Whether the detected secret was publicly leaked. *)
@@ -1131,14 +718,15 @@ module Secret_scanning_alert_with_metadata : sig
         (** Details on the location where the token was initially detected. This can be a commit, wiki commit, issue, discussion, pull request, or Actions job log. *)
     has_more_locations : bool option;
         (** A boolean value representing whether or not the token in the alert was detected in more than one location. *)
-    assigned_to : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    assigned_to : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     closure_request_comment : string option;
         (** An optional comment from the closure request author. *)
     closure_request_reviewer_comment : string option;
         (** An optional comment from the closure request reviewer. *)
-    closure_request_reviewer : Schemas_4aaed86b.Simple_user.t option;
+    closure_request_reviewer : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
-    metadata : Secret_scanning_alert_metadata_item.t list option;
+    metadata :
+      Schemas_96276ea3.Secret_scanning_alert_metadata_item.t list option;
         (** A list of metadata key/value pairs associated with the secret scanning alert. *)
   }
 
@@ -1155,7 +743,7 @@ module Secret_scanning_alert_with_metadata : sig
     ?state:Secret_scanning_alert_state.t ->
     ?resolution:Secret_scanning_alert_resolution.t ->
     ?resolved_at:Ptime.t ->
-    ?resolved_by:Schemas_4aaed86b.Simple_user.t ->
+    ?resolved_by:Schemas_9dead1de.Simple_user.t ->
     ?resolution_comment:string ->
     ?secret_type:string ->
     ?secret_type_display_name:string ->
@@ -1163,127 +751,23 @@ module Secret_scanning_alert_with_metadata : sig
     ?provider_slug:string ->
     ?secret:string ->
     ?push_protection_bypassed:bool ->
-    ?push_protection_bypassed_by:Schemas_4aaed86b.Simple_user.t ->
+    ?push_protection_bypassed_by:Schemas_9dead1de.Simple_user.t ->
     ?push_protection_bypassed_at:Ptime.t ->
-    ?push_protection_bypass_request_reviewer:Schemas_4aaed86b.Simple_user.t ->
+    ?push_protection_bypass_request_reviewer:Schemas_9dead1de.Simple_user.t ->
     ?push_protection_bypass_request_reviewer_comment:string ->
     ?push_protection_bypass_request_comment:string ->
     ?push_protection_bypass_request_html_url:string ->
-    ?validity:Organization_secret_scanning_alert_validity.t ->
+    ?validity:Schemas_96276ea3.Organization_secret_scanning_alert_validity.t ->
     ?publicly_leaked:bool ->
     ?multi_repo:bool ->
     ?is_base64_encoded:bool ->
     ?first_location_detected:Secret_scanning_first_detected_location.t ->
     ?has_more_locations:bool ->
-    ?assigned_to:Schemas_4aaed86b.Simple_user.t ->
+    ?assigned_to:Schemas_9dead1de.Simple_user.t ->
     ?closure_request_comment:string ->
     ?closure_request_reviewer_comment:string ->
-    ?closure_request_reviewer:Schemas_4aaed86b.Simple_user.t ->
-    ?metadata:Secret_scanning_alert_metadata_item.t list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The location type. Because secrets may be found in different types of resources (ie. code, comments, issues, pull requests, discussions), this field identifies the type of resource where the secret was found.
-
-@canonical Github_api.Secret_scanning_location_type *)
-module Secret_scanning_location_type : sig
-  type t =
-    | Commit
-    | Wiki_commit
-    | Issue_title
-    | Issue_body
-    | Issue_comment
-    | Discussion_title
-    | Discussion_body
-    | Discussion_comment
-    | Pull_request_title
-    | Pull_request_body
-    | Pull_request_comment
-    | Pull_request_review
-    | Pull_request_review_comment
-    | Actions_log
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [details] member of {!Github_api.Secret_scanning_location.t}.
-
-@canonical Github_api.Secret_scanning_location_details *)
-module Secret_scanning_location_details : sig
-  type t =
-    | Secret_scanning_location_commit of Secret_scanning_location_commit.t
-        (** Represents a 'commit' secret scanning location type. This location type shows that a secret was detected inside a commit to a repository. *)
-    | Secret_scanning_location_wiki_commit of
-        Secret_scanning_location_wiki_commit.t
-        (** Represents a 'wiki_commit' secret scanning location type. This location type shows that a secret was detected inside a commit to a repository wiki. *)
-    | Secret_scanning_location_issue_title of
-        Secret_scanning_location_issue_title.t
-        (** Represents an 'issue_title' secret scanning location type. This location type shows that a secret was detected in the title of an issue. *)
-    | Secret_scanning_location_issue_body of
-        Secret_scanning_location_issue_body.t
-        (** Represents an 'issue_body' secret scanning location type. This location type shows that a secret was detected in the body of an issue. *)
-    | Secret_scanning_location_issue_comment of
-        Secret_scanning_location_issue_comment.t
-        (** Represents an 'issue_comment' secret scanning location type. This location type shows that a secret was detected in a comment on an issue. *)
-    | Secret_scanning_location_discussion_title of
-        Secret_scanning_location_discussion_title.t
-        (** Represents a 'discussion_title' secret scanning location type. This location type shows that a secret was detected in the title of a discussion. *)
-    | Secret_scanning_location_discussion_body of
-        Secret_scanning_location_discussion_body.t
-        (** Represents a 'discussion_body' secret scanning location type. This location type shows that a secret was detected in the body of a discussion. *)
-    | Secret_scanning_location_discussion_comment of
-        Secret_scanning_location_discussion_comment.t
-        (** Represents a 'discussion_comment' secret scanning location type. This location type shows that a secret was detected in a comment on a discussion. *)
-    | Secret_scanning_location_pull_request_title of
-        Secret_scanning_location_pull_request_title.t
-        (** Represents a 'pull_request_title' secret scanning location type. This location type shows that a secret was detected in the title of a pull request. *)
-    | Secret_scanning_location_pull_request_body of
-        Secret_scanning_location_pull_request_body.t
-        (** Represents a 'pull_request_body' secret scanning location type. This location type shows that a secret was detected in the body of a pull request. *)
-    | Secret_scanning_location_pull_request_comment of
-        Secret_scanning_location_pull_request_comment.t
-        (** Represents a 'pull_request_comment' secret scanning location type. This location type shows that a secret was detected in a comment on a pull request. *)
-    | Secret_scanning_location_pull_request_review of
-        Secret_scanning_location_pull_request_review.t
-        (** Represents a 'pull_request_review' secret scanning location type. This location type shows that a secret was detected in a review on a pull request. *)
-    | Secret_scanning_location_pull_request_review_comment of
-        Secret_scanning_location_pull_request_review_comment.t
-        (** Represents a 'pull_request_review_comment' secret scanning location type. This location type shows that a secret was detected in a review comment on a pull request. *)
-    | Secret_scanning_location_actions_log of
-        Secret_scanning_location_actions_log.t
-        (** Represents an 'actions_log' secret scanning location type. The path identifies the workflow definition, while line and column positions identify the secret in the raw job log, not in the workflow file. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** @canonical Github_api.Secret_scanning_location *)
-module Secret_scanning_location : sig
-  type t = {
-    type_ : Secret_scanning_location_type.t option;
-        (** The location type. Because secrets may be found in different types of resources (ie. code, comments, issues, pull requests, discussions), this field identifies the type of resource where the secret was found.
-
-Example: [commit]. *)
-    details : Secret_scanning_location_details.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?type_:Secret_scanning_location_type.t ->
-    ?details:Secret_scanning_location_details.t ->
+    ?closure_request_reviewer:Schemas_9dead1de.Simple_user.t ->
+    ?metadata:Schemas_96276ea3.Secret_scanning_alert_metadata_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

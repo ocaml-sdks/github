@@ -1,0 +1,8 @@
+; Webhooks without network: GitHub's signature test vector, and the
+; examples of GitHub's description (JSON and form-encoded) decoded into
+; their events.
+(test
+ (name test_webhooks)
+ (package github-webhooks)
+ (deps ../../gen/spec/api.github.com.json)
+ (libraries github_api github_webhooks jsont jsont.bytesrw))

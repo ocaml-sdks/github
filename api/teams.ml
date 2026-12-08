@@ -2,60 +2,60 @@
 
 [@@@warning "-30"]
 
-module Code_of_conduct = Schemas_c4ea92b8.Code_of_conduct
+module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module Fork_event_forkee_pull_request_creation_policy =
-  Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy
+  Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
 
-module License_simple = Schemas_62e6ad9a.License_simple
-module Minimal_repository = Schemas_4e0e3409.Minimal_repository
-module Minimal_repository_license = Schemas_4e0e3409.Minimal_repository_license
+module License_simple = Schemas_2ed823b1.License_simple
+module Minimal_repository = Schemas_bcba3c72.Minimal_repository
+module Minimal_repository_license = Schemas_bcba3c72.Minimal_repository_license
 
 module Minimal_repository_permissions =
-  Schemas_4e0e3409.Minimal_repository_permissions
+  Schemas_bcba3c72.Minimal_repository_permissions
 
 module Organization_full_plan = Schemas_0c32f198.Organization_full_plan
 module Organization_invitation = Schemas_0c32f198.Organization_invitation
-module Repository_permissions = Schemas_7658fc2c.Repository_permissions
-module Security_and_analysis = Schemas_5c1ea8c8.Security_and_analysis
+module Repository_permissions = Schemas_a6ca531f.Repository_permissions
+module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 
 module Security_and_analysis_advanced_security =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security
+  Schemas_4fdb5627.Security_and_analysis_advanced_security
 
 module Security_and_analysis_advanced_security_status =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security_status
+  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
 
 module Security_and_analysis_code_security =
-  Schemas_5c1ea8c8.Security_and_analysis_code_security
+  Schemas_4fdb5627.Security_and_analysis_code_security
 
 module Security_and_analysis_dependabot_security_updates =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
 
 module Security_and_analysis_dependabot_security_updates_status =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates_status
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates_status
 
 module Security_and_analysis_secret_scanning_delegated_bypass_options =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options
 
 module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
-module Simple_user = Schemas_4aaed86b.Simple_user
-module Team = Schemas_35c28a24.Team
-module Team_access_source = Schemas_35c28a24.Team_access_source
+module Simple_user = Schemas_9dead1de.Simple_user
+module Team = Schemas_29f80392.Team
+module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_full = Schemas_teams.Team_full
 
 module Team_full_notification_setting =
@@ -68,10 +68,10 @@ module Team_membership = Schemas_teams.Team_membership
 module Team_membership_role = Schemas_teams.Team_membership_role
 module Team_membership_state = Schemas_teams.Team_membership_state
 module Team_organization = Schemas_teams.Team_organization
-module Team_permissions = Schemas_35c28a24.Team_permissions
+module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_repository = Schemas_teams.Team_repository
-module Team_simple = Schemas_35c28a24.Team_simple
-module Team_simple_type = Schemas_35c28a24.Team_simple_type
+module Team_simple = Schemas_29f80392.Team_simple
+module Team_simple_type = Schemas_29f80392.Team_simple_type
 
 module List_team_type = struct
   type t = All | Enterprise | Organization | Other of string

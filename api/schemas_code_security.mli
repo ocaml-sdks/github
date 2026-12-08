@@ -352,12 +352,12 @@ module
     reviewer_id : int64;
         (** The ID of the team or role selected as a bypass reviewer *)
     reviewer_type :
-      Schemas_1c3c447c
+      Schemas_f13e2d82
       .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
       .t;
         (** The type of the bypass reviewer *)
     mode :
-      Schemas_1c3c447c
+      Schemas_f13e2d82
       .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
       .t
       option;
@@ -372,11 +372,11 @@ module
   val make :
     reviewer_id:int64 ->
     reviewer_type:
-      Schemas_1c3c447c
+      Schemas_f13e2d82
       .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
       .t ->
     ?mode:
-      Schemas_1c3c447c
+      Schemas_f13e2d82
       .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
       .t ->
     ?security_configuration_id:int64 ->
@@ -818,7 +818,7 @@ module Code_security_configuration_repositories : sig
   type t = {
     status : Code_security_configuration_repositories_status.t option;
         (** The attachment status of the code security configuration on the repository. *)
-    repository : Schemas_ffecd695.Simple_repository.t option;
+    repository : Schemas_7841dec4.Simple_repository.t option;
         (** A GitHub repository. *)
   }
 
@@ -827,7 +827,7 @@ module Code_security_configuration_repositories : sig
 
   val make :
     ?status:Code_security_configuration_repositories_status.t ->
-    ?repository:Schemas_ffecd695.Simple_repository.t ->
+    ?repository:Schemas_7841dec4.Simple_repository.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

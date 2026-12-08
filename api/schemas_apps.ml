@@ -4,8 +4,8 @@
 
 module Integration_installation_request_account = struct
   type t =
-    | Simple_user of Schemas_4aaed86b.Simple_user.t
-    | Enterprise of Schemas_3567c31e.Enterprise.t
+    | Simple_user of Schemas_9dead1de.Simple_user.t
+    | Enterprise of Schemas_e4080804.Enterprise.t
     | Other of Jsont.json
 
   let jsont =
@@ -59,7 +59,7 @@ module Integration_installation_request_account = struct
                    "type";
                    "url";
                  ] ))
-            Schemas_4aaed86b.Simple_user.jsont
+            Schemas_9dead1de.Simple_user.jsont
             (fun x -> Simple_user x);
           Openapi_runtime.Untagged.case
             (Openapi_runtime.Untagged.Object
@@ -85,15 +85,15 @@ module Integration_installation_request_account = struct
                    "updated_at";
                    "avatar_url";
                  ] ))
-            Schemas_3567c31e.Enterprise.jsont
+            Schemas_e4080804.Enterprise.jsont
             (fun x -> Enterprise x);
         ]
     in
     let enc = function
       | Simple_user x ->
-          Openapi_runtime.Untagged.encode Schemas_4aaed86b.Simple_user.jsont x
+          Openapi_runtime.Untagged.encode Schemas_9dead1de.Simple_user.jsont x
       | Enterprise x ->
-          Openapi_runtime.Untagged.encode Schemas_3567c31e.Enterprise.jsont x
+          Openapi_runtime.Untagged.encode Schemas_e4080804.Enterprise.jsont x
       | Other j -> j
     in
     Jsont.map ~kind:"Integration_installation_request_account" ~dec ~enc
@@ -105,7 +105,7 @@ module Integration_installation_request = struct
     id : int64;
     node_id : string option;
     account : Integration_installation_request_account.t;
-    requester : Schemas_4aaed86b.Simple_user.t;
+    requester : Schemas_9dead1de.Simple_user.t;
     created_at : Ptime.t option;
   }
 
@@ -120,7 +120,7 @@ module Integration_installation_request = struct
          ~enc:(fun (r : t) -> r.node_id)
     |> Jsont.Object.mem "account" Integration_installation_request_account.jsont
          ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "requester" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "requester" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.requester)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
@@ -154,9 +154,9 @@ module Installation_token = struct
   type t = {
     token : string;
     expires_at : string;
-    permissions : Schemas_820f645b.App_permissions.t option;
+    permissions : Schemas_a1d62ef6.App_permissions.t option;
     repository_selection : Installation_token_repository_selection.t option;
-    repositories : Schemas_fa5c9b71.Repository.t list option;
+    repositories : Schemas_9dfdcbde.Repository.t list option;
     single_file : string option;
     has_multiple_single_files : bool option;
     single_file_paths : string list option;
@@ -189,7 +189,7 @@ module Installation_token = struct
     |> Jsont.Object.mem "expires_at" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.expires_at)
     |> Jsont.Object.mem "permissions"
-         (Jsont.option Schemas_820f645b.App_permissions.jsont)
+         (Jsont.option Schemas_a1d62ef6.App_permissions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.mem "repository_selection"
@@ -197,7 +197,7 @@ module Installation_token = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repository_selection)
     |> Jsont.Object.mem "repositories"
-         (Jsont.option (Jsont.list Schemas_fa5c9b71.Repository.jsont))
+         (Jsont.option (Jsont.list Schemas_9dfdcbde.Repository.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repositories)
     |> Jsont.Object.mem "single_file" (Jsont.option Jsont.string)
@@ -245,13 +245,13 @@ end
 
 module Scoped_installation = struct
   type t = {
-    permissions : Schemas_820f645b.App_permissions.t;
-    repository_selection : Schemas_41bcc4bb.Installation_repository_selection.t;
+    permissions : Schemas_a1d62ef6.App_permissions.t;
+    repository_selection : Schemas_f9ab2ec6.Installation_repository_selection.t;
     single_file_name : string option;
     has_multiple_single_files : bool option;
     single_file_paths : string list option;
     repositories_url : string;
-    account : Schemas_4aaed86b.Simple_user.t;
+    account : Schemas_9dead1de.Simple_user.t;
   }
 
   let jsont =
@@ -274,10 +274,10 @@ module Scoped_installation = struct
           repositories_url;
           account;
         })
-    |> Jsont.Object.mem "permissions" Schemas_820f645b.App_permissions.jsont
+    |> Jsont.Object.mem "permissions" Schemas_a1d62ef6.App_permissions.jsont
          ~enc:(fun (r : t) -> r.permissions)
     |> Jsont.Object.mem "repository_selection"
-         Schemas_41bcc4bb.Installation_repository_selection.jsont
+         Schemas_f9ab2ec6.Installation_repository_selection.jsont
          ~enc:(fun (r : t) -> r.repository_selection)
     |> Jsont.Object.mem "single_file_name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.single_file_name)
@@ -291,7 +291,7 @@ module Scoped_installation = struct
     |> Jsont.Object.mem "repositories_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.repositories_url)
-    |> Jsont.Object.mem "account" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "account" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.account)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -323,7 +323,7 @@ module Authorization = struct
     updated_at : Ptime.t option;
     created_at : Ptime.t option;
     fingerprint : string option;
-    user : Schemas_4aaed86b.Simple_user.t option;
+    user : Schemas_9dead1de.Simple_user.t option;
     installation : Scoped_installation.t option;
     expires_at : Ptime.t option;
   }
@@ -394,7 +394,7 @@ module Authorization = struct
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.fingerprint)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "installation" (Jsont.option Scoped_installation.jsont)
@@ -456,8 +456,8 @@ module Marketplace_listing_plan = struct
     number : int;
     name : string;
     description : string;
-    monthly_price_in_cents : int;
-    yearly_price_in_cents : int;
+    monthly_price_in_cents : int64;
+    yearly_price_in_cents : int64;
     price_model : Marketplace_listing_plan_price_model.t;
     has_free_trial : bool;
     unit_name : string option;
@@ -510,10 +510,10 @@ module Marketplace_listing_plan = struct
     |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "monthly_price_in_cents"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.monthly_price_in_cents)
     |> Jsont.Object.mem "yearly_price_in_cents"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.yearly_price_in_cents)
     |> Jsont.Object.mem "price_model" Marketplace_listing_plan_price_model.jsont
          ~enc:(fun (r : t) -> r.price_model)

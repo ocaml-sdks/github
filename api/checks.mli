@@ -21,70 +21,70 @@ module Check_suite_preference_preferences_auto_trigger_checks_item =
   Schemas_checks.Check_suite_preference_preferences_auto_trigger_checks_item
 
 module Check_suite_status = Schemas_checks.Check_suite_status
-module Code_of_conduct = Schemas_c4ea92b8.Code_of_conduct
+module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
-module Deployment_simple = Schemas_checks.Deployment_simple
+module Deployment_simple = Schemas_759bab63.Deployment_simple
 module Empty_object = Schemas_a044a305.Empty_object
-module Enterprise = Schemas_3567c31e.Enterprise
+module Enterprise = Schemas_e4080804.Enterprise
 
 module Fork_event_forkee_pull_request_creation_policy =
-  Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy
+  Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
 
-module Integration = Schemas_5629bb55.Integration
-module Integration_owner = Schemas_5629bb55.Integration_owner
-module Integration_permissions = Schemas_5629bb55.Integration_permissions
-module Minimal_repository = Schemas_4e0e3409.Minimal_repository
-module Minimal_repository_license = Schemas_4e0e3409.Minimal_repository_license
+module Integration = Schemas_591687d8.Integration
+module Integration_owner = Schemas_591687d8.Integration_owner
+module Integration_permissions = Schemas_591687d8.Integration_permissions
+module Minimal_repository = Schemas_bcba3c72.Minimal_repository
+module Minimal_repository_license = Schemas_bcba3c72.Minimal_repository_license
 
 module Minimal_repository_permissions =
-  Schemas_4e0e3409.Minimal_repository_permissions
+  Schemas_bcba3c72.Minimal_repository_permissions
 
-module Pull_request_minimal = Schemas_450e71c1.Pull_request_minimal
-module Pull_request_minimal_head = Schemas_116d114a.Pull_request_minimal_head
+module Pull_request_minimal = Schemas_a1779a0a.Pull_request_minimal
+module Pull_request_minimal_head = Schemas_2fbbbe91.Pull_request_minimal_head
 
 module Pull_request_minimal_head_repo =
-  Schemas_116d114a.Pull_request_minimal_head_repo
+  Schemas_2fbbbe91.Pull_request_minimal_head_repo
 
-module Security_and_analysis = Schemas_5c1ea8c8.Security_and_analysis
+module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 
 module Security_and_analysis_advanced_security =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security
+  Schemas_4fdb5627.Security_and_analysis_advanced_security
 
 module Security_and_analysis_advanced_security_status =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security_status
+  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
 
 module Security_and_analysis_code_security =
-  Schemas_5c1ea8c8.Security_and_analysis_code_security
+  Schemas_4fdb5627.Security_and_analysis_code_security
 
 module Security_and_analysis_dependabot_security_updates =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
 
 module Security_and_analysis_dependabot_security_updates_status =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates_status
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates_status
 
 module Security_and_analysis_secret_scanning_delegated_bypass_options =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options
 
 module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
-module Simple_commit = Schemas_9c5b6a99.Simple_commit
-module Simple_commit_author = Schemas_9c5b6a99.Simple_commit_author
-module Simple_commit_committer = Schemas_9c5b6a99.Simple_commit_committer
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_commit = Schemas_0cc17e76.Simple_commit
+module Simple_commit_author = Schemas_0cc17e76.Simple_commit_author
+module Simple_commit_committer = Schemas_0cc17e76.Simple_commit_committer
+module Simple_user = Schemas_9dead1de.Simple_user
 
 (** An alternative of {!Create_body.t}. *)
 module Create_body_1 : sig

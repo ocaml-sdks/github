@@ -3,17 +3,17 @@
 [@@@warning "-30"]
 
 module Actor = Schemas_activity.Actor
-module Author_association = Schemas_99df5659.Author_association
-module Code_of_conduct = Schemas_c4ea92b8.Code_of_conduct
+module Author_association = Schemas_bb59995c.Author_association
+module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module Commit_comment_event = Schemas_activity.Commit_comment_event
@@ -23,24 +23,24 @@ module Commit_comment_event_comment =
 
 module Create_event = Schemas_activity.Create_event
 module Delete_event = Schemas_activity.Delete_event
-module Discussion = Schemas_activity.Discussion
+module Discussion = Schemas_4ab6ada6.Discussion
 
 module Discussion_answer_chosen_by =
-  Schemas_activity.Discussion_answer_chosen_by
+  Schemas_4ab6ada6.Discussion_answer_chosen_by
 
 module Discussion_answer_chosen_by_type =
-  Schemas_activity.Discussion_answer_chosen_by_type
+  Schemas_4ab6ada6.Discussion_answer_chosen_by_type
 
 module Discussion_author_association =
-  Schemas_activity.Discussion_author_association
+  Schemas_4ab6ada6.Discussion_author_association
 
-module Discussion_category = Schemas_activity.Discussion_category
+module Discussion_category = Schemas_4ab6ada6.Discussion_category
 module Discussion_event = Schemas_activity.Discussion_event
-module Discussion_reactions = Schemas_activity.Discussion_reactions
-module Discussion_state = Schemas_activity.Discussion_state
-module Discussion_state_reason = Schemas_activity.Discussion_state_reason
-module Discussion_user = Schemas_activity.Discussion_user
-module Enterprise = Schemas_3567c31e.Enterprise
+module Discussion_reactions = Schemas_4ab6ada6.Discussion_reactions
+module Discussion_state = Schemas_4ab6ada6.Discussion_state
+module Discussion_state_reason = Schemas_4ab6ada6.Discussion_state_reason
+module Discussion_user = Schemas_4ab6ada6.Discussion_user
+module Enterprise = Schemas_e4080804.Enterprise
 module Event = Schemas_activity.Event
 module Event_payload = Schemas_activity.Event_payload
 module Event_repo = Schemas_activity.Event_repo
@@ -50,57 +50,57 @@ module Fork_event = Schemas_activity.Fork_event
 module Fork_event_forkee = Schemas_activity.Fork_event_forkee
 
 module Fork_event_forkee_pull_request_creation_policy =
-  Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy
+  Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
 
 module Gollum_event = Schemas_activity.Gollum_event
 module Gollum_event_pages_item = Schemas_activity.Gollum_event_pages_item
-module Integration = Schemas_5629bb55.Integration
-module Integration_owner = Schemas_5629bb55.Integration_owner
-module Integration_permissions = Schemas_5629bb55.Integration_permissions
-module Issue = Schemas_2aaa9c09.Issue
-module Issue_comment = Schemas_2509a66a.Issue_comment
+module Integration = Schemas_591687d8.Integration
+module Integration_owner = Schemas_591687d8.Integration_owner
+module Integration_permissions = Schemas_591687d8.Integration_permissions
+module Issue = Schemas_92fa0394.Issue
+module Issue_comment = Schemas_602fe12b.Issue_comment
 module Issue_comment_event = Schemas_activity.Issue_comment_event
-module Issue_comment_minimized = Schemas_2509a66a.Issue_comment_minimized
-module Issue_dependencies_summary = Schemas_2509a66a.Issue_dependencies_summary
-module Issue_field_value = Schemas_2509a66a.Issue_field_value
+module Issue_comment_minimized = Schemas_602fe12b.Issue_comment_minimized
+module Issue_dependencies_summary = Schemas_602fe12b.Issue_dependencies_summary
+module Issue_field_value = Schemas_602fe12b.Issue_field_value
 
 module Issue_field_value_data_type =
-  Schemas_2509a66a.Issue_field_value_data_type
+  Schemas_602fe12b.Issue_field_value_data_type
 
 module Issue_field_value_multi_select_options_item =
-  Schemas_2509a66a.Issue_field_value_multi_select_options_item
+  Schemas_602fe12b.Issue_field_value_multi_select_options_item
 
 module Issue_field_value_single_select_option =
-  Schemas_2509a66a.Issue_field_value_single_select_option
+  Schemas_602fe12b.Issue_field_value_single_select_option
 
-module Issue_field_value_value = Schemas_2509a66a.Issue_field_value_value
-module Issue_labels_item = Schemas_2aaa9c09.Issue_labels_item
-module Issue_labels_item_with_id = Schemas_2aaa9c09.Issue_labels_item_with_id
-module Issue_pull_request = Schemas_2aaa9c09.Issue_pull_request
-module Issue_state_reason = Schemas_2aaa9c09.Issue_state_reason
-module Issue_status = Schemas_2509a66a.Issue_status
-module Issue_type = Schemas_f4e7d67a.Issue_type
-module Issue_type_color = Schemas_f4e7d67a.Issue_type_color
+module Issue_field_value_value = Schemas_602fe12b.Issue_field_value_value
+module Issue_labels_item = Schemas_92fa0394.Issue_labels_item
+module Issue_labels_item_with_id = Schemas_92fa0394.Issue_labels_item_with_id
+module Issue_pull_request = Schemas_92fa0394.Issue_pull_request
+module Issue_state_reason = Schemas_92fa0394.Issue_state_reason
+module Issue_status = Schemas_602fe12b.Issue_status
+module Issue_type = Schemas_6ee156b4.Issue_type
+module Issue_type_color = Schemas_6ee156b4.Issue_type_color
 module Issues_event = Schemas_activity.Issues_event
-module Label = Schemas_ac847a00.Label
-module License_simple = Schemas_62e6ad9a.License_simple
+module Label = Schemas_fe1d2654.Label
+module License_simple = Schemas_2ed823b1.License_simple
 module Link_with_type = Schemas_activity.Link_with_type
 module Member_event = Schemas_activity.Member_event
-module Milestone = Schemas_5e2b74ea.Milestone
-module Milestone_state = Schemas_5e2b74ea.Milestone_state
-module Minimal_repository = Schemas_4e0e3409.Minimal_repository
-module Minimal_repository_license = Schemas_4e0e3409.Minimal_repository_license
+module Milestone = Schemas_f2679e2f.Milestone
+module Milestone_state = Schemas_f2679e2f.Milestone_state
+module Minimal_repository = Schemas_bcba3c72.Minimal_repository
+module Minimal_repository_license = Schemas_bcba3c72.Minimal_repository_license
 
 module Minimal_repository_permissions =
-  Schemas_4e0e3409.Minimal_repository_permissions
+  Schemas_bcba3c72.Minimal_repository_permissions
 
-module Pinned_issue_comment = Schemas_2509a66a.Pinned_issue_comment
+module Pinned_issue_comment = Schemas_602fe12b.Pinned_issue_comment
 module Pull_request_event = Schemas_activity.Pull_request_event
-module Pull_request_minimal = Schemas_450e71c1.Pull_request_minimal
-module Pull_request_minimal_head = Schemas_116d114a.Pull_request_minimal_head
+module Pull_request_minimal = Schemas_a1779a0a.Pull_request_minimal
+module Pull_request_minimal_head = Schemas_2fbbbe91.Pull_request_minimal_head
 
 module Pull_request_minimal_head_repo =
-  Schemas_116d114a.Pull_request_minimal_head_repo
+  Schemas_2fbbbe91.Pull_request_minimal_head_repo
 
 module Pull_request_review_comment_event =
   Schemas_activity.Pull_request_review_comment_event
@@ -109,10 +109,10 @@ module Pull_request_review_comment_event_comment =
   Schemas_activity.Pull_request_review_comment_event_comment
 
 module Pull_request_review_comment_event_comment_links =
-  Schemas_activity.Pull_request_review_comment_event_comment_links
+  Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links
 
 module Pull_request_review_comment_event_comment_links_html =
-  Schemas_activity.Pull_request_review_comment_event_comment_links_html
+  Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html
 
 module Pull_request_review_comment_event_comment_reactions =
   Schemas_activity.Pull_request_review_comment_event_comment_reactions
@@ -132,65 +132,65 @@ module Pull_request_review_event_review_links_html =
   Schemas_8f1a7ffd.Pull_request_review_event_review_links_html
 
 module Push_event = Schemas_activity.Push_event
-module Reaction_rollup = Schemas_097579a1.Reaction_rollup
+module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
 module Release_asset = Schemas_622496a3.Release_asset
 module Release_asset_state = Schemas_622496a3.Release_asset_state
 module Release_event = Schemas_activity.Release_event
 module Release_event_release = Schemas_activity.Release_event_release
-module Repository = Schemas_fa5c9b71.Repository
+module Repository = Schemas_9dfdcbde.Repository
 
 module Repository_code_search_index_status =
-  Schemas_fa5c9b71.Repository_code_search_index_status
+  Schemas_9dfdcbde.Repository_code_search_index_status
 
 module Repository_merge_commit_message =
-  Schemas_fa5c9b71.Repository_merge_commit_message
+  Schemas_9dfdcbde.Repository_merge_commit_message
 
 module Repository_merge_commit_title =
-  Schemas_fa5c9b71.Repository_merge_commit_title
+  Schemas_9dfdcbde.Repository_merge_commit_title
 
-module Repository_permissions = Schemas_7658fc2c.Repository_permissions
+module Repository_permissions = Schemas_a6ca531f.Repository_permissions
 
 module Repository_pull_request_creation_policy =
-  Schemas_fa5c9b71.Repository_pull_request_creation_policy
+  Schemas_9dfdcbde.Repository_pull_request_creation_policy
 
 module Repository_squash_merge_commit_message =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_message
+  Schemas_9dfdcbde.Repository_squash_merge_commit_message
 
 module Repository_squash_merge_commit_title =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_title
+  Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
 module Repository_subscription = Schemas_activity.Repository_subscription
-module Security_and_analysis = Schemas_5c1ea8c8.Security_and_analysis
+module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 
 module Security_and_analysis_advanced_security =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security
+  Schemas_4fdb5627.Security_and_analysis_advanced_security
 
 module Security_and_analysis_advanced_security_status =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security_status
+  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
 
 module Security_and_analysis_code_security =
-  Schemas_5c1ea8c8.Security_and_analysis_code_security
+  Schemas_4fdb5627.Security_and_analysis_code_security
 
 module Security_and_analysis_dependabot_security_updates =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
 
 module Security_and_analysis_dependabot_security_updates_status =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates_status
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates_status
 
 module Security_and_analysis_secret_scanning_delegated_bypass_options =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options
 
 module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_user = Schemas_9dead1de.Simple_user
 module Stargazer = Schemas_activity.Stargazer
 module Stargazer_history = Schemas_activity.Stargazer_history
 module Starred_repository = Schemas_activity.Starred_repository
-module Sub_issues_summary = Schemas_2509a66a.Sub_issues_summary
+module Sub_issues_summary = Schemas_602fe12b.Sub_issues_summary
 module Thread = Schemas_activity.Thread
 module Thread_subject = Schemas_activity.Thread_subject
 module Thread_subscription = Schemas_activity.Thread_subscription

@@ -4,64 +4,63 @@
 
 (** {1 Types} *)
 
-module Author_association = Schemas_99df5659.Author_association
-module Code_of_conduct_simple = Schemas_345763e4.Code_of_conduct_simple
+module Author_association = Schemas_bb59995c.Author_association
+module Code_of_conduct_simple = Schemas_e5b0c282.Code_of_conduct_simple
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
-module Cvss_severities = Schemas_acfacb0f.Cvss_severities
-module Cvss_severities_cvss_v3 = Schemas_acfacb0f.Cvss_severities_cvss_v3
-module Cvss_severities_cvss_v4 = Schemas_acfacb0f.Cvss_severities_cvss_v4
-module Full_repository = Schemas_345763e4.Full_repository
+module Cvss_severities = Schemas_d3c8831d.Cvss_severities
+module Cvss_severities_cvss_v3 = Schemas_d3c8831d.Cvss_severities_cvss_v3
+module Cvss_severities_cvss_v4 = Schemas_d3c8831d.Cvss_severities_cvss_v4
+module Full_repository = Schemas_e5b0c282.Full_repository
 
 module Full_repository_merge_commit_message =
-  Schemas_345763e4.Full_repository_merge_commit_message
+  Schemas_e5b0c282.Full_repository_merge_commit_message
 
 module Full_repository_merge_commit_title =
-  Schemas_345763e4.Full_repository_merge_commit_title
+  Schemas_e5b0c282.Full_repository_merge_commit_title
 
 module Full_repository_permissions =
-  Schemas_b066a43a.Full_repository_permissions
+  Schemas_716ddcf9.Full_repository_permissions
 
 module Full_repository_squash_merge_commit_message =
-  Schemas_345763e4.Full_repository_squash_merge_commit_message
+  Schemas_e5b0c282.Full_repository_squash_merge_commit_message
 
 module Full_repository_squash_merge_commit_title =
-  Schemas_345763e4.Full_repository_squash_merge_commit_title
+  Schemas_e5b0c282.Full_repository_squash_merge_commit_title
 
 module Global_advisory = Schemas_security_advisories.Global_advisory
 
 module Global_advisory_credits_item =
   Schemas_security_advisories.Global_advisory_credits_item
 
-module Global_advisory_cwes_item =
-  Schemas_security_advisories.Global_advisory_cwes_item
+module Global_advisory_cwes_item = Schemas_c4c6d51d.Global_advisory_cwes_item
 
 module Global_advisory_identifiers_item =
-  Schemas_security_advisories.Global_advisory_identifiers_item
+  Schemas_c4c6d51d.Global_advisory_identifiers_item
 
 module Global_advisory_identifiers_item_type =
-  Schemas_security_advisories.Global_advisory_identifiers_item_type
+  Schemas_c4c6d51d.Global_advisory_identifiers_item_type
 
 module Global_advisory_severity =
   Schemas_security_advisories.Global_advisory_severity
 
 module Global_advisory_type = Schemas_security_advisories.Global_advisory_type
-module License_simple = Schemas_62e6ad9a.License_simple
+module License_simple = Schemas_2ed823b1.License_simple
 
 module Private_vulnerability_report_create =
   Schemas_security_advisories.Private_vulnerability_report_create
 
-module Repository = Schemas_fa5c9b71.Repository
-module Repository_advisory = Schemas_security_advisories.Repository_advisory
+module Repository = Schemas_9dfdcbde.Repository
+module Repository_advisory = Schemas_c4c6d51d.Repository_advisory
 
 module Repository_advisory_comment =
   Schemas_security_advisories.Repository_advisory_comment
@@ -82,23 +81,21 @@ module Repository_advisory_create_vulnerabilities_item_package =
   Schemas_security_advisories
   .Repository_advisory_create_vulnerabilities_item_package
 
-module Repository_advisory_credit =
-  Schemas_security_advisories.Repository_advisory_credit
+module Repository_advisory_credit = Schemas_c4c6d51d.Repository_advisory_credit
 
 module Repository_advisory_credit_state =
-  Schemas_security_advisories.Repository_advisory_credit_state
+  Schemas_c4c6d51d.Repository_advisory_credit_state
 
 module Repository_advisory_credits_item =
-  Schemas_security_advisories.Repository_advisory_credits_item
+  Schemas_c4c6d51d.Repository_advisory_credits_item
 
 module Repository_advisory_severity =
-  Schemas_security_advisories.Repository_advisory_severity
+  Schemas_c4c6d51d.Repository_advisory_severity
 
-module Repository_advisory_state =
-  Schemas_security_advisories.Repository_advisory_state
+module Repository_advisory_state = Schemas_c4c6d51d.Repository_advisory_state
 
 module Repository_advisory_submission =
-  Schemas_security_advisories.Repository_advisory_submission
+  Schemas_c4c6d51d.Repository_advisory_submission
 
 module Repository_advisory_update =
   Schemas_security_advisories.Repository_advisory_update
@@ -107,70 +104,70 @@ module Repository_advisory_update_state =
   Schemas_security_advisories.Repository_advisory_update_state
 
 module Repository_advisory_vulnerability =
-  Schemas_security_advisories.Repository_advisory_vulnerability
+  Schemas_c4c6d51d.Repository_advisory_vulnerability
 
 module Repository_code_search_index_status =
-  Schemas_fa5c9b71.Repository_code_search_index_status
+  Schemas_9dfdcbde.Repository_code_search_index_status
 
 module Repository_merge_commit_message =
-  Schemas_fa5c9b71.Repository_merge_commit_message
+  Schemas_9dfdcbde.Repository_merge_commit_message
 
 module Repository_merge_commit_title =
-  Schemas_fa5c9b71.Repository_merge_commit_title
+  Schemas_9dfdcbde.Repository_merge_commit_title
 
-module Repository_permissions = Schemas_7658fc2c.Repository_permissions
+module Repository_permissions = Schemas_a6ca531f.Repository_permissions
 
 module Repository_pull_request_creation_policy =
-  Schemas_fa5c9b71.Repository_pull_request_creation_policy
+  Schemas_9dfdcbde.Repository_pull_request_creation_policy
 
 module Repository_squash_merge_commit_message =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_message
+  Schemas_9dfdcbde.Repository_squash_merge_commit_message
 
 module Repository_squash_merge_commit_title =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_title
+  Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
 module Security_advisory_credit_types =
-  Schemas_security_advisories.Security_advisory_credit_types
+  Schemas_c4c6d51d.Security_advisory_credit_types
 
 module Security_advisory_ecosystems =
-  Schemas_security_advisories.Security_advisory_ecosystems
+  Schemas_c4c6d51d.Security_advisory_ecosystems
 
-module Security_advisory_epss = Schemas_acfacb0f.Security_advisory_epss
-module Security_and_analysis = Schemas_5c1ea8c8.Security_and_analysis
+module Security_advisory_epss = Schemas_d3c8831d.Security_advisory_epss
+module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 
 module Security_and_analysis_advanced_security =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security
+  Schemas_4fdb5627.Security_and_analysis_advanced_security
 
 module Security_and_analysis_advanced_security_status =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security_status
+  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
 
 module Security_and_analysis_code_security =
-  Schemas_5c1ea8c8.Security_and_analysis_code_security
+  Schemas_4fdb5627.Security_and_analysis_code_security
 
 module Security_and_analysis_dependabot_security_updates =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
 
 module Security_and_analysis_dependabot_security_updates_status =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates_status
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates_status
 
 module Security_and_analysis_secret_scanning_delegated_bypass_options =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options
 
 module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
-module Simple_repository = Schemas_ffecd695.Simple_repository
-module Simple_user = Schemas_4aaed86b.Simple_user
-module Team = Schemas_35c28a24.Team
-module Team_access_source = Schemas_35c28a24.Team_access_source
-module Team_permissions = Schemas_35c28a24.Team_permissions
-module Team_simple = Schemas_35c28a24.Team_simple
-module Team_simple_type = Schemas_35c28a24.Team_simple_type
+module Simple_repository = Schemas_7841dec4.Simple_repository
+module Simple_user = Schemas_9dead1de.Simple_user
+module Team = Schemas_29f80392.Team
+module Team_access_source = Schemas_29f80392.Team_access_source
+module Team_permissions = Schemas_29f80392.Team_permissions
+module Team_simple = Schemas_29f80392.Team_simple
+module Team_simple_type = Schemas_29f80392.Team_simple_type
 module Vulnerability = Schemas_security_advisories.Vulnerability
-module Vulnerability_package = Schemas_security_advisories.Vulnerability_package
+module Vulnerability_package = Schemas_c4c6d51d.Vulnerability_package
 
 (** Type of the [type] parameter of {!val-list_global_advisories}. *)
 module List_global_advisories_type : sig

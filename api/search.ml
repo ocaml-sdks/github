@@ -2,18 +2,18 @@
 
 [@@@warning "-30"]
 
-module Author_association = Schemas_99df5659.Author_association
-module Code_of_conduct = Schemas_c4ea92b8.Code_of_conduct
+module Author_association = Schemas_bb59995c.Author_association
+module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 module Code_search_result_item = Schemas_search.Code_search_result_item
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module Commit_search_result_item = Schemas_search.Commit_search_result_item
@@ -24,36 +24,36 @@ module Commit_search_result_item_commit =
 module Commit_search_result_item_commit_author =
   Schemas_search.Commit_search_result_item_commit_author
 
-module Enterprise = Schemas_3567c31e.Enterprise
+module Enterprise = Schemas_e4080804.Enterprise
 
 module File_commit_commit_parents_item =
   Schemas_ee80df32.File_commit_commit_parents_item
 
 module Fork_event_forkee_pull_request_creation_policy =
-  Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy
+  Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
 
 module Full_repository_permissions =
-  Schemas_b066a43a.Full_repository_permissions
+  Schemas_716ddcf9.Full_repository_permissions
 
 module Git_user = Schemas_945e40c2.Git_user
-module Integration = Schemas_5629bb55.Integration
-module Integration_owner = Schemas_5629bb55.Integration_owner
-module Integration_permissions = Schemas_5629bb55.Integration_permissions
-module Issue_comment = Schemas_2509a66a.Issue_comment
-module Issue_comment_minimized = Schemas_2509a66a.Issue_comment_minimized
-module Issue_dependencies_summary = Schemas_2509a66a.Issue_dependencies_summary
-module Issue_field_value = Schemas_2509a66a.Issue_field_value
+module Integration = Schemas_591687d8.Integration
+module Integration_owner = Schemas_591687d8.Integration_owner
+module Integration_permissions = Schemas_591687d8.Integration_permissions
+module Issue_comment = Schemas_602fe12b.Issue_comment
+module Issue_comment_minimized = Schemas_602fe12b.Issue_comment_minimized
+module Issue_dependencies_summary = Schemas_602fe12b.Issue_dependencies_summary
+module Issue_field_value = Schemas_602fe12b.Issue_field_value
 
 module Issue_field_value_data_type =
-  Schemas_2509a66a.Issue_field_value_data_type
+  Schemas_602fe12b.Issue_field_value_data_type
 
 module Issue_field_value_multi_select_options_item =
-  Schemas_2509a66a.Issue_field_value_multi_select_options_item
+  Schemas_602fe12b.Issue_field_value_multi_select_options_item
 
 module Issue_field_value_single_select_option =
-  Schemas_2509a66a.Issue_field_value_single_select_option
+  Schemas_602fe12b.Issue_field_value_single_select_option
 
-module Issue_field_value_value = Schemas_2509a66a.Issue_field_value_value
+module Issue_field_value_value = Schemas_602fe12b.Issue_field_value_value
 module Issue_search_result_item = Schemas_search.Issue_search_result_item
 
 module Issue_search_result_item_labels_item =
@@ -62,43 +62,43 @@ module Issue_search_result_item_labels_item =
 module Issue_search_result_item_pull_request =
   Schemas_search.Issue_search_result_item_pull_request
 
-module Issue_status = Schemas_2509a66a.Issue_status
-module Issue_type = Schemas_f4e7d67a.Issue_type
-module Issue_type_color = Schemas_f4e7d67a.Issue_type_color
+module Issue_status = Schemas_602fe12b.Issue_status
+module Issue_type = Schemas_6ee156b4.Issue_type
+module Issue_type_color = Schemas_6ee156b4.Issue_type_color
 module Label_search_result_item = Schemas_search.Label_search_result_item
-module License_simple = Schemas_62e6ad9a.License_simple
-module Milestone = Schemas_5e2b74ea.Milestone
-module Milestone_state = Schemas_5e2b74ea.Milestone_state
-module Minimal_repository = Schemas_4e0e3409.Minimal_repository
-module Minimal_repository_license = Schemas_4e0e3409.Minimal_repository_license
+module License_simple = Schemas_2ed823b1.License_simple
+module Milestone = Schemas_f2679e2f.Milestone
+module Milestone_state = Schemas_f2679e2f.Milestone_state
+module Minimal_repository = Schemas_bcba3c72.Minimal_repository
+module Minimal_repository_license = Schemas_bcba3c72.Minimal_repository_license
 
 module Minimal_repository_permissions =
-  Schemas_4e0e3409.Minimal_repository_permissions
+  Schemas_bcba3c72.Minimal_repository_permissions
 
-module Pinned_issue_comment = Schemas_2509a66a.Pinned_issue_comment
-module Reaction_rollup = Schemas_097579a1.Reaction_rollup
+module Pinned_issue_comment = Schemas_602fe12b.Pinned_issue_comment
+module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
 module Repo_search_result_item = Schemas_search.Repo_search_result_item
-module Repository = Schemas_fa5c9b71.Repository
+module Repository = Schemas_9dfdcbde.Repository
 
 module Repository_code_search_index_status =
-  Schemas_fa5c9b71.Repository_code_search_index_status
+  Schemas_9dfdcbde.Repository_code_search_index_status
 
 module Repository_merge_commit_message =
-  Schemas_fa5c9b71.Repository_merge_commit_message
+  Schemas_9dfdcbde.Repository_merge_commit_message
 
 module Repository_merge_commit_title =
-  Schemas_fa5c9b71.Repository_merge_commit_title
+  Schemas_9dfdcbde.Repository_merge_commit_title
 
-module Repository_permissions = Schemas_7658fc2c.Repository_permissions
+module Repository_permissions = Schemas_a6ca531f.Repository_permissions
 
 module Repository_pull_request_creation_policy =
-  Schemas_fa5c9b71.Repository_pull_request_creation_policy
+  Schemas_9dfdcbde.Repository_pull_request_creation_policy
 
 module Repository_squash_merge_commit_message =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_message
+  Schemas_9dfdcbde.Repository_squash_merge_commit_message
 
 module Repository_squash_merge_commit_title =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_title
+  Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
 module Search_result_text_matches_item =
   Schemas_search.Search_result_text_matches_item
@@ -106,35 +106,35 @@ module Search_result_text_matches_item =
 module Search_result_text_matches_item_matches_item =
   Schemas_search.Search_result_text_matches_item_matches_item
 
-module Security_and_analysis = Schemas_5c1ea8c8.Security_and_analysis
+module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 
 module Security_and_analysis_advanced_security =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security
+  Schemas_4fdb5627.Security_and_analysis_advanced_security
 
 module Security_and_analysis_advanced_security_status =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security_status
+  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
 
 module Security_and_analysis_code_security =
-  Schemas_5c1ea8c8.Security_and_analysis_code_security
+  Schemas_4fdb5627.Security_and_analysis_code_security
 
 module Security_and_analysis_dependabot_security_updates =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
 
 module Security_and_analysis_dependabot_security_updates_status =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates_status
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates_status
 
 module Security_and_analysis_secret_scanning_delegated_bypass_options =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options
 
 module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
-module Short_branch_commit = Schemas_ee80df32.Short_branch_commit
-module Simple_user = Schemas_4aaed86b.Simple_user
-module Sub_issues_summary = Schemas_2509a66a.Sub_issues_summary
+module Short_branch_commit = Schemas_f51078a5.Short_branch_commit
+module Simple_user = Schemas_9dead1de.Simple_user
+module Sub_issues_summary = Schemas_602fe12b.Sub_issues_summary
 module Topic_search_result_item = Schemas_search.Topic_search_result_item
 
 module Topic_search_result_item_related_item =

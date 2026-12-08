@@ -34,7 +34,7 @@ end
 @canonical Github_api.Copilot_space_owner *)
 module Copilot_space_owner : sig
   type t =
-    | Simple_user of Schemas_4aaed86b.Simple_user.t  (** A GitHub user. *)
+    | Simple_user of Schemas_9dead1de.Simple_user.t  (** A GitHub user. *)
     | Organization_simple of Schemas_958624df.Organization_simple.t
         (** A GitHub organization. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
@@ -175,7 +175,7 @@ Example: [Help with React development patterns and best practices]. *)
 Example: [no_access]. *)
     owner : Copilot_space_owner.t;
         (** The user or organization that owns this space. *)
-    creator : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    creator : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     created_at : Ptime.t option;
         (** The date and time the space was created.
 
@@ -207,7 +207,7 @@ Example: [https://api.github.com/organizations/1/copilot-spaces/5]. *)
     ?general_instructions:string ->
     base_role:Copilot_space_base_role.t ->
     owner:Copilot_space_owner.t ->
-    creator:Schemas_4aaed86b.Simple_user.t ->
+    creator:Schemas_9dead1de.Simple_user.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     html_url:string ->

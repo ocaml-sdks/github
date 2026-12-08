@@ -100,7 +100,7 @@ module Issue_type_webhook : sig
   type t = {
     id : int64;  (** The unique identifier of the issue type. *)
     name : string;  (** The name of the issue type. *)
-    color : Schemas_f4e7d67a.Issue_type_color.t option;
+    color : Schemas_6ee156b4.Issue_type_color.t option;
         (** The color of the issue type. *)
   }
 
@@ -110,7 +110,7 @@ module Issue_type_webhook : sig
   val make :
     id:int64 ->
     name:string ->
-    ?color:Schemas_f4e7d67a.Issue_type_color.t ->
+    ?color:Schemas_6ee156b4.Issue_type_color.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -145,7 +145,7 @@ module Issue_reference : sig
     state : string;  (** The state of the referenced issue. *)
     state_reason : string option;
         (** The reason for the referenced issue's state. *)
-    repository : Schemas_ffecd695.Simple_repository.t;
+    repository : Schemas_7841dec4.Simple_repository.t;
         (** A GitHub repository. *)
     issue_type : Issue_reference_issue_type.t option;
         (** The type of the referenced issue. *)
@@ -159,7 +159,7 @@ module Issue_reference : sig
     title:string ->
     state:string ->
     ?state_reason:string ->
-    repository:Schemas_ffecd695.Simple_repository.t ->
+    repository:Schemas_7841dec4.Simple_repository.t ->
     ?issue_type:Issue_reference_issue_type.t ->
     unit ->
     t
@@ -217,23 +217,23 @@ module Issue_event : sig
     node_id : string;  (** Example: [MDEwOklzc3VlRXZlbnQx]. *)
     url : string;
         (** Example: [https://api.github.com/repos/octocat/Hello-World/issues/events/1]. *)
-    actor : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     event : string;  (** Example: [closed]. *)
     commit_id : string option;
         (** Example: [6dcb09b5b57875f334f61aebed695e2e4193db5e]. *)
     commit_url : string option;
         (** Example: [https://api.github.com/repos/octocat/Hello-World/commits/6dcb09b5b57875f334f61aebed695e2e4193db5e]. *)
     created_at : Ptime.t option;  (** Example: [2011-04-14T16:00:49Z]. *)
-    issue : Schemas_2aaa9c09.Issue.t option;
+    issue : Schemas_92fa0394.Issue.t option;
         (** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. *)
     label : Issue_event_label.t option;  (** Issue Event Label *)
-    assignee : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    assigner : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    review_requester : Schemas_4aaed86b.Simple_user.t option;
+    assignee : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
+    assigner : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
+    review_requester : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
-    requested_reviewer : Schemas_4aaed86b.Simple_user.t option;
+    requested_reviewer : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
-    requested_team : Schemas_35c28a24.Team.t option;
+    requested_team : Schemas_29f80392.Team.t option;
         (** Groups of organization members that gives permissions on specified repositories. *)
     dismissed_review : Issue_event_dismissed_review.t option;
     milestone : Issue_event_milestone.t option;  (** Issue Event Milestone *)
@@ -252,12 +252,12 @@ module Issue_event : sig
         (** A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events). *)
     intent : Issue_event_intent.t option;
         (** The intent behind an agent's action on an issue, including the rationale and confidence. Present (and [null] when the event carried no agent intent) on supported event types while the issue suggestions feature is enabled for the repository; the property is omitted entirely when the feature is disabled or the event type does not support intent. *)
-    author_association : Schemas_99df5659.Author_association.t option;
+    author_association : Schemas_bb59995c.Author_association.t option;
         (** How the author is associated with the repository.
 
 Example: [OWNER]. *)
     lock_reason : string option;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
   }
 
@@ -268,18 +268,18 @@ Example: [OWNER]. *)
     id:int64 ->
     node_id:string ->
     url:string ->
-    ?actor:Schemas_4aaed86b.Simple_user.t ->
+    ?actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     ?created_at:Ptime.t ->
-    ?issue:Schemas_2aaa9c09.Issue.t ->
+    ?issue:Schemas_92fa0394.Issue.t ->
     ?label:Issue_event_label.t ->
-    ?assignee:Schemas_4aaed86b.Simple_user.t ->
-    ?assigner:Schemas_4aaed86b.Simple_user.t ->
-    ?review_requester:Schemas_4aaed86b.Simple_user.t ->
-    ?requested_reviewer:Schemas_4aaed86b.Simple_user.t ->
-    ?requested_team:Schemas_35c28a24.Team.t ->
+    ?assignee:Schemas_9dead1de.Simple_user.t ->
+    ?assigner:Schemas_9dead1de.Simple_user.t ->
+    ?review_requester:Schemas_9dead1de.Simple_user.t ->
+    ?requested_reviewer:Schemas_9dead1de.Simple_user.t ->
+    ?requested_team:Schemas_29f80392.Team.t ->
     ?dismissed_review:Issue_event_dismissed_review.t ->
     ?milestone:Issue_event_milestone.t ->
     ?project_card:Issue_event_project_card.t ->
@@ -291,9 +291,9 @@ Example: [OWNER]. *)
     ?blocked_by:Issue_reference.t ->
     ?blocking:Issue_reference.t ->
     ?intent:Issue_event_intent.t ->
-    ?author_association:Schemas_99df5659.Author_association.t ->
+    ?author_association:Schemas_bb59995c.Author_association.t ->
     ?lock_reason:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -429,12 +429,12 @@ module Labeled_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     label : Labeled_issue_event_label.t;
     intent : Issue_event_intent.t option;
@@ -448,12 +448,12 @@ module Labeled_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     label:Labeled_issue_event_label.t ->
     ?intent:Issue_event_intent.t ->
     unit ->
@@ -469,12 +469,12 @@ module Unlabeled_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     label : Labeled_issue_event_label.t;
     intent : Issue_event_intent.t option;
@@ -488,12 +488,12 @@ module Unlabeled_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     label:Labeled_issue_event_label.t ->
     ?intent:Issue_event_intent.t ->
     unit ->
@@ -509,15 +509,15 @@ module Assigned_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    assignee : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    assigner : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    assignee : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+    assigner : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     intent : Issue_event_intent.t option;
         (** The intent behind an agent's action on an issue, including the rationale and confidence. Present (and [null] when the event carried no agent intent) on supported event types while the issue suggestions feature is enabled for the repository; the property is omitted entirely when the feature is disabled or the event type does not support intent. *)
   }
@@ -529,14 +529,14 @@ module Assigned_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
-    assignee:Schemas_4aaed86b.Simple_user.t ->
-    assigner:Schemas_4aaed86b.Simple_user.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
+    assignee:Schemas_9dead1de.Simple_user.t ->
+    assigner:Schemas_9dead1de.Simple_user.t ->
     ?intent:Issue_event_intent.t ->
     unit ->
     t
@@ -551,15 +551,15 @@ module Unassigned_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    assignee : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    assigner : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    assignee : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+    assigner : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
   }
 
   val jsont : t Jsont.t
@@ -569,14 +569,14 @@ module Unassigned_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
-    assignee:Schemas_4aaed86b.Simple_user.t ->
-    assigner:Schemas_4aaed86b.Simple_user.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
+    assignee:Schemas_9dead1de.Simple_user.t ->
+    assigner:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -603,12 +603,12 @@ module Milestoned_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     milestone : Milestoned_issue_event_milestone.t;
   }
@@ -620,12 +620,12 @@ module Milestoned_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     milestone:Milestoned_issue_event_milestone.t ->
     unit ->
     t
@@ -640,12 +640,12 @@ module Demilestoned_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     milestone : Milestoned_issue_event_milestone.t;
   }
@@ -657,12 +657,12 @@ module Demilestoned_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     milestone:Milestoned_issue_event_milestone.t ->
     unit ->
     t
@@ -690,12 +690,12 @@ module Renamed_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     rename : Renamed_issue_event_rename.t;
   }
@@ -707,12 +707,12 @@ module Renamed_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     rename:Renamed_issue_event_rename.t ->
     unit ->
     t
@@ -727,17 +727,17 @@ module Review_requested_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    review_requester : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    requested_team : Schemas_35c28a24.Team.t option;
+    review_requester : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+    requested_team : Schemas_29f80392.Team.t option;
         (** Groups of organization members that gives permissions on specified repositories. *)
-    requested_reviewer : Schemas_4aaed86b.Simple_user.t option;
+    requested_reviewer : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
   }
 
@@ -748,15 +748,15 @@ module Review_requested_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
-    review_requester:Schemas_4aaed86b.Simple_user.t ->
-    ?requested_team:Schemas_35c28a24.Team.t ->
-    ?requested_reviewer:Schemas_4aaed86b.Simple_user.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
+    review_requester:Schemas_9dead1de.Simple_user.t ->
+    ?requested_team:Schemas_29f80392.Team.t ->
+    ?requested_reviewer:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -770,17 +770,17 @@ module Review_request_removed_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    review_requester : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    requested_team : Schemas_35c28a24.Team.t option;
+    review_requester : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+    requested_team : Schemas_29f80392.Team.t option;
         (** Groups of organization members that gives permissions on specified repositories. *)
-    requested_reviewer : Schemas_4aaed86b.Simple_user.t option;
+    requested_reviewer : Schemas_9dead1de.Simple_user.t option;
         (** A GitHub user. *)
   }
 
@@ -791,15 +791,15 @@ module Review_request_removed_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
-    review_requester:Schemas_4aaed86b.Simple_user.t ->
-    ?requested_team:Schemas_35c28a24.Team.t ->
-    ?requested_reviewer:Schemas_4aaed86b.Simple_user.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
+    review_requester:Schemas_9dead1de.Simple_user.t ->
+    ?requested_team:Schemas_29f80392.Team.t ->
+    ?requested_reviewer:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -837,12 +837,12 @@ module Review_dismissed_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     dismissed_review : Review_dismissed_issue_event_dismissed_review.t;
   }
@@ -854,12 +854,12 @@ module Review_dismissed_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     dismissed_review:Review_dismissed_issue_event_dismissed_review.t ->
     unit ->
     t
@@ -874,12 +874,12 @@ module Locked_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     lock_reason : string option;  (** Example: ["off-topic"]. *)
   }
@@ -891,12 +891,12 @@ module Locked_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?lock_reason:string ->
     unit ->
     t
@@ -939,12 +939,12 @@ module Added_to_project_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     project_card : Added_to_project_issue_event_project_card.t option;
   }
@@ -956,12 +956,12 @@ module Added_to_project_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?project_card:Added_to_project_issue_event_project_card.t ->
     unit ->
     t
@@ -976,12 +976,12 @@ module Moved_column_in_project_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     project_card : Added_to_project_issue_event_project_card.t option;
   }
@@ -993,12 +993,12 @@ module Moved_column_in_project_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?project_card:Added_to_project_issue_event_project_card.t ->
     unit ->
     t
@@ -1013,12 +1013,12 @@ module Removed_from_project_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     project_card : Added_to_project_issue_event_project_card.t option;
   }
@@ -1030,12 +1030,12 @@ module Removed_from_project_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?project_card:Added_to_project_issue_event_project_card.t ->
     unit ->
     t
@@ -1050,12 +1050,12 @@ module Converted_note_to_issue_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     project_card : Added_to_project_issue_event_project_card.t option;
   }
@@ -1067,12 +1067,12 @@ module Converted_note_to_issue_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?project_card:Added_to_project_issue_event_project_card.t ->
     unit ->
     t
@@ -1087,12 +1087,12 @@ module Issue_type_added_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     issue_type : Issue_type_webhook.t option;  (** The type of issue. *)
     intent : Issue_event_intent.t option;
@@ -1106,12 +1106,12 @@ module Issue_type_added_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?issue_type:Issue_type_webhook.t ->
     ?intent:Issue_event_intent.t ->
     unit ->
@@ -1127,12 +1127,12 @@ module Issue_type_removed_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     prev_issue_type : Issue_type_webhook.t option;  (** The type of issue. *)
     intent : Issue_event_intent.t option;
@@ -1146,12 +1146,12 @@ module Issue_type_removed_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?prev_issue_type:Issue_type_webhook.t ->
     ?intent:Issue_event_intent.t ->
     unit ->
@@ -1167,12 +1167,12 @@ module Issue_type_changed_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     issue_type : Issue_type_webhook.t option;  (** The type of issue. *)
     prev_issue_type : Issue_type_webhook.t option;  (** The type of issue. *)
@@ -1187,12 +1187,12 @@ module Issue_type_changed_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?issue_type:Issue_type_webhook.t ->
     ?prev_issue_type:Issue_type_webhook.t ->
     ?intent:Issue_event_intent.t ->
@@ -1209,12 +1209,12 @@ module Sub_issue_added_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     sub_issue : Issue_reference.t option;
         (** A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events). *)
@@ -1227,12 +1227,12 @@ module Sub_issue_added_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?sub_issue:Issue_reference.t ->
     unit ->
     t
@@ -1247,12 +1247,12 @@ module Sub_issue_removed_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     sub_issue : Issue_reference.t option;
         (** A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events). *)
@@ -1265,12 +1265,12 @@ module Sub_issue_removed_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?sub_issue:Issue_reference.t ->
     unit ->
     t
@@ -1285,12 +1285,12 @@ module Parent_issue_added_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     parent_issue : Issue_reference.t option;
         (** A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events). *)
@@ -1303,12 +1303,12 @@ module Parent_issue_added_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?parent_issue:Issue_reference.t ->
     unit ->
     t
@@ -1323,12 +1323,12 @@ module Parent_issue_removed_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     parent_issue : Issue_reference.t option;
         (** A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events). *)
@@ -1341,12 +1341,12 @@ module Parent_issue_removed_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?parent_issue:Issue_reference.t ->
     unit ->
     t
@@ -1361,12 +1361,12 @@ module Blocked_by_added_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     blocked_by : Issue_reference.t option;
         (** A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events). *)
@@ -1379,12 +1379,12 @@ module Blocked_by_added_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?blocked_by:Issue_reference.t ->
     unit ->
     t
@@ -1399,12 +1399,12 @@ module Blocked_by_removed_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     blocked_by : Issue_reference.t option;
         (** A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events). *)
@@ -1417,12 +1417,12 @@ module Blocked_by_removed_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?blocked_by:Issue_reference.t ->
     unit ->
     t
@@ -1437,12 +1437,12 @@ module Blocking_added_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     blocking : Issue_reference.t option;
         (** A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events). *)
@@ -1455,12 +1455,12 @@ module Blocking_added_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?blocking:Issue_reference.t ->
     unit ->
     t
@@ -1475,12 +1475,12 @@ module Blocking_removed_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     blocking : Issue_reference.t option;
         (** A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency events). *)
@@ -1493,12 +1493,12 @@ module Blocking_removed_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?blocking:Issue_reference.t ->
     unit ->
     t
@@ -1704,7 +1704,7 @@ end
 module Timeline_comment_event : sig
   type t = {
     event : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     id : int64;  (** Unique identifier of the issue comment
 
 Example: [42]. *)
@@ -1720,20 +1720,20 @@ Example: [What version of Safari were you using when you observed this bug?]. *)
     body_text : string option;
     body_html : string option;
     html_url : string;
-    user : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     created_at : Ptime.t option;  (** Example: [2011-04-14T16:00:49Z]. *)
     updated_at : Ptime.t option;  (** Example: [2011-04-14T16:00:49Z]. *)
     issue_url : string;
-    author_association : Schemas_99df5659.Author_association.t;
+    author_association : Schemas_bb59995c.Author_association.t;
         (** How the author is associated with the repository.
 
 Example: [OWNER]. *)
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    reactions : Schemas_097579a1.Reaction_rollup.t option;
-    pin : Schemas_2509a66a.Pinned_issue_comment.t option;
+    reactions : Schemas_ed0096a0.Reaction_rollup.t option;
+    pin : Schemas_602fe12b.Pinned_issue_comment.t option;
         (** Context around who pinned an issue comment and when it was pinned. *)
-    minimized : Schemas_2509a66a.Issue_comment_minimized.t option;
+    minimized : Schemas_602fe12b.Issue_comment_minimized.t option;
         (** Details about why an issue comment was minimized. *)
   }
 
@@ -1742,7 +1742,7 @@ Example: [OWNER]. *)
 
   val make :
     event:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     id:int64 ->
     node_id:string ->
     url:string ->
@@ -1750,15 +1750,15 @@ Example: [OWNER]. *)
     ?body_text:string ->
     ?body_html:string ->
     html_url:string ->
-    user:Schemas_4aaed86b.Simple_user.t ->
+    user:Schemas_9dead1de.Simple_user.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     issue_url:string ->
-    author_association:Schemas_99df5659.Author_association.t ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
-    ?reactions:Schemas_097579a1.Reaction_rollup.t ->
-    ?pin:Schemas_2509a66a.Pinned_issue_comment.t ->
-    ?minimized:Schemas_2509a66a.Issue_comment_minimized.t ->
+    author_association:Schemas_bb59995c.Author_association.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
+    ?reactions:Schemas_ed0096a0.Reaction_rollup.t ->
+    ?pin:Schemas_602fe12b.Pinned_issue_comment.t ->
+    ?minimized:Schemas_602fe12b.Issue_comment_minimized.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1770,14 +1770,14 @@ end
 module Timeline_cross_referenced_event_source : sig
   type t = {
     type_ : string option;
-    issue : Schemas_2aaa9c09.Issue.t option;
+    issue : Schemas_92fa0394.Issue.t option;
         (** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?type_:string -> ?issue:Schemas_2aaa9c09.Issue.t -> unit -> t
+  val make : ?type_:string -> ?issue:Schemas_92fa0394.Issue.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1787,7 +1787,7 @@ end
 module Timeline_cross_referenced_event : sig
   type t = {
     event : string;
-    actor : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     source : Timeline_cross_referenced_event_source.t;
@@ -1798,7 +1798,7 @@ module Timeline_cross_referenced_event : sig
 
   val make :
     event:string ->
-    ?actor:Schemas_4aaed86b.Simple_user.t ->
+    ?actor:Schemas_9dead1de.Simple_user.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     source:Timeline_cross_referenced_event_source.t ->
@@ -1863,7 +1863,7 @@ module Timeline_reviewed_event : sig
 
 Example: [42]. *)
     node_id : string;  (** Example: [MDE3OlB1bGxSZXF1ZXN0UmV2aWV3ODA=]. *)
-    user : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    user : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     body : string option;
         (** The text of the review.
 
@@ -1882,7 +1882,7 @@ Example: [This looks great.]. *)
 Example: [54bb654c9e6025347f57900a4a5c2313a96b8035]. *)
     body_html : string option;
     body_text : string option;
-    author_association : Schemas_99df5659.Author_association.t;
+    author_association : Schemas_bb59995c.Author_association.t;
         (** How the author is associated with the repository.
 
 Example: [OWNER]. *)
@@ -1895,7 +1895,7 @@ Example: [OWNER]. *)
     event:string ->
     id:int64 ->
     node_id:string ->
-    user:Schemas_4aaed86b.Simple_user.t ->
+    user:Schemas_9dead1de.Simple_user.t ->
     ?body:string ->
     state:string ->
     html_url:string ->
@@ -1906,7 +1906,7 @@ Example: [OWNER]. *)
     commit_id:string ->
     ?body_html:string ->
     ?body_text:string ->
-    author_association:Schemas_99df5659.Author_association.t ->
+    author_association:Schemas_bb59995c.Author_association.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1966,14 +1966,14 @@ module Timeline_assigned_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    assignee : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    assignee : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     intent : Issue_event_intent.t option;
         (** The intent behind an agent's action on an issue, including the rationale and confidence. Present (and [null] when the event carried no agent intent) on supported event types while the issue suggestions feature is enabled for the repository; the property is omitted entirely when the feature is disabled or the event type does not support intent. *)
   }
@@ -1985,13 +1985,13 @@ module Timeline_assigned_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
-    assignee:Schemas_4aaed86b.Simple_user.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
+    assignee:Schemas_9dead1de.Simple_user.t ->
     ?intent:Issue_event_intent.t ->
     unit ->
     t
@@ -2006,14 +2006,14 @@ module Timeline_unassigned_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    assignee : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    assignee : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
   }
 
   val jsont : t Jsont.t
@@ -2023,13 +2023,13 @@ module Timeline_unassigned_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
-    assignee:Schemas_4aaed86b.Simple_user.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
+    assignee:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2043,12 +2043,12 @@ module State_change_issue_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
     state_reason : string option;
     intent : Issue_event_intent.t option;
@@ -2062,12 +2062,12 @@ module State_change_issue_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     ?state_reason:string ->
     ?intent:Issue_event_intent.t ->
     unit ->
@@ -2083,12 +2083,12 @@ module Timeline_connected_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
   }
 
@@ -2099,12 +2099,12 @@ module Timeline_connected_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2118,12 +2118,12 @@ module Timeline_disconnected_event : sig
     id : int64;
     node_id : string;
     url : string;
-    actor : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     event : string;
     commit_id : string option;
     commit_url : string option;
     created_at : string;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
   }
 
@@ -2134,12 +2134,12 @@ module Timeline_disconnected_event : sig
     id:int64 ->
     node_id:string ->
     url:string ->
-    actor:Schemas_4aaed86b.Simple_user.t ->
+    actor:Schemas_9dead1de.Simple_user.t ->
     event:string ->
     ?commit_id:string ->
     ?commit_url:string ->
     created_at:string ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

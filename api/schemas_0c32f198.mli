@@ -40,7 +40,7 @@ module Organization_invitation : sig
     created_at : string;
     failed_at : string option;
     failed_reason : string option;
-    inviter : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    inviter : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     team_count : int;
     node_id : string;  (** Example: ["MDIyOk9yZ2FuaXphdGlvbkludml0YXRpb24x"]. *)
     invitation_teams_url : string;
@@ -59,7 +59,7 @@ module Organization_invitation : sig
     created_at:string ->
     ?failed_at:string ->
     ?failed_reason:string ->
-    inviter:Schemas_4aaed86b.Simple_user.t ->
+    inviter:Schemas_9dead1de.Simple_user.t ->
     team_count:int ->
     node_id:string ->
     invitation_teams_url:string ->

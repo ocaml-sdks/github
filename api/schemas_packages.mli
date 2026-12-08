@@ -65,8 +65,8 @@ Example: [super-linter]. *)
 
 Example: [1]. *)
     visibility : Package_visibility.t;  (** Example: [private]. *)
-    owner : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    repository : Schemas_4e0e3409.Minimal_repository.t option;
+    owner : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
+    repository : Schemas_bcba3c72.Minimal_repository.t option;
         (** Minimal Repository *)
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
@@ -83,8 +83,8 @@ Example: [1]. *)
     html_url:string ->
     version_count:int ->
     visibility:Package_visibility.t ->
-    ?owner:Schemas_4aaed86b.Simple_user.t ->
-    ?repository:Schemas_4e0e3409.Minimal_repository.t ->
+    ?owner:Schemas_9dead1de.Simple_user.t ->
+    ?repository:Schemas_bcba3c72.Minimal_repository.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     unit ->

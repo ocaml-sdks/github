@@ -235,9 +235,9 @@ module Codespace = struct
     name : string;
     display_name : string option;
     environment_id : string option;
-    owner : Schemas_4aaed86b.Simple_user.t;
-    billable_owner : Schemas_4aaed86b.Simple_user.t;
-    repository : Schemas_4e0e3409.Minimal_repository.t;
+    owner : Schemas_9dead1de.Simple_user.t;
+    billable_owner : Schemas_9dead1de.Simple_user.t;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
     machine : Codespace_machine.t option;
     devcontainer_path : string option;
     prebuild : bool option;
@@ -344,11 +344,11 @@ module Codespace = struct
          ~enc:(fun (r : t) -> r.display_name)
     |> Jsont.Object.mem "environment_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.environment_id)
-    |> Jsont.Object.mem "owner" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "owner" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "billable_owner" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "billable_owner" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.billable_owner)
-    |> Jsont.Object.mem "repository" Schemas_4e0e3409.Minimal_repository.jsont
+    |> Jsont.Object.mem "repository" Schemas_bcba3c72.Minimal_repository.jsont
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "machine" (Jsont.option Codespace_machine.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.machine)
@@ -695,9 +695,9 @@ module Codespace_with_full_repository = struct
     name : string;
     display_name : string option;
     environment_id : string option;
-    owner : Schemas_4aaed86b.Simple_user.t;
-    billable_owner : Schemas_4aaed86b.Simple_user.t;
-    repository : Schemas_345763e4.Full_repository.t;
+    owner : Schemas_9dead1de.Simple_user.t;
+    billable_owner : Schemas_9dead1de.Simple_user.t;
+    repository : Schemas_e5b0c282.Full_repository.t;
     machine : Codespace_machine.t option;
     devcontainer_path : string option;
     prebuild : bool option;
@@ -801,11 +801,11 @@ module Codespace_with_full_repository = struct
          ~enc:(fun (r : t) -> r.display_name)
     |> Jsont.Object.mem "environment_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.environment_id)
-    |> Jsont.Object.mem "owner" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "owner" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "billable_owner" Schemas_4aaed86b.Simple_user.jsont
+    |> Jsont.Object.mem "billable_owner" Schemas_9dead1de.Simple_user.jsont
          ~enc:(fun (r : t) -> r.billable_owner)
-    |> Jsont.Object.mem "repository" Schemas_345763e4.Full_repository.jsont
+    |> Jsont.Object.mem "repository" Schemas_e5b0c282.Full_repository.jsont
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "machine" (Jsont.option Codespace_machine.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.machine)

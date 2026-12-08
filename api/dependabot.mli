@@ -4,91 +4,90 @@
 
 (** {1 Types} *)
 
-module Code_of_conduct = Schemas_c4ea92b8.Code_of_conduct
+module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
-module Cvss_severities = Schemas_acfacb0f.Cvss_severities
-module Cvss_severities_cvss_v3 = Schemas_acfacb0f.Cvss_severities_cvss_v3
-module Cvss_severities_cvss_v4 = Schemas_acfacb0f.Cvss_severities_cvss_v4
-module Dependabot_alert = Schemas_dependabot.Dependabot_alert
+module Cvss_severities = Schemas_d3c8831d.Cvss_severities
+module Cvss_severities_cvss_v3 = Schemas_d3c8831d.Cvss_severities_cvss_v3
+module Cvss_severities_cvss_v4 = Schemas_d3c8831d.Cvss_severities_cvss_v4
+module Dependabot_alert = Schemas_cfc8bf20.Dependabot_alert
 
 module Dependabot_alert_dismissal_request_simple =
-  Schemas_dependabot.Dependabot_alert_dismissal_request_simple
+  Schemas_cfc8bf20.Dependabot_alert_dismissal_request_simple
 
 module Dependabot_alert_dismissal_request_simple_requester =
-  Schemas_dependabot.Dependabot_alert_dismissal_request_simple_requester
+  Schemas_cfc8bf20.Dependabot_alert_dismissal_request_simple_requester
 
 module Dependabot_alert_dismissal_request_simple_status =
-  Schemas_dependabot.Dependabot_alert_dismissal_request_simple_status
+  Schemas_cfc8bf20.Dependabot_alert_dismissal_request_simple_status
 
-module Dependabot_alert_package = Schemas_dependabot.Dependabot_alert_package
+module Dependabot_alert_package = Schemas_cfc8bf20.Dependabot_alert_package
 
 module Dependabot_alert_security_advisory =
-  Schemas_dependabot.Dependabot_alert_security_advisory
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory
 
 module Dependabot_alert_security_advisory_classification =
-  Schemas_dependabot.Dependabot_alert_security_advisory_classification
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory_classification
 
 module Dependabot_alert_security_advisory_cwes_item =
-  Schemas_dependabot.Dependabot_alert_security_advisory_cwes_item
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory_cwes_item
 
 module Dependabot_alert_security_advisory_identifiers_item =
-  Schemas_dependabot.Dependabot_alert_security_advisory_identifiers_item
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory_identifiers_item
 
 module Dependabot_alert_security_advisory_identifiers_item_type =
-  Schemas_dependabot.Dependabot_alert_security_advisory_identifiers_item_type
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory_identifiers_item_type
 
 module Dependabot_alert_security_advisory_references_item =
-  Schemas_dependabot.Dependabot_alert_security_advisory_references_item
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory_references_item
 
 module Dependabot_alert_security_advisory_severity =
-  Schemas_dependabot.Dependabot_alert_security_advisory_severity
+  Schemas_cfc8bf20.Dependabot_alert_security_advisory_severity
 
 module Dependabot_alert_security_vulnerability =
-  Schemas_dependabot.Dependabot_alert_security_vulnerability
+  Schemas_cfc8bf20.Dependabot_alert_security_vulnerability
 
 module Dependabot_alert_security_vulnerability_first_patched_version =
-  Schemas_dependabot
-  .Dependabot_alert_security_vulnerability_first_patched_version
+  Schemas_cfc8bf20.Dependabot_alert_security_vulnerability_first_patched_version
 
 module Dependabot_alert_security_vulnerability_severity =
-  Schemas_dependabot.Dependabot_alert_security_vulnerability_severity
+  Schemas_cfc8bf20.Dependabot_alert_security_vulnerability_severity
 
 module Dependabot_alert_with_repository =
   Schemas_dependabot.Dependabot_alert_with_repository
 
 module Dependabot_alert_with_repository_dependency =
-  Schemas_dependabot.Dependabot_alert_with_repository_dependency
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency
 
 module Dependabot_alert_with_repository_dependency_relationship =
-  Schemas_dependabot.Dependabot_alert_with_repository_dependency_relationship
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency_relationship
 
 module Dependabot_alert_with_repository_dependency_scope =
-  Schemas_dependabot.Dependabot_alert_with_repository_dependency_scope
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency_scope
 
 module Dependabot_alert_with_repository_dismissed_reason =
-  Schemas_dependabot.Dependabot_alert_with_repository_dismissed_reason
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_dismissed_reason
 
 module Dependabot_alert_with_repository_reachability =
-  Schemas_dependabot.Dependabot_alert_with_repository_reachability
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_reachability
 
 module Dependabot_alert_with_repository_reachability_reason =
-  Schemas_dependabot.Dependabot_alert_with_repository_reachability_reason
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_reachability_reason
 
 module Dependabot_alert_with_repository_reachability_verdict =
-  Schemas_dependabot.Dependabot_alert_with_repository_reachability_verdict
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_reachability_verdict
 
 module Dependabot_alert_with_repository_state =
-  Schemas_dependabot.Dependabot_alert_with_repository_state
+  Schemas_cfc8bf20.Dependabot_alert_with_repository_state
 
 module Dependabot_public_key = Schemas_dependabot.Dependabot_public_key
 
@@ -114,13 +113,13 @@ module Dependabot_secret = Schemas_dependabot.Dependabot_secret
 module Empty_object = Schemas_a044a305.Empty_object
 
 module Fork_event_forkee_pull_request_creation_policy =
-  Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy
+  Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
 
-module Minimal_repository = Schemas_4e0e3409.Minimal_repository
-module Minimal_repository_license = Schemas_4e0e3409.Minimal_repository_license
+module Minimal_repository = Schemas_bcba3c72.Minimal_repository
+module Minimal_repository_license = Schemas_bcba3c72.Minimal_repository_license
 
 module Minimal_repository_permissions =
-  Schemas_4e0e3409.Minimal_repository_permissions
+  Schemas_bcba3c72.Minimal_repository_permissions
 
 module Organization_actions_secret_visibility =
   Schemas_39bc84c9.Organization_actions_secret_visibility
@@ -128,35 +127,35 @@ module Organization_actions_secret_visibility =
 module Organization_dependabot_secret =
   Schemas_dependabot.Organization_dependabot_secret
 
-module Security_advisory_epss = Schemas_acfacb0f.Security_advisory_epss
-module Security_and_analysis = Schemas_5c1ea8c8.Security_and_analysis
+module Security_advisory_epss = Schemas_d3c8831d.Security_advisory_epss
+module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 
 module Security_and_analysis_advanced_security =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security
+  Schemas_4fdb5627.Security_and_analysis_advanced_security
 
 module Security_and_analysis_advanced_security_status =
-  Schemas_5c1ea8c8.Security_and_analysis_advanced_security_status
+  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
 
 module Security_and_analysis_code_security =
-  Schemas_5c1ea8c8.Security_and_analysis_code_security
+  Schemas_4fdb5627.Security_and_analysis_code_security
 
 module Security_and_analysis_dependabot_security_updates =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
 
 module Security_and_analysis_dependabot_security_updates_status =
-  Schemas_5c1ea8c8.Security_and_analysis_dependabot_security_updates_status
+  Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates_status
 
 module Security_and_analysis_secret_scanning_delegated_bypass_options =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options
 
 module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
-  Schemas_5c1ea8c8
+  Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
-module Simple_repository = Schemas_ffecd695.Simple_repository
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_repository = Schemas_7841dec4.Simple_repository
+module Simple_user = Schemas_9dead1de.Simple_user
 
 (** Type of the [has] parameter of {!val-list_alerts_for_enterprise}. *)
 module List_alerts_for_enterprise_has : sig

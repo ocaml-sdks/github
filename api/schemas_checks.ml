@@ -114,120 +114,6 @@ module Check_run_check_suite = struct
   let make ~id () = { id }
 end
 
-module Deployment_simple = struct
-  type t = {
-    url : string;
-    id : int64;
-    node_id : string;
-    task : string;
-    original_environment : string option;
-    environment : string;
-    description : string option;
-    created_at : Ptime.t option;
-    updated_at : Ptime.t option;
-    statuses_url : string;
-    repository_url : string;
-    transient_environment : bool option;
-    production_environment : bool option;
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Deployment_simple"
-      (fun
-        url
-        id
-        node_id
-        task
-        original_environment
-        environment
-        description
-        created_at
-        updated_at
-        statuses_url
-        repository_url
-        transient_environment
-        production_environment
-        performed_via_github_app
-      ->
-        {
-          url;
-          id;
-          node_id;
-          task;
-          original_environment;
-          environment;
-          description;
-          created_at;
-          updated_at;
-          statuses_url;
-          repository_url;
-          transient_environment;
-          production_environment;
-          performed_via_github_app;
-        })
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "task" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.task)
-    |> Jsont.Object.mem "original_environment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.original_environment)
-    |> Jsont.Object.mem "environment" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.environment)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "statuses_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.statuses_url)
-    |> Jsont.Object.mem "repository_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repository_url)
-    |> Jsont.Object.mem "transient_environment" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.transient_environment)
-    |> Jsont.Object.mem "production_environment" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.production_environment)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_5629bb55.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.performed_via_github_app)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~url ~id ~node_id ~task ?original_environment ~environment
-      ?description ?created_at ?updated_at ~statuses_url ~repository_url
-      ?transient_environment ?production_environment ?performed_via_github_app
-      () =
-    {
-      url;
-      id;
-      node_id;
-      task;
-      original_environment;
-      environment;
-      description;
-      created_at;
-      updated_at;
-      statuses_url;
-      repository_url;
-      transient_environment;
-      production_environment;
-      performed_via_github_app;
-    }
-end
-
 module Check_run = struct
   type t = {
     id : int64;
@@ -244,9 +130,9 @@ module Check_run = struct
     output : Check_run_output.t;
     name : string;
     check_suite : Check_run_check_suite.t option;
-    app : Schemas_5629bb55.Integration.t option;
-    pull_requests : Schemas_450e71c1.Pull_request_minimal.t list;
-    deployment : Deployment_simple.t option;
+    app : Schemas_591687d8.Integration.t option;
+    pull_requests : Schemas_a1779a0a.Pull_request_minimal.t list;
+    deployment : Schemas_759bab63.Deployment_simple.t option;
   }
 
   let jsont =
@@ -321,14 +207,15 @@ module Check_run = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "check_suite" (Jsont.option Check_run_check_suite.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.check_suite)
-    |> Jsont.Object.mem "app" (Jsont.option Schemas_5629bb55.Integration.jsont)
+    |> Jsont.Object.mem "app" (Jsont.option Schemas_591687d8.Integration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.app)
     |> Jsont.Object.mem "pull_requests"
          (Openapi_runtime.lenient []
-            (Jsont.list Schemas_450e71c1.Pull_request_minimal.jsont))
+            (Jsont.list Schemas_a1779a0a.Pull_request_minimal.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.pull_requests)
-    |> Jsont.Object.mem "deployment" (Jsont.option Deployment_simple.jsont)
+    |> Jsont.Object.mem "deployment"
+         (Jsont.option Schemas_759bab63.Deployment_simple.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deployment)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -521,12 +408,12 @@ module Check_suite = struct
     url : string option;
     before : string option;
     after : string option;
-    pull_requests : Schemas_450e71c1.Pull_request_minimal.t list option;
-    app : Schemas_5629bb55.Integration.t option;
-    repository : Schemas_4e0e3409.Minimal_repository.t;
+    pull_requests : Schemas_a1779a0a.Pull_request_minimal.t list option;
+    app : Schemas_591687d8.Integration.t option;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    head_commit : Schemas_9c5b6a99.Simple_commit.t;
+    head_commit : Schemas_0cc17e76.Simple_commit.t;
     latest_check_runs_count : int;
     check_runs_url : string;
     rerequestable : bool option;
@@ -596,12 +483,12 @@ module Check_suite = struct
     |> Jsont.Object.mem "after" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.after)
     |> Jsont.Object.mem "pull_requests"
-         (Jsont.option (Jsont.list Schemas_450e71c1.Pull_request_minimal.jsont))
+         (Jsont.option (Jsont.list Schemas_a1779a0a.Pull_request_minimal.jsont))
          ~dec_absent:Stdlib.Option.None
          ~enc:(fun (r : t) -> r.pull_requests)
-    |> Jsont.Object.mem "app" (Jsont.option Schemas_5629bb55.Integration.jsont)
+    |> Jsont.Object.mem "app" (Jsont.option Schemas_591687d8.Integration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.app)
-    |> Jsont.Object.mem "repository" Schemas_4e0e3409.Minimal_repository.jsont
+    |> Jsont.Object.mem "repository" Schemas_bcba3c72.Minimal_repository.jsont
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
@@ -611,7 +498,7 @@ module Check_suite = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "head_commit" Schemas_9c5b6a99.Simple_commit.jsont
+    |> Jsont.Object.mem "head_commit" Schemas_0cc17e76.Simple_commit.jsont
          ~enc:(fun (r : t) -> r.head_commit)
     |> Jsont.Object.mem "latest_check_runs_count"
          (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
@@ -694,7 +581,7 @@ end
 module Check_suite_preference = struct
   type t = {
     preferences : Check_suite_preference_preferences.t;
-    repository : Schemas_4e0e3409.Minimal_repository.t;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
   }
 
   let jsont =
@@ -702,7 +589,7 @@ module Check_suite_preference = struct
       (fun preferences repository -> { preferences; repository })
     |> Jsont.Object.mem "preferences" Check_suite_preference_preferences.jsont
          ~enc:(fun (r : t) -> r.preferences)
-    |> Jsont.Object.mem "repository" Schemas_4e0e3409.Minimal_repository.jsont
+    |> Jsont.Object.mem "repository" Schemas_bcba3c72.Minimal_repository.jsont
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

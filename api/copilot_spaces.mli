@@ -35,7 +35,7 @@ module Copilot_space_resources_attributes_item_resource_type =
   Schemas_copilot_spaces.Copilot_space_resources_attributes_item_resource_type
 
 module Organization_simple = Schemas_958624df.Organization_simple
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_user = Schemas_9dead1de.Simple_user
 
 (** The base role that determines default permissions for organization members.
 

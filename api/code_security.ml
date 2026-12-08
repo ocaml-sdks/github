@@ -97,12 +97,12 @@ module
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
 
 module
   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_1c3c447c
+  Schemas_f13e2d82
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module Code_security_configuration_secret_scanning_extended_metadata =
@@ -133,8 +133,8 @@ module Code_security_configuration_secret_scanning_validity_checks =
 module Code_security_configuration_target_type =
   Schemas_code_security.Code_security_configuration_target_type
 
-module Simple_repository = Schemas_ffecd695.Simple_repository
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_repository = Schemas_7841dec4.Simple_repository
+module Simple_user = Schemas_9dead1de.Simple_user
 
 module Create_configuration_for_enterprise_body_advanced_security = struct
   type t =

@@ -11,7 +11,7 @@ module Added_to_project_issue_event_project_card =
   Schemas_issues.Added_to_project_issue_event_project_card
 
 module Assigned_issue_event = Schemas_issues.Assigned_issue_event
-module Author_association = Schemas_99df5659.Author_association
+module Author_association = Schemas_bb59995c.Author_association
 
 module Blocked_by_added_issue_event =
   Schemas_issues.Blocked_by_added_issue_event
@@ -30,24 +30,24 @@ module Converted_note_to_issue_issue_event =
   Schemas_issues.Converted_note_to_issue_issue_event
 
 module Demilestoned_issue_event = Schemas_issues.Demilestoned_issue_event
-module Enterprise = Schemas_3567c31e.Enterprise
+module Enterprise = Schemas_e4080804.Enterprise
 module Git_commit_author = Schemas_37793402.Git_commit_author
 module Git_commit_parents_item = Schemas_37793402.Git_commit_parents_item
 module Git_commit_tree = Schemas_37793402.Git_commit_tree
 module Git_commit_verification = Schemas_37793402.Git_commit_verification
-module Integration = Schemas_5629bb55.Integration
-module Integration_owner = Schemas_5629bb55.Integration_owner
-module Integration_permissions = Schemas_5629bb55.Integration_permissions
-module Issue = Schemas_2aaa9c09.Issue
+module Integration = Schemas_591687d8.Integration
+module Integration_owner = Schemas_591687d8.Integration_owner
+module Integration_permissions = Schemas_591687d8.Integration_permissions
+module Issue = Schemas_92fa0394.Issue
 module Issue_artifact = Schemas_issues.Issue_artifact
 module Issue_artifact_creator = Schemas_issues.Issue_artifact_creator
 
 module Issue_artifact_updated_by_actor =
   Schemas_issues.Issue_artifact_updated_by_actor
 
-module Issue_comment = Schemas_2509a66a.Issue_comment
-module Issue_comment_minimized = Schemas_2509a66a.Issue_comment_minimized
-module Issue_dependencies_summary = Schemas_2509a66a.Issue_dependencies_summary
+module Issue_comment = Schemas_602fe12b.Issue_comment
+module Issue_comment_minimized = Schemas_602fe12b.Issue_comment_minimized
+module Issue_dependencies_summary = Schemas_602fe12b.Issue_dependencies_summary
 module Issue_event = Schemas_issues.Issue_event
 
 module Issue_event_dismissed_review =
@@ -63,25 +63,25 @@ module Issue_event_label = Schemas_issues.Issue_event_label
 module Issue_event_milestone = Schemas_issues.Issue_event_milestone
 module Issue_event_project_card = Schemas_issues.Issue_event_project_card
 module Issue_event_rename = Schemas_issues.Issue_event_rename
-module Issue_field_value = Schemas_2509a66a.Issue_field_value
+module Issue_field_value = Schemas_602fe12b.Issue_field_value
 
 module Issue_field_value_data_type =
-  Schemas_2509a66a.Issue_field_value_data_type
+  Schemas_602fe12b.Issue_field_value_data_type
 
 module Issue_field_value_multi_select_options_item =
-  Schemas_2509a66a.Issue_field_value_multi_select_options_item
+  Schemas_602fe12b.Issue_field_value_multi_select_options_item
 
 module Issue_field_value_single_select_option =
-  Schemas_2509a66a.Issue_field_value_single_select_option
+  Schemas_602fe12b.Issue_field_value_single_select_option
 
-module Issue_field_value_value = Schemas_2509a66a.Issue_field_value_value
-module Issue_labels_item = Schemas_2aaa9c09.Issue_labels_item
-module Issue_labels_item_with_id = Schemas_2aaa9c09.Issue_labels_item_with_id
-module Issue_pull_request = Schemas_2aaa9c09.Issue_pull_request
+module Issue_field_value_value = Schemas_602fe12b.Issue_field_value_value
+module Issue_labels_item = Schemas_92fa0394.Issue_labels_item
+module Issue_labels_item_with_id = Schemas_92fa0394.Issue_labels_item_with_id
+module Issue_pull_request = Schemas_92fa0394.Issue_pull_request
 module Issue_reference = Schemas_issues.Issue_reference
 module Issue_reference_issue_type = Schemas_issues.Issue_reference_issue_type
-module Issue_state_reason = Schemas_2aaa9c09.Issue_state_reason
-module Issue_status = Schemas_2509a66a.Issue_status
+module Issue_state_reason = Schemas_92fa0394.Issue_state_reason
+module Issue_status = Schemas_602fe12b.Issue_status
 module Issue_suggestion = Schemas_issues.Issue_suggestion
 module Issue_suggestion_action = Schemas_issues.Issue_suggestion_action
 module Issue_suggestion_confidence = Schemas_issues.Issue_suggestion_confidence
@@ -90,7 +90,7 @@ module Issue_suggestion_state = Schemas_issues.Issue_suggestion_state
 module Issue_suggestion_target_value =
   Schemas_issues.Issue_suggestion_target_value
 
-module Issue_type = Schemas_f4e7d67a.Issue_type
+module Issue_type = Schemas_6ee156b4.Issue_type
 
 module Issue_type_added_issue_event =
   Schemas_issues.Issue_type_added_issue_event
@@ -98,19 +98,19 @@ module Issue_type_added_issue_event =
 module Issue_type_changed_issue_event =
   Schemas_issues.Issue_type_changed_issue_event
 
-module Issue_type_color = Schemas_f4e7d67a.Issue_type_color
+module Issue_type_color = Schemas_6ee156b4.Issue_type_color
 
 module Issue_type_removed_issue_event =
   Schemas_issues.Issue_type_removed_issue_event
 
 module Issue_type_webhook = Schemas_issues.Issue_type_webhook
-module Label = Schemas_ac847a00.Label
+module Label = Schemas_fe1d2654.Label
 module Labeled_issue_event = Schemas_issues.Labeled_issue_event
 module Labeled_issue_event_label = Schemas_issues.Labeled_issue_event_label
-module License_simple = Schemas_62e6ad9a.License_simple
+module License_simple = Schemas_2ed823b1.License_simple
 module Locked_issue_event = Schemas_issues.Locked_issue_event
-module Milestone = Schemas_5e2b74ea.Milestone
-module Milestone_state = Schemas_5e2b74ea.Milestone_state
+module Milestone = Schemas_f2679e2f.Milestone
+module Milestone_state = Schemas_f2679e2f.Milestone_state
 module Milestoned_issue_event = Schemas_issues.Milestoned_issue_event
 
 module Milestoned_issue_event_milestone =
@@ -125,7 +125,7 @@ module Parent_issue_added_issue_event =
 module Parent_issue_removed_issue_event =
   Schemas_issues.Parent_issue_removed_issue_event
 
-module Pinned_issue_comment = Schemas_2509a66a.Pinned_issue_comment
+module Pinned_issue_comment = Schemas_602fe12b.Pinned_issue_comment
 
 module Pull_request_review_comment =
   Schemas_3a918658.Pull_request_review_comment
@@ -160,10 +160,10 @@ module Pull_request_review_comment_side =
   Schemas_3a918658.Pull_request_review_comment_side
 
 module Pull_request_review_comment_start_side =
-  Schemas_3a918658.Pull_request_review_comment_start_side
+  Schemas_6b33a3dd.Pull_request_review_comment_start_side
 
 module Pull_request_review_comment_subject_type =
-  Schemas_3a918658.Pull_request_review_comment_subject_type
+  Schemas_6b33a3dd.Pull_request_review_comment_subject_type
 
 module Pull_request_review_event_review_links =
   Schemas_8f1a7ffd.Pull_request_review_event_review_links
@@ -171,34 +171,34 @@ module Pull_request_review_event_review_links =
 module Pull_request_review_event_review_links_html =
   Schemas_8f1a7ffd.Pull_request_review_event_review_links_html
 
-module Reaction_rollup = Schemas_097579a1.Reaction_rollup
+module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
 
 module Removed_from_project_issue_event =
   Schemas_issues.Removed_from_project_issue_event
 
 module Renamed_issue_event = Schemas_issues.Renamed_issue_event
 module Renamed_issue_event_rename = Schemas_issues.Renamed_issue_event_rename
-module Repository = Schemas_fa5c9b71.Repository
+module Repository = Schemas_9dfdcbde.Repository
 
 module Repository_code_search_index_status =
-  Schemas_fa5c9b71.Repository_code_search_index_status
+  Schemas_9dfdcbde.Repository_code_search_index_status
 
 module Repository_merge_commit_message =
-  Schemas_fa5c9b71.Repository_merge_commit_message
+  Schemas_9dfdcbde.Repository_merge_commit_message
 
 module Repository_merge_commit_title =
-  Schemas_fa5c9b71.Repository_merge_commit_title
+  Schemas_9dfdcbde.Repository_merge_commit_title
 
-module Repository_permissions = Schemas_7658fc2c.Repository_permissions
+module Repository_permissions = Schemas_a6ca531f.Repository_permissions
 
 module Repository_pull_request_creation_policy =
-  Schemas_fa5c9b71.Repository_pull_request_creation_policy
+  Schemas_9dfdcbde.Repository_pull_request_creation_policy
 
 module Repository_squash_merge_commit_message =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_message
+  Schemas_9dfdcbde.Repository_squash_merge_commit_message
 
 module Repository_squash_merge_commit_title =
-  Schemas_fa5c9b71.Repository_squash_merge_commit_title
+  Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
 module Review_dismissed_issue_event =
   Schemas_issues.Review_dismissed_issue_event
@@ -212,20 +212,20 @@ module Review_request_removed_issue_event =
 module Review_requested_issue_event =
   Schemas_issues.Review_requested_issue_event
 
-module Simple_repository = Schemas_ffecd695.Simple_repository
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_repository = Schemas_7841dec4.Simple_repository
+module Simple_user = Schemas_9dead1de.Simple_user
 module State_change_issue_event = Schemas_issues.State_change_issue_event
 module Sub_issue_added_issue_event = Schemas_issues.Sub_issue_added_issue_event
 
 module Sub_issue_removed_issue_event =
   Schemas_issues.Sub_issue_removed_issue_event
 
-module Sub_issues_summary = Schemas_2509a66a.Sub_issues_summary
-module Team = Schemas_35c28a24.Team
-module Team_access_source = Schemas_35c28a24.Team_access_source
-module Team_permissions = Schemas_35c28a24.Team_permissions
-module Team_simple = Schemas_35c28a24.Team_simple
-module Team_simple_type = Schemas_35c28a24.Team_simple_type
+module Sub_issues_summary = Schemas_602fe12b.Sub_issues_summary
+module Team = Schemas_29f80392.Team
+module Team_access_source = Schemas_29f80392.Team_access_source
+module Team_permissions = Schemas_29f80392.Team_permissions
+module Team_simple = Schemas_29f80392.Team_simple
+module Team_simple_type = Schemas_29f80392.Team_simple_type
 
 module Timeline_assigned_issue_event =
   Schemas_issues.Timeline_assigned_issue_event

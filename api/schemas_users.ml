@@ -68,7 +68,7 @@ module Public_user = struct
     private_gists : int option;
     total_private_repos : int option;
     owned_private_repos : int option;
-    disk_usage : int option;
+    disk_usage : int64 option;
     collaborators : int option;
   }
 
@@ -250,7 +250,7 @@ module Public_user = struct
     |> Jsont.Object.mem "owned_private_repos" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.owned_private_repos)
-    |> Jsont.Object.mem "disk_usage" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "disk_usage" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disk_usage)
     |> Jsont.Object.mem "collaborators" (Jsont.option Jsont.int)
@@ -349,7 +349,7 @@ module Private_user = struct
     private_gists : int;
     total_private_repos : int;
     owned_private_repos : int;
-    disk_usage : int;
+    disk_usage : int64;
     collaborators : int;
     two_factor_authentication : bool;
     plan : Public_user_plan.t option;
@@ -537,8 +537,9 @@ module Private_user = struct
     |> Jsont.Object.mem "owned_private_repos"
          (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.owned_private_repos)
-    |> Jsont.Object.mem "disk_usage" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.disk_usage)
+    |> Jsont.Object.mem "disk_usage"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.disk_usage)
     |> Jsont.Object.mem "collaborators" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.collaborators)
     |> Jsont.Object.mem "two_factor_authentication"
@@ -915,7 +916,7 @@ module User_issue_field = struct
     node_id : string;
     name : string;
     description : string option;
-    data_type : Schemas_48cbc486.Issue_field_data_type.t;
+    data_type : Schemas_fe68b4c4.Issue_field_data_type.t;
     visibility : User_issue_field_visibility.t option;
     options : Schemas_48cbc486.Issue_field_options_item.t list option;
     created_at : Ptime.t option;
@@ -955,7 +956,7 @@ module User_issue_field = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "data_type" Schemas_48cbc486.Issue_field_data_type.jsont
+    |> Jsont.Object.mem "data_type" Schemas_fe68b4c4.Issue_field_data_type.jsont
          ~enc:(fun (r : t) -> r.data_type)
     |> Jsont.Object.mem "visibility"
          (Jsont.option User_issue_field_visibility.jsont)

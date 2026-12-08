@@ -37,12 +37,12 @@ Example: [Team Environment]. *)
     label : string option;
     state : Release_asset_state.t;  (** State of the release asset. *)
     content_type : string;
-    size : int;
+    size : int64;
     digest : string option;
     download_count : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    uploader : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    uploader : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
   }
 
   val jsont : t Jsont.t
@@ -57,12 +57,12 @@ Example: [Team Environment]. *)
     ?label:string ->
     state:Release_asset_state.t ->
     content_type:string ->
-    size:int ->
+    size:int64 ->
     ?digest:string ->
     download_count:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
-    ?uploader:Schemas_4aaed86b.Simple_user.t ->
+    ?uploader:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

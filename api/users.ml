@@ -9,14 +9,14 @@ module Gpg_key_emails_item = Schemas_users.Gpg_key_emails_item
 module Gpg_key_subkeys_item = Schemas_users.Gpg_key_subkeys_item
 module Hovercard = Schemas_users.Hovercard
 module Hovercard_contexts_item = Schemas_users.Hovercard_contexts_item
-module Issue_field_data_type = Schemas_48cbc486.Issue_field_data_type
+module Issue_field_data_type = Schemas_fe68b4c4.Issue_field_data_type
 module Issue_field_options_item = Schemas_48cbc486.Issue_field_options_item
 
 module Issue_field_options_item_color =
   Schemas_48cbc486.Issue_field_options_item_color
 
-module Issue_type = Schemas_f4e7d67a.Issue_type
-module Issue_type_color = Schemas_f4e7d67a.Issue_type_color
+module Issue_type = Schemas_6ee156b4.Issue_type
+module Issue_type_color = Schemas_6ee156b4.Issue_type_color
 module Issue_type_request = Schemas_48cbc486.Issue_type_request
 module Issue_type_request_color = Schemas_48cbc486.Issue_type_request_color
 module Key = Schemas_users.Key
@@ -37,7 +37,7 @@ module Organization_update_issue_field_options_item =
 module Private_user = Schemas_users.Private_user
 module Public_user = Schemas_users.Public_user
 module Public_user_plan = Schemas_users.Public_user_plan
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_user = Schemas_9dead1de.Simple_user
 module Social_account = Schemas_users.Social_account
 module Ssh_signing_key = Schemas_users.Ssh_signing_key
 module User_create_issue_field = Schemas_users.User_create_issue_field

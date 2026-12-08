@@ -360,7 +360,7 @@ end
 @canonical Github_api.Copilot_seat_details_assigning_team *)
 module Copilot_seat_details_assigning_team : sig
   type t =
-    | Team of Schemas_35c28a24.Team.t
+    | Team of Schemas_29f80392.Team.t
         (** Groups of organization members that gives permissions on specified repositories. *)
     | Enterprise_team of Enterprise_team.t
         (** Group of enterprise owners and/or members *)
@@ -396,7 +396,7 @@ end
 @canonical Github_api.Copilot_seat_details *)
 module Copilot_seat_details : sig
   type t = {
-    assignee : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    assignee : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     organization : Schemas_958624df.Organization_simple.t option;
         (** A GitHub organization. *)
     assigning_team : Copilot_seat_details_assigning_team.t option;
@@ -423,7 +423,7 @@ module Copilot_seat_details : sig
   (** JSON codec. *)
 
   val make :
-    ?assignee:Schemas_4aaed86b.Simple_user.t ->
+    ?assignee:Schemas_9dead1de.Simple_user.t ->
     ?organization:Schemas_958624df.Organization_simple.t ->
     ?assigning_team:Copilot_seat_details_assigning_team.t ->
     ?pending_cancellation_date:Ptime.date ->

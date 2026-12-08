@@ -62,8 +62,8 @@ module Package = struct
     html_url : string;
     version_count : int;
     visibility : Package_visibility.t;
-    owner : Schemas_4aaed86b.Simple_user.t option;
-    repository : Schemas_4e0e3409.Minimal_repository.t option;
+    owner : Schemas_9dead1de.Simple_user.t option;
+    repository : Schemas_bcba3c72.Minimal_repository.t option;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
   }
@@ -111,11 +111,11 @@ module Package = struct
     |> Jsont.Object.mem "visibility" Package_visibility.jsont
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_4e0e3409.Minimal_repository.jsont)
+         (Jsont.option Schemas_bcba3c72.Minimal_repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "created_at"

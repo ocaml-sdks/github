@@ -8,7 +8,7 @@ module Base_gist_files_value = struct
     type_ : string option;
     language : string option;
     raw_url : string option;
-    size : int option;
+    size : int64 option;
     encoding : string option;
   }
 
@@ -28,7 +28,7 @@ module Base_gist_files_value = struct
     |> Jsont.Object.mem "raw_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.raw_url)
-    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "encoding" (Jsont.option Jsont.string)
@@ -58,7 +58,7 @@ module Base_gist = struct
     comments : int;
     comments_enabled : bool option;
     comments_url : string;
-    owner : Schemas_4aaed86b.Simple_user.t option;
+    owner : Schemas_9dead1de.Simple_user.t option;
     truncated : bool option;
   }
 
@@ -145,7 +145,7 @@ module Base_gist = struct
     |> Jsont.Object.mem "comments_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.comments_url)
     |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "truncated" (Jsont.option Jsont.bool)
@@ -184,7 +184,7 @@ module Gist_simple_fork_of_files_value = struct
     type_ : string option;
     language : string option;
     raw_url : string option;
-    size : int option;
+    size : int64 option;
   }
 
   let jsont =
@@ -203,7 +203,7 @@ module Gist_simple_fork_of_files_value = struct
     |> Jsont.Object.mem "raw_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.raw_url)
-    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -229,9 +229,9 @@ module Gist_simple_fork_of = struct
     description : string option;
     comments : int;
     comments_enabled : bool option;
-    user : Schemas_4aaed86b.Simple_user.t option;
+    user : Schemas_9dead1de.Simple_user.t option;
     comments_url : string;
-    owner : Schemas_4aaed86b.Simple_user.t option;
+    owner : Schemas_9dead1de.Simple_user.t option;
     truncated : bool option;
     forks : Jsont.json list option;
     history : Jsont.json list option;
@@ -323,12 +323,12 @@ module Gist_simple_fork_of = struct
     |> Jsont.Object.mem "comments_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments_enabled)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "comments_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.comments_url)
     |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "truncated" (Jsont.option Jsont.bool)
@@ -379,7 +379,7 @@ module Gist_simple_files_value = struct
     type_ : string option;
     language : string option;
     raw_url : string option;
-    size : int option;
+    size : int64 option;
     truncated : bool option;
     content : string option;
     encoding : string option;
@@ -410,7 +410,7 @@ module Gist_simple_files_value = struct
     |> Jsont.Object.mem "raw_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.raw_url)
-    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
+    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "truncated" (Jsont.option Jsont.bool)
@@ -450,7 +450,7 @@ module Gist_simple = struct
     comments_enabled : bool option;
     user : string option;
     comments_url : string option;
-    owner : Schemas_4aaed86b.Simple_user.t option;
+    owner : Schemas_9dead1de.Simple_user.t option;
     truncated : bool option;
   }
 
@@ -558,7 +558,7 @@ module Gist_simple = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments_url)
     |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "truncated" (Jsont.option Jsont.bool)
@@ -600,10 +600,10 @@ module Gist_comment = struct
     node_id : string;
     url : string;
     body : string;
-    user : Schemas_4aaed86b.Simple_user.t option;
+    user : Schemas_9dead1de.Simple_user.t option;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    author_association : Schemas_99df5659.Author_association.t;
+    author_association : Schemas_bb59995c.Author_association.t;
   }
 
   let jsont =
@@ -627,7 +627,7 @@ module Gist_comment = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
@@ -638,7 +638,7 @@ module Gist_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "author_association"
-         Schemas_99df5659.Author_association.jsont ~enc:(fun (r : t) ->
+         Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
            r.author_association)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -675,7 +675,7 @@ module Gist_commit = struct
   type t = {
     url : string;
     version : string;
-    user : Schemas_4aaed86b.Simple_user.t option;
+    user : Schemas_9dead1de.Simple_user.t option;
     change_status : Gist_commit_change_status.t;
     committed_at : Ptime.t option;
   }
@@ -688,7 +688,7 @@ module Gist_commit = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "change_status" Gist_commit_change_status.jsont
          ~enc:(fun (r : t) -> r.change_status)

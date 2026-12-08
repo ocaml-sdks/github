@@ -8,12 +8,12 @@ module Organization_secret_scanning_alert =
   Schemas_secret_scanning.Organization_secret_scanning_alert
 
 module Organization_secret_scanning_alert_validity =
-  Schemas_secret_scanning.Organization_secret_scanning_alert_validity
+  Schemas_96276ea3.Organization_secret_scanning_alert_validity
 
 module Secret_scanning_alert = Schemas_secret_scanning.Secret_scanning_alert
 
 module Secret_scanning_alert_metadata_item =
-  Schemas_secret_scanning.Secret_scanning_alert_metadata_item
+  Schemas_96276ea3.Secret_scanning_alert_metadata_item
 
 module Secret_scanning_alert_resolution =
   Schemas_secret_scanning.Secret_scanning_alert_resolution
@@ -45,56 +45,55 @@ module Secret_scanning_custom_pattern_with_dry_run_state =
 module Secret_scanning_first_detected_location =
   Schemas_secret_scanning.Secret_scanning_first_detected_location
 
-module Secret_scanning_location =
-  Schemas_secret_scanning.Secret_scanning_location
+module Secret_scanning_location = Schemas_96276ea3.Secret_scanning_location
 
 module Secret_scanning_location_actions_log =
-  Schemas_secret_scanning.Secret_scanning_location_actions_log
+  Schemas_96276ea3.Secret_scanning_location_actions_log
 
 module Secret_scanning_location_commit =
-  Schemas_secret_scanning.Secret_scanning_location_commit
+  Schemas_96276ea3.Secret_scanning_location_commit
 
 module Secret_scanning_location_details =
-  Schemas_secret_scanning.Secret_scanning_location_details
+  Schemas_96276ea3.Secret_scanning_location_details
 
 module Secret_scanning_location_discussion_body =
-  Schemas_secret_scanning.Secret_scanning_location_discussion_body
+  Schemas_96276ea3.Secret_scanning_location_discussion_body
 
 module Secret_scanning_location_discussion_comment =
-  Schemas_secret_scanning.Secret_scanning_location_discussion_comment
+  Schemas_96276ea3.Secret_scanning_location_discussion_comment
 
 module Secret_scanning_location_discussion_title =
-  Schemas_secret_scanning.Secret_scanning_location_discussion_title
+  Schemas_96276ea3.Secret_scanning_location_discussion_title
 
 module Secret_scanning_location_issue_body =
-  Schemas_secret_scanning.Secret_scanning_location_issue_body
+  Schemas_96276ea3.Secret_scanning_location_issue_body
 
 module Secret_scanning_location_issue_comment =
-  Schemas_secret_scanning.Secret_scanning_location_issue_comment
+  Schemas_96276ea3.Secret_scanning_location_issue_comment
 
 module Secret_scanning_location_issue_title =
-  Schemas_secret_scanning.Secret_scanning_location_issue_title
+  Schemas_96276ea3.Secret_scanning_location_issue_title
 
 module Secret_scanning_location_pull_request_body =
-  Schemas_secret_scanning.Secret_scanning_location_pull_request_body
+  Schemas_96276ea3.Secret_scanning_location_pull_request_body
 
 module Secret_scanning_location_pull_request_comment =
-  Schemas_secret_scanning.Secret_scanning_location_pull_request_comment
+  Schemas_96276ea3.Secret_scanning_location_pull_request_comment
 
 module Secret_scanning_location_pull_request_review =
-  Schemas_secret_scanning.Secret_scanning_location_pull_request_review
+  Schemas_96276ea3.Secret_scanning_location_pull_request_review
 
 module Secret_scanning_location_pull_request_review_comment =
-  Schemas_secret_scanning.Secret_scanning_location_pull_request_review_comment
+  Schemas_96276ea3.Secret_scanning_location_pull_request_review_comment
 
 module Secret_scanning_location_pull_request_title =
-  Schemas_secret_scanning.Secret_scanning_location_pull_request_title
+  Schemas_96276ea3.Secret_scanning_location_pull_request_title
 
 module Secret_scanning_location_type =
-  Schemas_secret_scanning.Secret_scanning_location_type
+  Schemas_96276ea3.Secret_scanning_location_type
 
 module Secret_scanning_location_wiki_commit =
-  Schemas_secret_scanning.Secret_scanning_location_wiki_commit
+  Schemas_96276ea3.Secret_scanning_location_wiki_commit
 
 module Secret_scanning_pattern_configuration =
   Schemas_secret_scanning.Secret_scanning_pattern_configuration
@@ -126,8 +125,8 @@ module Secret_scanning_scan_history_custom_pattern_backfill_scans_item =
   Schemas_secret_scanning
   .Secret_scanning_scan_history_custom_pattern_backfill_scans_item
 
-module Simple_repository = Schemas_ffecd695.Simple_repository
-module Simple_user = Schemas_4aaed86b.Simple_user
+module Simple_repository = Schemas_7841dec4.Simple_repository
+module Simple_user = Schemas_9dead1de.Simple_user
 
 (** Type of the [state] parameter of {!val-list_alerts_for_org}. *)
 module List_alerts_for_org_state : sig

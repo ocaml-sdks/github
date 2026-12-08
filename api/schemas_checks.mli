@@ -88,68 +88,6 @@ module Check_run_check_suite : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** A deployment created as the result of an Actions check run from a workflow that references an environment
-
-@canonical Github_api.Deployment_simple *)
-module Deployment_simple : sig
-  type t = {
-    url : string;
-        (** Example: [https://api.github.com/repos/octocat/example/deployments/1]. *)
-    id : int64;  (** Unique identifier of the deployment
-
-Example: [42]. *)
-    node_id : string;  (** Example: [MDEwOkRlcGxveW1lbnQx]. *)
-    task : string;
-        (** Parameter to specify a task to execute
-
-Example: [deploy]. *)
-    original_environment : string option;  (** Example: [staging]. *)
-    environment : string;
-        (** Name for the target deployment environment.
-
-Example: [production]. *)
-    description : string option;  (** Example: [Deploy request from hubot]. *)
-    created_at : Ptime.t option;  (** Example: [2012-07-20T01:19:13Z]. *)
-    updated_at : Ptime.t option;  (** Example: [2012-07-20T01:19:13Z]. *)
-    statuses_url : string;
-        (** Example: [https://api.github.com/repos/octocat/example/deployments/1/statuses]. *)
-    repository_url : string;
-        (** Example: [https://api.github.com/repos/octocat/example]. *)
-    transient_environment : bool option;
-        (** Specifies if the given environment is will no longer exist at some point in the future. Default: false.
-
-Example: [true]. *)
-    production_environment : bool option;
-        (** Specifies if the given environment is one that end-users directly interact with. Default: false.
-
-Example: [true]. *)
-    performed_via_github_app : Schemas_5629bb55.Integration.t option;
-        (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    url:string ->
-    id:int64 ->
-    node_id:string ->
-    task:string ->
-    ?original_environment:string ->
-    environment:string ->
-    ?description:string ->
-    ?created_at:Ptime.t ->
-    ?updated_at:Ptime.t ->
-    statuses_url:string ->
-    repository_url:string ->
-    ?transient_environment:bool ->
-    ?production_environment:bool ->
-    ?performed_via_github_app:Schemas_5629bb55.Integration.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** A check performed on the code of a given code change
 
 @canonical Github_api.Check_run *)
@@ -181,11 +119,11 @@ Example: [queued]. *)
 
 Example: [test-coverage]. *)
     check_suite : Check_run_check_suite.t option;
-    app : Schemas_5629bb55.Integration.t option;
+    app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_requests : Schemas_450e71c1.Pull_request_minimal.t list;
+    pull_requests : Schemas_a1779a0a.Pull_request_minimal.t list;
         (** Pull requests that are open with a [head_sha] or [head_branch] that matches the check. The returned pull requests do not necessarily indicate pull requests that triggered the check. *)
-    deployment : Deployment_simple.t option;
+    deployment : Schemas_759bab63.Deployment_simple.t option;
         (** A deployment created as the result of an Actions check run from a workflow that references an environment *)
   }
 
@@ -207,9 +145,9 @@ Example: [test-coverage]. *)
     output:Check_run_output.t ->
     name:string ->
     ?check_suite:Check_run_check_suite.t ->
-    ?app:Schemas_5629bb55.Integration.t ->
-    pull_requests:Schemas_450e71c1.Pull_request_minimal.t list ->
-    ?deployment:Deployment_simple.t ->
+    ?app:Schemas_591687d8.Integration.t ->
+    pull_requests:Schemas_a1779a0a.Pull_request_minimal.t list ->
+    ?deployment:Schemas_759bab63.Deployment_simple.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -325,14 +263,14 @@ Example: [completed]. *)
         (** Example: [146e867f55c26428e5f9fade55a9bbf5e95a7912]. *)
     after : string option;
         (** Example: [d6fde92930d4715a2b49857d24b940956b26d2d3]. *)
-    pull_requests : Schemas_450e71c1.Pull_request_minimal.t list option;
-    app : Schemas_5629bb55.Integration.t option;
+    pull_requests : Schemas_a1779a0a.Pull_request_minimal.t list option;
+    app : Schemas_591687d8.Integration.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    repository : Schemas_4e0e3409.Minimal_repository.t;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
         (** Minimal Repository *)
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    head_commit : Schemas_9c5b6a99.Simple_commit.t;  (** A commit. *)
+    head_commit : Schemas_0cc17e76.Simple_commit.t;  (** A commit. *)
     latest_check_runs_count : int;
     check_runs_url : string;
     rerequestable : bool option;
@@ -352,12 +290,12 @@ Example: [completed]. *)
     ?url:string ->
     ?before:string ->
     ?after:string ->
-    ?pull_requests:Schemas_450e71c1.Pull_request_minimal.t list ->
-    ?app:Schemas_5629bb55.Integration.t ->
-    repository:Schemas_4e0e3409.Minimal_repository.t ->
+    ?pull_requests:Schemas_a1779a0a.Pull_request_minimal.t list ->
+    ?app:Schemas_591687d8.Integration.t ->
+    repository:Schemas_bcba3c72.Minimal_repository.t ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
-    head_commit:Schemas_9c5b6a99.Simple_commit.t ->
+    head_commit:Schemas_0cc17e76.Simple_commit.t ->
     latest_check_runs_count:int ->
     check_runs_url:string ->
     ?rerequestable:bool ->
@@ -406,7 +344,7 @@ end
 module Check_suite_preference : sig
   type t = {
     preferences : Check_suite_preference_preferences.t;
-    repository : Schemas_4e0e3409.Minimal_repository.t;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
         (** Minimal Repository *)
   }
 
@@ -415,7 +353,7 @@ module Check_suite_preference : sig
 
   val make :
     preferences:Check_suite_preference_preferences.t ->
-    repository:Schemas_4e0e3409.Minimal_repository.t ->
+    repository:Schemas_bcba3c72.Minimal_repository.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -39,13 +39,13 @@ Example: [false]. *)
     created_at : Ptime.t option;
     published_at : Ptime.t option;
     updated_at : Ptime.t option;
-    author : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
+    author : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     assets : Schemas_622496a3.Release_asset.t list;
     body_html : string option;
     body_text : string option;
     mentions_count : int option;
     discussion_url : string option;  (** The URL of the release discussion. *)
-    reactions : Schemas_097579a1.Reaction_rollup.t option;
+    reactions : Schemas_ed0096a0.Reaction_rollup.t option;
   }
 
   val jsont : t Jsont.t
@@ -70,192 +70,13 @@ Example: [false]. *)
     ?created_at:Ptime.t ->
     ?published_at:Ptime.t ->
     ?updated_at:Ptime.t ->
-    author:Schemas_4aaed86b.Simple_user.t ->
+    author:Schemas_9dead1de.Simple_user.t ->
     assets:Schemas_622496a3.Release_asset.t list ->
     ?body_html:string ->
     ?body_text:string ->
     ?mentions_count:int ->
     ?discussion_url:string ->
-    ?reactions:Schemas_097579a1.Reaction_rollup.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The type of actor that can bypass a ruleset.
-
-@canonical Github_api.Repository_ruleset_bypass_actor_actor_type *)
-module Repository_ruleset_bypass_actor_actor_type : sig
-  type t =
-    | Integration
-    | Organization_admin
-    | Repository_role
-    | Team
-    | Deploy_key
-    | User
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** When the specified actor can bypass the ruleset. [pull_request] means that an actor can only bypass rules on pull requests. [pull_request] is not applicable for the [DeployKey] actor type. Also, [pull_request] is only applicable to branch rulesets. When [bypass_mode] is [exempt], rules will not be run for that actor and a bypass audit entry will not be created.
-
-@canonical Github_api.Repository_ruleset_bypass_actor_bypass_mode *)
-module Repository_ruleset_bypass_actor_bypass_mode : sig
-  type t =
-    | Always
-    | Pull_request
-    | Exempt
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** An actor that can bypass rules in a ruleset
-
-@canonical Github_api.Repository_ruleset_bypass_actor *)
-module Repository_ruleset_bypass_actor : sig
-  type t = {
-    actor_id : int64 option option;
-        (** The ID of the actor that can bypass a ruleset. Required for [Integration], [RepositoryRole], [Team], and [User] actor types. If [actor_type] is [OrganizationAdmin], [actor_id] is ignored. If [actor_type] is [DeployKey], this should be null. [OrganizationAdmin] is not applicable for personal repositories.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    actor_type : Repository_ruleset_bypass_actor_actor_type.t;
-        (** The type of actor that can bypass a ruleset. *)
-    bypass_mode : Repository_ruleset_bypass_actor_bypass_mode.t option;
-        (** When the specified actor can bypass the ruleset. [pull_request] means that an actor can only bypass rules on pull requests. [pull_request] is not applicable for the [DeployKey] actor type. Also, [pull_request] is only applicable to branch rulesets. When [bypass_mode] is [exempt], rules will not be run for that actor and a bypass audit entry will not be created. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?actor_id:int64 option ->
-    actor_type:Repository_ruleset_bypass_actor_actor_type.t ->
-    ?bypass_mode:Repository_ruleset_bypass_actor_bypass_mode.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [ref_name] member of {!Github_api.Repository_ruleset_conditions.t}.
-
-@canonical Github_api.Repository_ruleset_conditions_ref_name *)
-module Repository_ruleset_conditions_ref_name : sig
-  type t = {
-    include_ : string list option;
-        (** Array of ref names or patterns to include. One of these patterns must match for the condition to pass. Also accepts [~DEFAULT_BRANCH] to include the default branch or [~ALL] to include all branches. *)
-    exclude : string list option;
-        (** Array of ref names or patterns to exclude. The condition will not pass if any of these patterns match. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?include_:string list -> ?exclude:string list -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Parameters for a repository ruleset ref name condition
-
-@canonical Github_api.Repository_ruleset_conditions *)
-module Repository_ruleset_conditions : sig
-  type t = { ref_name : Repository_ruleset_conditions_ref_name.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?ref_name:Repository_ruleset_conditions_ref_name.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Conditions to target repositories by name and refs by name
-
-@canonical Github_api.Org_ruleset_conditions_repository_name_and_ref_name *)
-module Org_ruleset_conditions_repository_name_and_ref_name : sig
-  type t = {
-    ref_name : Repository_ruleset_conditions_ref_name.t option;
-    repository_name :
-      Schemas_15e226ac
-      .Actions_policy_org_conditions_with_repository_name_repository_name
-      .t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?ref_name:Repository_ruleset_conditions_ref_name.t ->
-    repository_name:
-      Schemas_15e226ac
-      .Actions_policy_org_conditions_with_repository_name_repository_name
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Conditions to target repositories by id and refs by name
-
-@canonical Github_api.Org_ruleset_conditions_repository_id_and_ref_name *)
-module Org_ruleset_conditions_repository_id_and_ref_name : sig
-  type t = {
-    ref_name : Repository_ruleset_conditions_ref_name.t option;
-    repository_id :
-      Schemas_15e226ac
-      .Actions_policy_org_conditions_with_repository_id_repository_id
-      .t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?ref_name:Repository_ruleset_conditions_ref_name.t ->
-    repository_id:
-      Schemas_15e226ac
-      .Actions_policy_org_conditions_with_repository_id_repository_id
-      .t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Conditions to target repositories by property and refs by name
-
-@canonical Github_api.Org_ruleset_conditions_repository_property_and_ref_name *)
-module Org_ruleset_conditions_repository_property_and_ref_name : sig
-  type t = {
-    ref_name : Repository_ruleset_conditions_ref_name.t option;
-    repository_property :
-      Schemas_15e226ac
-      .Actions_policy_org_conditions_with_repository_property_repository_property
-      .t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?ref_name:Repository_ruleset_conditions_ref_name.t ->
-    repository_property:
-      Schemas_15e226ac
-      .Actions_policy_org_conditions_with_repository_property_repository_property
-      .t ->
+    ?reactions:Schemas_ed0096a0.Reaction_rollup.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -267,1180 +88,19 @@ end
 module Org_ruleset_conditions : sig
   type t =
     | Repository_name_and_ref_name of
-        Org_ruleset_conditions_repository_name_and_ref_name.t
+        Schemas_d9f6d092.Org_ruleset_conditions_repository_name_and_ref_name.t
         (** Conditions to target repositories by name and refs by name *)
     | Repository_id_and_ref_name of
-        Org_ruleset_conditions_repository_id_and_ref_name.t
+        Schemas_d9f6d092.Org_ruleset_conditions_repository_id_and_ref_name.t
         (** Conditions to target repositories by id and refs by name *)
     | Repository_property_and_ref_name of
-        Org_ruleset_conditions_repository_property_and_ref_name.t
+        Schemas_d9f6d092.Org_ruleset_conditions_repository_property_and_ref_name
+        .t
         (** Conditions to target repositories by property and refs by name *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_update.t}.
-
-@canonical Github_api.Repository_rule_update_parameters *)
-module Repository_rule_update_parameters : sig
-  type t = {
-    update_allows_fetch_and_merge : bool;
-        (** Branch can pull changes from its upstream repository *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : update_allows_fetch_and_merge:bool -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Only allow users with bypass permission to update matching refs.
-
-@canonical Github_api.Repository_rule_update *)
-module Repository_rule_update : sig
-  type t = { parameters : Repository_rule_update_parameters.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?parameters:Repository_rule_update_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** When set to ALLGREEN, the merge commit created by merge queue for each PR in the group must pass all required checks to merge. When set to HEADGREEN, only the commit at the head of the merge group, i.e. the commit containing changes from all of the PRs in the group, must pass its required checks to merge.
-
-@canonical Github_api.Repository_rule_merge_queue_parameters_grouping_strategy *)
-module Repository_rule_merge_queue_parameters_grouping_strategy : sig
-  type t =
-    | ALLGREEN
-    | HEADGREEN
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Method to use when merging changes from queued pull requests.
-
-@canonical Github_api.Repository_rule_merge_queue_parameters_merge_method *)
-module Repository_rule_merge_queue_parameters_merge_method : sig
-  type t =
-    | MERGE
-    | SQUASH
-    | REBASE
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_merge_queue.t}.
-
-@canonical Github_api.Repository_rule_merge_queue_parameters *)
-module Repository_rule_merge_queue_parameters : sig
-  type t = {
-    check_response_timeout_minutes : int;
-        (** Maximum time for a required status check to report a conclusion. After this much time has elapsed, checks that have not reported a conclusion will be assumed to have failed *)
-    grouping_strategy :
-      Repository_rule_merge_queue_parameters_grouping_strategy.t;
-        (** When set to ALLGREEN, the merge commit created by merge queue for each PR in the group must pass all required checks to merge. When set to HEADGREEN, only the commit at the head of the merge group, i.e. the commit containing changes from all of the PRs in the group, must pass its required checks to merge. *)
-    max_entries_to_build : int;
-        (** Limit the number of queued pull requests requesting checks and workflow runs at the same time. *)
-    max_entries_to_merge : int;
-        (** The maximum number of PRs that will be merged together in a group. *)
-    merge_method : Repository_rule_merge_queue_parameters_merge_method.t;
-        (** Method to use when merging changes from queued pull requests. *)
-    min_entries_to_merge : int;
-        (** The minimum number of PRs that will be merged together in a group. *)
-    min_entries_to_merge_wait_minutes : int;
-        (** The time merge queue should wait after the first PR is added to the queue for the minimum group size to be met. After this time has elapsed, the minimum group size will be ignored and a smaller group will be merged. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    check_response_timeout_minutes:int ->
-    grouping_strategy:Repository_rule_merge_queue_parameters_grouping_strategy.t ->
-    max_entries_to_build:int ->
-    max_entries_to_merge:int ->
-    merge_method:Repository_rule_merge_queue_parameters_merge_method.t ->
-    min_entries_to_merge:int ->
-    min_entries_to_merge_wait_minutes:int ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Merges must be performed via a merge queue.
-
-@canonical Github_api.Repository_rule_merge_queue *)
-module Repository_rule_merge_queue : sig
-  type t = { parameters : Repository_rule_merge_queue_parameters.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?parameters:Repository_rule_merge_queue_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_required_deployments.t}.
-
-@canonical Github_api.Repository_rule_required_deployments_parameters *)
-module Repository_rule_required_deployments_parameters : sig
-  type t = {
-    required_deployment_environments : string list;
-        (** The environments that must be successfully deployed to before branches can be merged. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : required_deployment_environments:string list -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Choose which environments must be successfully deployed to before refs can be pushed into a ref that matches this rule.
-
-@canonical Github_api.Repository_rule_required_deployments *)
-module Repository_rule_required_deployments : sig
-  type t = {
-    parameters : Repository_rule_required_deployments_parameters.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?parameters:Repository_rule_required_deployments_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [allowed_merge_methods] member of {!Github_api.Repository_rule_pull_request_parameters.t}.
-
-@canonical Github_api.Repository_rule_pull_request_parameters_allowed_merge_methods_item *)
-module Repository_rule_pull_request_parameters_allowed_merge_methods_item : sig
-  type t =
-    | Merge
-    | Squash
-    | Rebase
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The type of the actor
-
-@canonical Github_api.Repository_rule_params_actor_type *)
-module Repository_rule_params_actor_type : sig
-  type t =
-    | User
-    | Team
-    | Integration_installation
-    | Repository_role
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** An actor allowed to dismiss pull request reviews
-
-@canonical Github_api.Repository_rule_params_actor *)
-module Repository_rule_params_actor : sig
-  type t = {
-    id : int64;  (** ID of the actor that can dismiss reviews. *)
-    type_ : Repository_rule_params_actor_type.t;  (** The type of the actor *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:int64 -> type_:Repository_rule_params_actor_type.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Specify people, teams, or apps allowed to dismiss pull request reviews.
-
-@canonical Github_api.Repository_rule_params_dismissal_restriction *)
-module Repository_rule_params_dismissal_restriction : sig
-  type t = {
-    allowed_actors : Repository_rule_params_actor.t list option;
-        (** Specify people, teams, or apps allowed to dismiss pull request reviews. *)
-    enabled : bool;
-        (** Whether to restrict review dismissal to specific actors. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?allowed_actors:Repository_rule_params_actor.t list ->
-    enabled:bool ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A required reviewing team
-
-@canonical Github_api.Repository_rule_params_reviewer *)
-module Repository_rule_params_reviewer : sig
-  type t = {
-    id : int64;
-        (** ID of the reviewer which must review changes to matching files. *)
-    type_ : string;  (** The type of the reviewer *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : id:int64 -> type_:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A reviewing team, and file patterns describing which files they must approve changes to.
-
-@canonical Github_api.Repository_rule_params_required_reviewer_configuration *)
-module Repository_rule_params_required_reviewer_configuration : sig
-  type t = {
-    file_patterns : string list;
-        (** Array of file patterns. Pull requests which change matching files must be approved by the specified team. File patterns use fnmatch syntax. *)
-    minimum_approvals : int;
-        (** Minimum number of approvals required from the specified team. If set to zero, the team will be added to the pull request but approval is optional. *)
-    reviewer : Repository_rule_params_reviewer.t;
-        (** A required reviewing team *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    file_patterns:string list ->
-    minimum_approvals:int ->
-    reviewer:Repository_rule_params_reviewer.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_pull_request.t}.
-
-@canonical Github_api.Repository_rule_pull_request_parameters *)
-module Repository_rule_pull_request_parameters : sig
-  type t = {
-    allowed_merge_methods :
-      Repository_rule_pull_request_parameters_allowed_merge_methods_item.t list
-      option;
-        (** Array of allowed merge methods. Allowed values include [merge], [squash], and [rebase]. At least one option must be enabled. *)
-    dismiss_stale_reviews_on_push : bool;
-        (** New, reviewable commits pushed will dismiss previous pull request review approvals. *)
-    dismissal_restriction :
-      Repository_rule_params_dismissal_restriction.t option;
-        (** Specify people, teams, or apps allowed to dismiss pull request reviews. *)
-    require_code_owner_review : bool;
-        (** Require an approving review in pull requests that modify files that have a designated code owner. *)
-    require_extra_approval_for_unattributed_changes : bool option;
-        (** When Copilot opens a pull request without a human collaborator, require one more approving review if a non-zero approval count is required. *)
-    require_last_push_approval : bool;
-        (** Whether the most recent reviewable push must be approved by someone other than the person who pushed it. *)
-    required_approving_review_count : int;
-        (** The number of approving reviews that are required before a pull request can be merged. *)
-    required_review_thread_resolution : bool;
-        (** All conversations on code must be resolved before a pull request can be merged. *)
-    required_reviewers :
-      Repository_rule_params_required_reviewer_configuration.t list option;
-        (** A collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?allowed_merge_methods:
-      Repository_rule_pull_request_parameters_allowed_merge_methods_item.t list ->
-    dismiss_stale_reviews_on_push:bool ->
-    ?dismissal_restriction:Repository_rule_params_dismissal_restriction.t ->
-    require_code_owner_review:bool ->
-    ?require_extra_approval_for_unattributed_changes:bool ->
-    require_last_push_approval:bool ->
-    required_approving_review_count:int ->
-    required_review_thread_resolution:bool ->
-    ?required_reviewers:
-      Repository_rule_params_required_reviewer_configuration.t list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Require all commits be made to a non-target branch and submitted via a pull request before they can be merged.
-
-@canonical Github_api.Repository_rule_pull_request *)
-module Repository_rule_pull_request : sig
-  type t = { parameters : Repository_rule_pull_request_parameters.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?parameters:Repository_rule_pull_request_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Required status check
-
-@canonical Github_api.Repository_rule_params_status_check_configuration *)
-module Repository_rule_params_status_check_configuration : sig
-  type t = {
-    context : string;
-        (** The status check context name that must be present on the commit. *)
-    integration_id : int64 option;
-        (** The optional integration ID that this status check must originate from. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : context:string -> ?integration_id:int64 -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_required_status_checks.t}.
-
-@canonical Github_api.Repository_rule_required_status_checks_parameters *)
-module Repository_rule_required_status_checks_parameters : sig
-  type t = {
-    do_not_enforce_on_create : bool option;
-        (** Allow repositories and branches to be created if a check would otherwise prohibit it. *)
-    required_status_checks :
-      Repository_rule_params_status_check_configuration.t list;
-        (** Status checks that are required. *)
-    strict_required_status_checks_policy : bool;
-        (** Whether pull requests targeting a matching branch must be tested with the latest code. This setting will not take effect unless at least one status check is enabled. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?do_not_enforce_on_create:bool ->
-    required_status_checks:
-      Repository_rule_params_status_check_configuration.t list ->
-    strict_required_status_checks_policy:bool ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Choose which status checks must pass before the ref is updated. When enabled, commits must first be pushed to another ref where the checks pass.
-
-@canonical Github_api.Repository_rule_required_status_checks *)
-module Repository_rule_required_status_checks : sig
-  type t = {
-    parameters : Repository_rule_required_status_checks_parameters.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?parameters:Repository_rule_required_status_checks_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The operator to use for matching.
-
-@canonical Github_api.Repository_rule_commit_message_pattern_parameters_operator *)
-module Repository_rule_commit_message_pattern_parameters_operator : sig
-  type t =
-    | Starts_with
-    | Ends_with
-    | Contains
-    | Regex
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_commit_message_pattern.t}.
-
-@canonical Github_api.Repository_rule_commit_message_pattern_parameters *)
-module Repository_rule_commit_message_pattern_parameters : sig
-  type t = {
-    name : string option;  (** How this rule appears when configuring it. *)
-    negate : bool option;
-        (** If true, the rule will fail if the pattern matches. *)
-    operator : Repository_rule_commit_message_pattern_parameters_operator.t;
-        (** The operator to use for matching. *)
-    pattern : string;  (** The pattern to match with. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?name:string ->
-    ?negate:bool ->
-    operator:Repository_rule_commit_message_pattern_parameters_operator.t ->
-    pattern:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Parameters to be used for the commit_message_pattern rule
-
-@canonical Github_api.Repository_rule_commit_message_pattern *)
-module Repository_rule_commit_message_pattern : sig
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?parameters:Repository_rule_commit_message_pattern_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Parameters to be used for the commit_author_email_pattern rule
-
-@canonical Github_api.Repository_rule_commit_author_email_pattern *)
-module Repository_rule_commit_author_email_pattern : sig
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?parameters:Repository_rule_commit_message_pattern_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Parameters to be used for the committer_email_pattern rule
-
-@canonical Github_api.Repository_rule_committer_email_pattern *)
-module Repository_rule_committer_email_pattern : sig
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?parameters:Repository_rule_commit_message_pattern_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Parameters to be used for the branch_name_pattern rule
-
-@canonical Github_api.Repository_rule_branch_name_pattern *)
-module Repository_rule_branch_name_pattern : sig
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?parameters:Repository_rule_commit_message_pattern_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Parameters to be used for the tag_name_pattern rule
-
-@canonical Github_api.Repository_rule_tag_name_pattern *)
-module Repository_rule_tag_name_pattern : sig
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?parameters:Repository_rule_commit_message_pattern_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A workflow that must run for this rule to pass
-
-@canonical Github_api.Repository_rule_params_workflow_file_reference *)
-module Repository_rule_params_workflow_file_reference : sig
-  type t = {
-    path : string;  (** The path to the workflow file *)
-    ref : string option;
-        (** The ref (branch or tag) of the workflow file to use *)
-    repository_id : int64;
-        (** The ID of the repository where the workflow is defined *)
-    sha : string option;  (** The commit SHA of the workflow file to use *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    path:string ->
-    ?ref:string ->
-    repository_id:int64 ->
-    ?sha:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_workflows.t}.
-
-@canonical Github_api.Repository_rule_workflows_parameters *)
-module Repository_rule_workflows_parameters : sig
-  type t = {
-    do_not_enforce_on_create : bool option;
-        (** Allow repositories and branches to be created if a check would otherwise prohibit it. *)
-    workflows : Repository_rule_params_workflow_file_reference.t list;
-        (** Workflows that must pass for this rule to pass. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?do_not_enforce_on_create:bool ->
-    workflows:Repository_rule_params_workflow_file_reference.t list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Require all changes made to a targeted branch to pass the specified workflows before they can be merged.
-
-@canonical Github_api.Repository_rule_workflows *)
-module Repository_rule_workflows : sig
-  type t = { parameters : Repository_rule_workflows_parameters.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?parameters:Repository_rule_workflows_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The severity level at which code scanning results that raise alerts block a reference update. For more information on alert severity levels, see "{{:https://docs.github.com/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts#about-alert-severity-and-security-severity-levels} About code scanning alerts}."
-
-@canonical Github_api.Repository_rule_params_code_scanning_tool_alerts_threshold *)
-module Repository_rule_params_code_scanning_tool_alerts_threshold : sig
-  type t =
-    | None
-    | Errors
-    | Errors_and_warnings
-    | All
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The severity level at which code scanning results that raise security alerts block a reference update. For more information on security severity levels, see "{{:https://docs.github.com/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts#about-alert-severity-and-security-severity-levels} About code scanning alerts}."
-
-@canonical Github_api.Repository_rule_params_code_scanning_tool_security_alerts_threshold *)
-module Repository_rule_params_code_scanning_tool_security_alerts_threshold : sig
-  type t =
-    | None
-    | Critical
-    | High_or_higher
-    | Medium_or_higher
-    | All
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A tool that must provide code scanning results for this rule to pass.
-
-@canonical Github_api.Repository_rule_params_code_scanning_tool *)
-module Repository_rule_params_code_scanning_tool : sig
-  type t = {
-    alerts_threshold :
-      Repository_rule_params_code_scanning_tool_alerts_threshold.t;
-        (** The severity level at which code scanning results that raise alerts block a reference update. For more information on alert severity levels, see "{{:https://docs.github.com/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts#about-alert-severity-and-security-severity-levels} About code scanning alerts}." *)
-    security_alerts_threshold :
-      Repository_rule_params_code_scanning_tool_security_alerts_threshold.t;
-        (** The severity level at which code scanning results that raise security alerts block a reference update. For more information on security severity levels, see "{{:https://docs.github.com/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts#about-alert-severity-and-security-severity-levels} About code scanning alerts}." *)
-    tool : string;  (** The name of a code scanning tool *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    alerts_threshold:
-      Repository_rule_params_code_scanning_tool_alerts_threshold.t ->
-    security_alerts_threshold:
-      Repository_rule_params_code_scanning_tool_security_alerts_threshold.t ->
-    tool:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_code_scanning.t}.
-
-@canonical Github_api.Repository_rule_code_scanning_parameters *)
-module Repository_rule_code_scanning_parameters : sig
-  type t = {
-    code_scanning_tools : Repository_rule_params_code_scanning_tool.t list;
-        (** Tools that must provide code scanning results for this rule to pass. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    code_scanning_tools:Repository_rule_params_code_scanning_tool.t list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Choose which tools must provide code scanning results before the reference is updated. When configured, code scanning must be enabled and have results for both the commit and the reference being updated.
-
-@canonical Github_api.Repository_rule_code_scanning *)
-module Repository_rule_code_scanning : sig
-  type t = { parameters : Repository_rule_code_scanning_parameters.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?parameters:Repository_rule_code_scanning_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The lowest severity level at which code quality reviews need to be resolved before commits can be merged.
-
-@canonical Github_api.Repository_rule_code_quality_parameters_severity *)
-module Repository_rule_code_quality_parameters_severity : sig
-  type t =
-    | Errors
-    | Warnings
-    | Notes
-    | All
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_code_quality.t}.
-
-@canonical Github_api.Repository_rule_code_quality_parameters *)
-module Repository_rule_code_quality_parameters : sig
-  type t = {
-    severity : Repository_rule_code_quality_parameters_severity.t;
-        (** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    severity:Repository_rule_code_quality_parameters_severity.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.
-
-@canonical Github_api.Repository_rule_code_quality *)
-module Repository_rule_code_quality : sig
-  type t = { parameters : Repository_rule_code_quality_parameters.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?parameters:Repository_rule_code_quality_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_code_coverage.t}.
-
-@canonical Github_api.Repository_rule_code_coverage_parameters *)
-module Repository_rule_code_coverage_parameters : sig
-  type t = {
-    max_coverage_drop : float option;
-        (** The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked. *)
-    minimum_coverage : float option;
-        (** The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?max_coverage_drop:float -> ?minimum_coverage:float -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.
-
-@canonical Github_api.Repository_rule_code_coverage *)
-module Repository_rule_code_coverage : sig
-  type t = { parameters : Repository_rule_code_coverage_parameters.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?parameters:Repository_rule_code_coverage_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_copilot_code_review.t}.
-
-@canonical Github_api.Repository_rule_copilot_code_review_parameters *)
-module Repository_rule_copilot_code_review_parameters : sig
-  type t = {
-    review_draft_pull_requests : bool option;
-        (** Copilot automatically reviews draft pull requests before they are marked as ready for review. *)
-    review_on_push : bool option;
-        (** Copilot automatically reviews each new push to the pull request. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?review_draft_pull_requests:bool -> ?review_on_push:bool -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and AI credits.
-
-@canonical Github_api.Repository_rule_copilot_code_review *)
-module Repository_rule_copilot_code_review : sig
-  type t = {
-    parameters : Repository_rule_copilot_code_review_parameters.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?parameters:Repository_rule_copilot_code_review_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_file_path_restriction.t}.
-
-@canonical Github_api.Repository_rule_file_path_restriction_parameters *)
-module Repository_rule_file_path_restriction_parameters : sig
-  type t = {
-    ignored_file_paths : string list option;
-        (** Files matching these patterns are allowed even when they also match a restricted path. *)
-    restricted_file_paths : string list;
-        (** The file paths that are restricted from being pushed to the commit graph. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?ignored_file_paths:string list ->
-    restricted_file_paths:string list ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Prevent commits that include changes in specified file and folder paths from being pushed to the commit graph. This includes absolute paths that contain file names.
-
-@canonical Github_api.Repository_rule_file_path_restriction *)
-module Repository_rule_file_path_restriction : sig
-  type t = {
-    parameters : Repository_rule_file_path_restriction_parameters.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?parameters:Repository_rule_file_path_restriction_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_max_file_path_length.t}.
-
-@canonical Github_api.Repository_rule_max_file_path_length_parameters *)
-module Repository_rule_max_file_path_length_parameters : sig
-  type t = {
-    max_file_path_length : int;
-        (** The maximum amount of characters allowed in file paths. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : max_file_path_length:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Prevent commits that include file paths that exceed the specified character limit from being pushed to the commit graph.
-
-@canonical Github_api.Repository_rule_max_file_path_length *)
-module Repository_rule_max_file_path_length : sig
-  type t = {
-    parameters : Repository_rule_max_file_path_length_parameters.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?parameters:Repository_rule_max_file_path_length_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_file_extension_restriction.t}.
-
-@canonical Github_api.Repository_rule_file_extension_restriction_parameters *)
-module Repository_rule_file_extension_restriction_parameters : sig
-  type t = {
-    restricted_file_extensions : string list;
-        (** The file extensions that are restricted from being pushed to the commit graph. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : restricted_file_extensions:string list -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Prevent commits that include files with specified file extensions from being pushed to the commit graph.
-
-@canonical Github_api.Repository_rule_file_extension_restriction *)
-module Repository_rule_file_extension_restriction : sig
-  type t = {
-    parameters : Repository_rule_file_extension_restriction_parameters.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?parameters:Repository_rule_file_extension_restriction_parameters.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [parameters] member of {!Github_api.Repository_rule_max_file_size.t}.
-
-@canonical Github_api.Repository_rule_max_file_size_parameters *)
-module Repository_rule_max_file_size_parameters : sig
-  type t = {
-    ignored_file_paths : string list option;
-        (** Files matching these patterns may exceed the maximum size. *)
-    max_file_size : int64;
-        (** The maximum file size allowed in megabytes. This limit does not apply to Git Large File Storage (Git LFS). *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?ignored_file_paths:string list -> max_file_size:int64 -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Prevent commits with individual files that exceed the specified limit from being pushed to the commit graph.
-
-@canonical Github_api.Repository_rule_max_file_size *)
-module Repository_rule_max_file_size : sig
-  type t = { parameters : Repository_rule_max_file_size_parameters.t option }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?parameters:Repository_rule_max_file_size_parameters.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A repository rule.
-
-@canonical Github_api.Repository_rule *)
-module Repository_rule : sig
-  type case =
-    | Creation
-    | Update of Repository_rule_update.t
-    | Deletion
-    | Required_linear_history
-    | Merge_queue of Repository_rule_merge_queue.t
-    | Required_deployments of Repository_rule_required_deployments.t
-    | Required_signatures
-    | Pull_request of Repository_rule_pull_request.t
-    | Required_status_checks of Repository_rule_required_status_checks.t
-    | Non_fast_forward
-    | Commit_message_pattern of Repository_rule_commit_message_pattern.t
-    | Commit_author_email_pattern of
-        Repository_rule_commit_author_email_pattern.t
-    | Committer_email_pattern of Repository_rule_committer_email_pattern.t
-    | Branch_name_pattern of Repository_rule_branch_name_pattern.t
-    | Tag_name_pattern of Repository_rule_tag_name_pattern.t
-    | Workflows of Repository_rule_workflows.t
-    | Code_scanning of Repository_rule_code_scanning.t
-    | Code_quality of Repository_rule_code_quality.t
-    | Code_coverage of Repository_rule_code_coverage.t
-    | Copilot_code_review of Repository_rule_copilot_code_review.t
-    | License_compliance_scanning
-    | File_path_restriction of Repository_rule_file_path_restriction.t
-    | Max_file_path_length of Repository_rule_max_file_path_length.t
-    | File_extension_restriction of Repository_rule_file_extension_restriction.t
-    | Max_file_size of Repository_rule_max_file_size.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The target of the ruleset
-
-@canonical Github_api.Repository_ruleset_target *)
-module Repository_ruleset_target : sig
-  type t =
-    | Branch
-    | Tag
-    | Push
-    | Repository
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The type of the source of the ruleset
-
-@canonical Github_api.Repository_ruleset_source_type *)
-module Repository_ruleset_source_type : sig
-  type t =
-    | Repository
-    | Organization
-    | Enterprise
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** The bypass type of the user making the API request for this ruleset. This field is only returned when querying the repository-level endpoint.
-
-@canonical Github_api.Repository_ruleset_current_user_can_bypass *)
-module Repository_ruleset_current_user_can_bypass : sig
-  type t =
-    | Always
-    | Pull_requests_only
-    | Never
-    | Exempt
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [self] member of {!Github_api.Repository_ruleset_links.t}.
-
-@canonical Github_api.Repository_ruleset_links_self *)
-module Repository_ruleset_links_self : sig
-  type t = { href : string option  (** The URL of the ruleset *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?href:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [html] member of {!Github_api.Repository_ruleset_links.t}.
-
-@canonical Github_api.Repository_ruleset_links_html *)
-module Repository_ruleset_links_html : sig
-  type t = { href : string option  (** The html URL of the ruleset *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?href:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [_links] member of {!Github_api.Repository_ruleset.t}.
-
-@canonical Github_api.Repository_ruleset_links *)
-module Repository_ruleset_links : sig
-  type t = {
-    self : Repository_ruleset_links_self.t option;
-    html : Repository_ruleset_links_html.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?self:Repository_ruleset_links_self.t ->
-    ?html:Repository_ruleset_links_html.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [conditions] member of {!Github_api.Repository_ruleset.t}.
-
-@canonical Github_api.Repository_ruleset_conditions_2 *)
-module Repository_ruleset_conditions_2 : sig
-  type t =
-    | Repository_ruleset_conditions of Repository_ruleset_conditions.t
-        (** Parameters for a repository ruleset ref name condition *)
-    | Repository_name_and_ref_name of
-        Org_ruleset_conditions_repository_name_and_ref_name.t
-        (** Conditions to target repositories by name and refs by name *)
-    | Repository_id_and_ref_name of
-        Org_ruleset_conditions_repository_id_and_ref_name.t
-        (** Conditions to target repositories by id and refs by name *)
-    | Repository_property_and_ref_name of
-        Org_ruleset_conditions_repository_property_and_ref_name.t
-        (** Conditions to target repositories by property and refs by name *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** A set of rules to apply when specified conditions are met.
-
-@canonical Github_api.Repository_ruleset *)
-module Repository_ruleset : sig
-  type t = {
-    id : int64;  (** The ID of the ruleset *)
-    name : string;  (** The name of the ruleset *)
-    target : Repository_ruleset_target.t option;
-        (** The target of the ruleset *)
-    source_type : Repository_ruleset_source_type.t option;
-        (** The type of the source of the ruleset *)
-    source : string;  (** The name of the source *)
-    enforcement : Schemas_15e226ac.Repository_rule_enforcement.t;
-        (** The enforcement level of the ruleset. [evaluate] allows admins to test rules before enforcing them. Admins can view insights on the Rule Insights page ([evaluate] is only available with GitHub Enterprise). *)
-    bypass_actors : Repository_ruleset_bypass_actor.t list option;
-        (** The actors that can bypass the rules in this ruleset *)
-    current_user_can_bypass :
-      Repository_ruleset_current_user_can_bypass.t option;
-        (** The bypass type of the user making the API request for this ruleset. This field is only returned when querying the repository-level endpoint. *)
-    node_id : string option;
-    links : Repository_ruleset_links.t option;
-    conditions : Repository_ruleset_conditions_2.t option;
-    rules : Repository_rule.t list option;
-    created_at : Ptime.t option;
-    updated_at : Ptime.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    id:int64 ->
-    name:string ->
-    ?target:Repository_ruleset_target.t ->
-    ?source_type:Repository_ruleset_source_type.t ->
-    source:string ->
-    enforcement:Schemas_15e226ac.Repository_rule_enforcement.t ->
-    ?bypass_actors:Repository_ruleset_bypass_actor.t list ->
-    ?current_user_can_bypass:Repository_ruleset_current_user_can_bypass.t ->
-    ?node_id:string ->
-    ?links:Repository_ruleset_links.t ->
-    ?conditions:Repository_ruleset_conditions_2.t ->
-    ?rules:Repository_rule.t list ->
-    ?created_at:Ptime.t ->
-    ?updated_at:Ptime.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** A repository rule.
@@ -1449,27 +109,36 @@ end
 module Org_rules : sig
   type case =
     | Creation
-    | Update of Repository_rule_update.t
+    | Update of Schemas_d9f6d092.Repository_rule_update.t
     | Deletion
     | Required_linear_history
-    | Required_deployments of Repository_rule_required_deployments.t
+    | Required_deployments of
+        Schemas_d9f6d092.Repository_rule_required_deployments.t
     | Required_signatures
-    | Pull_request of Repository_rule_pull_request.t
-    | Required_status_checks of Repository_rule_required_status_checks.t
+    | Pull_request of Schemas_d9f6d092.Repository_rule_pull_request.t
+    | Required_status_checks of
+        Schemas_d9f6d092.Repository_rule_required_status_checks.t
     | Non_fast_forward
-    | Commit_message_pattern of Repository_rule_commit_message_pattern.t
+    | Commit_message_pattern of
+        Schemas_d9f6d092.Repository_rule_commit_message_pattern.t
     | Commit_author_email_pattern of
-        Repository_rule_commit_author_email_pattern.t
-    | Committer_email_pattern of Repository_rule_committer_email_pattern.t
-    | Branch_name_pattern of Repository_rule_branch_name_pattern.t
-    | Tag_name_pattern of Repository_rule_tag_name_pattern.t
-    | File_path_restriction of Repository_rule_file_path_restriction.t
-    | Max_file_path_length of Repository_rule_max_file_path_length.t
-    | File_extension_restriction of Repository_rule_file_extension_restriction.t
-    | Max_file_size of Repository_rule_max_file_size.t
-    | Workflows of Repository_rule_workflows.t
-    | Code_scanning of Repository_rule_code_scanning.t
-    | Copilot_code_review of Repository_rule_copilot_code_review.t
+        Schemas_d9f6d092.Repository_rule_commit_author_email_pattern.t
+    | Committer_email_pattern of
+        Schemas_d9f6d092.Repository_rule_committer_email_pattern.t
+    | Branch_name_pattern of
+        Schemas_d9f6d092.Repository_rule_branch_name_pattern.t
+    | Tag_name_pattern of Schemas_d9f6d092.Repository_rule_tag_name_pattern.t
+    | File_path_restriction of
+        Schemas_d9f6d092.Repository_rule_file_path_restriction.t
+    | Max_file_path_length of
+        Schemas_d9f6d092.Repository_rule_max_file_path_length.t
+    | File_extension_restriction of
+        Schemas_d9f6d092.Repository_rule_file_extension_restriction.t
+    | Max_file_size of Schemas_d9f6d092.Repository_rule_max_file_size.t
+    | Workflows of Schemas_d9f6d092.Repository_rule_workflows.t
+    | Code_scanning of Schemas_d9f6d092.Repository_rule_code_scanning.t
+    | Copilot_code_review of
+        Schemas_d9f6d092.Repository_rule_copilot_code_review.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)
@@ -1943,7 +612,7 @@ Example: [2011-01-26T19:06:43Z]. *)
         (** The type of the activity that was performed.
 
 Example: [force_push]. *)
-    actor : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
+    actor : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
   }
 
   val jsont : t Jsont.t
@@ -1957,7 +626,7 @@ Example: [force_push]. *)
     ref:string ->
     ?timestamp:Ptime.t ->
     activity_type:Activity_activity_type.t ->
-    ?actor:Schemas_4aaed86b.Simple_user.t ->
+    ?actor:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2042,11 +711,11 @@ end
 @canonical Github_api.Protected_branch_pull_request_review_dismissal_restrictions *)
 module Protected_branch_pull_request_review_dismissal_restrictions : sig
   type t = {
-    users : Schemas_4aaed86b.Simple_user.t list option;
+    users : Schemas_9dead1de.Simple_user.t list option;
         (** The list of users with review dismissal access. *)
-    teams : Schemas_35c28a24.Team.t list option;
+    teams : Schemas_29f80392.Team.t list option;
         (** The list of teams with review dismissal access. *)
-    apps : Schemas_5629bb55.Integration.t option list option;
+    apps : Schemas_591687d8.Integration.t option list option;
         (** The list of apps with review dismissal access. *)
     url : string option;
         (** Example: ["https://api.github.com/repos/the-org/an-org-repo/branches/master/protection/dismissal_restrictions"]. *)
@@ -2060,9 +729,9 @@ module Protected_branch_pull_request_review_dismissal_restrictions : sig
   (** JSON codec. *)
 
   val make :
-    ?users:Schemas_4aaed86b.Simple_user.t list ->
-    ?teams:Schemas_35c28a24.Team.t list ->
-    ?apps:Schemas_5629bb55.Integration.t option list ->
+    ?users:Schemas_9dead1de.Simple_user.t list ->
+    ?teams:Schemas_29f80392.Team.t list ->
+    ?apps:Schemas_591687d8.Integration.t option list ->
     ?url:string ->
     ?users_url:string ->
     ?teams_url:string ->
@@ -2076,11 +745,11 @@ end
 @canonical Github_api.Protected_branch_pull_request_review_bypass_pull_request_allowances *)
 module Protected_branch_pull_request_review_bypass_pull_request_allowances : sig
   type t = {
-    users : Schemas_4aaed86b.Simple_user.t list option;
+    users : Schemas_9dead1de.Simple_user.t list option;
         (** The list of users allowed to bypass pull request requirements. *)
-    teams : Schemas_35c28a24.Team.t list option;
+    teams : Schemas_29f80392.Team.t list option;
         (** The list of teams allowed to bypass pull request requirements. *)
-    apps : Schemas_5629bb55.Integration.t option list option;
+    apps : Schemas_591687d8.Integration.t option list option;
         (** The list of apps allowed to bypass pull request requirements. *)
   }
 
@@ -2088,9 +757,9 @@ module Protected_branch_pull_request_review_bypass_pull_request_allowances : sig
   (** JSON codec. *)
 
   val make :
-    ?users:Schemas_4aaed86b.Simple_user.t list ->
-    ?teams:Schemas_35c28a24.Team.t list ->
-    ?apps:Schemas_5629bb55.Integration.t option list ->
+    ?users:Schemas_9dead1de.Simple_user.t list ->
+    ?teams:Schemas_29f80392.Team.t list ->
+    ?apps:Schemas_591687d8.Integration.t option list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2338,7 +1007,7 @@ module Branch_restriction_policy : sig
     teams_url : string;
     apps_url : string;
     users : Branch_restriction_policy_users_item.t list;
-    teams : Schemas_35c28a24.Team.t list;
+    teams : Schemas_29f80392.Team.t list;
     apps : Branch_restriction_policy_apps_item.t list;
   }
 
@@ -2351,9 +1020,1810 @@ module Branch_restriction_policy : sig
     teams_url:string ->
     apps_url:string ->
     users:Branch_restriction_policy_users_item.t list ->
-    teams:Schemas_35c28a24.Team.t list ->
+    teams:Schemas_29f80392.Team.t list ->
     apps:Branch_restriction_policy_apps_item.t list ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [checks] member of {!Github_api.Protected_branch_required_status_check.t}.
+
+@canonical Github_api.Protected_branch_required_status_check_checks_item *)
+module Protected_branch_required_status_check_checks_item : sig
+  type t = { context : string; app_id : int64 option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : context:string -> ?app_id:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Protected Branch Required Status Check
+
+@canonical Github_api.Protected_branch_required_status_check *)
+module Protected_branch_required_status_check : sig
+  type t = {
+    url : string option;
+    enforcement_level : string option;
+    contexts : string list;
+    checks : Protected_branch_required_status_check_checks_item.t list;
+    contexts_url : string option;
+    strict : bool option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?url:string ->
+    ?enforcement_level:string ->
+    contexts:string list ->
+    checks:Protected_branch_required_status_check_checks_item.t list ->
+    ?contexts_url:string ->
+    ?strict:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [required_linear_history] member of {!Github_api.Branch_protection.t}.
+
+@canonical Github_api.Branch_protection_required_linear_history *)
+module Branch_protection_required_linear_history : sig
+  type t = { enabled : bool option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [required_signatures] member of {!Github_api.Branch_protection.t}.
+
+@canonical Github_api.Branch_protection_required_signatures *)
+module Branch_protection_required_signatures : sig
+  type t = {
+    url : string;
+        (** Example: [https://api.github.com/repos/octocat/Hello-World/branches/master/protection/required_signatures]. *)
+    enabled : bool;  (** Example: [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : url:string -> enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
+
+@canonical Github_api.Branch_protection_lock_branch *)
+module Branch_protection_lock_branch : sig
+  type t = { enabled : bool option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Whether users can pull changes from upstream when the branch is locked. Set to [true] to allow fork syncing. Set to [false] to prevent fork syncing.
+
+@canonical Github_api.Branch_protection_allow_fork_syncing *)
+module Branch_protection_allow_fork_syncing : sig
+  type t = { enabled : bool option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Branch Protection
+
+@canonical Github_api.Branch_protection *)
+module Branch_protection : sig
+  type t = {
+    url : string option;
+    enabled : bool option;
+    required_status_checks : Protected_branch_required_status_check.t option;
+        (** Protected Branch Required Status Check *)
+    enforce_admins : Protected_branch_admin_enforced.t option;
+        (** Protected Branch Admin Enforced *)
+    required_pull_request_reviews :
+      Protected_branch_pull_request_review.t option;
+        (** Protected Branch Pull Request Review *)
+    restrictions : Branch_restriction_policy.t option;
+        (** Branch Restriction Policy *)
+    required_linear_history :
+      Branch_protection_required_linear_history.t option;
+    allow_force_pushes : Branch_protection_required_linear_history.t option;
+    allow_deletions : Branch_protection_required_linear_history.t option;
+    block_creations : Branch_protection_required_linear_history.t option;
+    required_conversation_resolution :
+      Branch_protection_required_linear_history.t option;
+    name : string option;  (** Example: ["branch/with/protection"]. *)
+    protection_url : string option;
+        (** Example: ["https://api.github.com/repos/owner-79e94e2d36b3fd06a32bb213/AAA_Public_Repo/branches/branch/with/protection/protection"]. *)
+    required_signatures : Branch_protection_required_signatures.t option;
+    lock_branch : Branch_protection_lock_branch.t option;
+        (** Whether to set the branch as read-only. If this is true, users will not be able to push to the branch. *)
+    allow_fork_syncing : Branch_protection_allow_fork_syncing.t option;
+        (** Whether users can pull changes from upstream when the branch is locked. Set to [true] to allow fork syncing. Set to [false] to prevent fork syncing. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?url:string ->
+    ?enabled:bool ->
+    ?required_status_checks:Protected_branch_required_status_check.t ->
+    ?enforce_admins:Protected_branch_admin_enforced.t ->
+    ?required_pull_request_reviews:Protected_branch_pull_request_review.t ->
+    ?restrictions:Branch_restriction_policy.t ->
+    ?required_linear_history:Branch_protection_required_linear_history.t ->
+    ?allow_force_pushes:Branch_protection_required_linear_history.t ->
+    ?allow_deletions:Branch_protection_required_linear_history.t ->
+    ?block_creations:Branch_protection_required_linear_history.t ->
+    ?required_conversation_resolution:
+      Branch_protection_required_linear_history.t ->
+    ?name:string ->
+    ?protection_url:string ->
+    ?required_signatures:Branch_protection_required_signatures.t ->
+    ?lock_branch:Branch_protection_lock_branch.t ->
+    ?allow_fork_syncing:Branch_protection_allow_fork_syncing.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Short Branch
+
+@canonical Github_api.Short_branch *)
+module Short_branch : sig
+  type t = {
+    name : string;
+    commit : Schemas_f51078a5.Short_branch_commit.t;
+    protected : bool;
+    protection : Branch_protection.t option;  (** Branch Protection *)
+    protection_url : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    name:string ->
+    commit:Schemas_f51078a5.Short_branch_commit.t ->
+    protected:bool ->
+    ?protection:Branch_protection.t ->
+    ?protection_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [_links] member of {!Github_api.Branch_with_protection.t}.
+
+@canonical Github_api.Branch_with_protection_links *)
+module Branch_with_protection_links : sig
+  type t = { html : string; self : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : html:string -> self:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Branch With Protection
+
+@canonical Github_api.Branch_with_protection *)
+module Branch_with_protection : sig
+  type t = {
+    name : string;
+    commit : Schemas_b65dced7.Commit.t;  (** Commit *)
+    links : Branch_with_protection_links.t;
+    protected : bool;
+    protection : Branch_protection.t;  (** Branch Protection *)
+    protection_url : string;
+    pattern : string option;  (** Example: ["mas*"]. *)
+    required_approving_review_count : int option;  (** Example: [1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    name:string ->
+    commit:Schemas_b65dced7.Commit.t ->
+    links:Branch_with_protection_links.t ->
+    protected:bool ->
+    protection:Branch_protection.t ->
+    protection_url:string ->
+    ?pattern:string ->
+    ?required_approving_review_count:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [checks] member of {!Github_api.Status_check_policy.t}.
+
+@canonical Github_api.Status_check_policy_checks_item *)
+module Status_check_policy_checks_item : sig
+  type t = {
+    context : string;  (** Example: [continuous-integration/travis-ci]. *)
+    app_id : int64 option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : context:string -> ?app_id:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Status Check Policy
+
+@canonical Github_api.Status_check_policy *)
+module Status_check_policy : sig
+  type t = {
+    url : string;
+        (** Example: [https://api.github.com/repos/octocat/Hello-World/branches/master/protection/required_status_checks]. *)
+    strict : bool;  (** Example: [true]. *)
+    contexts : string list;  (** Example: [continuous-integration/travis-ci]. *)
+    checks : Status_check_policy_checks_item.t list;
+    contexts_url : string;
+        (** Example: [https://api.github.com/repos/octocat/Hello-World/branches/master/protection/required_status_checks/contexts]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    url:string ->
+    strict:bool ->
+    contexts:string list ->
+    checks:Status_check_policy_checks_item.t list ->
+    contexts_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [dismissal_restrictions] member of {!Github_api.Protected_branch_required_pull_request_reviews.t}.
+
+@canonical Github_api.Protected_branch_required_pull_request_reviews_dismissal_restrictions *)
+module Protected_branch_required_pull_request_reviews_dismissal_restrictions : sig
+  type t = {
+    url : string;
+    users_url : string;
+    teams_url : string;
+    users : Schemas_9dead1de.Simple_user.t list;
+    teams : Schemas_29f80392.Team.t list;
+    apps : Schemas_591687d8.Integration.t option list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    url:string ->
+    users_url:string ->
+    teams_url:string ->
+    users:Schemas_9dead1de.Simple_user.t list ->
+    teams:Schemas_29f80392.Team.t list ->
+    ?apps:Schemas_591687d8.Integration.t option list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [bypass_pull_request_allowances] member of {!Github_api.Protected_branch_required_pull_request_reviews.t}.
+
+@canonical Github_api.Protected_branch_required_pull_request_reviews_bypass_pull_request_allowances *)
+module
+  Protected_branch_required_pull_request_reviews_bypass_pull_request_allowances : sig
+  type t = {
+    users : Schemas_9dead1de.Simple_user.t list;
+    teams : Schemas_29f80392.Team.t list;
+    apps : Schemas_591687d8.Integration.t option list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    users:Schemas_9dead1de.Simple_user.t list ->
+    teams:Schemas_29f80392.Team.t list ->
+    ?apps:Schemas_591687d8.Integration.t option list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [required_pull_request_reviews] member of {!Github_api.Protected_branch.t}.
+
+@canonical Github_api.Protected_branch_required_pull_request_reviews *)
+module Protected_branch_required_pull_request_reviews : sig
+  type t = {
+    url : string;
+    dismiss_stale_reviews : bool option;
+    require_code_owner_reviews : bool option;
+    required_approving_review_count : int option;
+    require_last_push_approval : bool option;
+        (** Whether the most recent push must be approved by someone other than the person who pushed it. *)
+    dismissal_restrictions :
+      Protected_branch_required_pull_request_reviews_dismissal_restrictions.t
+      option;
+    bypass_pull_request_allowances :
+      Protected_branch_required_pull_request_reviews_bypass_pull_request_allowances
+      .t
+      option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    url:string ->
+    ?dismiss_stale_reviews:bool ->
+    ?require_code_owner_reviews:bool ->
+    ?required_approving_review_count:int ->
+    ?require_last_push_approval:bool ->
+    ?dismissal_restrictions:
+      Protected_branch_required_pull_request_reviews_dismissal_restrictions.t ->
+    ?bypass_pull_request_allowances:
+      Protected_branch_required_pull_request_reviews_bypass_pull_request_allowances
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [enforce_admins] member of {!Github_api.Protected_branch.t}.
+
+@canonical Github_api.Protected_branch_enforce_admins *)
+module Protected_branch_enforce_admins : sig
+  type t = { url : string; enabled : bool }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : url:string -> enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [required_linear_history] member of {!Github_api.Protected_branch.t}.
+
+@canonical Github_api.Protected_branch_required_linear_history *)
+module Protected_branch_required_linear_history : sig
+  type t = { enabled : bool }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [required_conversation_resolution] member of {!Github_api.Protected_branch.t}.
+
+@canonical Github_api.Protected_branch_required_conversation_resolution *)
+module Protected_branch_required_conversation_resolution : sig
+  type t = { enabled : bool option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
+
+@canonical Github_api.Protected_branch_lock_branch *)
+module Protected_branch_lock_branch : sig
+  type t = { enabled : bool option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Whether users can pull changes from upstream when the branch is locked. Set to [true] to allow fork syncing. Set to [false] to prevent fork syncing.
+
+@canonical Github_api.Protected_branch_allow_fork_syncing *)
+module Protected_branch_allow_fork_syncing : sig
+  type t = { enabled : bool option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Branch protections protect branches
+
+@canonical Github_api.Protected_branch *)
+module Protected_branch : sig
+  type t = {
+    url : string;
+    required_status_checks : Status_check_policy.t option;
+        (** Status Check Policy *)
+    required_pull_request_reviews :
+      Protected_branch_required_pull_request_reviews.t option;
+    required_signatures : Branch_protection_required_signatures.t option;
+    enforce_admins : Protected_branch_enforce_admins.t option;
+    required_linear_history : Protected_branch_required_linear_history.t option;
+    allow_force_pushes : Protected_branch_required_linear_history.t option;
+    allow_deletions : Protected_branch_required_linear_history.t option;
+    restrictions : Branch_restriction_policy.t option;
+        (** Branch Restriction Policy *)
+    required_conversation_resolution :
+      Protected_branch_required_conversation_resolution.t option;
+    block_creations : Protected_branch_required_linear_history.t option;
+    lock_branch : Protected_branch_lock_branch.t option;
+        (** Whether to set the branch as read-only. If this is true, users will not be able to push to the branch. *)
+    allow_fork_syncing : Protected_branch_allow_fork_syncing.t option;
+        (** Whether users can pull changes from upstream when the branch is locked. Set to [true] to allow fork syncing. Set to [false] to prevent fork syncing. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    url:string ->
+    ?required_status_checks:Status_check_policy.t ->
+    ?required_pull_request_reviews:
+      Protected_branch_required_pull_request_reviews.t ->
+    ?required_signatures:Branch_protection_required_signatures.t ->
+    ?enforce_admins:Protected_branch_enforce_admins.t ->
+    ?required_linear_history:Protected_branch_required_linear_history.t ->
+    ?allow_force_pushes:Protected_branch_required_linear_history.t ->
+    ?allow_deletions:Protected_branch_required_linear_history.t ->
+    ?restrictions:Branch_restriction_policy.t ->
+    ?required_conversation_resolution:
+      Protected_branch_required_conversation_resolution.t ->
+    ?block_creations:Protected_branch_required_linear_history.t ->
+    ?lock_branch:Protected_branch_lock_branch.t ->
+    ?allow_fork_syncing:Protected_branch_allow_fork_syncing.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [errors] member of {!Github_api.Codeowners_errors.t}.
+
+@canonical Github_api.Codeowners_errors_errors_item *)
+module Codeowners_errors_errors_item : sig
+  type t = {
+    line : int;  (** The line number where this errors occurs.
+
+Example: [7]. *)
+    column : int;
+        (** The column number where this errors occurs.
+
+Example: [3]. *)
+    source : string option;
+        (** The contents of the line where the error occurs.
+
+Example: [* user]. *)
+    kind : string;  (** The type of error.
+
+Example: [Invalid owner]. *)
+    suggestion : string option;
+        (** Suggested action to fix the error. This will usually be [null], but is provided for some common errors.
+
+Example: [The pattern `/` will never match anything, did you mean `*` instead?]. *)
+    message : string;
+        (** A human-readable description of the error, combining information from multiple fields, laid out for display in a monospaced typeface (for example, a command-line setting).
+
+Example: [Invalid owner on line 7:    * user     ^]. *)
+    path : string;
+        (** The path of the file where the error occured.
+
+Example: [.github/CODEOWNERS]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    line:int ->
+    column:int ->
+    ?source:string ->
+    kind:string ->
+    ?suggestion:string ->
+    message:string ->
+    path:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A list of errors found in a repo's CODEOWNERS file
+
+@canonical Github_api.Codeowners_errors *)
+module Codeowners_errors : sig
+  type t = { errors : Codeowners_errors_errors_item.t list }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : errors:Codeowners_errors_errors_item.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [permissions] member of {!Github_api.Collaborator.t}.
+
+@canonical Github_api.Collaborator_permissions *)
+module Collaborator_permissions : sig
+  type t = {
+    pull : bool;
+    triage : bool option;
+    push : bool;
+    maintain : bool option;
+    admin : bool;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    pull:bool ->
+    ?triage:bool ->
+    push:bool ->
+    ?maintain:bool ->
+    admin:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Collaborator
+
+@canonical Github_api.Collaborator *)
+module Collaborator : sig
+  type t = {
+    login : string;  (** Example: [octocat]. *)
+    id : int64;  (** Example: [1]. *)
+    email : string option;
+    name : string option;
+    node_id : string;  (** Example: [MDQ6VXNlcjE=]. *)
+    avatar_url : string;
+        (** Example: [https://github.com/images/error/octocat_happy.gif]. *)
+    gravatar_id : string option;
+        (** Example: [41d064eb2195891e12d0413f63227ea7]. *)
+    url : string;  (** Example: [https://api.github.com/users/octocat]. *)
+    html_url : string;  (** Example: [https://github.com/octocat]. *)
+    followers_url : string;
+        (** Example: [https://api.github.com/users/octocat/followers]. *)
+    following_url : string;
+        (** Example: [https://api.github.com/users/octocat/following{/other_user}]. *)
+    gists_url : string;
+        (** Example: [https://api.github.com/users/octocat/gists{/gist_id}]. *)
+    starred_url : string;
+        (** Example: [https://api.github.com/users/octocat/starred{/owner}{/repo}]. *)
+    subscriptions_url : string;
+        (** Example: [https://api.github.com/users/octocat/subscriptions]. *)
+    organizations_url : string;
+        (** Example: [https://api.github.com/users/octocat/orgs]. *)
+    repos_url : string;
+        (** Example: [https://api.github.com/users/octocat/repos]. *)
+    events_url : string;
+        (** Example: [https://api.github.com/users/octocat/events{/privacy}]. *)
+    received_events_url : string;
+        (** Example: [https://api.github.com/users/octocat/received_events]. *)
+    type_ : string;  (** Example: [User]. *)
+    site_admin : bool;
+    permissions : Collaborator_permissions.t option;
+    role_name : string;  (** Example: [admin]. *)
+    user_view_type : string option;  (** Example: [public]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    login:string ->
+    id:int64 ->
+    ?email:string ->
+    ?name:string ->
+    node_id:string ->
+    avatar_url:string ->
+    ?gravatar_id:string ->
+    url:string ->
+    html_url:string ->
+    followers_url:string ->
+    following_url:string ->
+    gists_url:string ->
+    starred_url:string ->
+    subscriptions_url:string ->
+    organizations_url:string ->
+    repos_url:string ->
+    events_url:string ->
+    received_events_url:string ->
+    type_:string ->
+    site_admin:bool ->
+    ?permissions:Collaborator_permissions.t ->
+    role_name:string ->
+    ?user_view_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The permission associated with the invitation.
+
+@canonical Github_api.Repository_invitation_permissions *)
+module Repository_invitation_permissions : sig
+  type t =
+    | Read
+    | Write
+    | Admin
+    | Triage
+    | Moderate
+    | Maintain
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Repository invitations let you manage who you collaborate with.
+
+@canonical Github_api.Repository_invitation *)
+module Repository_invitation : sig
+  type t = {
+    id : int64;
+        (** Unique identifier of the repository invitation.
+
+Example: [42]. *)
+    repository : Schemas_bcba3c72.Minimal_repository.t;
+        (** Minimal Repository *)
+    invitee : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
+    inviter : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
+    permissions : Repository_invitation_permissions.t;
+        (** The permission associated with the invitation.
+
+Example: [read]. *)
+    created_at : Ptime.t option;  (** Example: [2016-06-13T14:52:50-05:00]. *)
+    expired : bool option;  (** Whether or not the invitation has expired *)
+    url : string;
+        (** URL for the repository invitation
+
+Example: [https://api.github.com/user/repository-invitations/1]. *)
+    html_url : string;
+        (** Example: [https://github.com/octocat/Hello-World/invitations]. *)
+    node_id : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    id:int64 ->
+    repository:Schemas_bcba3c72.Minimal_repository.t ->
+    ?invitee:Schemas_9dead1de.Simple_user.t ->
+    ?inviter:Schemas_9dead1de.Simple_user.t ->
+    permissions:Repository_invitation_permissions.t ->
+    ?created_at:Ptime.t ->
+    ?expired:bool ->
+    url:string ->
+    html_url:string ->
+    node_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Repository Collaborator Permission
+
+@canonical Github_api.Repository_collaborator_permission *)
+module Repository_collaborator_permission : sig
+  type t = {
+    permission : string;
+    role_name : string;  (** Example: [admin]. *)
+    user : Collaborator.t option;  (** Collaborator *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    permission:string -> role_name:string -> ?user:Collaborator.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [commit] member of {!Github_api.Branch_short.t}.
+
+@canonical Github_api.Branch_short_commit *)
+module Branch_short_commit : sig
+  type t = { sha : string; url : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : sha:string -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Branch Short
+
+@canonical Github_api.Branch_short *)
+module Branch_short : sig
+  type t = { name : string; commit : Branch_short_commit.t; protected : bool }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    name:string -> commit:Branch_short_commit.t -> protected:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [statuses] member of {!Github_api.Combined_commit_status.t}.
+
+@canonical Github_api.Simple_commit_status *)
+module Simple_commit_status : sig
+  type t = {
+    description : string option;
+    id : int64;
+    node_id : string;
+    state : string;
+    context : string;
+    target_url : string option;
+    required : bool option;
+    avatar_url : string option;
+    url : string;
+    created_at : Ptime.t option;
+    updated_at : Ptime.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    id:int64 ->
+    node_id:string ->
+    state:string ->
+    context:string ->
+    ?target_url:string ->
+    ?required:bool ->
+    ?avatar_url:string ->
+    url:string ->
+    ?created_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Combined Commit Status
+
+@canonical Github_api.Combined_commit_status *)
+module Combined_commit_status : sig
+  type t = {
+    state : string;
+    statuses : Simple_commit_status.t list;
+    sha : string;
+    total_count : int;
+    repository : Schemas_bcba3c72.Minimal_repository.t;
+        (** Minimal Repository *)
+    commit_url : string;
+    url : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    state:string ->
+    statuses:Simple_commit_status.t list ->
+    sha:string ->
+    total_count:int ->
+    repository:Schemas_bcba3c72.Minimal_repository.t ->
+    commit_url:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The status of a commit.
+
+@canonical Github_api.Status *)
+module Status : sig
+  type t = {
+    url : string;
+    avatar_url : string option;
+    id : int64;
+    node_id : string;
+    state : string;
+    description : string option;
+    target_url : string option;
+    context : string;
+    created_at : string;
+    updated_at : string;
+    creator : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    url:string ->
+    ?avatar_url:string ->
+    id:int64 ->
+    node_id:string ->
+    state:string ->
+    ?description:string ->
+    ?target_url:string ->
+    context:string ->
+    created_at:string ->
+    updated_at:string ->
+    ?creator:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [code_of_conduct_file] member of {!Github_api.Community_profile_files.t}.
+
+@canonical Github_api.Community_health_file *)
+module Community_health_file : sig
+  type t = { url : string; html_url : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : url:string -> html_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [files] member of {!Github_api.Community_profile.t}.
+
+@canonical Github_api.Community_profile_files *)
+module Community_profile_files : sig
+  type t = {
+    code_of_conduct : Schemas_e5b0c282.Code_of_conduct_simple.t option;
+        (** Code of Conduct Simple *)
+    code_of_conduct_file : Community_health_file.t option;
+    license : Schemas_2ed823b1.License_simple.t option;  (** License Simple *)
+    contributing : Community_health_file.t option;
+    readme : Community_health_file.t option;
+    issue_template : Community_health_file.t option;
+    pull_request_template : Community_health_file.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?code_of_conduct:Schemas_e5b0c282.Code_of_conduct_simple.t ->
+    ?code_of_conduct_file:Community_health_file.t ->
+    ?license:Schemas_2ed823b1.License_simple.t ->
+    ?contributing:Community_health_file.t ->
+    ?readme:Community_health_file.t ->
+    ?issue_template:Community_health_file.t ->
+    ?pull_request_template:Community_health_file.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Community Profile
+
+@canonical Github_api.Community_profile *)
+module Community_profile : sig
+  type t = {
+    health_percentage : int;  (** Example: [100]. *)
+    description : string option;
+        (** Example: [My first repository on GitHub!]. *)
+    documentation : string option;  (** Example: [example.com]. *)
+    files : Community_profile_files.t;
+    updated_at : Ptime.t option;  (** Example: [2017-02-28T19:09:29Z]. *)
+    content_reports_enabled : bool option;  (** Example: [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    health_percentage:int ->
+    ?description:string ->
+    ?documentation:string ->
+    files:Community_profile_files.t ->
+    ?updated_at:Ptime.t ->
+    ?content_reports_enabled:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [status] member of {!Github_api.Commit_comparison.t}.
+
+@canonical Github_api.Commit_comparison_status *)
+module Commit_comparison_status : sig
+  type t =
+    | Diverged
+    | Ahead
+    | Behind
+    | Identical
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Commit Comparison
+
+@canonical Github_api.Commit_comparison *)
+module Commit_comparison : sig
+  type t = {
+    url : string;
+        (** Example: [https://api.github.com/repos/octocat/Hello-World/compare/master...topic]. *)
+    html_url : string;
+        (** Example: [https://github.com/octocat/Hello-World/compare/master...topic]. *)
+    permalink_url : string;
+    diff_url : string;
+        (** Example: [https://github.com/octocat/Hello-World/compare/master...topic.diff]. *)
+    patch_url : string;
+        (** Example: [https://github.com/octocat/Hello-World/compare/master...topic.patch]. *)
+    base_commit : Schemas_b65dced7.Commit.t;  (** Commit *)
+    merge_base_commit : Schemas_b65dced7.Commit.t;  (** Commit *)
+    status : Commit_comparison_status.t;  (** Example: [ahead]. *)
+    ahead_by : int;  (** Example: [4]. *)
+    behind_by : int;  (** Example: [5]. *)
+    total_commits : int;  (** Example: [6]. *)
+    commits : Schemas_b65dced7.Commit.t list;
+    files : Schemas_b65dced7.Diff_entry.t list option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    url:string ->
+    html_url:string ->
+    permalink_url:string ->
+    diff_url:string ->
+    patch_url:string ->
+    base_commit:Schemas_b65dced7.Commit.t ->
+    merge_base_commit:Schemas_b65dced7.Commit.t ->
+    status:Commit_comparison_status.t ->
+    ahead_by:int ->
+    behind_by:int ->
+    total_commits:int ->
+    commits:Schemas_b65dced7.Commit.t list ->
+    ?files:Schemas_b65dced7.Diff_entry.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Content File
+
+@canonical Github_api.Content_file *)
+module Content_file : sig
+  type t = {
+    type_ : string;
+    encoding : string;
+    size : int64;
+    name : string;
+    path : string;
+    content : string;
+    sha : string;
+    url : string;
+    git_url : string option;
+    html_url : string option;
+    download_url : string option;
+    links : Schemas_84ed8e39.Content_file_links.t;
+    target : string option;  (** Example: ["actual/actual.md"]. *)
+    submodule_git_url : string option;
+        (** Example: ["git://example.com/defunkt/dotjs.git"]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    type_:string ->
+    encoding:string ->
+    size:int64 ->
+    name:string ->
+    path:string ->
+    content:string ->
+    sha:string ->
+    url:string ->
+    ?git_url:string ->
+    ?html_url:string ->
+    ?download_url:string ->
+    links:Schemas_84ed8e39.Content_file_links.t ->
+    ?target:string ->
+    ?submodule_git_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An object describing a symlink
+
+@canonical Github_api.Content_symlink *)
+module Content_symlink : sig
+  type t = {
+    type_ : string;
+    target : string;
+    size : int64;
+    name : string;
+    path : string;
+    sha : string;
+    url : string;
+    git_url : string option;
+    html_url : string option;
+    download_url : string option;
+    links : Schemas_84ed8e39.Content_file_links.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    type_:string ->
+    target:string ->
+    size:int64 ->
+    name:string ->
+    path:string ->
+    sha:string ->
+    url:string ->
+    ?git_url:string ->
+    ?html_url:string ->
+    ?download_url:string ->
+    links:Schemas_84ed8e39.Content_file_links.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An object describing a submodule
+
+@canonical Github_api.Content_submodule *)
+module Content_submodule : sig
+  type t = {
+    type_ : string;
+    submodule_git_url : string;
+    size : int64;
+    name : string;
+    path : string;
+    sha : string;
+    url : string;
+    git_url : string option;
+    html_url : string option;
+    download_url : string option;
+    links : Schemas_84ed8e39.Content_file_links.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    type_:string ->
+    submodule_git_url:string ->
+    size:int64 ->
+    name:string ->
+    path:string ->
+    sha:string ->
+    url:string ->
+    ?git_url:string ->
+    ?html_url:string ->
+    ?download_url:string ->
+    links:Schemas_84ed8e39.Content_file_links.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [_links] member of {!Github_api.File_commit_content.t}.
+
+@canonical Github_api.File_commit_content_links *)
+module File_commit_content_links : sig
+  type t = { self : string option; git : string option; html : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?self:string -> ?git:string -> ?html:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [content] member of {!Github_api.File_commit.t}.
+
+@canonical Github_api.File_commit_content *)
+module File_commit_content : sig
+  type t = {
+    name : string option;
+    path : string option;
+    sha : string option;
+    size : int64 option;
+    url : string option;
+    html_url : string option;
+    git_url : string option;
+    download_url : string option;
+    type_ : string option;
+    links : File_commit_content_links.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    ?path:string ->
+    ?sha:string ->
+    ?size:int64 ->
+    ?url:string ->
+    ?html_url:string ->
+    ?git_url:string ->
+    ?download_url:string ->
+    ?type_:string ->
+    ?links:File_commit_content_links.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [author] member of {!Github_api.File_commit_commit.t}.
+
+@canonical Github_api.File_commit_commit_author *)
+module File_commit_commit_author : sig
+  type t = { date : string option; name : string option; email : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?date:string -> ?name:string -> ?email:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [tree] member of {!Github_api.File_commit_commit.t}.
+
+@canonical Github_api.File_commit_commit_tree *)
+module File_commit_commit_tree : sig
+  type t = { url : string option; sha : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?url:string -> ?sha:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [verification] member of {!Github_api.File_commit_commit.t}.
+
+@canonical Github_api.File_commit_commit_verification *)
+module File_commit_commit_verification : sig
+  type t = {
+    verified : bool option;
+    reason : string option;
+    signature : string option;
+    payload : string option;
+    verified_at : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?verified:bool ->
+    ?reason:string ->
+    ?signature:string ->
+    ?payload:string ->
+    ?verified_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [commit] member of {!Github_api.File_commit.t}.
+
+@canonical Github_api.File_commit_commit *)
+module File_commit_commit : sig
+  type t = {
+    sha : string option;
+    node_id : string option;
+    url : string option;
+    html_url : string option;
+    author : File_commit_commit_author.t option;
+    committer : File_commit_commit_author.t option;
+    message : string option;
+    tree : File_commit_commit_tree.t option;
+    parents : Schemas_ee80df32.File_commit_commit_parents_item.t list option;
+    verification : File_commit_commit_verification.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?sha:string ->
+    ?node_id:string ->
+    ?url:string ->
+    ?html_url:string ->
+    ?author:File_commit_commit_author.t ->
+    ?committer:File_commit_commit_author.t ->
+    ?message:string ->
+    ?tree:File_commit_commit_tree.t ->
+    ?parents:Schemas_ee80df32.File_commit_commit_parents_item.t list ->
+    ?verification:File_commit_commit_verification.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** File Commit
+
+@canonical Github_api.File_commit *)
+module File_commit : sig
+  type t = {
+    content : File_commit_content.t option;
+    commit : File_commit_commit.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?content:File_commit_content.t -> commit:File_commit_commit.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Contributor
+
+@canonical Github_api.Contributor *)
+module Contributor : sig
+  type t = {
+    login : string option;
+    id : int64 option;
+    node_id : string option;
+    avatar_url : string option;
+    gravatar_id : string option;
+    url : string option;
+    html_url : string option;
+    followers_url : string option;
+    following_url : string option;
+    gists_url : string option;
+    starred_url : string option;
+    subscriptions_url : string option;
+    organizations_url : string option;
+    repos_url : string option;
+    events_url : string option;
+    received_events_url : string option;
+    type_ : string;
+    site_admin : bool option;
+    contributions : int;
+    email : string option;
+    name : string option;
+    user_view_type : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?login:string ->
+    ?id:int64 ->
+    ?node_id:string ->
+    ?avatar_url:string ->
+    ?gravatar_id:string ->
+    ?url:string ->
+    ?html_url:string ->
+    ?followers_url:string ->
+    ?following_url:string ->
+    ?gists_url:string ->
+    ?starred_url:string ->
+    ?subscriptions_url:string ->
+    ?organizations_url:string ->
+    ?repos_url:string ->
+    ?events_url:string ->
+    ?received_events_url:string ->
+    type_:string ->
+    ?site_admin:bool ->
+    contributions:int ->
+    ?email:string ->
+    ?name:string ->
+    ?user_view_type:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The state of the status.
+
+@canonical Github_api.Deployment_status_state *)
+module Deployment_status_state : sig
+  type t =
+    | Error
+    | Failure
+    | Inactive
+    | Pending
+    | Success
+    | Queued
+    | In_progress
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The status of a deployment.
+
+@canonical Github_api.Deployment_status *)
+module Deployment_status : sig
+  type t = {
+    url : string;
+        (** Example: [https://api.github.com/repos/octocat/example/deployments/42/statuses/1]. *)
+    id : int64;  (** Example: [1]. *)
+    node_id : string;  (** Example: [MDE2OkRlcGxveW1lbnRTdGF0dXMx]. *)
+    state : Deployment_status_state.t;
+        (** The state of the status.
+
+Example: [success]. *)
+    creator : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
+    description : string;
+        (** A short description of the status.
+
+Example: [Deployment finished successfully.]. *)
+    environment : string option;
+        (** The environment of the deployment that the status is for.
+
+Example: [production]. *)
+    target_url : string;
+        (** Closing down notice: the URL to associate with this status.
+
+Example: [https://example.com/deployment/42/output]. *)
+    created_at : Ptime.t option;  (** Example: [2012-07-20T01:19:13Z]. *)
+    updated_at : Ptime.t option;  (** Example: [2012-07-20T01:19:13Z]. *)
+    deployment_url : string;
+        (** Example: [https://api.github.com/repos/octocat/example/deployments/42]. *)
+    repository_url : string;
+        (** Example: [https://api.github.com/repos/octocat/example]. *)
+    environment_url : string option;
+        (** The URL for accessing your environment.
+
+Example: [https://staging.example.com/]. *)
+    log_url : string option;
+        (** The URL to associate with this status.
+
+Example: [https://example.com/deployment/42/output]. *)
+    performed_via_github_app : Schemas_591687d8.Integration.t option;
+        (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    url:string ->
+    id:int64 ->
+    node_id:string ->
+    state:Deployment_status_state.t ->
+    ?creator:Schemas_9dead1de.Simple_user.t ->
+    description:string ->
+    ?environment:string ->
+    target_url:string ->
+    ?created_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
+    deployment_url:string ->
+    repository_url:string ->
+    ?environment_url:string ->
+    ?log_url:string ->
+    ?performed_via_github_app:Schemas_591687d8.Integration.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The type of deployment branch policy for this environment. To allow all branches to deploy, set to [null].
+
+@canonical Github_api.Deployment_branch_policy_settings *)
+module Deployment_branch_policy_settings : sig
+  type t = {
+    protected_branches : bool;
+        (** Whether only branches with branch protection rules can deploy to this environment. If [protected_branches] is [true], [custom_branch_policies] must be [false]; if [protected_branches] is [false], [custom_branch_policies] must be [true]. *)
+    custom_branch_policies : bool;
+        (** Whether only branches that match the specified name patterns can deploy to this environment.  If [custom_branch_policies] is [true], [protected_branches] must be [false]; if [custom_branch_policies] is [false], [protected_branches] must be [true]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : protected_branches:bool -> custom_branch_policies:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An alternative of {!Github_api.Environment_protection_rules_item.t}.
+
+@canonical Github_api.Environment_protection_rules_item_with_wait_timer *)
+module Environment_protection_rules_item_with_wait_timer : sig
+  type t = {
+    id : int64;  (** Example: [3515]. *)
+    node_id : string;  (** Example: [MDQ6R2F0ZTM1MTU=]. *)
+    type_ : string;  (** Example: [wait_timer]. *)
+    wait_timer : int option;
+        (** The amount of time to delay a job after the job is initially triggered. The time (in minutes) must be an integer between 0 and 43,200 (30 days).
+
+Example: [30]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    id:int64 -> node_id:string -> type_:string -> ?wait_timer:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An alternative of {!Github_api.Environment_protection_rules_item.t}.
+
+@canonical Github_api.Environment_protection_rules_item_with_prevent_self_review *)
+module Environment_protection_rules_item_with_prevent_self_review : sig
+  type t = {
+    id : int64;  (** Example: [3755]. *)
+    node_id : string;  (** Example: [MDQ6R2F0ZTM3NTU=]. *)
+    prevent_self_review : bool option;
+        (** Whether deployments to this environment can be approved by the user who created the deployment.
+
+Example: [false]. *)
+    type_ : string;  (** Example: [required_reviewers]. *)
+    reviewers : Schemas_15e226ac.Pending_deployment_reviewers_item.t list option;
+        (** The people or teams that may approve jobs that reference the environment. You can list up to six users or teams as reviewers. The reviewers must have at least read access to the repository. Only one of the required reviewers needs to approve the job for it to proceed. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    id:int64 ->
+    node_id:string ->
+    ?prevent_self_review:bool ->
+    type_:string ->
+    ?reviewers:Schemas_15e226ac.Pending_deployment_reviewers_item.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An alternative of {!Github_api.Environment_protection_rules_item.t}.
+
+@canonical Github_api.Environment_protection_rules_item_with_id_and_node_id_and_type *)
+module Environment_protection_rules_item_with_id_and_node_id_and_type : sig
+  type t = {
+    id : int64;  (** Example: [3515]. *)
+    node_id : string;  (** Example: [MDQ6R2F0ZTM1MTU=]. *)
+    type_ : string;  (** Example: [branch_policy]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : id:int64 -> node_id:string -> type_:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [protection_rules] member of {!Github_api.Environment.t}.
+
+@canonical Github_api.Environment_protection_rules_item *)
+module Environment_protection_rules_item : sig
+  type t =
+    | With_wait_timer of Environment_protection_rules_item_with_wait_timer.t
+    | With_prevent_self_review of
+        Environment_protection_rules_item_with_prevent_self_review.t
+    | With_id_and_node_id_and_type of
+        Environment_protection_rules_item_with_id_and_node_id_and_type.t
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Details of a deployment environment
+
+@canonical Github_api.Environment *)
+module Environment : sig
+  type t = {
+    id : int64;  (** The id of the environment.
+
+Example: [56780428]. *)
+    node_id : string;  (** Example: [MDExOkVudmlyb25tZW50NTY3ODA0Mjg=]. *)
+    name : string;  (** The name of the environment.
+
+Example: [staging]. *)
+    url : string;
+        (** Example: [https://api.github.com/repos/github/hello-world/environments/staging]. *)
+    html_url : string;
+        (** Example: [https://github.com/github/hello-world/deployments/activity_log?environments_filter=staging]. *)
+    created_at : Ptime.t option;
+        (** The time that the environment was created, in ISO 8601 format.
+
+Example: [2020-11-23T22:00:40Z]. *)
+    updated_at : Ptime.t option;
+        (** The time that the environment was last updated, in ISO 8601 format.
+
+Example: [2020-11-23T22:00:40Z]. *)
+    protection_rules : Environment_protection_rules_item.t list option;
+        (** Built-in deployment protection rules for the environment. *)
+    deployment_branch_policy : Deployment_branch_policy_settings.t option;
+        (** The type of deployment branch policy for this environment. To allow all branches to deploy, set to [null]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    id:int64 ->
+    node_id:string ->
+    name:string ->
+    url:string ->
+    html_url:string ->
+    ?created_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
+    ?protection_rules:Environment_protection_rules_item.t list ->
+    ?deployment_branch_policy:Deployment_branch_policy_settings.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Whether this rule targets a branch or tag.
+
+@canonical Github_api.Deployment_branch_policy_type *)
+module Deployment_branch_policy_type : sig
+  type t =
+    | Branch
+    | Tag
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Details of a deployment branch or tag policy.
+
+@canonical Github_api.Deployment_branch_policy *)
+module Deployment_branch_policy : sig
+  type t = {
+    id : int64 option;
+        (** The unique identifier of the branch or tag policy.
+
+Example: [361471]. *)
+    node_id : string option;
+        (** Example: [MDE2OkdhdGVCcmFuY2hQb2xpY3kzNjE0NzE=]. *)
+    name : string option;
+        (** The name pattern that branches or tags must match in order to deploy to the environment.
+
+Example: [release/*]. *)
+    type_ : Deployment_branch_policy_type.t option;
+        (** Whether this rule targets a branch or tag.
+
+Example: [branch]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?id:int64 ->
+    ?node_id:string ->
+    ?name:string ->
+    ?type_:Deployment_branch_policy_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Whether this rule targets a branch or tag
+
+@canonical Github_api.Deployment_branch_policy_name_pattern_with_type_type *)
+module Deployment_branch_policy_name_pattern_with_type_type : sig
+  type t =
+    | Branch
+    | Tag
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** @canonical Github_api.Deployment_branch_policy_name_pattern_with_type *)
+module Deployment_branch_policy_name_pattern_with_type : sig
+  type t = {
+    name : string;
+        (** The name pattern that branches or tags must match in order to deploy to the environment.
+
+Wildcard characters will not match [/]. For example, to match branches that begin with [release/] and contain an additional single slash, use [release/*/*]. For more information about pattern matching syntax, see the {{:https://ruby-doc.org/core-2.5.1/File.html#method-c-fnmatch} Ruby File.fnmatch documentation}.
+
+Example: [release/*]. *)
+    type_ : Deployment_branch_policy_name_pattern_with_type_type.t option;
+        (** Whether this rule targets a branch or tag
+
+Example: [branch]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    name:string ->
+    ?type_:Deployment_branch_policy_name_pattern_with_type_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Deployment_branch_policy_name_pattern *)
+module Deployment_branch_policy_name_pattern : sig
+  type t = {
+    name : string;
+        (** The name pattern that branches must match in order to deploy to the environment.
+
+Wildcard characters will not match [/]. For example, to match branches that begin with [release/] and contain an additional single slash, use [release/*/*]. For more information about pattern matching syntax, see the {{:https://ruby-doc.org/core-2.5.1/File.html#method-c-fnmatch} Ruby File.fnmatch documentation}.
+
+Example: [release/*]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A GitHub App that is providing a custom deployment protection rule.
+
+@canonical Github_api.Custom_deployment_rule_app *)
+module Custom_deployment_rule_app : sig
+  type t = {
+    id : int64;
+        (** The unique identifier of the deployment protection rule integration.
+
+Example: [3515]. *)
+    slug : string;
+        (** The slugified name of the deployment protection rule integration.
+
+Example: [my-custom-app]. *)
+    integration_url : string;
+        (** The URL for the endpoint to get details about the app.
+
+Example: [https://api.github.com/apps/custom-app-slug]. *)
+    node_id : string;
+        (** The node ID for the deployment protection rule integration.
+
+Example: [MDQ6R2F0ZTM1MTU=]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    id:int64 ->
+    slug:string ->
+    integration_url:string ->
+    node_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Deployment protection rule
+
+@canonical Github_api.Deployment_protection_rule *)
+module Deployment_protection_rule : sig
+  type t = {
+    id : int64;
+        (** The unique identifier for the deployment protection rule.
+
+Example: [3515]. *)
+    node_id : string;
+        (** The node ID for the deployment protection rule.
+
+Example: [MDQ6R2F0ZTM1MTU=]. *)
+    enabled : bool;
+        (** Whether the deployment protection rule is enabled for the environment.
+
+Example: [true]. *)
+    app : Custom_deployment_rule_app.t;
+        (** A GitHub App that is providing a custom deployment protection rule. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    id:int64 ->
+    node_id:string ->
+    enabled:bool ->
+    app:Custom_deployment_rule_app.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The Git hash algorithm used by this repository.
+
+@canonical Github_api.Repository_hash_algorithm_hash_algorithm *)
+module Repository_hash_algorithm_hash_algorithm : sig
+  type t =
+    | Sha1
+    | Sha256
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Repository hash algorithm
+
+@canonical Github_api.Repository_hash_algorithm *)
+module Repository_hash_algorithm : sig
+  type t = {
+    hash_algorithm : Repository_hash_algorithm_hash_algorithm.t;
+        (** The Git hash algorithm used by this repository.
+
+Example: [sha1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    hash_algorithm:Repository_hash_algorithm_hash_algorithm.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

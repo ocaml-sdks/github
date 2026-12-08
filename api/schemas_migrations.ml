@@ -5,7 +5,7 @@
 module Migration = struct
   type t = {
     id : int64;
-    owner : Schemas_4aaed86b.Simple_user.t option;
+    owner : Schemas_9dead1de.Simple_user.t option;
     guid : string;
     state : string;
     lock_repositories : bool;
@@ -21,7 +21,7 @@ module Migration = struct
     node_id : string;
     archive_url : string option;
     exclude : string list option;
-    repositories : Schemas_ffecd695.Simple_repository.t list;
+    repositories : Schemas_7841dec4.Simple_repository.t list;
   }
 
   let jsont =
@@ -69,7 +69,7 @@ module Migration = struct
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
+         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "guid" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.guid)
@@ -117,7 +117,7 @@ module Migration = struct
          ~enc:(fun (r : t) -> r.exclude)
     |> Jsont.Object.mem "repositories"
          (Openapi_runtime.lenient []
-            (Jsont.list Schemas_ffecd695.Simple_repository.jsont))
+            (Jsont.list Schemas_7841dec4.Simple_repository.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.repositories)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -447,7 +447,7 @@ module Porter_author = struct
 end
 
 module Porter_large_file = struct
-  type t = { ref_name : string; path : string; oid : string; size : int }
+  type t = { ref_name : string; path : string; oid : string; size : int64 }
 
   let jsont =
     Jsont.Object.map ~kind:"Porter_large_file" (fun ref_name path oid size ->
@@ -458,8 +458,9 @@ module Porter_large_file = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.mem "oid" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.oid)
-    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "size"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~ref_name ~path ~oid ~size () = { ref_name; path; oid; size }
