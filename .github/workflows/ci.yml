@@ -9,7 +9,7 @@ on:
 # bumped with the code that needs it, so that their pushes do not break
 # this build.
 env:
-  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#0c90683cde79f3261a4a0dc6a1c2ce3718993ed5
+  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#264b8fba2ce2f93a77f36d1e142ed96565913d88
   GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#77c91e65087830aa7e3d0a0607a5848e5ca46404
   PACKAGES: ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam ./github-api-eio.opam ./github-api-async.opam
 
