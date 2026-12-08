@@ -165,8 +165,9 @@ covers clients, pages, errors, retries and logs for the three runners.
 
 A GitHub App acts on the repositories where it is installed, with
 tokens of its own rather than a person's. The package `github-app` gets
-them. The app signs a JSON Web Token (JWT) with its private key, and
-exchanges it for an installation access token, which lasts an hour.
+them. The app signs a **JSON Web Token** (JWT) with its private key,
+and exchanges it for an **installation access token**, which lasts an
+hour.
 `Github_app.Make` turns this into a credentials provider for a client:
 it gets a token, keeps it, and gets a new one five minutes before it
 expires or when GitHub rejects it.

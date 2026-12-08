@@ -27,8 +27,8 @@ let json_string s =
    entropy (getrandom, getentropy, BCryptGenRandom) each time, rather than
    from mirage-crypto's default generator: that one must be set up by the
    program, and setting it here could clash with the program's own choice
-   (Eio's, for one). *)
-let generator = lazy (Mirage_crypto_rng.create (module Mirage_crypto_rng_unix.Getentropy))
+   (Eio's, for one). It holds no state, so domains can share it. *)
+let generator = Mirage_crypto_rng.create (module Mirage_crypto_rng_unix.Getentropy)
 
 let jwt ?now ~app key =
   let now = match now with Some t -> t | None -> Ptime_clock.now () in
@@ -41,7 +41,7 @@ let jwt ?now ~app key =
   in
   let input = header ^ "." ^ payload in
   let signature =
-    Mirage_crypto_pk.Rsa.PKCS1.sign ~mask:(`Yes_with (Lazy.force generator)) ~hash:`SHA256 ~key (`Message input)
+    Mirage_crypto_pk.Rsa.PKCS1.sign ~mask:(`Yes_with generator) ~hash:`SHA256 ~key (`Message input)
   in
   input ^ "." ^ base64url signature
 
