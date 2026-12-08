@@ -281,14 +281,14 @@ end
 module Commit_activity : sig
   type t = {
     days : int64 list;  (** Example: [0]. *)
-    total : int64;  (** Example: [89]. *)
+    total : int;  (** Example: [89]. *)
     week : int64;  (** Example: [1336280400]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : days:int64 list -> total:int64 -> week:int64 -> unit -> t
+  val make : days:int64 list -> total:int -> week:int64 -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -296,17 +296,12 @@ end
 
 @canonical Github_api.Contributor_activity_weeks_item *)
 module Contributor_activity_weeks_item : sig
-  type t = {
-    w : int64 option;
-    a : int64 option;
-    d : int64 option;
-    c : int64 option;
-  }
+  type t = { w : int64 option; a : int option; d : int option; c : int option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?w:int64 -> ?a:int64 -> ?d:int64 -> ?c:int64 -> unit -> t
+  val make : ?w:int64 -> ?a:int -> ?d:int -> ?c:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -316,7 +311,7 @@ end
 module Contributor_activity : sig
   type t = {
     author : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    total : int64;  (** Example: [135]. *)
+    total : int;  (** Example: [135]. *)
     weeks : Contributor_activity_weeks_item.t list;
         (** Example: [{"w":"1367712000","a":6898,"d":77,"c":10}]. *)
   }
@@ -326,7 +321,7 @@ module Contributor_activity : sig
 
   val make :
     ?author:Schemas_4aaed86b.Simple_user.t ->
-    total:int64 ->
+    total:int ->
     weeks:Contributor_activity_weeks_item.t list ->
     unit ->
     t
@@ -389,12 +384,12 @@ end
 
 @canonical Github_api.Traffic *)
 module Traffic : sig
-  type t = { timestamp : Ptime.t option; uniques : int64; count : int64 }
+  type t = { timestamp : Ptime.t option; uniques : int; count : int }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?timestamp:Ptime.t -> uniques:int64 -> count:int64 -> unit -> t
+  val make : ?timestamp:Ptime.t -> uniques:int -> count:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -403,15 +398,15 @@ end
 @canonical Github_api.Clone_traffic *)
 module Clone_traffic : sig
   type t = {
-    count : int64;  (** Example: [173]. *)
-    uniques : int64;  (** Example: [128]. *)
+    count : int;  (** Example: [173]. *)
+    uniques : int;  (** Example: [128]. *)
     clones : Traffic.t list;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : count:int64 -> uniques:int64 -> clones:Traffic.t list -> unit -> t
+  val make : count:int -> uniques:int -> clones:Traffic.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -423,15 +418,15 @@ module Content_traffic : sig
     path : string;  (** Example: [/github/hubot]. *)
     title : string;
         (** Example: [github/hubot: A customizable life embetterment robot.]. *)
-    count : int64;  (** Example: [3542]. *)
-    uniques : int64;  (** Example: [2225]. *)
+    count : int;  (** Example: [3542]. *)
+    uniques : int;  (** Example: [2225]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    path:string -> title:string -> count:int64 -> uniques:int64 -> unit -> t
+    path:string -> title:string -> count:int -> uniques:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -441,14 +436,14 @@ end
 module Referrer_traffic : sig
   type t = {
     referrer : string;  (** Example: [Google]. *)
-    count : int64;  (** Example: [4]. *)
-    uniques : int64;  (** Example: [3]. *)
+    count : int;  (** Example: [4]. *)
+    uniques : int;  (** Example: [3]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : referrer:string -> count:int64 -> uniques:int64 -> unit -> t
+  val make : referrer:string -> count:int -> uniques:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -457,14 +452,14 @@ end
 @canonical Github_api.View_traffic *)
 module View_traffic : sig
   type t = {
-    count : int64;  (** Example: [14850]. *)
-    uniques : int64;  (** Example: [3782]. *)
+    count : int;  (** Example: [14850]. *)
+    uniques : int;  (** Example: [3782]. *)
     views : Traffic.t list;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : count:int64 -> uniques:int64 -> views:Traffic.t list -> unit -> t
+  val make : count:int -> uniques:int -> views:Traffic.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

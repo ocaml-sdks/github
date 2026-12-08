@@ -19,9 +19,9 @@ let make ?path ?line ?side ?start_line ?start_side ~body () : t =
   Input.make
     [
       Input.opt "path" Jsont.string path;
-      Input.opt "line" Scalar.int line;
+      Input.opt "line" Scalar.small_int line;
       Input.opt "side" Diff_side.jsont side;
-      Input.opt "startLine" Scalar.int start_line;
+      Input.opt "startLine" Scalar.small_int start_line;
       Input.opt "startSide" Diff_side.jsont start_side;
       Input.field "body" Jsont.string body;
     ]

@@ -50,8 +50,8 @@ let comments ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -134,8 +134,8 @@ let on_behalf_of ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -170,8 +170,8 @@ let reactions ?after ?before ?first ?last ?content ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "content" "ReactionContent" Reaction_content.jsont content;
         Field.opt "orderBy" "ReactionOrder" Input.jsont
           (order_by : Types.reaction_order option);
@@ -220,8 +220,8 @@ let user_content_edits ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 

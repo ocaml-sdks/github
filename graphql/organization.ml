@@ -36,8 +36,8 @@ include (
           [
             Field.opt "after" "String" Jsont.string after;
             Field.opt "before" "String" Jsont.string before;
-            Field.opt "first" "Int" Jsont.int first;
-            Field.opt "last" "Int" Jsont.int last;
+            Field.opt "first" "Int" Scalar.small_int first;
+            Field.opt "last" "Int" Scalar.small_int last;
             Field.opt "query" "String" Jsont.string query;
             Field.opt "orderBy" "AuditLogOrder" Input.jsont
               (order_by : Types.audit_log_order option);
@@ -128,8 +128,8 @@ let domains ?after ?before ?first ?last ?is_verified ?is_approved ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "isVerified" "Boolean" Jsont.bool is_verified;
         Field.opt "isApproved" "Boolean" Jsont.bool is_approved;
         Field.opt "orderBy" "VerifiableDomainOrder" Input.jsont
@@ -166,8 +166,8 @@ let enterprise_owners ?query ?organization_role ?order_by ?after ?before ?first
           (order_by : Types.org_enterprise_owner_order option);
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -214,8 +214,8 @@ let innersource_vulnerabilities ?order_by ?ecosystem ?package ?severities ?after
           severities;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -249,8 +249,8 @@ let ip_allow_list_entries ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "IpAllowListEntryOrder" Input.jsont
           (order_by : Types.ip_allow_list_entry_order option);
       ]
@@ -300,8 +300,8 @@ let issue_fields ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "IssueFieldOrder" Input.jsont
           (order_by : Types.issue_field_order option);
       ]
@@ -323,8 +323,8 @@ let issue_types ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "IssueTypeOrder" Input.jsont
           (order_by : Types.issue_type_order option);
       ]
@@ -353,8 +353,8 @@ let lifetime_received_sponsorship_values ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "SponsorAndLifetimeValueOrder" Input.jsont
           (order_by : Types.sponsor_and_lifetime_value_order option);
       ]
@@ -385,8 +385,8 @@ let mannequins ?after ?before ?first ?last ?login ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "login" "String" Jsont.string login;
         Field.opt "orderBy" "MannequinOrder" Input.jsont
           (order_by : Types.mannequin_order option);
@@ -410,8 +410,8 @@ let member_statuses ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "UserStatusOrder" Input.jsont
           (order_by : Types.user_status_order option);
       ]
@@ -439,8 +439,8 @@ let members_with_role ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -501,8 +501,8 @@ let packages ?after ?before ?first ?last ?names ?repository_id ?package_type
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "names" "[String]" (Jsont.list Jsont.string) names;
         Field.opt "repositoryId" "ID" Id.jsont repository_id;
         Field.opt "packageType" "PackageType" Package_type.jsont package_type;
@@ -526,8 +526,8 @@ let pending_members ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -551,8 +551,8 @@ let pinnable_items ?types ?after ?before ?first ?last
           types;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -572,8 +572,8 @@ let pinned_issue_fields ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "PinnedIssueFieldOrder" Input.jsont
           (order_by : Types.pinned_issue_field_order option);
       ]
@@ -599,14 +599,16 @@ let pinned_items ?types ?after ?before ?first ?last
           types;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
 (** Returns how many more items this profile owner can pin to their profile. *)
-let pinned_items_remaining : (int64, t) Selection.t =
-  Field.scalar "pinnedItemsRemaining" "Int" Field.(non_null named) Scalar.int
+let pinned_items_remaining : (int, t) Selection.t =
+  Field.scalar "pinnedItemsRemaining" "Int"
+    Field.(non_null named)
+    Scalar.small_int
 
 (** The planning statuses issues in the organization's repositories can be in, or null when issue statuses aren't available. Planning statuses are returned in display order. Issue statuses are in public preview and subject to change. They're rolling out gradually, so they might not be available in your repositories yet.
 
@@ -623,8 +625,8 @@ let planning_statuses ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -633,12 +635,12 @@ include (
     let project ~number (sel : ('a, Types.project) Selection.t) :
         ('a option, t) Selection.t =
       Field.obj "project" "Project" Field.named
-        ~args:[ Field.arg "number" "Int!" Scalar.int number ]
+        ~args:[ Field.arg "number" "Int!" Scalar.small_int number ]
         sel
   end :
     sig
       val project :
-        number:int64 ->
+        number:int ->
         ('a, Types.project) Selection.t ->
         ('a option, t) Selection.t
       [@@ocaml.deprecated
@@ -659,7 +661,7 @@ include (
 let project_v2 ~number (sel : ('a, Types.project_v2) Selection.t) :
     ('a option, t) Selection.t =
   Field.obj "projectV2" "ProjectV2" Field.named
-    ~args:[ Field.arg "number" "Int!" Scalar.int number ]
+    ~args:[ Field.arg "number" "Int!" Scalar.small_int number ]
     sel
 
 include (
@@ -679,8 +681,8 @@ include (
               states;
             Field.opt "after" "String" Jsont.string after;
             Field.opt "before" "String" Jsont.string before;
-            Field.opt "first" "Int" Jsont.int first;
-            Field.opt "last" "Int" Jsont.int last;
+            Field.opt "first" "Int" Scalar.small_int first;
+            Field.opt "last" "Int" Scalar.small_int last;
           ]
         sel
   end :
@@ -744,8 +746,8 @@ let projects_v2 ?query ?order_by ?min_permission_level ?after ?before ?first
           Project_v2_permission_level.jsont min_permission_level;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -765,8 +767,8 @@ let recent_projects ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -810,8 +812,8 @@ let repositories ?privacy ?visibility ?order_by ?affiliations
         Field.opt "hasIssuesEnabled" "Boolean" Jsont.bool has_issues_enabled;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "isArchived" "Boolean" Jsont.bool is_archived;
         Field.opt "isFork" "Boolean" Jsont.bool is_fork;
       ]
@@ -848,8 +850,8 @@ let repository_custom_properties ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -882,8 +884,8 @@ let repository_discussion_comments ?after ?before ?first ?last ?repository_id
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "repositoryId" "ID" Id.jsont repository_id;
         Field.opt "onlyAnswers" "Boolean" Jsont.bool only_answers;
       ]
@@ -909,8 +911,8 @@ let repository_discussions ?after ?before ?first ?last ?order_by ?repository_id
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "DiscussionOrder" Input.jsont
           (order_by : Types.discussion_order option);
         Field.opt "repositoryId" "ID" Id.jsont repository_id;
@@ -940,8 +942,8 @@ let repository_migrations ?after ?before ?first ?last ?state ?repository_name
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "state" "MigrationState" Migration_state.jsont state;
         Field.opt "repositoryName" "String" Jsont.string repository_name;
         Field.opt "orderBy" "RepositoryMigrationOrder" Input.jsont
@@ -991,8 +993,8 @@ let rulesets ?after ?before ?first ?last ?include_parents ?targets
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "includeParents" "Boolean" Jsont.bool include_parents;
         Field.opt "targets" "[RepositoryRulesetTarget!]"
           (Jsont.list Repository_ruleset_target.jsont)
@@ -1023,8 +1025,8 @@ let sponsoring ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "SponsorOrder" Input.jsont
           (order_by : Types.sponsor_order option);
       ]
@@ -1047,8 +1049,8 @@ let sponsors ?after ?before ?first ?last ?tier_id ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "tierId" "ID" Id.jsont tier_id;
         Field.opt "orderBy" "SponsorOrder" Input.jsont
           (order_by : Types.sponsor_order option);
@@ -1079,8 +1081,8 @@ let sponsors_activities ?after ?before ?first ?last ?period ?since ?until
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "period" "SponsorsActivityPeriod"
           Sponsors_activity_period.jsont period;
         Field.opt "since" "DateTime" Scalar.date_time since;
@@ -1137,8 +1139,8 @@ let sponsorship_newsletters ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "SponsorshipNewsletterOrder" Input.jsont
           (order_by : Types.sponsorship_newsletter_order option);
       ]
@@ -1164,8 +1166,8 @@ let sponsorships_as_maintainer ?after ?before ?first ?last ?include_private
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "includePrivate" "Boolean" Jsont.bool include_private;
         Field.opt "orderBy" "SponsorshipOrder" Input.jsont
           (order_by : Types.sponsorship_order option);
@@ -1193,8 +1195,8 @@ let sponsorships_as_sponsor ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "SponsorshipOrder" Input.jsont
           (order_by : Types.sponsorship_order option);
         Field.opt "maintainerLogins" "[String!]" (Jsont.list Jsont.string)
@@ -1247,8 +1249,8 @@ let teams ?privacy ?notification_setting ?role ?query ?user_logins ?order_by
         Field.opt "rootTeamsOnly" "Boolean" Jsont.bool root_teams_only;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 

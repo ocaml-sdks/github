@@ -8,11 +8,11 @@ type t = Types.project_progress
 
 include (
   struct
-    let done_count : (int64, t) Selection.t =
-      Field.scalar "doneCount" "Int" Field.(non_null named) Scalar.int
+    let done_count : (int, t) Selection.t =
+      Field.scalar "doneCount" "Int" Field.(non_null named) Scalar.small_int
   end :
     sig
-      val done_count : (int64, t) Selection.t
+      val done_count : (int, t) Selection.t
       [@@ocaml.deprecated
         "Projects (classic) is being deprecated in favor of the new Projects \
          experience, see: \
@@ -53,11 +53,13 @@ include (
 
 include (
   struct
-    let in_progress_count : (int64, t) Selection.t =
-      Field.scalar "inProgressCount" "Int" Field.(non_null named) Scalar.int
+    let in_progress_count : (int, t) Selection.t =
+      Field.scalar "inProgressCount" "Int"
+        Field.(non_null named)
+        Scalar.small_int
   end :
     sig
-      val in_progress_count : (int64, t) Selection.t
+      val in_progress_count : (int, t) Selection.t
       [@@ocaml.deprecated
         "Projects (classic) is being deprecated in favor of the new Projects \
          experience, see: \
@@ -85,11 +87,11 @@ include (
 
 include (
   struct
-    let todo_count : (int64, t) Selection.t =
-      Field.scalar "todoCount" "Int" Field.(non_null named) Scalar.int
+    let todo_count : (int, t) Selection.t =
+      Field.scalar "todoCount" "Int" Field.(non_null named) Scalar.small_int
   end :
     sig
-      val todo_count : (int64, t) Selection.t
+      val todo_count : (int, t) Selection.t
       [@@ocaml.deprecated
         "Projects (classic) is being deprecated in favor of the new Projects \
          experience, see: \

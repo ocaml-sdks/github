@@ -122,13 +122,13 @@ module Pull_request = struct
     rebaseable : bool option;
     mergeable_state : string;
     merged_by : Schemas_4aaed86b.Simple_user.t option;
-    comments : int64;
-    review_comments : int64;
+    comments : int;
+    review_comments : int;
     maintainer_can_modify : bool;
-    commits : int64;
-    additions : int64;
-    deletions : int64;
-    changed_files : int64;
+    commits : int;
+    additions : int;
+    deletions : int;
+    changed_files : int;
   }
 
   let jsont =
@@ -341,27 +341,21 @@ module Pull_request = struct
     |> Jsont.Object.mem "merged_by"
          (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.merged_by)
-    |> Jsont.Object.mem "comments"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "review_comments"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.review_comments)
+    |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
+    |> Jsont.Object.mem "review_comments" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.review_comments)
     |> Jsont.Object.mem "maintainer_can_modify"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.maintainer_can_modify)
-    |> Jsont.Object.mem "commits"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.commits)
-    |> Jsont.Object.mem "additions"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.additions)
-    |> Jsont.Object.mem "deletions"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.deletions)
-    |> Jsont.Object.mem "changed_files"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.changed_files)
+    |> Jsont.Object.mem "commits" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.commits)
+    |> Jsont.Object.mem "additions" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.additions)
+    |> Jsont.Object.mem "deletions" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.deletions)
+    |> Jsont.Object.mem "changed_files" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.changed_files)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~url ~id ~node_id ~html_url ~diff_url ~patch_url ~issue_url
@@ -894,8 +888,8 @@ module Review_comment = struct
     node_id : string;
     diff_hunk : string;
     path : string;
-    position : int64 option;
-    original_position : int64;
+    position : int option;
+    original_position : int;
     commit_id : string;
     original_commit_id : string;
     in_reply_to_id : int64 option;
@@ -913,10 +907,10 @@ module Review_comment = struct
     side : Review_comment_side.t option;
     start_side :
       Schemas_3a918658.Pull_request_review_comment_start_side.t option;
-    line : int64 option;
-    original_line : int64 option;
-    start_line : int64 option;
-    original_start_line : int64 option;
+    line : int option;
+    original_line : int option;
+    start_line : int option;
+    original_start_line : int option;
     subject_type :
       Schemas_3a918658.Pull_request_review_comment_subject_type.t option;
   }
@@ -1022,10 +1016,10 @@ module Review_comment = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.diff_hunk)
     |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "position" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "position" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.mem "original_position"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.original_position)
     |> Jsont.Object.mem "commit_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_id)
@@ -1075,17 +1069,16 @@ module Review_comment = struct
             Schemas_3a918658.Pull_request_review_comment_start_side.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_side)
-    |> Jsont.Object.mem "line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.line)
-    |> Jsont.Object.mem "original_line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "original_line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.original_line)
-    |> Jsont.Object.mem "start_line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "start_line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_line)
-    |> Jsont.Object.mem "original_start_line"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "original_start_line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.original_start_line)
     |> Jsont.Object.mem "subject_type"

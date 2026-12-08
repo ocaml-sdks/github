@@ -78,9 +78,9 @@ end
 module List_automations_item_triggers_interval = struct
   type t = {
     cadence : List_automations_item_triggers_interval_cadence_item.t list;
-    hour_utc : int64 option;
-    day_of_week : int64 option;
-    minute_utc : int64 option;
+    hour_utc : int option;
+    day_of_week : int option;
+    minute_utc : int option;
     write_scope : List_automations_item_triggers_interval_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
@@ -109,13 +109,13 @@ module List_automations_item_triggers_interval = struct
                List_automations_item_triggers_interval_cadence_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.cadence)
-    |> Jsont.Object.mem "hour_utc" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "hour_utc" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hour_utc)
-    |> Jsont.Object.mem "day_of_week" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "day_of_week" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.day_of_week)
-    |> Jsont.Object.mem "minute_utc" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "minute_utc" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.minute_utc)
     |> Jsont.Object.mem "write_scope"
@@ -1925,7 +1925,7 @@ end
 module
   List_available_repo_automation_triggers_response_item_fields_item_schema_String =
 struct
-  type t = { enum : string list option; min_length : int64 option }
+  type t = { enum : string list option; min_length : int option }
 
   let jsont =
     Jsont.Object.map
@@ -1936,7 +1936,7 @@ struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enum)
-    |> Jsont.Object.mem "minLength" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "minLength" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_length)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1950,7 +1950,7 @@ struct
   type t = {
     type_ : string;
     enum : string list option;
-    min_length : int64 option;
+    min_length : int option;
   }
 
   let jsont =
@@ -1964,7 +1964,7 @@ struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enum)
-    |> Jsont.Object.mem "minLength" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "minLength" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_length)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1979,8 +1979,8 @@ struct
     items :
       List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items
       .t;
-    min_items : int64 option;
-    max_items : int64 option;
+    min_items : int option;
+    max_items : int option;
     unique_items : bool option;
   }
 
@@ -1993,10 +1993,10 @@ struct
     |> Jsont.Object.mem "items"
          List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items
          .jsont ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "minItems" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "minItems" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.min_items)
-    |> Jsont.Object.mem "maxItems" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "maxItems" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_items)
     |> Jsont.Object.mem "uniqueItems" (Jsont.option Jsont.bool)
@@ -2820,7 +2820,7 @@ module List_repo_automation_tasks_item = struct
     owner : List_repo_automation_tasks_item_owner.t option;
     repository : List_repo_automation_tasks_item_repository.t option;
     state : List_repo_automation_tasks_item_state.t;
-    session_count : int64 option;
+    session_count : int option;
     artifacts : List_repo_automation_tasks_item_artifacts_item.t list option;
     archived_at : Ptime.t option;
     updated_at : Ptime.t option;
@@ -2906,7 +2906,7 @@ module List_repo_automation_tasks_item = struct
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "state" List_repo_automation_tasks_item_state.jsont
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "session_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "session_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_count)
     |> Jsont.Object.mem "artifacts"

@@ -7,8 +7,8 @@ open Graphql_select
 type t = Types.status_context_state_count
 
 (** The number of statuses with this state. *)
-let count : (int64, t) Selection.t =
-  Field.scalar "count" "Int" Field.(non_null named) Scalar.int
+let count : (int, t) Selection.t =
+  Field.scalar "count" "Int" Field.(non_null named) Scalar.small_int
 
 (** The state of a status context. *)
 let state : (Types.status_state, t) Selection.t =

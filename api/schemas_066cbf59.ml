@@ -63,7 +63,7 @@ module Hook_delivery_item = struct
     redelivery : bool;
     duration : float;
     status : string;
-    status_code : int64;
+    status_code : int;
     event : string;
     action : string option;
     installation_id : int64 option;
@@ -115,9 +115,8 @@ module Hook_delivery_item = struct
          ~dec_absent:0. ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.mem "status" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "status_code"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.status_code)
+    |> Jsont.Object.mem "status_code" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.status_code)
     |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
     |> Jsont.Object.mem "action" (Jsont.option Jsont.string)
@@ -188,7 +187,7 @@ module Hook_delivery = struct
     redelivery : bool;
     duration : float;
     status : string;
-    status_code : int64;
+    status_code : int;
     event : string;
     action : string option;
     installation_id : int64 option;
@@ -249,9 +248,8 @@ module Hook_delivery = struct
          ~dec_absent:0. ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.mem "status" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "status_code"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.status_code)
+    |> Jsont.Object.mem "status_code" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.status_code)
     |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
     |> Jsont.Object.mem "action" (Jsont.option Jsont.string)

@@ -46,7 +46,7 @@ Example: [68719476736]. *)
         (** How much memory is available to the codespace.
 
 Example: [17179869184]. *)
-    cpus : int64;
+    cpus : int;
         (** How many cores are available to the codespace.
 
 Example: [4]. *)
@@ -65,7 +65,7 @@ Example: [ready]. *)
     operating_system:string ->
     storage_in_bytes:int64 ->
     memory_in_bytes:int64 ->
-    cpus:int64 ->
+    cpus:int ->
     ?prebuild_availability:Codespace_machine_prebuild_availability.t ->
     unit ->
     t
@@ -111,11 +111,11 @@ end
 @canonical Github_api.Codespace_git_status *)
 module Codespace_git_status : sig
   type t = {
-    ahead : int64 option;
+    ahead : int option;
         (** The number of commits the local repository is ahead of the remote.
 
 Example: [0]. *)
-    behind : int64 option;
+    behind : int option;
         (** The number of commits the local repository is behind the remote.
 
 Example: [0]. *)
@@ -133,8 +133,8 @@ Example: [main]. *)
   (** JSON codec. *)
 
   val make :
-    ?ahead:int64 ->
-    ?behind:int64 ->
+    ?ahead:int ->
+    ?behind:int ->
     ?has_unpushed_changes:bool ->
     ?has_uncommitted_changes:bool ->
     ?ref:string ->
@@ -229,7 +229,7 @@ Example: [Available]. *)
         (** The initally assigned location of a new codespace.
 
 Example: [WestUs2]. *)
-    idle_timeout_minutes : int64 option;
+    idle_timeout_minutes : int option;
         (** The number of minutes of inactivity after which this codespace will be automatically stopped.
 
 Example: [60]. *)
@@ -250,7 +250,7 @@ Example: [60]. *)
         (** Text to show user when codespace is disabled by a pending operation *)
     idle_timeout_notice : string option;
         (** Text to show user when codespace idle timeout minutes has been overriden by an organization policy *)
-    retention_period_minutes : int64 option;
+    retention_period_minutes : int option;
         (** Duration in minutes after codespace has gone idle in which it will be deleted. Must be integer minutes between 0 and 43200 (30 days).
 
 Example: [60]. *)
@@ -285,7 +285,7 @@ Example: [you've used 100% of your spending limit for Codespaces]. *)
     url:string ->
     git_status:Codespace_git_status.t ->
     location:Codespace_location.t ->
-    ?idle_timeout_minutes:int64 ->
+    ?idle_timeout_minutes:int ->
     web_url:string ->
     machines_url:string ->
     start_url:string ->
@@ -297,7 +297,7 @@ Example: [you've used 100% of your spending limit for Codespaces]. *)
     ?pending_operation:bool ->
     ?pending_operation_disabled_reason:string ->
     ?idle_timeout_notice:string ->
-    ?retention_period_minutes:int64 ->
+    ?retention_period_minutes:int ->
     ?retention_expires_at:Ptime.t ->
     ?last_known_stop_notice:string ->
     unit ->
@@ -583,7 +583,7 @@ Example: [Available]. *)
         (** The initally assigned location of a new codespace.
 
 Example: [WestUs2]. *)
-    idle_timeout_minutes : int64 option;
+    idle_timeout_minutes : int option;
         (** The number of minutes of inactivity after which this codespace will be automatically stopped.
 
 Example: [60]. *)
@@ -604,7 +604,7 @@ Example: [60]. *)
         (** Text to show user when codespace is disabled by a pending operation *)
     idle_timeout_notice : string option;
         (** Text to show user when codespace idle timeout minutes has been overriden by an organization policy *)
-    retention_period_minutes : int64 option;
+    retention_period_minutes : int option;
         (** Duration in minutes after codespace has gone idle in which it will be deleted. Must be integer minutes between 0 and 43200 (30 days).
 
 Example: [60]. *)
@@ -635,7 +635,7 @@ Example: [2011-01-26T20:01:12Z]. *)
     url:string ->
     git_status:Codespace_git_status.t ->
     location:Codespace_location.t ->
-    ?idle_timeout_minutes:int64 ->
+    ?idle_timeout_minutes:int ->
     web_url:string ->
     machines_url:string ->
     start_url:string ->
@@ -647,7 +647,7 @@ Example: [2011-01-26T20:01:12Z]. *)
     ?pending_operation:bool ->
     ?pending_operation_disabled_reason:string ->
     ?idle_timeout_notice:string ->
-    ?retention_period_minutes:int64 ->
+    ?retention_period_minutes:int ->
     ?retention_expires_at:Ptime.t ->
     unit ->
     t

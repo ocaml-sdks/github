@@ -3,13 +3,12 @@
 [@@@warning "-30"]
 
 module Actions_cache_retention_limit_for_enterprise = struct
-  type t = { max_cache_retention_days : int64 option }
+  type t = { max_cache_retention_days : int option }
 
   let jsont =
     Jsont.Object.map ~kind:"Actions_cache_retention_limit_for_enterprise"
       (fun max_cache_retention_days -> { max_cache_retention_days })
-    |> Jsont.Object.mem "max_cache_retention_days"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "max_cache_retention_days" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_cache_retention_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -18,12 +17,12 @@ module Actions_cache_retention_limit_for_enterprise = struct
 end
 
 module Actions_cache_storage_limit_for_enterprise = struct
-  type t = { max_cache_size_gb : int64 option }
+  type t = { max_cache_size_gb : int option }
 
   let jsont =
     Jsont.Object.map ~kind:"Actions_cache_storage_limit_for_enterprise"
       (fun max_cache_size_gb -> { max_cache_size_gb })
-    |> Jsont.Object.mem "max_cache_size_gb" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "max_cache_size_gb" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_cache_size_gb)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -32,13 +31,12 @@ module Actions_cache_storage_limit_for_enterprise = struct
 end
 
 module Actions_cache_retention_limit_for_organization = struct
-  type t = { max_cache_retention_days : int64 option }
+  type t = { max_cache_retention_days : int option }
 
   let jsont =
     Jsont.Object.map ~kind:"Actions_cache_retention_limit_for_organization"
       (fun max_cache_retention_days -> { max_cache_retention_days })
-    |> Jsont.Object.mem "max_cache_retention_days"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "max_cache_retention_days" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_cache_retention_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -47,12 +45,12 @@ module Actions_cache_retention_limit_for_organization = struct
 end
 
 module Actions_cache_storage_limit_for_organization = struct
-  type t = { max_cache_size_gb : int64 option }
+  type t = { max_cache_size_gb : int option }
 
   let jsont =
     Jsont.Object.map ~kind:"Actions_cache_storage_limit_for_organization"
       (fun max_cache_size_gb -> { max_cache_size_gb })
-    |> Jsont.Object.mem "max_cache_size_gb" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "max_cache_size_gb" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_cache_size_gb)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -62,7 +60,7 @@ end
 
 module Actions_cache_usage_org_enterprise = struct
   type t = {
-    total_active_caches_count : int64;
+    total_active_caches_count : int;
     total_active_caches_size_in_bytes : int64;
   }
 
@@ -71,7 +69,7 @@ module Actions_cache_usage_org_enterprise = struct
       (fun total_active_caches_count total_active_caches_size_in_bytes ->
         { total_active_caches_count; total_active_caches_size_in_bytes })
     |> Jsont.Object.mem "total_active_caches_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.total_active_caches_count)
     |> Jsont.Object.mem "total_active_caches_size_in_bytes"
          (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
@@ -86,7 +84,7 @@ module Actions_cache_usage_by_repository = struct
   type t = {
     full_name : string;
     active_caches_size_in_bytes : int64;
-    active_caches_count : int64;
+    active_caches_count : int;
   }
 
   let jsont =
@@ -99,7 +97,7 @@ module Actions_cache_usage_by_repository = struct
          (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.active_caches_size_in_bytes)
     |> Jsont.Object.mem "active_caches_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.active_caches_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -108,12 +106,7 @@ module Actions_cache_usage_by_repository = struct
 end
 
 module Actions_hosted_runner_machine_spec = struct
-  type t = {
-    id : string;
-    cpu_cores : int64;
-    memory_gb : int64;
-    storage_gb : int64;
-  }
+  type t = { id : string; cpu_cores : int; memory_gb : int; storage_gb : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Actions_hosted_runner_machine_spec"
@@ -121,15 +114,12 @@ module Actions_hosted_runner_machine_spec = struct
         { id; cpu_cores; memory_gb; storage_gb })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "cpu_cores"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.cpu_cores)
-    |> Jsont.Object.mem "memory_gb"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.memory_gb)
-    |> Jsont.Object.mem "storage_gb"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.storage_gb)
+    |> Jsont.Object.mem "cpu_cores" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.cpu_cores)
+    |> Jsont.Object.mem "memory_gb" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.memory_gb)
+    |> Jsont.Object.mem "storage_gb" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.storage_gb)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~id ~cpu_cores ~memory_gb ~storage_gb () =
@@ -159,7 +149,7 @@ end
 module Actions_hosted_runner_pool_image = struct
   type t = {
     id : string;
-    size_gb : int64;
+    size_gb : int;
     display_name : string;
     source : Actions_hosted_runner_pool_image_source.t;
     version : string option;
@@ -171,9 +161,8 @@ module Actions_hosted_runner_pool_image = struct
         { id; size_gb; display_name; source; version })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "size_gb"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size_gb)
+    |> Jsont.Object.mem "size_gb" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size_gb)
     |> Jsont.Object.mem "display_name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
     |> Jsont.Object.mem "source" Actions_hosted_runner_pool_image_source.jsont
@@ -221,7 +210,7 @@ module Public_ip = struct
   type t = {
     enabled : bool option;
     prefix : string option;
-    length : int64 option;
+    length : int option;
   }
 
   let jsont =
@@ -233,7 +222,7 @@ module Public_ip = struct
     |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.mem "length" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "length" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.length)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -250,7 +239,7 @@ module Actions_hosted_runner = struct
     machine_size_details : Actions_hosted_runner_machine_spec.t;
     status : Actions_hosted_runner_status.t;
     platform : string;
-    maximum_runners : int64 option;
+    maximum_runners : int option;
     public_ip_enabled : bool;
     public_ips : Public_ip.t list option;
     last_active_on : Ptime.t option;
@@ -304,7 +293,7 @@ module Actions_hosted_runner = struct
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "platform" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.platform)
-    |> Jsont.Object.mem "maximum_runners" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "maximum_runners" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.maximum_runners)
     |> Jsont.Object.mem "public_ip_enabled"
@@ -349,7 +338,7 @@ module Actions_hosted_runner_custom_image = struct
     total_versions_size : int64;
     name : string;
     source : string;
-    versions_count : int64;
+    versions_count : int;
     latest_version : string;
     state : string;
   }
@@ -387,9 +376,8 @@ module Actions_hosted_runner_custom_image = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "source" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "versions_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.versions_count)
+    |> Jsont.Object.mem "versions_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.versions_count)
     |> Jsont.Object.mem "latest_version"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.latest_version)
@@ -415,7 +403,7 @@ module Actions_hosted_runner_custom_image_version = struct
   type t = {
     version : string;
     state : string;
-    size_gb : int64;
+    size_gb : int;
     created_on : string;
     state_details : string;
   }
@@ -428,9 +416,8 @@ module Actions_hosted_runner_custom_image_version = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "size_gb"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size_gb)
+    |> Jsont.Object.mem "size_gb" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size_gb)
     |> Jsont.Object.mem "created_on" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.created_on)
     |> Jsont.Object.mem "state_details"
@@ -446,7 +433,7 @@ module Actions_hosted_runner_curated_image = struct
   type t = {
     id : string;
     platform : string;
-    size_gb : int64;
+    size_gb : int;
     display_name : string;
     source : Actions_hosted_runner_pool_image_source.t;
   }
@@ -459,9 +446,8 @@ module Actions_hosted_runner_curated_image = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "platform" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.platform)
-    |> Jsont.Object.mem "size_gb"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size_gb)
+    |> Jsont.Object.mem "size_gb" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size_gb)
     |> Jsont.Object.mem "display_name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
     |> Jsont.Object.mem "source" Actions_hosted_runner_pool_image_source.jsont
@@ -473,7 +459,7 @@ module Actions_hosted_runner_curated_image = struct
 end
 
 module Actions_hosted_runner_limits_public_ips = struct
-  type t = { maximum : int64; current_usage : int64 }
+  type t = { maximum : int64; current_usage : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Actions_hosted_runner_limits_public_ips"
@@ -481,9 +467,8 @@ module Actions_hosted_runner_limits_public_ips = struct
     |> Jsont.Object.mem "maximum"
          (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.maximum)
-    |> Jsont.Object.mem "current_usage"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.current_usage)
+    |> Jsont.Object.mem "current_usage" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.current_usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~maximum ~current_usage () = { maximum; current_usage }
@@ -595,16 +580,15 @@ module Actions_organization_permissions = struct
 end
 
 module Actions_artifact_and_log_retention_response = struct
-  type t = { days : int64; maximum_allowed_days : int64 }
+  type t = { days : int; maximum_allowed_days : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Actions_artifact_and_log_retention_response"
       (fun days maximum_allowed_days -> { days; maximum_allowed_days })
-    |> Jsont.Object.mem "days"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.days)
+    |> Jsont.Object.mem "days" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.days)
     |> Jsont.Object.mem "maximum_allowed_days"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.maximum_allowed_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -612,14 +596,13 @@ module Actions_artifact_and_log_retention_response = struct
 end
 
 module Actions_artifact_and_log_retention = struct
-  type t = { days : int64 }
+  type t = { days : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Actions_artifact_and_log_retention" (fun days ->
         { days })
-    |> Jsont.Object.mem "days"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.days)
+    |> Jsont.Object.mem "days" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~days () = { days }
@@ -2502,13 +2485,12 @@ module Artifact = struct
 end
 
 module Actions_cache_retention_limit_for_repository = struct
-  type t = { max_cache_retention_days : int64 option }
+  type t = { max_cache_retention_days : int option }
 
   let jsont =
     Jsont.Object.map ~kind:"Actions_cache_retention_limit_for_repository"
       (fun max_cache_retention_days -> { max_cache_retention_days })
-    |> Jsont.Object.mem "max_cache_retention_days"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "max_cache_retention_days" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_cache_retention_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2517,12 +2499,12 @@ module Actions_cache_retention_limit_for_repository = struct
 end
 
 module Actions_cache_storage_limit_for_repository = struct
-  type t = { max_cache_size_gb : int64 option }
+  type t = { max_cache_size_gb : int option }
 
   let jsont =
     Jsont.Object.map ~kind:"Actions_cache_storage_limit_for_repository"
       (fun max_cache_size_gb -> { max_cache_size_gb })
-    |> Jsont.Object.mem "max_cache_size_gb" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "max_cache_size_gb" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_cache_size_gb)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2577,16 +2559,15 @@ end
 
 module Actions_cache_list = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     actions_caches : Actions_cache_list_actions_caches_item.t list;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Actions_cache_list"
       (fun total_count actions_caches -> { total_count; actions_caches })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "actions_caches"
          (Openapi_runtime.lenient []
             (Jsont.list Actions_cache_list_actions_caches_item.jsont))
@@ -2697,7 +2678,7 @@ module Concurrency_group = struct
   type t = {
     group_name : string;
     group_url : string;
-    total_count : int64;
+    total_count : int;
     group_members : Concurrency_group_group_members_item.t list;
   }
 
@@ -2709,9 +2690,8 @@ module Concurrency_group = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.group_name)
     |> Jsont.Object.mem "group_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.group_url)
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "group_members"
          (Openapi_runtime.lenient []
             (Jsont.list Concurrency_group_group_members_item.jsont))
@@ -3592,7 +3572,7 @@ end
 module Pending_deployment = struct
   type t = {
     environment : Pending_deployment_environment.t;
-    wait_timer : int64;
+    wait_timer : int;
     wait_timer_started_at : Ptime.t option;
     current_user_can_approve : bool;
     reviewers : Schemas_15e226ac.Pending_deployment_reviewers_item.t list;
@@ -3616,9 +3596,8 @@ module Pending_deployment = struct
         })
     |> Jsont.Object.mem "environment" Pending_deployment_environment.jsont
          ~enc:(fun (r : t) -> r.environment)
-    |> Jsont.Object.mem "wait_timer"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.wait_timer)
+    |> Jsont.Object.mem "wait_timer" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.wait_timer)
     |> Jsont.Object.mem "wait_timer_started_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -3664,7 +3643,7 @@ end
 module Workflow_run_usage_billable_ubuntu = struct
   type t = {
     total_ms : int64;
-    jobs : int64;
+    jobs : int;
     job_runs : Workflow_run_usage_billable_ubuntu_job_runs_item.t list option;
   }
 
@@ -3674,9 +3653,8 @@ module Workflow_run_usage_billable_ubuntu = struct
     |> Jsont.Object.mem "total_ms"
          (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_ms)
-    |> Jsont.Object.mem "jobs"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.jobs)
+    |> Jsont.Object.mem "jobs" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.jobs)
     |> Jsont.Object.mem "job_runs"
          (Jsont.option
             (Jsont.list Workflow_run_usage_billable_ubuntu_job_runs_item.jsont))

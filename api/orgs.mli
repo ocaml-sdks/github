@@ -618,7 +618,7 @@ end
 (** Response of {!val-create_artifact_deployment_record}. *)
 module Create_artifact_deployment_record_response : sig
   type t = {
-    total_count : int64;  (** The number of deployment records created *)
+    total_count : int;  (** The number of deployment records created *)
     deployment_records : Artifact_deployment_record.t list option;
   }
 
@@ -626,7 +626,7 @@ module Create_artifact_deployment_record_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     ?deployment_records:Artifact_deployment_record.t list ->
     unit ->
     t
@@ -804,7 +804,7 @@ end
 (** An alternative of {!Set_cluster_deployment_records_response_2.t}. *)
 module Set_cluster_deployment_records_multi_status : sig
   type t = {
-    total_count : int64;
+    total_count : int;
         (** The number of deployment records created or updated. *)
     deployment_records : Artifact_deployment_record.t list option;
     errors :
@@ -816,7 +816,7 @@ module Set_cluster_deployment_records_multi_status : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     ?deployment_records:Artifact_deployment_record.t list ->
     ?errors:Set_cluster_deployment_records_multi_status_errors_item.t list ->
     unit ->
@@ -945,7 +945,7 @@ module Get_cluster_deployment_records_job_response : sig
         (** The current status of the job. *)
     started_at : Ptime.t option;
         (** When the job started processing (only present when processing, completed, or failed). *)
-    total_count : int64 option;
+    total_count : int option;
         (** The number of records successfully mutated (only present when completed). *)
     errors : Jsont.json list option;
         (** Processing errors (only present when completed or failed). *)
@@ -958,7 +958,7 @@ module Get_cluster_deployment_records_job_response : sig
     job_id:int64 ->
     status:Get_cluster_deployment_records_job_response_status.t ->
     ?started_at:Ptime.t ->
-    ?total_count:int64 ->
+    ?total_count:int ->
     ?errors:Jsont.json list ->
     unit ->
     t
@@ -1080,7 +1080,7 @@ end
 (** Response of {!val-create_artifact_storage_record}. *)
 module Create_artifact_storage_record_response : sig
   type t = {
-    total_count : int64;  (** Example: [1]. *)
+    total_count : int;  (** Example: [1]. *)
     storage_records :
       Create_artifact_storage_record_response_storage_records_item.t list option;
   }
@@ -1089,7 +1089,7 @@ module Create_artifact_storage_record_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     ?storage_records:
       Create_artifact_storage_record_response_storage_records_item.t list ->
     unit ->
@@ -1100,7 +1100,7 @@ end
 (** Response of {!val-list_artifact_deployment_records}. *)
 module List_artifact_deployment_records_response : sig
   type t = {
-    total_count : int64 option;
+    total_count : int option;
         (** The number of deployment records for this digest and organization
 
 Example: [3]. *)
@@ -1111,7 +1111,7 @@ Example: [3]. *)
   (** JSON codec. *)
 
   val make :
-    ?total_count:int64 ->
+    ?total_count:int ->
     ?deployment_records:Artifact_deployment_record.t list ->
     unit ->
     t
@@ -1153,7 +1153,7 @@ end
 (** Response of {!val-list_artifact_storage_records}. *)
 module List_artifact_storage_records_response : sig
   type t = {
-    total_count : int64 option;
+    total_count : int option;
         (** The number of storage records for this digest and organization
 
 Example: [3]. *)
@@ -1165,7 +1165,7 @@ Example: [3]. *)
   (** JSON codec. *)
 
   val make :
-    ?total_count:int64 ->
+    ?total_count:int ->
     ?storage_records:
       List_artifact_storage_records_response_storage_records_item.t list ->
     unit ->
@@ -1592,8 +1592,8 @@ module Api_insights_subject_stats_item : sig
     subject_type : string option;
     subject_name : string option;
     subject_id : int64 option;
-    total_request_count : int64 option;
-    rate_limited_request_count : int64 option;
+    total_request_count : int option;
+    rate_limited_request_count : int option;
     last_rate_limited_timestamp : string option;
     last_request_timestamp : string option;
   }
@@ -1605,8 +1605,8 @@ module Api_insights_subject_stats_item : sig
     ?subject_type:string ->
     ?subject_name:string ->
     ?subject_id:int64 ->
-    ?total_request_count:int64 ->
-    ?rate_limited_request_count:int64 ->
+    ?total_request_count:int ->
+    ?rate_limited_request_count:int ->
     ?last_rate_limited_timestamp:string ->
     ?last_request_timestamp:string ->
     unit ->
@@ -1662,8 +1662,8 @@ module Api_insights_user_stats_item : sig
     actor_id : int64 option;
     integration_id : int64 option;
     oauth_application_id : int64 option;
-    total_request_count : int64 option;
-    rate_limited_request_count : int64 option;
+    total_request_count : int option;
+    rate_limited_request_count : int option;
     last_rate_limited_timestamp : string option;
     last_request_timestamp : string option;
   }
@@ -1677,8 +1677,8 @@ module Api_insights_user_stats_item : sig
     ?actor_id:int64 ->
     ?integration_id:int64 ->
     ?oauth_application_id:int64 ->
-    ?total_request_count:int64 ->
-    ?rate_limited_request_count:int64 ->
+    ?total_request_count:int ->
+    ?rate_limited_request_count:int ->
     ?last_rate_limited_timestamp:string ->
     ?last_request_timestamp:string ->
     unit ->
@@ -1859,7 +1859,7 @@ end
 (** Response of {!val-list_org_roles}. *)
 module List_org_roles_response : sig
   type t = {
-    total_count : int64 option;
+    total_count : int option;
         (** The total number of organization roles available to the organization. *)
     roles : Organization_role.t list option;
         (** The list of organization roles available to the organization. *)
@@ -1868,7 +1868,7 @@ module List_org_roles_response : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?total_count:int64 -> ?roles:Organization_role.t list -> unit -> t
+  val make : ?total_count:int -> ?roles:Organization_role.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2137,13 +2137,13 @@ end
 
 (** Response of {!val-get_immutable_releases_settings_repositories}. *)
 module Get_immutable_releases_settings_repositories_response : sig
-  type t = { total_count : int64; repositories : Minimal_repository.t list }
+  type t = { total_count : int; repositories : Minimal_repository.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    total_count:int64 -> repositories:Minimal_repository.t list -> unit -> t
+    total_count:int -> repositories:Minimal_repository.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

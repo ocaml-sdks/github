@@ -347,10 +347,10 @@ end
 module Code_scanning_alert_location : sig
   type t = {
     path : string option;
-    start_line : int64 option;
-    end_line : int64 option;
-    start_column : int64 option;
-    end_column : int64 option;
+    start_line : int option;
+    end_line : int option;
+    start_column : int option;
+    end_column : int option;
   }
 
   val jsont : t Jsont.t
@@ -358,10 +358,10 @@ module Code_scanning_alert_location : sig
 
   val make :
     ?path:string ->
-    ?start_line:int64 ->
-    ?end_line:int64 ->
-    ?start_column:int64 ->
-    ?end_column:int64 ->
+    ?start_line:int ->
+    ?end_line:int ->
+    ?start_column:int ->
+    ?end_column:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1052,8 +1052,8 @@ module Code_scanning_analysis : sig
     error : string;  (** Example: [error reading field xyz]. *)
     created_at : Ptime.t option;
         (** The time that the analysis was created in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    results_count : int64;  (** The total number of results in the analysis. *)
-    rules_count : int64;  (** The total number of rules used in the analysis. *)
+    results_count : int;  (** The total number of results in the analysis. *)
+    rules_count : int;  (** The total number of rules used in the analysis. *)
     id : int64;  (** Unique identifier for this analysis. *)
     url : string;  (** The REST API URL of the analysis resource. *)
     sarif_id : string;
@@ -1079,8 +1079,8 @@ Example: [123 results were ignored]. *)
     ?category:string ->
     error:string ->
     ?created_at:Ptime.t ->
-    results_count:int64 ->
-    rules_count:int64 ->
+    results_count:int ->
+    rules_count:int ->
     id:int64 ->
     ?url:string ->
     sarif_id:string ->
@@ -1121,7 +1121,7 @@ module Code_scanning_codeql_database : sig
     language : string;  (** The language of the CodeQL database. *)
     uploader : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
     content_type : string;  (** The MIME type of the CodeQL database file. *)
-    size : int64;  (** The size of the CodeQL database file in bytes. *)
+    size : int;  (** The size of the CodeQL database file in bytes. *)
     created_at : Ptime.t option;
         (** The date and time at which the CodeQL database was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. *)
     updated_at : Ptime.t option;
@@ -1141,7 +1141,7 @@ module Code_scanning_codeql_database : sig
     language:string ->
     uploader:Schemas_4aaed86b.Simple_user.t ->
     content_type:string ->
-    size:int64 ->
+    size:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     url:string ->
@@ -1236,7 +1236,7 @@ Example: [Hello-World]. *)
 
 Example: [octocat/Hello-World]. *)
     private_ : bool;  (** Whether the repository is private. *)
-    stargazers_count : int64;  (** Example: [80]. *)
+    stargazers_count : int;  (** Example: [80]. *)
     updated_at : Ptime.t option;  (** Example: [2011-01-26T19:14:43Z]. *)
   }
 
@@ -1248,7 +1248,7 @@ Example: [octocat/Hello-World]. *)
     name:string ->
     full_name:string ->
     private_:bool ->
-    stargazers_count:int64 ->
+    stargazers_count:int ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -1287,7 +1287,7 @@ module Code_scanning_variant_analysis_scanned_repositories_item : sig
         (** Repository Identifier *)
     analysis_status : Code_scanning_variant_analysis_status_2.t;
         (** The new status of the CodeQL variant analysis repository task. *)
-    result_count : int64 option;
+    result_count : int option;
         (** The number of results in the case of a successful analysis. This is only available for successful analyses. *)
     artifact_size_in_bytes : int64 option;
         (** The size of the artifact. This is only available for successful analyses. *)
@@ -1301,7 +1301,7 @@ module Code_scanning_variant_analysis_scanned_repositories_item : sig
   val make :
     repository:Code_scanning_variant_analysis_repository.t ->
     analysis_status:Code_scanning_variant_analysis_status_2.t ->
-    ?result_count:int64 ->
+    ?result_count:int ->
     ?artifact_size_in_bytes:int64 ->
     ?failure_message:string ->
     unit ->
@@ -1314,7 +1314,7 @@ end
 @canonical Github_api.Code_scanning_variant_analysis_skipped_repo_group *)
 module Code_scanning_variant_analysis_skipped_repo_group : sig
   type t = {
-    repository_count : int64;
+    repository_count : int;
         (** The total number of repositories that were skipped for this reason.
 
 Example: [2]. *)
@@ -1326,7 +1326,7 @@ Example: [2]. *)
   (** JSON codec. *)
 
   val make :
-    repository_count:int64 ->
+    repository_count:int ->
     repositories:Code_scanning_variant_analysis_repository.t list ->
     unit ->
     t
@@ -1338,7 +1338,7 @@ end
 @canonical Github_api.Code_scanning_variant_analysis_skipped_repositories_not_found_repos *)
 module Code_scanning_variant_analysis_skipped_repositories_not_found_repos : sig
   type t = {
-    repository_count : int64;
+    repository_count : int;
         (** The total number of repositories that were skipped for this reason.
 
 Example: [2]. *)
@@ -1350,7 +1350,7 @@ Example: [2]. *)
   (** JSON codec. *)
 
   val make :
-    repository_count:int64 -> repository_full_names:string list -> unit -> t
+    repository_count:int -> repository_full_names:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1442,7 +1442,7 @@ module Code_scanning_variant_analysis_repo_task : sig
         (** The new status of the CodeQL variant analysis repository task. *)
     artifact_size_in_bytes : int64 option;
         (** The size of the artifact. This is only available for successful analyses. *)
-    result_count : int64 option;
+    result_count : int option;
         (** The number of results in the case of a successful analysis. This is only available for successful analyses. *)
     failure_message : string option;
         (** The reason of the failure of this repo task. This is only available if the repository task has failed. *)
@@ -1461,7 +1461,7 @@ module Code_scanning_variant_analysis_repo_task : sig
     repository:Schemas_ffecd695.Simple_repository.t ->
     analysis_status:Code_scanning_variant_analysis_status_2.t ->
     ?artifact_size_in_bytes:int64 ->
-    ?result_count:int64 ->
+    ?result_count:int ->
     ?failure_message:string ->
     ?database_commit_sha:string ->
     ?source_location_prefix:string ->

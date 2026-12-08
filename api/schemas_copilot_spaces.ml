@@ -174,8 +174,8 @@ module Copilot_space_resources_attributes_item_metadata = struct
     copilot_chat_attachment_id : int64 option;
     media_type : string option;
     url : string option;
-    height : int64 option;
-    width : int64 option;
+    height : int option;
+    width : int option;
   }
 
   let jsont =
@@ -229,10 +229,10 @@ module Copilot_space_resources_attributes_item_metadata = struct
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "height" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "width" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.width)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

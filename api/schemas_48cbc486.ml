@@ -77,7 +77,7 @@ module Issue_field_options_item = struct
     name : string;
     description : string option;
     color : Issue_field_options_item_color.t option;
-    priority : int64 option;
+    priority : int option;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
   }
@@ -97,7 +97,7 @@ module Issue_field_options_item = struct
          (Jsont.option Issue_field_options_item_color.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "priority" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "priority" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.mem "created_at"
@@ -188,7 +188,7 @@ module Organization_create_issue_field_options_item = struct
     name : string;
     description : string option option;
     color : Organization_create_issue_field_options_item_color.t;
-    priority : int64;
+    priority : int;
   }
 
   let jsont =
@@ -203,9 +203,8 @@ module Organization_create_issue_field_options_item = struct
     |> Jsont.Object.mem "color"
          Organization_create_issue_field_options_item_color.jsont
          ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "priority"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.priority)
+    |> Jsont.Object.mem "priority" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~name ?description ~color ~priority () =
@@ -218,7 +217,7 @@ module Organization_update_issue_field_options_item = struct
     name : string;
     description : string option option;
     color : Organization_create_issue_field_options_item_color.t;
-    priority : int64;
+    priority : int;
   }
 
   let jsont =
@@ -236,9 +235,8 @@ module Organization_update_issue_field_options_item = struct
     |> Jsont.Object.mem "color"
          Organization_create_issue_field_options_item_color.jsont
          ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "priority"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.priority)
+    |> Jsont.Object.mem "priority" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?id ~name ?description ~color ~priority () =

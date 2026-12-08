@@ -183,7 +183,7 @@ module Commit_search_result_item_commit = struct
   type t = {
     author : Commit_search_result_item_commit_author.t;
     committer : Schemas_945e40c2.Git_user.t option;
-    comment_count : int64;
+    comment_count : int;
     message : string;
     tree : Schemas_ee80df32.Short_branch_commit.t;
     url : string;
@@ -199,9 +199,8 @@ module Commit_search_result_item_commit = struct
     |> Jsont.Object.mem "committer"
          (Jsont.option Schemas_945e40c2.Git_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.committer)
-    |> Jsont.Object.mem "comment_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.comment_count)
+    |> Jsont.Object.mem "comment_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.comment_count)
     |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "tree" Schemas_ee80df32.Short_branch_commit.jsont
@@ -447,7 +446,7 @@ module Issue_search_result_item = struct
     state : string;
     state_reason : string option;
     milestone : Schemas_5e2b74ea.Milestone.t option;
-    comments : int64;
+    comments : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     closed_at : Ptime.t option;
@@ -619,9 +618,8 @@ module Issue_search_result_item = struct
     |> Jsont.Object.mem "milestone"
          (Jsont.option Schemas_5e2b74ea.Milestone.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.mem "comments"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.comments)
+    |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -841,12 +839,12 @@ module Repo_search_result_item = struct
     updated_at : Ptime.t option;
     pushed_at : Ptime.t option;
     homepage : string option;
-    size : int64;
-    stargazers_count : int64;
-    watchers_count : int64;
+    size : int;
+    stargazers_count : int;
+    watchers_count : int;
     language : string option;
-    forks_count : int64;
-    open_issues_count : int64;
+    forks_count : int;
+    open_issues_count : int;
     master_branch : string option;
     default_branch : string;
     score : float;
@@ -890,9 +888,9 @@ module Repo_search_result_item = struct
     ssh_url : string;
     clone_url : string;
     svn_url : string;
-    forks : int64;
-    open_issues : int64;
-    watchers : int64;
+    forks : int;
+    open_issues : int;
+    watchers : int;
     topics : string list option;
     mirror_url : string option;
     has_issues : bool;
@@ -1144,22 +1142,18 @@ module Repo_search_result_item = struct
          ~enc:(fun (r : t) -> r.pushed_at)
     |> Jsont.Object.mem "homepage" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.homepage)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "stargazers_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.stargazers_count)
-    |> Jsont.Object.mem "watchers_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.watchers_count)
+    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "stargazers_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.stargazers_count)
+    |> Jsont.Object.mem "watchers_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers_count)
     |> Jsont.Object.mem "language" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.language)
-    |> Jsont.Object.mem "forks_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.forks_count)
+    |> Jsont.Object.mem "forks_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.forks_count)
     |> Jsont.Object.mem "open_issues_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.open_issues_count)
     |> Jsont.Object.mem "master_branch" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1263,15 +1257,12 @@ module Repo_search_result_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.clone_url)
     |> Jsont.Object.mem "svn_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.svn_url)
-    |> Jsont.Object.mem "forks"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.forks)
-    |> Jsont.Object.mem "open_issues"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "watchers"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.watchers)
+    |> Jsont.Object.mem "forks" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.forks)
+    |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
+    |> Jsont.Object.mem "watchers" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers)
     |> Jsont.Object.mem "topics"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1526,7 +1517,7 @@ module Topic_search_result_item = struct
     featured : bool;
     curated : bool;
     score : float;
-    repository_count : int64 option;
+    repository_count : int option;
     logo_url : string option;
     text_matches : Search_result_text_matches_item.t list option;
     related : Topic_search_result_item_related_item.t list option;
@@ -1598,7 +1589,7 @@ module Topic_search_result_item = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.curated)
     |> Jsont.Object.mem "score" (Openapi_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
-    |> Jsont.Object.mem "repository_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "repository_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repository_count)
     |> Jsont.Object.mem "logo_url" (Jsont.option Jsont.string)
@@ -1661,10 +1652,10 @@ module User_search_result_item = struct
     gists_url : string;
     starred_url : string;
     events_url : string;
-    public_repos : int64 option;
-    public_gists : int64 option;
-    followers : int64 option;
-    following : int64 option;
+    public_repos : int option;
+    public_gists : int option;
+    followers : int option;
+    following : int option;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     name : string option;
@@ -1797,16 +1788,16 @@ module User_search_result_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.starred_url)
     |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "public_repos" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "public_repos" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_repos)
-    |> Jsont.Object.mem "public_gists" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "public_gists" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.public_gists)
-    |> Jsont.Object.mem "followers" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "followers" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.followers)
-    |> Jsont.Object.mem "following" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "following" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.following)
     |> Jsont.Object.mem "created_at"

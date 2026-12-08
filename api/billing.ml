@@ -148,7 +148,7 @@ end
 
 module Create_organization_budget_body = struct
   type t = {
-    budget_amount : int64 option;
+    budget_amount : int option;
     prevent_further_usage : bool option;
     budget_alerting : Create_organization_budget_body_budget_alerting.t option;
     budget_scope : Create_organization_budget_body_budget_scope.t option;
@@ -183,7 +183,7 @@ module Create_organization_budget_body = struct
           user;
           expires_at;
         })
-    |> Jsont.Object.mem "budget_amount" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "budget_amount" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.budget_amount)
     |> Jsont.Object.mem "prevent_further_usage" (Jsont.option Jsont.bool)
@@ -273,7 +273,7 @@ end
 
 module Update_budget_org_body = struct
   type t = {
-    budget_amount : int64 option;
+    budget_amount : int option;
     prevent_further_usage : bool option;
     budget_alerting : Update_budget_org_body_budget_alerting.t option;
     expires_at : Update_budget_org_body_expires_at.t option;
@@ -283,7 +283,7 @@ module Update_budget_org_body = struct
     Jsont.Object.map ~kind:"Update_budget_org_body"
       (fun budget_amount prevent_further_usage budget_alerting expires_at ->
         { budget_amount; prevent_further_usage; budget_alerting; expires_at })
-    |> Jsont.Object.mem "budget_amount" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "budget_amount" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.budget_amount)
     |> Jsont.Object.mem "prevent_further_usage" (Jsont.option Jsont.bool)

@@ -55,8 +55,8 @@ include (
           [
             Field.opt "after" "String" Jsont.string after;
             Field.opt "before" "String" Jsont.string before;
-            Field.opt "first" "Int" Jsont.int first;
-            Field.opt "last" "Int" Jsont.int last;
+            Field.opt "first" "Int" Scalar.small_int first;
+            Field.opt "last" "Int" Scalar.small_int last;
           ]
         sel
   end :
@@ -162,11 +162,11 @@ include (
 
 include (
   struct
-    let number : (int64, t) Selection.t =
-      Field.scalar "number" "Int" Field.(non_null named) Scalar.int
+    let number : (int, t) Selection.t =
+      Field.scalar "number" "Int" Field.(non_null named) Scalar.small_int
   end :
     sig
-      val number : (int64, t) Selection.t
+      val number : (int, t) Selection.t
       [@@ocaml.deprecated
         "Projects (classic) is being deprecated in favor of the new Projects \
          experience, see: \
@@ -202,8 +202,8 @@ include (
           [
             Field.opt "after" "String" Jsont.string after;
             Field.opt "before" "String" Jsont.string before;
-            Field.opt "first" "Int" Jsont.int first;
-            Field.opt "last" "Int" Jsont.int last;
+            Field.opt "first" "Int" Scalar.small_int first;
+            Field.opt "last" "Int" Scalar.small_int last;
             Field.opt "archivedStates" "[ProjectCardArchivedState]"
               (Jsont.list Project_card_archived_state.jsont)
               archived_states;

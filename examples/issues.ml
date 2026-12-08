@@ -38,7 +38,7 @@ let main owner name =
   match r with
   | Ok issues ->
       List.iter
-        (fun (n, title, author) -> Printf.printf "#%Ld %s (%s)\n" n title (Option.value author ~default:"ghost"))
+        (fun (n, title, author) -> Printf.printf "#%d %s (%s)\n" n title (Option.value author ~default:"ghost"))
         issues
   | Error f -> Format.eprintf "%a@." Graphql_select_openapi.pp_failure f
 

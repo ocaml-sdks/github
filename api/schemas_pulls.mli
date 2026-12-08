@@ -153,16 +153,16 @@ Example: [false]. *)
     rebaseable : bool option;  (** Example: [true]. *)
     mergeable_state : string;  (** Example: [clean]. *)
     merged_by : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    comments : int64;  (** Example: [10]. *)
-    review_comments : int64;  (** Example: [0]. *)
+    comments : int;  (** Example: [10]. *)
+    review_comments : int;  (** Example: [0]. *)
     maintainer_can_modify : bool;
         (** Indicates whether maintainers can modify the pull request.
 
 Example: [true]. *)
-    commits : int64;  (** Example: [3]. *)
-    additions : int64;  (** Example: [100]. *)
-    deletions : int64;  (** Example: [3]. *)
-    changed_files : int64;  (** Example: [5]. *)
+    commits : int;  (** Example: [3]. *)
+    additions : int;  (** Example: [100]. *)
+    deletions : int;  (** Example: [3]. *)
+    changed_files : int;  (** Example: [5]. *)
   }
 
   val jsont : t Jsont.t
@@ -209,13 +209,13 @@ Example: [true]. *)
     ?rebaseable:bool ->
     mergeable_state:string ->
     ?merged_by:Schemas_4aaed86b.Simple_user.t ->
-    comments:int64 ->
-    review_comments:int64 ->
+    comments:int ->
+    review_comments:int ->
     maintainer_can_modify:bool ->
-    commits:int64 ->
-    additions:int64 ->
-    deletions:int64 ->
-    changed_files:int64 ->
+    commits:int ->
+    additions:int ->
+    deletions:int ->
+    changed_files:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -592,8 +592,8 @@ Example: [{"kind":"SKILL","name":"code-review","path":".github/skills/code-revie
     diff_hunk : string;
         (** Example: [@@ -16,33 +16,40 @@ public class Connection : IConnection...]. *)
     path : string;  (** Example: [file1.txt]. *)
-    position : int64 option;  (** Example: [1]. *)
-    original_position : int64;  (** Example: [4]. *)
+    position : int option;  (** Example: [1]. *)
+    original_position : int;  (** Example: [4]. *)
     commit_id : string;
         (** Example: [6dcb09b5b57875f334f61aebed695e2e4193db5e]. *)
     original_commit_id : string;
@@ -620,19 +620,19 @@ Example: [OWNER]. *)
     start_side :
       Schemas_3a918658.Pull_request_review_comment_start_side.t option;
         (** The side of the first line of the range for a multi-line comment. *)
-    line : int64 option;
+    line : int option;
         (** The line of the blob to which the comment applies. The last line of the range for a multi-line comment
 
 Example: [2]. *)
-    original_line : int64 option;
+    original_line : int option;
         (** The original line of the blob to which the comment applies. The last line of the range for a multi-line comment
 
 Example: [2]. *)
-    start_line : int64 option;
+    start_line : int option;
         (** The first line of the range for a multi-line comment.
 
 Example: [2]. *)
-    original_start_line : int64 option;
+    original_start_line : int option;
         (** The original first line of the range for a multi-line comment.
 
 Example: [2]. *)
@@ -660,8 +660,8 @@ Example: [2]. *)
     node_id:string ->
     diff_hunk:string ->
     path:string ->
-    ?position:int64 ->
-    original_position:int64 ->
+    ?position:int ->
+    original_position:int ->
     commit_id:string ->
     original_commit_id:string ->
     ?in_reply_to_id:int64 ->
@@ -678,10 +678,10 @@ Example: [2]. *)
     ?reactions:Schemas_097579a1.Reaction_rollup.t ->
     ?side:Review_comment_side.t ->
     ?start_side:Schemas_3a918658.Pull_request_review_comment_start_side.t ->
-    ?line:int64 ->
-    ?original_line:int64 ->
-    ?start_line:int64 ->
-    ?original_start_line:int64 ->
+    ?line:int ->
+    ?original_line:int ->
+    ?start_line:int ->
+    ?original_start_line:int ->
     ?subject_type:Schemas_3a918658.Pull_request_review_comment_subject_type.t ->
     unit ->
     t

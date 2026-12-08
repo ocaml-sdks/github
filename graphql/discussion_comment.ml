@@ -103,8 +103,8 @@ let reactions ?after ?before ?first ?last ?content ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "content" "ReactionContent" Reaction_content.jsont content;
         Field.opt "orderBy" "ReactionOrder" Input.jsont
           (order_by : Types.reaction_order option);
@@ -127,8 +127,8 @@ let replies ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -146,8 +146,8 @@ let updated_at : (Ptime.t, t) Selection.t =
   Field.scalar "updatedAt" "DateTime" Field.(non_null named) Scalar.date_time
 
 (** Number of upvotes that this subject has received. *)
-let upvote_count : (int64, t) Selection.t =
-  Field.scalar "upvoteCount" "Int" Field.(non_null named) Scalar.int
+let upvote_count : (int, t) Selection.t =
+  Field.scalar "upvoteCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** The URL for this discussion comment. *)
 let url : (Types.uri, t) Selection.t =
@@ -168,8 +168,8 @@ let user_content_edits ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 

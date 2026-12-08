@@ -26,12 +26,12 @@ include (
     let project ~number (sel : ('a, Types.project) Selection.t) :
         ('a option, t) Selection.t =
       Field.obj "project" "Project" Field.named
-        ~args:[ Field.arg "number" "Int!" Scalar.int number ]
+        ~args:[ Field.arg "number" "Int!" Scalar.small_int number ]
         sel
   end :
     sig
       val project :
-        number:int64 ->
+        number:int ->
         ('a, Types.project) Selection.t ->
         ('a option, t) Selection.t
       [@@ocaml.deprecated
@@ -62,8 +62,8 @@ include (
               states;
             Field.opt "after" "String" Jsont.string after;
             Field.opt "before" "String" Jsont.string before;
-            Field.opt "first" "Int" Jsont.int first;
-            Field.opt "last" "Int" Jsont.int last;
+            Field.opt "first" "Int" Scalar.small_int first;
+            Field.opt "last" "Int" Scalar.small_int last;
           ]
         sel
   end :

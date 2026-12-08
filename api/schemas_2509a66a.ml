@@ -3,20 +3,18 @@
 [@@@warning "-30"]
 
 module Sub_issues_summary = struct
-  type t = { total : int64; completed : int64; percent_completed : int64 }
+  type t = { total : int; completed : int; percent_completed : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Sub_issues_summary"
       (fun total completed percent_completed ->
         { total; completed; percent_completed })
-    |> Jsont.Object.mem "total"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.mem "completed"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.completed)
+    |> Jsont.Object.mem "total" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
+    |> Jsont.Object.mem "completed" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.completed)
     |> Jsont.Object.mem "percent_completed"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.percent_completed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -189,28 +187,24 @@ end
 
 module Issue_dependencies_summary = struct
   type t = {
-    blocked_by : int64;
-    blocking : int64;
-    total_blocked_by : int64;
-    total_blocking : int64;
+    blocked_by : int;
+    blocking : int;
+    total_blocked_by : int;
+    total_blocking : int;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Issue_dependencies_summary"
       (fun blocked_by blocking total_blocked_by total_blocking ->
         { blocked_by; blocking; total_blocked_by; total_blocking })
-    |> Jsont.Object.mem "blocked_by"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.blocked_by)
-    |> Jsont.Object.mem "blocking"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.blocking)
-    |> Jsont.Object.mem "total_blocked_by"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_blocked_by)
-    |> Jsont.Object.mem "total_blocking"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_blocking)
+    |> Jsont.Object.mem "blocked_by" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.blocked_by)
+    |> Jsont.Object.mem "blocking" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.blocking)
+    |> Jsont.Object.mem "total_blocked_by" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_blocked_by)
+    |> Jsont.Object.mem "total_blocking" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_blocking)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~blocked_by ~blocking ~total_blocked_by ~total_blocking () =

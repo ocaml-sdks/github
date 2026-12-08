@@ -92,12 +92,12 @@ end
 
 module Copilot_organization_seat_breakdown = struct
   type t = {
-    total : int64 option;
-    added_this_cycle : int64 option;
-    pending_cancellation : int64 option;
-    pending_invitation : int64 option;
-    active_this_cycle : int64 option;
-    inactive_this_cycle : int64 option;
+    total : int option;
+    added_this_cycle : int option;
+    pending_cancellation : int option;
+    pending_invitation : int option;
+    active_this_cycle : int option;
+    inactive_this_cycle : int option;
   }
 
   let jsont =
@@ -118,25 +118,22 @@ module Copilot_organization_seat_breakdown = struct
           active_this_cycle;
           inactive_this_cycle;
         })
-    |> Jsont.Object.mem "total" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.mem "added_this_cycle" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "added_this_cycle" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.added_this_cycle)
-    |> Jsont.Object.mem "pending_cancellation"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "pending_cancellation" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pending_cancellation)
-    |> Jsont.Object.mem "pending_invitation"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "pending_invitation" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pending_invitation)
-    |> Jsont.Object.mem "active_this_cycle" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "active_this_cycle" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.active_this_cycle)
-    |> Jsont.Object.mem "inactive_this_cycle"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "inactive_this_cycle" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.inactive_this_cycle)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -20,8 +20,8 @@ let enqueuer (sel : ('a, Types.actor) Selection.t) : ('a, t) Selection.t =
   Field.obj "enqueuer" "Actor" Field.(non_null named) sel
 
 (** The estimated time in seconds until this entry will be merged *)
-let estimated_time_to_merge : (int64 option, t) Selection.t =
-  Field.scalar "estimatedTimeToMerge" "Int" Field.named Scalar.int
+let estimated_time_to_merge : (int option, t) Selection.t =
+  Field.scalar "estimatedTimeToMerge" "Int" Field.named Scalar.small_int
 
 (** The head commit for this entry *)
 let head_commit (sel : ('a, Types.commit) Selection.t) :
@@ -42,8 +42,8 @@ let merge_queue (sel : ('a, Types.merge_queue) Selection.t) :
   Field.obj "mergeQueue" "MergeQueue" Field.named sel
 
 (** The position of this entry in the queue *)
-let position : (int64, t) Selection.t =
-  Field.scalar "position" "Int" Field.(non_null named) Scalar.int
+let position : (int, t) Selection.t =
+  Field.scalar "position" "Int" Field.(non_null named) Scalar.small_int
 
 (** The pull request that will be added to a merge group *)
 let pull_request (sel : ('a, Types.pull_request) Selection.t) :

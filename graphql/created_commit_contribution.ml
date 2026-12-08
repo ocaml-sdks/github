@@ -7,8 +7,8 @@ open Graphql_select
 type t = Types.created_commit_contribution
 
 (** How many commits were made on this day to this repository by the user. *)
-let commit_count : (int64, t) Selection.t =
-  Field.scalar "commitCount" "Int" Field.(non_null named) Scalar.int
+let commit_count : (int, t) Selection.t =
+  Field.scalar "commitCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Whether this contribution is associated with a record you do not have access to. For example, your own 'first issue' contribution may have been made on a repository you can no longer access. *)
 let is_restricted : (bool, t) Selection.t =

@@ -105,7 +105,7 @@ module Commit_search_result_item_commit : sig
     author : Commit_search_result_item_commit_author.t;
     committer : Schemas_945e40c2.Git_user.t option;
         (** Metaproperties for Git author/committer information. *)
-    comment_count : int64;
+    comment_count : int;
     message : string;
     tree : Schemas_ee80df32.Short_branch_commit.t;
     url : string;
@@ -118,7 +118,7 @@ module Commit_search_result_item_commit : sig
   val make :
     author:Commit_search_result_item_commit_author.t ->
     ?committer:Schemas_945e40c2.Git_user.t ->
-    comment_count:int64 ->
+    comment_count:int ->
     message:string ->
     tree:Schemas_ee80df32.Short_branch_commit.t ->
     url:string ->
@@ -264,7 +264,7 @@ module Issue_search_result_item : sig
     state_reason : string option;
     milestone : Schemas_5e2b74ea.Milestone.t option;
         (** A collection of related issues and pull requests. *)
-    comments : int64;
+    comments : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     closed_at : Ptime.t option;
@@ -318,7 +318,7 @@ Example: [OWNER]. *)
     state:string ->
     ?state_reason:string ->
     ?milestone:Schemas_5e2b74ea.Milestone.t ->
-    comments:int64 ->
+    comments:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?closed_at:Ptime.t ->
@@ -400,12 +400,12 @@ module Repo_search_result_item : sig
     updated_at : Ptime.t option;
     pushed_at : Ptime.t option;
     homepage : string option;
-    size : int64;
-    stargazers_count : int64;
-    watchers_count : int64;
+    size : int;
+    stargazers_count : int;
+    watchers_count : int;
     language : string option;
-    forks_count : int64;
-    open_issues_count : int64;
+    forks_count : int;
+    open_issues_count : int;
     master_branch : string option;
     default_branch : string;
     score : float;
@@ -449,9 +449,9 @@ module Repo_search_result_item : sig
     ssh_url : string;
     clone_url : string;
     svn_url : string;
-    forks : int64;
-    open_issues : int64;
-    watchers : int64;
+    forks : int;
+    open_issues : int;
+    watchers : int;
     topics : string list option;
     mirror_url : string option;
     has_issues : bool;
@@ -501,12 +501,12 @@ module Repo_search_result_item : sig
     ?updated_at:Ptime.t ->
     ?pushed_at:Ptime.t ->
     ?homepage:string ->
-    size:int64 ->
-    stargazers_count:int64 ->
-    watchers_count:int64 ->
+    size:int ->
+    stargazers_count:int ->
+    watchers_count:int ->
     ?language:string ->
-    forks_count:int64 ->
-    open_issues_count:int64 ->
+    forks_count:int ->
+    open_issues_count:int ->
     ?master_branch:string ->
     default_branch:string ->
     score:float ->
@@ -550,9 +550,9 @@ module Repo_search_result_item : sig
     ssh_url:string ->
     clone_url:string ->
     svn_url:string ->
-    forks:int64 ->
-    open_issues:int64 ->
-    watchers:int64 ->
+    forks:int ->
+    open_issues:int ->
+    watchers:int ->
     ?topics:string list ->
     ?mirror_url:string ->
     has_issues:bool ->
@@ -643,7 +643,7 @@ module Topic_search_result_item : sig
     featured : bool;
     curated : bool;
     score : float;
-    repository_count : int64 option;
+    repository_count : int option;
     logo_url : string option;
     text_matches : Search_result_text_matches_item.t list option;
     related : Topic_search_result_item_related_item.t list option;
@@ -665,7 +665,7 @@ module Topic_search_result_item : sig
     featured:bool ->
     curated:bool ->
     score:float ->
-    ?repository_count:int64 ->
+    ?repository_count:int ->
     ?logo_url:string ->
     ?text_matches:Search_result_text_matches_item.t list ->
     ?related:Topic_search_result_item_related_item.t list ->
@@ -698,10 +698,10 @@ module User_search_result_item : sig
     gists_url : string;
     starred_url : string;
     events_url : string;
-    public_repos : int64 option;
-    public_gists : int64 option;
-    followers : int64 option;
-    following : int64 option;
+    public_repos : int option;
+    public_gists : int option;
+    followers : int option;
+    following : int option;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     name : string option;
@@ -739,10 +739,10 @@ module User_search_result_item : sig
     gists_url:string ->
     starred_url:string ->
     events_url:string ->
-    ?public_repos:int64 ->
-    ?public_gists:int64 ->
-    ?followers:int64 ->
-    ?following:int64 ->
+    ?public_repos:int ->
+    ?public_gists:int ->
+    ?followers:int ->
+    ?following:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?name:string ->

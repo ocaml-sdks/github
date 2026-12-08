@@ -465,7 +465,7 @@ module Create_hosted_runner_for_org_body : sig
         (** The machine size of the runner. To list available sizes, use [GET actions/hosted-runners/machine-sizes] *)
     runner_group_id : int64;
         (** The existing runner group to add this runner to. *)
-    maximum_runners : int64 option;
+    maximum_runners : int option;
         (** The maximum amount of runners to scale up to. Runners will not auto-scale above this number. Use this setting to limit your cost. *)
     enable_static_ip : bool option;
         (** Whether this runner should be created with a static public IP. Note limit on account. To list limits on account, use [GET actions/hosted-runners/limits] *)
@@ -481,7 +481,7 @@ module Create_hosted_runner_for_org_body : sig
     image:Create_hosted_runner_for_org_body_image.t ->
     size:string ->
     runner_group_id:int64 ->
-    ?maximum_runners:int64 ->
+    ?maximum_runners:int ->
     ?enable_static_ip:bool ->
     ?image_gen:bool ->
     unit ->
@@ -492,7 +492,7 @@ end
 (** Response of {!val-list_custom_images_for_org}. *)
 module List_custom_images_for_org_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
     images : Actions_hosted_runner_custom_image.t list;
   }
 
@@ -500,7 +500,7 @@ module List_custom_images_for_org_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     images:Actions_hosted_runner_custom_image.t list ->
     unit ->
     t
@@ -510,7 +510,7 @@ end
 (** Response of {!val-list_custom_image_versions_for_org}. *)
 module List_custom_image_versions_for_org_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
     image_versions : Actions_hosted_runner_custom_image_version.t list;
   }
 
@@ -518,7 +518,7 @@ module List_custom_image_versions_for_org_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     image_versions:Actions_hosted_runner_custom_image_version.t list ->
     unit ->
     t
@@ -528,7 +528,7 @@ end
 (** Response of {!val-get_hosted_runners_github_owned_images_for_org}. *)
 module Get_hosted_runners_github_owned_images_for_org_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
     images : Actions_hosted_runner_curated_image.t list;
   }
 
@@ -536,7 +536,7 @@ module Get_hosted_runners_github_owned_images_for_org_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     images:Actions_hosted_runner_curated_image.t list ->
     unit ->
     t
@@ -550,7 +550,7 @@ module Get_hosted_runners_partner_images_for_org_response =
 (** Response of {!val-get_hosted_runners_machine_specs_for_org}. *)
 module Get_hosted_runners_machine_specs_for_org_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
     machine_specs : Actions_hosted_runner_machine_spec.t list;
   }
 
@@ -558,7 +558,7 @@ module Get_hosted_runners_machine_specs_for_org_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     machine_specs:Actions_hosted_runner_machine_spec.t list ->
     unit ->
     t
@@ -567,12 +567,12 @@ end
 
 (** Response of {!val-get_hosted_runners_platforms_for_org}. *)
 module Get_hosted_runners_platforms_for_org_response : sig
-  type t = { total_count : int64; platforms : string list }
+  type t = { total_count : int; platforms : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : total_count:int64 -> platforms:string list -> unit -> t
+  val make : total_count:int -> platforms:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -601,7 +601,7 @@ module Update_hosted_runner_for_org_body : sig
         (** Name of the runner. Must be between 1 and 64 characters and may only contain upper and lowercase letters a-z, numbers 0-9, '.', '-', and '_'. *)
     runner_group_id : int64 option;
         (** The existing runner group to add this runner to. *)
-    maximum_runners : int64 option;
+    maximum_runners : int option;
         (** The maximum amount of runners to scale up to. Runners will not auto-scale above this number. Use this setting to limit your cost. *)
     enable_static_ip : bool option;
         (** Whether this runner should be updated with a static public IP. Note limit on account. To list limits on account, use [GET actions/hosted-runners/limits] *)
@@ -625,7 +625,7 @@ module Update_hosted_runner_for_org_body : sig
   val make :
     ?name:string ->
     ?runner_group_id:int64 ->
-    ?maximum_runners:int64 ->
+    ?maximum_runners:int ->
     ?enable_static_ip:bool ->
     ?size:string ->
     ?image_source:Update_hosted_runner_for_org_body_image_source.t ->
@@ -727,15 +727,12 @@ end
 
 (** Response of {!val-list_selected_repositories_self_hosted_runners_organization}. *)
 module List_selected_repositories_self_hosted_runners_organization_response : sig
-  type t = {
-    total_count : int64 option;
-    repositories : Repository.t list option;
-  }
+  type t = { total_count : int option; repositories : Repository.t list option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?total_count:int64 -> ?repositories:Repository.t list -> unit -> t
+  val make : ?total_count:int -> ?repositories:Repository.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -756,14 +753,14 @@ end
 (** Response of {!val-get_org_actions_policies}. *)
 module Get_org_actions_policies_response : sig
   type t = {
-    total_count : int64;  (** The total number of Actions policies. *)
+    total_count : int;  (** The total number of Actions policies. *)
     policies : Actions_policy.t list;  (** An array of Actions policies. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : total_count:int64 -> policies:Actions_policy.t list -> unit -> t
+  val make : total_count:int -> policies:Actions_policy.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1046,12 +1043,12 @@ end
 
 (** Response of {!val-list_labels_for_self_hosted_runner_for_org}. *)
 module List_labels_for_self_hosted_runner_for_org_response : sig
-  type t = { total_count : int64; labels : Runner_label.t list }
+  type t = { total_count : int; labels : Runner_label.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : total_count:int64 -> labels:Runner_label.t list -> unit -> t
+  val make : total_count:int -> labels:Runner_label.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1144,13 +1141,13 @@ end
 
 (** Response of {!val-list_selected_repos_for_org_secret}. *)
 module List_selected_repos_for_org_secret_response : sig
-  type t = { total_count : int64; repositories : Minimal_repository.t list }
+  type t = { total_count : int; repositories : Minimal_repository.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    total_count:int64 -> repositories:Minimal_repository.t list -> unit -> t
+    total_count:int -> repositories:Minimal_repository.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1545,7 +1542,7 @@ module List_concurrency_groups_for_workflow_run_item_group_members_item : sig
     run_name : string;  (** The name of the workflow run. *)
     run_url : string option;  (** API URL for the workflow run. *)
     run_html_url : string option;  (** Web URL for the workflow run. *)
-    position : int64;
+    position : int;
         (** Queue position. 0 means the item holds the concurrency lease (in_progress), 1 or higher means queued (pending). *)
     position_url : string;
         (** API URL to get items ahead of this item in the concurrency group. *)
@@ -1567,7 +1564,7 @@ module List_concurrency_groups_for_workflow_run_item_group_members_item : sig
     run_name:string ->
     ?run_url:string ->
     ?run_html_url:string ->
-    position:int64 ->
+    position:int ->
     position_url:string ->
     ?job_id:int64 ->
     ?job_name:string ->
@@ -3741,8 +3738,8 @@ val get_concurrency_group_for_repository :
   owner:string ->
   repo:string ->
   concurrency_group_name:string ->
-  ?ahead_of_run:int64 ->
-  ?ahead_of_job:int64 ->
+  ?ahead_of_run:int ->
+  ?ahead_of_job:int ->
   unit ->
   Concurrency_group.t Openapi_runtime.op
 (** Get a concurrency group for a repository.

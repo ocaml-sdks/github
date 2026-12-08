@@ -6,13 +6,12 @@
 
 @canonical Github_api.Rate_limit_schema *)
 module Rate_limit : sig
-  type t = { limit : int64; remaining : int64; reset : int64; used : int64 }
+  type t = { limit : int; remaining : int; reset : int64; used : int }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    limit:int64 -> remaining:int64 -> reset:int64 -> used:int64 -> unit -> t
+  val make : limit:int -> remaining:int -> reset:int64 -> used:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

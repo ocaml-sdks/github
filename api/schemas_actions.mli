@@ -7,7 +7,7 @@
 @canonical Github_api.Actions_cache_retention_limit_for_enterprise *)
 module Actions_cache_retention_limit_for_enterprise : sig
   type t = {
-    max_cache_retention_days : int64 option;
+    max_cache_retention_days : int option;
         (** For repositories & organizations in an enterprise, the maximum duration, in days, for which caches in a repository may be retained.
 
 Example: [14]. *)
@@ -16,7 +16,7 @@ Example: [14]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?max_cache_retention_days:int64 -> unit -> t
+  val make : ?max_cache_retention_days:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -25,7 +25,7 @@ end
 @canonical Github_api.Actions_cache_storage_limit_for_enterprise *)
 module Actions_cache_storage_limit_for_enterprise : sig
   type t = {
-    max_cache_size_gb : int64 option;
+    max_cache_size_gb : int option;
         (** For repositories & organizations in an enterprise, the maximum size limit for the sum of all caches in a repository, in gigabytes.
 
 Example: [10]. *)
@@ -34,7 +34,7 @@ Example: [10]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?max_cache_size_gb:int64 -> unit -> t
+  val make : ?max_cache_size_gb:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -43,7 +43,7 @@ end
 @canonical Github_api.Actions_cache_retention_limit_for_organization *)
 module Actions_cache_retention_limit_for_organization : sig
   type t = {
-    max_cache_retention_days : int64 option;
+    max_cache_retention_days : int option;
         (** For repositories in this organization, the maximum duration, in days, for which caches in a repository may be retained.
 
 Example: [14]. *)
@@ -52,7 +52,7 @@ Example: [14]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?max_cache_retention_days:int64 -> unit -> t
+  val make : ?max_cache_retention_days:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -61,7 +61,7 @@ end
 @canonical Github_api.Actions_cache_storage_limit_for_organization *)
 module Actions_cache_storage_limit_for_organization : sig
   type t = {
-    max_cache_size_gb : int64 option;
+    max_cache_size_gb : int option;
         (** For repositories in the organization, the maximum size limit for the sum of all caches in a repository, in gigabytes.
 
 Example: [10]. *)
@@ -70,14 +70,14 @@ Example: [10]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?max_cache_size_gb:int64 -> unit -> t
+  val make : ?max_cache_size_gb:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** @canonical Github_api.Actions_cache_usage_org_enterprise *)
 module Actions_cache_usage_org_enterprise : sig
   type t = {
-    total_active_caches_count : int64;
+    total_active_caches_count : int;
         (** The count of active caches across all repositories of an enterprise or an organization. *)
     total_active_caches_size_in_bytes : int64;
         (** The total size in bytes of all active cache items across all repositories of an enterprise or an organization. *)
@@ -87,7 +87,7 @@ module Actions_cache_usage_org_enterprise : sig
   (** JSON codec. *)
 
   val make :
-    total_active_caches_count:int64 ->
+    total_active_caches_count:int ->
     total_active_caches_size_in_bytes:int64 ->
     unit ->
     t
@@ -107,7 +107,7 @@ Example: [octo-org/Hello-World]. *)
         (** The sum of the size in bytes of all the active cache items in the repository.
 
 Example: [2322142]. *)
-    active_caches_count : int64;
+    active_caches_count : int;
         (** The number of active caches in the repository.
 
 Example: [3]. *)
@@ -119,7 +119,7 @@ Example: [3]. *)
   val make :
     full_name:string ->
     active_caches_size_in_bytes:int64 ->
-    active_caches_count:int64 ->
+    active_caches_count:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -134,14 +134,14 @@ module Actions_hosted_runner_machine_spec : sig
         (** The ID used for the [size] parameter when creating a new runner.
 
 Example: [8-core]. *)
-    cpu_cores : int64;  (** The number of cores.
+    cpu_cores : int;  (** The number of cores.
 
 Example: [8]. *)
-    memory_gb : int64;
+    memory_gb : int;
         (** The available RAM for the machine spec.
 
 Example: [32]. *)
-    storage_gb : int64;
+    storage_gb : int;
         (** The available SSD storage for the machine spec.
 
 Example: [300]. *)
@@ -151,12 +151,7 @@ Example: [300]. *)
   (** JSON codec. *)
 
   val make :
-    id:string ->
-    cpu_cores:int64 ->
-    memory_gb:int64 ->
-    storage_gb:int64 ->
-    unit ->
-    t
+    id:string -> cpu_cores:int -> memory_gb:int -> storage_gb:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -189,7 +184,7 @@ module Actions_hosted_runner_pool_image : sig
         (** The ID of the image. Use this ID for the [image] parameter when creating a new larger runner.
 
 Example: [ubuntu-20.04]. *)
-    size_gb : int64;  (** Image size in GB.
+    size_gb : int;  (** Image size in GB.
 
 Example: [86]. *)
     display_name : string;
@@ -209,7 +204,7 @@ Example: [latest]. *)
 
   val make :
     id:string ->
-    size_gb:int64 ->
+    size_gb:int ->
     display_name:string ->
     source:Actions_hosted_runner_pool_image_source.t ->
     ?version:string ->
@@ -253,7 +248,7 @@ Example: [true]. *)
         (** The prefix for the public IP.
 
 Example: [20.80.208.150]. *)
-    length : int64 option;  (** The length of the IP prefix.
+    length : int option;  (** The length of the IP prefix.
 
 Example: [28]. *)
   }
@@ -261,7 +256,7 @@ Example: [28]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool -> ?prefix:string -> ?length:int64 -> unit -> t
+  val make : ?enabled:bool -> ?prefix:string -> ?length:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -294,7 +289,7 @@ Example: [Ready]. *)
         (** The operating system of the image.
 
 Example: [linux-x64]. *)
-    maximum_runners : int64 option;
+    maximum_runners : int option;
         (** The maximum amount of hosted runners. Runners will not scale automatically above this number. Use this setting to limit your cost.
 
 Example: [5]. *)
@@ -323,7 +318,7 @@ Example: [2022-10-09T23:39:01Z]. *)
     machine_size_details:Actions_hosted_runner_machine_spec.t ->
     status:Actions_hosted_runner_status.t ->
     platform:string ->
-    ?maximum_runners:int64 ->
+    ?maximum_runners:int ->
     public_ip_enabled:bool ->
     ?public_ips:Public_ip.t list ->
     ?last_active_on:Ptime.t ->
@@ -356,7 +351,7 @@ Example: [CustomImage]. *)
     source : string;  (** The image provider.
 
 Example: [custom]. *)
-    versions_count : int64;
+    versions_count : int;
         (** The number of image versions associated with the image.
 
 Example: [4]. *)
@@ -379,7 +374,7 @@ Example: [Ready]. *)
     total_versions_size:int64 ->
     name:string ->
     source:string ->
-    versions_count:int64 ->
+    versions_count:int ->
     latest_version:string ->
     state:string ->
     unit ->
@@ -398,7 +393,7 @@ Example: [1.0.0]. *)
     state : string;  (** The state of image version.
 
 Example: [Ready]. *)
-    size_gb : int64;  (** Image version size in GB.
+    size_gb : int;  (** Image version size in GB.
 
 Example: [30]. *)
     created_on : string;
@@ -417,7 +412,7 @@ Example: [None]. *)
   val make :
     version:string ->
     state:string ->
-    size_gb:int64 ->
+    size_gb:int ->
     created_on:string ->
     state_details:string ->
     unit ->
@@ -438,7 +433,7 @@ Example: [ubuntu-20.04]. *)
         (** The operating system of the image.
 
 Example: [linux-x64]. *)
-    size_gb : int64;  (** Image size in GB.
+    size_gb : int;  (** Image size in GB.
 
 Example: [86]. *)
     display_name : string;
@@ -455,7 +450,7 @@ Example: [20.04]. *)
   val make :
     id:string ->
     platform:string ->
-    size_gb:int64 ->
+    size_gb:int ->
     display_name:string ->
     source:Actions_hosted_runner_pool_image_source.t ->
     unit ->
@@ -472,7 +467,7 @@ module Actions_hosted_runner_limits_public_ips : sig
         (** The maximum number of static public IP addresses that can be used for Hosted Runners.
 
 Example: [50]. *)
-    current_usage : int64;
+    current_usage : int;
         (** The current number of static public IP addresses in use by Hosted Runners.
 
 Example: [17]. *)
@@ -481,7 +476,7 @@ Example: [17]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : maximum:int64 -> current_usage:int64 -> unit -> t
+  val make : maximum:int64 -> current_usage:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -571,30 +566,30 @@ end
 (** @canonical Github_api.Actions_artifact_and_log_retention_response *)
 module Actions_artifact_and_log_retention_response : sig
   type t = {
-    days : int64;
+    days : int;
         (** The number of days checks, workflow runs, commit statuses, artifacts, and logs are retained *)
-    maximum_allowed_days : int64;
+    maximum_allowed_days : int;
         (** The maximum number of days that can be configured *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : days:int64 -> maximum_allowed_days:int64 -> unit -> t
+  val make : days:int -> maximum_allowed_days:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** @canonical Github_api.Actions_artifact_and_log_retention *)
 module Actions_artifact_and_log_retention : sig
   type t = {
-    days : int64;
+    days : int;
         (** The number of days to retain checks, workflow runs, commit statuses, artifacts, and logs *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : days:int64 -> unit -> t
+  val make : days:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1852,7 +1847,7 @@ end
 @canonical Github_api.Actions_cache_retention_limit_for_repository *)
 module Actions_cache_retention_limit_for_repository : sig
   type t = {
-    max_cache_retention_days : int64 option;
+    max_cache_retention_days : int option;
         (** The maximum number of days to keep caches in this repository.
 
 Example: [14]. *)
@@ -1861,7 +1856,7 @@ Example: [14]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?max_cache_retention_days:int64 -> unit -> t
+  val make : ?max_cache_retention_days:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1870,7 +1865,7 @@ end
 @canonical Github_api.Actions_cache_storage_limit_for_repository *)
 module Actions_cache_storage_limit_for_repository : sig
   type t = {
-    max_cache_size_gb : int64 option;
+    max_cache_size_gb : int option;
         (** The maximum total cache size for this repository, in gigabytes.
 
 Example: [10]. *)
@@ -1879,7 +1874,7 @@ Example: [10]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?max_cache_size_gb:int64 -> unit -> t
+  val make : ?max_cache_size_gb:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1921,7 +1916,7 @@ end
 @canonical Github_api.Actions_cache_list *)
 module Actions_cache_list : sig
   type t = {
-    total_count : int64;  (** Total number of caches
+    total_count : int;  (** Total number of caches
 
 Example: [2]. *)
     actions_caches : Actions_cache_list_actions_caches_item.t list;
@@ -1932,7 +1927,7 @@ Example: [2]. *)
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     actions_caches:Actions_cache_list_actions_caches_item.t list ->
     unit ->
     t
@@ -2001,7 +1996,7 @@ module Concurrency_group : sig
   type t = {
     group_name : string;  (** The name of the concurrency group. *)
     group_url : string;  (** API URL for this concurrency group. *)
-    total_count : int64;
+    total_count : int;
     group_members : Concurrency_group_group_members_item.t list;
   }
 
@@ -2011,7 +2006,7 @@ module Concurrency_group : sig
   val make :
     group_name:string ->
     group_url:string ->
-    total_count:int64 ->
+    total_count:int ->
     group_members:Concurrency_group_group_members_item.t list ->
     unit ->
     t
@@ -2690,8 +2685,7 @@ end
 module Pending_deployment : sig
   type t = {
     environment : Pending_deployment_environment.t;
-    wait_timer : int64;
-        (** The set duration of the wait timer
+    wait_timer : int;  (** The set duration of the wait timer
 
 Example: [30]. *)
     wait_timer_started_at : Ptime.t option;
@@ -2711,7 +2705,7 @@ Example: [true]. *)
 
   val make :
     environment:Pending_deployment_environment.t ->
-    wait_timer:int64 ->
+    wait_timer:int ->
     ?wait_timer_started_at:Ptime.t ->
     current_user_can_approve:bool ->
     reviewers:Schemas_15e226ac.Pending_deployment_reviewers_item.t list ->
@@ -2739,7 +2733,7 @@ end
 module Workflow_run_usage_billable_ubuntu : sig
   type t = {
     total_ms : int64;
-    jobs : int64;
+    jobs : int;
     job_runs : Workflow_run_usage_billable_ubuntu_job_runs_item.t list option;
   }
 
@@ -2748,7 +2742,7 @@ module Workflow_run_usage_billable_ubuntu : sig
 
   val make :
     total_ms:int64 ->
-    jobs:int64 ->
+    jobs:int ->
     ?job_runs:Workflow_run_usage_billable_ubuntu_job_runs_item.t list ->
     unit ->
     t

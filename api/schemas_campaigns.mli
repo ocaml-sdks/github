@@ -26,20 +26,16 @@ end
 @canonical Github_api.Campaign_summary_alert_stats *)
 module Campaign_summary_alert_stats : sig
   type t = {
-    open_count : int64;  (** The number of open alerts *)
-    closed_count : int64;  (** The number of closed alerts *)
-    in_progress_count : int64;  (** The number of in-progress alerts *)
+    open_count : int;  (** The number of open alerts *)
+    closed_count : int;  (** The number of closed alerts *)
+    in_progress_count : int;  (** The number of in-progress alerts *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    open_count:int64 ->
-    closed_count:int64 ->
-    in_progress_count:int64 ->
-    unit ->
-    t
+    open_count:int -> closed_count:int -> in_progress_count:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

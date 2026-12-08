@@ -30,8 +30,8 @@ let packages ?after ?before ?first ?last ?names ?repository_id ?package_type
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "names" "[String]" (Jsont.list Jsont.string) names;
         Field.opt "repositoryId" "ID" Id.jsont repository_id;
         Field.opt "packageType" "PackageType" Package_type.jsont package_type;

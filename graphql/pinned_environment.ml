@@ -24,8 +24,8 @@ let id : (t Id.t, t) Selection.t =
   Field.scalar "id" "ID" Field.(non_null named) Id.jsont
 
 (** Identifies the position of the pinned environment. *)
-let position : (int64, t) Selection.t =
-  Field.scalar "position" "Int" Field.(non_null named) Scalar.int
+let position : (int, t) Selection.t =
+  Field.scalar "position" "Int" Field.(non_null named) Scalar.small_int
 
 (** The repository that this environment was pinned to. *)
 let repository (sel : ('a, Types.repository) Selection.t) : ('a, t) Selection.t

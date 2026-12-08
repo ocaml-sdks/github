@@ -42,7 +42,7 @@ end
 module Get_pull_request_creation_cap_for_org_response : sig
   type t = {
     enabled : bool;  (** Whether the pull request creation cap is enabled *)
-    max_open_pull_requests : int64;
+    max_open_pull_requests : int;
         (** The maximum number of open pull requests a user can have at one time *)
     include_drafts : bool;
         (** Whether draft pull requests count toward the pull request creation cap *)
@@ -53,7 +53,7 @@ module Get_pull_request_creation_cap_for_org_response : sig
 
   val make :
     enabled:bool ->
-    max_open_pull_requests:int64 ->
+    max_open_pull_requests:int ->
     include_drafts:bool ->
     unit ->
     t
@@ -64,7 +64,7 @@ end
 module Update_pull_request_creation_cap_for_org_body : sig
   type t = {
     enabled : bool;  (** Whether the pull request creation cap is enabled *)
-    max_open_pull_requests : int64 option;
+    max_open_pull_requests : int option;
         (** The maximum number of open pull requests a user can have at one time *)
     include_drafts : bool option;
         (** Whether draft pull requests count toward the pull request creation cap *)
@@ -75,7 +75,7 @@ module Update_pull_request_creation_cap_for_org_body : sig
 
   val make :
     enabled:bool ->
-    ?max_open_pull_requests:int64 ->
+    ?max_open_pull_requests:int ->
     ?include_drafts:bool ->
     unit ->
     t

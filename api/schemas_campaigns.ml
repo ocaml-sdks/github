@@ -13,24 +13,18 @@ module Campaign_state = struct
 end
 
 module Campaign_summary_alert_stats = struct
-  type t = {
-    open_count : int64;
-    closed_count : int64;
-    in_progress_count : int64;
-  }
+  type t = { open_count : int; closed_count : int; in_progress_count : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Campaign_summary_alert_stats"
       (fun open_count closed_count in_progress_count ->
         { open_count; closed_count; in_progress_count })
-    |> Jsont.Object.mem "open_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.open_count)
-    |> Jsont.Object.mem "closed_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.closed_count)
+    |> Jsont.Object.mem "open_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.open_count)
+    |> Jsont.Object.mem "closed_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.closed_count)
     |> Jsont.Object.mem "in_progress_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.in_progress_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

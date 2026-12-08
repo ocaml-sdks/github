@@ -7,20 +7,20 @@
 @canonical Github_api.Public_user_plan *)
 module Public_user_plan : sig
   type t = {
-    collaborators : int64;
+    collaborators : int;
     name : string;
-    space : int64;
-    private_repos : int64;
+    space : int;
+    private_repos : int;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    collaborators:int64 ->
+    collaborators:int ->
     name:string ->
-    space:int64 ->
-    private_repos:int64 ->
+    space:int ->
+    private_repos:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -59,18 +59,18 @@ module Public_user : sig
     hireable : bool option;
     bio : string option;
     twitter_username : string option;
-    public_repos : int64;
-    public_gists : int64;
-    followers : int64;
-    following : int64;
+    public_repos : int;
+    public_gists : int;
+    followers : int;
+    following : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     plan : Public_user_plan.t option;
-    private_gists : int64 option;  (** Example: [1]. *)
-    total_private_repos : int64 option;  (** Example: [2]. *)
-    owned_private_repos : int64 option;  (** Example: [2]. *)
-    disk_usage : int64 option;  (** Example: [1]. *)
-    collaborators : int64 option;  (** Example: [3]. *)
+    private_gists : int option;  (** Example: [1]. *)
+    total_private_repos : int option;  (** Example: [2]. *)
+    owned_private_repos : int option;  (** Example: [2]. *)
+    disk_usage : int option;  (** Example: [1]. *)
+    collaborators : int option;  (** Example: [3]. *)
   }
 
   val jsont : t Jsont.t
@@ -105,18 +105,18 @@ module Public_user : sig
     ?hireable:bool ->
     ?bio:string ->
     ?twitter_username:string ->
-    public_repos:int64 ->
-    public_gists:int64 ->
-    followers:int64 ->
-    following:int64 ->
+    public_repos:int ->
+    public_gists:int ->
+    followers:int ->
+    following:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?plan:Public_user_plan.t ->
-    ?private_gists:int64 ->
-    ?total_private_repos:int64 ->
-    ?owned_private_repos:int64 ->
-    ?disk_usage:int64 ->
-    ?collaborators:int64 ->
+    ?private_gists:int ->
+    ?total_private_repos:int ->
+    ?owned_private_repos:int ->
+    ?disk_usage:int ->
+    ?collaborators:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -166,17 +166,17 @@ module Private_user : sig
     hireable : bool option;
     bio : string option;  (** Example: [There once was...]. *)
     twitter_username : string option;  (** Example: [monalisa]. *)
-    public_repos : int64;  (** Example: [2]. *)
-    public_gists : int64;  (** Example: [1]. *)
-    followers : int64;  (** Example: [20]. *)
-    following : int64;  (** Example: [0]. *)
+    public_repos : int;  (** Example: [2]. *)
+    public_gists : int;  (** Example: [1]. *)
+    followers : int;  (** Example: [20]. *)
+    following : int;  (** Example: [0]. *)
     created_at : Ptime.t option;  (** Example: [2008-01-14T04:33:35Z]. *)
     updated_at : Ptime.t option;  (** Example: [2008-01-14T04:33:35Z]. *)
-    private_gists : int64;  (** Example: [81]. *)
-    total_private_repos : int64;  (** Example: [100]. *)
-    owned_private_repos : int64;  (** Example: [100]. *)
-    disk_usage : int64;  (** Example: [10000]. *)
-    collaborators : int64;  (** Example: [8]. *)
+    private_gists : int;  (** Example: [81]. *)
+    total_private_repos : int;  (** Example: [100]. *)
+    owned_private_repos : int;  (** Example: [100]. *)
+    disk_usage : int;  (** Example: [10000]. *)
+    collaborators : int;  (** Example: [8]. *)
     two_factor_authentication : bool;  (** Example: [true]. *)
     plan : Public_user_plan.t option;
     business_plus : bool option;
@@ -215,17 +215,17 @@ module Private_user : sig
     ?hireable:bool ->
     ?bio:string ->
     ?twitter_username:string ->
-    public_repos:int64 ->
-    public_gists:int64 ->
-    followers:int64 ->
-    following:int64 ->
+    public_repos:int ->
+    public_gists:int ->
+    followers:int ->
+    following:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
-    private_gists:int64 ->
-    total_private_repos:int64 ->
-    owned_private_repos:int64 ->
-    disk_usage:int64 ->
-    collaborators:int64 ->
+    private_gists:int ->
+    total_private_repos:int ->
+    owned_private_repos:int ->
+    disk_usage:int ->
+    collaborators:int ->
     two_factor_authentication:bool ->
     ?plan:Public_user_plan.t ->
     ?business_plus:bool ->

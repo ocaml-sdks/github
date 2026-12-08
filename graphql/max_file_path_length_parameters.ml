@@ -7,5 +7,5 @@ open Graphql_select
 type t = Types.max_file_path_length_parameters
 
 (** The maximum amount of characters allowed in file paths. *)
-let max_file_path_length : (int64, t) Selection.t =
-  Field.scalar "maxFilePathLength" "Int" Field.(non_null named) Scalar.int
+let max_file_path_length : (int, t) Selection.t =
+  Field.scalar "maxFilePathLength" "Int" Field.(non_null named) Scalar.small_int

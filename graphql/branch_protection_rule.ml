@@ -35,8 +35,8 @@ let branch_protection_rule_conflicts ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -56,8 +56,8 @@ let bypass_force_push_allowances ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -77,8 +77,8 @@ let bypass_pull_request_allowances ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -131,8 +131,8 @@ let matching_refs ?query ?after ?before ?first ?last
         Field.opt "query" "String" Jsont.string query;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -156,8 +156,8 @@ let push_allowances ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -173,8 +173,8 @@ let require_last_push_approval : (bool, t) Selection.t =
     Jsont.bool
 
 (** Number of approving reviews required to update matching branches. *)
-let required_approving_review_count : (int64 option, t) Selection.t =
-  Field.scalar "requiredApprovingReviewCount" "Int" Field.named Scalar.int
+let required_approving_review_count : (int option, t) Selection.t =
+  Field.scalar "requiredApprovingReviewCount" "Int" Field.named Scalar.small_int
 
 (** List of required deployment environments that must be deployed successfully to update matching branches *)
 let required_deployment_environments :
@@ -270,7 +270,7 @@ let review_dismissal_allowances ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel

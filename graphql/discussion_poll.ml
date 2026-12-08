@@ -31,8 +31,8 @@ let options ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "DiscussionPollOptionOrder" Input.jsont
           (order_by : Types.discussion_poll_option_order option);
       ]
@@ -43,8 +43,8 @@ let question : (string, t) Selection.t =
   Field.scalar "question" "String" Field.(non_null named) Jsont.string
 
 (** The total number of votes that have been cast for this poll. *)
-let total_vote_count : (int64, t) Selection.t =
-  Field.scalar "totalVoteCount" "Int" Field.(non_null named) Scalar.int
+let total_vote_count : (int, t) Selection.t =
+  Field.scalar "totalVoteCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Indicates if the viewer has permission to vote in this poll. *)
 let viewer_can_vote : (bool, t) Selection.t =

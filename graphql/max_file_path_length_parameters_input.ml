@@ -11,4 +11,5 @@ type t = Types.max_file_path_length_parameters_input
 {ul
  {- [max_file_path_length]: The maximum amount of characters allowed in file paths.}} *)
 let make ~max_file_path_length () : t =
-  Input.make [ Input.field "maxFilePathLength" Scalar.int max_file_path_length ]
+  Input.make
+    [ Input.field "maxFilePathLength" Scalar.small_int max_file_path_length ]

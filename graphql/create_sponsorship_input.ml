@@ -30,7 +30,7 @@ let make ?client_mutation_id ?sponsor_id ?sponsor_login ?sponsorable_id
       Input.opt "sponsorableId" Id.jsont sponsorable_id;
       Input.opt "sponsorableLogin" Jsont.string sponsorable_login;
       Input.opt "tierId" Id.jsont tier_id;
-      Input.opt "amount" Scalar.int amount;
+      Input.opt "amount" Scalar.small_int amount;
       Input.opt "isRecurring" Jsont.bool is_recurring;
       Input.opt "receiveEmails" Jsont.bool receive_emails;
       Input.opt "privacyLevel" Sponsorship_privacy.jsont privacy_level;

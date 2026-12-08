@@ -11,8 +11,8 @@ let abbreviated_oid : (string, t) Selection.t =
   Field.scalar "abbreviatedOid" "String" Field.(non_null named) Jsont.string
 
 (** The number of additions in this commit. *)
-let additions : (int64, t) Selection.t =
-  Field.scalar "additions" "Int" Field.(non_null named) Scalar.int
+let additions : (int, t) Selection.t =
+  Field.scalar "additions" "Int" Field.(non_null named) Scalar.small_int
 
 (** The merged Pull Request that introduced the commit to the repository. If the commit is not present in the default branch, additionally returns open Pull Requests associated with the commit
 
@@ -30,8 +30,8 @@ let associated_pull_requests ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "PullRequestOrder" Input.jsont
           (order_by : Types.pull_request_order option);
       ]
@@ -65,8 +65,8 @@ let authors ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -82,11 +82,11 @@ let blame ~path (sel : ('a, Types.blame) Selection.t) : ('a, t) Selection.t =
 
 include (
   struct
-    let changed_files : (int64, t) Selection.t =
-      Field.scalar "changedFiles" "Int" Field.(non_null named) Scalar.int
+    let changed_files : (int, t) Selection.t =
+      Field.scalar "changedFiles" "Int" Field.(non_null named) Scalar.small_int
   end :
     sig
-      val changed_files : (int64, t) Selection.t
+      val changed_files : (int, t) Selection.t
       [@@ocaml.deprecated
         "`changedFiles` will be removed. Use `changedFilesIfAvailable` \
          instead. Removal on 2023-01-01 UTC."]
@@ -94,8 +94,8 @@ include (
     end)
 
 (** The number of changed files in this commit. If GitHub is unable to calculate the number of changed files (for example due to a timeout), this will return [null]. We recommend using this field instead of [changedFiles]. *)
-let changed_files_if_available : (int64 option, t) Selection.t =
-  Field.scalar "changedFilesIfAvailable" "Int" Field.named Scalar.int
+let changed_files_if_available : (int option, t) Selection.t =
+  Field.scalar "changedFilesIfAvailable" "Int" Field.named Scalar.small_int
 
 (** The check suites associated with a commit.
 
@@ -113,8 +113,8 @@ let check_suites ?after ?before ?first ?last ?filter_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "filterBy" "CheckSuiteFilter" Input.jsont
           (filter_by : Types.check_suite_filter option);
       ]
@@ -136,8 +136,8 @@ let comments ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -165,8 +165,8 @@ let committer (sel : ('a, Types.git_actor) Selection.t) :
   Field.obj "committer" "GitActor" Field.named sel
 
 (** The number of deletions in this commit. *)
-let deletions : (int64, t) Selection.t =
-  Field.scalar "deletions" "Int" Field.(non_null named) Scalar.int
+let deletions : (int, t) Selection.t =
+  Field.scalar "deletions" "Int" Field.(non_null named) Scalar.small_int
 
 (** The deployments associated with a commit.
 
@@ -189,8 +189,8 @@ let deployments ?environments ?order_by ?after ?before ?first ?last
           (order_by : Types.deployment_order option);
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -224,8 +224,8 @@ let history ?after ?before ?first ?last ?path ?author ?since ?until
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "path" "String" Jsont.string path;
         Field.opt "author" "CommitAuthor" Input.jsont
           (author : Types.commit_author option);
@@ -282,8 +282,8 @@ let parents ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -337,8 +337,8 @@ let submodules ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 

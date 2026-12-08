@@ -127,14 +127,13 @@ module
 module Simple_user = Schemas_4aaed86b.Simple_user
 
 module List_in_organization_response = struct
-  type t = { total_count : int64; codespaces : Codespace.t list }
+  type t = { total_count : int; codespaces : Codespace.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_in_organization_response"
       (fun total_count codespaces -> { total_count; codespaces })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "codespaces"
          (Openapi_runtime.lenient [] (Jsont.list Codespace.jsont))
          ~dec_absent:[]
@@ -276,14 +275,13 @@ module Create_or_update_org_secret_body = struct
 end
 
 module List_selected_repos_for_org_secret_response = struct
-  type t = { total_count : int64; repositories : Minimal_repository.t list }
+  type t = { total_count : int; repositories : Minimal_repository.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_selected_repos_for_org_secret_response"
       (fun total_count repositories -> { total_count; repositories })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "repositories"
          (Openapi_runtime.lenient [] (Jsont.list Minimal_repository.jsont))
          ~dec_absent:[]
@@ -345,9 +343,9 @@ module Create_with_repo_for_authenticated_user_body = struct
     devcontainer_path : string option;
     multi_repo_permissions_opt_out : bool option;
     working_directory : string option;
-    idle_timeout_minutes : int64 option;
+    idle_timeout_minutes : int option;
     display_name : string option;
-    retention_period_minutes : int64 option;
+    retention_period_minutes : int option;
   }
 
   let jsont =
@@ -404,15 +402,13 @@ module Create_with_repo_for_authenticated_user_body = struct
     |> Jsont.Object.mem "working_directory" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.working_directory)
-    |> Jsont.Object.mem "idle_timeout_minutes"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.idle_timeout_minutes)
     |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "retention_period_minutes"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retention_period_minutes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -460,7 +456,7 @@ end
 
 module List_devcontainers_in_repository_for_authenticated_user_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     devcontainers :
       List_devcontainers_in_repository_for_authenticated_user_response_devcontainers_item
       .t
@@ -471,9 +467,8 @@ module List_devcontainers_in_repository_for_authenticated_user_response = struct
     Jsont.Object.map
       ~kind:"List_devcontainers_in_repository_for_authenticated_user_response"
       (fun total_count devcontainers -> { total_count; devcontainers })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "devcontainers"
          (Openapi_runtime.lenient []
             (Jsont.list
@@ -487,14 +482,13 @@ module List_devcontainers_in_repository_for_authenticated_user_response = struct
 end
 
 module Repo_machines_for_authenticated_user_response = struct
-  type t = { total_count : int64; machines : Codespace_machine.t list }
+  type t = { total_count : int; machines : Codespace_machine.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Repo_machines_for_authenticated_user_response"
       (fun total_count machines -> { total_count; machines })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "machines"
          (Openapi_runtime.lenient [] (Jsont.list Codespace_machine.jsont))
          ~dec_absent:[]
@@ -571,9 +565,9 @@ module Create_with_pr_for_authenticated_user_body = struct
     devcontainer_path : string option;
     multi_repo_permissions_opt_out : bool option;
     working_directory : string option;
-    idle_timeout_minutes : int64 option;
+    idle_timeout_minutes : int option;
     display_name : string option;
-    retention_period_minutes : int64 option;
+    retention_period_minutes : int option;
   }
 
   let jsont =
@@ -625,15 +619,13 @@ module Create_with_pr_for_authenticated_user_body = struct
     |> Jsont.Object.mem "working_directory" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.working_directory)
-    |> Jsont.Object.mem "idle_timeout_minutes"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.idle_timeout_minutes)
     |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "retention_period_minutes"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retention_period_minutes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -668,9 +660,9 @@ module Create_for_authenticated_user_body_with_repository_id = struct
     devcontainer_path : string option;
     multi_repo_permissions_opt_out : bool option;
     working_directory : string option;
-    idle_timeout_minutes : int64 option;
+    idle_timeout_minutes : int option;
     display_name : string option;
-    retention_period_minutes : int64 option;
+    retention_period_minutes : int option;
   }
 
   let jsont =
@@ -733,15 +725,13 @@ module Create_for_authenticated_user_body_with_repository_id = struct
     |> Jsont.Object.mem "working_directory" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.working_directory)
-    |> Jsont.Object.mem "idle_timeout_minutes"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.idle_timeout_minutes)
     |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "retention_period_minutes"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retention_period_minutes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -795,7 +785,7 @@ module Create_for_authenticated_user_body_with_pull_request = struct
     machine : string option;
     devcontainer_path : string option;
     working_directory : string option;
-    idle_timeout_minutes : int64 option;
+    idle_timeout_minutes : int option;
   }
 
   let jsont =
@@ -838,8 +828,7 @@ module Create_for_authenticated_user_body_with_pull_request = struct
     |> Jsont.Object.mem "working_directory" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.working_directory)
-    |> Jsont.Object.mem "idle_timeout_minutes"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.idle_timeout_minutes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

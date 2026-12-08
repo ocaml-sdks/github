@@ -57,7 +57,7 @@ end
 module Get_pull_request_creation_cap_for_org_response = struct
   type t = {
     enabled : bool;
-    max_open_pull_requests : int64;
+    max_open_pull_requests : int;
     include_drafts : bool;
   }
 
@@ -68,7 +68,7 @@ module Get_pull_request_creation_cap_for_org_response = struct
     |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "max_open_pull_requests"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.max_open_pull_requests)
     |> Jsont.Object.mem "include_drafts"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
@@ -82,7 +82,7 @@ end
 module Update_pull_request_creation_cap_for_org_body = struct
   type t = {
     enabled : bool;
-    max_open_pull_requests : int64 option;
+    max_open_pull_requests : int option;
     include_drafts : bool option;
   }
 
@@ -92,8 +92,7 @@ module Update_pull_request_creation_cap_for_org_body = struct
         { enabled; max_open_pull_requests; include_drafts })
     |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "max_open_pull_requests"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "max_open_pull_requests" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.max_open_pull_requests)
     |> Jsont.Object.mem "include_drafts" (Jsont.option Jsont.bool)

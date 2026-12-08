@@ -13,5 +13,5 @@ let edges (sel : ('a, Types.sponsor_and_lifetime_value_edge) Selection.t) :
   Field.obj "edges" "SponsorAndLifetimeValueEdge" Field.(list named) sel
 
 (** Identifies the total count of items in the connection. *)
-let total_count : (int64, t) Selection.t =
-  Field.scalar "totalCount" "Int" Field.(non_null named) Scalar.int
+let total_count : (int, t) Selection.t =
+  Field.scalar "totalCount" "Int" Field.(non_null named) Scalar.small_int

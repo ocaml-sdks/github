@@ -11,7 +11,7 @@ module Base_gist_files_value : sig
     type_ : string option;
     language : string option;
     raw_url : string option;
-    size : int64 option;
+    size : int option;
     encoding : string option;
         (** The encoding used for [content]. Currently, ["utf-8"] and ["base64"] are supported. *)
   }
@@ -24,7 +24,7 @@ module Base_gist_files_value : sig
     ?type_:string ->
     ?language:string ->
     ?raw_url:string ->
-    ?size:int64 ->
+    ?size:int ->
     ?encoding:string ->
     unit ->
     t
@@ -49,7 +49,7 @@ module Base_gist : sig
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     description : string option;
-    comments : int64;
+    comments : int;
     comments_enabled : bool option;
     comments_url : string;
     owner : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
@@ -73,7 +73,7 @@ module Base_gist : sig
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?description:string ->
-    comments:int64 ->
+    comments:int ->
     ?comments_enabled:bool ->
     comments_url:string ->
     ?owner:Schemas_4aaed86b.Simple_user.t ->
@@ -92,7 +92,7 @@ module Gist_simple_fork_of_files_value : sig
     type_ : string option;
     language : string option;
     raw_url : string option;
-    size : int64 option;
+    size : int option;
   }
 
   val jsont : t Jsont.t
@@ -103,7 +103,7 @@ module Gist_simple_fork_of_files_value : sig
     ?type_:string ->
     ?language:string ->
     ?raw_url:string ->
-    ?size:int64 ->
+    ?size:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -127,7 +127,7 @@ module Gist_simple_fork_of : sig
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     description : string option;
-    comments : int64;
+    comments : int;
     comments_enabled : bool option;
     user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
     comments_url : string;
@@ -154,7 +154,7 @@ module Gist_simple_fork_of : sig
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?description:string ->
-    comments:int64 ->
+    comments:int ->
     ?comments_enabled:bool ->
     ?user:Schemas_4aaed86b.Simple_user.t ->
     comments_url:string ->
@@ -176,7 +176,7 @@ module Gist_simple_files_value : sig
     type_ : string option;
     language : string option;
     raw_url : string option;
-    size : int64 option;
+    size : int option;
     truncated : bool option;
     content : string option;
     encoding : string option;
@@ -191,7 +191,7 @@ module Gist_simple_files_value : sig
     ?type_:string ->
     ?language:string ->
     ?raw_url:string ->
-    ?size:int64 ->
+    ?size:int ->
     ?truncated:bool ->
     ?content:string ->
     ?encoding:string ->
@@ -220,7 +220,7 @@ module Gist_simple : sig
     created_at : string option;
     updated_at : string option;
     description : string option;
-    comments : int64 option;
+    comments : int option;
     comments_enabled : bool option;
     user : string option;
     comments_url : string option;
@@ -246,7 +246,7 @@ module Gist_simple : sig
     ?created_at:string ->
     ?updated_at:string ->
     ?description:string ->
-    ?comments:int64 ->
+    ?comments:int ->
     ?comments_enabled:bool ->
     ?user:string ->
     ?comments_url:string ->
@@ -300,15 +300,15 @@ end
 @canonical Github_api.Gist_commit_change_status *)
 module Gist_commit_change_status : sig
   type t = {
-    total : int64 option;
-    additions : int64 option;
-    deletions : int64 option;
+    total : int option;
+    additions : int option;
+    deletions : int option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?total:int64 -> ?additions:int64 -> ?deletions:int64 -> unit -> t
+  val make : ?total:int -> ?additions:int -> ?deletions:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

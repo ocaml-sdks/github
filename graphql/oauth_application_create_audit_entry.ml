@@ -228,11 +228,11 @@ include (
 
 include (
   struct
-    let rate_limit : (int64 option, t) Selection.t =
-      Field.scalar "rateLimit" "Int" Field.named Scalar.int
+    let rate_limit : (int option, t) Selection.t =
+      Field.scalar "rateLimit" "Int" Field.named Scalar.small_int
   end :
     sig
-      val rate_limit : (int64 option, t) Selection.t
+      val rate_limit : (int option, t) Selection.t
       [@@ocaml.deprecated
         "The GraphQL audit-log is deprecated. Please use the REST API instead. \
          Removal on 2026-04-01 UTC."]

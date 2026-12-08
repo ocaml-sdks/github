@@ -28,8 +28,8 @@ let name : (string, t) Selection.t =
   Field.scalar "name" "String" Field.(non_null named) Jsont.string
 
 (** The position of the environment if it is pinned, null if it is not pinned *)
-let pinned_position : (int64 option, t) Selection.t =
-  Field.scalar "pinnedPosition" "Int" Field.named Scalar.int
+let pinned_position : (int option, t) Selection.t =
+  Field.scalar "pinnedPosition" "Int" Field.named Scalar.small_int
 
 (** The protection rules defined for this environment
 
@@ -47,7 +47,7 @@ let protection_rules ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel

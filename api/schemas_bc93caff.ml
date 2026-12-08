@@ -206,8 +206,8 @@ end
 module Pull_request_stack = struct
   type t = {
     base : Pull_request_stack_base.t;
-    size : int64 option;
-    position : int64 option;
+    size : int option;
+    position : int option;
     id : int64 option;
     number : int option;
   }
@@ -217,10 +217,10 @@ module Pull_request_stack = struct
       (fun base size position id number -> { base; size; position; id; number })
     |> Jsont.Object.mem "base" Pull_request_stack_base.jsont
          ~enc:(fun (r : t) -> r.base)
-    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "position" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "position" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)

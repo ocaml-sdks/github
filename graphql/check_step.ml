@@ -24,12 +24,12 @@ let name : (string, t) Selection.t =
   Field.scalar "name" "String" Field.(non_null named) Jsont.string
 
 (** The index of the step in the list of steps of the parent check run. *)
-let number : (int64, t) Selection.t =
-  Field.scalar "number" "Int" Field.(non_null named) Scalar.int
+let number : (int, t) Selection.t =
+  Field.scalar "number" "Int" Field.(non_null named) Scalar.small_int
 
 (** Number of seconds to completion. *)
-let seconds_to_completion : (int64 option, t) Selection.t =
-  Field.scalar "secondsToCompletion" "Int" Field.named Scalar.int
+let seconds_to_completion : (int option, t) Selection.t =
+  Field.scalar "secondsToCompletion" "Int" Field.named Scalar.small_int
 
 (** Identifies the date and time when the check step was started. *)
 let started_at : (Ptime.t option, t) Selection.t =

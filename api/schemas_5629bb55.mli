@@ -73,7 +73,7 @@ Example: [{"issues":"read","deployments":"write"}]. *)
         (** The list of events for the GitHub app. Note that the [installation_target], [security_advisory], and [meta] events are not included because they are global events and not specific to an installation.
 
 Example: [label]. *)
-    installations_count : int64 option;
+    installations_count : int option;
         (** The number of installations associated with the GitHub app. Only returned when the integration is requesting details about itself.
 
 Example: [5]. *)
@@ -96,7 +96,7 @@ Example: [5]. *)
     ?updated_at:Ptime.t ->
     permissions:Integration_permissions.t ->
     events:string list ->
-    ?installations_count:int64 ->
+    ?installations_count:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

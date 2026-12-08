@@ -19,8 +19,8 @@ let digest : (string option, t) Selection.t =
   Field.scalar "digest" "String" Field.named Jsont.string
 
 (** The number of times this asset was downloaded *)
-let download_count : (int64, t) Selection.t =
-  Field.scalar "downloadCount" "Int" Field.(non_null named) Scalar.int
+let download_count : (int, t) Selection.t =
+  Field.scalar "downloadCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Identifies the URL where you can download the release asset via the browser. *)
 let download_url : (Types.uri, t) Selection.t =

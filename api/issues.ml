@@ -1662,7 +1662,7 @@ module Update_response = struct
     milestone : Milestone.t option;
     locked : bool;
     active_lock_reason : string option;
-    comments : int64;
+    comments : int;
     pull_request : Update_response_pull_request.t option;
     closed_at : Ptime.t option;
     created_at : Ptime.t option;
@@ -1824,9 +1824,8 @@ module Update_response = struct
     |> Jsont.Object.mem "active_lock_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.active_lock_reason)
-    |> Jsont.Object.mem "comments"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.comments)
+    |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "pull_request"
          (Jsont.option Update_response_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2037,7 +2036,7 @@ end
 
 module Get_issue_artifact_response_with_artifact_versions_item = struct
   type t = {
-    version : int64;
+    version : int;
     name : string;
     body : string;
     body_html : string option;
@@ -2051,9 +2050,8 @@ module Get_issue_artifact_response_with_artifact_versions_item = struct
       ~kind:"Get_issue_artifact_response_with_artifact_versions_item"
       (fun version name body body_html created_at actor ->
         { version; name; body; body_html; created_at; actor })
-    |> Jsont.Object.mem "version"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.mem "version" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
@@ -2078,7 +2076,7 @@ module Get_issue_artifact_response_with_artifact = struct
   type t = {
     artifact : Issue_artifact.t;
     has_next_page : bool;
-    total_count : int64;
+    total_count : int;
     versions : Get_issue_artifact_response_with_artifact_versions_item.t list;
   }
 
@@ -2091,9 +2089,8 @@ module Get_issue_artifact_response_with_artifact = struct
     |> Jsont.Object.mem "has_next_page"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.has_next_page)
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "versions"
          (Openapi_runtime.lenient []
             (Jsont.list

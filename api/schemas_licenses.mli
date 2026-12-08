@@ -53,7 +53,7 @@ module License_content : sig
     name : string;
     path : string;
     sha : string;
-    size : int64;
+    size : int;
     url : string;
     html_url : string option;
     git_url : string option;
@@ -72,7 +72,7 @@ module License_content : sig
     name:string ->
     path:string ->
     sha:string ->
-    size:int64 ->
+    size:int ->
     url:string ->
     ?html_url:string ->
     ?git_url:string ->

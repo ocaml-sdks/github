@@ -164,7 +164,7 @@ module Issue = struct
     milestone : Schemas_5e2b74ea.Milestone.t option;
     locked : bool;
     active_lock_reason : string option;
-    comments : int64;
+    comments : int;
     pull_request : Issue_pull_request.t option;
     closed_at : Ptime.t option;
     created_at : Ptime.t option;
@@ -324,9 +324,8 @@ module Issue = struct
     |> Jsont.Object.mem "active_lock_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.active_lock_reason)
-    |> Jsont.Object.mem "comments"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.comments)
+    |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "pull_request" (Jsont.option Issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)

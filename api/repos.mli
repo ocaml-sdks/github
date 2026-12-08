@@ -1927,7 +1927,7 @@ module Update_branch_protection_body_required_pull_request_reviews : sig
         (** Set to [true] if you want to automatically dismiss approving reviews when someone pushes a new commit. *)
     require_code_owner_reviews : bool option;
         (** Blocks merging pull requests until {{:https://docs.github.com/articles/about-code-owners/} code owners} review them. *)
-    required_approving_review_count : int64 option;
+    required_approving_review_count : int option;
         (** Specify the number of reviewers required to approve pull requests. Use a number between 1 and 6 or 0 to not require reviewers. *)
     require_last_push_approval : bool option;
         (** Whether the most recent push must be approved by someone other than the person who pushed it. Default: [false]. *)
@@ -1947,7 +1947,7 @@ module Update_branch_protection_body_required_pull_request_reviews : sig
       .t ->
     ?dismiss_stale_reviews:bool ->
     ?require_code_owner_reviews:bool ->
-    ?required_approving_review_count:int64 ->
+    ?required_approving_review_count:int ->
     ?require_last_push_approval:bool ->
     ?bypass_pull_request_allowances:
       Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances
@@ -2044,7 +2044,7 @@ module Update_pull_request_review_protection_body : sig
         (** Set to [true] if you want to automatically dismiss approving reviews when someone pushes a new commit. *)
     require_code_owner_reviews : bool option;
         (** Blocks merging pull requests until {{:https://docs.github.com/articles/about-code-owners/} code owners} have reviewed. *)
-    required_approving_review_count : int64 option;
+    required_approving_review_count : int option;
         (** Specifies the number of reviewers required to approve pull requests. Use a number between 1 and 6 or 0 to not require reviewers. *)
     require_last_push_approval : bool option;
         (** Whether the most recent push must be approved by someone other than the person who pushed it. Default: [false] *)
@@ -2064,7 +2064,7 @@ module Update_pull_request_review_protection_body : sig
       .t ->
     ?dismiss_stale_reviews:bool ->
     ?require_code_owner_reviews:bool ->
-    ?required_approving_review_count:int64 ->
+    ?required_approving_review_count:int ->
     ?require_last_push_approval:bool ->
     ?bypass_pull_request_allowances:
       Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances
@@ -2294,8 +2294,8 @@ module Create_commit_comment_body : sig
   type t = {
     body : string;  (** The contents of the comment. *)
     path : string option;  (** Relative path of the file to comment on. *)
-    position : int64 option;  (** Line index in the diff to comment on. *)
-    line : int64 option;
+    position : int option;  (** Line index in the diff to comment on. *)
+    line : int option;
         (** {b Closing down notice}. Use {b position} parameter instead. Line number in the file to comment on. *)
   }
 
@@ -2303,7 +2303,7 @@ module Create_commit_comment_body : sig
   (** JSON codec. *)
 
   val make :
-    body:string -> ?path:string -> ?position:int64 -> ?line:int64 -> unit -> t
+    body:string -> ?path:string -> ?position:int -> ?line:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2341,7 +2341,7 @@ end
 module Content_directory_item : sig
   type t = {
     type_ : Content_directory_item_type.t;
-    size : int64;
+    size : int;
     name : string;
     path : string;
     content : string option;
@@ -2358,7 +2358,7 @@ module Content_directory_item : sig
 
   val make :
     type_:Content_directory_item_type.t ->
-    size:int64 ->
+    size:int ->
     name:string ->
     path:string ->
     ?content:string ->
@@ -2665,7 +2665,7 @@ end
 (** Response of {!val-get_all_environments}. *)
 module Get_all_environments_response : sig
   type t = {
-    total_count : int64 option;
+    total_count : int option;
         (** The number of environments in this repository
 
 Example: [5]. *)
@@ -2675,7 +2675,7 @@ Example: [5]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?total_count:int64 -> ?environments:Environment.t list -> unit -> t
+  val make : ?total_count:int -> ?environments:Environment.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2702,7 +2702,7 @@ end
 (** Request body of {!val-create_or_update_environment}. *)
 module Create_or_update_environment_body : sig
   type t = {
-    wait_timer : int64 option;
+    wait_timer : int option;
         (** The amount of time to delay a job after the job is initially triggered. The time (in minutes) must be an integer between 0 and 43,200 (30 days).
 
 Example: [30]. *)
@@ -2725,7 +2725,7 @@ Example: [false]. *)
   (** JSON codec. *)
 
   val make :
-    ?wait_timer:int64 ->
+    ?wait_timer:int ->
     ?prevent_self_review:bool ->
     ?reviewers:Create_or_update_environment_body_reviewers_item.t list option ->
     ?deployment_branch_policy:Deployment_branch_policy_settings.t option ->
@@ -2737,7 +2737,7 @@ end
 (** Response of {!val-list_deployment_branch_policies}. *)
 module List_deployment_branch_policies_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
         (** The number of deployment branch policies for the environment.
 
 Example: [2]. *)
@@ -2748,7 +2748,7 @@ Example: [2]. *)
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     branch_policies:Deployment_branch_policy.t list ->
     unit ->
     t
@@ -2758,7 +2758,7 @@ end
 (** Response of {!val-get_all_deployment_protection_rules}. *)
 module Get_all_deployment_protection_rules_response : sig
   type t = {
-    total_count : int64 option;
+    total_count : int option;
         (** The number of enabled custom deployment protection rules for this environment
 
 Example: [10]. *)
@@ -2770,7 +2770,7 @@ Example: [10]. *)
   (** JSON codec. *)
 
   val make :
-    ?total_count:int64 ->
+    ?total_count:int ->
     ?custom_deployment_protection_rules:Deployment_protection_rule.t list ->
     unit ->
     t
@@ -2794,7 +2794,7 @@ end
 (** Response of {!val-list_custom_deployment_rule_integrations}. *)
 module List_custom_deployment_rule_integrations_response : sig
   type t = {
-    total_count : int64 option;
+    total_count : int option;
         (** The total number of custom deployment protection rule integrations available for this environment.
 
 Example: [35]. *)
@@ -2806,7 +2806,7 @@ Example: [35]. *)
   (** JSON codec. *)
 
   val make :
-    ?total_count:int64 ->
+    ?total_count:int ->
     ?available_custom_deployment_protection_rule_integrations:
       Custom_deployment_rule_app.t list ->
     unit ->

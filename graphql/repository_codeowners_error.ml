@@ -7,16 +7,16 @@ open Graphql_select
 type t = Types.repository_codeowners_error
 
 (** The column number where the error occurs. *)
-let column : (int64, t) Selection.t =
-  Field.scalar "column" "Int" Field.(non_null named) Scalar.int
+let column : (int, t) Selection.t =
+  Field.scalar "column" "Int" Field.(non_null named) Scalar.small_int
 
 (** A short string describing the type of error. *)
 let kind : (string, t) Selection.t =
   Field.scalar "kind" "String" Field.(non_null named) Jsont.string
 
 (** The line number where the error occurs. *)
-let line : (int64, t) Selection.t =
-  Field.scalar "line" "Int" Field.(non_null named) Scalar.int
+let line : (int, t) Selection.t =
+  Field.scalar "line" "Int" Field.(non_null named) Scalar.small_int
 
 (** A complete description of the error, combining information from other fields. *)
 let message : (string, t) Selection.t =

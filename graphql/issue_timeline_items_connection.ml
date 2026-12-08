@@ -13,16 +13,16 @@ let edges (sel : ('a, Types.issue_timeline_items_edge) Selection.t) :
   Field.obj "edges" "IssueTimelineItemsEdge" Field.(list named) sel
 
 (** Identifies the count of items after applying [before] and [after] filters. *)
-let filtered_count : (int64, t) Selection.t =
-  Field.scalar "filteredCount" "Int" Field.(non_null named) Scalar.int
+let filtered_count : (int, t) Selection.t =
+  Field.scalar "filteredCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Identifies the count of items after applying [before]/[after] filters and [first]/[last]/[skip] slicing. *)
-let page_count : (int64, t) Selection.t =
-  Field.scalar "pageCount" "Int" Field.(non_null named) Scalar.int
+let page_count : (int, t) Selection.t =
+  Field.scalar "pageCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Identifies the total count of items in the connection. *)
-let total_count : (int64, t) Selection.t =
-  Field.scalar "totalCount" "Int" Field.(non_null named) Scalar.int
+let total_count : (int, t) Selection.t =
+  Field.scalar "totalCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Identifies the date and time when the timeline was last updated. *)
 let updated_at : (Ptime.t, t) Selection.t =

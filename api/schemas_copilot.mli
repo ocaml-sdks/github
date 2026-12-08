@@ -89,17 +89,17 @@ end
 @canonical Github_api.Copilot_organization_seat_breakdown *)
 module Copilot_organization_seat_breakdown : sig
   type t = {
-    total : int64 option;
+    total : int option;
         (** The total number of seats being billed for the organization as of the current billing cycle. *)
-    added_this_cycle : int64 option;
+    added_this_cycle : int option;
         (** Seats added during the current billing cycle. *)
-    pending_cancellation : int64 option;
+    pending_cancellation : int option;
         (** The number of seats that are pending cancellation at the end of the current billing cycle. *)
-    pending_invitation : int64 option;
+    pending_invitation : int option;
         (** The number of users who have been invited to receive a Copilot seat through this organization. *)
-    active_this_cycle : int64 option;
+    active_this_cycle : int option;
         (** The number of seats that have used Copilot during the current billing cycle. *)
-    inactive_this_cycle : int64 option;
+    inactive_this_cycle : int option;
         (** The number of seats that have not used Copilot during the current billing cycle. *)
   }
 
@@ -107,12 +107,12 @@ module Copilot_organization_seat_breakdown : sig
   (** JSON codec. *)
 
   val make :
-    ?total:int64 ->
-    ?added_this_cycle:int64 ->
-    ?pending_cancellation:int64 ->
-    ?pending_invitation:int64 ->
-    ?active_this_cycle:int64 ->
-    ?inactive_this_cycle:int64 ->
+    ?total:int ->
+    ?added_this_cycle:int ->
+    ?pending_cancellation:int ->
+    ?pending_invitation:int ->
+    ?active_this_cycle:int ->
+    ?inactive_this_cycle:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

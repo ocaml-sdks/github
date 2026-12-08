@@ -28,7 +28,7 @@ let make ?client_mutation_id ~id ~enabled ?algorithm ?team_member_count
       Input.field "id" Id.jsont id;
       Input.field "enabled" Jsont.bool enabled;
       Input.opt "algorithm" Team_review_assignment_algorithm.jsont algorithm;
-      Input.opt "teamMemberCount" Scalar.int team_member_count;
+      Input.opt "teamMemberCount" Scalar.small_int team_member_count;
       Input.opt "notifyTeam" Jsont.bool notify_team;
       Input.opt "removeTeamRequest" Jsont.bool remove_team_request;
       Input.opt "includeChildTeamMembers" Jsont.bool include_child_team_members;

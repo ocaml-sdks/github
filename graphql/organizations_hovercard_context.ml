@@ -33,11 +33,13 @@ let relevant_organizations ?order_by ?after ?before ?first ?last
           (order_by : Types.organization_order option);
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
 (** The total number of organizations this user is in *)
-let total_organization_count : (int64, t) Selection.t =
-  Field.scalar "totalOrganizationCount" "Int" Field.(non_null named) Scalar.int
+let total_organization_count : (int, t) Selection.t =
+  Field.scalar "totalOrganizationCount" "Int"
+    Field.(non_null named)
+    Scalar.small_int

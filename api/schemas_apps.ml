@@ -456,8 +456,8 @@ module Marketplace_listing_plan = struct
     number : int;
     name : string;
     description : string;
-    monthly_price_in_cents : int64;
-    yearly_price_in_cents : int64;
+    monthly_price_in_cents : int;
+    yearly_price_in_cents : int;
     price_model : Marketplace_listing_plan_price_model.t;
     has_free_trial : bool;
     unit_name : string option;
@@ -510,10 +510,10 @@ module Marketplace_listing_plan = struct
     |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "monthly_price_in_cents"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.monthly_price_in_cents)
     |> Jsont.Object.mem "yearly_price_in_cents"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.yearly_price_in_cents)
     |> Jsont.Object.mem "price_model" Marketplace_listing_plan_price_model.jsont
          ~enc:(fun (r : t) -> r.price_model)
@@ -554,7 +554,7 @@ module Marketplace_purchase_marketplace_pending_change = struct
   type t = {
     is_installed : bool option;
     effective_date : string option;
-    unit_count : int64 option;
+    unit_count : int option;
     id : int64 option;
     plan : Marketplace_listing_plan.t option;
   }
@@ -569,7 +569,7 @@ module Marketplace_purchase_marketplace_pending_change = struct
     |> Jsont.Object.mem "effective_date" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.effective_date)
-    |> Jsont.Object.mem "unit_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "unit_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unit_count)
     |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
@@ -589,7 +589,7 @@ module Marketplace_purchase_marketplace_purchase = struct
     billing_cycle : string option;
     next_billing_date : string option;
     is_installed : bool option;
-    unit_count : int64 option;
+    unit_count : int option;
     on_free_trial : bool option;
     free_trial_ends_on : string option;
     updated_at : string option;
@@ -627,7 +627,7 @@ module Marketplace_purchase_marketplace_purchase = struct
     |> Jsont.Object.mem "is_installed" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_installed)
-    |> Jsont.Object.mem "unit_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "unit_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.unit_count)
     |> Jsont.Object.mem "on_free_trial" (Jsont.option Jsont.bool)
@@ -773,7 +773,7 @@ module User_marketplace_purchase = struct
   type t = {
     billing_cycle : string;
     next_billing_date : Ptime.t option;
-    unit_count : int64 option;
+    unit_count : int option;
     on_free_trial : bool;
     free_trial_ends_on : Ptime.t option;
     updated_at : Ptime.t option;
@@ -810,7 +810,7 @@ module User_marketplace_purchase = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.next_billing_date)
-    |> Jsont.Object.mem "unit_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "unit_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_count)
     |> Jsont.Object.mem "on_free_trial"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false

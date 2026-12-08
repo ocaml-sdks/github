@@ -160,7 +160,7 @@ Example: [2066deda-923f-43f9-88d2-62395a28c0cdd]. *)
         (** The type of pricing for the budget
 
 Example: [SkuPricing]. *)
-    budget_amount : int64;
+    budget_amount : int;
         (** The budget amount limit in whole dollars. For license-based products, this represents the number of licenses. *)
     prevent_further_usage : bool;
         (** The type of limit enforcement for the budget
@@ -197,7 +197,7 @@ Example: [2026-12-31]. *)
   val make :
     id:string ->
     budget_type:string ->
-    budget_amount:int64 ->
+    budget_amount:int ->
     prevent_further_usage:bool ->
     budget_scope:Budget_budget_scope.t ->
     ?budget_entity_name:string ->
@@ -217,7 +217,7 @@ end
 module Get_all_budgets_effective_budget : sig
   type t = {
     id : string;  (** The unique identifier of the effective budget. *)
-    budget_amount : int64;  (** The budget amount for the effective budget. *)
+    budget_amount : int;  (** The budget amount for the effective budget. *)
     consumed_amount : float;
         (** The consumed amount for the specified user within the effective budget. *)
   }
@@ -226,7 +226,7 @@ module Get_all_budgets_effective_budget : sig
   (** JSON codec. *)
 
   val make :
-    id:string -> budget_amount:int64 -> consumed_amount:float -> unit -> t
+    id:string -> budget_amount:int -> consumed_amount:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -240,8 +240,7 @@ module Get_all_budgets : sig
         (** Effective user-level budget details returned when the response is scoped with the [user] query parameter. *)
     has_next_page : bool option;
         (** Indicates if there are more pages of results available *)
-    total_count : int64 option;
-        (** Total number of budgets matching the query *)
+    total_count : int option;  (** Total number of budgets matching the query *)
   }
 
   val jsont : t Jsont.t
@@ -252,7 +251,7 @@ module Get_all_budgets : sig
     ?user:string ->
     ?effective_budget:Get_all_budgets_effective_budget.t ->
     ?has_next_page:bool ->
-    ?total_count:int64 ->
+    ?total_count:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -326,7 +325,7 @@ Example: [octocat]. *)
         (** The consumed amount for the specified user within the budget. Only included for [user]-scoped budgets.
 
 Example: [42.5]. *)
-    budget_amount : int64 option;
+    budget_amount : int option;
         (** The budget amount in whole dollars. For license-based products, this represents the number of licenses.
 
 Example: [100]. *)
@@ -360,7 +359,7 @@ Example: [2026-12-31]. *)
     ?budget_entity_name:string ->
     ?user:string ->
     ?consumed_amount:float ->
-    ?budget_amount:int64 ->
+    ?budget_amount:int ->
     ?prevent_further_usage:bool ->
     ?budget_product_sku:string ->
     ?budget_type:string ->
@@ -424,7 +423,7 @@ Example: [octocat/hello-world]. *)
         (** The user login when the budget is scoped to a single user ([user] scope).
 
 Example: [octocat]. *)
-    budget_amount : int64;
+    budget_amount : int;
         (** The budget amount in whole dollars. For license-based products, this represents the number of licenses. *)
     prevent_further_usage : bool;
         (** Whether to prevent additional spending once the budget is exceeded
@@ -453,7 +452,7 @@ Example: [12.5]. *)
     budget_scope:Create_budget_budget_budget_scope.t ->
     budget_entity_name:string ->
     ?user:string ->
-    budget_amount:int64 ->
+    budget_amount:int ->
     prevent_further_usage:bool ->
     budget_product_sku:string ->
     budget_type:string ->
@@ -508,7 +507,7 @@ Example: [octocat]. *)
         (** The consumed amount for the specified user within the budget. Only included for [user]-scoped budgets.
 
 Example: [42.5]. *)
-    budget_amount : int64 option;
+    budget_amount : int option;
         (** The budget amount in whole dollars. For license-based products, this represents the number of licenses.
 
 Example: [100]. *)
@@ -542,7 +541,7 @@ Example: [2026-12-31]. *)
     ?budget_entity_name:string ->
     ?user:string ->
     ?consumed_amount:float ->
-    ?budget_amount:int64 ->
+    ?budget_amount:int ->
     ?prevent_further_usage:bool ->
     ?budget_product_sku:string ->
     ?budget_type:string ->
@@ -656,7 +655,7 @@ module Billing_usage_report_usage_items_item : sig
     date : string;  (** Date of the usage line item. *)
     product : string;  (** Product name. *)
     sku : string;  (** SKU name. *)
-    quantity : int64;  (** Quantity of the usage line item. *)
+    quantity : int;  (** Quantity of the usage line item. *)
     unit_type : string;  (** Unit type of the usage line item. *)
     price_per_unit : float;  (** Price per unit of the usage line item. *)
     gross_amount : float;  (** Gross amount of the usage line item. *)
@@ -673,7 +672,7 @@ module Billing_usage_report_usage_items_item : sig
     date:string ->
     product:string ->
     sku:string ->
-    quantity:int64 ->
+    quantity:int ->
     unit_type:string ->
     price_per_unit:float ->
     gross_amount:float ->
@@ -818,7 +817,7 @@ module Billing_usage_report_user_usage_items_item : sig
     date : string;  (** Date of the usage line item. *)
     product : string;  (** Product name. *)
     sku : string;  (** SKU name. *)
-    quantity : int64;  (** Quantity of the usage line item. *)
+    quantity : int;  (** Quantity of the usage line item. *)
     unit_type : string;  (** Unit type of the usage line item. *)
     price_per_unit : float;  (** Price per unit of the usage line item. *)
     gross_amount : float;  (** Gross amount of the usage line item. *)
@@ -834,7 +833,7 @@ module Billing_usage_report_user_usage_items_item : sig
     date:string ->
     product:string ->
     sku:string ->
-    quantity:int64 ->
+    quantity:int ->
     unit_type:string ->
     price_per_unit:float ->
     gross_amount:float ->

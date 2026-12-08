@@ -43,7 +43,7 @@ Example: [false]. *)
     assets : Schemas_622496a3.Release_asset.t list;
     body_html : string option;
     body_text : string option;
-    mentions_count : int64 option;
+    mentions_count : int option;
     discussion_url : string option;  (** The URL of the release discussion. *)
     reactions : Schemas_097579a1.Reaction_rollup.t option;
   }
@@ -74,7 +74,7 @@ Example: [false]. *)
     assets:Schemas_622496a3.Release_asset.t list ->
     ?body_html:string ->
     ?body_text:string ->
-    ?mentions_count:int64 ->
+    ?mentions_count:int ->
     ?discussion_url:string ->
     ?reactions:Schemas_097579a1.Reaction_rollup.t ->
     unit ->
@@ -354,20 +354,20 @@ end
 @canonical Github_api.Repository_rule_merge_queue_parameters *)
 module Repository_rule_merge_queue_parameters : sig
   type t = {
-    check_response_timeout_minutes : int64;
+    check_response_timeout_minutes : int;
         (** Maximum time for a required status check to report a conclusion. After this much time has elapsed, checks that have not reported a conclusion will be assumed to have failed *)
     grouping_strategy :
       Repository_rule_merge_queue_parameters_grouping_strategy.t;
         (** When set to ALLGREEN, the merge commit created by merge queue for each PR in the group must pass all required checks to merge. When set to HEADGREEN, only the commit at the head of the merge group, i.e. the commit containing changes from all of the PRs in the group, must pass its required checks to merge. *)
-    max_entries_to_build : int64;
+    max_entries_to_build : int;
         (** Limit the number of queued pull requests requesting checks and workflow runs at the same time. *)
-    max_entries_to_merge : int64;
+    max_entries_to_merge : int;
         (** The maximum number of PRs that will be merged together in a group. *)
     merge_method : Repository_rule_merge_queue_parameters_merge_method.t;
         (** Method to use when merging changes from queued pull requests. *)
-    min_entries_to_merge : int64;
+    min_entries_to_merge : int;
         (** The minimum number of PRs that will be merged together in a group. *)
-    min_entries_to_merge_wait_minutes : int64;
+    min_entries_to_merge_wait_minutes : int;
         (** The time merge queue should wait after the first PR is added to the queue for the minimum group size to be met. After this time has elapsed, the minimum group size will be ignored and a smaller group will be merged. *)
   }
 
@@ -375,13 +375,13 @@ module Repository_rule_merge_queue_parameters : sig
   (** JSON codec. *)
 
   val make :
-    check_response_timeout_minutes:int64 ->
+    check_response_timeout_minutes:int ->
     grouping_strategy:Repository_rule_merge_queue_parameters_grouping_strategy.t ->
-    max_entries_to_build:int64 ->
-    max_entries_to_merge:int64 ->
+    max_entries_to_build:int ->
+    max_entries_to_merge:int ->
     merge_method:Repository_rule_merge_queue_parameters_merge_method.t ->
-    min_entries_to_merge:int64 ->
-    min_entries_to_merge_wait_minutes:int64 ->
+    min_entries_to_merge:int ->
+    min_entries_to_merge_wait_minutes:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -535,7 +535,7 @@ module Repository_rule_params_required_reviewer_configuration : sig
   type t = {
     file_patterns : string list;
         (** Array of file patterns. Pull requests which change matching files must be approved by the specified team. File patterns use fnmatch syntax. *)
-    minimum_approvals : int64;
+    minimum_approvals : int;
         (** Minimum number of approvals required from the specified team. If set to zero, the team will be added to the pull request but approval is optional. *)
     reviewer : Repository_rule_params_reviewer.t;
         (** A required reviewing team *)
@@ -546,7 +546,7 @@ module Repository_rule_params_required_reviewer_configuration : sig
 
   val make :
     file_patterns:string list ->
-    minimum_approvals:int64 ->
+    minimum_approvals:int ->
     reviewer:Repository_rule_params_reviewer.t ->
     unit ->
     t
@@ -573,7 +573,7 @@ module Repository_rule_pull_request_parameters : sig
         (** When Copilot opens a pull request without a human collaborator, require one more approving review if a non-zero approval count is required. *)
     require_last_push_approval : bool;
         (** Whether the most recent reviewable push must be approved by someone other than the person who pushed it. *)
-    required_approving_review_count : int64;
+    required_approving_review_count : int;
         (** The number of approving reviews that are required before a pull request can be merged. *)
     required_review_thread_resolution : bool;
         (** All conversations on code must be resolved before a pull request can be merged. *)
@@ -593,7 +593,7 @@ module Repository_rule_pull_request_parameters : sig
     require_code_owner_review:bool ->
     ?require_extra_approval_for_unattributed_changes:bool ->
     require_last_push_approval:bool ->
-    required_approving_review_count:int64 ->
+    required_approving_review_count:int ->
     required_review_thread_resolution:bool ->
     ?required_reviewers:
       Repository_rule_params_required_reviewer_configuration.t list ->
@@ -1127,14 +1127,14 @@ end
 @canonical Github_api.Repository_rule_max_file_path_length_parameters *)
 module Repository_rule_max_file_path_length_parameters : sig
   type t = {
-    max_file_path_length : int64;
+    max_file_path_length : int;
         (** The maximum amount of characters allowed in file paths. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : max_file_path_length:int64 -> unit -> t
+  val make : max_file_path_length:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2111,7 +2111,7 @@ module Protected_branch_pull_request_review : sig
         (** Allow specific users, teams, or apps to bypass pull request requirements. *)
     dismiss_stale_reviews : bool;  (** Example: [true]. *)
     require_code_owner_reviews : bool;  (** Example: [true]. *)
-    required_approving_review_count : int64 option;  (** Example: [2]. *)
+    required_approving_review_count : int option;  (** Example: [2]. *)
     require_last_push_approval : bool option;
         (** Whether the most recent push must be approved by someone other than the person who pushed it.
 
@@ -2129,7 +2129,7 @@ Example: [true]. *)
       Protected_branch_pull_request_review_bypass_pull_request_allowances.t ->
     dismiss_stale_reviews:bool ->
     require_code_owner_reviews:bool ->
-    ?required_approving_review_count:int64 ->
+    ?required_approving_review_count:int ->
     ?require_last_push_approval:bool ->
     unit ->
     t

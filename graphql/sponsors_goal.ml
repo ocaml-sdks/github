@@ -17,12 +17,12 @@ let kind : (Types.sponsors_goal_kind, t) Selection.t =
     Sponsors_goal_kind.jsont
 
 (** The percentage representing how complete this goal is, between 0-100. *)
-let percent_complete : (int64, t) Selection.t =
-  Field.scalar "percentComplete" "Int" Field.(non_null named) Scalar.int
+let percent_complete : (int, t) Selection.t =
+  Field.scalar "percentComplete" "Int" Field.(non_null named) Scalar.small_int
 
 (** What the goal amount is. Represents an amount in USD for monthly sponsorship amount goals. Represents a count of unique sponsors for total sponsors count goals. *)
-let target_value : (int64, t) Selection.t =
-  Field.scalar "targetValue" "Int" Field.(non_null named) Scalar.int
+let target_value : (int, t) Selection.t =
+  Field.scalar "targetValue" "Int" Field.(non_null named) Scalar.small_int
 
 (** A brief summary of the kind and target value of this goal. *)
 let title : (string, t) Selection.t =

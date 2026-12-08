@@ -20,7 +20,7 @@ let make ?client_mutation_id ~environment_id ?wait_timer ?reviewers
     [
       Input.opt "clientMutationId" Jsont.string client_mutation_id;
       Input.field "environmentId" Id.jsont environment_id;
-      Input.opt "waitTimer" Scalar.int wait_timer;
+      Input.opt "waitTimer" Scalar.small_int wait_timer;
       Input.opt "reviewers" (Jsont.list Id.jsont) reviewers;
       Input.opt "preventSelfReview" Jsont.bool prevent_self_review;
     ]

@@ -45,8 +45,10 @@ let monthly_price_in_cents : (int64, t) Selection.t =
   Field.scalar "monthlyPriceInCents" "Int" Field.(non_null named) Scalar.int
 
 (** How much this tier costs per month in USD. *)
-let monthly_price_in_dollars : (int64, t) Selection.t =
-  Field.scalar "monthlyPriceInDollars" "Int" Field.(non_null named) Scalar.int
+let monthly_price_in_dollars : (int, t) Selection.t =
+  Field.scalar "monthlyPriceInDollars" "Int"
+    Field.(non_null named)
+    Scalar.small_int
 
 (** The name of the tier. *)
 let name : (string, t) Selection.t =

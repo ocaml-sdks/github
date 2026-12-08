@@ -18,7 +18,7 @@ let is_required ?pull_request_id ?pull_request_number () : (bool, t) Selection.t
     ~args:
       [
         Field.opt "pullRequestId" "ID" Id.jsont pull_request_id;
-        Field.opt "pullRequestNumber" "Int" Scalar.int pull_request_number;
+        Field.opt "pullRequestNumber" "Int" Scalar.small_int pull_request_number;
       ]
     Jsont.bool
 

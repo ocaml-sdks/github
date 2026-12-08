@@ -17,7 +17,7 @@ let make ?client_mutation_id ~environment_id ~position () : t =
     [
       Input.opt "clientMutationId" Jsont.string client_mutation_id;
       Input.field "environmentId" Id.jsont environment_id;
-      Input.field "position" Scalar.int position;
+      Input.field "position" Scalar.small_int position;
     ]
 
 (** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)

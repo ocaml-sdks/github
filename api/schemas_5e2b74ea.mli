@@ -47,8 +47,8 @@ Example: [v1.0]. *)
     description : string option;
         (** Example: [Tracking milestone for version 1.0]. *)
     creator : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
-    open_issues : int64;  (** Example: [4]. *)
-    closed_issues : int64;  (** Example: [8]. *)
+    open_issues : int;  (** Example: [4]. *)
+    closed_issues : int;  (** Example: [8]. *)
     created_at : Ptime.t option;  (** Example: [2011-04-10T20:09:31Z]. *)
     updated_at : Ptime.t option;  (** Example: [2014-03-03T18:58:10Z]. *)
     closed_at : Ptime.t option;  (** Example: [2013-02-12T13:22:01Z]. *)
@@ -69,8 +69,8 @@ Example: [v1.0]. *)
     title:string ->
     ?description:string ->
     ?creator:Schemas_4aaed86b.Simple_user.t ->
-    open_issues:int64 ->
-    closed_issues:int64 ->
+    open_issues:int ->
+    closed_issues:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?closed_at:Ptime.t ->

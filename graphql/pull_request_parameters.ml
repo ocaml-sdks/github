@@ -43,10 +43,10 @@ let require_last_push_approval : (bool, t) Selection.t =
     Jsont.bool
 
 (** The number of approving reviews that are required before a pull request can be merged. *)
-let required_approving_review_count : (int64, t) Selection.t =
+let required_approving_review_count : (int, t) Selection.t =
   Field.scalar "requiredApprovingReviewCount" "Int"
     Field.(non_null named)
-    Scalar.int
+    Scalar.small_int
 
 (** All conversations on code must be resolved before a pull request can be merged. *)
 let required_review_thread_resolution : (bool, t) Selection.t =

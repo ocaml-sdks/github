@@ -41,7 +41,7 @@ let make ?client_mutation_id ?pull_request_id ?pull_request_review_id
       Input.opt "commitOID" Git_object_id.jsont commit_oid;
       Input.opt "body" Jsont.string body;
       Input.opt "path" Jsont.string path;
-      Input.opt "position" Scalar.int position;
+      Input.opt "position" Scalar.small_int position;
       Input.opt "inReplyTo" Id.jsont in_reply_to;
     ]
 

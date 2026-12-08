@@ -22,7 +22,7 @@ let related_topics ?first (sel : ('a, Types.topic) Selection.t) :
     ('a list, t) Selection.t =
   Field.obj "relatedTopics" "Topic"
     Field.(non_null (list (non_null named)))
-    ~args:[ Field.opt "first" "Int" Jsont.int first ]
+    ~args:[ Field.opt "first" "Int" Scalar.small_int first ]
     sel
 
 (** A list of repositories.
@@ -64,15 +64,15 @@ let repositories ?privacy ?visibility ?order_by ?affiliations
         Field.opt "hasIssuesEnabled" "Boolean" Jsont.bool has_issues_enabled;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "sponsorableOnly" "Boolean" Jsont.bool sponsorable_only;
       ]
     sel
 
 (** Returns a count of how many stargazers there are on this object *)
-let stargazer_count : (int64, t) Selection.t =
-  Field.scalar "stargazerCount" "Int" Field.(non_null named) Scalar.int
+let stargazer_count : (int, t) Selection.t =
+  Field.scalar "stargazerCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** A list of users who have starred this starrable.
 
@@ -90,8 +90,8 @@ let stargazers ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "StarOrder" Input.jsont
           (order_by : Types.star_order option);
       ]

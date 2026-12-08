@@ -59,7 +59,7 @@ module Issue_field_options_item : sig
     description : string option;  (** The description of the option. *)
     color : Issue_field_options_item_color.t option;
         (** The color of the option. *)
-    priority : int64 option;  (** The priority of the option for ordering. *)
+    priority : int option;  (** The priority of the option for ordering. *)
     created_at : Ptime.t option;  (** The time the option was created. *)
     updated_at : Ptime.t option;  (** The time the option was last updated. *)
   }
@@ -72,7 +72,7 @@ module Issue_field_options_item : sig
     name:string ->
     ?description:string ->
     ?color:Issue_field_options_item_color.t ->
-    ?priority:int64 ->
+    ?priority:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     unit ->
@@ -139,7 +139,7 @@ module Organization_create_issue_field_options_item : sig
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     color : Organization_create_issue_field_options_item_color.t;
         (** Color for the option. *)
-    priority : int64;  (** Priority of the option for ordering. *)
+    priority : int;  (** Priority of the option for ordering. *)
   }
 
   val jsont : t Jsont.t
@@ -149,7 +149,7 @@ module Organization_create_issue_field_options_item : sig
     name:string ->
     ?description:string option ->
     color:Organization_create_issue_field_options_item_color.t ->
-    priority:int64 ->
+    priority:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -169,7 +169,7 @@ module Organization_update_issue_field_options_item : sig
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     color : Organization_create_issue_field_options_item_color.t;
         (** Color for the option. *)
-    priority : int64;  (** Priority of the option for ordering. *)
+    priority : int;  (** Priority of the option for ordering. *)
   }
 
   val jsont : t Jsont.t
@@ -180,7 +180,7 @@ module Organization_update_issue_field_options_item : sig
     name:string ->
     ?description:string option ->
     color:Organization_create_issue_field_options_item_color.t ->
-    priority:int64 ->
+    priority:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

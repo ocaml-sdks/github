@@ -381,7 +381,7 @@ module Projects_v2_iteration_settings : sig
   type t = {
     id : string;  (** The unique identifier of the iteration setting. *)
     start_date : Ptime.date option;  (** The start date of the iteration. *)
-    duration : int64;  (** The duration of the iteration in days. *)
+    duration : int;  (** The duration of the iteration in days. *)
     title : Projects_v2_iteration_settings_title.t;
         (** The iteration title, in raw text and HTML formats. *)
     completed : bool;  (** Whether the iteration has been completed. *)
@@ -393,7 +393,7 @@ module Projects_v2_iteration_settings : sig
   val make :
     id:string ->
     ?start_date:Ptime.date ->
-    duration:int64 ->
+    duration:int ->
     title:Projects_v2_iteration_settings_title.t ->
     completed:bool ->
     unit ->
@@ -406,9 +406,9 @@ end
 @canonical Github_api.Projects_v2_field_configuration *)
 module Projects_v2_field_configuration : sig
   type t = {
-    start_day : int64 option;
+    start_day : int option;
         (** The day of the week when the iteration starts. *)
-    duration : int64 option;  (** The duration of the iteration in days. *)
+    duration : int option;  (** The duration of the iteration in days. *)
     iterations : Projects_v2_iteration_settings.t list option;
   }
 
@@ -416,8 +416,8 @@ module Projects_v2_field_configuration : sig
   (** JSON codec. *)
 
   val make :
-    ?start_day:int64 ->
-    ?duration:int64 ->
+    ?start_day:int ->
+    ?duration:int ->
     ?iterations:Projects_v2_iteration_settings.t list ->
     unit ->
     t
@@ -524,14 +524,13 @@ module Projects_v2_field_iteration_configuration_iterations_item : sig
   type t = {
     title : string;  (** The title of the iteration. *)
     start_date : Ptime.date option;  (** The start date of the iteration. *)
-    duration : int64;  (** The duration of the iteration in days. *)
+    duration : int;  (** The duration of the iteration in days. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    title:string -> ?start_date:Ptime.date -> duration:int64 -> unit -> t
+  val make : title:string -> ?start_date:Ptime.date -> duration:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -542,7 +541,7 @@ module Projects_v2_field_iteration_configuration : sig
   type t = {
     start_date : Ptime.date option;
         (** The start date of the first iteration. *)
-    duration : int64;
+    duration : int;
         (** The default duration for iterations in days. Individual iterations can override this value. *)
     iterations :
       Projects_v2_field_iteration_configuration_iterations_item.t list option;
@@ -554,7 +553,7 @@ module Projects_v2_field_iteration_configuration : sig
 
   val make :
     ?start_date:Ptime.date ->
-    duration:int64 ->
+    duration:int ->
     ?iterations:Projects_v2_field_iteration_configuration_iterations_item.t list ->
     unit ->
     t

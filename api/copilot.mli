@@ -308,12 +308,12 @@ end
 
 (** The total number of seats created for members of the specified team(s). *)
 module Add_copilot_seats_for_teams_response : sig
-  type t = { seats_created : int64 }
+  type t = { seats_created : int }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : seats_created:int64 -> unit -> t
+  val make : seats_created:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -333,12 +333,12 @@ end
 
 (** The total number of seats set to "pending cancellation" for members of the specified team(s). *)
 module Cancel_copilot_seat_assignment_for_teams_response : sig
-  type t = { seats_cancelled : int64 }
+  type t = { seats_cancelled : int }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : seats_cancelled:int64 -> unit -> t
+  val make : seats_cancelled:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -358,12 +358,12 @@ end
 
 (** The total number of seats created for the specified user(s). *)
 module Add_copilot_seats_for_users_response : sig
-  type t = { seats_created : int64 }
+  type t = { seats_created : int }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : seats_created:int64 -> unit -> t
+  val make : seats_created:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -383,12 +383,12 @@ end
 
 (** The total number of seats set to "pending cancellation" for the specified users. *)
 module Cancel_copilot_seat_assignment_for_users_response : sig
-  type t = { seats_cancelled : int64 }
+  type t = { seats_cancelled : int }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : seats_cancelled:int64 -> unit -> t
+  val make : seats_cancelled:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -519,13 +519,13 @@ end
 
 (** Response of {!val-list_copilot_coding_agent_selected_repositories_for_organization}. *)
 module List_copilot_coding_agent_selected_repositories_for_organization_response : sig
-  type t = { total_count : int64; repositories : Minimal_repository.t list }
+  type t = { total_count : int; repositories : Minimal_repository.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    total_count:int64 -> repositories:Minimal_repository.t list -> unit -> t
+    total_count:int -> repositories:Minimal_repository.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

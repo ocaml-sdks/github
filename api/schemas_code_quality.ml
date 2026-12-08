@@ -98,10 +98,10 @@ end
 module Code_quality_finding_location = struct
   type t = {
     path : string;
-    start_line : int64 option;
-    start_column : int64 option;
-    end_line : int64 option;
-    end_column : int64 option;
+    start_line : int option;
+    start_column : int option;
+    end_line : int option;
+    end_column : int option;
   }
 
   let jsont =
@@ -110,16 +110,16 @@ module Code_quality_finding_location = struct
         { path; start_line; start_column; end_line; end_column })
     |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "start_line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "start_line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_line)
-    |> Jsont.Object.mem "start_column" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "start_column" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_column)
-    |> Jsont.Object.mem "end_line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "end_line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_line)
-    |> Jsont.Object.mem "end_column" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "end_column" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_column)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

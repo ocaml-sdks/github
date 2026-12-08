@@ -169,13 +169,13 @@ module Minimal_repository : sig
     svn_url : string option;
     homepage : string option;
     language : string option;
-    forks_count : int64 option;
-    stargazers_count : int64 option;
-    watchers_count : int64 option;
-    size : int64 option;
+    forks_count : int option;
+    stargazers_count : int option;
+    watchers_count : int option;
+    size : int option;
         (** The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created, the size is 0. *)
     default_branch : string option;
-    open_issues_count : int64 option;
+    open_issues_count : int option;
     is_template : bool option;
     topics : string list option;
     has_issues : bool option;
@@ -198,14 +198,14 @@ module Minimal_repository : sig
     temp_clone_token : string option;
         (** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. *)
     delete_branch_on_merge : bool option;
-    subscribers_count : int64 option;
-    network_count : int64 option;
+    subscribers_count : int option;
+    network_count : int option;
     code_of_conduct : Schemas_c4ea92b8.Code_of_conduct.t option;
         (** Code Of Conduct *)
     license : Minimal_repository_license.t option;
-    forks : int64 option;  (** Example: [0]. *)
-    open_issues : int64 option;  (** Example: [0]. *)
-    watchers : int64 option;  (** Example: [0]. *)
+    forks : int option;  (** Example: [0]. *)
+    open_issues : int option;  (** Example: [0]. *)
+    watchers : int option;  (** Example: [0]. *)
     allow_forking : bool option;
     web_commit_signoff_required : bool option;  (** Example: [false]. *)
     security_and_analysis : Schemas_5c1ea8c8.Security_and_analysis.t option;
@@ -270,12 +270,12 @@ module Minimal_repository : sig
     ?svn_url:string ->
     ?homepage:string ->
     ?language:string ->
-    ?forks_count:int64 ->
-    ?stargazers_count:int64 ->
-    ?watchers_count:int64 ->
-    ?size:int64 ->
+    ?forks_count:int ->
+    ?stargazers_count:int ->
+    ?watchers_count:int ->
+    ?size:int ->
     ?default_branch:string ->
-    ?open_issues_count:int64 ->
+    ?open_issues_count:int ->
     ?is_template:bool ->
     ?topics:string list ->
     ?has_issues:bool ->
@@ -296,13 +296,13 @@ module Minimal_repository : sig
     ?role_name:string ->
     ?temp_clone_token:string ->
     ?delete_branch_on_merge:bool ->
-    ?subscribers_count:int64 ->
-    ?network_count:int64 ->
+    ?subscribers_count:int ->
+    ?network_count:int ->
     ?code_of_conduct:Schemas_c4ea92b8.Code_of_conduct.t ->
     ?license:Minimal_repository_license.t ->
-    ?forks:int64 ->
-    ?open_issues:int64 ->
-    ?watchers:int64 ->
+    ?forks:int ->
+    ?open_issues:int ->
+    ?watchers:int ->
     ?allow_forking:bool ->
     ?web_commit_signoff_required:bool ->
     ?security_and_analysis:Schemas_5c1ea8c8.Security_and_analysis.t ->

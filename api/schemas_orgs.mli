@@ -35,17 +35,17 @@ module Organization_full : sig
     is_verified : bool option;  (** Example: [true]. *)
     has_organization_projects : bool;  (** Example: [true]. *)
     has_repository_projects : bool;  (** Example: [true]. *)
-    public_repos : int64;  (** Example: [2]. *)
-    public_gists : int64;  (** Example: [1]. *)
-    followers : int64;  (** Example: [20]. *)
-    following : int64;  (** Example: [0]. *)
+    public_repos : int;  (** Example: [2]. *)
+    public_gists : int;  (** Example: [1]. *)
+    followers : int;  (** Example: [20]. *)
+    following : int;  (** Example: [0]. *)
     html_url : string;  (** Example: [https://github.com/octocat]. *)
     type_ : string;  (** Example: [Organization]. *)
-    total_private_repos : int64 option;  (** Example: [100]. *)
-    owned_private_repos : int64 option;  (** Example: [100]. *)
-    private_gists : int64 option;  (** Example: [81]. *)
-    disk_usage : int64 option;  (** Example: [10000]. *)
-    collaborators : int64 option;
+    total_private_repos : int option;  (** Example: [100]. *)
+    owned_private_repos : int option;  (** Example: [100]. *)
+    private_gists : int option;  (** Example: [81]. *)
+    disk_usage : int option;  (** Example: [10000]. *)
+    collaborators : int option;
         (** The number of collaborators on private repositories.
 
 This field may be null if the number of private repositories is over 50,000.
@@ -182,17 +182,17 @@ Example: [false]. *)
     ?is_verified:bool ->
     has_organization_projects:bool ->
     has_repository_projects:bool ->
-    public_repos:int64 ->
-    public_gists:int64 ->
-    followers:int64 ->
-    following:int64 ->
+    public_repos:int ->
+    public_gists:int ->
+    followers:int ->
+    following:int ->
     html_url:string ->
     type_:string ->
-    ?total_private_repos:int64 ->
-    ?owned_private_repos:int64 ->
-    ?private_gists:int64 ->
-    ?disk_usage:int64 ->
-    ?collaborators:int64 ->
+    ?total_private_repos:int ->
+    ?owned_private_repos:int ->
+    ?private_gists:int ->
+    ?disk_usage:int ->
+    ?collaborators:int ->
     ?billing_email:string ->
     ?plan:Schemas_0c32f198.Organization_full_plan.t ->
     ?default_repository_permission:string ->

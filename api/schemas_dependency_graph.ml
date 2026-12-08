@@ -446,7 +446,7 @@ end
 
 module Snapshot = struct
   type t = {
-    version : int64;
+    version : int;
     job : Snapshot_job.t;
     sha : string;
     ref : string;
@@ -460,9 +460,8 @@ module Snapshot = struct
     Jsont.Object.map ~kind:"Snapshot"
       (fun version job sha ref detector metadata manifests scanned ->
         { version; job; sha; ref; detector; metadata; manifests; scanned })
-    |> Jsont.Object.mem "version"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.mem "version" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.mem "job" Snapshot_job.jsont ~enc:(fun (r : t) -> r.job)
     |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)

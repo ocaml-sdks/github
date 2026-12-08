@@ -50,8 +50,8 @@ let state : (Types.migration_state, t) Selection.t =
     Migration_state.jsont
 
 (** The number of warnings encountered for this migration. To review the warnings, check the {{:https://docs.github.com/migrations/using-github-enterprise-importer/completing-your-migration-with-github-enterprise-importer/accessing-your-migration-logs-for-github-enterprise-importer} Migration Log}. *)
-let warnings_count : (int64, t) Selection.t =
-  Field.scalar "warningsCount" "Int" Field.(non_null named) Scalar.int
+let warnings_count : (int, t) Selection.t =
+  Field.scalar "warningsCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** [on_repository_migration sel] is [sel] on the objects of type [RepositoryMigration], and [None] on the others. *)
 let on_repository_migration (sel : ('a, Types.repository_migration) Selection.t)

@@ -190,12 +190,12 @@ include (
 
 include (
   struct
-    let restored_custom_email_routings_count : (int64 option, t) Selection.t =
+    let restored_custom_email_routings_count : (int option, t) Selection.t =
       Field.scalar "restoredCustomEmailRoutingsCount" "Int" Field.named
-        Scalar.int
+        Scalar.small_int
   end :
     sig
-      val restored_custom_email_routings_count : (int64 option, t) Selection.t
+      val restored_custom_email_routings_count : (int option, t) Selection.t
       [@@ocaml.deprecated
         "The GraphQL audit-log is deprecated. Please use the REST API instead. \
          Removal on 2026-04-01 UTC."]
@@ -204,11 +204,12 @@ include (
 
 include (
   struct
-    let restored_issue_assignments_count : (int64 option, t) Selection.t =
-      Field.scalar "restoredIssueAssignmentsCount" "Int" Field.named Scalar.int
+    let restored_issue_assignments_count : (int option, t) Selection.t =
+      Field.scalar "restoredIssueAssignmentsCount" "Int" Field.named
+        Scalar.small_int
   end :
     sig
-      val restored_issue_assignments_count : (int64 option, t) Selection.t
+      val restored_issue_assignments_count : (int option, t) Selection.t
       [@@ocaml.deprecated
         "The GraphQL audit-log is deprecated. Please use the REST API instead. \
          Removal on 2026-04-01 UTC."]
@@ -237,11 +238,11 @@ include (
 
 include (
   struct
-    let restored_memberships_count : (int64 option, t) Selection.t =
-      Field.scalar "restoredMembershipsCount" "Int" Field.named Scalar.int
+    let restored_memberships_count : (int option, t) Selection.t =
+      Field.scalar "restoredMembershipsCount" "Int" Field.named Scalar.small_int
   end :
     sig
-      val restored_memberships_count : (int64 option, t) Selection.t
+      val restored_memberships_count : (int option, t) Selection.t
       [@@ocaml.deprecated
         "The GraphQL audit-log is deprecated. Please use the REST API instead. \
          Removal on 2026-04-01 UTC."]
@@ -250,11 +251,12 @@ include (
 
 include (
   struct
-    let restored_repositories_count : (int64 option, t) Selection.t =
-      Field.scalar "restoredRepositoriesCount" "Int" Field.named Scalar.int
+    let restored_repositories_count : (int option, t) Selection.t =
+      Field.scalar "restoredRepositoriesCount" "Int" Field.named
+        Scalar.small_int
   end :
     sig
-      val restored_repositories_count : (int64 option, t) Selection.t
+      val restored_repositories_count : (int option, t) Selection.t
       [@@ocaml.deprecated
         "The GraphQL audit-log is deprecated. Please use the REST API instead. \
          Removal on 2026-04-01 UTC."]
@@ -263,11 +265,12 @@ include (
 
 include (
   struct
-    let restored_repository_stars_count : (int64 option, t) Selection.t =
-      Field.scalar "restoredRepositoryStarsCount" "Int" Field.named Scalar.int
+    let restored_repository_stars_count : (int option, t) Selection.t =
+      Field.scalar "restoredRepositoryStarsCount" "Int" Field.named
+        Scalar.small_int
   end :
     sig
-      val restored_repository_stars_count : (int64 option, t) Selection.t
+      val restored_repository_stars_count : (int option, t) Selection.t
       [@@ocaml.deprecated
         "The GraphQL audit-log is deprecated. Please use the REST API instead. \
          Removal on 2026-04-01 UTC."]
@@ -276,11 +279,12 @@ include (
 
 include (
   struct
-    let restored_repository_watches_count : (int64 option, t) Selection.t =
-      Field.scalar "restoredRepositoryWatchesCount" "Int" Field.named Scalar.int
+    let restored_repository_watches_count : (int option, t) Selection.t =
+      Field.scalar "restoredRepositoryWatchesCount" "Int" Field.named
+        Scalar.small_int
   end :
     sig
-      val restored_repository_watches_count : (int64 option, t) Selection.t
+      val restored_repository_watches_count : (int option, t) Selection.t
       [@@ocaml.deprecated
         "The GraphQL audit-log is deprecated. Please use the REST API instead. \
          Removal on 2026-04-01 UTC."]

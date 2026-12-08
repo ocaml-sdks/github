@@ -36,8 +36,8 @@ let sponsorships ?after ?before ?first ?last ?include_private ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "includePrivate" "Boolean" Jsont.bool include_private;
         Field.opt "orderBy" "SponsorshipOrder" Input.jsont
           (order_by : Types.sponsorship_order option);

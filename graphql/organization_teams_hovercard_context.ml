@@ -29,8 +29,8 @@ let relevant_teams ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -43,5 +43,5 @@ let teams_url : (Types.uri, t) Selection.t =
   Field.scalar "teamsUrl" "URI" Field.(non_null named) Uri.jsont
 
 (** The total number of teams the user is on in the organization *)
-let total_team_count : (int64, t) Selection.t =
-  Field.scalar "totalTeamCount" "Int" Field.(non_null named) Scalar.int
+let total_team_count : (int, t) Selection.t =
+  Field.scalar "totalTeamCount" "Int" Field.(non_null named) Scalar.small_int

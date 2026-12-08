@@ -28,5 +28,5 @@ let stack_id : (int64 option, t) Selection.t =
   Field.scalar "stackId" "BigInt" Field.named Scalar.big_int
 
 (** Number of the stack in its repository. *)
-let stack_number : (int64 option, t) Selection.t =
-  Field.scalar "stackNumber" "Int" Field.named Scalar.int
+let stack_number : (int option, t) Selection.t =
+  Field.scalar "stackNumber" "Int" Field.named Scalar.small_int

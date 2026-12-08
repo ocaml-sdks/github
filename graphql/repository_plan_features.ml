@@ -15,14 +15,14 @@ let draft_pull_requests : (bool, t) Selection.t =
   Field.scalar "draftPullRequests" "Boolean" Field.(non_null named) Jsont.bool
 
 (** Maximum number of users that can be assigned to an issue or pull request *)
-let maximum_assignees : (int64, t) Selection.t =
-  Field.scalar "maximumAssignees" "Int" Field.(non_null named) Scalar.int
+let maximum_assignees : (int, t) Selection.t =
+  Field.scalar "maximumAssignees" "Int" Field.(non_null named) Scalar.small_int
 
 (** Maximum number of manually-requested reviews on a pull request *)
-let maximum_manual_review_requests : (int64, t) Selection.t =
+let maximum_manual_review_requests : (int, t) Selection.t =
   Field.scalar "maximumManualReviewRequests" "Int"
     Field.(non_null named)
-    Scalar.int
+    Scalar.small_int
 
 (** Whether teams can be requested to review pull requests *)
 let team_review_requests : (bool, t) Selection.t =

@@ -64,8 +64,8 @@ let repositories ?privacy ?visibility ?order_by ?affiliations
         Field.opt "hasIssuesEnabled" "Boolean" Jsont.bool has_issues_enabled;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "isArchived" "Boolean" Jsont.bool is_archived;
         Field.opt "isFork" "Boolean" Jsont.bool is_fork;
       ]

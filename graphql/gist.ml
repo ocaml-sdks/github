@@ -22,8 +22,8 @@ let comments ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -46,7 +46,7 @@ let files ?limit ?oid (sel : ('a, Types.gist_file) Selection.t) :
     Field.(list named)
     ~args:
       [
-        Field.opt "limit" "Int" Scalar.int limit;
+        Field.opt "limit" "Int" Scalar.small_int limit;
         Field.opt "oid" "GitObjectID" Git_object_id.jsont oid;
       ]
     sel
@@ -67,8 +67,8 @@ let forks ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "GistOrder" Input.jsont
           (order_by : Types.gist_order option);
       ]
@@ -104,8 +104,8 @@ let resource_path : (Types.uri, t) Selection.t =
   Field.scalar "resourcePath" "URI" Field.(non_null named) Uri.jsont
 
 (** Returns a count of how many stargazers there are on this object *)
-let stargazer_count : (int64, t) Selection.t =
-  Field.scalar "stargazerCount" "Int" Field.(non_null named) Scalar.int
+let stargazer_count : (int, t) Selection.t =
+  Field.scalar "stargazerCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** A list of users who have starred this starrable.
 
@@ -123,8 +123,8 @@ let stargazers ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "StarOrder" Input.jsont
           (order_by : Types.star_order option);
       ]

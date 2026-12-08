@@ -35,9 +35,9 @@ module Diff_entry : sig
         (** Example: [bbcd538c8e72b8c175046e27cc8f907076331401]. *)
     filename : string;  (** Example: [file1.txt]. *)
     status : Diff_entry_status.t;  (** Example: [added]. *)
-    additions : int64;  (** Example: [103]. *)
-    deletions : int64;  (** Example: [21]. *)
-    changes : int64;  (** Example: [124]. *)
+    additions : int;  (** Example: [103]. *)
+    deletions : int;  (** Example: [21]. *)
+    changes : int;  (** Example: [124]. *)
     blob_url : string;
         (** Example: [https://github.com/octocat/Hello-World/blob/6dcb09b5b57875f334f61aebed695e2e4193db5e/file1.txt]. *)
     raw_url : string;
@@ -56,9 +56,9 @@ module Diff_entry : sig
     ?sha:string ->
     filename:string ->
     status:Diff_entry_status.t ->
-    additions:int64 ->
-    deletions:int64 ->
-    changes:int64 ->
+    additions:int ->
+    deletions:int ->
+    changes:int ->
     blob_url:string ->
     raw_url:string ->
     contents_url:string ->
@@ -98,7 +98,7 @@ module Commit_commit : sig
     committer : Schemas_945e40c2.Git_user.t option;
         (** Metaproperties for Git author/committer information. *)
     message : string;  (** Example: [Fix all the bugs]. *)
-    comment_count : int64;  (** Example: [0]. *)
+    comment_count : int;  (** Example: [0]. *)
     tree : Commit_commit_tree.t;
     verification : Schemas_53ececbf.Verification.t option;
   }
@@ -111,7 +111,7 @@ module Commit_commit : sig
     ?author:Schemas_945e40c2.Git_user.t ->
     ?committer:Schemas_945e40c2.Git_user.t ->
     message:string ->
-    comment_count:int64 ->
+    comment_count:int ->
     tree:Commit_commit_tree.t ->
     ?verification:Schemas_53ececbf.Verification.t ->
     unit ->
@@ -157,15 +157,15 @@ end
 @canonical Github_api.Commit_stats *)
 module Commit_stats : sig
   type t = {
-    additions : int64 option;
-    deletions : int64 option;
-    total : int64 option;
+    additions : int option;
+    deletions : int option;
+    total : int option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?additions:int64 -> ?deletions:int64 -> ?total:int64 -> unit -> t
+  val make : ?additions:int -> ?deletions:int -> ?total:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

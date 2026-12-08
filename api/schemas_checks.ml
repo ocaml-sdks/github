@@ -76,7 +76,7 @@ module Check_run_output = struct
     title : string option;
     summary : string option;
     text : string option;
-    annotations_count : int64;
+    annotations_count : int;
     annotations_url : string;
   }
 
@@ -91,7 +91,7 @@ module Check_run_output = struct
     |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.text)
     |> Jsont.Object.mem "annotations_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.annotations_count)
     |> Jsont.Object.mem "annotations_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -360,10 +360,10 @@ end
 module Check_annotation = struct
   type t = {
     path : string;
-    start_line : int64;
-    end_line : int64;
-    start_column : int64 option;
-    end_column : int64 option;
+    start_line : int;
+    end_line : int;
+    start_column : int option;
+    end_column : int option;
     annotation_level : string option;
     title : string option;
     message : string option;
@@ -399,15 +399,13 @@ module Check_annotation = struct
         })
     |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "start_line"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.start_line)
-    |> Jsont.Object.mem "end_line"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.end_line)
-    |> Jsont.Object.mem "start_column" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "start_line" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.start_line)
+    |> Jsont.Object.mem "end_line" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.end_line)
+    |> Jsont.Object.mem "start_column" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.start_column)
-    |> Jsont.Object.mem "end_column" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "end_column" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.end_column)
     |> Jsont.Object.mem "annotation_level" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.annotation_level)
@@ -529,7 +527,7 @@ module Check_suite = struct
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     head_commit : Schemas_9c5b6a99.Simple_commit.t;
-    latest_check_runs_count : int64;
+    latest_check_runs_count : int;
     check_runs_url : string;
     rerequestable : bool option;
     runs_rerequestable : bool option;
@@ -616,7 +614,7 @@ module Check_suite = struct
     |> Jsont.Object.mem "head_commit" Schemas_9c5b6a99.Simple_commit.jsont
          ~enc:(fun (r : t) -> r.head_commit)
     |> Jsont.Object.mem "latest_check_runs_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.latest_check_runs_count)
     |> Jsont.Object.mem "check_runs_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""

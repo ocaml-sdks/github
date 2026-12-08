@@ -519,7 +519,7 @@ module Repository_rule_detailed = struct
 end
 
 module Commit_activity = struct
-  type t = { days : int64 list; total : int64; week : int64 }
+  type t = { days : int64 list; total : int; week : int64 }
 
   let jsont =
     Jsont.Object.map ~kind:"Commit_activity" (fun days total week ->
@@ -528,9 +528,8 @@ module Commit_activity = struct
          (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.days)
-    |> Jsont.Object.mem "total"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total)
+    |> Jsont.Object.mem "total" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.mem "week"
          (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.week)
@@ -540,12 +539,7 @@ module Commit_activity = struct
 end
 
 module Contributor_activity_weeks_item = struct
-  type t = {
-    w : int64 option;
-    a : int64 option;
-    d : int64 option;
-    c : int64 option;
-  }
+  type t = { w : int64 option; a : int option; d : int option; c : int option }
 
   let jsont =
     Jsont.Object.map ~kind:"Contributor_activity_weeks_item" (fun w a d c ->
@@ -553,13 +547,13 @@ module Contributor_activity_weeks_item = struct
     |> Jsont.Object.mem "w" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.w)
-    |> Jsont.Object.mem "a" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "a" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.a)
-    |> Jsont.Object.mem "d" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "d" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.d)
-    |> Jsont.Object.mem "c" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "c" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.c)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -570,7 +564,7 @@ end
 module Contributor_activity = struct
   type t = {
     author : Schemas_4aaed86b.Simple_user.t option;
-    total : int64;
+    total : int;
     weeks : Contributor_activity_weeks_item.t list;
   }
 
@@ -580,9 +574,8 @@ module Contributor_activity = struct
     |> Jsont.Object.mem "author"
          (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.author)
-    |> Jsont.Object.mem "total"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total)
+    |> Jsont.Object.mem "total" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.mem "weeks"
          (Openapi_runtime.lenient []
             (Jsont.list Contributor_activity_weeks_item.jsont))
@@ -656,7 +649,7 @@ module Topic = struct
 end
 
 module Traffic = struct
-  type t = { timestamp : Ptime.t option; uniques : int64; count : int64 }
+  type t = { timestamp : Ptime.t option; uniques : int; count : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Traffic" (fun timestamp uniques count ->
@@ -665,29 +658,25 @@ module Traffic = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timestamp)
-    |> Jsont.Object.mem "uniques"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.uniques)
-    |> Jsont.Object.mem "count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.count)
+    |> Jsont.Object.mem "uniques" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.uniques)
+    |> Jsont.Object.mem "count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?timestamp ~uniques ~count () = { timestamp; uniques; count }
 end
 
 module Clone_traffic = struct
-  type t = { count : int64; uniques : int64; clones : Traffic.t list }
+  type t = { count : int; uniques : int; clones : Traffic.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Clone_traffic" (fun count uniques clones ->
         { count; uniques; clones })
-    |> Jsont.Object.mem "count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "uniques"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.uniques)
+    |> Jsont.Object.mem "count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+    |> Jsont.Object.mem "uniques" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.uniques)
     |> Jsont.Object.mem "clones"
          (Openapi_runtime.lenient [] (Jsont.list Traffic.jsont))
          ~dec_absent:[]
@@ -698,7 +687,7 @@ module Clone_traffic = struct
 end
 
 module Content_traffic = struct
-  type t = { path : string; title : string; count : int64; uniques : int64 }
+  type t = { path : string; title : string; count : int; uniques : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Content_traffic" (fun path title count uniques ->
@@ -707,48 +696,42 @@ module Content_traffic = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "uniques"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.uniques)
+    |> Jsont.Object.mem "count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+    |> Jsont.Object.mem "uniques" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.uniques)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~path ~title ~count ~uniques () = { path; title; count; uniques }
 end
 
 module Referrer_traffic = struct
-  type t = { referrer : string; count : int64; uniques : int64 }
+  type t = { referrer : string; count : int; uniques : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Referrer_traffic" (fun referrer count uniques ->
         { referrer; count; uniques })
     |> Jsont.Object.mem "referrer" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.referrer)
-    |> Jsont.Object.mem "count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "uniques"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.uniques)
+    |> Jsont.Object.mem "count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+    |> Jsont.Object.mem "uniques" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.uniques)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~referrer ~count ~uniques () = { referrer; count; uniques }
 end
 
 module View_traffic = struct
-  type t = { count : int64; uniques : int64; views : Traffic.t list }
+  type t = { count : int; uniques : int; views : Traffic.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"View_traffic" (fun count uniques views ->
         { count; uniques; views })
-    |> Jsont.Object.mem "count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.mem "uniques"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.uniques)
+    |> Jsont.Object.mem "count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+    |> Jsont.Object.mem "uniques" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.uniques)
     |> Jsont.Object.mem "views"
          (Openapi_runtime.lenient [] (Jsont.list Traffic.jsont))
          ~dec_absent:[]

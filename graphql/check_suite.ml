@@ -30,8 +30,8 @@ let check_runs ?after ?before ?first ?last ?filter_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "filterBy" "CheckRunFilter" Input.jsont
           (filter_by : Types.check_run_filter option);
       ]
@@ -91,8 +91,8 @@ let matching_pull_requests ?states ?labels ?head_ref_name ?base_ref_name
           (order_by : Types.issue_order option);
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 

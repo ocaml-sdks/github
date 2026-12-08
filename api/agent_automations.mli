@@ -76,15 +76,15 @@ module List_automations_item_triggers_interval : sig
   type t = {
     cadence : List_automations_item_triggers_interval_cadence_item.t list;
         (** One or more schedules on which the Automation runs. *)
-    hour_utc : int64 option;
+    hour_utc : int option;
         (** UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to [0] (midnight UTC).
 
 Example: [0]. *)
-    day_of_week : int64 option;
+    day_of_week : int option;
         (** UTC weekday anchor for weekly schedules, where [0] is Sunday and [6] is Saturday. Omitted weekly values default to Monday ([1]).
 
 Example: [0]. *)
-    minute_utc : int64 option;
+    minute_utc : int option;
         (** UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to [0]. Must be omitted whenever [cadence] includes [hourly]. *)
     write_scope : List_automations_item_triggers_interval_write_scope.t option;
         (** Has no effect: scheduled runs can change any resource in the repository, and an organization or repository policy requiring trigger-scoped writes does not apply to them. *)
@@ -97,9 +97,9 @@ Example: [0]. *)
 
   val make :
     cadence:List_automations_item_triggers_interval_cadence_item.t list ->
-    ?hour_utc:int64 ->
-    ?day_of_week:int64 ->
-    ?minute_utc:int64 ->
+    ?hour_utc:int ->
+    ?day_of_week:int ->
+    ?minute_utc:int ->
     ?write_scope:List_automations_item_triggers_interval_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
@@ -1192,13 +1192,13 @@ module
   List_available_repo_automation_triggers_response_item_fields_item_schema_String : sig
   type t = {
     enum : string list option;  (** The allowed string values. *)
-    min_length : int64 option;  (** The minimum accepted string length. *)
+    min_length : int option;  (** The minimum accepted string length. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enum:string list -> ?min_length:int64 -> unit -> t
+  val make : ?enum:string list -> ?min_length:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1208,13 +1208,13 @@ module
   type t = {
     type_ : string;
     enum : string list option;  (** The allowed string item values. *)
-    min_length : int64 option;  (** The minimum accepted string item length. *)
+    min_length : int option;  (** The minimum accepted string item length. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> ?enum:string list -> ?min_length:int64 -> unit -> t
+  val make : type_:string -> ?enum:string list -> ?min_length:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1225,10 +1225,8 @@ module
     items :
       List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items
       .t;
-    min_items : int64 option;
-        (** The minimum accepted number of array items. *)
-    max_items : int64 option;
-        (** The maximum accepted number of array items. *)
+    min_items : int option;  (** The minimum accepted number of array items. *)
+    max_items : int option;  (** The maximum accepted number of array items. *)
     unique_items : bool option;
         (** Whether duplicate array items are rejected. *)
   }
@@ -1240,8 +1238,8 @@ module
     items:
       List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items
       .t ->
-    ?min_items:int64 ->
-    ?max_items:int64 ->
+    ?min_items:int ->
+    ?max_items:int ->
     ?unique_items:bool ->
     unit ->
     t
@@ -1775,7 +1773,7 @@ module List_repo_automation_tasks_item : sig
         (** The repository this task belongs to *)
     state : List_repo_automation_tasks_item_state.t;
         (** Current state of the task, derived from its most recent session *)
-    session_count : int64 option;  (** Number of sessions in this task *)
+    session_count : int option;  (** Number of sessions in this task *)
     artifacts : List_repo_automation_tasks_item_artifacts_item.t list option;
         (** Resources created by this task (PRs, branches, etc.) *)
     archived_at : Ptime.t option;
@@ -1801,7 +1799,7 @@ module List_repo_automation_tasks_item : sig
     ?owner:List_repo_automation_tasks_item_owner.t ->
     ?repository:List_repo_automation_tasks_item_repository.t ->
     state:List_repo_automation_tasks_item_state.t ->
-    ?session_count:int64 ->
+    ?session_count:int ->
     ?artifacts:List_repo_automation_tasks_item_artifacts_item.t list ->
     ?archived_at:Ptime.t ->
     ?updated_at:Ptime.t ->

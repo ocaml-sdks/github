@@ -101,11 +101,11 @@ end
 module Code_quality_finding_location : sig
   type t = {
     path : string;  (** The file path where the finding was detected. *)
-    start_line : int64 option;  (** The line number where the finding starts. *)
-    start_column : int64 option;
+    start_line : int option;  (** The line number where the finding starts. *)
+    start_column : int option;
         (** The column number where the finding starts. *)
-    end_line : int64 option;  (** The line number where the finding ends. *)
-    end_column : int64 option;  (** The column number where the finding ends. *)
+    end_line : int option;  (** The line number where the finding ends. *)
+    end_column : int option;  (** The column number where the finding ends. *)
   }
 
   val jsont : t Jsont.t
@@ -113,10 +113,10 @@ module Code_quality_finding_location : sig
 
   val make :
     path:string ->
-    ?start_line:int64 ->
-    ?start_column:int64 ->
-    ?end_line:int64 ->
-    ?end_column:int64 ->
+    ?start_line:int ->
+    ?start_column:int ->
+    ?end_line:int ->
+    ?end_column:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

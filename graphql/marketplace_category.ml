@@ -23,16 +23,20 @@ let name : (string, t) Selection.t =
   Field.scalar "name" "String" Field.(non_null named) Jsont.string
 
 (** How many Marketplace listings have this as their primary category. *)
-let primary_listing_count : (int64, t) Selection.t =
-  Field.scalar "primaryListingCount" "Int" Field.(non_null named) Scalar.int
+let primary_listing_count : (int, t) Selection.t =
+  Field.scalar "primaryListingCount" "Int"
+    Field.(non_null named)
+    Scalar.small_int
 
 (** The HTTP path for this Marketplace category. *)
 let resource_path : (Types.uri, t) Selection.t =
   Field.scalar "resourcePath" "URI" Field.(non_null named) Uri.jsont
 
 (** How many Marketplace listings have this as their secondary category. *)
-let secondary_listing_count : (int64, t) Selection.t =
-  Field.scalar "secondaryListingCount" "Int" Field.(non_null named) Scalar.int
+let secondary_listing_count : (int, t) Selection.t =
+  Field.scalar "secondaryListingCount" "Int"
+    Field.(non_null named)
+    Scalar.small_int
 
 (** The short name of the category used in its URL. *)
 let slug : (string, t) Selection.t =

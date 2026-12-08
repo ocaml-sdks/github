@@ -73,8 +73,8 @@ let path : (string option, t) Selection.t =
   Field.scalar "path" "String" Field.named Jsont.string
 
 (** Identifies the line position associated with the comment. *)
-let position : (int64 option, t) Selection.t =
-  Field.scalar "position" "Int" Field.named Scalar.int
+let position : (int option, t) Selection.t =
+  Field.scalar "position" "Int" Field.named Scalar.small_int
 
 (** Identifies when the comment was published at. *)
 let published_at : (Ptime.t option, t) Selection.t =
@@ -102,8 +102,8 @@ let reactions ?after ?before ?first ?last ?content ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "content" "ReactionContent" Reaction_content.jsont content;
         Field.opt "orderBy" "ReactionOrder" Input.jsont
           (order_by : Types.reaction_order option);
@@ -142,8 +142,8 @@ let user_content_edits ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 

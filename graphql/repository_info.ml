@@ -23,8 +23,8 @@ let description_html : (Types.html, t) Selection.t =
   Field.scalar "descriptionHTML" "HTML" Field.(non_null named) Html.jsont
 
 (** Returns how many forks there are of this repository in the whole network. *)
-let fork_count : (int64, t) Selection.t =
-  Field.scalar "forkCount" "Int" Field.(non_null named) Scalar.int
+let fork_count : (int, t) Selection.t =
+  Field.scalar "forkCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Indicates if the repository has the Discussions feature enabled. *)
 let has_discussions_enabled : (bool, t) Selection.t =
@@ -146,7 +146,7 @@ let resource_path : (Types.uri, t) Selection.t =
 let short_description_html ?limit () : (Types.html, t) Selection.t =
   Field.scalar "shortDescriptionHTML" "HTML"
     Field.(non_null named)
-    ~args:[ Field.opt "limit" "Int" Scalar.int limit ]
+    ~args:[ Field.opt "limit" "Int" Scalar.small_int limit ]
     Html.jsont
 
 (** Identifies the date and time when the object was last updated. *)

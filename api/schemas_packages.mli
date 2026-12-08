@@ -60,7 +60,7 @@ Example: [super-linter]. *)
         (** Example: [https://api.github.com/orgs/github/packages/container/super-linter]. *)
     html_url : string;
         (** Example: [https://github.com/orgs/github/packages/container/package/super-linter]. *)
-    version_count : int64;
+    version_count : int;
         (** The number of versions of the package.
 
 Example: [1]. *)
@@ -81,7 +81,7 @@ Example: [1]. *)
     package_type:Package_package_type.t ->
     url:string ->
     html_url:string ->
-    version_count:int64 ->
+    version_count:int ->
     visibility:Package_visibility.t ->
     ?owner:Schemas_4aaed86b.Simple_user.t ->
     ?repository:Schemas_4e0e3409.Minimal_repository.t ->

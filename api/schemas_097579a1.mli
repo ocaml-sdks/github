@@ -8,15 +8,15 @@
 module Reaction_rollup : sig
   type t = {
     url : string;
-    total_count : int64;
-    v1 : int64;
-    v1_2 : int64;
-    laugh : int64;
-    confused : int64;
-    heart : int64;
-    hooray : int64;
-    eyes : int64;
-    rocket : int64;
+    total_count : int;
+    v1 : int;
+    v1_2 : int;
+    laugh : int;
+    confused : int;
+    heart : int;
+    hooray : int;
+    eyes : int;
+    rocket : int;
   }
 
   val jsont : t Jsont.t
@@ -24,15 +24,15 @@ module Reaction_rollup : sig
 
   val make :
     url:string ->
-    total_count:int64 ->
-    v1:int64 ->
-    v1_2:int64 ->
-    laugh:int64 ->
-    confused:int64 ->
-    heart:int64 ->
-    hooray:int64 ->
-    eyes:int64 ->
-    rocket:int64 ->
+    total_count:int ->
+    v1:int ->
+    v1_2:int ->
+    laugh:int ->
+    confused:int ->
+    heart:int ->
+    hooray:int ->
+    eyes:int ->
+    rocket:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

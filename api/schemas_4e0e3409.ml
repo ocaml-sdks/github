@@ -142,12 +142,12 @@ module Minimal_repository = struct
     svn_url : string option;
     homepage : string option;
     language : string option;
-    forks_count : int64 option;
-    stargazers_count : int64 option;
-    watchers_count : int64 option;
-    size : int64 option;
+    forks_count : int option;
+    stargazers_count : int option;
+    watchers_count : int option;
+    size : int option;
     default_branch : string option;
-    open_issues_count : int64 option;
+    open_issues_count : int option;
     is_template : bool option;
     topics : string list option;
     has_issues : bool option;
@@ -168,13 +168,13 @@ module Minimal_repository = struct
     role_name : string option;
     temp_clone_token : string option;
     delete_branch_on_merge : bool option;
-    subscribers_count : int64 option;
-    network_count : int64 option;
+    subscribers_count : int option;
+    network_count : int option;
     code_of_conduct : Schemas_c4ea92b8.Code_of_conduct.t option;
     license : Minimal_repository_license.t option;
-    forks : int64 option;
-    open_issues : int64 option;
-    watchers : int64 option;
+    forks : int option;
+    open_issues : int option;
+    watchers : int option;
     allow_forking : bool option;
     web_commit_signoff_required : bool option;
     security_and_analysis : Schemas_5c1ea8c8.Security_and_analysis.t option;
@@ -492,22 +492,22 @@ module Minimal_repository = struct
     |> Jsont.Object.mem "language" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.language)
-    |> Jsont.Object.mem "forks_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "forks_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.forks_count)
-    |> Jsont.Object.mem "stargazers_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "stargazers_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stargazers_count)
-    |> Jsont.Object.mem "watchers_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "watchers_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.watchers_count)
-    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "default_branch" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default_branch)
-    |> Jsont.Object.mem "open_issues_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "open_issues_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.open_issues_count)
     |> Jsont.Object.mem "is_template" (Jsont.option Jsont.bool)
@@ -573,10 +573,10 @@ module Minimal_repository = struct
     |> Jsont.Object.mem "delete_branch_on_merge" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_branch_on_merge)
-    |> Jsont.Object.mem "subscribers_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "subscribers_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscribers_count)
-    |> Jsont.Object.mem "network_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "network_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.network_count)
     |> Jsont.Object.mem "code_of_conduct"
@@ -587,13 +587,13 @@ module Minimal_repository = struct
          (Jsont.option Minimal_repository_license.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.license)
-    |> Jsont.Object.mem "forks" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "forks" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.forks)
-    |> Jsont.Object.mem "open_issues" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "open_issues" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "watchers" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "watchers" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.watchers)
     |> Jsont.Object.mem "allow_forking" (Jsont.option Jsont.bool)

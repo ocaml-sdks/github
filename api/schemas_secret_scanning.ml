@@ -1429,11 +1429,11 @@ module Secret_scanning_pattern_override = struct
     custom_pattern_version : string option;
     slug : string option;
     display_name : string option;
-    alert_total : int64 option;
-    alert_total_percentage : int64 option;
-    false_positives : int64 option;
-    false_positive_rate : int64 option;
-    bypass_rate : int64 option;
+    alert_total : int option;
+    alert_total_percentage : int option;
+    false_positives : int option;
+    false_positive_rate : int option;
+    bypass_rate : int option;
     default_setting : Secret_scanning_pattern_override_default_setting.t option;
     enterprise_setting :
       Secret_scanning_pattern_override_enterprise_setting.t option;
@@ -1482,21 +1482,19 @@ module Secret_scanning_pattern_override = struct
     |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "alert_total" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "alert_total" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.alert_total)
-    |> Jsont.Object.mem "alert_total_percentage"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "alert_total_percentage" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.alert_total_percentage)
-    |> Jsont.Object.mem "false_positives" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "false_positives" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.false_positives)
-    |> Jsont.Object.mem "false_positive_rate"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "false_positive_rate" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.false_positive_rate)
-    |> Jsont.Object.mem "bypass_rate" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "bypass_rate" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bypass_rate)
     |> Jsont.Object.mem "default_setting"

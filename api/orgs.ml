@@ -791,7 +791,7 @@ end
 
 module Create_artifact_deployment_record_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     deployment_records : Artifact_deployment_record.t list option;
   }
 
@@ -799,9 +799,8 @@ module Create_artifact_deployment_record_response = struct
     Jsont.Object.map ~kind:"Create_artifact_deployment_record_response"
       (fun total_count deployment_records ->
         { total_count; deployment_records })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "deployment_records"
          (Jsont.option (Jsont.list Artifact_deployment_record.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1099,7 +1098,7 @@ end
 
 module Set_cluster_deployment_records_multi_status = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     deployment_records : Artifact_deployment_record.t list option;
     errors :
       Set_cluster_deployment_records_multi_status_errors_item.t list option;
@@ -1109,9 +1108,8 @@ module Set_cluster_deployment_records_multi_status = struct
     Jsont.Object.map ~kind:"Set_cluster_deployment_records_multi_status"
       (fun total_count deployment_records errors ->
         { total_count; deployment_records; errors })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "deployment_records"
          (Jsont.option (Jsont.list Artifact_deployment_record.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1321,7 +1319,7 @@ module Get_cluster_deployment_records_job_response = struct
     job_id : int64;
     status : Get_cluster_deployment_records_job_response_status.t;
     started_at : Ptime.t option;
-    total_count : int64 option;
+    total_count : int option;
     errors : Jsont.json list option;
   }
 
@@ -1339,7 +1337,7 @@ module Get_cluster_deployment_records_job_response = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.started_at)
-    |> Jsont.Object.mem "total_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "errors"
@@ -1542,7 +1540,7 @@ end
 
 module Create_artifact_storage_record_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     storage_records :
       Create_artifact_storage_record_response_storage_records_item.t list option;
   }
@@ -1550,9 +1548,8 @@ module Create_artifact_storage_record_response = struct
   let jsont =
     Jsont.Object.map ~kind:"Create_artifact_storage_record_response"
       (fun total_count storage_records -> { total_count; storage_records })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "storage_records"
          (Jsont.option
             (Jsont.list
@@ -1567,7 +1564,7 @@ end
 
 module List_artifact_deployment_records_response = struct
   type t = {
-    total_count : int64 option;
+    total_count : int option;
     deployment_records : Artifact_deployment_record.t list option;
   }
 
@@ -1575,7 +1572,7 @@ module List_artifact_deployment_records_response = struct
     Jsont.Object.map ~kind:"List_artifact_deployment_records_response"
       (fun total_count deployment_records ->
         { total_count; deployment_records })
-    |> Jsont.Object.mem "total_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "deployment_records"
@@ -1672,7 +1669,7 @@ end
 
 module List_artifact_storage_records_response = struct
   type t = {
-    total_count : int64 option;
+    total_count : int option;
     storage_records :
       List_artifact_storage_records_response_storage_records_item.t list option;
   }
@@ -1680,7 +1677,7 @@ module List_artifact_storage_records_response = struct
   let jsont =
     Jsont.Object.map ~kind:"List_artifact_storage_records_response"
       (fun total_count storage_records -> { total_count; storage_records })
-    |> Jsont.Object.mem "total_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "storage_records"
@@ -2242,8 +2239,8 @@ module Api_insights_subject_stats_item = struct
     subject_type : string option;
     subject_name : string option;
     subject_id : int64 option;
-    total_request_count : int64 option;
-    rate_limited_request_count : int64 option;
+    total_request_count : int option;
+    rate_limited_request_count : int option;
     last_rate_limited_timestamp : string option;
     last_request_timestamp : string option;
   }
@@ -2277,12 +2274,10 @@ module Api_insights_subject_stats_item = struct
     |> Jsont.Object.mem "subject_id" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subject_id)
-    |> Jsont.Object.mem "total_request_count"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_request_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_request_count)
-    |> Jsont.Object.mem "rate_limited_request_count"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "rate_limited_request_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rate_limited_request_count)
     |> Jsont.Object.mem "last_rate_limited_timestamp"
@@ -2373,8 +2368,8 @@ module Api_insights_user_stats_item = struct
     actor_id : int64 option;
     integration_id : int64 option;
     oauth_application_id : int64 option;
-    total_request_count : int64 option;
-    rate_limited_request_count : int64 option;
+    total_request_count : int option;
+    rate_limited_request_count : int option;
     last_rate_limited_timestamp : string option;
     last_request_timestamp : string option;
   }
@@ -2419,12 +2414,10 @@ module Api_insights_user_stats_item = struct
          (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.oauth_application_id)
-    |> Jsont.Object.mem "total_request_count"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_request_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_request_count)
-    |> Jsont.Object.mem "rate_limited_request_count"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "rate_limited_request_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rate_limited_request_count)
     |> Jsont.Object.mem "last_rate_limited_timestamp"
@@ -2633,15 +2626,12 @@ module Set_membership_for_user_body = struct
 end
 
 module List_org_roles_response = struct
-  type t = {
-    total_count : int64 option;
-    roles : Organization_role.t list option;
-  }
+  type t = { total_count : int option; roles : Organization_role.t list option }
 
   let jsont =
     Jsont.Object.map ~kind:"List_org_roles_response" (fun total_count roles ->
         { total_count; roles })
-    |> Jsont.Object.mem "total_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "roles"
@@ -2937,15 +2927,14 @@ module Set_immutable_releases_settings_body = struct
 end
 
 module Get_immutable_releases_settings_repositories_response = struct
-  type t = { total_count : int64; repositories : Minimal_repository.t list }
+  type t = { total_count : int; repositories : Minimal_repository.t list }
 
   let jsont =
     Jsont.Object.map
       ~kind:"Get_immutable_releases_settings_repositories_response"
       (fun total_count repositories -> { total_count; repositories })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "repositories"
          (Openapi_runtime.lenient [] (Jsont.list Minimal_repository.jsont))
          ~dec_absent:[]

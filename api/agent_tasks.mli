@@ -206,7 +206,7 @@ module List_tasks_for_repo_item : sig
         (** The repository this task belongs to *)
     state : List_tasks_for_repo_item_state.t;
         (** Current state of the task, derived from its most recent session *)
-    session_count : int64 option;  (** Number of sessions in this task *)
+    session_count : int option;  (** Number of sessions in this task *)
     artifacts : List_tasks_for_repo_item_artifacts_item.t list option;
         (** Resources created by this task (PRs, branches, etc.) *)
     archived_at : Ptime.t option;
@@ -231,7 +231,7 @@ module List_tasks_for_repo_item : sig
     ?owner:List_tasks_for_repo_item_owner.t ->
     ?repository:List_tasks_for_repo_item_repository.t ->
     state:List_tasks_for_repo_item_state.t ->
-    ?session_count:int64 ->
+    ?session_count:int ->
     ?artifacts:List_tasks_for_repo_item_artifacts_item.t list ->
     ?archived_at:Ptime.t ->
     ?updated_at:Ptime.t ->
@@ -477,7 +477,7 @@ module Get_task_by_repo_and_id_response : sig
         (** The repository this task belongs to *)
     state : List_tasks_for_repo_item_state.t;
         (** Current state of the task, derived from its most recent session *)
-    session_count : int64 option;  (** Number of sessions in this task *)
+    session_count : int option;  (** Number of sessions in this task *)
     artifacts : List_tasks_for_repo_item_artifacts_item.t list option;
         (** Resources created by this task (PRs, branches, etc.) *)
     archived_at : Ptime.t option;
@@ -504,7 +504,7 @@ module Get_task_by_repo_and_id_response : sig
     ?owner:List_tasks_for_repo_item_owner.t ->
     ?repository:List_tasks_for_repo_item_repository.t ->
     state:List_tasks_for_repo_item_state.t ->
-    ?session_count:int64 ->
+    ?session_count:int ->
     ?artifacts:List_tasks_for_repo_item_artifacts_item.t list ->
     ?archived_at:Ptime.t ->
     ?updated_at:Ptime.t ->

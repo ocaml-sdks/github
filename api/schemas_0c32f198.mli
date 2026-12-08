@@ -8,10 +8,10 @@
 module Organization_full_plan : sig
   type t = {
     name : string;
-    space : int64;
-    private_repos : int64;
-    filled_seats : int64 option;
-    seats : int64 option;
+    space : int;
+    private_repos : int;
+    filled_seats : int option;
+    seats : int option;
   }
 
   val jsont : t Jsont.t
@@ -19,10 +19,10 @@ module Organization_full_plan : sig
 
   val make :
     name:string ->
-    space:int64 ->
-    private_repos:int64 ->
-    ?filled_seats:int64 ->
-    ?seats:int64 ->
+    space:int ->
+    private_repos:int ->
+    ?filled_seats:int ->
+    ?seats:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -41,7 +41,7 @@ module Organization_invitation : sig
     failed_at : string option;
     failed_reason : string option;
     inviter : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
-    team_count : int64;
+    team_count : int;
     node_id : string;  (** Example: ["MDIyOk9yZ2FuaXphdGlvbkludml0YXRpb24x"]. *)
     invitation_teams_url : string;
         (** Example: ["https://api.github.com/organizations/16/invitations/1/teams"]. *)
@@ -60,7 +60,7 @@ module Organization_invitation : sig
     ?failed_at:string ->
     ?failed_reason:string ->
     inviter:Schemas_4aaed86b.Simple_user.t ->
-    team_count:int64 ->
+    team_count:int ->
     node_id:string ->
     invitation_teams_url:string ->
     ?invitation_source:string ->

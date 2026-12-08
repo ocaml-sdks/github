@@ -18,7 +18,7 @@ let make ?id ~start_date ~duration ~title () : t =
     [
       Input.opt "id" Jsont.string id;
       Input.field "startDate" Scalar.date start_date;
-      Input.field "duration" Scalar.int duration;
+      Input.field "duration" Scalar.small_int duration;
       Input.field "title" Jsont.string title;
     ]
 

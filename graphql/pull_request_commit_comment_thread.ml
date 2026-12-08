@@ -22,8 +22,8 @@ let comments ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -40,8 +40,8 @@ let path : (string option, t) Selection.t =
   Field.scalar "path" "String" Field.named Jsont.string
 
 (** The position in the diff for the commit that the comment was made on. *)
-let position : (int64 option, t) Selection.t =
-  Field.scalar "position" "Int" Field.named Scalar.int
+let position : (int option, t) Selection.t =
+  Field.scalar "position" "Int" Field.named Scalar.small_int
 
 (** The pull request this commit comment thread belongs to *)
 let pull_request (sel : ('a, Types.pull_request) Selection.t) :

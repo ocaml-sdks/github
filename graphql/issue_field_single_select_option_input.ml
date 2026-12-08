@@ -19,7 +19,7 @@ let make ~name ~color ?description ~priority () : t =
       Input.field "name" Jsont.string name;
       Input.field "color" Issue_field_single_select_option_color.jsont color;
       Input.opt "description" Jsont.string description;
-      Input.field "priority" Scalar.int priority;
+      Input.field "priority" Scalar.small_int priority;
     ]
 
 (** [clear_description t] is [t] with [description] set to [null]. *)

@@ -17,7 +17,7 @@ let id : (t Id.t, t) Selection.t =
 let project_v2 ~number (sel : ('a, Types.project_v2) Selection.t) :
     ('a option, t) Selection.t =
   Field.obj "projectV2" "ProjectV2" Field.named
-    ~args:[ Field.arg "number" "Int!" Scalar.int number ]
+    ~args:[ Field.arg "number" "Int!" Scalar.small_int number ]
     sel
 
 (** A list of projects under the owner.
@@ -44,8 +44,8 @@ let projects_v2 ?query ?order_by ?min_permission_level ?after ?before ?first
           Project_v2_permission_level.jsont min_permission_level;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 

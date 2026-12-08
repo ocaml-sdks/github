@@ -26,8 +26,8 @@ let entries ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -36,8 +36,8 @@ let id : (t Id.t, t) Selection.t =
   Field.scalar "id" "ID" Field.(non_null named) Id.jsont
 
 (** A number uniquely identifying the stack within its repository *)
-let number : (int64, t) Selection.t =
-  Field.scalar "number" "Int" Field.(non_null named) Scalar.int
+let number : (int, t) Selection.t =
+  Field.scalar "number" "Int" Field.(non_null named) Scalar.small_int
 
 (** The total number of pull requests in the stack *)
 let size : (int64, t) Selection.t =

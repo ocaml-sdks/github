@@ -82,8 +82,8 @@ module Copilot_space_resources_attributes_item_metadata : sig
         (** Chat attachment ID for uploaded files or media. *)
     media_type : string option;  (** Media type for media content resources. *)
     url : string option;  (** URL for media content resources. *)
-    height : int64 option;  (** Height for media content resources. *)
-    width : int64 option;  (** Width for media content resources. *)
+    height : int option;  (** Height for media content resources. *)
+    width : int option;  (** Width for media content resources. *)
   }
 
   val jsont : t Jsont.t
@@ -98,8 +98,8 @@ module Copilot_space_resources_attributes_item_metadata : sig
     ?copilot_chat_attachment_id:int64 ->
     ?media_type:string ->
     ?url:string ->
-    ?height:int64 ->
-    ?width:int64 ->
+    ?height:int ->
+    ?width:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

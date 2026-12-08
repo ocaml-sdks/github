@@ -61,8 +61,8 @@ let mentions ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -96,8 +96,8 @@ let reactions ?after ?before ?first ?last ?content ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "content" "ReactionContent" Reaction_content.jsont content;
         Field.opt "orderBy" "ReactionOrder" Input.jsont
           (order_by : Types.reaction_order option);
@@ -121,8 +121,8 @@ let release_assets ?after ?before ?first ?last ?name
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "name" "String" Jsont.string name;
       ]
     sel
@@ -142,7 +142,7 @@ let resource_path : (Types.uri, t) Selection.t =
  {- [limit]: How many characters to return.}} *)
 let short_description_html ?limit () : (Types.html option, t) Selection.t =
   Field.scalar "shortDescriptionHTML" "HTML" Field.named
-    ~args:[ Field.opt "limit" "Int" Scalar.int limit ]
+    ~args:[ Field.opt "limit" "Int" Scalar.small_int limit ]
     Html.jsont
 
 (** The Git tag the release points to *)

@@ -17,6 +17,6 @@ let make ~start_date ~duration ~(iterations : Types.project_v2_iteration list)
   Input.make
     [
       Input.field "startDate" Scalar.date start_date;
-      Input.field "duration" Scalar.int duration;
+      Input.field "duration" Scalar.small_int duration;
       Input.field "iterations" (Jsont.list Input.jsont) iterations;
     ]

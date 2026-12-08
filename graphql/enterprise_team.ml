@@ -25,8 +25,8 @@ let assigned_organizations ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "EnterpriseTeamOrganizationOrder" Input.jsont
           (order_by : Types.enterprise_team_organization_order option);
       ]
@@ -67,8 +67,8 @@ let enterprise_team_members ?after ?before ?first ?last ?query ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "query" "String" Jsont.string query;
         Field.opt "orderBy" "EnterpriseTeamMemberOrder" Input.jsont
           (order_by : Types.enterprise_team_member_order option);

@@ -63,8 +63,8 @@ let fields ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "ProjectV2FieldOrder" Input.jsont
           (order_by : Types.project_v2_field_order option);
       ]
@@ -97,8 +97,8 @@ let items ?after ?before ?first ?last ?order_by ?archived_states ?query
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "ProjectV2ItemOrder" Input.jsont
           (order_by : Types.project_v2_item_order option);
         Field.opt "archivedStates" "[ProjectV2ItemArchivedState!]"
@@ -109,8 +109,8 @@ let items ?after ?before ?first ?last ?order_by ?archived_states ?query
     sel
 
 (** The project's number. *)
-let number : (int64, t) Selection.t =
-  Field.scalar "number" "Int" Field.(non_null named) Scalar.int
+let number : (int, t) Selection.t =
+  Field.scalar "number" "Int" Field.(non_null named) Scalar.small_int
 
 (** The project's owner. Currently limited to organizations and users. *)
 let owner (sel : ('a, Types.project_v2_owner) Selection.t) : ('a, t) Selection.t
@@ -142,8 +142,8 @@ let repositories ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "RepositoryOrder" Input.jsont
           (order_by : Types.repository_order option);
       ]
@@ -174,8 +174,8 @@ let status_updates ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "ProjectV2StatusOrder" Input.jsont
           (order_by : Types.project_v2_status_order option);
       ]
@@ -197,8 +197,8 @@ let teams ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "TeamOrder" Input.jsont
           (order_by : Types.team_order option);
       ]
@@ -227,7 +227,7 @@ let url : (Types.uri, t) Selection.t =
 let view ~number (sel : ('a, Types.project_v2_view) Selection.t) :
     ('a option, t) Selection.t =
   Field.obj "view" "ProjectV2View" Field.named
-    ~args:[ Field.arg "number" "Int!" Scalar.int number ]
+    ~args:[ Field.arg "number" "Int!" Scalar.small_int number ]
     sel
 
 (** Indicates if the object can be closed by the viewer. *)
@@ -259,8 +259,8 @@ let views ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "ProjectV2ViewOrder" Input.jsont
           (order_by : Types.project_v2_view_order option);
       ]
@@ -273,7 +273,7 @@ let views ?after ?before ?first ?last ?order_by
 let workflow ~number (sel : ('a, Types.project_v2_workflow) Selection.t) :
     ('a option, t) Selection.t =
   Field.obj "workflow" "ProjectV2Workflow" Field.named
-    ~args:[ Field.arg "number" "Int!" Scalar.int number ]
+    ~args:[ Field.arg "number" "Int!" Scalar.small_int number ]
     sel
 
 (** List of the workflows in the project
@@ -293,8 +293,8 @@ let workflows ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "ProjectV2WorkflowOrder" Input.jsont
           (order_by : Types.project_v2_workflow_order option);
       ]

@@ -33,5 +33,5 @@ let name : (string, t) Selection.t =
   Field.scalar "name" "String" Field.(non_null named) Jsont.string
 
 (** The option's priority order. *)
-let priority : (int64 option, t) Selection.t =
-  Field.scalar "priority" "Int" Field.named Scalar.int
+let priority : (int option, t) Selection.t =
+  Field.scalar "priority" "Int" Field.named Scalar.small_int

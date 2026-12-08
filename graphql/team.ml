@@ -21,8 +21,8 @@ let ancestors ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -58,8 +58,8 @@ let child_teams ?order_by ?user_logins ?immediate_only ?after ?before ?first
         Field.opt "immediateOnly" "Boolean" Jsont.bool immediate_only;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -106,8 +106,8 @@ let invitations ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -128,8 +128,8 @@ let member_statuses ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "UserStatusOrder" Input.jsont
           (order_by : Types.user_status_order option);
       ]
@@ -155,8 +155,8 @@ let members ?after ?before ?first ?last ?query ?membership ?role ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "query" "String" Jsont.string query;
         Field.opt "membership" "TeamMembershipType" Team_membership_type.jsont
           membership;
@@ -213,7 +213,7 @@ let privacy : (Types.team_privacy, t) Selection.t =
 let project_v2 ~number (sel : ('a, Types.project_v2) Selection.t) :
     ('a option, t) Selection.t =
   Field.obj "projectV2" "ProjectV2" Field.named
-    ~args:[ Field.arg "number" "Int!" Scalar.int number ]
+    ~args:[ Field.arg "number" "Int!" Scalar.small_int number ]
     sel
 
 (** List of projects this team has collaborator access to.
@@ -236,8 +236,8 @@ let projects_v2 ?after ?before ?first ?last ?order_by ?filter_by ?query
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "ProjectV2Order" Input.jsont
           (order_by : Types.project_v2_order option);
         Field.opt "filterBy" "ProjectV2Filters" Input.jsont
@@ -266,8 +266,8 @@ let repositories ?after ?before ?first ?last ?query ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "query" "String" Jsont.string query;
         Field.opt "orderBy" "TeamRepositoryOrder" Input.jsont
           (order_by : Types.team_repository_order option);
@@ -300,8 +300,9 @@ let review_request_delegation_enabled : (bool, t) Selection.t =
     Jsont.bool
 
 (** How many team members are required for review assignment for this team *)
-let review_request_delegation_member_count : (int64 option, t) Selection.t =
-  Field.scalar "reviewRequestDelegationMemberCount" "Int" Field.named Scalar.int
+let review_request_delegation_member_count : (int option, t) Selection.t =
+  Field.scalar "reviewRequestDelegationMemberCount" "Int" Field.named
+    Scalar.small_int
 
 (** When assigning team members via delegation, whether the entire team should be notified as well. *)
 let review_request_delegation_notify_team : (bool, t) Selection.t =

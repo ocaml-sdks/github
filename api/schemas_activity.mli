@@ -241,15 +241,15 @@ end
 @canonical Github_api.Discussion_reactions *)
 module Discussion_reactions : sig
   type t = {
-    v1 : int64;
-    v1_2 : int64;
-    confused : int64;
-    eyes : int64;
-    heart : int64;
-    hooray : int64;
-    laugh : int64;
-    rocket : int64;
-    total_count : int64;
+    v1 : int;
+    v1_2 : int;
+    confused : int;
+    eyes : int;
+    heart : int;
+    hooray : int;
+    laugh : int;
+    rocket : int;
+    total_count : int;
     url : string;
   }
 
@@ -257,15 +257,15 @@ module Discussion_reactions : sig
   (** JSON codec. *)
 
   val make :
-    v1:int64 ->
-    v1_2:int64 ->
-    confused:int64 ->
-    eyes:int64 ->
-    heart:int64 ->
-    hooray:int64 ->
-    laugh:int64 ->
-    rocket:int64 ->
-    total_count:int64 ->
+    v1:int ->
+    v1_2:int ->
+    confused:int ->
+    eyes:int ->
+    heart:int ->
+    hooray:int ->
+    laugh:int ->
+    rocket:int ->
+    total_count:int ->
     url:string ->
     unit ->
     t
@@ -388,7 +388,7 @@ module Discussion : sig
         (** How the author is associated with the repository. *)
     body : string;
     category : Discussion_category.t;
-    comments : int64;
+    comments : int;
     created_at : Ptime.t option;
     html_url : string;
     id : int64;
@@ -421,7 +421,7 @@ Example: [resolved]. *)
     ?author_association:Discussion_author_association.t ->
     body:string ->
     category:Discussion_category.t ->
-    comments:int64 ->
+    comments:int ->
     ?created_at:Ptime.t ->
     html_url:string ->
     id:int64 ->
@@ -571,9 +571,9 @@ module Fork_event_forkee : sig
     clone_url : string option;
     svn_url : string option;
     homepage : string option;
-    size : int64 option;
-    stargazers_count : int64 option;
-    watchers_count : int64 option;
+    size : int option;
+    stargazers_count : int option;
+    watchers_count : int option;
     language : string option;
     has_issues : bool option;
     has_projects : bool option;
@@ -585,20 +585,20 @@ module Fork_event_forkee : sig
     pull_request_creation_policy :
       Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy.t option;
         (** The policy controlling who can create pull requests: all or collaborators_only. *)
-    forks_count : int64 option;
+    forks_count : int option;
     mirror_url : string option;
     archived : bool option;
     disabled : bool option;
-    open_issues_count : int64 option;
+    open_issues_count : int option;
     license : Schemas_62e6ad9a.License_simple.t option;  (** License Simple *)
     allow_forking : bool option;
     is_template : bool option;
     web_commit_signoff_required : bool option;
     topics : string list option;
     visibility : string option;
-    forks : int64 option;
-    open_issues : int64 option;
-    watchers : int64 option;
+    forks : int option;
+    open_issues : int option;
+    watchers : int option;
     default_branch : string option;
     public : bool option;
   }
@@ -661,9 +661,9 @@ module Fork_event_forkee : sig
     ?clone_url:string ->
     ?svn_url:string ->
     ?homepage:string ->
-    ?size:int64 ->
-    ?stargazers_count:int64 ->
-    ?watchers_count:int64 ->
+    ?size:int ->
+    ?stargazers_count:int ->
+    ?watchers_count:int ->
     ?language:string ->
     ?has_issues:bool ->
     ?has_projects:bool ->
@@ -674,20 +674,20 @@ module Fork_event_forkee : sig
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
       Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy.t ->
-    ?forks_count:int64 ->
+    ?forks_count:int ->
     ?mirror_url:string ->
     ?archived:bool ->
     ?disabled:bool ->
-    ?open_issues_count:int64 ->
+    ?open_issues_count:int ->
     ?license:Schemas_62e6ad9a.License_simple.t ->
     ?allow_forking:bool ->
     ?is_template:bool ->
     ?web_commit_signoff_required:bool ->
     ?topics:string list ->
     ?visibility:string ->
-    ?forks:int64 ->
-    ?open_issues:int64 ->
-    ?watchers:int64 ->
+    ?forks:int ->
+    ?open_issues:int ->
+    ?watchers:int ->
     ?default_branch:string ->
     ?public:bool ->
     unit ->
@@ -922,15 +922,15 @@ end
 @canonical Github_api.Pull_request_review_comment_event_comment_reactions *)
 module Pull_request_review_comment_event_comment_reactions : sig
   type t = {
-    v1 : int64 option;
-    v1_2 : int64 option;
-    confused : int64 option;
-    eyes : int64 option;
-    heart : int64 option;
-    hooray : int64 option;
-    laugh : int64 option;
-    rocket : int64 option;
-    total_count : int64 option;
+    v1 : int option;
+    v1_2 : int option;
+    confused : int option;
+    eyes : int option;
+    heart : int option;
+    hooray : int option;
+    laugh : int option;
+    rocket : int option;
+    total_count : int option;
     url : string option;
   }
 
@@ -938,15 +938,15 @@ module Pull_request_review_comment_event_comment_reactions : sig
   (** JSON codec. *)
 
   val make :
-    ?v1:int64 ->
-    ?v1_2:int64 ->
-    ?confused:int64 ->
-    ?eyes:int64 ->
-    ?heart:int64 ->
-    ?hooray:int64 ->
-    ?laugh:int64 ->
-    ?rocket:int64 ->
-    ?total_count:int64 ->
+    ?v1:int ->
+    ?v1_2:int ->
+    ?confused:int ->
+    ?eyes:int ->
+    ?heart:int ->
+    ?hooray:int ->
+    ?laugh:int ->
+    ?rocket:int ->
+    ?total_count:int ->
     ?url:string ->
     unit ->
     t
@@ -964,8 +964,8 @@ module Pull_request_review_comment_event_comment : sig
     pull_request_review_id : int64 option;
     diff_hunk : string;
     path : string;
-    position : int64 option;
-    original_position : int64;
+    position : int option;
+    original_position : int;
     subject_type : string option;
     commit_id : string;
     user : Pull_request_review_comment_event_comment_user.t option;
@@ -990,8 +990,8 @@ module Pull_request_review_comment_event_comment : sig
     ?pull_request_review_id:int64 ->
     diff_hunk:string ->
     path:string ->
-    ?position:int64 ->
-    original_position:int64 ->
+    ?position:int ->
+    original_position:int ->
     ?subject_type:string ->
     commit_id:string ->
     ?user:Pull_request_review_comment_event_comment_user.t ->
@@ -1102,8 +1102,8 @@ module Commit_comment_event_comment : sig
     node_id : string option;
     body : string option;
     path : string option;
-    position : int64 option;
-    line : int64 option;
+    position : int option;
+    line : int option;
     commit_id : string option;
     user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
     created_at : Ptime.t option;
@@ -1121,8 +1121,8 @@ module Commit_comment_event_comment : sig
     ?node_id:string ->
     ?body:string ->
     ?path:string ->
-    ?position:int64 ->
-    ?line:int64 ->
+    ?position:int ->
+    ?line:int ->
     ?commit_id:string ->
     ?user:Schemas_4aaed86b.Simple_user.t ->
     ?created_at:Ptime.t ->
@@ -1188,7 +1188,7 @@ Example: [false]. *)
     assets : Schemas_622496a3.Release_asset.t list;
     body_html : string option;
     body_text : string option;
-    mentions_count : int64 option;
+    mentions_count : int option;
     discussion_url : string option;  (** The URL of the release discussion. *)
     reactions : Schemas_097579a1.Reaction_rollup.t option;
     is_short_description_html_truncated : bool option;
@@ -1221,7 +1221,7 @@ Example: [false]. *)
     assets:Schemas_622496a3.Release_asset.t list ->
     ?body_html:string ->
     ?body_text:string ->
-    ?mentions_count:int64 ->
+    ?mentions_count:int ->
     ?discussion_url:string ->
     ?reactions:Schemas_097579a1.Reaction_rollup.t ->
     ?is_short_description_html_truncated:bool ->
@@ -1542,7 +1542,7 @@ module Stargazer_history : sig
         (** The number of stars created on each day of the week, starting on Sunday.
 
 Example: [0]. *)
-    total : int64;
+    total : int;
         (** The number of stars created during the week.
 
 Example: [19]. *)
@@ -1555,7 +1555,7 @@ Example: [1754784000]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : days:int64 list -> total:int64 -> week:int64 -> unit -> t
+  val make : days:int64 list -> total:int -> week:int64 -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

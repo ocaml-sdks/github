@@ -51,7 +51,7 @@ let () =
   Lwt_main.run
     (let open Lwt.Syntax in
      let+ r = Github_lwt.Client.run client (Github_api.Repos.get ~owner:"ocaml" ~repo:"dune" ()) in
-     Printf.printf "%s: %Ld stars\n" (Option.value r.description ~default:"") r.stargazers_count)
+     Printf.printf "%s: %d stars\n" (Option.value r.description ~default:"") r.stargazers_count)
 ```
 
 `Github_api.Repos.get` describes the request, and
@@ -107,7 +107,7 @@ let print_issues () =
      match r with
      | Ok (Some issues) ->
          List.iter
-           (fun (n, title, author) -> Printf.printf "#%Ld %s (%s)\n" n title (Option.value author ~default:"ghost"))
+           (fun (n, title, author) -> Printf.printf "#%d %s (%s)\n" n title (Option.value author ~default:"ghost"))
            issues
      | Ok None -> print_endline "No such repository"
      | Error e -> Format.eprintf "%a@." Graphql_select_openapi.pp_failure e)

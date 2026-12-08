@@ -400,10 +400,10 @@ end
 module Code_scanning_alert_location = struct
   type t = {
     path : string option;
-    start_line : int64 option;
-    end_line : int64 option;
-    start_column : int64 option;
-    end_column : int64 option;
+    start_line : int option;
+    end_line : int option;
+    start_column : int option;
+    end_column : int option;
   }
 
   let jsont =
@@ -413,16 +413,16 @@ module Code_scanning_alert_location = struct
     |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "start_line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "start_line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_line)
-    |> Jsont.Object.mem "end_line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "end_line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_line)
-    |> Jsont.Object.mem "start_column" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "start_column" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_column)
-    |> Jsont.Object.mem "end_column" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "end_column" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_column)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1539,8 +1539,8 @@ module Code_scanning_analysis = struct
     category : string option;
     error : string;
     created_at : Ptime.t option;
-    results_count : int64;
-    rules_count : int64;
+    results_count : int;
+    rules_count : int;
     id : int64;
     url : string;
     sarif_id : string;
@@ -1602,12 +1602,10 @@ module Code_scanning_analysis = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "results_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.results_count)
-    |> Jsont.Object.mem "rules_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.rules_count)
+    |> Jsont.Object.mem "results_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.results_count)
+    |> Jsont.Object.mem "rules_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.rules_count)
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
@@ -1673,7 +1671,7 @@ module Code_scanning_codeql_database = struct
     language : string;
     uploader : Schemas_4aaed86b.Simple_user.t;
     content_type : string;
-    size : int64;
+    size : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     url : string;
@@ -1716,9 +1714,8 @@ module Code_scanning_codeql_database = struct
          ~enc:(fun (r : t) -> r.uploader)
     |> Jsont.Object.mem "content_type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1847,7 +1844,7 @@ module Code_scanning_variant_analysis_repository = struct
     name : string;
     full_name : string;
     private_ : bool;
-    stargazers_count : int64;
+    stargazers_count : int;
     updated_at : Ptime.t option;
   }
 
@@ -1863,9 +1860,8 @@ module Code_scanning_variant_analysis_repository = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.full_name)
     |> Jsont.Object.mem "private" (Openapi_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.private_)
-    |> Jsont.Object.mem "stargazers_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.stargazers_count)
+    |> Jsont.Object.mem "stargazers_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.stargazers_count)
     |> Jsont.Object.mem "updated_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1913,7 +1909,7 @@ module Code_scanning_variant_analysis_scanned_repositories_item = struct
   type t = {
     repository : Code_scanning_variant_analysis_repository.t;
     analysis_status : Code_scanning_variant_analysis_status_2.t;
-    result_count : int64 option;
+    result_count : int option;
     artifact_size_in_bytes : int64 option;
     failure_message : string option;
   }
@@ -1941,7 +1937,7 @@ module Code_scanning_variant_analysis_scanned_repositories_item = struct
     |> Jsont.Object.mem "analysis_status"
          Code_scanning_variant_analysis_status_2.jsont ~enc:(fun (r : t) ->
            r.analysis_status)
-    |> Jsont.Object.mem "result_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "result_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result_count)
     |> Jsont.Object.mem "artifact_size_in_bytes"
@@ -1966,16 +1962,15 @@ end
 
 module Code_scanning_variant_analysis_skipped_repo_group = struct
   type t = {
-    repository_count : int64;
+    repository_count : int;
     repositories : Code_scanning_variant_analysis_repository.t list;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Code_scanning_variant_analysis_skipped_repo_group"
       (fun repository_count repositories -> { repository_count; repositories })
-    |> Jsont.Object.mem "repository_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.repository_count)
+    |> Jsont.Object.mem "repository_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.repository_count)
     |> Jsont.Object.mem "repositories"
          (Openapi_runtime.lenient []
             (Jsont.list Code_scanning_variant_analysis_repository.jsont))
@@ -1989,7 +1984,7 @@ end
 
 module Code_scanning_variant_analysis_skipped_repositories_not_found_repos =
 struct
-  type t = { repository_count : int64; repository_full_names : string list }
+  type t = { repository_count : int; repository_full_names : string list }
 
   let jsont =
     Jsont.Object.map
@@ -1997,9 +1992,8 @@ struct
         "Code_scanning_variant_analysis_skipped_repositories_not_found_repos"
       (fun repository_count repository_full_names ->
         { repository_count; repository_full_names })
-    |> Jsont.Object.mem "repository_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.repository_count)
+    |> Jsont.Object.mem "repository_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.repository_count)
     |> Jsont.Object.mem "repository_full_names"
          (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -2180,7 +2174,7 @@ module Code_scanning_variant_analysis_repo_task = struct
     repository : Schemas_ffecd695.Simple_repository.t;
     analysis_status : Code_scanning_variant_analysis_status_2.t;
     artifact_size_in_bytes : int64 option;
-    result_count : int64 option;
+    result_count : int option;
     failure_message : string option;
     database_commit_sha : string option;
     source_location_prefix : string option;
@@ -2218,7 +2212,7 @@ module Code_scanning_variant_analysis_repo_task = struct
          (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.artifact_size_in_bytes)
-    |> Jsont.Object.mem "result_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "result_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.result_count)
     |> Jsont.Object.mem "failure_message" (Jsont.option Jsont.string)

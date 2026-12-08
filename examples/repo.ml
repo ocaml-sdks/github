@@ -11,7 +11,7 @@ open Lwt.Syntax
 let main owner repo =
   let client = Gh.Client.make (Openapi_runner.Headers []) in
   let* r = Gh.Client.run client (Github_api.Repos.get ~owner ~repo ()) in
-  Printf.printf "%s: %s\n%Ld stars\n" r.full_name (Option.value r.description ~default:"") r.stargazers_count;
+  Printf.printf "%s: %s\n%d stars\n" r.full_name (Option.value r.description ~default:"") r.stargazers_count;
   let* release = Gh.Client.run client (Github_api.Repos.get_latest_release ~owner ~repo ()) in
   Printf.printf "Latest release: %s\n" (Option.value release.name ~default:release.tag_name);
   let+ page =

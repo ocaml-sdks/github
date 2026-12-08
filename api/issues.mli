@@ -1217,7 +1217,7 @@ Example: [bug]. *)
         (** A collection of related issues and pull requests. *)
     locked : bool;
     active_lock_reason : string option;
-    comments : int64;
+    comments : int;
     pull_request : Update_response_pull_request.t option;
     closed_at : Ptime.t option;
     created_at : Ptime.t option;
@@ -1272,7 +1272,7 @@ Example: [OWNER]. *)
     ?milestone:Milestone.t ->
     locked:bool ->
     ?active_lock_reason:string ->
-    comments:int64 ->
+    comments:int ->
     ?pull_request:Update_response_pull_request.t ->
     ?closed_at:Ptime.t ->
     ?created_at:Ptime.t ->
@@ -1374,7 +1374,7 @@ end
 (** Type of the [versions] member of {!Get_issue_artifact_response_with_artifact.t}. *)
 module Get_issue_artifact_response_with_artifact_versions_item : sig
   type t = {
-    version : int64;  (** The sequential version number.
+    version : int;  (** The sequential version number.
 
 Example: [2]. *)
     name : string;
@@ -1402,7 +1402,7 @@ Example: [2026-09-21T15:30:00Z]. *)
   (** JSON codec. *)
 
   val make :
-    version:int64 ->
+    version:int ->
     name:string ->
     body:string ->
     ?body_html:string ->
@@ -1420,7 +1420,7 @@ module Get_issue_artifact_response_with_artifact : sig
         (** Issue artifacts are named, typed pieces of content attached to an issue. They give people and agents a durable place to preserve context and supporting material alongside the work. Each artifact has a number unique within the issue. *)
     has_next_page : bool;
         (** Whether another page of retained versions is available. *)
-    total_count : int64;  (** The number of retained artifact versions. *)
+    total_count : int;  (** The number of retained artifact versions. *)
     versions : Get_issue_artifact_response_with_artifact_versions_item.t list;
         (** The artifact version history, ordered from newest to oldest. *)
   }
@@ -1431,7 +1431,7 @@ module Get_issue_artifact_response_with_artifact : sig
   val make :
     artifact:Issue_artifact.t ->
     has_next_page:bool ->
-    total_count:int64 ->
+    total_count:int ->
     versions:Get_issue_artifact_response_with_artifact_versions_item.t list ->
     unit ->
     t

@@ -8,8 +8,8 @@ type t = Types.status_check_rollup_context_connection
 (* [nodes] and [pageInfo] are Connection's: [Connection.nodes], [Connection.page_info]. *)
 
 (** The number of check runs in this rollup. *)
-let check_run_count : (int64, t) Selection.t =
-  Field.scalar "checkRunCount" "Int" Field.(non_null named) Scalar.int
+let check_run_count : (int, t) Selection.t =
+  Field.scalar "checkRunCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Counts of check runs by state. *)
 let check_run_counts_by_state
@@ -25,8 +25,10 @@ let edges (sel : ('a, Types.status_check_rollup_context_edge) Selection.t) :
   Field.obj "edges" "StatusCheckRollupContextEdge" Field.(list named) sel
 
 (** The number of status contexts in this rollup. *)
-let status_context_count : (int64, t) Selection.t =
-  Field.scalar "statusContextCount" "Int" Field.(non_null named) Scalar.int
+let status_context_count : (int, t) Selection.t =
+  Field.scalar "statusContextCount" "Int"
+    Field.(non_null named)
+    Scalar.small_int
 
 (** Counts of status contexts by state. *)
 let status_context_counts_by_state
@@ -37,5 +39,5 @@ let status_context_counts_by_state
     sel
 
 (** Identifies the total count of items in the connection. *)
-let total_count : (int64, t) Selection.t =
-  Field.scalar "totalCount" "Int" Field.(non_null named) Scalar.int
+let total_count : (int, t) Selection.t =
+  Field.scalar "totalCount" "Int" Field.(non_null named) Scalar.small_int

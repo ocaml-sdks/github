@@ -61,8 +61,8 @@ let pinnable_items ?types ?after ?before ?first ?last
           types;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -86,14 +86,16 @@ let pinned_items ?types ?after ?before ?first ?last
           types;
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
 (** Returns how many more items this profile owner can pin to their profile. *)
-let pinned_items_remaining : (int64, t) Selection.t =
-  Field.scalar "pinnedItemsRemaining" "Int" Field.(non_null named) Scalar.int
+let pinned_items_remaining : (int, t) Selection.t =
+  Field.scalar "pinnedItemsRemaining" "Int"
+    Field.(non_null named)
+    Scalar.small_int
 
 (** Can the viewer pin repositories and gists to the profile? *)
 let viewer_can_change_pinned_items : (bool, t) Selection.t =

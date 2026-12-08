@@ -8,7 +8,7 @@ module Base_gist_files_value = struct
     type_ : string option;
     language : string option;
     raw_url : string option;
-    size : int64 option;
+    size : int option;
     encoding : string option;
   }
 
@@ -28,7 +28,7 @@ module Base_gist_files_value = struct
     |> Jsont.Object.mem "raw_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.raw_url)
-    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "encoding" (Jsont.option Jsont.string)
@@ -55,7 +55,7 @@ module Base_gist = struct
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     description : string option;
-    comments : int64;
+    comments : int;
     comments_enabled : bool option;
     comments_url : string;
     owner : Schemas_4aaed86b.Simple_user.t option;
@@ -137,9 +137,8 @@ module Base_gist = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "comments"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.comments)
+    |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "comments_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments_enabled)
@@ -185,7 +184,7 @@ module Gist_simple_fork_of_files_value = struct
     type_ : string option;
     language : string option;
     raw_url : string option;
-    size : int64 option;
+    size : int option;
   }
 
   let jsont =
@@ -204,7 +203,7 @@ module Gist_simple_fork_of_files_value = struct
     |> Jsont.Object.mem "raw_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.raw_url)
-    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -228,7 +227,7 @@ module Gist_simple_fork_of = struct
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     description : string option;
-    comments : int64;
+    comments : int;
     comments_enabled : bool option;
     user : Schemas_4aaed86b.Simple_user.t option;
     comments_url : string;
@@ -319,9 +318,8 @@ module Gist_simple_fork_of = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "comments"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.comments)
+    |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "comments_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments_enabled)
@@ -381,7 +379,7 @@ module Gist_simple_files_value = struct
     type_ : string option;
     language : string option;
     raw_url : string option;
-    size : int64 option;
+    size : int option;
     truncated : bool option;
     content : string option;
     encoding : string option;
@@ -412,7 +410,7 @@ module Gist_simple_files_value = struct
     |> Jsont.Object.mem "raw_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.raw_url)
-    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "truncated" (Jsont.option Jsont.bool)
@@ -448,7 +446,7 @@ module Gist_simple = struct
     created_at : string option;
     updated_at : string option;
     description : string option;
-    comments : int64 option;
+    comments : int option;
     comments_enabled : bool option;
     user : string option;
     comments_url : string option;
@@ -547,7 +545,7 @@ module Gist_simple = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "comments" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "comments" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "comments_enabled" (Jsont.option Jsont.bool)
@@ -651,21 +649,21 @@ end
 
 module Gist_commit_change_status = struct
   type t = {
-    total : int64 option;
-    additions : int64 option;
-    deletions : int64 option;
+    total : int option;
+    additions : int option;
+    deletions : int option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Gist_commit_change_status"
       (fun total additions deletions -> { total; additions; deletions })
-    |> Jsont.Object.mem "total" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.mem "additions" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "additions" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.additions)
-    |> Jsont.Object.mem "deletions" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "deletions" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deletions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

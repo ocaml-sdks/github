@@ -6,13 +6,12 @@
 
 @canonical Github_api.Sub_issues_summary *)
 module Sub_issues_summary : sig
-  type t = { total : int64; completed : int64; percent_completed : int64 }
+  type t = { total : int; completed : int; percent_completed : int }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    total:int64 -> completed:int64 -> percent_completed:int64 -> unit -> t
+  val make : total:int -> completed:int -> percent_completed:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -118,20 +117,20 @@ end
 @canonical Github_api.Issue_dependencies_summary *)
 module Issue_dependencies_summary : sig
   type t = {
-    blocked_by : int64;
-    blocking : int64;
-    total_blocked_by : int64;
-    total_blocking : int64;
+    blocked_by : int;
+    blocking : int;
+    total_blocked_by : int;
+    total_blocking : int;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    blocked_by:int64 ->
-    blocking:int64 ->
-    total_blocked_by:int64 ->
-    total_blocking:int64 ->
+    blocked_by:int ->
+    blocking:int ->
+    total_blocked_by:int ->
+    total_blocking:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

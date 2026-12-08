@@ -45,5 +45,5 @@ let size : (int64 option, t) Selection.t =
  {- [truncate]: Optionally truncate the returned file to this length.}} *)
 let text ?truncate () : (string option, t) Selection.t =
   Field.scalar "text" "String" Field.named
-    ~args:[ Field.opt "truncate" "Int" Scalar.int truncate ]
+    ~args:[ Field.opt "truncate" "Int" Scalar.small_int truncate ]
     Jsont.string

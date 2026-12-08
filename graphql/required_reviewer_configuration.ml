@@ -13,8 +13,8 @@ let file_patterns : (string list, t) Selection.t =
     Jsont.string
 
 (** Minimum number of approvals required from the specified team. If set to zero, the team will be added to the pull request but approval is optional. *)
-let minimum_approvals : (int64, t) Selection.t =
-  Field.scalar "minimumApprovals" "Int" Field.(non_null named) Scalar.int
+let minimum_approvals : (int, t) Selection.t =
+  Field.scalar "minimumApprovals" "Int" Field.(non_null named) Scalar.small_int
 
 (** Node ID of the team which must review changes to matching files. *)
 let reviewer_id : (Types.any Id.t, t) Selection.t =

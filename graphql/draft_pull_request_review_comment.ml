@@ -16,6 +16,6 @@ let make ~path ~position ~body () : t =
   Input.make
     [
       Input.field "path" Jsont.string path;
-      Input.field "position" Scalar.int position;
+      Input.field "position" Scalar.small_int position;
       Input.field "body" Jsont.string body;
     ]

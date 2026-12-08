@@ -16,6 +16,6 @@ let make ~file_patterns ~minimum_approvals ~reviewer_id () : t =
   Input.make
     [
       Input.field "filePatterns" (Jsont.list Jsont.string) file_patterns;
-      Input.field "minimumApprovals" Scalar.int minimum_approvals;
+      Input.field "minimumApprovals" Scalar.small_int minimum_approvals;
       Input.field "reviewerId" Id.jsont reviewer_id;
     ]

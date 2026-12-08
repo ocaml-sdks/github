@@ -15,8 +15,8 @@ let completed_iterations
     sel
 
 (** The iteration's duration in days *)
-let duration : (int64, t) Selection.t =
-  Field.scalar "duration" "Int" Field.(non_null named) Scalar.int
+let duration : (int, t) Selection.t =
+  Field.scalar "duration" "Int" Field.(non_null named) Scalar.small_int
 
 (** The iteration's iterations *)
 let iterations
@@ -27,5 +27,5 @@ let iterations
     sel
 
 (** The iteration's start day of the week *)
-let start_day : (int64, t) Selection.t =
-  Field.scalar "startDay" "Int" Field.(non_null named) Scalar.int
+let start_day : (int, t) Selection.t =
+  Field.scalar "startDay" "Int" Field.(non_null named) Scalar.small_int

@@ -227,8 +227,8 @@ module Marketplace_listing_plan : sig
     number : int;  (** Example: [3]. *)
     name : string;  (** Example: [Pro]. *)
     description : string;  (** Example: [A professional-grade CI solution]. *)
-    monthly_price_in_cents : int64;  (** Example: [1099]. *)
-    yearly_price_in_cents : int64;  (** Example: [11870]. *)
+    monthly_price_in_cents : int;  (** Example: [1099]. *)
+    yearly_price_in_cents : int;  (** Example: [11870]. *)
     price_model : Marketplace_listing_plan_price_model.t;
         (** Example: [FLAT_RATE]. *)
     has_free_trial : bool;  (** Example: [true]. *)
@@ -247,8 +247,8 @@ module Marketplace_listing_plan : sig
     number:int ->
     name:string ->
     description:string ->
-    monthly_price_in_cents:int64 ->
-    yearly_price_in_cents:int64 ->
+    monthly_price_in_cents:int ->
+    yearly_price_in_cents:int ->
     price_model:Marketplace_listing_plan_price_model.t ->
     has_free_trial:bool ->
     ?unit_name:string ->
@@ -266,7 +266,7 @@ module Marketplace_purchase_marketplace_pending_change : sig
   type t = {
     is_installed : bool option;
     effective_date : string option;
-    unit_count : int64 option;
+    unit_count : int option;
     id : int64 option;
     plan : Marketplace_listing_plan.t option;  (** Marketplace Listing Plan *)
   }
@@ -277,7 +277,7 @@ module Marketplace_purchase_marketplace_pending_change : sig
   val make :
     ?is_installed:bool ->
     ?effective_date:string ->
-    ?unit_count:int64 ->
+    ?unit_count:int ->
     ?id:int64 ->
     ?plan:Marketplace_listing_plan.t ->
     unit ->
@@ -293,7 +293,7 @@ module Marketplace_purchase_marketplace_purchase : sig
     billing_cycle : string option;
     next_billing_date : string option;
     is_installed : bool option;
-    unit_count : int64 option;
+    unit_count : int option;
     on_free_trial : bool option;
     free_trial_ends_on : string option;
     updated_at : string option;
@@ -307,7 +307,7 @@ module Marketplace_purchase_marketplace_purchase : sig
     ?billing_cycle:string ->
     ?next_billing_date:string ->
     ?is_installed:bool ->
-    ?unit_count:int64 ->
+    ?unit_count:int ->
     ?on_free_trial:bool ->
     ?free_trial_ends_on:string ->
     ?updated_at:string ->
@@ -388,7 +388,7 @@ module User_marketplace_purchase : sig
   type t = {
     billing_cycle : string;  (** Example: [monthly]. *)
     next_billing_date : Ptime.t option;  (** Example: [2017-11-11T00:00:00Z]. *)
-    unit_count : int64 option;
+    unit_count : int option;
     on_free_trial : bool;  (** Example: [true]. *)
     free_trial_ends_on : Ptime.t option;
         (** Example: [2017-11-11T00:00:00Z]. *)
@@ -403,7 +403,7 @@ module User_marketplace_purchase : sig
   val make :
     billing_cycle:string ->
     ?next_billing_date:Ptime.t ->
-    ?unit_count:int64 ->
+    ?unit_count:int ->
     on_free_trial:bool ->
     ?free_trial_ends_on:Ptime.t ->
     ?updated_at:Ptime.t ->

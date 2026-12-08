@@ -24,8 +24,10 @@ let months (sel : ('a, Types.contribution_calendar_month) Selection.t) :
     sel
 
 (** The count of total contributions in the calendar. *)
-let total_contributions : (int64, t) Selection.t =
-  Field.scalar "totalContributions" "Int" Field.(non_null named) Scalar.int
+let total_contributions : (int, t) Selection.t =
+  Field.scalar "totalContributions" "Int"
+    Field.(non_null named)
+    Scalar.small_int
 
 (** A list of the weeks of contributions in this calendar. *)
 let weeks (sel : ('a, Types.contribution_calendar_week) Selection.t) :

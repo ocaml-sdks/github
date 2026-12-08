@@ -68,7 +68,7 @@ let () =
   | _ -> print_endline "  no raw body?!");
   print_endline "Responses:";
   decode "repository" ~path:"/repos/{owner}/{repo}" ~meth:"get" (Github_api.Repos.get ~owner:"o" ~repo:"r" ())
-    (fun (r : Github_api.Full_repository.t) -> Printf.sprintf "%s, %Ld stars" r.full_name r.stargazers_count);
+    (fun (r : Github_api.Full_repository.t) -> Printf.sprintf "%s, %d stars" r.full_name r.stargazers_count);
   decode "issues" ~path:"/repos/{owner}/{repo}/issues" ~meth:"get"
     ~headers:[ ("link", {|<https://api.github.com/repositories/1/issues?page=2>; rel="next"|}) ]
     (Github_api.Issues.list_for_repo ~owner:"o" ~repo:"r" ())

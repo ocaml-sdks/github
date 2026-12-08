@@ -318,7 +318,7 @@ module Branch_with_protection = struct
     protection : Branch_protection.t;
     protection_url : string;
     pattern : string option;
-    required_approving_review_count : int64 option;
+    required_approving_review_count : int option;
   }
 
   let jsont =
@@ -360,9 +360,9 @@ module Branch_with_protection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.mem "required_approving_review_count"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required_approving_review_count)
+         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.required_approving_review_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~name ~commit ~links ~protected ~protection ~protection_url ?pattern
@@ -509,7 +509,7 @@ module Protected_branch_required_pull_request_reviews = struct
     url : string;
     dismiss_stale_reviews : bool option;
     require_code_owner_reviews : bool option;
-    required_approving_review_count : int64 option;
+    required_approving_review_count : int option;
     require_last_push_approval : bool option;
     dismissal_restrictions :
       Protected_branch_required_pull_request_reviews_dismissal_restrictions.t
@@ -549,9 +549,9 @@ module Protected_branch_required_pull_request_reviews = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_code_owner_reviews)
     |> Jsont.Object.mem "required_approving_review_count"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required_approving_review_count)
+         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.required_approving_review_count)
     |> Jsont.Object.mem "require_last_push_approval" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_last_push_approval)
@@ -780,8 +780,8 @@ end
 
 module Codeowners_errors_errors_item = struct
   type t = {
-    line : int64;
-    column : int64;
+    line : int;
+    column : int;
     source : string option;
     kind : string;
     suggestion : string option;
@@ -793,12 +793,10 @@ module Codeowners_errors_errors_item = struct
     Jsont.Object.map ~kind:"Codeowners_errors_errors_item"
       (fun line column source kind suggestion message path ->
         { line; column; source; kind; suggestion; message; path })
-    |> Jsont.Object.mem "line"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.line)
-    |> Jsont.Object.mem "column"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.column)
+    |> Jsont.Object.mem "line" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.line)
+    |> Jsont.Object.mem "column" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.column)
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
@@ -1294,7 +1292,7 @@ module Combined_commit_status = struct
     state : string;
     statuses : Simple_commit_status.t list;
     sha : string;
-    total_count : int64;
+    total_count : int;
     repository : Schemas_4e0e3409.Minimal_repository.t;
     commit_url : string;
     url : string;
@@ -1312,9 +1310,8 @@ module Combined_commit_status = struct
          ~enc:(fun (r : t) -> r.statuses)
     |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "repository" Schemas_4e0e3409.Minimal_repository.jsont
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "commit_url" (Openapi_runtime.lenient "" Jsont.string)
@@ -1497,7 +1494,7 @@ end
 
 module Community_profile = struct
   type t = {
-    health_percentage : int64;
+    health_percentage : int;
     description : string option;
     documentation : string option;
     files : Community_profile_files.t;
@@ -1524,7 +1521,7 @@ module Community_profile = struct
           content_reports_enabled;
         })
     |> Jsont.Object.mem "health_percentage"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.health_percentage)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
@@ -1585,9 +1582,9 @@ module Commit_comparison = struct
     base_commit : Schemas_b65dced7.Commit.t;
     merge_base_commit : Schemas_b65dced7.Commit.t;
     status : Commit_comparison_status.t;
-    ahead_by : int64;
-    behind_by : int64;
-    total_commits : int64;
+    ahead_by : int;
+    behind_by : int;
+    total_commits : int;
     commits : Schemas_b65dced7.Commit.t list;
     files : Schemas_b65dced7.Diff_entry.t list option;
   }
@@ -1641,15 +1638,12 @@ module Commit_comparison = struct
          ~enc:(fun (r : t) -> r.merge_base_commit)
     |> Jsont.Object.mem "status" Commit_comparison_status.jsont
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "ahead_by"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.ahead_by)
-    |> Jsont.Object.mem "behind_by"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.behind_by)
-    |> Jsont.Object.mem "total_commits"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_commits)
+    |> Jsont.Object.mem "ahead_by" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.ahead_by)
+    |> Jsont.Object.mem "behind_by" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.behind_by)
+    |> Jsont.Object.mem "total_commits" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_commits)
     |> Jsont.Object.mem "commits"
          (Openapi_runtime.lenient [] (Jsont.list Schemas_b65dced7.Commit.jsont))
          ~dec_absent:[]
@@ -1684,7 +1678,7 @@ module Content_file = struct
   type t = {
     type_ : string;
     encoding : string;
-    size : int64;
+    size : int;
     name : string;
     path : string;
     content : string;
@@ -1736,9 +1730,8 @@ module Content_file = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "encoding" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.encoding)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
@@ -1789,7 +1782,7 @@ module Content_symlink = struct
   type t = {
     type_ : string;
     target : string;
-    size : int64;
+    size : int;
     name : string;
     path : string;
     sha : string;
@@ -1832,9 +1825,8 @@ module Content_symlink = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "target" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
@@ -1874,7 +1866,7 @@ module Content_submodule = struct
   type t = {
     type_ : string;
     submodule_git_url : string;
-    size : int64;
+    size : int;
     name : string;
     path : string;
     sha : string;
@@ -1918,9 +1910,8 @@ module Content_submodule = struct
     |> Jsont.Object.mem "submodule_git_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.submodule_git_url)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
@@ -1981,7 +1972,7 @@ module File_commit_content = struct
     name : string option;
     path : string option;
     sha : string option;
-    size : int64 option;
+    size : int option;
     url : string option;
     html_url : string option;
     git_url : string option;
@@ -2014,7 +2005,7 @@ module File_commit_content = struct
     |> Jsont.Object.mem "sha" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -2254,7 +2245,7 @@ module Contributor = struct
     received_events_url : string option;
     type_ : string;
     site_admin : bool option;
-    contributions : int64;
+    contributions : int;
     email : string option;
     name : string option;
     user_view_type : string option;
@@ -2363,9 +2354,8 @@ module Contributor = struct
     |> Jsont.Object.mem "site_admin" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.site_admin)
-    |> Jsont.Object.mem "contributions"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.contributions)
+    |> Jsont.Object.mem "contributions" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.contributions)
     |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.email)
@@ -2588,7 +2578,7 @@ module Environment_protection_rules_item_with_wait_timer = struct
     id : int64;
     node_id : string;
     type_ : string;
-    wait_timer : int64 option;
+    wait_timer : int option;
   }
 
   let jsont =
@@ -2600,7 +2590,7 @@ module Environment_protection_rules_item_with_wait_timer = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
     |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "wait_timer" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "wait_timer" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_timer)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2953,7 +2943,7 @@ end
 
 module Hook_response = struct
   type t = {
-    code : int64 option;
+    code : int option;
     status : string option;
     message : string option;
   }
@@ -2961,7 +2951,7 @@ module Hook_response = struct
   let jsont =
     Jsont.Object.map ~kind:"Hook_response" (fun code status message ->
         { code; status; message })
-    |> Jsont.Object.mem "code" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "code" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.code)
     |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
@@ -3492,7 +3482,7 @@ module Page_build = struct
     error : Page_build_error.t;
     pusher : Schemas_4aaed86b.Simple_user.t option;
     commit : string;
-    duration : int64;
+    duration : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
   }
@@ -3512,9 +3502,8 @@ module Page_build = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pusher)
     |> Jsont.Object.mem "commit" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.commit)
-    |> Jsont.Object.mem "duration"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.duration)
+    |> Jsont.Object.mem "duration" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none

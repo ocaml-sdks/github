@@ -23,9 +23,9 @@ let comments ?after ?before ?first ?last ?skip
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
-        Field.opt "skip" "Int" Scalar.int skip;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
+        Field.opt "skip" "Int" Scalar.small_int skip;
       ]
     sel
 
@@ -50,16 +50,16 @@ let is_resolved : (bool, t) Selection.t =
   Field.scalar "isResolved" "Boolean" Field.(non_null named) Jsont.bool
 
 (** The line in the file to which this thread refers *)
-let line : (int64 option, t) Selection.t =
-  Field.scalar "line" "Int" Field.named Scalar.int
+let line : (int option, t) Selection.t =
+  Field.scalar "line" "Int" Field.named Scalar.small_int
 
 (** The original line in the file to which this thread refers. *)
-let original_line : (int64 option, t) Selection.t =
-  Field.scalar "originalLine" "Int" Field.named Scalar.int
+let original_line : (int option, t) Selection.t =
+  Field.scalar "originalLine" "Int" Field.named Scalar.small_int
 
 (** The original start line in the file to which this thread refers (multi-line only). *)
-let original_start_line : (int64 option, t) Selection.t =
-  Field.scalar "originalStartLine" "Int" Field.named Scalar.int
+let original_start_line : (int option, t) Selection.t =
+  Field.scalar "originalStartLine" "Int" Field.named Scalar.small_int
 
 (** Identifies the file path of this thread. *)
 let path : (string, t) Selection.t =
@@ -91,8 +91,8 @@ let start_diff_side : (Types.diff_side option, t) Selection.t =
   Field.scalar "startDiffSide" "DiffSide" Field.named Diff_side.jsont
 
 (** The start line in the file to which this thread refers (multi-line only) *)
-let start_line : (int64 option, t) Selection.t =
-  Field.scalar "startLine" "Int" Field.named Scalar.int
+let start_line : (int option, t) Selection.t =
+  Field.scalar "startLine" "Int" Field.named Scalar.small_int
 
 (** The level at which the comments in the corresponding thread are targeted, can be a diff line or a file *)
 let subject_type :

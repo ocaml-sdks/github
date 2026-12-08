@@ -60,7 +60,7 @@ module Package = struct
     package_type : Package_package_type.t;
     url : string;
     html_url : string;
-    version_count : int64;
+    version_count : int;
     visibility : Package_visibility.t;
     owner : Schemas_4aaed86b.Simple_user.t option;
     repository : Schemas_4e0e3409.Minimal_repository.t option;
@@ -106,9 +106,8 @@ module Package = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "version_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.version_count)
+    |> Jsont.Object.mem "version_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.version_count)
     |> Jsont.Object.mem "visibility" Package_visibility.jsont
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.mem "owner"

@@ -148,7 +148,7 @@ module Verification = Schemas_53ececbf.Verification
 
 module Code_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : Code_search_result_item.t list;
   }
@@ -157,9 +157,8 @@ module Code_response = struct
     Jsont.Object.map ~kind:"Code_response"
       (fun total_count incomplete_results items ->
         { total_count; incomplete_results; items })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "incomplete_results"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.incomplete_results)
@@ -185,7 +184,7 @@ end
 
 module Commits_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : Commit_search_result_item.t list;
   }
@@ -194,9 +193,8 @@ module Commits_response = struct
     Jsont.Object.map ~kind:"Commits_response"
       (fun total_count incomplete_results items ->
         { total_count; incomplete_results; items })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "incomplete_results"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.incomplete_results)
@@ -290,7 +288,7 @@ end
 
 module Issues_and_pull_requests_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : Issue_search_result_item.t list;
     search_type : Issues_and_pull_requests_response_search_type.t;
@@ -315,9 +313,8 @@ module Issues_and_pull_requests_response = struct
           search_type;
           lexical_fallback_reason;
         })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "incomplete_results"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.incomplete_results)
@@ -417,7 +414,7 @@ end
 
 module Labels_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : Label_search_result_item.t list;
   }
@@ -426,9 +423,8 @@ module Labels_response = struct
     Jsont.Object.map ~kind:"Labels_response"
       (fun total_count incomplete_results items ->
         { total_count; incomplete_results; items })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "incomplete_results"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.incomplete_results)
@@ -462,7 +458,7 @@ end
 
 module Repos_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : Repo_search_result_item.t list;
   }
@@ -471,9 +467,8 @@ module Repos_response = struct
     Jsont.Object.map ~kind:"Repos_response"
       (fun total_count incomplete_results items ->
         { total_count; incomplete_results; items })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "incomplete_results"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.incomplete_results)
@@ -510,7 +505,7 @@ end
 
 module Topics_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : Topic_search_result_item.t list;
   }
@@ -519,9 +514,8 @@ module Topics_response = struct
     Jsont.Object.map ~kind:"Topics_response"
       (fun total_count incomplete_results items ->
         { total_count; incomplete_results; items })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "incomplete_results"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.incomplete_results)
@@ -538,7 +532,7 @@ end
 
 module Users_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : User_search_result_item.t list;
   }
@@ -547,9 +541,8 @@ module Users_response = struct
     Jsont.Object.map ~kind:"Users_response"
       (fun total_count incomplete_results items ->
         { total_count; incomplete_results; items })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "incomplete_results"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.incomplete_results)

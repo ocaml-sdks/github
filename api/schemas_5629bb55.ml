@@ -148,7 +148,7 @@ module Integration = struct
     updated_at : Ptime.t option;
     permissions : Integration_permissions.t;
     events : string list;
-    installations_count : int64 option;
+    installations_count : int option;
   }
 
   let jsont =
@@ -219,8 +219,7 @@ module Integration = struct
          (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "installations_count"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "installations_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.installations_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

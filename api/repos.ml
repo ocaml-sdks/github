@@ -2322,7 +2322,7 @@ module Update_branch_protection_body_required_pull_request_reviews = struct
       option;
     dismiss_stale_reviews : bool option;
     require_code_owner_reviews : bool option;
-    required_approving_review_count : int64 option;
+    required_approving_review_count : int option;
     require_last_push_approval : bool option;
     bypass_pull_request_allowances :
       Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances
@@ -2362,9 +2362,9 @@ module Update_branch_protection_body_required_pull_request_reviews = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_code_owner_reviews)
     |> Jsont.Object.mem "required_approving_review_count"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required_approving_review_count)
+         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.required_approving_review_count)
     |> Jsont.Object.mem "require_last_push_approval" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_last_push_approval)
@@ -2528,7 +2528,7 @@ module Update_pull_request_review_protection_body = struct
       option;
     dismiss_stale_reviews : bool option;
     require_code_owner_reviews : bool option;
-    required_approving_review_count : int64 option;
+    required_approving_review_count : int option;
     require_last_push_approval : bool option;
     bypass_pull_request_allowances :
       Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances
@@ -2567,9 +2567,9 @@ module Update_pull_request_review_protection_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_code_owner_reviews)
     |> Jsont.Object.mem "required_approving_review_count"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required_approving_review_count)
+         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.required_approving_review_count)
     |> Jsont.Object.mem "require_last_push_approval" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_last_push_approval)
@@ -2893,8 +2893,8 @@ module Create_commit_comment_body = struct
   type t = {
     body : string;
     path : string option;
-    position : int64 option;
-    line : int64 option;
+    position : int option;
+    line : int option;
   }
 
   let jsont =
@@ -2905,10 +2905,10 @@ module Create_commit_comment_body = struct
     |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "position" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "position" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.line)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2958,7 +2958,7 @@ end
 module Content_directory_item = struct
   type t = {
     type_ : Content_directory_item_type.t;
-    size : int64;
+    size : int;
     name : string;
     path : string;
     content : string option;
@@ -3000,9 +3000,8 @@ module Content_directory_item = struct
         })
     |> Jsont.Object.mem "type" Content_directory_item_type.jsont
          ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
@@ -3612,14 +3611,14 @@ end
 
 module Get_all_environments_response = struct
   type t = {
-    total_count : int64 option;
+    total_count : int option;
     environments : Environment.t list option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_all_environments_response"
       (fun total_count environments -> { total_count; environments })
-    |> Jsont.Object.mem "total_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "environments"
@@ -3650,7 +3649,7 @@ end
 
 module Create_or_update_environment_body = struct
   type t = {
-    wait_timer : int64 option;
+    wait_timer : int option;
     prevent_self_review : bool option;
     reviewers :
       Create_or_update_environment_body_reviewers_item.t list option option;
@@ -3661,7 +3660,7 @@ module Create_or_update_environment_body = struct
     Jsont.Object.map ~kind:"Create_or_update_environment_body"
       (fun wait_timer prevent_self_review reviewers deployment_branch_policy ->
         { wait_timer; prevent_self_review; reviewers; deployment_branch_policy })
-    |> Jsont.Object.mem "wait_timer" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "wait_timer" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_timer)
     |> Jsont.Object.mem "prevent_self_review" (Jsont.option Jsont.bool)
@@ -3685,16 +3684,15 @@ end
 
 module List_deployment_branch_policies_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     branch_policies : Deployment_branch_policy.t list;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"List_deployment_branch_policies_response"
       (fun total_count branch_policies -> { total_count; branch_policies })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "branch_policies"
          (Openapi_runtime.lenient []
             (Jsont.list Deployment_branch_policy.jsont))
@@ -3707,7 +3705,7 @@ end
 
 module Get_all_deployment_protection_rules_response = struct
   type t = {
-    total_count : int64 option;
+    total_count : int option;
     custom_deployment_protection_rules :
       Deployment_protection_rule.t list option;
   }
@@ -3716,7 +3714,7 @@ module Get_all_deployment_protection_rules_response = struct
     Jsont.Object.map ~kind:"Get_all_deployment_protection_rules_response"
       (fun total_count custom_deployment_protection_rules ->
         { total_count; custom_deployment_protection_rules })
-    |> Jsont.Object.mem "total_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "custom_deployment_protection_rules"
@@ -3745,7 +3743,7 @@ end
 
 module List_custom_deployment_rule_integrations_response = struct
   type t = {
-    total_count : int64 option;
+    total_count : int option;
     available_custom_deployment_protection_rule_integrations :
       Custom_deployment_rule_app.t list option;
   }
@@ -3758,7 +3756,7 @@ module List_custom_deployment_rule_integrations_response = struct
           total_count;
           available_custom_deployment_protection_rule_integrations;
         })
-    |> Jsont.Object.mem "total_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem

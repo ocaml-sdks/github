@@ -77,7 +77,7 @@ Example: [0.03]. *)
         (** Describes the response returned after attempting the delivery.
 
 Example: [failed to connect]. *)
-    status_code : int64;
+    status_code : int;
         (** Status code received when delivery was made.
 
 Example: [502]. *)
@@ -113,7 +113,7 @@ Example: [2021-05-12T20:33:44Z]. *)
     redelivery:bool ->
     duration:float ->
     status:string ->
-    status_code:int64 ->
+    status_code:int ->
     event:string ->
     ?action:string ->
     ?installation_id:int64 ->
@@ -185,7 +185,7 @@ Example: [0.03]. *)
         (** Description of the status of the attempted delivery
 
 Example: [failed to connect]. *)
-    status_code : int64;
+    status_code : int;
         (** Status code received when delivery was made.
 
 Example: [502]. *)
@@ -227,7 +227,7 @@ Example: [https://www.example.com]. *)
     redelivery:bool ->
     duration:float ->
     status:string ->
-    status_code:int64 ->
+    status_code:int ->
     event:string ->
     ?action:string ->
     ?installation_id:int64 ->

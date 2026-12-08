@@ -28,7 +28,7 @@ let make ?client_mutation_id ?sponsorable_id ?sponsorable_login ~amount
       Input.opt "clientMutationId" Jsont.string client_mutation_id;
       Input.opt "sponsorableId" Id.jsont sponsorable_id;
       Input.opt "sponsorableLogin" Jsont.string sponsorable_login;
-      Input.field "amount" Scalar.int amount;
+      Input.field "amount" Scalar.small_int amount;
       Input.opt "isRecurring" Jsont.bool is_recurring;
       Input.opt "repositoryId" Id.jsont repository_id;
       Input.opt "repositoryOwnerLogin" Jsont.string repository_owner_login;

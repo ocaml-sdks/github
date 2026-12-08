@@ -276,12 +276,12 @@ end
 
 (** Response of {!val-get_stargazer_count_for_repo}. *)
 module Get_stargazer_count_for_repo_response : sig
-  type t = { count : int64  (** Example: [42]. *) }
+  type t = { count : int  (** Example: [42]. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : count:int64 -> unit -> t
+  val make : count:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

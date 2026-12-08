@@ -17,7 +17,7 @@ let make ?sponsorable_id ?sponsorable_login ~amount () : t =
     [
       Input.opt "sponsorableId" Id.jsont sponsorable_id;
       Input.opt "sponsorableLogin" Jsont.string sponsorable_login;
-      Input.field "amount" Scalar.int amount;
+      Input.field "amount" Scalar.small_int amount;
     ]
 
 (** [clear_sponsorable_id t] is [t] with [sponsorableId] set to [null]. *)

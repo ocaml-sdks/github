@@ -41,8 +41,8 @@ let name : (string, t) Selection.t =
   Field.scalar "name" "String" Field.(non_null named) Jsont.string
 
 (** The number of the workflow. *)
-let number : (int64, t) Selection.t =
-  Field.scalar "number" "Int" Field.(non_null named) Scalar.int
+let number : (int, t) Selection.t =
+  Field.scalar "number" "Int" Field.(non_null named) Scalar.small_int
 
 (** The project that contains this workflow. *)
 let project (sel : ('a, Types.project_v2) Selection.t) : ('a, t) Selection.t =

@@ -15,8 +15,8 @@ let closed_at : (Ptime.t option, t) Selection.t =
   Field.scalar "closedAt" "DateTime" Field.named Scalar.date_time
 
 (** Identifies the number of closed issues associated with the milestone. *)
-let closed_issue_count : (int64, t) Selection.t =
-  Field.scalar "closedIssueCount" "Int" Field.(non_null named) Scalar.int
+let closed_issue_count : (int, t) Selection.t =
+  Field.scalar "closedIssueCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Identifies the date and time when the object was created. *)
 let created_at : (Ptime.t, t) Selection.t =
@@ -67,18 +67,18 @@ let issues ?order_by ?labels ?states ?filter_by ?after ?before ?first ?last
           (filter_by : Types.issue_filters option);
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
 (** Identifies the number of the milestone. *)
-let number : (int64, t) Selection.t =
-  Field.scalar "number" "Int" Field.(non_null named) Scalar.int
+let number : (int, t) Selection.t =
+  Field.scalar "number" "Int" Field.(non_null named) Scalar.small_int
 
 (** Identifies the number of open issues associated with the milestone. *)
-let open_issue_count : (int64, t) Selection.t =
-  Field.scalar "openIssueCount" "Int" Field.(non_null named) Scalar.int
+let open_issue_count : (int, t) Selection.t =
+  Field.scalar "openIssueCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Identifies the percentage complete for the milestone *)
 let progress_percentage : (float, t) Selection.t =
@@ -113,8 +113,8 @@ let pull_requests ?states ?labels ?head_ref_name ?base_ref_name ?order_by ?after
           (order_by : Types.issue_order option);
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 

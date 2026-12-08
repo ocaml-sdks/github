@@ -29,7 +29,7 @@ module Codespace_machine = struct
     operating_system : string;
     storage_in_bytes : int64;
     memory_in_bytes : int64;
-    cpus : int64;
+    cpus : int;
     prebuild_availability : Codespace_machine_prebuild_availability.t option;
   }
 
@@ -66,9 +66,8 @@ module Codespace_machine = struct
     |> Jsont.Object.mem "memory_in_bytes"
          (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.memory_in_bytes)
-    |> Jsont.Object.mem "cpus"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.cpus)
+    |> Jsont.Object.mem "cpus" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.cpus)
     |> Jsont.Object.mem "prebuild_availability"
          (Jsont.option Codespace_machine_prebuild_availability.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
@@ -155,8 +154,8 @@ end
 
 module Codespace_git_status = struct
   type t = {
-    ahead : int64 option;
-    behind : int64 option;
+    ahead : int option;
+    behind : int option;
     has_unpushed_changes : bool option;
     has_uncommitted_changes : bool option;
     ref : string option;
@@ -166,10 +165,10 @@ module Codespace_git_status = struct
     Jsont.Object.map ~kind:"Codespace_git_status"
       (fun ahead behind has_unpushed_changes has_uncommitted_changes ref ->
         { ahead; behind; has_unpushed_changes; has_uncommitted_changes; ref })
-    |> Jsont.Object.mem "ahead" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "ahead" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ahead)
-    |> Jsont.Object.mem "behind" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "behind" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.behind)
     |> Jsont.Object.mem "has_unpushed_changes" (Jsont.option Jsont.bool)
@@ -249,7 +248,7 @@ module Codespace = struct
     url : string;
     git_status : Codespace_git_status.t;
     location : Codespace_location.t;
-    idle_timeout_minutes : int64 option;
+    idle_timeout_minutes : int option;
     web_url : string;
     machines_url : string;
     start_url : string;
@@ -261,7 +260,7 @@ module Codespace = struct
     pending_operation : bool option;
     pending_operation_disabled_reason : string option;
     idle_timeout_notice : string option;
-    retention_period_minutes : int64 option;
+    retention_period_minutes : int option;
     retention_expires_at : Ptime.t option;
     last_known_stop_notice : string option;
   }
@@ -378,9 +377,9 @@ module Codespace = struct
          ~enc:(fun (r : t) -> r.git_status)
     |> Jsont.Object.mem "location" Codespace_location.jsont ~enc:(fun (r : t) ->
         r.location)
-    |> Jsont.Object.mem "idle_timeout_minutes"
-         (Jsont.option Openapi_runtime.int64) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.idle_timeout_minutes)
+    |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.idle_timeout_minutes)
     |> Jsont.Object.mem "web_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.web_url)
     |> Jsont.Object.mem "machines_url" (Openapi_runtime.lenient "" Jsont.string)
@@ -412,8 +411,7 @@ module Codespace = struct
     |> Jsont.Object.mem "idle_timeout_notice" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.idle_timeout_notice)
-    |> Jsont.Object.mem "retention_period_minutes"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retention_period_minutes)
     |> Jsont.Object.mem "retention_expires_at"
@@ -710,7 +708,7 @@ module Codespace_with_full_repository = struct
     url : string;
     git_status : Codespace_git_status.t;
     location : Codespace_location.t;
-    idle_timeout_minutes : int64 option;
+    idle_timeout_minutes : int option;
     web_url : string;
     machines_url : string;
     start_url : string;
@@ -722,7 +720,7 @@ module Codespace_with_full_repository = struct
     pending_operation : bool option;
     pending_operation_disabled_reason : string option;
     idle_timeout_notice : string option;
-    retention_period_minutes : int64 option;
+    retention_period_minutes : int option;
     retention_expires_at : Ptime.t option;
   }
 
@@ -836,9 +834,9 @@ module Codespace_with_full_repository = struct
          ~enc:(fun (r : t) -> r.git_status)
     |> Jsont.Object.mem "location" Codespace_location.jsont ~enc:(fun (r : t) ->
         r.location)
-    |> Jsont.Object.mem "idle_timeout_minutes"
-         (Jsont.option Openapi_runtime.int64) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.idle_timeout_minutes)
+    |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.idle_timeout_minutes)
     |> Jsont.Object.mem "web_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.web_url)
     |> Jsont.Object.mem "machines_url" (Openapi_runtime.lenient "" Jsont.string)
@@ -870,8 +868,7 @@ module Codespace_with_full_repository = struct
     |> Jsont.Object.mem "idle_timeout_notice" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.idle_timeout_notice)
-    |> Jsont.Object.mem "retention_period_minutes"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retention_period_minutes)
     |> Jsont.Object.mem "retention_expires_at"

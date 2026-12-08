@@ -25,14 +25,14 @@ let dependencies ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
 (** The number of dependencies listed in the manifest *)
-let dependencies_count : (int64 option, t) Selection.t =
-  Field.scalar "dependenciesCount" "Int" Field.named Scalar.int
+let dependencies_count : (int option, t) Selection.t =
+  Field.scalar "dependenciesCount" "Int" Field.named Scalar.small_int
 
 (** Is the manifest too big to parse? *)
 let exceeds_max_size : (bool, t) Selection.t =

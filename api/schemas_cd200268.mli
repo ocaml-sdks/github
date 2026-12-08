@@ -13,8 +13,8 @@ module Commit_comment : sig
     node_id : string;
     body : string;
     path : string option;
-    position : int64 option;
-    line : int64 option;
+    position : int option;
+    line : int option;
     commit_id : string;
     user : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
     created_at : Ptime.t option;
@@ -36,8 +36,8 @@ Example: [OWNER]. *)
     node_id:string ->
     body:string ->
     ?path:string ->
-    ?position:int64 ->
-    ?line:int64 ->
+    ?position:int ->
+    ?line:int ->
     commit_id:string ->
     ?user:Schemas_4aaed86b.Simple_user.t ->
     ?created_at:Ptime.t ->

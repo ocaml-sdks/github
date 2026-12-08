@@ -20,12 +20,12 @@ let language (sel : ('a, Types.language) Selection.t) :
   Field.obj "language" "Language" Field.named sel
 
 (** Number of lines in the file. *)
-let line_count : (int64 option, t) Selection.t =
-  Field.scalar "lineCount" "Int" Field.named Scalar.int
+let line_count : (int option, t) Selection.t =
+  Field.scalar "lineCount" "Int" Field.named Scalar.small_int
 
 (** Entry file mode. *)
-let mode : (int64, t) Selection.t =
-  Field.scalar "mode" "Int" Field.(non_null named) Scalar.int
+let mode : (int, t) Selection.t =
+  Field.scalar "mode" "Int" Field.(non_null named) Scalar.small_int
 
 (** Entry file name. *)
 let name : (string, t) Selection.t =

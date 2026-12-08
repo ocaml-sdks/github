@@ -29,9 +29,9 @@ let make ?client_mutation_id ?path ~body ?pull_request_id
       Input.field "body" Jsont.string body;
       Input.opt "pullRequestId" Id.jsont pull_request_id;
       Input.opt "pullRequestReviewId" Id.jsont pull_request_review_id;
-      Input.opt "line" Scalar.int line;
+      Input.opt "line" Scalar.small_int line;
       Input.opt "side" Diff_side.jsont side;
-      Input.opt "startLine" Scalar.int start_line;
+      Input.opt "startLine" Scalar.small_int start_line;
       Input.opt "startSide" Diff_side.jsont start_side;
       Input.opt "subjectType" Pull_request_review_thread_subject_type.jsont
         subject_type;

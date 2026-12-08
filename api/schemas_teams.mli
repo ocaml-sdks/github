@@ -73,18 +73,18 @@ module Team_organization : sig
     is_verified : bool option;  (** Example: [true]. *)
     has_organization_projects : bool;  (** Example: [true]. *)
     has_repository_projects : bool;  (** Example: [true]. *)
-    public_repos : int64;  (** Example: [2]. *)
-    public_gists : int64;  (** Example: [1]. *)
-    followers : int64;  (** Example: [20]. *)
-    following : int64;  (** Example: [0]. *)
+    public_repos : int;  (** Example: [2]. *)
+    public_gists : int;  (** Example: [1]. *)
+    followers : int;  (** Example: [20]. *)
+    following : int;  (** Example: [0]. *)
     html_url : string;  (** Example: [https://github.com/octocat]. *)
     created_at : Ptime.t option;  (** Example: [2008-01-14T04:33:35Z]. *)
     type_ : string;  (** Example: [Organization]. *)
-    total_private_repos : int64 option;  (** Example: [100]. *)
-    owned_private_repos : int64 option;  (** Example: [100]. *)
-    private_gists : int64 option;  (** Example: [81]. *)
-    disk_usage : int64 option;  (** Example: [10000]. *)
-    collaborators : int64 option;  (** Example: [8]. *)
+    total_private_repos : int option;  (** Example: [100]. *)
+    owned_private_repos : int option;  (** Example: [100]. *)
+    private_gists : int option;  (** Example: [81]. *)
+    disk_usage : int option;  (** Example: [10000]. *)
+    collaborators : int option;  (** Example: [8]. *)
     billing_email : string option;  (** Example: [org@example.com]. *)
     plan : Schemas_0c32f198.Organization_full_plan.t option;
     default_repository_permission : string option;
@@ -133,18 +133,18 @@ module Team_organization : sig
     ?is_verified:bool ->
     has_organization_projects:bool ->
     has_repository_projects:bool ->
-    public_repos:int64 ->
-    public_gists:int64 ->
-    followers:int64 ->
-    following:int64 ->
+    public_repos:int ->
+    public_gists:int ->
+    followers:int ->
+    following:int ->
     html_url:string ->
     ?created_at:Ptime.t ->
     type_:string ->
-    ?total_private_repos:int64 ->
-    ?owned_private_repos:int64 ->
-    ?private_gists:int64 ->
-    ?disk_usage:int64 ->
-    ?collaborators:int64 ->
+    ?total_private_repos:int ->
+    ?owned_private_repos:int ->
+    ?private_gists:int ->
+    ?disk_usage:int ->
+    ?collaborators:int ->
     ?billing_email:string ->
     ?plan:Schemas_0c32f198.Organization_full_plan.t ->
     ?default_repository_permission:string ->
@@ -204,8 +204,8 @@ Example: [push]. *)
         (** Example: [https://api.github.com/organizations/1/team/1/repos]. *)
     parent : Schemas_35c28a24.Team_simple.t option;
         (** Groups of organization members that gives permissions on specified repositories. *)
-    members_count : int64;  (** Example: [3]. *)
-    repos_count : int64;  (** Example: [10]. *)
+    members_count : int;  (** Example: [3]. *)
+    repos_count : int;  (** Example: [10]. *)
     created_at : Ptime.t option;  (** Example: [2017-07-14T16:53:42Z]. *)
     updated_at : Ptime.t option;  (** Example: [2017-08-17T12:37:15Z]. *)
     organization : Team_organization.t;  (** Team Organization *)
@@ -242,8 +242,8 @@ Example: [42]. *)
     members_url:string ->
     repositories_url:string ->
     ?parent:Schemas_35c28a24.Team_simple.t ->
-    members_count:int64 ->
-    repos_count:int64 ->
+    members_count:int ->
+    repos_count:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     organization:Team_organization.t ->
@@ -435,7 +435,7 @@ Example: [42]. *)
 Example: [Team Environment]. *)
     full_name : string;  (** Example: [octocat/Hello-World]. *)
     license : Schemas_62e6ad9a.License_simple.t option;  (** License Simple *)
-    forks : int64;
+    forks : int;
     permissions : Schemas_7658fc2c.Repository_permissions.t option;
     role_name : string option;  (** Example: [admin]. *)
     owner : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
@@ -528,15 +528,15 @@ Example: [Team Environment]. *)
         (** Example: [https://svn.github.com/octocat/Hello-World]. *)
     homepage : string option;  (** Example: [https://github.com]. *)
     language : string option;
-    forks_count : int64;  (** Example: [9]. *)
-    stargazers_count : int64;  (** Example: [80]. *)
-    watchers_count : int64;  (** Example: [80]. *)
-    size : int64;  (** Example: [108]. *)
+    forks_count : int;  (** Example: [9]. *)
+    stargazers_count : int;  (** Example: [80]. *)
+    watchers_count : int;  (** Example: [80]. *)
+    size : int;  (** Example: [108]. *)
     default_branch : string;
         (** The default branch of the repository.
 
 Example: [master]. *)
-    open_issues_count : int64;  (** Example: [0]. *)
+    open_issues_count : int;  (** Example: [0]. *)
     is_template : bool option;
         (** Whether this repository acts as a template that can be used to generate new repositories.
 
@@ -589,10 +589,10 @@ Example: [false]. *)
         (** Whether to require contributors to sign off on web-based commits
 
 Example: [false]. *)
-    subscribers_count : int64 option;
-    network_count : int64 option;
-    open_issues : int64;
-    watchers : int64;
+    subscribers_count : int option;
+    network_count : int option;
+    open_issues : int;
+    watchers : int;
     master_branch : string option;
   }
 
@@ -605,7 +605,7 @@ Example: [false]. *)
     name:string ->
     full_name:string ->
     ?license:Schemas_62e6ad9a.License_simple.t ->
-    forks:int64 ->
+    forks:int ->
     ?permissions:Schemas_7658fc2c.Repository_permissions.t ->
     ?role_name:string ->
     ?owner:Schemas_4aaed86b.Simple_user.t ->
@@ -657,12 +657,12 @@ Example: [false]. *)
     svn_url:string ->
     ?homepage:string ->
     ?language:string ->
-    forks_count:int64 ->
-    stargazers_count:int64 ->
-    watchers_count:int64 ->
-    size:int64 ->
+    forks_count:int ->
+    stargazers_count:int ->
+    watchers_count:int ->
+    size:int ->
     default_branch:string ->
-    open_issues_count:int64 ->
+    open_issues_count:int ->
     ?is_template:bool ->
     ?topics:string list ->
     has_issues:bool ->
@@ -683,10 +683,10 @@ Example: [false]. *)
     ?allow_merge_commit:bool ->
     ?allow_forking:bool ->
     ?web_commit_signoff_required:bool ->
-    ?subscribers_count:int64 ->
-    ?network_count:int64 ->
-    open_issues:int64 ->
-    watchers:int64 ->
+    ?subscribers_count:int ->
+    ?network_count:int ->
+    open_issues:int ->
+    watchers:int ->
     ?master_branch:string ->
     unit ->
     t

@@ -16,7 +16,7 @@ let make ~column_name ~position ?issues () : t =
   Input.make
     [
       Input.field "columnName" Jsont.string column_name;
-      Input.field "position" Scalar.int position;
+      Input.field "position" Scalar.small_int position;
       Input.opt "issues" (Jsont.list Input.jsont)
         (issues : Types.project_card_import list option);
     ]

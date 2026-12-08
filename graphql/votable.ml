@@ -7,8 +7,8 @@ open Graphql_select
 type t = Types.votable
 
 (** Number of upvotes that this subject has received. *)
-let upvote_count : (int64, t) Selection.t =
-  Field.scalar "upvoteCount" "Int" Field.(non_null named) Scalar.int
+let upvote_count : (int, t) Selection.t =
+  Field.scalar "upvoteCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Whether or not the current user can add or remove an upvote on this subject. *)
 let viewer_can_upvote : (bool, t) Selection.t =

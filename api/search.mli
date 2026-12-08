@@ -151,7 +151,7 @@ module Verification = Schemas_53ececbf.Verification
 (** Response of {!val-code}. *)
 module Code_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : Code_search_result_item.t list;
   }
@@ -160,7 +160,7 @@ module Code_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     incomplete_results:bool ->
     items:Code_search_result_item.t list ->
     unit ->
@@ -188,7 +188,7 @@ end
 (** Response of {!val-commits}. *)
 module Commits_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : Commit_search_result_item.t list;
   }
@@ -197,7 +197,7 @@ module Commits_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     incomplete_results:bool ->
     items:Commit_search_result_item.t list ->
     unit ->
@@ -266,7 +266,7 @@ end
 (** Response of {!val-issues_and_pull_requests}. *)
 module Issues_and_pull_requests_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : Issue_search_result_item.t list;
     search_type : Issues_and_pull_requests_response_search_type.t;
@@ -281,7 +281,7 @@ module Issues_and_pull_requests_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     incomplete_results:bool ->
     items:Issue_search_result_item.t list ->
     search_type:Issues_and_pull_requests_response_search_type.t ->
@@ -338,7 +338,7 @@ end
 (** Response of {!val-labels}. *)
 module Labels_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : Label_search_result_item.t list;
   }
@@ -347,7 +347,7 @@ module Labels_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     incomplete_results:bool ->
     items:Label_search_result_item.t list ->
     unit ->
@@ -375,7 +375,7 @@ end
 (** Response of {!val-repos}. *)
 module Repos_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : Repo_search_result_item.t list;
   }
@@ -384,7 +384,7 @@ module Repos_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     incomplete_results:bool ->
     items:Repo_search_result_item.t list ->
     unit ->
@@ -414,7 +414,7 @@ end
 (** Response of {!val-topics}. *)
 module Topics_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : Topic_search_result_item.t list;
   }
@@ -423,7 +423,7 @@ module Topics_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     incomplete_results:bool ->
     items:Topic_search_result_item.t list ->
     unit ->
@@ -434,7 +434,7 @@ end
 (** Response of {!val-users}. *)
 module Users_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
     incomplete_results : bool;
     items : User_search_result_item.t list;
   }
@@ -443,7 +443,7 @@ module Users_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     incomplete_results:bool ->
     items:User_search_result_item.t list ->
     unit ->

@@ -13,8 +13,8 @@ let edges (sel : ('a, Types.reaction_edge) Selection.t) :
   Field.obj "edges" "ReactionEdge" Field.(list named) sel
 
 (** Identifies the total count of items in the connection. *)
-let total_count : (int64, t) Selection.t =
-  Field.scalar "totalCount" "Int" Field.(non_null named) Scalar.int
+let total_count : (int, t) Selection.t =
+  Field.scalar "totalCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Whether or not the authenticated user has left a reaction on the subject. *)
 let viewer_has_reacted : (bool, t) Selection.t =

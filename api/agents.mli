@@ -115,13 +115,13 @@ end
 
 (** Response of {!val-list_selected_repos_for_org_secret}. *)
 module List_selected_repos_for_org_secret_response : sig
-  type t = { total_count : int64; repositories : Minimal_repository.t list }
+  type t = { total_count : int; repositories : Minimal_repository.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    total_count:int64 -> repositories:Minimal_repository.t list -> unit -> t
+    total_count:int -> repositories:Minimal_repository.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

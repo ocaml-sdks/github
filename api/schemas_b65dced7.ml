@@ -43,9 +43,9 @@ module Diff_entry = struct
     sha : string option;
     filename : string;
     status : Diff_entry_status.t;
-    additions : int64;
-    deletions : int64;
-    changes : int64;
+    additions : int;
+    deletions : int;
+    changes : int;
     blob_url : string;
     raw_url : string;
     contents_url : string;
@@ -87,15 +87,12 @@ module Diff_entry = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
     |> Jsont.Object.mem "status" Diff_entry_status.jsont ~enc:(fun (r : t) ->
         r.status)
-    |> Jsont.Object.mem "additions"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.additions)
-    |> Jsont.Object.mem "deletions"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.deletions)
-    |> Jsont.Object.mem "changes"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.changes)
+    |> Jsont.Object.mem "additions" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.additions)
+    |> Jsont.Object.mem "deletions" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.deletions)
+    |> Jsont.Object.mem "changes" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.changes)
     |> Jsont.Object.mem "blob_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.blob_url)
     |> Jsont.Object.mem "raw_url" (Openapi_runtime.lenient "" Jsont.string)
@@ -147,7 +144,7 @@ module Commit_commit = struct
     author : Schemas_945e40c2.Git_user.t option;
     committer : Schemas_945e40c2.Git_user.t option;
     message : string;
-    comment_count : int64;
+    comment_count : int;
     tree : Commit_commit_tree.t;
     verification : Schemas_53ececbf.Verification.t option;
   }
@@ -165,9 +162,8 @@ module Commit_commit = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.committer)
     |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "comment_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.comment_count)
+    |> Jsont.Object.mem "comment_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.comment_count)
     |> Jsont.Object.mem "tree" Commit_commit_tree.jsont ~enc:(fun (r : t) ->
         r.tree)
     |> Jsont.Object.mem "verification"
@@ -274,21 +270,21 @@ end
 
 module Commit_stats = struct
   type t = {
-    additions : int64 option;
-    deletions : int64 option;
-    total : int64 option;
+    additions : int option;
+    deletions : int option;
+    total : int option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Commit_stats" (fun additions deletions total ->
         { additions; deletions; total })
-    |> Jsont.Object.mem "additions" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "additions" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.additions)
-    |> Jsont.Object.mem "deletions" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "deletions" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deletions)
-    |> Jsont.Object.mem "total" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

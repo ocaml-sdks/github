@@ -349,14 +349,13 @@ module List_stargazers_for_repo_item = struct
 end
 
 module Get_stargazer_count_for_repo_response = struct
-  type t = { count : int64 }
+  type t = { count : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_stargazer_count_for_repo_response" (fun count ->
         { count })
-    |> Jsont.Object.mem "count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.count)
+    |> Jsont.Object.mem "count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~count () = { count }

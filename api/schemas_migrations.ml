@@ -245,15 +245,15 @@ module Import = struct
     status_text : string option;
     failed_step : string option;
     error_message : string option;
-    import_percent : int64 option;
-    commit_count : int64 option;
-    push_percent : int64 option;
+    import_percent : int option;
+    commit_count : int option;
+    push_percent : int option;
     has_large_files : bool option;
     large_files_size : int64 option;
-    large_files_count : int64 option;
+    large_files_count : int option;
     project_choices : Import_project_choices_item.t list option;
     message : string option;
-    authors_count : int64 option;
+    authors_count : int option;
     url : string;
     html_url : string;
     authors_url : string;
@@ -337,13 +337,13 @@ module Import = struct
     |> Jsont.Object.mem "error_message" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_message)
-    |> Jsont.Object.mem "import_percent" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "import_percent" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.import_percent)
-    |> Jsont.Object.mem "commit_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "commit_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.commit_count)
-    |> Jsont.Object.mem "push_percent" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "push_percent" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.push_percent)
     |> Jsont.Object.mem "has_large_files" (Jsont.option Jsont.bool)
@@ -352,7 +352,7 @@ module Import = struct
     |> Jsont.Object.mem "large_files_size" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.large_files_size)
-    |> Jsont.Object.mem "large_files_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "large_files_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.large_files_count)
     |> Jsont.Object.mem "project_choices"
@@ -362,7 +362,7 @@ module Import = struct
     |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "authors_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "authors_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authors_count)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
@@ -447,7 +447,7 @@ module Porter_author = struct
 end
 
 module Porter_large_file = struct
-  type t = { ref_name : string; path : string; oid : string; size : int64 }
+  type t = { ref_name : string; path : string; oid : string; size : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Porter_large_file" (fun ref_name path oid size ->
@@ -458,9 +458,8 @@ module Porter_large_file = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
     |> Jsont.Object.mem "oid" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.oid)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~ref_name ~path ~oid ~size () = { ref_name; path; oid; size }

@@ -64,8 +64,8 @@ let issues ?order_by ?labels ?states ?filter_by ?after ?before ?first ?last
           (filter_by : Types.issue_filters option);
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.arg "repositoryId" "ID!" Id.jsont repository_id;
       ]
     sel

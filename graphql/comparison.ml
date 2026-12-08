@@ -7,8 +7,8 @@ open Graphql_select
 type t = Types.comparison
 
 (** The number of commits ahead of the base branch. *)
-let ahead_by : (int64, t) Selection.t =
-  Field.scalar "aheadBy" "Int" Field.(non_null named) Scalar.int
+let ahead_by : (int, t) Selection.t =
+  Field.scalar "aheadBy" "Int" Field.(non_null named) Scalar.small_int
 
 (** The base revision of this comparison. *)
 let base_target (sel : ('a, Types.git_object) Selection.t) : ('a, t) Selection.t
@@ -16,8 +16,8 @@ let base_target (sel : ('a, Types.git_object) Selection.t) : ('a, t) Selection.t
   Field.obj "baseTarget" "GitObject" Field.(non_null named) sel
 
 (** The number of commits behind the base branch. *)
-let behind_by : (int64, t) Selection.t =
-  Field.scalar "behindBy" "Int" Field.(non_null named) Scalar.int
+let behind_by : (int, t) Selection.t =
+  Field.scalar "behindBy" "Int" Field.(non_null named) Scalar.small_int
 
 (** The commits which compose this comparison.
 
@@ -35,8 +35,8 @@ let commits ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 

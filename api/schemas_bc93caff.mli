@@ -173,8 +173,8 @@ end
 module Pull_request_stack : sig
   type t = {
     base : Pull_request_stack_base.t;
-    size : int64 option;  (** The total number of pull requests in the stack. *)
-    position : int64 option;
+    size : int option;  (** The total number of pull requests in the stack. *)
+    position : int option;
         (** The one-based position of this pull request within the stack, where 1 is the bottom of the stack. *)
     id : int64 option;
         (** The ID of the stack that this pull request belongs to. *)
@@ -187,8 +187,8 @@ module Pull_request_stack : sig
 
   val make :
     base:Pull_request_stack_base.t ->
-    ?size:int64 ->
-    ?position:int64 ->
+    ?size:int ->
+    ?position:int ->
     ?id:int64 ->
     ?number:int ->
     unit ->

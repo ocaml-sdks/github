@@ -4,27 +4,24 @@
 
 module Public_user_plan = struct
   type t = {
-    collaborators : int64;
+    collaborators : int;
     name : string;
-    space : int64;
-    private_repos : int64;
+    space : int;
+    private_repos : int;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Public_user_plan"
       (fun collaborators name space private_repos ->
         { collaborators; name; space; private_repos })
-    |> Jsont.Object.mem "collaborators"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.collaborators)
+    |> Jsont.Object.mem "collaborators" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.collaborators)
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "space"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.space)
-    |> Jsont.Object.mem "private_repos"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.private_repos)
+    |> Jsont.Object.mem "space" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.space)
+    |> Jsont.Object.mem "private_repos" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.private_repos)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~collaborators ~name ~space ~private_repos () =
@@ -61,18 +58,18 @@ module Public_user = struct
     hireable : bool option;
     bio : string option;
     twitter_username : string option;
-    public_repos : int64;
-    public_gists : int64;
-    followers : int64;
-    following : int64;
+    public_repos : int;
+    public_gists : int;
+    followers : int;
+    following : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     plan : Public_user_plan.t option;
-    private_gists : int64 option;
-    total_private_repos : int64 option;
-    owned_private_repos : int64 option;
-    disk_usage : int64 option;
-    collaborators : int64 option;
+    private_gists : int option;
+    total_private_repos : int option;
+    owned_private_repos : int option;
+    disk_usage : int option;
+    collaborators : int option;
   }
 
   let jsont =
@@ -225,18 +222,14 @@ module Public_user = struct
     |> Jsont.Object.mem "twitter_username" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.twitter_username)
-    |> Jsont.Object.mem "public_repos"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.public_repos)
-    |> Jsont.Object.mem "public_gists"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.public_gists)
-    |> Jsont.Object.mem "followers"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.followers)
-    |> Jsont.Object.mem "following"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.following)
+    |> Jsont.Object.mem "public_repos" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.public_repos)
+    |> Jsont.Object.mem "public_gists" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.public_gists)
+    |> Jsont.Object.mem "followers" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.followers)
+    |> Jsont.Object.mem "following" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.following)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -248,21 +241,19 @@ module Public_user = struct
     |> Jsont.Object.mem "plan" (Jsont.option Public_user_plan.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.plan)
-    |> Jsont.Object.mem "private_gists" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "private_gists" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_gists)
-    |> Jsont.Object.mem "total_private_repos"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_private_repos" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_private_repos)
-    |> Jsont.Object.mem "owned_private_repos"
-         (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "owned_private_repos" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.owned_private_repos)
-    |> Jsont.Object.mem "disk_usage" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "disk_usage" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disk_usage)
-    |> Jsont.Object.mem "collaborators" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "collaborators" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.collaborators)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -349,17 +340,17 @@ module Private_user = struct
     hireable : bool option;
     bio : string option;
     twitter_username : string option;
-    public_repos : int64;
-    public_gists : int64;
-    followers : int64;
-    following : int64;
+    public_repos : int;
+    public_gists : int;
+    followers : int;
+    following : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    private_gists : int64;
-    total_private_repos : int64;
-    owned_private_repos : int64;
-    disk_usage : int64;
-    collaborators : int64;
+    private_gists : int;
+    total_private_repos : int;
+    owned_private_repos : int;
+    disk_usage : int;
+    collaborators : int;
     two_factor_authentication : bool;
     plan : Public_user_plan.t option;
     business_plus : bool option;
@@ -522,18 +513,14 @@ module Private_user = struct
     |> Jsont.Object.mem "twitter_username" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.twitter_username)
-    |> Jsont.Object.mem "public_repos"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.public_repos)
-    |> Jsont.Object.mem "public_gists"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.public_gists)
-    |> Jsont.Object.mem "followers"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.followers)
-    |> Jsont.Object.mem "following"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.following)
+    |> Jsont.Object.mem "public_repos" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.public_repos)
+    |> Jsont.Object.mem "public_gists" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.public_gists)
+    |> Jsont.Object.mem "followers" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.followers)
+    |> Jsont.Object.mem "following" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.following)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -542,21 +529,18 @@ module Private_user = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "private_gists"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.private_gists)
+    |> Jsont.Object.mem "private_gists" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.private_gists)
     |> Jsont.Object.mem "total_private_repos"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.total_private_repos)
     |> Jsont.Object.mem "owned_private_repos"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.owned_private_repos)
-    |> Jsont.Object.mem "disk_usage"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.disk_usage)
-    |> Jsont.Object.mem "collaborators"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.collaborators)
+    |> Jsont.Object.mem "disk_usage" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.disk_usage)
+    |> Jsont.Object.mem "collaborators" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.collaborators)
     |> Jsont.Object.mem "two_factor_authentication"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.two_factor_authentication)

@@ -334,14 +334,13 @@ module Add_copilot_seats_for_teams_body = struct
 end
 
 module Add_copilot_seats_for_teams_response = struct
-  type t = { seats_created : int64 }
+  type t = { seats_created : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Add_copilot_seats_for_teams_response"
       (fun seats_created -> { seats_created })
-    |> Jsont.Object.mem "seats_created"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.seats_created)
+    |> Jsont.Object.mem "seats_created" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.seats_created)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~seats_created () = { seats_created }
@@ -363,14 +362,13 @@ module Cancel_copilot_seat_assignment_for_teams_body = struct
 end
 
 module Cancel_copilot_seat_assignment_for_teams_response = struct
-  type t = { seats_cancelled : int64 }
+  type t = { seats_cancelled : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Cancel_copilot_seat_assignment_for_teams_response"
       (fun seats_cancelled -> { seats_cancelled })
-    |> Jsont.Object.mem "seats_cancelled"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.seats_cancelled)
+    |> Jsont.Object.mem "seats_cancelled" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.seats_cancelled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~seats_cancelled () = { seats_cancelled }
@@ -392,14 +390,13 @@ module Add_copilot_seats_for_users_body = struct
 end
 
 module Add_copilot_seats_for_users_response = struct
-  type t = { seats_created : int64 }
+  type t = { seats_created : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Add_copilot_seats_for_users_response"
       (fun seats_created -> { seats_created })
-    |> Jsont.Object.mem "seats_created"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.seats_created)
+    |> Jsont.Object.mem "seats_created" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.seats_created)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~seats_created () = { seats_created }
@@ -421,14 +418,13 @@ module Cancel_copilot_seat_assignment_for_users_body = struct
 end
 
 module Cancel_copilot_seat_assignment_for_users_response = struct
-  type t = { seats_cancelled : int64 }
+  type t = { seats_cancelled : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Cancel_copilot_seat_assignment_for_users_response"
       (fun seats_cancelled -> { seats_cancelled })
-    |> Jsont.Object.mem "seats_cancelled"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.seats_cancelled)
+    |> Jsont.Object.mem "seats_cancelled" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.seats_cancelled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~seats_cancelled () = { seats_cancelled }
@@ -585,16 +581,15 @@ end
 
 module List_copilot_coding_agent_selected_repositories_for_organization_response =
 struct
-  type t = { total_count : int64; repositories : Minimal_repository.t list }
+  type t = { total_count : int; repositories : Minimal_repository.t list }
 
   let jsont =
     Jsont.Object.map
       ~kind:
         "List_copilot_coding_agent_selected_repositories_for_organization_response"
       (fun total_count repositories -> { total_count; repositories })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "repositories"
          (Openapi_runtime.lenient [] (Jsont.list Minimal_repository.jsont))
          ~dec_absent:[]

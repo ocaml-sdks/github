@@ -394,14 +394,13 @@ module Create_or_update_org_secret_body = struct
 end
 
 module List_selected_repos_for_org_secret_response = struct
-  type t = { total_count : int64; repositories : Minimal_repository.t list }
+  type t = { total_count : int; repositories : Minimal_repository.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_selected_repos_for_org_secret_response"
       (fun total_count repositories -> { total_count; repositories })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "repositories"
          (Openapi_runtime.lenient [] (Jsont.list Minimal_repository.jsont))
          ~dec_absent:[]

@@ -37,7 +37,7 @@ let make ?allowed_merge_methods ~dismiss_stale_reviews_on_push
         require_extra_approval_for_unattributed_changes;
       Input.field "requireLastPushApproval" Jsont.bool
         require_last_push_approval;
-      Input.field "requiredApprovingReviewCount" Scalar.int
+      Input.field "requiredApprovingReviewCount" Scalar.small_int
         required_approving_review_count;
       Input.field "requiredReviewThreadResolution" Jsont.bool
         required_review_thread_resolution;

@@ -157,12 +157,12 @@ module Full_repository = struct
     svn_url : string;
     homepage : string option;
     language : string option;
-    forks_count : int64;
-    stargazers_count : int64;
-    watchers_count : int64;
-    size : int64;
+    forks_count : int;
+    stargazers_count : int;
+    watchers_count : int;
+    size : int;
     default_branch : string;
-    open_issues_count : int64;
+    open_issues_count : int;
     is_template : bool option;
     topics : string list option;
     has_issues : bool;
@@ -196,16 +196,16 @@ module Full_repository = struct
     merge_commit_message : Full_repository_merge_commit_message.t option;
     allow_forking : bool option;
     web_commit_signoff_required : bool option;
-    subscribers_count : int64;
-    network_count : int64;
+    subscribers_count : int;
+    network_count : int;
     license : Schemas_62e6ad9a.License_simple.t option;
     organization : Schemas_4aaed86b.Simple_user.t option;
     parent : Schemas_fa5c9b71.Repository.t option;
     source : Schemas_fa5c9b71.Repository.t option;
-    forks : int64;
+    forks : int;
     master_branch : string option;
-    open_issues : int64;
-    watchers : int64;
+    open_issues : int;
+    watchers : int;
     anonymous_access_enabled : bool option;
     code_of_conduct : Code_of_conduct_simple.t option;
     security_and_analysis : Schemas_5c1ea8c8.Security_and_analysis.t option;
@@ -544,23 +544,19 @@ module Full_repository = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.homepage)
     |> Jsont.Object.mem "language" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.language)
-    |> Jsont.Object.mem "forks_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.forks_count)
-    |> Jsont.Object.mem "stargazers_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.stargazers_count)
-    |> Jsont.Object.mem "watchers_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.watchers_count)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "forks_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.forks_count)
+    |> Jsont.Object.mem "stargazers_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.stargazers_count)
+    |> Jsont.Object.mem "watchers_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers_count)
+    |> Jsont.Object.mem "size" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "default_branch"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.default_branch)
     |> Jsont.Object.mem "open_issues_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.open_issues_count)
     |> Jsont.Object.mem "is_template" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -660,11 +656,10 @@ module Full_repository = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.web_commit_signoff_required)
     |> Jsont.Object.mem "subscribers_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.subscribers_count)
-    |> Jsont.Object.mem "network_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.network_count)
+    |> Jsont.Object.mem "network_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.network_count)
     |> Jsont.Object.mem "license"
          (Jsont.option Schemas_62e6ad9a.License_simple.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
@@ -680,18 +675,15 @@ module Full_repository = struct
          (Jsont.option Schemas_fa5c9b71.Repository.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "forks"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.forks)
+    |> Jsont.Object.mem "forks" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.forks)
     |> Jsont.Object.mem "master_branch" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.master_branch)
-    |> Jsont.Object.mem "open_issues"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "watchers"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.watchers)
+    |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
+    |> Jsont.Object.mem "watchers" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers)
     |> Jsont.Object.mem "anonymous_access_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.anonymous_access_enabled)

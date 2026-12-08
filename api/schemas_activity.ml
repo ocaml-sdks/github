@@ -429,15 +429,15 @@ end
 
 module Discussion_reactions = struct
   type t = {
-    v1 : int64;
-    v1_2 : int64;
-    confused : int64;
-    eyes : int64;
-    heart : int64;
-    hooray : int64;
-    laugh : int64;
-    rocket : int64;
-    total_count : int64;
+    v1 : int;
+    v1_2 : int;
+    confused : int;
+    eyes : int;
+    heart : int;
+    hooray : int;
+    laugh : int;
+    rocket : int;
+    total_count : int;
     url : string;
   }
 
@@ -456,31 +456,24 @@ module Discussion_reactions = struct
           total_count;
           url;
         })
-    |> Jsont.Object.mem "+1" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.v1)
-    |> Jsont.Object.mem "-1" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.v1_2)
-    |> Jsont.Object.mem "confused"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.confused)
-    |> Jsont.Object.mem "eyes"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.eyes)
-    |> Jsont.Object.mem "heart"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.heart)
-    |> Jsont.Object.mem "hooray"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.hooray)
-    |> Jsont.Object.mem "laugh"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.laugh)
-    |> Jsont.Object.mem "rocket"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.rocket)
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "+1" (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.v1)
+    |> Jsont.Object.mem "-1" (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.v1_2)
+    |> Jsont.Object.mem "confused" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.confused)
+    |> Jsont.Object.mem "eyes" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.eyes)
+    |> Jsont.Object.mem "heart" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.heart)
+    |> Jsont.Object.mem "hooray" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.hooray)
+    |> Jsont.Object.mem "laugh" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.laugh)
+    |> Jsont.Object.mem "rocket" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.rocket)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -724,7 +717,7 @@ module Discussion = struct
     author_association : Discussion_author_association.t option;
     body : string;
     category : Discussion_category.t;
-    comments : int64;
+    comments : int;
     created_at : Ptime.t option;
     html_url : string;
     id : int64;
@@ -812,9 +805,8 @@ module Discussion = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
     |> Jsont.Object.mem "category" Discussion_category.jsont
          ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.mem "comments"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.comments)
+    |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1019,9 +1011,9 @@ module Fork_event_forkee = struct
     clone_url : string option;
     svn_url : string option;
     homepage : string option;
-    size : int64 option;
-    stargazers_count : int64 option;
-    watchers_count : int64 option;
+    size : int option;
+    stargazers_count : int option;
+    watchers_count : int option;
     language : string option;
     has_issues : bool option;
     has_projects : bool option;
@@ -1032,20 +1024,20 @@ module Fork_event_forkee = struct
     has_pull_requests : bool option;
     pull_request_creation_policy :
       Schemas_4e0e3409.Fork_event_forkee_pull_request_creation_policy.t option;
-    forks_count : int64 option;
+    forks_count : int option;
     mirror_url : string option;
     archived : bool option;
     disabled : bool option;
-    open_issues_count : int64 option;
+    open_issues_count : int option;
     license : Schemas_62e6ad9a.License_simple.t option;
     allow_forking : bool option;
     is_template : bool option;
     web_commit_signoff_required : bool option;
     topics : string list option;
     visibility : string option;
-    forks : int64 option;
-    open_issues : int64 option;
-    watchers : int64 option;
+    forks : int option;
+    open_issues : int option;
+    watchers : int option;
     default_branch : string option;
     public : bool option;
   }
@@ -1386,13 +1378,13 @@ module Fork_event_forkee = struct
     |> Jsont.Object.mem "homepage" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.homepage)
-    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "size" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "stargazers_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "stargazers_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stargazers_count)
-    |> Jsont.Object.mem "watchers_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "watchers_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.watchers_count)
     |> Jsont.Object.mem "language" (Jsont.option Jsont.string)
@@ -1425,7 +1417,7 @@ module Fork_event_forkee = struct
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_creation_policy)
-    |> Jsont.Object.mem "forks_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "forks_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.forks_count)
     |> Jsont.Object.mem "mirror_url" (Jsont.option Jsont.string)
@@ -1437,7 +1429,7 @@ module Fork_event_forkee = struct
     |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "open_issues_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "open_issues_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.open_issues_count)
     |> Jsont.Object.mem "license"
@@ -1460,13 +1452,13 @@ module Fork_event_forkee = struct
     |> Jsont.Object.mem "visibility" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.mem "forks" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "forks" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.forks)
-    |> Jsont.Object.mem "open_issues" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "open_issues" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "watchers" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "watchers" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.watchers)
     |> Jsont.Object.mem "default_branch" (Jsont.option Jsont.string)
@@ -1951,15 +1943,15 @@ end
 
 module Pull_request_review_comment_event_comment_reactions = struct
   type t = {
-    v1 : int64 option;
-    v1_2 : int64 option;
-    confused : int64 option;
-    eyes : int64 option;
-    heart : int64 option;
-    hooray : int64 option;
-    laugh : int64 option;
-    rocket : int64 option;
-    total_count : int64 option;
+    v1 : int option;
+    v1_2 : int option;
+    confused : int option;
+    eyes : int option;
+    heart : int option;
+    hooray : int option;
+    laugh : int option;
+    rocket : int option;
+    total_count : int option;
     url : string option;
   }
 
@@ -1978,31 +1970,31 @@ module Pull_request_review_comment_event_comment_reactions = struct
           total_count;
           url;
         })
-    |> Jsont.Object.mem "+1" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "+1" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.v1)
-    |> Jsont.Object.mem "-1" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "-1" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.v1_2)
-    |> Jsont.Object.mem "confused" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "confused" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.confused)
-    |> Jsont.Object.mem "eyes" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "eyes" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.eyes)
-    |> Jsont.Object.mem "heart" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "heart" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.heart)
-    |> Jsont.Object.mem "hooray" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "hooray" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hooray)
-    |> Jsont.Object.mem "laugh" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "laugh" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.laugh)
-    |> Jsont.Object.mem "rocket" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "rocket" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rocket)
-    |> Jsont.Object.mem "total_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -2023,8 +2015,8 @@ module Pull_request_review_comment_event_comment = struct
     pull_request_review_id : int64 option;
     diff_hunk : string;
     path : string;
-    position : int64 option;
-    original_position : int64;
+    position : int option;
+    original_position : int;
     subject_type : string option;
     commit_id : string;
     user : Pull_request_review_comment_event_comment_user.t option;
@@ -2098,10 +2090,10 @@ module Pull_request_review_comment_event_comment = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.diff_hunk)
     |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "position" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "position" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.mem "original_position"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.original_position)
     |> Jsont.Object.mem "subject_type" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2318,8 +2310,8 @@ module Commit_comment_event_comment = struct
     node_id : string option;
     body : string option;
     path : string option;
-    position : int64 option;
-    line : int64 option;
+    position : int option;
+    line : int option;
     commit_id : string option;
     user : Schemas_4aaed86b.Simple_user.t option;
     created_at : Ptime.t option;
@@ -2377,10 +2369,10 @@ module Commit_comment_event_comment = struct
     |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "position" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "position" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.line)
     |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
@@ -2461,7 +2453,7 @@ module Release_event_release = struct
     assets : Schemas_622496a3.Release_asset.t list;
     body_html : string option;
     body_text : string option;
-    mentions_count : int64 option;
+    mentions_count : int option;
     discussion_url : string option;
     reactions : Schemas_097579a1.Reaction_rollup.t option;
     is_short_description_html_truncated : bool option;
@@ -2586,7 +2578,7 @@ module Release_event_release = struct
     |> Jsont.Object.mem "body_text" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.body_text)
-    |> Jsont.Object.mem "mentions_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "mentions_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mentions_count)
     |> Jsont.Object.mem "discussion_url" (Jsont.option Jsont.string)
@@ -3238,7 +3230,7 @@ module Stargazer = struct
 end
 
 module Stargazer_history = struct
-  type t = { days : int64 list; total : int64; week : int64 }
+  type t = { days : int64 list; total : int; week : int64 }
 
   let jsont =
     Jsont.Object.map ~kind:"Stargazer_history" (fun days total week ->
@@ -3247,9 +3239,8 @@ module Stargazer_history = struct
          (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.days)
-    |> Jsont.Object.mem "total"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total)
+    |> Jsont.Object.mem "total" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.mem "week"
          (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.week)

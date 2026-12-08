@@ -249,7 +249,7 @@ module Budget = struct
   type t = {
     id : string;
     budget_type : string;
-    budget_amount : int64;
+    budget_amount : int;
     prevent_further_usage : bool;
     budget_scope : Budget_budget_scope.t;
     budget_entity_name : string option;
@@ -292,9 +292,8 @@ module Budget = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "budget_type" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.budget_type)
-    |> Jsont.Object.mem "budget_amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.budget_amount)
+    |> Jsont.Object.mem "budget_amount" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.budget_amount)
     |> Jsont.Object.mem "prevent_further_usage"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.prevent_further_usage)
@@ -339,7 +338,7 @@ module Budget = struct
 end
 
 module Get_all_budgets_effective_budget = struct
-  type t = { id : string; budget_amount : int64; consumed_amount : float }
+  type t = { id : string; budget_amount : int; consumed_amount : float }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_all_budgets_effective_budget"
@@ -347,9 +346,8 @@ module Get_all_budgets_effective_budget = struct
         { id; budget_amount; consumed_amount })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "budget_amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.budget_amount)
+    |> Jsont.Object.mem "budget_amount" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.budget_amount)
     |> Jsont.Object.mem "consumed_amount"
          (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.consumed_amount)
@@ -365,7 +363,7 @@ module Get_all_budgets = struct
     user : string option;
     effective_budget : Get_all_budgets_effective_budget.t option;
     has_next_page : bool option;
-    total_count : int64 option;
+    total_count : int option;
   }
 
   let jsont =
@@ -386,7 +384,7 @@ module Get_all_budgets = struct
     |> Jsont.Object.mem "has_next_page" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.has_next_page)
-    |> Jsont.Object.mem "total_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -456,7 +454,7 @@ module Create_budget_budget = struct
     budget_entity_name : string option;
     user : string option;
     consumed_amount : float option;
-    budget_amount : int64 option;
+    budget_amount : int option;
     prevent_further_usage : bool option;
     budget_product_sku : string option;
     budget_type : string option;
@@ -508,7 +506,7 @@ module Create_budget_budget = struct
     |> Jsont.Object.mem "consumed_amount" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.consumed_amount)
-    |> Jsont.Object.mem "budget_amount" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "budget_amount" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.budget_amount)
     |> Jsont.Object.mem "prevent_further_usage" (Jsont.option Jsont.bool)
@@ -587,7 +585,7 @@ module Get_budget = struct
     budget_scope : Create_budget_budget_budget_scope.t;
     budget_entity_name : string;
     user : string option;
-    budget_amount : int64;
+    budget_amount : int;
     prevent_further_usage : bool;
     budget_product_sku : string;
     budget_type : string;
@@ -631,9 +629,8 @@ module Get_budget = struct
     |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "budget_amount"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.budget_amount)
+    |> Jsont.Object.mem "budget_amount" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.budget_amount)
     |> Jsont.Object.mem "prevent_further_usage"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.prevent_further_usage)
@@ -691,7 +688,7 @@ module Update_budget_budget = struct
     budget_entity_name : string option;
     user : string option;
     consumed_amount : float option;
-    budget_amount : int64 option;
+    budget_amount : int option;
     prevent_further_usage : bool option;
     budget_product_sku : string option;
     budget_type : string option;
@@ -743,7 +740,7 @@ module Update_budget_budget = struct
     |> Jsont.Object.mem "consumed_amount" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.consumed_amount)
-    |> Jsont.Object.mem "budget_amount" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "budget_amount" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.budget_amount)
     |> Jsont.Object.mem "prevent_further_usage" (Jsont.option Jsont.bool)
@@ -947,7 +944,7 @@ module Billing_usage_report_usage_items_item = struct
     date : string;
     product : string;
     sku : string;
-    quantity : int64;
+    quantity : int;
     unit_type : string;
     price_per_unit : float;
     gross_amount : float;
@@ -991,9 +988,8 @@ module Billing_usage_report_usage_items_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
     |> Jsont.Object.mem "sku" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sku)
-    |> Jsont.Object.mem "quantity"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.quantity)
+    |> Jsont.Object.mem "quantity" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.quantity)
     |> Jsont.Object.mem "unitType" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_type)
     |> Jsont.Object.mem "pricePerUnit" (Openapi_runtime.lenient 0. Jsont.number)
@@ -1246,7 +1242,7 @@ module Billing_usage_report_user_usage_items_item = struct
     date : string;
     product : string;
     sku : string;
-    quantity : int64;
+    quantity : int;
     unit_type : string;
     price_per_unit : float;
     gross_amount : float;
@@ -1287,9 +1283,8 @@ module Billing_usage_report_user_usage_items_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
     |> Jsont.Object.mem "sku" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sku)
-    |> Jsont.Object.mem "quantity"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.quantity)
+    |> Jsont.Object.mem "quantity" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.quantity)
     |> Jsont.Object.mem "unitType" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_type)
     |> Jsont.Object.mem "pricePerUnit" (Openapi_runtime.lenient 0. Jsont.number)

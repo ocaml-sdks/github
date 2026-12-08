@@ -37,9 +37,9 @@ Example: [Team Environment]. *)
     label : string option;
     state : Release_asset_state.t;  (** State of the release asset. *)
     content_type : string;
-    size : int64;
+    size : int;
     digest : string option;
-    download_count : int64;
+    download_count : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     uploader : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
@@ -57,9 +57,9 @@ Example: [Team Environment]. *)
     ?label:string ->
     state:Release_asset_state.t ->
     content_type:string ->
-    size:int64 ->
+    size:int ->
     ?digest:string ->
-    download_count:int64 ->
+    download_count:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     ?uploader:Schemas_4aaed86b.Simple_user.t ->

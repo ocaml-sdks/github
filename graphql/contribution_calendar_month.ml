@@ -15,9 +15,9 @@ let name : (string, t) Selection.t =
   Field.scalar "name" "String" Field.(non_null named) Jsont.string
 
 (** How many weeks started in this month. *)
-let total_weeks : (int64, t) Selection.t =
-  Field.scalar "totalWeeks" "Int" Field.(non_null named) Scalar.int
+let total_weeks : (int, t) Selection.t =
+  Field.scalar "totalWeeks" "Int" Field.(non_null named) Scalar.small_int
 
 (** The year the month occurred in. *)
-let year : (int64, t) Selection.t =
-  Field.scalar "year" "Int" Field.(non_null named) Scalar.int
+let year : (int, t) Selection.t =
+  Field.scalar "year" "Int" Field.(non_null named) Scalar.small_int

@@ -57,7 +57,7 @@ module Check_run_output : sig
     title : string option;
     summary : string option;
     text : string option;
-    annotations_count : int64;
+    annotations_count : int;
     annotations_url : string;
   }
 
@@ -68,7 +68,7 @@ module Check_run_output : sig
     ?title:string ->
     ?summary:string ->
     ?text:string ->
-    annotations_count:int64 ->
+    annotations_count:int ->
     annotations_url:string ->
     unit ->
     t
@@ -221,10 +221,10 @@ end
 module Check_annotation : sig
   type t = {
     path : string;  (** Example: [README.md]. *)
-    start_line : int64;  (** Example: [2]. *)
-    end_line : int64;  (** Example: [2]. *)
-    start_column : int64 option;  (** Example: [5]. *)
-    end_column : int64 option;  (** Example: [10]. *)
+    start_line : int;  (** Example: [2]. *)
+    end_line : int;  (** Example: [2]. *)
+    start_column : int option;  (** Example: [5]. *)
+    end_column : int option;  (** Example: [10]. *)
     annotation_level : string option;  (** Example: [warning]. *)
     title : string option;  (** Example: [Spell Checker]. *)
     message : string option;
@@ -239,10 +239,10 @@ module Check_annotation : sig
 
   val make :
     path:string ->
-    start_line:int64 ->
-    end_line:int64 ->
-    ?start_column:int64 ->
-    ?end_column:int64 ->
+    start_line:int ->
+    end_line:int ->
+    ?start_column:int ->
+    ?end_column:int ->
     ?annotation_level:string ->
     ?title:string ->
     ?message:string ->
@@ -333,7 +333,7 @@ Example: [completed]. *)
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     head_commit : Schemas_9c5b6a99.Simple_commit.t;  (** A commit. *)
-    latest_check_runs_count : int64;
+    latest_check_runs_count : int;
     check_runs_url : string;
     rerequestable : bool option;
     runs_rerequestable : bool option;
@@ -358,7 +358,7 @@ Example: [completed]. *)
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     head_commit:Schemas_9c5b6a99.Simple_commit.t ->
-    latest_check_runs_count:int64 ->
+    latest_check_runs_count:int ->
     check_runs_url:string ->
     ?rerequestable:bool ->
     ?runs_rerequestable:bool ->

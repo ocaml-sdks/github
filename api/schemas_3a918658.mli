@@ -270,11 +270,11 @@ Example: [@@ -16,33 +16,40 @@ public class Connection : IConnection...]. *)
         (** The relative path of the file to which the comment applies.
 
 Example: [config/database.yaml]. *)
-    position : int64 option;
+    position : int option;
         (** The line index in the diff to which the comment applies. This field is closing down; use [line] instead.
 
 Example: [1]. *)
-    original_position : int64 option;
+    original_position : int option;
         (** The index of the original line in the diff to which the comment applies. This field is closing down; use [original_line] instead.
 
 Example: [4]. *)
@@ -310,21 +310,21 @@ Example: [https://api.github.com/repos/octocat/Hello-World/pulls/1]. *)
 
 Example: [OWNER]. *)
     links : Pull_request_review_comment_links.t;
-    start_line : int64 option;
+    start_line : int option;
         (** The first line of the range for a multi-line comment.
 
 Example: [2]. *)
-    original_start_line : int64 option;
+    original_start_line : int option;
         (** The first line of the range for a multi-line comment.
 
 Example: [2]. *)
     start_side : Pull_request_review_comment_start_side.t option;
         (** The side of the first line of the range for a multi-line comment. *)
-    line : int64 option;
+    line : int option;
         (** The line of the blob to which the comment applies. The last line of the range for a multi-line comment
 
 Example: [2]. *)
-    original_line : int64 option;
+    original_line : int option;
         (** The line of the blob to which the comment applies. The last line of the range for a multi-line comment
 
 Example: [2]. *)
@@ -352,8 +352,8 @@ Example: [2]. *)
     node_id:string ->
     diff_hunk:string ->
     path:string ->
-    ?position:int64 ->
-    ?original_position:int64 ->
+    ?position:int ->
+    ?original_position:int ->
     commit_id:string ->
     original_commit_id:string ->
     ?in_reply_to_id:int64 ->
@@ -365,11 +365,11 @@ Example: [2]. *)
     pull_request_url:string ->
     author_association:Schemas_99df5659.Author_association.t ->
     links:Pull_request_review_comment_links.t ->
-    ?start_line:int64 ->
-    ?original_start_line:int64 ->
+    ?start_line:int ->
+    ?original_start_line:int ->
     ?start_side:Pull_request_review_comment_start_side.t ->
-    ?line:int64 ->
-    ?original_line:int64 ->
+    ?line:int ->
+    ?original_line:int ->
     ?side:Pull_request_review_comment_side.t ->
     ?subject_type:Pull_request_review_comment_subject_type.t ->
     ?reactions:Schemas_097579a1.Reaction_rollup.t ->

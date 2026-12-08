@@ -3,23 +3,20 @@
 [@@@warning "-30"]
 
 module Rate_limit = struct
-  type t = { limit : int64; remaining : int64; reset : int64; used : int64 }
+  type t = { limit : int; remaining : int; reset : int64; used : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Rate_limit" (fun limit remaining reset used ->
         { limit; remaining; reset; used })
-    |> Jsont.Object.mem "limit"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "remaining"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.remaining)
+    |> Jsont.Object.mem "limit" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
+    |> Jsont.Object.mem "remaining" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.remaining)
     |> Jsont.Object.mem "reset"
          (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.reset)
-    |> Jsont.Object.mem "used"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.used)
+    |> Jsont.Object.mem "used" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~limit ~remaining ~reset ~used () = { limit; remaining; reset; used }

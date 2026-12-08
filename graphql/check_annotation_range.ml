@@ -16,10 +16,10 @@ type t = Types.check_annotation_range
 let make ~start_line ?start_column ~end_line ?end_column () : t =
   Input.make
     [
-      Input.field "startLine" Scalar.int start_line;
-      Input.opt "startColumn" Scalar.int start_column;
-      Input.field "endLine" Scalar.int end_line;
-      Input.opt "endColumn" Scalar.int end_column;
+      Input.field "startLine" Scalar.small_int start_line;
+      Input.opt "startColumn" Scalar.small_int start_column;
+      Input.field "endLine" Scalar.small_int end_line;
+      Input.opt "endColumn" Scalar.small_int end_column;
     ]
 
 (** [clear_start_column t] is [t] with [startColumn] set to [null]. *)

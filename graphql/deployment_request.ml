@@ -33,14 +33,14 @@ let reviewers ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
 (** The wait timer in minutes configured in the environment *)
-let wait_timer : (int64, t) Selection.t =
-  Field.scalar "waitTimer" "Int" Field.(non_null named) Scalar.int
+let wait_timer : (int, t) Selection.t =
+  Field.scalar "waitTimer" "Int" Field.(non_null named) Scalar.small_int
 
 (** The wait timer in minutes configured in the environment *)
 let wait_timer_started_at : (Ptime.t option, t) Selection.t =

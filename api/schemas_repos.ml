@@ -26,7 +26,7 @@ module Release = struct
     assets : Schemas_622496a3.Release_asset.t list;
     body_html : string option;
     body_text : string option;
-    mentions_count : int64 option;
+    mentions_count : int option;
     discussion_url : string option;
     reactions : Schemas_097579a1.Reaction_rollup.t option;
   }
@@ -145,7 +145,7 @@ module Release = struct
     |> Jsont.Object.mem "body_text" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.body_text)
-    |> Jsont.Object.mem "mentions_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "mentions_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mentions_count)
     |> Jsont.Object.mem "discussion_url" (Jsont.option Jsont.string)
@@ -497,14 +497,14 @@ end
 
 module Repository_rule_merge_queue_parameters = struct
   type t = {
-    check_response_timeout_minutes : int64;
+    check_response_timeout_minutes : int;
     grouping_strategy :
       Repository_rule_merge_queue_parameters_grouping_strategy.t;
-    max_entries_to_build : int64;
-    max_entries_to_merge : int64;
+    max_entries_to_build : int;
+    max_entries_to_merge : int;
     merge_method : Repository_rule_merge_queue_parameters_merge_method.t;
-    min_entries_to_merge : int64;
-    min_entries_to_merge_wait_minutes : int64;
+    min_entries_to_merge : int;
+    min_entries_to_merge_wait_minutes : int;
   }
 
   let jsont =
@@ -528,25 +528,25 @@ module Repository_rule_merge_queue_parameters = struct
           min_entries_to_merge_wait_minutes;
         })
     |> Jsont.Object.mem "check_response_timeout_minutes"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.check_response_timeout_minutes)
     |> Jsont.Object.mem "grouping_strategy"
          Repository_rule_merge_queue_parameters_grouping_strategy.jsont
          ~enc:(fun (r : t) -> r.grouping_strategy)
     |> Jsont.Object.mem "max_entries_to_build"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.max_entries_to_build)
     |> Jsont.Object.mem "max_entries_to_merge"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.max_entries_to_merge)
     |> Jsont.Object.mem "merge_method"
          Repository_rule_merge_queue_parameters_merge_method.jsont
          ~enc:(fun (r : t) -> r.merge_method)
     |> Jsont.Object.mem "min_entries_to_merge"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.min_entries_to_merge)
     |> Jsont.Object.mem "min_entries_to_merge_wait_minutes"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.min_entries_to_merge_wait_minutes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -715,7 +715,7 @@ end
 module Repository_rule_params_required_reviewer_configuration = struct
   type t = {
     file_patterns : string list;
-    minimum_approvals : int64;
+    minimum_approvals : int;
     reviewer : Repository_rule_params_reviewer.t;
   }
 
@@ -729,7 +729,7 @@ module Repository_rule_params_required_reviewer_configuration = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.file_patterns)
     |> Jsont.Object.mem "minimum_approvals"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.minimum_approvals)
     |> Jsont.Object.mem "reviewer" Repository_rule_params_reviewer.jsont
          ~enc:(fun (r : t) -> r.reviewer)
@@ -750,7 +750,7 @@ module Repository_rule_pull_request_parameters = struct
     require_code_owner_review : bool;
     require_extra_approval_for_unattributed_changes : bool option;
     require_last_push_approval : bool;
-    required_approving_review_count : int64;
+    required_approving_review_count : int;
     required_review_thread_resolution : bool;
     required_reviewers :
       Repository_rule_params_required_reviewer_configuration.t list option;
@@ -805,7 +805,7 @@ module Repository_rule_pull_request_parameters = struct
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.require_last_push_approval)
     |> Jsont.Object.mem "required_approving_review_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.required_approving_review_count)
     |> Jsont.Object.mem "required_review_thread_resolution"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
@@ -1408,13 +1408,13 @@ module Repository_rule_file_path_restriction = struct
 end
 
 module Repository_rule_max_file_path_length_parameters = struct
-  type t = { max_file_path_length : int64 }
+  type t = { max_file_path_length : int }
 
   let jsont =
     Jsont.Object.map ~kind:"Repository_rule_max_file_path_length_parameters"
       (fun max_file_path_length -> { max_file_path_length })
     |> Jsont.Object.mem "max_file_path_length"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.max_file_path_length)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -3103,7 +3103,7 @@ module Protected_branch_pull_request_review = struct
       option;
     dismiss_stale_reviews : bool;
     require_code_owner_reviews : bool;
-    required_approving_review_count : int64 option;
+    required_approving_review_count : int option;
     require_last_push_approval : bool option;
   }
 
@@ -3148,9 +3148,9 @@ module Protected_branch_pull_request_review = struct
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.require_code_owner_reviews)
     |> Jsont.Object.mem "required_approving_review_count"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required_approving_review_count)
+         (Jsont.option Jsont.int) ~dec_absent:Stdlib.Option.None
+         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+           r.required_approving_review_count)
     |> Jsont.Object.mem "require_last_push_approval" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_last_push_approval)

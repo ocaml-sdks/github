@@ -218,15 +218,15 @@ module Full_repository : sig
         (** Example: [https://svn.github.com/octocat/Hello-World]. *)
     homepage : string option;  (** Example: [https://github.com]. *)
     language : string option;
-    forks_count : int64;  (** Example: [9]. *)
-    stargazers_count : int64;  (** Example: [80]. *)
-    watchers_count : int64;  (** Example: [80]. *)
-    size : int64;
+    forks_count : int;  (** Example: [9]. *)
+    stargazers_count : int;  (** Example: [80]. *)
+    watchers_count : int;  (** Example: [80]. *)
+    size : int;
         (** The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created, the size is 0.
 
 Example: [108]. *)
     default_branch : string;  (** Example: [master]. *)
-    open_issues_count : int64;  (** Example: [0]. *)
+    open_issues_count : int;  (** Example: [0]. *)
     is_template : bool option;  (** Example: [true]. *)
     topics : string list option;  (** Example: [octocat]. *)
     has_issues : bool;  (** Example: [true]. *)
@@ -298,18 +298,18 @@ Example: [PR_TITLE]. *)
 Example: [PR_BODY]. *)
     allow_forking : bool option;  (** Example: [true]. *)
     web_commit_signoff_required : bool option;  (** Example: [false]. *)
-    subscribers_count : int64;  (** Example: [42]. *)
-    network_count : int64;  (** Example: [0]. *)
+    subscribers_count : int;  (** Example: [42]. *)
+    network_count : int;  (** Example: [0]. *)
     license : Schemas_62e6ad9a.License_simple.t option;  (** License Simple *)
     organization : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
     parent : Schemas_fa5c9b71.Repository.t option;
         (** A repository on GitHub. *)
     source : Schemas_fa5c9b71.Repository.t option;
         (** A repository on GitHub. *)
-    forks : int64;
+    forks : int;
     master_branch : string option;
-    open_issues : int64;
-    watchers : int64;
+    open_issues : int;
+    watchers : int;
     anonymous_access_enabled : bool option;
         (** Whether anonymous git access is allowed. *)
     code_of_conduct : Code_of_conduct_simple.t option;
@@ -376,12 +376,12 @@ Example: [PR_BODY]. *)
     svn_url:string ->
     ?homepage:string ->
     ?language:string ->
-    forks_count:int64 ->
-    stargazers_count:int64 ->
-    watchers_count:int64 ->
-    size:int64 ->
+    forks_count:int ->
+    stargazers_count:int ->
+    watchers_count:int ->
+    size:int ->
     default_branch:string ->
-    open_issues_count:int64 ->
+    open_issues_count:int ->
     ?is_template:bool ->
     ?topics:string list ->
     has_issues:bool ->
@@ -413,16 +413,16 @@ Example: [PR_BODY]. *)
     ?merge_commit_message:Full_repository_merge_commit_message.t ->
     ?allow_forking:bool ->
     ?web_commit_signoff_required:bool ->
-    subscribers_count:int64 ->
-    network_count:int64 ->
+    subscribers_count:int ->
+    network_count:int ->
     ?license:Schemas_62e6ad9a.License_simple.t ->
     ?organization:Schemas_4aaed86b.Simple_user.t ->
     ?parent:Schemas_fa5c9b71.Repository.t ->
     ?source:Schemas_fa5c9b71.Repository.t ->
-    forks:int64 ->
+    forks:int ->
     ?master_branch:string ->
-    open_issues:int64 ->
-    watchers:int64 ->
+    open_issues:int ->
+    watchers:int ->
     ?anonymous_access_enabled:bool ->
     ?code_of_conduct:Code_of_conduct_simple.t ->
     ?security_and_analysis:Schemas_5c1ea8c8.Security_and_analysis.t ->

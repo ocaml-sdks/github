@@ -405,7 +405,7 @@ end
 @canonical Github_api.Snapshot *)
 module Snapshot : sig
   type t = {
-    version : int64;  (** The version of the repository snapshot submission. *)
+    version : int;  (** The version of the repository snapshot submission. *)
     job : Snapshot_job.t;
     sha : string;
         (** The commit SHA associated with this dependency snapshot. Maximum length: 64 characters.
@@ -430,7 +430,7 @@ Example: [2020-06-13T14:52:50-05:00]. *)
   (** JSON codec. *)
 
   val make :
-    version:int64 ->
+    version:int ->
     job:Snapshot_job.t ->
     sha:string ->
     ref:string ->

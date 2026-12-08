@@ -7,8 +7,8 @@ open Graphql_select
 type t = Types.project_v2_iteration_field_iteration
 
 (** The iteration's duration in days *)
-let duration : (int64, t) Selection.t =
-  Field.scalar "duration" "Int" Field.(non_null named) Scalar.int
+let duration : (int, t) Selection.t =
+  Field.scalar "duration" "Int" Field.(non_null named) Scalar.small_int
 
 (** The iteration's ID. *)
 let id : (string, t) Selection.t =

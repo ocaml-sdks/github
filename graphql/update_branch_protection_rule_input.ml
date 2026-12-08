@@ -57,7 +57,7 @@ let make ?client_mutation_id ~branch_protection_rule_id ?pattern
       Input.field "branchProtectionRuleId" Id.jsont branch_protection_rule_id;
       Input.opt "pattern" Jsont.string pattern;
       Input.opt "requiresApprovingReviews" Jsont.bool requires_approving_reviews;
-      Input.opt "requiredApprovingReviewCount" Scalar.int
+      Input.opt "requiredApprovingReviewCount" Scalar.small_int
         required_approving_review_count;
       Input.opt "requiresCommitSignatures" Jsont.bool requires_commit_signatures;
       Input.opt "requiresLinearHistory" Jsont.bool requires_linear_history;

@@ -137,7 +137,7 @@ end
 (** Request body of {!val-create_organization_budget}. *)
 module Create_organization_budget_body : sig
   type t = {
-    budget_amount : int64 option;
+    budget_amount : int option;
         (** The budget amount in whole dollars. For license-based products, this represents the number of licenses. *)
     prevent_further_usage : bool option;
         (** Whether to prevent additional spending once the budget is exceeded. Set to [false] for an alerting-only budget, including user-level scopes. *)
@@ -179,7 +179,7 @@ Only supported for budgets with [budget_scope] of [user] *)
   (** JSON codec. *)
 
   val make :
-    ?budget_amount:int64 ->
+    ?budget_amount:int ->
     ?prevent_further_usage:bool ->
     ?budget_alerting:Create_organization_budget_body_budget_alerting.t ->
     ?budget_scope:Create_organization_budget_body_budget_scope.t ->
@@ -225,7 +225,7 @@ end
 (** Request body of {!val-update_budget_org}. *)
 module Update_budget_org_body : sig
   type t = {
-    budget_amount : int64 option;
+    budget_amount : int option;
         (** The budget amount in whole dollars. For license-based products, this represents the number of licenses. *)
     prevent_further_usage : bool option;
         (** Whether to prevent additional spending once the budget is exceeded. Set to [false] for an alerting-only budget, including user-level scopes. *)
@@ -240,7 +240,7 @@ Only supported for existing user-scoped budgets. *)
   (** JSON codec. *)
 
   val make :
-    ?budget_amount:int64 ->
+    ?budget_amount:int ->
     ?prevent_further_usage:bool ->
     ?budget_alerting:Update_budget_org_body_budget_alerting.t ->
     ?expires_at:Update_budget_org_body_expires_at.t ->

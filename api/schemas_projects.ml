@@ -737,7 +737,7 @@ module Projects_v2_iteration_settings = struct
   type t = {
     id : string;
     start_date : Ptime.date option;
-    duration : int64;
+    duration : int;
     title : Projects_v2_iteration_settings_title.t;
     completed : bool;
   }
@@ -752,9 +752,8 @@ module Projects_v2_iteration_settings = struct
          (Openapi_runtime.optional Openapi_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_date)
-    |> Jsont.Object.mem "duration"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.duration)
+    |> Jsont.Object.mem "duration" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.mem "title" Projects_v2_iteration_settings_title.jsont
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "completed" (Openapi_runtime.lenient false Jsont.bool)
@@ -767,18 +766,18 @@ end
 
 module Projects_v2_field_configuration = struct
   type t = {
-    start_day : int64 option;
-    duration : int64 option;
+    start_day : int option;
+    duration : int option;
     iterations : Projects_v2_iteration_settings.t list option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Projects_v2_field_configuration"
       (fun start_day duration iterations -> { start_day; duration; iterations })
-    |> Jsont.Object.mem "start_day" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "start_day" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_day)
-    |> Jsont.Object.mem "duration" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "duration" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.mem "iterations"
@@ -944,7 +943,7 @@ module Projects_v2_field_single_select_option = struct
 end
 
 module Projects_v2_field_iteration_configuration_iterations_item = struct
-  type t = { title : string; start_date : Ptime.date option; duration : int64 }
+  type t = { title : string; start_date : Ptime.date option; duration : int }
 
   let jsont =
     Jsont.Object.map
@@ -956,9 +955,8 @@ module Projects_v2_field_iteration_configuration_iterations_item = struct
          (Openapi_runtime.optional Openapi_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_date)
-    |> Jsont.Object.mem "duration"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.duration)
+    |> Jsont.Object.mem "duration" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~title ?start_date ~duration () = { title; start_date; duration }
@@ -967,7 +965,7 @@ end
 module Projects_v2_field_iteration_configuration = struct
   type t = {
     start_date : Ptime.date option;
-    duration : int64;
+    duration : int;
     iterations :
       Projects_v2_field_iteration_configuration_iterations_item.t list option;
   }
@@ -980,9 +978,8 @@ module Projects_v2_field_iteration_configuration = struct
          (Openapi_runtime.optional Openapi_runtime.date)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_date)
-    |> Jsont.Object.mem "duration"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.duration)
+    |> Jsont.Object.mem "duration" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.mem "iterations"
          (Jsont.option
             (Jsont.list

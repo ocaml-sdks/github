@@ -20,8 +20,8 @@ let poll (sel : ('a, Types.discussion_poll) Selection.t) :
   Field.obj "poll" "DiscussionPoll" Field.named sel
 
 (** The total number of votes that have been cast for this option. *)
-let total_vote_count : (int64, t) Selection.t =
-  Field.scalar "totalVoteCount" "Int" Field.(non_null named) Scalar.int
+let total_vote_count : (int, t) Selection.t =
+  Field.scalar "totalVoteCount" "Int" Field.(non_null named) Scalar.small_int
 
 (** Indicates if the viewer has voted for this option in the poll. *)
 let viewer_has_voted : (bool, t) Selection.t =

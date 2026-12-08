@@ -21,8 +21,8 @@ let annotations ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -73,7 +73,7 @@ let is_required ?pull_request_id ?pull_request_number () : (bool, t) Selection.t
     ~args:
       [
         Field.opt "pullRequestId" "ID" Id.jsont pull_request_id;
-        Field.opt "pullRequestNumber" "Int" Scalar.int pull_request_number;
+        Field.opt "pullRequestNumber" "Int" Scalar.small_int pull_request_number;
       ]
     Jsont.bool
 
@@ -126,9 +126,9 @@ let steps ?after ?before ?first ?last ?number
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
-        Field.opt "number" "Int" Scalar.int number;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
+        Field.opt "number" "Int" Scalar.small_int number;
       ]
     sel
 

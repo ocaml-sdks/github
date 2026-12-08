@@ -105,8 +105,8 @@ let last_edited_at : (Ptime.t option, t) Selection.t =
   Field.scalar "lastEditedAt" "DateTime" Field.named Scalar.date_time
 
 (** The end line number on the file to which the comment applies *)
-let line : (int64 option, t) Selection.t =
-  Field.scalar "line" "Int" Field.named Scalar.int
+let line : (int option, t) Selection.t =
+  Field.scalar "line" "Int" Field.named Scalar.small_int
 
 (** Returns why the comment was minimized. One of [abuse], [off-topic], [outdated], [resolved], [duplicate], [spam], and [low-quality]. Note that the case and formatting of these values differs from the inputs to the [MinimizeComment] mutation. *)
 let minimized_reason : (string option, t) Selection.t =
@@ -118,16 +118,18 @@ let original_commit (sel : ('a, Types.commit) Selection.t) :
   Field.obj "originalCommit" "Commit" Field.named sel
 
 (** The end line number on the file to which the comment applied when it was first created *)
-let original_line : (int64 option, t) Selection.t =
-  Field.scalar "originalLine" "Int" Field.named Scalar.int
+let original_line : (int option, t) Selection.t =
+  Field.scalar "originalLine" "Int" Field.named Scalar.small_int
 
 include (
   struct
-    let original_position : (int64, t) Selection.t =
-      Field.scalar "originalPosition" "Int" Field.(non_null named) Scalar.int
+    let original_position : (int, t) Selection.t =
+      Field.scalar "originalPosition" "Int"
+        Field.(non_null named)
+        Scalar.small_int
   end :
     sig
-      val original_position : (int64, t) Selection.t
+      val original_position : (int, t) Selection.t
       [@@ocaml.deprecated
         "We are phasing out diff-relative positioning for PR comments Removal \
          on 2023-10-01 UTC."]
@@ -135,8 +137,8 @@ include (
     end)
 
 (** The start line number on the file to which the comment applied when it was first created *)
-let original_start_line : (int64 option, t) Selection.t =
-  Field.scalar "originalStartLine" "Int" Field.named Scalar.int
+let original_start_line : (int option, t) Selection.t =
+  Field.scalar "originalStartLine" "Int" Field.named Scalar.small_int
 
 (** Identifies when the comment body is outdated *)
 let outdated : (bool, t) Selection.t =
@@ -148,11 +150,11 @@ let path : (string, t) Selection.t =
 
 include (
   struct
-    let position : (int64 option, t) Selection.t =
-      Field.scalar "position" "Int" Field.named Scalar.int
+    let position : (int option, t) Selection.t =
+      Field.scalar "position" "Int" Field.named Scalar.small_int
   end :
     sig
-      val position : (int64 option, t) Selection.t
+      val position : (int option, t) Selection.t
       [@@ocaml.deprecated
         "We are phasing out diff-relative positioning for PR comments Use the \
          `line` and `startLine` fields instead, which are file line numbers \
@@ -196,8 +198,8 @@ let reactions ?after ?before ?first ?last ?content ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "content" "ReactionContent" Reaction_content.jsont content;
         Field.opt "orderBy" "ReactionOrder" Input.jsont
           (order_by : Types.reaction_order option);
@@ -219,8 +221,8 @@ let resource_path : (Types.uri, t) Selection.t =
   Field.scalar "resourcePath" "URI" Field.(non_null named) Uri.jsont
 
 (** The start line number on the file to which the comment applies *)
-let start_line : (int64 option, t) Selection.t =
-  Field.scalar "startLine" "Int" Field.named Scalar.int
+let start_line : (int option, t) Selection.t =
+  Field.scalar "startLine" "Int" Field.named Scalar.small_int
 
 (** Identifies the state of the comment. *)
 let state : (Types.pull_request_review_comment_state, t) Selection.t =
@@ -258,8 +260,8 @@ let user_content_edits ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 

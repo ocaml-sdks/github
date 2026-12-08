@@ -19,8 +19,8 @@ let database_id : (int64 option, t) Selection.t =
   Field.scalar "databaseId" "Int" Field.named Scalar.int
 
 (** The duration of the iteration in days. *)
-let duration : (int64, t) Selection.t =
-  Field.scalar "duration" "Int" Field.(non_null named) Scalar.int
+let duration : (int, t) Selection.t =
+  Field.scalar "duration" "Int" Field.(non_null named) Scalar.small_int
 
 (** The project field that contains this value. *)
 let field (sel : ('a, Types.project_v2_field_configuration) Selection.t) :

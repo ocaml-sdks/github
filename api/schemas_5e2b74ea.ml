@@ -24,8 +24,8 @@ module Milestone = struct
     title : string;
     description : string option;
     creator : Schemas_4aaed86b.Simple_user.t option;
-    open_issues : int64;
-    closed_issues : int64;
+    open_issues : int;
+    closed_issues : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     closed_at : Ptime.t option;
@@ -91,12 +91,10 @@ module Milestone = struct
     |> Jsont.Object.mem "creator"
          (Jsont.option Schemas_4aaed86b.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "open_issues"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "closed_issues"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.closed_issues)
+    |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
+    |> Jsont.Object.mem "closed_issues" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.closed_issues)
     |> Jsont.Object.mem "created_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none

@@ -210,7 +210,7 @@ module Branch_with_protection : sig
     protection : Branch_protection.t;  (** Branch Protection *)
     protection_url : string;
     pattern : string option;  (** Example: ["mas*"]. *)
-    required_approving_review_count : int64 option;  (** Example: [1]. *)
+    required_approving_review_count : int option;  (** Example: [1]. *)
   }
 
   val jsont : t Jsont.t
@@ -224,7 +224,7 @@ module Branch_with_protection : sig
     protection:Branch_protection.t ->
     protection_url:string ->
     ?pattern:string ->
-    ?required_approving_review_count:int64 ->
+    ?required_approving_review_count:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -333,7 +333,7 @@ module Protected_branch_required_pull_request_reviews : sig
     url : string;
     dismiss_stale_reviews : bool option;
     require_code_owner_reviews : bool option;
-    required_approving_review_count : int64 option;
+    required_approving_review_count : int option;
     require_last_push_approval : bool option;
         (** Whether the most recent push must be approved by someone other than the person who pushed it. *)
     dismissal_restrictions :
@@ -352,7 +352,7 @@ module Protected_branch_required_pull_request_reviews : sig
     url:string ->
     ?dismiss_stale_reviews:bool ->
     ?require_code_owner_reviews:bool ->
-    ?required_approving_review_count:int64 ->
+    ?required_approving_review_count:int ->
     ?require_last_push_approval:bool ->
     ?dismissal_restrictions:
       Protected_branch_required_pull_request_reviews_dismissal_restrictions.t ->
@@ -484,11 +484,10 @@ end
 @canonical Github_api.Codeowners_errors_errors_item *)
 module Codeowners_errors_errors_item : sig
   type t = {
-    line : int64;
-        (** The line number where this errors occurs.
+    line : int;  (** The line number where this errors occurs.
 
 Example: [7]. *)
-    column : int64;
+    column : int;
         (** The column number where this errors occurs.
 
 Example: [3]. *)
@@ -517,8 +516,8 @@ Example: [.github/CODEOWNERS]. *)
   (** JSON codec. *)
 
   val make :
-    line:int64 ->
-    column:int64 ->
+    line:int ->
+    column:int ->
     ?source:string ->
     kind:string ->
     ?suggestion:string ->
@@ -802,7 +801,7 @@ module Combined_commit_status : sig
     state : string;
     statuses : Simple_commit_status.t list;
     sha : string;
-    total_count : int64;
+    total_count : int;
     repository : Schemas_4e0e3409.Minimal_repository.t;
         (** Minimal Repository *)
     commit_url : string;
@@ -816,7 +815,7 @@ module Combined_commit_status : sig
     state:string ->
     statuses:Simple_commit_status.t list ->
     sha:string ->
-    total_count:int64 ->
+    total_count:int ->
     repository:Schemas_4e0e3409.Minimal_repository.t ->
     commit_url:string ->
     url:string ->
@@ -912,7 +911,7 @@ end
 @canonical Github_api.Community_profile *)
 module Community_profile : sig
   type t = {
-    health_percentage : int64;  (** Example: [100]. *)
+    health_percentage : int;  (** Example: [100]. *)
     description : string option;
         (** Example: [My first repository on GitHub!]. *)
     documentation : string option;  (** Example: [example.com]. *)
@@ -925,7 +924,7 @@ module Community_profile : sig
   (** JSON codec. *)
 
   val make :
-    health_percentage:int64 ->
+    health_percentage:int ->
     ?description:string ->
     ?documentation:string ->
     files:Community_profile_files.t ->
@@ -974,9 +973,9 @@ module Commit_comparison : sig
     base_commit : Schemas_b65dced7.Commit.t;  (** Commit *)
     merge_base_commit : Schemas_b65dced7.Commit.t;  (** Commit *)
     status : Commit_comparison_status.t;  (** Example: [ahead]. *)
-    ahead_by : int64;  (** Example: [4]. *)
-    behind_by : int64;  (** Example: [5]. *)
-    total_commits : int64;  (** Example: [6]. *)
+    ahead_by : int;  (** Example: [4]. *)
+    behind_by : int;  (** Example: [5]. *)
+    total_commits : int;  (** Example: [6]. *)
     commits : Schemas_b65dced7.Commit.t list;
     files : Schemas_b65dced7.Diff_entry.t list option;
   }
@@ -993,9 +992,9 @@ module Commit_comparison : sig
     base_commit:Schemas_b65dced7.Commit.t ->
     merge_base_commit:Schemas_b65dced7.Commit.t ->
     status:Commit_comparison_status.t ->
-    ahead_by:int64 ->
-    behind_by:int64 ->
-    total_commits:int64 ->
+    ahead_by:int ->
+    behind_by:int ->
+    total_commits:int ->
     commits:Schemas_b65dced7.Commit.t list ->
     ?files:Schemas_b65dced7.Diff_entry.t list ->
     unit ->
@@ -1010,7 +1009,7 @@ module Content_file : sig
   type t = {
     type_ : string;
     encoding : string;
-    size : int64;
+    size : int;
     name : string;
     path : string;
     content : string;
@@ -1031,7 +1030,7 @@ module Content_file : sig
   val make :
     type_:string ->
     encoding:string ->
-    size:int64 ->
+    size:int ->
     name:string ->
     path:string ->
     content:string ->
@@ -1055,7 +1054,7 @@ module Content_symlink : sig
   type t = {
     type_ : string;
     target : string;
-    size : int64;
+    size : int;
     name : string;
     path : string;
     sha : string;
@@ -1072,7 +1071,7 @@ module Content_symlink : sig
   val make :
     type_:string ->
     target:string ->
-    size:int64 ->
+    size:int ->
     name:string ->
     path:string ->
     sha:string ->
@@ -1093,7 +1092,7 @@ module Content_submodule : sig
   type t = {
     type_ : string;
     submodule_git_url : string;
-    size : int64;
+    size : int;
     name : string;
     path : string;
     sha : string;
@@ -1110,7 +1109,7 @@ module Content_submodule : sig
   val make :
     type_:string ->
     submodule_git_url:string ->
-    size:int64 ->
+    size:int ->
     name:string ->
     path:string ->
     sha:string ->
@@ -1145,7 +1144,7 @@ module File_commit_content : sig
     name : string option;
     path : string option;
     sha : string option;
-    size : int64 option;
+    size : int option;
     url : string option;
     html_url : string option;
     git_url : string option;
@@ -1161,7 +1160,7 @@ module File_commit_content : sig
     ?name:string ->
     ?path:string ->
     ?sha:string ->
-    ?size:int64 ->
+    ?size:int ->
     ?url:string ->
     ?html_url:string ->
     ?git_url:string ->
@@ -1301,7 +1300,7 @@ module Contributor : sig
     received_events_url : string option;
     type_ : string;
     site_admin : bool option;
-    contributions : int64;
+    contributions : int;
     email : string option;
     name : string option;
     user_view_type : string option;
@@ -1329,7 +1328,7 @@ module Contributor : sig
     ?received_events_url:string ->
     type_:string ->
     ?site_admin:bool ->
-    contributions:int64 ->
+    contributions:int ->
     ?email:string ->
     ?name:string ->
     ?user_view_type:string ->
@@ -1456,7 +1455,7 @@ module Environment_protection_rules_item_with_wait_timer : sig
     id : int64;  (** Example: [3515]. *)
     node_id : string;  (** Example: [MDQ6R2F0ZTM1MTU=]. *)
     type_ : string;  (** Example: [wait_timer]. *)
-    wait_timer : int64 option;
+    wait_timer : int option;
         (** The amount of time to delay a job after the job is initially triggered. The time (in minutes) must be an integer between 0 and 43,200 (30 days).
 
 Example: [30]. *)
@@ -1466,7 +1465,7 @@ Example: [30]. *)
   (** JSON codec. *)
 
   val make :
-    id:int64 -> node_id:string -> type_:string -> ?wait_timer:int64 -> unit -> t
+    id:int64 -> node_id:string -> type_:string -> ?wait_timer:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1810,7 +1809,7 @@ end
 @canonical Github_api.Hook_response *)
 module Hook_response : sig
   type t = {
-    code : int64 option;
+    code : int option;
     status : string option;
     message : string option;
   }
@@ -1818,7 +1817,7 @@ module Hook_response : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?code:int64 -> ?status:string -> ?message:string -> unit -> t
+  val make : ?code:int -> ?status:string -> ?message:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2199,7 +2198,7 @@ module Page_build : sig
     error : Page_build_error.t;
     pusher : Schemas_4aaed86b.Simple_user.t option;  (** A GitHub user. *)
     commit : string;
-    duration : int64;
+    duration : int;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
   }
@@ -2213,7 +2212,7 @@ module Page_build : sig
     error:Page_build_error.t ->
     ?pusher:Schemas_4aaed86b.Simple_user.t ->
     commit:string ->
-    duration:int64 ->
+    duration:int ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     unit ->

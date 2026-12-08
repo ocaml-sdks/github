@@ -5,10 +5,10 @@
 module Organization_full_plan = struct
   type t = {
     name : string;
-    space : int64;
-    private_repos : int64;
-    filled_seats : int64 option;
-    seats : int64 option;
+    space : int;
+    private_repos : int;
+    filled_seats : int option;
+    seats : int option;
   }
 
   let jsont =
@@ -17,16 +17,14 @@ module Organization_full_plan = struct
         { name; space; private_repos; filled_seats; seats })
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "space"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.space)
-    |> Jsont.Object.mem "private_repos"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.private_repos)
-    |> Jsont.Object.mem "filled_seats" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "space" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.space)
+    |> Jsont.Object.mem "private_repos" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.private_repos)
+    |> Jsont.Object.mem "filled_seats" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filled_seats)
-    |> Jsont.Object.mem "seats" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "seats" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.seats)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -45,7 +43,7 @@ module Organization_invitation = struct
     failed_at : string option;
     failed_reason : string option;
     inviter : Schemas_4aaed86b.Simple_user.t;
-    team_count : int64;
+    team_count : int;
     node_id : string;
     invitation_teams_url : string;
     invitation_source : string option;
@@ -99,9 +97,8 @@ module Organization_invitation = struct
          ~enc:(fun (r : t) -> r.failed_reason)
     |> Jsont.Object.mem "inviter" Schemas_4aaed86b.Simple_user.jsont
          ~enc:(fun (r : t) -> r.inviter)
-    |> Jsont.Object.mem "team_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.team_count)
+    |> Jsont.Object.mem "team_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.team_count)
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
     |> Jsont.Object.mem "invitation_teams_url"

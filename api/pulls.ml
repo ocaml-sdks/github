@@ -411,10 +411,10 @@ module Create_review_comment_body = struct
     body : string;
     commit_id : string;
     path : string;
-    position : int64 option;
+    position : int option;
     side : Create_review_comment_body_side.t option;
-    line : int64 option;
-    start_line : int64 option;
+    line : int option;
+    start_line : int option;
     start_side : Create_review_comment_body_start_side.t option;
     in_reply_to : int64 option;
     subject_type : Create_review_comment_body_subject_type.t option;
@@ -452,17 +452,17 @@ module Create_review_comment_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_id)
     |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "position" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "position" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.mem "side"
          (Jsont.option Create_review_comment_body_side.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.side)
-    |> Jsont.Object.mem "line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.line)
-    |> Jsont.Object.mem "start_line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "start_line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_line)
     |> Jsont.Object.mem "start_side"
@@ -760,11 +760,11 @@ end
 module Create_review_body_comments_item = struct
   type t = {
     path : string;
-    position : int64 option;
+    position : int option;
     body : string;
-    line : int64 option;
+    line : int option;
     side : string option;
-    start_line : int64 option;
+    start_line : int option;
     start_side : string option;
   }
 
@@ -774,18 +774,18 @@ module Create_review_body_comments_item = struct
         { path; position; body; line; side; start_line; start_side })
     |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "position" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "position" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.line)
     |> Jsont.Object.mem "side" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.side)
-    |> Jsont.Object.mem "start_line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "start_line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_line)
     |> Jsont.Object.mem "start_side" (Jsont.option Jsont.string)

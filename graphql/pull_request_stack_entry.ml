@@ -11,8 +11,8 @@ let id : (t Id.t, t) Selection.t =
   Field.scalar "id" "ID" Field.(non_null named) Id.jsont
 
 (** This entry's position in the stack, where 1 is the closest to the base branch, 2 is stacked on top of 1, etc. *)
-let position : (int64, t) Selection.t =
-  Field.scalar "position" "Int" Field.(non_null named) Scalar.int
+let position : (int, t) Selection.t =
+  Field.scalar "position" "Int" Field.(non_null named) Scalar.small_int
 
 (** The pull request that occupies this position in the stack *)
 let pull_request (sel : ('a, Types.pull_request) Selection.t) :

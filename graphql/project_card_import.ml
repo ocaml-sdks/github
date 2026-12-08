@@ -15,5 +15,5 @@ let make ~repository ~number () : t =
   Input.make
     [
       Input.field "repository" Jsont.string repository;
-      Input.field "number" Scalar.int number;
+      Input.field "number" Scalar.small_int number;
     ]

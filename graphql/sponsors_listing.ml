@@ -122,8 +122,8 @@ let tiers ?after ?before ?first ?last ?order_by ?include_unpublished
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "SponsorsTierOrder" Input.jsont
           (order_by : Types.sponsors_tier_order option);
         Field.opt "includeUnpublished" "Boolean" Jsont.bool include_unpublished;

@@ -122,15 +122,15 @@ module Import : sig
     status_text : string option;
     failed_step : string option;
     error_message : string option;
-    import_percent : int64 option;
-    commit_count : int64 option;
-    push_percent : int64 option;
+    import_percent : int option;
+    commit_count : int option;
+    push_percent : int option;
     has_large_files : bool option;
     large_files_size : int64 option;
-    large_files_count : int64 option;
+    large_files_count : int option;
     project_choices : Import_project_choices_item.t list option;
     message : string option;
-    authors_count : int64 option;
+    authors_count : int option;
     url : string;
     html_url : string;
     authors_url : string;
@@ -151,15 +151,15 @@ module Import : sig
     ?status_text:string ->
     ?failed_step:string ->
     ?error_message:string ->
-    ?import_percent:int64 ->
-    ?commit_count:int64 ->
-    ?push_percent:int64 ->
+    ?import_percent:int ->
+    ?commit_count:int ->
+    ?push_percent:int ->
     ?has_large_files:bool ->
     ?large_files_size:int64 ->
-    ?large_files_count:int64 ->
+    ?large_files_count:int ->
     ?project_choices:Import_project_choices_item.t list ->
     ?message:string ->
-    ?authors_count:int64 ->
+    ?authors_count:int ->
     url:string ->
     html_url:string ->
     authors_url:string ->
@@ -204,12 +204,12 @@ end
 
 @canonical Github_api.Porter_large_file *)
 module Porter_large_file : sig
-  type t = { ref_name : string; path : string; oid : string; size : int64 }
+  type t = { ref_name : string; path : string; oid : string; size : int }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ref_name:string -> path:string -> oid:string -> size:int64 -> unit -> t
+    ref_name:string -> path:string -> oid:string -> size:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

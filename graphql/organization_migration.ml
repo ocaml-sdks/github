@@ -23,8 +23,8 @@ let id : (t Id.t, t) Selection.t =
   Field.scalar "id" "ID" Field.(non_null named) Id.jsont
 
 (** The remaining amount of repos to be migrated. *)
-let remaining_repositories_count : (int64 option, t) Selection.t =
-  Field.scalar "remainingRepositoriesCount" "Int" Field.named Scalar.int
+let remaining_repositories_count : (int option, t) Selection.t =
+  Field.scalar "remainingRepositoriesCount" "Int" Field.named Scalar.small_int
 
 (** The name of the source organization to be migrated. *)
 let source_org_name : (string, t) Selection.t =
@@ -45,5 +45,5 @@ let target_org_name : (string, t) Selection.t =
   Field.scalar "targetOrgName" "String" Field.(non_null named) Jsont.string
 
 (** The total amount of repositories to be migrated. *)
-let total_repositories_count : (int64 option, t) Selection.t =
-  Field.scalar "totalRepositoriesCount" "Int" Field.named Scalar.int
+let total_repositories_count : (int option, t) Selection.t =
+  Field.scalar "totalRepositoriesCount" "Int" Field.named Scalar.small_int

@@ -148,7 +148,7 @@ Example: [42]. *)
 Example: [Team Environment]. *)
     full_name : string;  (** Example: [octocat/Hello-World]. *)
     license : Schemas_62e6ad9a.License_simple.t option;  (** License Simple *)
-    forks : int64;
+    forks : int;
     permissions : Schemas_7658fc2c.Repository_permissions.t option;
     owner : Schemas_4aaed86b.Simple_user.t;  (** A GitHub user. *)
     private_ : bool;  (** Whether the repository is private or public. *)
@@ -240,10 +240,10 @@ Example: [Team Environment]. *)
         (** Example: [https://svn.github.com/octocat/Hello-World]. *)
     homepage : string option;  (** Example: [https://github.com]. *)
     language : string option;
-    forks_count : int64;  (** Example: [9]. *)
-    stargazers_count : int64;  (** Example: [80]. *)
-    watchers_count : int64;  (** Example: [80]. *)
-    size : int64;
+    forks_count : int;  (** Example: [9]. *)
+    stargazers_count : int;  (** Example: [80]. *)
+    watchers_count : int;  (** Example: [80]. *)
+    size : int;
         (** The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created, the size is 0.
 
 Example: [108]. *)
@@ -251,7 +251,7 @@ Example: [108]. *)
         (** The default branch of the repository.
 
 Example: [master]. *)
-    open_issues_count : int64;  (** Example: [0]. *)
+    open_issues_count : int;  (** Example: [0]. *)
     is_template : bool option;
         (** Whether this repository acts as a template that can be used to generate new repositories.
 
@@ -343,8 +343,8 @@ Example: [true]. *)
     allow_forking : bool option;  (** Whether to allow forking this repo *)
     web_commit_signoff_required : bool option;
         (** Whether to require contributors to sign off on web-based commits *)
-    open_issues : int64;
-    watchers : int64;
+    open_issues : int;
+    watchers : int;
     starred_at : string option;  (** Example: ["2020-07-09T00:17:42Z"]. *)
     anonymous_access_enabled : bool option;
         (** Whether anonymous git access is enabled for this repository *)
@@ -361,7 +361,7 @@ Example: [true]. *)
     name:string ->
     full_name:string ->
     ?license:Schemas_62e6ad9a.License_simple.t ->
-    forks:int64 ->
+    forks:int ->
     ?permissions:Schemas_7658fc2c.Repository_permissions.t ->
     owner:Schemas_4aaed86b.Simple_user.t ->
     private_:bool ->
@@ -412,12 +412,12 @@ Example: [true]. *)
     svn_url:string ->
     ?homepage:string ->
     ?language:string ->
-    forks_count:int64 ->
-    stargazers_count:int64 ->
-    watchers_count:int64 ->
-    size:int64 ->
+    forks_count:int ->
+    stargazers_count:int ->
+    watchers_count:int ->
+    size:int ->
     default_branch:string ->
-    open_issues_count:int64 ->
+    open_issues_count:int ->
     ?is_template:bool ->
     ?topics:string list ->
     has_issues:bool ->
@@ -446,8 +446,8 @@ Example: [true]. *)
     ?allow_merge_commit:bool ->
     ?allow_forking:bool ->
     ?web_commit_signoff_required:bool ->
-    open_issues:int64 ->
-    watchers:int64 ->
+    open_issues:int ->
+    watchers:int ->
     ?starred_at:string ->
     ?anonymous_access_enabled:bool ->
     ?code_search_index_status:Repository_code_search_index_status.t ->

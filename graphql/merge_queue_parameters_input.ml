@@ -21,14 +21,14 @@ let make ~check_response_timeout_minutes ~grouping_strategy
     ~min_entries_to_merge ~min_entries_to_merge_wait_minutes () : t =
   Input.make
     [
-      Input.field "checkResponseTimeoutMinutes" Scalar.int
+      Input.field "checkResponseTimeoutMinutes" Scalar.small_int
         check_response_timeout_minutes;
       Input.field "groupingStrategy" Merge_queue_grouping_strategy.jsont
         grouping_strategy;
-      Input.field "maxEntriesToBuild" Scalar.int max_entries_to_build;
-      Input.field "maxEntriesToMerge" Scalar.int max_entries_to_merge;
+      Input.field "maxEntriesToBuild" Scalar.small_int max_entries_to_build;
+      Input.field "maxEntriesToMerge" Scalar.small_int max_entries_to_merge;
       Input.field "mergeMethod" Merge_queue_merge_method.jsont merge_method;
-      Input.field "minEntriesToMerge" Scalar.int min_entries_to_merge;
-      Input.field "minEntriesToMergeWaitMinutes" Scalar.int
+      Input.field "minEntriesToMerge" Scalar.small_int min_entries_to_merge;
+      Input.field "minEntriesToMergeWaitMinutes" Scalar.small_int
         min_entries_to_merge_wait_minutes;
     ]

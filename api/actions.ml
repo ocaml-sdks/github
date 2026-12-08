@@ -461,7 +461,7 @@ module Create_hosted_runner_for_org_body = struct
     image : Create_hosted_runner_for_org_body_image.t;
     size : string;
     runner_group_id : int64;
-    maximum_runners : int64 option;
+    maximum_runners : int option;
     enable_static_ip : bool option;
     image_gen : bool option;
   }
@@ -495,7 +495,7 @@ module Create_hosted_runner_for_org_body = struct
     |> Jsont.Object.mem "runner_group_id"
          (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.runner_group_id)
-    |> Jsont.Object.mem "maximum_runners" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "maximum_runners" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.maximum_runners)
     |> Jsont.Object.mem "enable_static_ip" (Jsont.option Jsont.bool)
@@ -521,16 +521,15 @@ end
 
 module List_custom_images_for_org_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     images : Actions_hosted_runner_custom_image.t list;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"List_custom_images_for_org_response"
       (fun total_count images -> { total_count; images })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "images"
          (Openapi_runtime.lenient []
             (Jsont.list Actions_hosted_runner_custom_image.jsont))
@@ -543,16 +542,15 @@ end
 
 module List_custom_image_versions_for_org_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     image_versions : Actions_hosted_runner_custom_image_version.t list;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"List_custom_image_versions_for_org_response"
       (fun total_count image_versions -> { total_count; image_versions })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "image_versions"
          (Openapi_runtime.lenient []
             (Jsont.list Actions_hosted_runner_custom_image_version.jsont))
@@ -565,7 +563,7 @@ end
 
 module Get_hosted_runners_github_owned_images_for_org_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     images : Actions_hosted_runner_curated_image.t list;
   }
 
@@ -573,9 +571,8 @@ module Get_hosted_runners_github_owned_images_for_org_response = struct
     Jsont.Object.map
       ~kind:"Get_hosted_runners_github_owned_images_for_org_response"
       (fun total_count images -> { total_count; images })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "images"
          (Openapi_runtime.lenient []
             (Jsont.list Actions_hosted_runner_curated_image.jsont))
@@ -591,16 +588,15 @@ module Get_hosted_runners_partner_images_for_org_response =
 
 module Get_hosted_runners_machine_specs_for_org_response = struct
   type t = {
-    total_count : int64;
+    total_count : int;
     machine_specs : Actions_hosted_runner_machine_spec.t list;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_hosted_runners_machine_specs_for_org_response"
       (fun total_count machine_specs -> { total_count; machine_specs })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "machine_specs"
          (Openapi_runtime.lenient []
             (Jsont.list Actions_hosted_runner_machine_spec.jsont))
@@ -612,14 +608,13 @@ module Get_hosted_runners_machine_specs_for_org_response = struct
 end
 
 module Get_hosted_runners_platforms_for_org_response = struct
-  type t = { total_count : int64; platforms : string list }
+  type t = { total_count : int; platforms : string list }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_hosted_runners_platforms_for_org_response"
       (fun total_count platforms -> { total_count; platforms })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "platforms"
          (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -653,7 +648,7 @@ module Update_hosted_runner_for_org_body = struct
   type t = {
     name : string option;
     runner_group_id : int64 option;
-    maximum_runners : int64 option;
+    maximum_runners : int option;
     enable_static_ip : bool option;
     size : string option;
     image_source : Update_hosted_runner_for_org_body_image_source.t option;
@@ -692,7 +687,7 @@ module Update_hosted_runner_for_org_body = struct
     |> Jsont.Object.mem "runner_group_id" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.runner_group_id)
-    |> Jsont.Object.mem "maximum_runners" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "maximum_runners" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.maximum_runners)
     |> Jsont.Object.mem "enable_static_ip" (Jsont.option Jsont.bool)
@@ -838,17 +833,14 @@ end
 
 module List_selected_repositories_self_hosted_runners_organization_response =
 struct
-  type t = {
-    total_count : int64 option;
-    repositories : Repository.t list option;
-  }
+  type t = { total_count : int option; repositories : Repository.t list option }
 
   let jsont =
     Jsont.Object.map
       ~kind:
         "List_selected_repositories_self_hosted_runners_organization_response"
       (fun total_count repositories -> { total_count; repositories })
-    |> Jsont.Object.mem "total_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "repositories"
@@ -877,14 +869,13 @@ module Set_selected_repositories_self_hosted_runners_organization_body = struct
 end
 
 module Get_org_actions_policies_response = struct
-  type t = { total_count : int64; policies : Actions_policy.t list }
+  type t = { total_count : int; policies : Actions_policy.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_org_actions_policies_response"
       (fun total_count policies -> { total_count; policies })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "policies"
          (Openapi_runtime.lenient [] (Jsont.list Actions_policy.jsont))
          ~dec_absent:[]
@@ -1283,14 +1274,13 @@ module Generate_runner_jitconfig_for_org_response = struct
 end
 
 module List_labels_for_self_hosted_runner_for_org_response = struct
-  type t = { total_count : int64; labels : Runner_label.t list }
+  type t = { total_count : int; labels : Runner_label.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_labels_for_self_hosted_runner_for_org_response"
       (fun total_count labels -> { total_count; labels })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "labels"
          (Openapi_runtime.lenient [] (Jsont.list Runner_label.jsont))
          ~dec_absent:[]
@@ -1395,14 +1385,13 @@ module Create_or_update_org_secret_body = struct
 end
 
 module List_selected_repos_for_org_secret_response = struct
-  type t = { total_count : int64; repositories : Minimal_repository.t list }
+  type t = { total_count : int; repositories : Minimal_repository.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"List_selected_repos_for_org_secret_response"
       (fun total_count repositories -> { total_count; repositories })
-    |> Jsont.Object.mem "total_count"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_count)
+    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
     |> Jsont.Object.mem "repositories"
          (Openapi_runtime.lenient [] (Jsont.list Minimal_repository.jsont))
          ~dec_absent:[]
@@ -1875,7 +1864,7 @@ module List_concurrency_groups_for_workflow_run_item_group_members_item = struct
     run_name : string;
     run_url : string option;
     run_html_url : string option;
-    position : int64;
+    position : int;
     position_url : string;
     job_id : int64 option;
     job_name : string option;
@@ -1923,9 +1912,8 @@ module List_concurrency_groups_for_workflow_run_item_group_members_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.run_url)
     |> Jsont.Object.mem "run_html_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.run_html_url)
-    |> Jsont.Object.mem "position"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.position)
+    |> Jsont.Object.mem "position" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.mem "position_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.position_url)
     |> Jsont.Object.mem "job_id" (Jsont.option Openapi_runtime.int64)
@@ -3955,9 +3943,9 @@ let get_concurrency_group_for_repository ~owner ~repo ~concurrency_group_name
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "ahead_of_run" Stdlib.Int64.to_string
+           Openapi_runtime.Query.opt "ahead_of_run" Stdlib.string_of_int
              ahead_of_run;
-           Openapi_runtime.Query.opt "ahead_of_job" Stdlib.Int64.to_string
+           Openapi_runtime.Query.opt "ahead_of_job" Stdlib.string_of_int
              ahead_of_job;
          ])
     ~response:(Openapi_runtime.Json Concurrency_group.jsont) ()

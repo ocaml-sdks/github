@@ -23,8 +23,8 @@ let pattern : (string, t) Selection.t =
   Field.scalar "pattern" "String" Field.(non_null named) Jsont.string
 
 (** Number of approving reviews required to update matching branches. *)
-let required_approving_review_count : (int64 option, t) Selection.t =
-  Field.scalar "requiredApprovingReviewCount" "Int" Field.named Scalar.int
+let required_approving_review_count : (int option, t) Selection.t =
+  Field.scalar "requiredApprovingReviewCount" "Int" Field.named Scalar.small_int
 
 (** List of required status check contexts that must pass for commits to be accepted to matching branches. *)
 let required_status_check_contexts : (string option list option, t) Selection.t

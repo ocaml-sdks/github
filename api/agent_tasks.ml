@@ -243,7 +243,7 @@ module List_tasks_for_repo_item = struct
     owner : List_tasks_for_repo_item_owner.t option;
     repository : List_tasks_for_repo_item_repository.t option;
     state : List_tasks_for_repo_item_state.t;
-    session_count : int64 option;
+    session_count : int option;
     artifacts : List_tasks_for_repo_item_artifacts_item.t list option;
     archived_at : Ptime.t option;
     updated_at : Ptime.t option;
@@ -323,7 +323,7 @@ module List_tasks_for_repo_item = struct
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "state" List_tasks_for_repo_item_state.jsont
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "session_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "session_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_count)
     |> Jsont.Object.mem "artifacts"
@@ -717,7 +717,7 @@ module Get_task_by_repo_and_id_response = struct
     owner : List_tasks_for_repo_item_owner.t option;
     repository : List_tasks_for_repo_item_repository.t option;
     state : List_tasks_for_repo_item_state.t;
-    session_count : int64 option;
+    session_count : int option;
     artifacts : List_tasks_for_repo_item_artifacts_item.t list option;
     archived_at : Ptime.t option;
     updated_at : Ptime.t option;
@@ -800,7 +800,7 @@ module Get_task_by_repo_and_id_response = struct
          ~enc:(fun (r : t) -> r.repository)
     |> Jsont.Object.mem "state" List_tasks_for_repo_item_state.jsont
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "session_count" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "session_count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_count)
     |> Jsont.Object.mem "artifacts"

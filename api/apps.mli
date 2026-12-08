@@ -281,7 +281,7 @@ Example: [{"issues":"read","deployments":"write"}]. *)
         (** The list of events for the GitHub app. Note that the [installation_target], [security_advisory], and [meta] events are not included because they are global events and not specific to an installation.
 
 Example: [label]. *)
-    installations_count : int64 option;
+    installations_count : int option;
         (** The number of installations associated with the GitHub app. Only returned when the integration is requesting details about itself.
 
 Example: [5]. *)
@@ -307,7 +307,7 @@ Example: [5]. *)
     ?updated_at:Ptime.t ->
     permissions:Create_from_manifest_response_permissions.t ->
     events:string list ->
-    ?installations_count:int64 ->
+    ?installations_count:int ->
     client_secret:string ->
     ?webhook_secret:string ->
     pem:string ->
@@ -623,7 +623,7 @@ Example: [42]. *)
 Example: [Team Environment]. *)
     full_name : string;  (** Example: [octocat/Hello-World]. *)
     license : License_simple.t option;  (** License Simple *)
-    forks : int64;
+    forks : int;
     permissions :
       List_repos_accessible_to_installation_item_permissions.t option;
     owner : Simple_user.t;  (** A GitHub user. *)
@@ -716,10 +716,10 @@ Example: [Team Environment]. *)
         (** Example: [https://svn.github.com/octocat/Hello-World]. *)
     homepage : string option;  (** Example: [https://github.com]. *)
     language : string option;
-    forks_count : int64;  (** Example: [9]. *)
-    stargazers_count : int64;  (** Example: [80]. *)
-    watchers_count : int64;  (** Example: [80]. *)
-    size : int64;
+    forks_count : int;  (** Example: [9]. *)
+    stargazers_count : int;  (** Example: [80]. *)
+    watchers_count : int;  (** Example: [80]. *)
+    size : int;
         (** The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created, the size is 0.
 
 Example: [108]. *)
@@ -727,7 +727,7 @@ Example: [108]. *)
         (** The default branch of the repository.
 
 Example: [master]. *)
-    open_issues_count : int64;  (** Example: [0]. *)
+    open_issues_count : int;  (** Example: [0]. *)
     is_template : bool option;
         (** Whether this repository acts as a template that can be used to generate new repositories.
 
@@ -825,8 +825,8 @@ Example: [true]. *)
     allow_forking : bool option;  (** Whether to allow forking this repo *)
     web_commit_signoff_required : bool option;
         (** Whether to require contributors to sign off on web-based commits *)
-    open_issues : int64;
-    watchers : int64;
+    open_issues : int;
+    watchers : int;
     starred_at : string option;  (** Example: ["2020-07-09T00:17:42Z"]. *)
     anonymous_access_enabled : bool option;
         (** Whether anonymous git access is enabled for this repository *)
@@ -847,7 +847,7 @@ Example: [true]. *)
     name:string ->
     full_name:string ->
     ?license:License_simple.t ->
-    forks:int64 ->
+    forks:int ->
     ?permissions:List_repos_accessible_to_installation_item_permissions.t ->
     owner:Simple_user.t ->
     private_:bool ->
@@ -898,12 +898,12 @@ Example: [true]. *)
     svn_url:string ->
     ?homepage:string ->
     ?language:string ->
-    forks_count:int64 ->
-    stargazers_count:int64 ->
-    watchers_count:int64 ->
-    size:int64 ->
+    forks_count:int ->
+    stargazers_count:int ->
+    watchers_count:int ->
+    size:int ->
     default_branch:string ->
-    open_issues_count:int64 ->
+    open_issues_count:int ->
     ?is_template:bool ->
     ?topics:string list ->
     has_issues:bool ->
@@ -937,8 +937,8 @@ Example: [true]. *)
     ?allow_merge_commit:bool ->
     ?allow_forking:bool ->
     ?web_commit_signoff_required:bool ->
-    open_issues:int64 ->
-    watchers:int64 ->
+    open_issues:int ->
+    watchers:int ->
     ?starred_at:string ->
     ?anonymous_access_enabled:bool ->
     ?code_search_index_status:

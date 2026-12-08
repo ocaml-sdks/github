@@ -130,12 +130,12 @@ module Simple_user = Schemas_4aaed86b.Simple_user
 
 (** Response of {!val-list_in_organization}. *)
 module List_in_organization_response : sig
-  type t = { total_count : int64; codespaces : Codespace.t list }
+  type t = { total_count : int; codespaces : Codespace.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : total_count:int64 -> codespaces:Codespace.t list -> unit -> t
+  val make : total_count:int -> codespaces:Codespace.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -252,13 +252,13 @@ end
 
 (** Response of {!val-list_selected_repos_for_org_secret}. *)
 module List_selected_repos_for_org_secret_response : sig
-  type t = { total_count : int64; repositories : Minimal_repository.t list }
+  type t = { total_count : int; repositories : Minimal_repository.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    total_count:int64 -> repositories:Minimal_repository.t list -> unit -> t
+    total_count:int -> repositories:Minimal_repository.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -320,10 +320,10 @@ module Create_with_repo_for_authenticated_user_body : sig
         (** Whether to authorize requested permissions from devcontainer.json *)
     working_directory : string option;
         (** Working directory for this codespace *)
-    idle_timeout_minutes : int64 option;
+    idle_timeout_minutes : int option;
         (** Time in minutes before codespace stops from inactivity *)
     display_name : string option;  (** Display name for this codespace *)
-    retention_period_minutes : int64 option;
+    retention_period_minutes : int option;
         (** Duration in minutes after codespace has gone idle in which it will be deleted. Must be integer minutes between 0 and 43200 (30 days). *)
   }
 
@@ -339,9 +339,9 @@ module Create_with_repo_for_authenticated_user_body : sig
     ?devcontainer_path:string ->
     ?multi_repo_permissions_opt_out:bool ->
     ?working_directory:string ->
-    ?idle_timeout_minutes:int64 ->
+    ?idle_timeout_minutes:int ->
     ?display_name:string ->
-    ?retention_period_minutes:int64 ->
+    ?retention_period_minutes:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -362,7 +362,7 @@ end
 (** Response of {!val-list_devcontainers_in_repository_for_authenticated_user}. *)
 module List_devcontainers_in_repository_for_authenticated_user_response : sig
   type t = {
-    total_count : int64;
+    total_count : int;
     devcontainers :
       List_devcontainers_in_repository_for_authenticated_user_response_devcontainers_item
       .t
@@ -373,7 +373,7 @@ module List_devcontainers_in_repository_for_authenticated_user_response : sig
   (** JSON codec. *)
 
   val make :
-    total_count:int64 ->
+    total_count:int ->
     devcontainers:
       List_devcontainers_in_repository_for_authenticated_user_response_devcontainers_item
       .t
@@ -385,12 +385,12 @@ end
 
 (** Response of {!val-repo_machines_for_authenticated_user}. *)
 module Repo_machines_for_authenticated_user_response : sig
-  type t = { total_count : int64; machines : Codespace_machine.t list }
+  type t = { total_count : int; machines : Codespace_machine.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : total_count:int64 -> machines:Codespace_machine.t list -> unit -> t
+  val make : total_count:int -> machines:Codespace_machine.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -455,10 +455,10 @@ module Create_with_pr_for_authenticated_user_body : sig
         (** Whether to authorize requested permissions from devcontainer.json *)
     working_directory : string option;
         (** Working directory for this codespace *)
-    idle_timeout_minutes : int64 option;
+    idle_timeout_minutes : int option;
         (** Time in minutes before codespace stops from inactivity *)
     display_name : string option;  (** Display name for this codespace *)
-    retention_period_minutes : int64 option;
+    retention_period_minutes : int option;
         (** Duration in minutes after codespace has gone idle in which it will be deleted. Must be integer minutes between 0 and 43200 (30 days). *)
   }
 
@@ -473,9 +473,9 @@ module Create_with_pr_for_authenticated_user_body : sig
     ?devcontainer_path:string ->
     ?multi_repo_permissions_opt_out:bool ->
     ?working_directory:string ->
-    ?idle_timeout_minutes:int64 ->
+    ?idle_timeout_minutes:int ->
     ?display_name:string ->
-    ?retention_period_minutes:int64 ->
+    ?retention_period_minutes:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -503,10 +503,10 @@ module Create_for_authenticated_user_body_with_repository_id : sig
         (** Whether to authorize requested permissions from devcontainer.json *)
     working_directory : string option;
         (** Working directory for this codespace *)
-    idle_timeout_minutes : int64 option;
+    idle_timeout_minutes : int option;
         (** Time in minutes before codespace stops from inactivity *)
     display_name : string option;  (** Display name for this codespace *)
-    retention_period_minutes : int64 option;
+    retention_period_minutes : int option;
         (** Duration in minutes after codespace has gone idle in which it will be deleted. Must be integer minutes between 0 and 43200 (30 days). *)
   }
 
@@ -523,9 +523,9 @@ module Create_for_authenticated_user_body_with_repository_id : sig
     ?devcontainer_path:string ->
     ?multi_repo_permissions_opt_out:bool ->
     ?working_directory:string ->
-    ?idle_timeout_minutes:int64 ->
+    ?idle_timeout_minutes:int ->
     ?display_name:string ->
-    ?retention_period_minutes:int64 ->
+    ?retention_period_minutes:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -560,7 +560,7 @@ module Create_for_authenticated_user_body_with_pull_request : sig
         (** Path to devcontainer.json config to use for this codespace *)
     working_directory : string option;
         (** Working directory for this codespace *)
-    idle_timeout_minutes : int64 option;
+    idle_timeout_minutes : int option;
         (** Time in minutes before codespace stops from inactivity *)
   }
 
@@ -575,7 +575,7 @@ module Create_for_authenticated_user_body_with_pull_request : sig
     ?machine:string ->
     ?devcontainer_path:string ->
     ?working_directory:string ->
-    ?idle_timeout_minutes:int64 ->
+    ?idle_timeout_minutes:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

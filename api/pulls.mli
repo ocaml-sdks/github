@@ -414,15 +414,15 @@ module Create_review_comment_body : sig
         (** The SHA of the commit needing a comment. Not using the latest commit SHA may render your comment outdated if a subsequent commit modifies the line you specify as the [position]. *)
     path : string;
         (** The relative path to the file that necessitates a comment. *)
-    position : int64 option;
+    position : int option;
         (** {b This parameter is closing down. Use [line] instead}. The position in the diff where you want to add a review comment. Note this value is not the same as the line number in the file. The position value equals the number of lines down from the first "\@\@" hunk header in the file you want to add a comment. The line just below the "\@\@" line is position 1, the next line is position 2, and so on. The position in the diff continues to increase through lines of whitespace and additional hunks until the beginning of a new file.
 
 {b Deprecated.} *)
     side : Create_review_comment_body_side.t option;
         (** In a split diff view, the side of the diff that the pull request's changes appear on. Can be [LEFT] or [RIGHT]. Use [LEFT] for deletions that appear in red. Use [RIGHT] for additions that appear in green or unchanged lines that appear in white and are shown for context. For a multi-line comment, side represents whether the last line of the comment range is a deletion or addition. For more information, see "{{:https://docs.github.com/articles/about-comparing-branches-in-pull-requests#diff-view-options} Diff view options}" in the GitHub Help documentation. *)
-    line : int64 option;
+    line : int option;
         (** {b Required unless using [subject_type:file]}. The line of the blob in the pull request diff that the comment applies to. For a multi-line comment, the last line of the range that your comment applies to. *)
-    start_line : int64 option;
+    start_line : int option;
         (** {b Required when using multi-line comments unless using [in_reply_to]}. The [start_line] is the first line in the pull request diff that your multi-line comment applies to. To learn more about multi-line comments, see "{{:https://docs.github.com/articles/commenting-on-a-pull-request#adding-line-comments-to-a-pull-request} Commenting on a pull request}" in the GitHub Help documentation. *)
     start_side : Create_review_comment_body_start_side.t option;
         (** {b Required when using multi-line comments unless using [in_reply_to]}. The [start_side] is the starting side of the diff that the comment applies to. Can be [LEFT] or [RIGHT]. To learn more about multi-line comments, see "{{:https://docs.github.com/articles/commenting-on-a-pull-request#adding-line-comments-to-a-pull-request} Commenting on a pull request}" in the GitHub Help documentation. See [side] in this table for additional context. *)
@@ -441,10 +441,10 @@ Example: [2]. *)
     body:string ->
     commit_id:string ->
     path:string ->
-    ?position:int64 ->
+    ?position:int ->
     ?side:Create_review_comment_body_side.t ->
-    ?line:int64 ->
-    ?start_line:int64 ->
+    ?line:int ->
+    ?start_line:int ->
     ?start_side:Create_review_comment_body_start_side.t ->
     ?in_reply_to:int64 ->
     ?subject_type:Create_review_comment_body_subject_type.t ->
@@ -661,12 +661,12 @@ module Create_review_body_comments_item : sig
   type t = {
     path : string;
         (** The relative path to the file that necessitates a review comment. *)
-    position : int64 option;
+    position : int option;
         (** The position in the diff where you want to add a review comment. Note this value is not the same as the line number in the file. The [position] value equals the number of lines down from the first "\@\@" hunk header in the file you want to add a comment. The line just below the "\@\@" line is position 1, the next line is position 2, and so on. The position in the diff continues to increase through lines of whitespace and additional hunks until the beginning of a new file. *)
     body : string;  (** Text of the review comment. *)
-    line : int64 option;  (** Example: [28]. *)
+    line : int option;  (** Example: [28]. *)
     side : string option;  (** Example: [RIGHT]. *)
-    start_line : int64 option;  (** Example: [26]. *)
+    start_line : int option;  (** Example: [26]. *)
     start_side : string option;  (** Example: [LEFT]. *)
   }
 
@@ -675,11 +675,11 @@ module Create_review_body_comments_item : sig
 
   val make :
     path:string ->
-    ?position:int64 ->
+    ?position:int ->
     body:string ->
-    ?line:int64 ->
+    ?line:int ->
     ?side:string ->
-    ?start_line:int64 ->
+    ?start_line:int ->
     ?start_side:string ->
     unit ->
     t

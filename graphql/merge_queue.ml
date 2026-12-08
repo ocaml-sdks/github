@@ -26,8 +26,8 @@ let entries ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -36,8 +36,9 @@ let id : (t Id.t, t) Selection.t =
   Field.scalar "id" "ID" Field.(non_null named) Id.jsont
 
 (** The estimated time in seconds until a newly added entry would be merged *)
-let next_entry_estimated_time_to_merge : (int64 option, t) Selection.t =
-  Field.scalar "nextEntryEstimatedTimeToMerge" "Int" Field.named Scalar.int
+let next_entry_estimated_time_to_merge : (int option, t) Selection.t =
+  Field.scalar "nextEntryEstimatedTimeToMerge" "Int" Field.named
+    Scalar.small_int
 
 (** The repository this merge queue belongs to *)
 let repository (sel : ('a, Types.repository) Selection.t) :

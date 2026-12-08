@@ -48,8 +48,8 @@ let lifetime_received_sponsorship_values ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "SponsorAndLifetimeValueOrder" Input.jsont
           (order_by : Types.sponsor_and_lifetime_value_order option);
       ]
@@ -77,8 +77,8 @@ let sponsoring ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "SponsorOrder" Input.jsont
           (order_by : Types.sponsor_order option);
       ]
@@ -101,8 +101,8 @@ let sponsors ?after ?before ?first ?last ?tier_id ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "tierId" "ID" Id.jsont tier_id;
         Field.opt "orderBy" "SponsorOrder" Input.jsont
           (order_by : Types.sponsor_order option);
@@ -133,8 +133,8 @@ let sponsors_activities ?after ?before ?first ?last ?period ?since ?until
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "period" "SponsorsActivityPeriod"
           Sponsors_activity_period.jsont period;
         Field.opt "since" "DateTime" Scalar.date_time since;
@@ -191,8 +191,8 @@ let sponsorship_newsletters ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "SponsorshipNewsletterOrder" Input.jsont
           (order_by : Types.sponsorship_newsletter_order option);
       ]
@@ -218,8 +218,8 @@ let sponsorships_as_maintainer ?after ?before ?first ?last ?include_private
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "includePrivate" "Boolean" Jsont.bool include_private;
         Field.opt "orderBy" "SponsorshipOrder" Input.jsont
           (order_by : Types.sponsorship_order option);
@@ -247,8 +247,8 @@ let sponsorships_as_sponsor ?after ?before ?first ?last ?order_by
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
         Field.opt "orderBy" "SponsorshipOrder" Input.jsont
           (order_by : Types.sponsorship_order option);
         Field.opt "maintainerLogins" "[String!]" (Jsont.list Jsont.string)

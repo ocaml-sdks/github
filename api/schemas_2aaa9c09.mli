@@ -140,7 +140,7 @@ Example: [bug]. *)
         (** A collection of related issues and pull requests. *)
     locked : bool;
     active_lock_reason : string option;
-    comments : int64;
+    comments : int;
     pull_request : Issue_pull_request.t option;
     closed_at : Ptime.t option;
     created_at : Ptime.t option;
@@ -195,7 +195,7 @@ Example: [OWNER]. *)
     ?milestone:Schemas_5e2b74ea.Milestone.t ->
     locked:bool ->
     ?active_lock_reason:string ->
-    comments:int64 ->
+    comments:int ->
     ?pull_request:Issue_pull_request.t ->
     ?closed_at:Ptime.t ->
     ?created_at:Ptime.t ->

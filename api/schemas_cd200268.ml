@@ -10,8 +10,8 @@ module Commit_comment = struct
     node_id : string;
     body : string;
     path : string option;
-    position : int64 option;
-    line : int64 option;
+    position : int option;
+    line : int option;
     commit_id : string;
     user : Schemas_4aaed86b.Simple_user.t option;
     created_at : Ptime.t option;
@@ -66,9 +66,9 @@ module Commit_comment = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
     |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "position" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "position" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "line" (Jsont.option Openapi_runtime.int64)
+    |> Jsont.Object.mem "line" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.line)
     |> Jsont.Object.mem "commit_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_id)

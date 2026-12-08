@@ -35,8 +35,8 @@ let deployment_reviews ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -73,8 +73,8 @@ let pending_deployment_requests ?after ?before ?first ?last
       [
         Field.opt "after" "String" Jsont.string after;
         Field.opt "before" "String" Jsont.string before;
-        Field.opt "first" "Int" Jsont.int first;
-        Field.opt "last" "Int" Jsont.int last;
+        Field.opt "first" "Int" Scalar.small_int first;
+        Field.opt "last" "Int" Scalar.small_int last;
       ]
     sel
 
@@ -83,12 +83,12 @@ let resource_path : (Types.uri, t) Selection.t =
   Field.scalar "resourcePath" "URI" Field.(non_null named) Uri.jsont
 
 (** The attempt number of this workflow run. *)
-let run_attempt : (int64, t) Selection.t =
-  Field.scalar "runAttempt" "Int" Field.(non_null named) Scalar.int
+let run_attempt : (int, t) Selection.t =
+  Field.scalar "runAttempt" "Int" Field.(non_null named) Scalar.small_int
 
 (** A number that uniquely identifies this workflow run in its parent workflow. *)
-let run_number : (int64, t) Selection.t =
-  Field.scalar "runNumber" "Int" Field.(non_null named) Scalar.int
+let run_number : (int, t) Selection.t =
+  Field.scalar "runNumber" "Int" Field.(non_null named) Scalar.small_int
 
 (** Identifies the date and time when the object was last updated. *)
 let updated_at : (Ptime.t, t) Selection.t =
