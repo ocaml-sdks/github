@@ -40,8 +40,9 @@ let main () =
   print_endline "== REST";
   let* () = rest "users.get_authenticated" (A.Users.get_authenticated ()) (fun _ -> "decoded") in
   let* () =
-    rest "activity.list_stargazers_for_repo" (A.Activity.list_stargazers_for_repo ~owner:"ocaml" ~repo:"dune" ~per_page:100 ())
-      (fun _ -> "decoded")
+    rest "activity.list_repos_starred_by_authenticated_user"
+      (A.Activity.list_repos_starred_by_authenticated_user ~per_page:100 ())
+      (fun p -> Printf.sprintf "%d repositories on the first page" (List.length p.items))
   in
   let* () =
     rest "rate_limit.get" (A.Rate_limit.get ()) (fun (r : A.Rate_limit_overview.t) ->
@@ -108,7 +109,7 @@ let main () =
           Lwt_list.iter_s
             (fun (number, all, page) ->
               let* r =
-                Gh.Graphql.fold_page client page
+                Gh.Graphql.fold_next client page
                   (fun acc l ->
                     incr pages;
                     Lwt.return (acc @ l))
