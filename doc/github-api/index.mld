@@ -10,7 +10,7 @@ describes a request and decodes its response; a runner sends it:
 {[
 let main () =
   let client = Github_lwt.Client.make (Openapi_runner.Headers []) in
-  Github_lwt.Client.run client (Github_api.Repos.get ~owner:"ocaml" ~repo:"dune" ())
+  Github_lwt.run client (Github_api.Repos.get ~owner:"ocaml" ~repo:"dune" ())
 ]}
 
 {1 Where to start}

@@ -13,9 +13,9 @@ First release.
   answer in other media types have a function for each, such as
   `Repos.get_commit_diff`, `get_commit_patch` and `get_commit_sha`, and
   `Repos.get_release_asset_bytes` gives a release's file, which
-  `Client.download` streams. A few corrections to the description,
-  `gen/overrides.json`, make an issue's title a string and its
-  milestone a number. The
+  `download` streams. A few corrections to the description,
+  `gen/overrides.json`, make an issue's title a string and its milestone
+  a number. The
   payloads of GitHub's 276 webhooks are types too, such as
   `Github_api.Webhook_issues_opened`.
 - `github-graphql`: GitHub's GraphQL API, one module per type of its

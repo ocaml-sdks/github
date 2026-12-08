@@ -53,13 +53,12 @@ let () =
   let client = Github_lwt.Client.make (Openapi_runner.Headers []) in
   Lwt_main.run
     (let open Lwt.Syntax in
-     let+ r = Github_lwt.Client.run client (Github_api.Repos.get ~owner:"ocaml" ~repo:"dune" ()) in
+     let+ r = Github_lwt.run client (Github_api.Repos.get ~owner:"ocaml" ~repo:"dune" ()) in
      Printf.printf "%s: %d stars\n" (Option.value r.description ~default:"") r.stargazers_count)
 ```
 
-`Github_api.Repos.get` describes the request, and
-`Github_lwt.Client.run` sends it and decodes the response, a
-`Github_api.Full_repository.t`. `openapi-lwt-curl` sends requests with
+`Github_api.Repos.get` describes the request, and `Github_lwt.run`
+sends it and decodes the response, a `Github_api.Full_repository.t`. `openapi-lwt-curl` sends requests with
 libcurl.
 
 This client has no token. GitHub serves public data without one, 60
@@ -69,21 +68,23 @@ token in `GITHUB_TOKEN`.
 
 ### Pages
 
-GitHub's lists come in pages. `Client.run` gets one page, and
-`Client.all` follows the pages to the end:
+GitHub's lists come in pages. `run` gets one page, and `all` follows the
+pages to the end:
 
 ```ocaml
 let open_issues client =
   let open Lwt.Syntax in
   let+ issues =
-    Github_lwt.Client.all client
+    Github_lwt.all client
       (Github_api.Issues.list_for_repo ~owner:"ocaml" ~repo:"dune" ~state:Open ~per_page:100 ())
   in
   List.map (fun (i : Github_api.Issue.t) -> (i.number, i.title)) issues
 ```
 
-GitHub lists pull requests among issues. A pull request's
-`Issue.t` has a `pull_request` field.
+GitHub lists pull requests among issues. A pull request's `Issue.t` has
+a `pull_request` field. `items` gives the issues one by one instead, as
+an `Lwt_seq.t`, and requests a page only when the issues of the one
+before have been used.
 
 ### Diffs, files and other formats
 
@@ -94,18 +95,18 @@ gives a commit as a diff, `Repos.get_commit_patch` as a patch, and
 
 ```ocaml
 let commit_diff client ~sha =
-  Github_lwt.Client.run client (Github_api.Repos.get_commit_diff ~owner:"ocaml" ~repo:"dune" ~ref:sha ())
+  Github_lwt.run client (Github_api.Repos.get_commit_diff ~owner:"ocaml" ~repo:"dune" ~ref:sha ())
 ```
 
 GitHub sends a release's files from another host, to which the client
-follows the redirect, without the token. `Client.run` returns the whole
-file as a string. For a large file, `Client.download` hands over the
-body as it arrives, here written to a file:
+follows the redirect, without the token. `run` returns the whole file as
+a string. For a large file, `download` hands over the body as it
+arrives, here written to a file:
 
 ```ocaml
 let save_asset client ~owner ~repo ~asset_id path =
   let open Lwt.Syntax in
-  let* d = Github_lwt.Client.download client (Github_api.Repos.get_release_asset_bytes ~owner ~repo ~asset_id ()) in
+  let* d = Github_lwt.download client (Github_api.Repos.get_release_asset_bytes ~owner ~repo ~asset_id ()) in
   Lwt_io.with_file ~mode:Output path (fun oc -> Lwt_stream.iter_s (Lwt_io.write oc) d.body)
 ```
 
@@ -151,8 +152,8 @@ and `Github_lwt.Graphql.drain` runs those queries.
 
 ### Errors
 
-A request that fails makes `Client.run` fail with
-`Openapi_runner.Error`. `Runner.run` gives a result instead:
+A request that fails makes `run` fail with `Openapi_runner.Error`.
+`Runner.run` gives a result instead:
 
 ```ocaml
 let starred client ~owner ~repo =
@@ -182,7 +183,7 @@ connection, made from the Eio environment's network and clock:
 let stars env ~owner ~repo =
   let conn = Github_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
   let client = Github_eio.Client.make (Openapi_runner.Headers []) conn in
-  let r = Github_eio.Client.run client (Github_api.Repos.get ~owner ~repo ()) in
+  let r = Github_eio.run client (Github_api.Repos.get ~owner ~repo ()) in
   r.stargazers_count
 ```
 
