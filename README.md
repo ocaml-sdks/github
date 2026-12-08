@@ -145,10 +145,21 @@ or no: here a `bool`, where a 404 means no.
 ## Eio and Async
 
 `Github_eio` and `Github_async`, in the packages `github-api-eio` and
-`github-api-async`, have the same functions as `Github_lwt`. With Eio,
-`Client.from_env` also takes the Eio environment's network. See
-openapi-gen's [guide to running
-operations](https://github.com/ocaml-sdks/openapi-gen/blob/main/doc/runners.md).
+`github-api-async`, have the same functions as `Github_lwt`. With Eio, a
+function returns its result directly, and a client also takes a
+connection, made from the Eio environment's network and clock:
+
+```ocaml
+let stars env ~owner ~repo =
+  let conn = Github_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+  let client = Github_eio.Client.make (Openapi_runner.Headers []) conn in
+  let r = Github_eio.Client.run client (Github_api.Repos.get ~owner ~repo ()) in
+  r.stargazers_count
+```
+
+Run it inside `Eio_main.run`. openapi-gen's [guide to running
+operations](https://github.com/ocaml-sdks/openapi-gen/blob/main/doc/runners.md)
+covers clients, pages, errors, retries and logs for the three runners.
 
 ## Packages
 
