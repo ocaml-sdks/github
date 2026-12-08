@@ -1091,11 +1091,24 @@ type t =
   | Other of string * Jsont.json
       (** An event that these bindings do not know: its name and its payload. *)
 
-val decode : event:string -> string -> (t, string) result
+(** Why a payload does not decode. *)
+type error =
+  | Not_json of string  (** The payload is not JSON: why. *)
+  | Invalid of { json : Jsont.json; message : string }
+      (** The payload is JSON, but not of the shape that GitHub's
+          description gives for its event and action, as when GitHub has
+          changed it or left out a member said to be always there: the
+          payload, to read it another way, and why it does not decode. *)
+
+val error_message : error -> string
+(** [error_message e] says why the payload does not decode, in one line. *)
+
+val decode : event:string -> string -> (t, error) result
 (** [decode ~event payload] is the event [event], the value of the
-    [X-GitHub-Event] header, with its JSON payload: [Error] when the
-    payload does not decode, as when GitHub has changed it. An event or
-    an action that these bindings do not know is [Other]. *)
+    [X-GitHub-Event] header, with its JSON payload. An event or an
+    action that these bindings do not know is [Other]. A payload that
+    does not decode is an [Error], which keeps the payload's JSON when
+    it is JSON. *)
 
 val event : t -> string
 (** [event e] is the name of [e]'s event, such as ["issues"]. *)

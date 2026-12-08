@@ -34,4 +34,5 @@ First release.
   `Github_webhooks.decode` reads its event (`X-GitHub-Event`) into a
   variant of GitHub's 76 events, each with its payload or a variant of
   its actions, JSON or form-encoded. Unknown events and actions are
-  `Other`, with their JSON.
+  `Other`, with their JSON, and a payload that does not decode keeps
+  its JSON in the error.

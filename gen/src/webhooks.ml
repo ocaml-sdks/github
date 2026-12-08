@@ -142,13 +142,30 @@ let generate ~module_of (hooks : t list) =
   Buffer.add_string mli
     "  | Other of string * Jsont.json\n\
     \      (** An event that these bindings do not know: its name and its payload. *)\n\n";
-  Buffer.add_string ml "  | Other of string * Jsont.json\n\n";
+  Buffer.add_string ml
+    "  | Other of string * Jsont.json\n\n\
+     type error = Not_json of string | Invalid of { json : Jsont.json; message : string }\n\n\
+     let error_message = function\n\
+    \  | Not_json m -> \"the payload is not JSON: \" ^ m\n\
+    \  | Invalid { message; _ } -> message\n\n";
   Buffer.add_string mli
-    "val decode : event:string -> string -> (t, string) result\n\
+    "(** Why a payload does not decode. *)\n\
+     type error =\n\
+    \  | Not_json of string  (** The payload is not JSON: why. *)\n\
+    \  | Invalid of { json : Jsont.json; message : string }\n\
+    \      (** The payload is JSON, but not of the shape that GitHub's\n\
+    \          description gives for its event and action, as when GitHub has\n\
+    \          changed it or left out a member said to be always there: the\n\
+    \          payload, to read it another way, and why it does not decode. *)\n\
+\n\
+     val error_message : error -> string\n\
+     (** [error_message e] says why the payload does not decode, in one line. *)\n\n\
+     val decode : event:string -> string -> (t, error) result\n\
      (** [decode ~event payload] is the event [event], the value of the\n\
-    \    [X-GitHub-Event] header, with its JSON payload: [Error] when the\n\
-    \    payload does not decode, as when GitHub has changed it. An event or\n\
-    \    an action that these bindings do not know is [Other]. *)\n\n\
+    \    [X-GitHub-Event] header, with its JSON payload. An event or an\n\
+    \    action that these bindings do not know is [Other]. A payload that\n\
+    \    does not decode is an [Error], which keeps the payload's JSON when\n\
+    \    it is JSON. *)\n\n\
      val event : t -> string\n\
      (** [event e] is the name of [e]'s event, such as [\"issues\"]. *)\n\n\
      val action : t -> string option\n\
@@ -166,7 +183,14 @@ let generate ~module_of (hooks : t list) =
     \  Jsont.Object.(map (fun a -> a) |> opt_mem \"action\" Jsont.json ~enc:Fun.id |> skip_unknown |> finish)\n\n\
      let action_of_text body =\n\
     \  match Openapi_runtime.decode_json action_jsont body with Ok (Some (Jsont.String (a, _))) -> Some a | _ -> None\n\n\
-     let payload codec body f = Result.map f (Openapi_runtime.decode_json codec body)\n\
+     (* A payload that does not decode keeps its JSON, if it is JSON. *)\n\
+     let payload codec body f =\n\
+    \  match Openapi_runtime.decode_json codec body with\n\
+    \  | Ok v -> Ok (f v)\n\
+    \  | Error message -> (\n\
+    \      match Openapi_runtime.decode_json Jsont.json body with\n\
+    \      | Ok json -> Error (Invalid { json; message })\n\
+    \      | Error m -> Error (Not_json m))\n\n\
      let other body f = payload Jsont.json body f\n\n\
      let decode ~event body =\n\
     \  match (event, action_of_text body) with\n";

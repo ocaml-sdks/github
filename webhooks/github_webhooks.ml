@@ -35,10 +35,10 @@ let payload ?content_type body =
       let field f = match String.index_opt f '=' with Some i -> (String.sub f 0 i, String.sub f (i + 1) (String.length f - i - 1)) | None -> (f, "") in
       match List.assoc_opt "payload" (List.map field fields) with
       | Some v -> Ok (unescape v)
-      | None -> Error "Github_webhooks.payload: no payload field in the form")
+      | None -> Error "a form without a payload field")
   | _ -> Ok body
 
 let decode ~event ?content_type body =
   match payload ?content_type body with
-  | Error e -> Error e
+  | Error e -> Error (Event.Not_json e)
   | Ok json -> Event.decode ~event json

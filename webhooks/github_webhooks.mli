@@ -16,7 +16,7 @@
             | Ok (Issues (Opened p)) -> Printf.printf "#%d opened: %s\n" p.issue.number p.issue.title
             | Ok (Push p) -> Printf.printf "%s pushed to %s\n" p.pusher.name p.ref
             | Ok _ -> ()
-            | Error e -> prerr_endline e)
+            | Error e -> prerr_endline (Github_webhooks.Event.error_message e))
         | _ -> prerr_endline "Not from GitHub"
     ]}
 
@@ -44,7 +44,7 @@ val signature : secret:string -> string -> string
 
 (** {1 Payloads} *)
 
-val decode : event:string -> ?content_type:string -> string -> (Event.t, string) result
+val decode : event:string -> ?content_type:string -> string -> (Event.t, Event.error) result
 (** [decode ~event body] is the event [event], the value of the
     [X-GitHub-Event] header, with its payload [body]. A webhook set to send
     [application/x-www-form-urlencoded] sends the payload as the form's

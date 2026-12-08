@@ -245,7 +245,7 @@ let handle ~secret ~headers body =
       | Ok (Issues (Opened p)) -> Printf.printf "#%d opened: %s\n" p.issue.number p.issue.title
       | Ok (Push p) -> Printf.printf "%s pushed to %s\n" p.pusher.name p.ref
       | Ok _ -> ()
-      | Error e -> prerr_endline e)
+      | Error e -> prerr_endline (Github_webhooks.Event.error_message e))
   | _ -> prerr_endline "Not from GitHub"
 ```
 
@@ -254,7 +254,9 @@ An event with actions, such as `issues`, has a variant of its actions:
 An event or an action that these bindings do not know is `Other`, with
 its payload as JSON. A payload that does not decode is an `Error`: the
 types follow GitHub's description, which may require a member that an
-older payload lacks.
+older payload lacks. When the payload is JSON, the error,
+`Invalid { json; message }`, keeps it, so that the program can still
+read it, or store it to look at later.
 
 ## Packages
 

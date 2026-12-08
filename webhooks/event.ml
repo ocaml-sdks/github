@@ -666,6 +666,14 @@ type t =
   | Workflow_run of Workflow_run.t
   | Other of string * Jsont.json
 
+type error =
+  | Not_json of string
+  | Invalid of { json : Jsont.json; message : string }
+
+let error_message = function
+  | Not_json m -> "the payload is not JSON: " ^ m
+  | Invalid { message; _ } -> message
+
 let action_of json =
   match json with
   | Jsont.Object (mems, _) -> (
@@ -686,7 +694,15 @@ let action_of_text body =
   | Ok (Some (Jsont.String (a, _))) -> Some a
   | _ -> None
 
-let payload codec body f = Result.map f (Openapi_runtime.decode_json codec body)
+(* A payload that does not decode keeps its JSON, if it is JSON. *)
+let payload codec body f =
+  match Openapi_runtime.decode_json codec body with
+  | Ok v -> Ok (f v)
+  | Error message -> (
+      match Openapi_runtime.decode_json Jsont.json body with
+      | Ok json -> Error (Invalid { json; message })
+      | Error m -> Error (Not_json m))
+
 let other body f = payload Jsont.json body f
 
 let decode ~event body =

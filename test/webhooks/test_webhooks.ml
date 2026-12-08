@@ -39,7 +39,8 @@ let show ?content_type ~event name body =
       Printf.printf "  %s: %s, %s%s\n" name (Github_webhooks.Event.event e)
         (Option.value (Github_webhooks.Event.action e) ~default:"no action")
         (match e with Other _ | Check_run (Other _) -> " (Other)" | _ -> "")
-  | Error e -> Printf.printf "  %s: Error: %s\n" name e
+  | Error (Not_json m) -> Printf.printf "  %s: Error, not JSON: %s\n" name m
+  | Error (Invalid { json; message }) -> Printf.printf "  %s: Error, the JSON kept (%s): %s\n" name (to_string json) message
 
 let () =
   print_endline "The description's examples:";
@@ -88,5 +89,5 @@ let _handle ~secret ~headers body =
       | Ok (Issues (Opened p)) -> Printf.printf "#%d opened: %s\n" p.issue.number p.issue.title
       | Ok (Push p) -> Printf.printf "%s pushed to %s\n" p.pusher.name p.ref
       | Ok _ -> ()
-      | Error e -> prerr_endline e)
+      | Error e -> prerr_endline (Github_webhooks.Event.error_message e))
   | _ -> prerr_endline "Not from GitHub"
