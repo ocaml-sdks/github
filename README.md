@@ -338,6 +338,9 @@ read it, or store it to look at later.
 
 ## Packages
 
+The [API documentation](https://ocaml-sdks.github.io/github/) has a page
+for each package, and every module of the bindings.
+
 | Package | Contents |
 |---|---|
 | `github-api` | `Github_api`, the REST API: a module per group of operations, and a type with a jsont codec for each schema |

@@ -25,4 +25,20 @@ let main () =
    {{:https://ocaml-sdks.github.io/github/github-webhooks/index.html}github-webhooks}
    checks and decodes them.}}
 
+{1 The packages}
+
+{ul
+{- github-api, this package: the REST API.}
+{- {{:https://ocaml-sdks.github.io/github/github-graphql/index.html}github-graphql}: the GraphQL API,
+   as typed queries.}
+{- {{:https://ocaml-sdks.github.io/github/github-api-lwt/index.html}github-api-lwt},
+   {{:https://ocaml-sdks.github.io/github/github-api-eio/index.html}github-api-eio} and
+   {{:https://ocaml-sdks.github.io/github/github-api-async/index.html}github-api-async}: the runners,
+   which send REST operations and GraphQL queries with Lwt, Eio or
+   Async.}
+{- {{:https://ocaml-sdks.github.io/github/github-app/index.html}github-app}: acting as a GitHub App,
+   and for a user with OAuth tokens.}
+{- {{:https://ocaml-sdks.github.io/github/github-webhooks/index.html}github-webhooks}: checking and
+   decoding the webhooks' deliveries.}}
+
 {!modules: Github_api}
