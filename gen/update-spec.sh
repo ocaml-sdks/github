@@ -3,8 +3,8 @@
 # REST description of github/rest-api-description and the GraphQL schema
 # of octokit/graphql-schema at REST_REV and GRAPHQL_REV (commits, by
 # default the latest on main), regenerate the bindings (gen/gen-api.sh),
-# and print what changed in their interfaces (dev/tools/api_diff:
-# modules, values and types removed or added). Review the changes with
+# and print what changed in their interfaces (openapi-gen-diff, from
+# openapi-gen: modules, values and types removed or added). Review the changes with
 # git diff, then commit gen/spec, api/, graphql/ and webhooks/event.ml(i)
 # together.
 #
@@ -71,13 +71,20 @@ else
   } > gen/spec/VERSION
   ./gen/gen-api.sh
   cp webhooks/event.mli "$OLD/webhooks.new"
-  dune build ./dev/tools/api_diff.exe
+  # openapi-gen-diff: from a checkout linked as openapi-gen (see
+  # README.md), or else installed.
+  if [ -d openapi-gen/gen/diff ]; then
+    dune build ./openapi-gen/gen/diff/openapi_gen_diff.exe
+    DIFF=./_build/default/openapi-gen/gen/diff/openapi_gen_diff.exe
+  else
+    DIFF=openapi-gen-diff
+  fi
   echo "== REST (api/)"
-  ./_build/default/dev/tools/api_diff.exe -name REST "$OLD/api" api
+  "$DIFF" -name REST "$OLD/api" api
   echo "== GraphQL (graphql/)"
-  ./_build/default/dev/tools/api_diff.exe -name GraphQL "$OLD/graphql" graphql
+  "$DIFF" -name GraphQL "$OLD/graphql" graphql
   echo "== Webhooks (webhooks/event.mli)"
-  ./_build/default/dev/tools/api_diff.exe -name Webhooks "$OLD/webhooks" "$OLD/webhooks.new"
+  "$DIFF" -name Webhooks "$OLD/webhooks" "$OLD/webhooks.new"
 fi
 
 # The API versions that the repository describes, as
