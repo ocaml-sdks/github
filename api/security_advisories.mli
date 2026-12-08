@@ -229,8 +229,8 @@ module List_global_advisories_affects : sig
   (** JSON codec. *)
 end
 
-(** Type of the [direction] parameter of {!val-list_global_advisories}. *)
-module List_global_advisories_direction : sig
+(** Type of the [direction] parameter of {!val-list_global_advisories}, {!val-list_org_repository_advisories} and {!val-list_repository_advisories}. *)
+module Direction : sig
   type t =
     | Asc
     | Desc
@@ -265,8 +265,8 @@ module List_global_advisories_sort : sig
   (** JSON codec. *)
 end
 
-(** Type of the [sort] parameter of {!val-list_org_repository_advisories}. *)
-module List_org_repository_advisories_sort : sig
+(** Type of the [sort] parameter of {!val-list_org_repository_advisories} and {!val-list_repository_advisories}. *)
+module List_sort : sig
   type t =
     | Created
     | Updated
@@ -283,8 +283,8 @@ module List_org_repository_advisories_sort : sig
   (** JSON codec. *)
 end
 
-(** Type of the [state] parameter of {!val-list_org_repository_advisories}. *)
-module List_org_repository_advisories_state : sig
+(** Type of the [state] parameter of {!val-list_org_repository_advisories} and {!val-list_repository_advisories}. *)
+module State : sig
   type t =
     | Triage
     | Draft
@@ -337,7 +337,7 @@ val list_global_advisories :
   ?epss_percentile:string ->
   ?before:string ->
   ?after:string ->
-  ?direction:List_global_advisories_direction.t ->
+  ?direction:Direction.t ->
   ?per_page:int ->
   ?sort:List_global_advisories_sort.t ->
   unit ->
@@ -408,12 +408,12 @@ Gets a global security advisory using its GitHub Security Advisory (GHSA) identi
 
 val list_org_repository_advisories :
   org:string ->
-  ?direction:List_global_advisories_direction.t ->
-  ?sort:List_org_repository_advisories_sort.t ->
+  ?direction:Direction.t ->
+  ?sort:List_sort.t ->
   ?before:string ->
   ?after:string ->
   ?per_page:int ->
-  ?state:List_org_repository_advisories_state.t ->
+  ?state:State.t ->
   unit ->
   Repository_advisory.t list Openapi_runtime.op
 (** List repository security advisories for an organization.
@@ -443,12 +443,12 @@ OAuth app tokens and personal access tokens (classic) need the [repo] or [reposi
 val list_repository_advisories :
   owner:string ->
   repo:string ->
-  ?direction:List_global_advisories_direction.t ->
-  ?sort:List_org_repository_advisories_sort.t ->
+  ?direction:Direction.t ->
+  ?sort:List_sort.t ->
   ?before:string ->
   ?after:string ->
   ?per_page:int ->
-  ?state:List_org_repository_advisories_state.t ->
+  ?state:State.t ->
   unit ->
   Repository_advisory.t list Openapi_runtime.op
 (** List repository security advisories.

@@ -2,12 +2,12 @@
 
 [@@@warning "-30"]
 
-module Content_file_links = struct
+module Content_tree_entries_item_links = struct
   type t = { git : string option; html : string option; self : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Content_file_links" (fun git html self ->
-        { git; html; self })
+    Jsont.Object.map ~kind:"Content_tree_entries_item_links"
+      (fun git html self -> { git; html; self })
     |> Jsont.Object.mem "git" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.git)
     |> Jsont.Object.mem "html" (Jsont.option Jsont.string)

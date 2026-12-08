@@ -121,7 +121,7 @@ result is an option, and so is an issue's author, which may be a deleted
 account. The program needs `github-graphql` and `graphql-select-openapi`
 too. GitHub's GraphQL API needs a token, even for public data.
 [`examples/issues.ml`](examples/issues.ml) follows the pages of the
-issues.
+issues, with `Github_lwt.Graphql.fold_pages`.
 
 ### Errors
 
@@ -273,10 +273,6 @@ other packages work with OCaml 4.14 or later.
 
 The API version is 2026-03-10: each request asks for it, and the
 bindings are generated from its description.
-
-## Not done yet
-
-- The other media types of some operations, such as a commit as a diff.
 
 ## Repository layout
 

@@ -203,8 +203,8 @@ module Set_suites_preferences_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [status] parameter of {!val-list_for_suite}. *)
-module List_for_suite_status : sig
+(** Type of the [status] parameter of {!val-list_for_suite} and {!val-list_for_ref}. *)
+module Status : sig
   type t =
     | Queued
     | In_progress
@@ -221,8 +221,8 @@ module List_for_suite_status : sig
   (** JSON codec. *)
 end
 
-(** Type of the [filter] parameter of {!val-list_for_suite}. *)
-module List_for_suite_filter : sig
+(** Type of the [filter] parameter of {!val-list_for_suite} and {!val-list_for_ref}. *)
+module Filter : sig
   type t =
     | Latest
     | All
@@ -418,8 +418,8 @@ val list_for_suite :
   repo:string ->
   check_suite_id:int64 ->
   ?check_name:string ->
-  ?status:List_for_suite_status.t ->
-  ?filter:List_for_suite_filter.t ->
+  ?status:Status.t ->
+  ?filter:Filter.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -473,8 +473,8 @@ val list_for_ref :
   repo:string ->
   ref:string ->
   ?check_name:string ->
-  ?status:List_for_suite_status.t ->
-  ?filter:List_for_suite_filter.t ->
+  ?status:Status.t ->
+  ?filter:Filter.t ->
   ?per_page:int ->
   ?page:int ->
   ?app_id:int64 ->

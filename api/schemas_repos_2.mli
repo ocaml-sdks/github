@@ -2,6 +2,44 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
+(** The Git hash algorithm used by this repository.
+
+@canonical Github_api.Repository_hash_algorithm_hash_algorithm *)
+module Repository_hash_algorithm_hash_algorithm : sig
+  type t =
+    | Sha1
+    | Sha256
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Repository hash algorithm
+
+@canonical Github_api.Repository_hash_algorithm *)
+module Repository_hash_algorithm : sig
+  type t = {
+    hash_algorithm : Repository_hash_algorithm_hash_algorithm.t;
+        (** The Git hash algorithm used by this repository.
+
+Example: [sha1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    hash_algorithm:Repository_hash_algorithm_hash_algorithm.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Webhooks for repositories.
 
 @canonical Github_api.Hook *)

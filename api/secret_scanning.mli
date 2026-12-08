@@ -128,8 +128,8 @@ module Secret_scanning_scan_history_custom_pattern_backfill_scans_item =
 module Simple_repository = Schemas_7841dec4.Simple_repository
 module Simple_user = Schemas_9dead1de.Simple_user
 
-(** Type of the [state] parameter of {!val-list_alerts_for_org}. *)
-module List_alerts_for_org_state : sig
+(** Type of the [state] parameter of {!val-list_alerts_for_org} and {!val-list_alerts_for_repo}. *)
+module List_alerts_state : sig
   type t =
     | Open
     | Resolved
@@ -145,8 +145,8 @@ module List_alerts_for_org_state : sig
   (** JSON codec. *)
 end
 
-(** Type of the [sort] parameter of {!val-list_alerts_for_org}. *)
-module List_alerts_for_org_sort : sig
+(** Type of the [sort] parameter of {!val-list_alerts_for_org} and {!val-list_alerts_for_repo}. *)
+module List_alerts_sort : sig
   type t =
     | Created
     | Updated
@@ -162,8 +162,8 @@ module List_alerts_for_org_sort : sig
   (** JSON codec. *)
 end
 
-(** Type of the [direction] parameter of {!val-list_alerts_for_org}. *)
-module List_alerts_for_org_direction : sig
+(** Type of the [direction] parameter of {!val-list_alerts_for_org}, {!val-list_org_custom_patterns}, {!val-list_alerts_for_repo} and {!val-list_repo_custom_patterns}. *)
+module Direction : sig
   type t =
     | Asc
     | Desc
@@ -179,8 +179,8 @@ module List_alerts_for_org_direction : sig
   (** JSON codec. *)
 end
 
-(** Type of the [state] parameter of {!val-list_org_custom_patterns}. *)
-module List_org_custom_patterns_state : sig
+(** Type of the [state] parameter of {!val-list_org_custom_patterns} and {!val-list_repo_custom_patterns}. *)
+module List_state : sig
   type t =
     | Published
     | Unpublished
@@ -196,8 +196,8 @@ module List_org_custom_patterns_state : sig
   (** JSON codec. *)
 end
 
-(** Type of the [push_protection] parameter of {!val-list_org_custom_patterns}. *)
-module List_org_custom_patterns_push_protection : sig
+(** Type of the [push_protection] parameter of {!val-list_org_custom_patterns} and {!val-list_repo_custom_patterns}. *)
+module Push_protection : sig
   type t =
     | Enabled
     | Disabled
@@ -213,8 +213,8 @@ module List_org_custom_patterns_push_protection : sig
   (** JSON codec. *)
 end
 
-(** Type of the [sort] parameter of {!val-list_org_custom_patterns}. *)
-module List_org_custom_patterns_sort : sig
+(** Type of the [sort] parameter of {!val-list_org_custom_patterns} and {!val-list_repo_custom_patterns}. *)
+module List_sort : sig
   type t =
     | Created
     | Updated
@@ -526,15 +526,15 @@ end
 
 val list_alerts_for_org :
   org:string ->
-  ?state:List_alerts_for_org_state.t ->
+  ?state:List_alerts_state.t ->
   ?secret_type:string ->
   ?exclude_secret_types:string ->
   ?exclude_providers:string ->
   ?providers:string ->
   ?resolution:string ->
   ?assignee:string ->
-  ?sort:List_alerts_for_org_sort.t ->
-  ?direction:List_alerts_for_org_direction.t ->
+  ?sort:List_alerts_sort.t ->
+  ?direction:Direction.t ->
   ?page:int ->
   ?per_page:int ->
   ?before:string ->
@@ -602,10 +602,10 @@ OAuth app tokens and personal access tokens (classic) need the [repo] or [securi
 
 val list_org_custom_patterns :
   org:string ->
-  ?state:List_org_custom_patterns_state.t ->
-  ?push_protection:List_org_custom_patterns_push_protection.t ->
-  ?sort:List_org_custom_patterns_sort.t ->
-  ?direction:List_alerts_for_org_direction.t ->
+  ?state:List_state.t ->
+  ?push_protection:Push_protection.t ->
+  ?sort:List_sort.t ->
+  ?direction:Direction.t ->
   ?before:string ->
   ?after:string ->
   unit ->
@@ -713,15 +713,15 @@ Personal access tokens (classic) need the [write:org] scope to use this endpoint
 val list_alerts_for_repo :
   owner:string ->
   repo:string ->
-  ?state:List_alerts_for_org_state.t ->
+  ?state:List_alerts_state.t ->
   ?secret_type:string ->
   ?exclude_secret_types:string ->
   ?exclude_providers:string ->
   ?providers:string ->
   ?resolution:string ->
   ?assignee:string ->
-  ?sort:List_alerts_for_org_sort.t ->
-  ?direction:List_alerts_for_org_direction.t ->
+  ?sort:List_alerts_sort.t ->
+  ?direction:Direction.t ->
   ?page:int ->
   ?per_page:int ->
   ?before:string ->
@@ -872,10 +872,10 @@ OAuth app tokens and personal access tokens (classic) need the [repo] or [securi
 val list_repo_custom_patterns :
   owner:string ->
   repo:string ->
-  ?state:List_org_custom_patterns_state.t ->
-  ?push_protection:List_org_custom_patterns_push_protection.t ->
-  ?sort:List_org_custom_patterns_sort.t ->
-  ?direction:List_alerts_for_org_direction.t ->
+  ?state:List_state.t ->
+  ?push_protection:Push_protection.t ->
+  ?sort:List_sort.t ->
+  ?direction:Direction.t ->
   ?before:string ->
   ?after:string ->
   unit ->

@@ -2243,7 +2243,12 @@ module Community_profile_files = Schemas_repos.Community_profile_files
 module Community_profile = Schemas_repos.Community_profile
 module Commit_comparison_status = Schemas_repos.Commit_comparison_status
 module Commit_comparison = Schemas_repos.Commit_comparison
-module Content_file_links = Schemas_84ed8e39.Content_file_links
+
+module Content_tree_entries_item_links =
+  Schemas_84ed8e39.Content_tree_entries_item_links
+
+module Content_tree_entries_item = Schemas_repos.Content_tree_entries_item
+module Content_tree = Schemas_repos.Content_tree
 module Content_file = Schemas_repos.Content_file
 module Content_symlink = Schemas_repos.Content_symlink
 module Content_submodule = Schemas_repos.Content_submodule
@@ -2370,9 +2375,9 @@ module Git_tree_tree_item = Schemas_git.Git_tree_tree_item
 module Git_tree = Schemas_git.Git_tree
 
 module Repository_hash_algorithm_hash_algorithm =
-  Schemas_repos.Repository_hash_algorithm_hash_algorithm
+  Schemas_repos_2.Repository_hash_algorithm_hash_algorithm
 
-module Repository_hash_algorithm = Schemas_repos.Repository_hash_algorithm
+module Repository_hash_algorithm = Schemas_repos_2.Repository_hash_algorithm
 module Hook_response = Schemas_d9f6d092.Hook_response
 module Hook = Schemas_repos_2.Hook
 module Check_immutable_releases = Schemas_repos_2.Check_immutable_releases

@@ -8,8 +8,8 @@ module Reaction = Schemas_reactions.Reaction
 module Reaction_content = Schemas_reactions.Reaction_content
 module Simple_user = Schemas_9dead1de.Simple_user
 
-(** Type of the [content] parameter of {!val-list_for_commit_comment}. *)
-module List_for_commit_comment_content : sig
+(** Type of the [content] parameter of {!val-list_for_commit_comment}, {!val-list_for_issue_comment}, {!val-list_for_issue} and {!val-list_for_pull_request_review_comment}. *)
+module List_content : sig
   type t =
     | M1
     | M1_2
@@ -244,7 +244,7 @@ val list_for_commit_comment :
   owner:string ->
   repo:string ->
   comment_id:int64 ->
-  ?content:List_for_commit_comment_content.t ->
+  ?content:List_content.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -313,7 +313,7 @@ val list_for_issue_comment :
   owner:string ->
   repo:string ->
   comment_id:int64 ->
-  ?content:List_for_commit_comment_content.t ->
+  ?content:List_content.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -382,7 +382,7 @@ val list_for_issue :
   owner:string ->
   repo:string ->
   issue_number:int ->
-  ?content:List_for_commit_comment_content.t ->
+  ?content:List_content.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -451,7 +451,7 @@ val list_for_pull_request_review_comment :
   owner:string ->
   repo:string ->
   comment_id:int64 ->
-  ?content:List_for_commit_comment_content.t ->
+  ?content:List_content.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->

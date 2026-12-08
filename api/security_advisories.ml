@@ -255,15 +255,14 @@ module List_global_advisories_affects = struct
     Jsont.map ~kind:"List_global_advisories_affects" ~dec ~enc Jsont.json
 end
 
-module List_global_advisories_direction = struct
+module Direction = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_global_advisories_direction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_global_advisories_sort = struct
@@ -293,7 +292,7 @@ module List_global_advisories_sort = struct
       Jsont.string
 end
 
-module List_org_repository_advisories_sort = struct
+module List_sort = struct
   type t = Created | Updated | Published | Other of string
 
   let of_string = function
@@ -309,11 +308,10 @@ module List_org_repository_advisories_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_org_repository_advisories_sort" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"List_sort" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_org_repository_advisories_state = struct
+module State = struct
   type t = Triage | Draft | Published | Closed | Other of string
 
   let of_string = function
@@ -330,9 +328,7 @@ module List_org_repository_advisories_state = struct
     | Closed -> "closed"
     | Other s -> s
 
-  let jsont =
-    Jsont.map ~kind:"List_org_repository_advisories_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+  let jsont = Jsont.map ~kind:"State" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Create_repository_advisory_comment_body = struct
@@ -384,8 +380,7 @@ let list_global_advisories ?ghsa_id ?type_ ?cve_id ?ecosystem ?severity ?cwes
              epss_percentile;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;
-           Openapi_runtime.Query.opt "direction"
-             List_global_advisories_direction.to_string direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "sort"
              List_global_advisories_sort.to_string sort;
@@ -415,15 +410,12 @@ let list_org_repository_advisories ~org ?direction ?sort ?before ?after
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "direction"
-             List_global_advisories_direction.to_string direction;
-           Openapi_runtime.Query.opt "sort"
-             List_org_repository_advisories_sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" List_sort.to_string sort;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Openapi_runtime.Query.opt "state"
-             List_org_repository_advisories_state.to_string state;
+           Openapi_runtime.Query.opt "state" State.to_string state;
          ])
     ~response:(Openapi_runtime.Json (Jsont.list Repository_advisory.jsont))
     ()
@@ -443,15 +435,12 @@ let list_repository_advisories ~owner ~repo ?direction ?sort ?before ?after
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "direction"
-             List_global_advisories_direction.to_string direction;
-           Openapi_runtime.Query.opt "sort"
-             List_org_repository_advisories_sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" List_sort.to_string sort;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Openapi_runtime.Query.opt "state"
-             List_org_repository_advisories_state.to_string state;
+           Openapi_runtime.Query.opt "state" State.to_string state;
          ])
     ~response:(Openapi_runtime.Json (Jsont.list Repository_advisory.jsont))
     ()

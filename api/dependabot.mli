@@ -157,7 +157,7 @@ module
 module Simple_repository = Schemas_7841dec4.Simple_repository
 module Simple_user = Schemas_9dead1de.Simple_user
 
-(** Type of the [has] parameter of {!val-list_alerts_for_enterprise}. *)
+(** Type of the [has] parameter of {!val-list_alerts_for_enterprise} and {!val-list_alerts_for_repo}. *)
 module List_alerts_for_enterprise_has : sig
   type t =
     | String of string
@@ -168,8 +168,8 @@ module List_alerts_for_enterprise_has : sig
   (** JSON codec. *)
 end
 
-(** Type of the [scope] parameter of {!val-list_alerts_for_enterprise}. *)
-module List_alerts_for_enterprise_scope : sig
+(** Type of the [scope] parameter of {!val-list_alerts_for_enterprise}, {!val-list_alerts_for_org} and {!val-list_alerts_for_repo}. *)
+module Scope : sig
   type t =
     | Development
     | Runtime
@@ -185,8 +185,8 @@ module List_alerts_for_enterprise_scope : sig
   (** JSON codec. *)
 end
 
-(** Type of the [sort] parameter of {!val-list_alerts_for_enterprise}. *)
-module List_alerts_for_enterprise_sort : sig
+(** Type of the [sort] parameter of {!val-list_alerts_for_enterprise}, {!val-list_alerts_for_org} and {!val-list_alerts_for_repo}. *)
+module Sort : sig
   type t =
     | Created
     | Updated
@@ -203,8 +203,8 @@ module List_alerts_for_enterprise_sort : sig
   (** JSON codec. *)
 end
 
-(** Type of the [direction] parameter of {!val-list_alerts_for_enterprise}. *)
-module List_alerts_for_enterprise_direction : sig
+(** Type of the [direction] parameter of {!val-list_alerts_for_enterprise}, {!val-list_alerts_for_org} and {!val-list_alerts_for_repo}. *)
+module Direction : sig
   type t =
     | Asc
     | Desc
@@ -500,10 +500,10 @@ val list_alerts_for_enterprise :
   ?epss_percentage:string ->
   ?has:List_alerts_for_enterprise_has.t ->
   ?assignee:string ->
-  ?scope:List_alerts_for_enterprise_scope.t ->
+  ?scope:Scope.t ->
   ?relationship:string ->
-  ?sort:List_alerts_for_enterprise_sort.t ->
-  ?direction:List_alerts_for_enterprise_direction.t ->
+  ?sort:Sort.t ->
+  ?direction:Direction.t ->
   ?before:string ->
   ?after:string ->
   ?per_page:int ->
@@ -646,10 +646,10 @@ val list_alerts_for_org :
   ?has:List_alerts_for_org_has.t ->
   ?assignee:string ->
   ?runtime_risk:string ->
-  ?scope:List_alerts_for_enterprise_scope.t ->
+  ?scope:Scope.t ->
   ?relationship:string ->
-  ?sort:List_alerts_for_enterprise_sort.t ->
-  ?direction:List_alerts_for_enterprise_direction.t ->
+  ?sort:Sort.t ->
+  ?direction:Direction.t ->
   ?before:string ->
   ?after:string ->
   ?per_page:int ->
@@ -963,10 +963,10 @@ val list_alerts_for_repo :
   ?epss_percentage:string ->
   ?has:List_alerts_for_enterprise_has.t ->
   ?assignee:string ->
-  ?scope:List_alerts_for_enterprise_scope.t ->
+  ?scope:Scope.t ->
   ?relationship:string ->
-  ?sort:List_alerts_for_enterprise_sort.t ->
-  ?direction:List_alerts_for_enterprise_direction.t ->
+  ?sort:Sort.t ->
+  ?direction:Direction.t ->
   ?before:string ->
   ?after:string ->
   ?per_page:int ->

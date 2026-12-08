@@ -1298,8 +1298,8 @@ module Get_actions_cache_list_sort : sig
   (** JSON codec. *)
 end
 
-(** Type of the [direction] parameter of {!val-get_actions_cache_list}. *)
-module Get_actions_cache_list_direction : sig
+(** Type of the [direction] parameter of {!val-get_actions_cache_list} and {!val-list_workflow_run_artifacts}. *)
+module Direction : sig
   type t =
     | Asc
     | Desc
@@ -1489,8 +1489,8 @@ module Remove_custom_label_from_self_hosted_runner_for_repo_response =
   List_labels_for_self_hosted_runner_for_org_response
 (** Response of {!val-remove_custom_label_from_self_hosted_runner_for_repo}. *)
 
-(** Type of the [status] parameter of {!val-list_workflow_runs_for_repo}. *)
-module List_workflow_runs_for_repo_status : sig
+(** Type of the [status] parameter of {!val-list_workflow_runs_for_repo} and {!val-list_workflow_runs}. *)
+module Status : sig
   type t =
     | Completed
     | Action_required
@@ -1736,7 +1736,7 @@ module Update_repo_variable_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [workflow_id] parameter of {!val-get_workflow}. *)
+(** Type of the [workflow_id] parameter of {!val-get_workflow}, {!val-disable_workflow}, {!val-create_workflow_dispatch}, {!val-enable_workflow}, {!val-list_workflow_runs} and {!val-get_workflow_usage}. *)
 module Get_workflow_workflow_id : sig
   type t =
     | Int of int64
@@ -3640,7 +3640,7 @@ val get_actions_cache_list :
   ?ref:string ->
   ?key:string ->
   ?sort:Get_actions_cache_list_sort.t ->
-  ?direction:Get_actions_cache_list_direction.t ->
+  ?direction:Direction.t ->
   unit ->
   Get_actions_cache_list_item.t Openapi_runtime.page Openapi_runtime.op
 (** List GitHub Actions caches for a repository.
@@ -4595,7 +4595,7 @@ val list_workflow_runs_for_repo :
   ?actor:string ->
   ?branch:string ->
   ?event:string ->
-  ?status:List_workflow_runs_for_repo_status.t ->
+  ?status:Status.t ->
   ?per_page:int ->
   ?page:int ->
   ?created:Ptime.t ->
@@ -4730,7 +4730,7 @@ val list_workflow_run_artifacts :
   ?per_page:int ->
   ?page:int ->
   ?name:string ->
-  ?direction:Get_actions_cache_list_direction.t ->
+  ?direction:Direction.t ->
   unit ->
   Artifact.t Openapi_runtime.page Openapi_runtime.op
 (** List workflow run artifacts.
@@ -5453,7 +5453,7 @@ val list_workflow_runs :
   ?actor:string ->
   ?branch:string ->
   ?event:string ->
-  ?status:List_workflow_runs_for_repo_status.t ->
+  ?status:Status.t ->
   ?per_page:int ->
   ?page:int ->
   ?created:Ptime.t ->

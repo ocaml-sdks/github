@@ -949,8 +949,8 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [sort] parameter of {!val-list_accounts_for_plan}. *)
-module List_accounts_for_plan_sort : sig
+(** Type of the [sort] parameter of {!val-list_accounts_for_plan} and {!val-list_accounts_for_plan_stubbed}. *)
+module Sort : sig
   type t =
     | Created
     | Updated
@@ -966,8 +966,8 @@ module List_accounts_for_plan_sort : sig
   (** JSON codec. *)
 end
 
-(** Type of the [direction] parameter of {!val-list_accounts_for_plan}. *)
-module List_accounts_for_plan_direction : sig
+(** Type of the [direction] parameter of {!val-list_accounts_for_plan} and {!val-list_accounts_for_plan_stubbed}. *)
+module Direction : sig
   type t =
     | Asc
     | Desc
@@ -1304,8 +1304,8 @@ GitHub Apps must use a {{:https://docs.github.com/apps/building-github-apps/auth
 
 val list_accounts_for_plan :
   plan_id:int64 ->
-  ?sort:List_accounts_for_plan_sort.t ->
-  ?direction:List_accounts_for_plan_direction.t ->
+  ?sort:Sort.t ->
+  ?direction:Direction.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -1359,8 +1359,8 @@ GitHub Apps must use a {{:https://docs.github.com/apps/building-github-apps/auth
 
 val list_accounts_for_plan_stubbed :
   plan_id:int64 ->
-  ?sort:List_accounts_for_plan_sort.t ->
-  ?direction:List_accounts_for_plan_direction.t ->
+  ?sort:Sort.t ->
+  ?direction:Direction.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->

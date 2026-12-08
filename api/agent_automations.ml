@@ -1277,7 +1277,7 @@ module List_automations_item = struct
     }
 end
 
-module List_automations_type = struct
+module Type = struct
   type t = Personal | Shared | Other of string
 
   let of_string = function
@@ -1290,9 +1290,7 @@ module List_automations_type = struct
     | Shared -> "shared"
     | Other s -> s
 
-  let jsont =
-    Jsont.map ~kind:"List_automations_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+  let jsont = Jsont.map ~kind:"Type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_repo_automation_tags_item = struct
@@ -3027,8 +3025,7 @@ let list_automations ?page ?per_page ?type_ () =
          [
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Openapi_runtime.Query.opt "type" List_automations_type.to_string
-             type_;
+           Openapi_runtime.Query.opt "type" Type.to_string type_;
          ])
     ~paging:
       {
@@ -3152,8 +3149,7 @@ let list_repo_automations ~owner ~repo ?page ?per_page ?type_ ?tag_id
          [
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Openapi_runtime.Query.opt "type" List_automations_type.to_string
-             type_;
+           Openapi_runtime.Query.opt "type" Type.to_string type_;
            Openapi_runtime.Query.opt "tag_id" Stdlib.Fun.id tag_id;
            Openapi_runtime.Query.opt "is_tag_membership_included"
              Stdlib.string_of_bool is_tag_membership_included;

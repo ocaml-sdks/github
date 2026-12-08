@@ -63,7 +63,7 @@ module
 
 module Simple_user = Schemas_9dead1de.Simple_user
 
-module List_packages_for_organization_package_type = struct
+module Package_type = struct
   type t =
     | Npm
     | Maven
@@ -92,11 +92,10 @@ module List_packages_for_organization_package_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_packages_for_organization_package_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Package_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_packages_for_organization_visibility = struct
+module Visibility = struct
   type t = Public | Private | Internal | Other of string
 
   let of_string = function
@@ -112,11 +111,10 @@ module List_packages_for_organization_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_packages_for_organization_visibility" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Visibility" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Get_all_package_versions_for_package_owned_by_org_state = struct
+module State = struct
   type t = Active | Deleted | Other of string
 
   let of_string = function
@@ -129,9 +127,7 @@ module Get_all_package_versions_for_package_owned_by_org_state = struct
     | Deleted -> "deleted"
     | Other s -> s
 
-  let jsont =
-    Jsont.map ~kind:"Get_all_package_versions_for_package_owned_by_org_state"
-      ~dec:of_string ~enc:to_string Jsont.string
+  let jsont = Jsont.map ~kind:"State" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 let list_docker_migration_conflicting_packages_for_organization ~org () =
@@ -159,13 +155,9 @@ let list_packages_for_organization ~org ~package_type ?visibility ?page
     ~query:
       (Stdlib.List.concat
          [
-           [
-             ( "package_type",
-               List_packages_for_organization_package_type.to_string
-                 package_type );
-           ];
-           Openapi_runtime.Query.opt "visibility"
-             List_packages_for_organization_visibility.to_string visibility;
+           [ ("package_type", Package_type.to_string package_type) ];
+           Openapi_runtime.Query.opt "visibility" Visibility.to_string
+             visibility;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
@@ -180,8 +172,7 @@ let get_package_for_organization ~org ~package_type ~package_name () =
            "/orgs/";
            Openapi_runtime.path_segment (Stdlib.Fun.id org);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
          ])
@@ -195,8 +186,7 @@ let delete_package_for_org ~org ~package_type ~package_name () =
            "/orgs/";
            Openapi_runtime.path_segment (Stdlib.Fun.id org);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
          ])
@@ -210,8 +200,7 @@ let restore_package_for_org ~org ~package_type ~package_name ?token () =
            "/orgs/";
            Openapi_runtime.path_segment (Stdlib.Fun.id org);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/restore";
@@ -230,8 +219,7 @@ let get_all_package_versions_for_package_owned_by_org ~org ~package_type
            "/orgs/";
            Openapi_runtime.path_segment (Stdlib.Fun.id org);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/versions";
@@ -241,9 +229,7 @@ let get_all_package_versions_for_package_owned_by_org ~org ~package_type
          [
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Openapi_runtime.Query.opt "state"
-             Get_all_package_versions_for_package_owned_by_org_state.to_string
-             state;
+           Openapi_runtime.Query.opt "state" State.to_string state;
          ])
     ~response:(Openapi_runtime.Json (Jsont.list Package_version.jsont))
     ()
@@ -257,8 +243,7 @@ let get_package_version_for_organization ~org ~package_type ~package_name
            "/orgs/";
            Openapi_runtime.path_segment (Stdlib.Fun.id org);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/versions/";
@@ -276,8 +261,7 @@ let delete_package_version_for_org ~org ~package_type ~package_name
            "/orgs/";
            Openapi_runtime.path_segment (Stdlib.Fun.id org);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/versions/";
@@ -295,8 +279,7 @@ let restore_package_version_for_org ~org ~package_type ~package_name
            "/orgs/";
            Openapi_runtime.path_segment (Stdlib.Fun.id org);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/versions/";
@@ -319,13 +302,9 @@ let list_packages_for_authenticated_user ~package_type ?visibility ?page
     ~query:
       (Stdlib.List.concat
          [
-           [
-             ( "package_type",
-               List_packages_for_organization_package_type.to_string
-                 package_type );
-           ];
-           Openapi_runtime.Query.opt "visibility"
-             List_packages_for_organization_visibility.to_string visibility;
+           [ ("package_type", Package_type.to_string package_type) ];
+           Openapi_runtime.Query.opt "visibility" Visibility.to_string
+             visibility;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
@@ -338,8 +317,7 @@ let get_package_for_authenticated_user ~package_type ~package_name () =
       (Stdlib.String.concat ""
          [
            "/user/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
          ])
@@ -351,8 +329,7 @@ let delete_package_for_authenticated_user ~package_type ~package_name () =
       (Stdlib.String.concat ""
          [
            "/user/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
          ])
@@ -365,8 +342,7 @@ let restore_package_for_authenticated_user ~package_type ~package_name ?token ()
       (Stdlib.String.concat ""
          [
            "/user/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/restore";
@@ -383,8 +359,7 @@ let get_all_package_versions_for_package_owned_by_authenticated_user
       (Stdlib.String.concat ""
          [
            "/user/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/versions";
@@ -394,9 +369,7 @@ let get_all_package_versions_for_package_owned_by_authenticated_user
          [
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Openapi_runtime.Query.opt "state"
-             Get_all_package_versions_for_package_owned_by_org_state.to_string
-             state;
+           Openapi_runtime.Query.opt "state" State.to_string state;
          ])
     ~response:(Openapi_runtime.Json (Jsont.list Package_version.jsont))
     ()
@@ -408,8 +381,7 @@ let get_package_version_for_authenticated_user ~package_type ~package_name
       (Stdlib.String.concat ""
          [
            "/user/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/versions/";
@@ -425,8 +397,7 @@ let delete_package_version_for_authenticated_user ~package_type ~package_name
       (Stdlib.String.concat ""
          [
            "/user/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/versions/";
@@ -442,8 +413,7 @@ let restore_package_version_for_authenticated_user ~package_type ~package_name
       (Stdlib.String.concat ""
          [
            "/user/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/versions/";
@@ -478,13 +448,9 @@ let list_packages_for_user ~username ~package_type ?visibility ?page ?per_page
     ~query:
       (Stdlib.List.concat
          [
-           [
-             ( "package_type",
-               List_packages_for_organization_package_type.to_string
-                 package_type );
-           ];
-           Openapi_runtime.Query.opt "visibility"
-             List_packages_for_organization_visibility.to_string visibility;
+           [ ("package_type", Package_type.to_string package_type) ];
+           Openapi_runtime.Query.opt "visibility" Visibility.to_string
+             visibility;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
@@ -499,8 +465,7 @@ let get_package_for_user ~username ~package_type ~package_name () =
            "/users/";
            Openapi_runtime.path_segment (Stdlib.Fun.id username);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
          ])
@@ -514,8 +479,7 @@ let delete_package_for_user ~username ~package_type ~package_name () =
            "/users/";
            Openapi_runtime.path_segment (Stdlib.Fun.id username);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
          ])
@@ -529,8 +493,7 @@ let restore_package_for_user ~username ~package_type ~package_name ?token () =
            "/users/";
            Openapi_runtime.path_segment (Stdlib.Fun.id username);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/restore";
@@ -549,8 +512,7 @@ let get_all_package_versions_for_package_owned_by_user ~username ~package_type
            "/users/";
            Openapi_runtime.path_segment (Stdlib.Fun.id username);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/versions";
@@ -567,8 +529,7 @@ let get_package_version_for_user ~username ~package_type ~package_name
            "/users/";
            Openapi_runtime.path_segment (Stdlib.Fun.id username);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/versions/";
@@ -586,8 +547,7 @@ let delete_package_version_for_user ~username ~package_type ~package_name
            "/users/";
            Openapi_runtime.path_segment (Stdlib.Fun.id username);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/versions/";
@@ -605,8 +565,7 @@ let restore_package_version_for_user ~username ~package_type ~package_name
            "/users/";
            Openapi_runtime.path_segment (Stdlib.Fun.id username);
            "/packages/";
-           Openapi_runtime.path_segment
-             (List_packages_for_organization_package_type.to_string package_type);
+           Openapi_runtime.path_segment (Package_type.to_string package_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id package_name);
            "/versions/";

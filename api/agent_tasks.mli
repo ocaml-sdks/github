@@ -242,8 +242,8 @@ module List_tasks_for_repo_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [sort] parameter of {!val-list_tasks_for_repo}. *)
-module List_tasks_for_repo_sort : sig
+(** Type of the [sort] parameter of {!val-list_tasks_for_repo} and {!val-list_tasks}. *)
+module Sort : sig
   type t =
     | Updated_at
     | Created_at
@@ -259,8 +259,8 @@ module List_tasks_for_repo_sort : sig
   (** JSON codec. *)
 end
 
-(** Type of the [direction] parameter of {!val-list_tasks_for_repo}. *)
-module List_tasks_for_repo_direction : sig
+(** Type of the [direction] parameter of {!val-list_tasks_for_repo} and {!val-list_tasks}. *)
+module Direction : sig
   type t =
     | Asc
     | Desc
@@ -531,8 +531,8 @@ val list_tasks_for_repo :
   repo:string ->
   ?per_page:int ->
   ?page:int ->
-  ?sort:List_tasks_for_repo_sort.t ->
-  ?direction:List_tasks_for_repo_direction.t ->
+  ?sort:Sort.t ->
+  ?direction:Direction.t ->
   ?state:string ->
   ?is_archived:bool ->
   ?since:Ptime.t ->
@@ -657,8 +657,8 @@ GitHub App installation access tokens are not supported for this endpoint.
 val list_tasks :
   ?per_page:int ->
   ?page:int ->
-  ?sort:List_tasks_for_repo_sort.t ->
-  ?direction:List_tasks_for_repo_direction.t ->
+  ?sort:Sort.t ->
+  ?direction:Direction.t ->
   ?state:string ->
   ?is_archived:bool ->
   ?since:Ptime.t ->

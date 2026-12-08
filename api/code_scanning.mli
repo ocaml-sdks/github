@@ -249,8 +249,8 @@ module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
 module Team_simple_type = Schemas_29f80392.Team_simple_type
 
-(** Type of the [direction] parameter of {!val-list_alerts_for_org}. *)
-module List_alerts_for_org_direction : sig
+(** Type of the [direction] parameter of {!val-list_alerts_for_org}, {!val-list_alerts_for_repo} and {!val-list_recent_analyses}. *)
+module Direction : sig
   type t =
     | Asc
     | Desc
@@ -266,8 +266,8 @@ module List_alerts_for_org_direction : sig
   (** JSON codec. *)
 end
 
-(** Type of the [sort] parameter of {!val-list_alerts_for_org}. *)
-module List_alerts_for_org_sort : sig
+(** Type of the [sort] parameter of {!val-list_alerts_for_org} and {!val-list_alerts_for_repo}. *)
+module Sort : sig
   type t =
     | Created
     | Updated
@@ -441,9 +441,9 @@ val list_alerts_for_org :
   ?after:string ->
   ?page:int ->
   ?per_page:int ->
-  ?direction:List_alerts_for_org_direction.t ->
+  ?direction:Direction.t ->
   ?state:Code_scanning_alert_state_query.t ->
-  ?sort:List_alerts_for_org_sort.t ->
+  ?sort:Sort.t ->
   ?severity:Code_scanning_alert_severity.t ->
   ?assignees:string ->
   unit ->
@@ -527,10 +527,10 @@ val list_alerts_for_repo :
   ?per_page:int ->
   ?ref:string ->
   ?pr:int ->
-  ?direction:List_alerts_for_org_direction.t ->
+  ?direction:Direction.t ->
   ?before:string ->
   ?after:string ->
-  ?sort:List_alerts_for_org_sort.t ->
+  ?sort:Sort.t ->
   ?state:Code_scanning_alert_state_query.t ->
   ?severity:Code_scanning_alert_severity.t ->
   ?assignees:string ->
@@ -724,7 +724,7 @@ val list_recent_analyses :
   ?pr:int ->
   ?ref:string ->
   ?sarif_id:string ->
-  ?direction:List_alerts_for_org_direction.t ->
+  ?direction:Direction.t ->
   ?sort:string ->
   unit ->
   Code_scanning_analysis.t list Openapi_runtime.op
@@ -769,6 +769,37 @@ val get_analysis :
   unit ->
   Code_scanning_analysis.t Openapi_runtime.op
 (** Get a code scanning analysis for a repository.
+
+Gets a specified code scanning analysis for a repository.
+
+The default JSON response contains fields that describe the analysis. This includes the Git reference and commit SHA to which the analysis relates, the datetime of the analysis, the name of the code scanning tool, and the number of alerts.
+
+The [rules_count] field in the default response give the number of rules that were run in the analysis. For very old analyses this data is not available, and [0] is returned in this field.
+
+This endpoint supports the following custom media types. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types} Media types}."
+
+{ul
+{- {b [application/sarif+json]}: Instead of returning a summary of the analysis, this endpoint returns a subset of the analysis data that was uploaded. The data is formatted as {{:https://docs.oasis-open.org/sarif/sarif/v2.1.0/cs01/sarif-v2.1.0-cs01.html} SARIF version 2.1.0}. It also returns additional data such as the [github/alertNumber] and [github/alertUrl] properties.}}
+
+OAuth app tokens and personal access tokens (classic) need the [security_events] scope to use this endpoint with private or public repositories, or the [public_repo] scope to use this endpoint with only public repositories.
+
+{b Request:} [GET /repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param analysis_id The ID of the analysis, as returned from the [GET /repos/{owner}/{repo}/code-scanning/analyses] operation. *)
+
+val get_analysis_sarif :
+  owner:string ->
+  repo:string ->
+  analysis_id:int64 ->
+  unit ->
+  Jsont.json Openapi_runtime.op
+(** Get a code scanning analysis for a repository.
+
+Asks for the response as [application/sarif+json] (the request's [Accept]).
 
 Gets a specified code scanning analysis for a repository.
 

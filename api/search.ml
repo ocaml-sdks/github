@@ -172,14 +172,12 @@ module Code_response = struct
     { total_count; incomplete_results; items }
 end
 
-module Code_order = struct
+module Order = struct
   type t = Desc | Asc | Other of string
 
   let of_string = function "desc" -> Desc | "asc" -> Asc | s -> Other s
   let to_string = function Desc -> "desc" | Asc -> "asc" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Code_order" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont = Jsont.map ~kind:"Order" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Commits_response = struct
@@ -583,7 +581,7 @@ let code ~q ?sort ?order ?per_page ?page () =
          [
            [ ("q", Stdlib.Fun.id q) ];
            Openapi_runtime.Query.opt "sort" Stdlib.Fun.id sort;
-           Openapi_runtime.Query.opt "order" Code_order.to_string order;
+           Openapi_runtime.Query.opt "order" Order.to_string order;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -597,7 +595,7 @@ let commits ~q ?sort ?order ?per_page ?page () =
          [
            [ ("q", Stdlib.Fun.id q) ];
            Openapi_runtime.Query.opt "sort" Commits_sort.to_string sort;
-           Openapi_runtime.Query.opt "order" Code_order.to_string order;
+           Openapi_runtime.Query.opt "order" Order.to_string order;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -613,7 +611,7 @@ let issues_and_pull_requests ~q ?sort ?order ?per_page ?page ?advanced_search
            [ ("q", Stdlib.Fun.id q) ];
            Openapi_runtime.Query.opt "sort"
              Issues_and_pull_requests_sort.to_string sort;
-           Openapi_runtime.Query.opt "order" Code_order.to_string order;
+           Openapi_runtime.Query.opt "order" Order.to_string order;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "advanced_search" Stdlib.Fun.id
@@ -632,7 +630,7 @@ let labels ~repository_id ~q ?sort ?order ?per_page ?page () =
            [ ("repository_id", Stdlib.Int64.to_string repository_id) ];
            [ ("q", Stdlib.Fun.id q) ];
            Openapi_runtime.Query.opt "sort" Labels_sort.to_string sort;
-           Openapi_runtime.Query.opt "order" Code_order.to_string order;
+           Openapi_runtime.Query.opt "order" Order.to_string order;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -646,7 +644,7 @@ let repos ~q ?sort ?order ?per_page ?page () =
          [
            [ ("q", Stdlib.Fun.id q) ];
            Openapi_runtime.Query.opt "sort" Repos_sort.to_string sort;
-           Openapi_runtime.Query.opt "order" Code_order.to_string order;
+           Openapi_runtime.Query.opt "order" Order.to_string order;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -672,7 +670,7 @@ let users ~q ?sort ?order ?per_page ?page () =
          [
            [ ("q", Stdlib.Fun.id q) ];
            Openapi_runtime.Query.opt "sort" Users_sort.to_string sort;
-           Openapi_runtime.Query.opt "order" Code_order.to_string order;
+           Openapi_runtime.Query.opt "order" Order.to_string order;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])

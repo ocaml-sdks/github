@@ -3554,6 +3554,177 @@ module Commit_comparison = struct
     }
 end
 
+module Content_tree_entries_item = struct
+  type t = {
+    type_ : string;
+    size : int64;
+    name : string;
+    path : string;
+    sha : string;
+    url : string;
+    git_url : string option;
+    html_url : string option;
+    download_url : string option;
+    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Content_tree_entries_item"
+      (fun type_ size name path sha url git_url html_url download_url links ->
+        {
+          type_;
+          size;
+          name;
+          path;
+          sha;
+          url;
+          git_url;
+          html_url;
+          download_url;
+          links;
+        })
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "size"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "git_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.git_url)
+    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.download_url)
+    |> Jsont.Object.mem "_links"
+         Schemas_84ed8e39.Content_tree_entries_item_links.jsont
+         ~enc:(fun (r : t) -> r.links)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ~size ~name ~path ~sha ~url ?git_url ?html_url ?download_url
+      ~links () =
+    {
+      type_;
+      size;
+      name;
+      path;
+      sha;
+      url;
+      git_url;
+      html_url;
+      download_url;
+      links;
+    }
+end
+
+module Content_tree = struct
+  type t = {
+    type_ : string;
+    size : int64;
+    name : string;
+    path : string;
+    sha : string;
+    content : string option;
+    url : string;
+    git_url : string option;
+    html_url : string option;
+    download_url : string option;
+    entries : Content_tree_entries_item.t list option;
+    encoding : string option;
+    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Content_tree"
+      (fun
+        type_
+        size
+        name
+        path
+        sha
+        content
+        url
+        git_url
+        html_url
+        download_url
+        entries
+        encoding
+        links
+      ->
+        {
+          type_;
+          size;
+          name;
+          path;
+          sha;
+          content;
+          url;
+          git_url;
+          html_url;
+          download_url;
+          entries;
+          encoding;
+          links;
+        })
+    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "size"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+    |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.content)
+    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.mem "git_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.git_url)
+    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
+    |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.download_url)
+    |> Jsont.Object.mem "entries"
+         (Jsont.option (Jsont.list Content_tree_entries_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.entries)
+    |> Jsont.Object.mem "encoding" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.encoding)
+    |> Jsont.Object.mem "_links"
+         Schemas_84ed8e39.Content_tree_entries_item_links.jsont
+         ~enc:(fun (r : t) -> r.links)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~type_ ~size ~name ~path ~sha ?content ~url ?git_url ?html_url
+      ?download_url ?entries ?encoding ~links () =
+    {
+      type_;
+      size;
+      name;
+      path;
+      sha;
+      content;
+      url;
+      git_url;
+      html_url;
+      download_url;
+      entries;
+      encoding;
+      links;
+    }
+end
+
 module Content_file = struct
   type t = {
     type_ : string;
@@ -3567,7 +3738,7 @@ module Content_file = struct
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_file_links.t;
+    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
     target : string option;
     submodule_git_url : string option;
   }
@@ -3629,7 +3800,8 @@ module Content_file = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
     |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.download_url)
-    |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
+    |> Jsont.Object.mem "_links"
+         Schemas_84ed8e39.Content_tree_entries_item_links.jsont
          ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.mem "target" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -3671,7 +3843,7 @@ module Content_symlink = struct
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_file_links.t;
+    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
   }
 
   let jsont =
@@ -3723,7 +3895,8 @@ module Content_symlink = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
     |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.download_url)
-    |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
+    |> Jsont.Object.mem "_links"
+         Schemas_84ed8e39.Content_tree_entries_item_links.jsont
          ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -3756,7 +3929,7 @@ module Content_submodule = struct
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_file_links.t;
+    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
   }
 
   let jsont =
@@ -3809,7 +3982,8 @@ module Content_submodule = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
     |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.download_url)
-    |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
+    |> Jsont.Object.mem "_links"
+         Schemas_84ed8e39.Content_tree_entries_item_links.jsont
          ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -4797,29 +4971,4 @@ module Deployment_protection_rule = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~id ~node_id ~enabled ~app () = { id; node_id; enabled; app }
-end
-
-module Repository_hash_algorithm_hash_algorithm = struct
-  type t = Sha1 | Sha256 | Other of string
-
-  let of_string = function "sha1" -> Sha1 | "sha256" -> Sha256 | s -> Other s
-  let to_string = function Sha1 -> "sha1" | Sha256 -> "sha256" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Repository_hash_algorithm_hash_algorithm" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Repository_hash_algorithm = struct
-  type t = { hash_algorithm : Repository_hash_algorithm_hash_algorithm.t }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Repository_hash_algorithm" (fun hash_algorithm ->
-        { hash_algorithm })
-    |> Jsont.Object.mem "hash_algorithm"
-         Repository_hash_algorithm_hash_algorithm.jsont ~enc:(fun (r : t) ->
-           r.hash_algorithm)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~hash_algorithm () = { hash_algorithm }
 end

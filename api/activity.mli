@@ -301,8 +301,8 @@ module Set_repo_subscription_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [sort] parameter of {!val-list_repos_starred_by_authenticated_user}. *)
-module List_repos_starred_by_authenticated_user_sort : sig
+(** Type of the [sort] parameter of {!val-list_repos_starred_by_authenticated_user}, {!val-list_repos_starred_by_authenticated_user_star} and {!val-list_repos_starred_by_user}. *)
+module Sort : sig
   type t =
     | Created
     | Updated
@@ -318,8 +318,8 @@ module List_repos_starred_by_authenticated_user_sort : sig
   (** JSON codec. *)
 end
 
-(** Type of the [direction] parameter of {!val-list_repos_starred_by_authenticated_user}. *)
-module List_repos_starred_by_authenticated_user_direction : sig
+(** Type of the [direction] parameter of {!val-list_repos_starred_by_authenticated_user}, {!val-list_repos_starred_by_authenticated_user_star} and {!val-list_repos_starred_by_user}. *)
+module Direction : sig
   type t =
     | Asc
     | Desc
@@ -728,13 +728,41 @@ This endpoint should only be used to stop watching a repository. To control whet
 @param repo The name of the repository without the [.git] extension. The name is not case sensitive. *)
 
 val list_repos_starred_by_authenticated_user :
-  ?sort:List_repos_starred_by_authenticated_user_sort.t ->
-  ?direction:List_repos_starred_by_authenticated_user_direction.t ->
+  ?sort:Sort.t ->
+  ?direction:Direction.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
   Repository.t Openapi_runtime.page Openapi_runtime.op
 (** List repositories starred by the authenticated user.
+
+Lists repositories the authenticated user has starred.
+
+This endpoint supports the following custom media types. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types} Media types}."
+
+{ul
+{- {b [application/vnd.github.star+json]}: Includes a timestamp of when the star was created.}}
+
+{b Request:} [GET /user/starred]
+
+@param sort The property to sort the results by. [created] means when the repository was starred. [updated] means when the repository was last pushed to.
+
+@param direction The direction to sort the results by.
+
+@param per_page The number of results per page (max 100). For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}."
+
+@param page The page number of the results to fetch. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
+
+val list_repos_starred_by_authenticated_user_star :
+  ?sort:Sort.t ->
+  ?direction:Direction.t ->
+  ?per_page:int ->
+  ?page:int ->
+  unit ->
+  Starred_repository.t Openapi_runtime.page Openapi_runtime.op
+(** List repositories starred by the authenticated user.
+
+Asks for the response as [application/vnd.github.v3.star+json] (the request's [Accept]).
 
 Lists repositories the authenticated user has starred.
 
@@ -905,8 +933,8 @@ val list_received_public_events_for_user :
 
 val list_repos_starred_by_user :
   username:string ->
-  ?sort:List_repos_starred_by_authenticated_user_sort.t ->
-  ?direction:List_repos_starred_by_authenticated_user_direction.t ->
+  ?sort:Sort.t ->
+  ?direction:Direction.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->

@@ -204,8 +204,8 @@ module List_sort : sig
   (** JSON codec. *)
 end
 
-(** Type of the [direction] parameter of {!val-list}. *)
-module List_direction : sig
+(** Type of the [direction] parameter of {!val-list}, {!val-list_review_comments_for_repo} and {!val-list_review_comments}. *)
+module Direction : sig
   type t =
     | Asc
     | Desc
@@ -885,7 +885,7 @@ val list :
   ?head:string ->
   ?base:string ->
   ?sort:List_sort.t ->
-  ?direction:List_direction.t ->
+  ?direction:Direction.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -956,7 +956,7 @@ val list_review_comments_for_repo :
   owner:string ->
   repo:string ->
   ?sort:List_review_comments_for_repo_sort.t ->
-  ?direction:List_direction.t ->
+  ?direction:Direction.t ->
   ?since:Ptime.t ->
   ?per_page:int ->
   ?page:int ->
@@ -1135,7 +1135,7 @@ val list_review_comments :
   repo:string ->
   pull_number:int ->
   ?sort:List_review_comments_sort.t ->
-  ?direction:List_direction.t ->
+  ?direction:Direction.t ->
   ?since:Ptime.t ->
   ?per_page:int ->
   ?page:int ->

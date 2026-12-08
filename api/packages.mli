@@ -65,8 +65,8 @@ module
 
 module Simple_user = Schemas_9dead1de.Simple_user
 
-(** Type of the [package_type] parameter of {!val-list_packages_for_organization}. *)
-module List_packages_for_organization_package_type : sig
+(** Type of the [package_type] parameter of {!val-list_packages_for_organization}, {!val-get_package_for_organization}, {!val-delete_package_for_org}, {!val-restore_package_for_org}, {!val-get_all_package_versions_for_package_owned_by_org}, {!val-get_package_version_for_organization}, {!val-delete_package_version_for_org}, {!val-restore_package_version_for_org}, {!val-list_packages_for_authenticated_user}, {!val-get_package_for_authenticated_user}, {!val-delete_package_for_authenticated_user}, {!val-restore_package_for_authenticated_user}, {!val-get_all_package_versions_for_package_owned_by_authenticated_user}, {!val-get_package_version_for_authenticated_user}, {!val-delete_package_version_for_authenticated_user}, {!val-restore_package_version_for_authenticated_user}, {!val-list_packages_for_user}, {!val-get_package_for_user}, {!val-delete_package_for_user}, {!val-restore_package_for_user}, {!val-get_all_package_versions_for_package_owned_by_user}, {!val-get_package_version_for_user}, {!val-delete_package_version_for_user} and {!val-restore_package_version_for_user}. *)
+module Package_type : sig
   type t =
     | Npm
     | Maven
@@ -86,8 +86,8 @@ module List_packages_for_organization_package_type : sig
   (** JSON codec. *)
 end
 
-(** Type of the [visibility] parameter of {!val-list_packages_for_organization}. *)
-module List_packages_for_organization_visibility : sig
+(** Type of the [visibility] parameter of {!val-list_packages_for_organization}, {!val-list_packages_for_authenticated_user} and {!val-list_packages_for_user}. *)
+module Visibility : sig
   type t =
     | Public
     | Private
@@ -104,8 +104,8 @@ module List_packages_for_organization_visibility : sig
   (** JSON codec. *)
 end
 
-(** Type of the [state] parameter of {!val-get_all_package_versions_for_package_owned_by_org}. *)
-module Get_all_package_versions_for_package_owned_by_org_state : sig
+(** Type of the [state] parameter of {!val-get_all_package_versions_for_package_owned_by_org} and {!val-get_all_package_versions_for_package_owned_by_authenticated_user}. *)
+module State : sig
   type t =
     | Active
     | Deleted
@@ -139,8 +139,8 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] s
 
 val list_packages_for_organization :
   org:string ->
-  package_type:List_packages_for_organization_package_type.t ->
-  ?visibility:List_packages_for_organization_visibility.t ->
+  package_type:Package_type.t ->
+  ?visibility:Visibility.t ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -167,7 +167,7 @@ The [internal] visibility is only supported for GitHub Packages registries that 
 
 val get_package_for_organization :
   org:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   unit ->
   Package.t Openapi_runtime.op
@@ -187,7 +187,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] s
 
 val delete_package_for_org :
   org:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   unit ->
   unit Openapi_runtime.op
@@ -209,7 +209,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] a
 
 val restore_package_for_org :
   org:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   ?token:string ->
   unit ->
@@ -240,11 +240,11 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] a
 
 val get_all_package_versions_for_package_owned_by_org :
   org:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   ?page:int ->
   ?per_page:int ->
-  ?state:Get_all_package_versions_for_package_owned_by_org_state.t ->
+  ?state:State.t ->
   unit ->
   Package_version.t list Openapi_runtime.op
 (** List package versions for a package owned by an organization.
@@ -269,7 +269,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] s
 
 val get_package_version_for_organization :
   org:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   package_version_id:int64 ->
   unit ->
@@ -292,7 +292,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] s
 
 val delete_package_version_for_org :
   org:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   package_version_id:int64 ->
   unit ->
@@ -317,7 +317,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] a
 
 val restore_package_version_for_org :
   org:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   package_version_id:int64 ->
   unit ->
@@ -357,8 +357,8 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] s
 {b Request:} [GET /user/docker/conflicts] *)
 
 val list_packages_for_authenticated_user :
-  package_type:List_packages_for_organization_package_type.t ->
-  ?visibility:List_packages_for_organization_visibility.t ->
+  package_type:Package_type.t ->
+  ?visibility:Visibility.t ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -382,7 +382,7 @@ The [internal] visibility is only supported for GitHub Packages registries that 
 @param per_page The number of results per page (max 100). For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
 
 val get_package_for_authenticated_user :
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   unit ->
   Package.t Openapi_runtime.op
@@ -399,7 +399,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] s
 @param package_name The name of the package. *)
 
 val delete_package_for_authenticated_user :
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   unit ->
   unit Openapi_runtime.op
@@ -416,7 +416,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] a
 @param package_name The name of the package. *)
 
 val restore_package_for_authenticated_user :
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   ?token:string ->
   unit ->
@@ -442,11 +442,11 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] a
 @param token package token *)
 
 val get_all_package_versions_for_package_owned_by_authenticated_user :
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   ?page:int ->
   ?per_page:int ->
-  ?state:Get_all_package_versions_for_package_owned_by_org_state.t ->
+  ?state:State.t ->
   unit ->
   Package_version.t list Openapi_runtime.op
 (** List package versions for a package owned by the authenticated user.
@@ -468,7 +468,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] s
 @param state The state of the package, either active or deleted. *)
 
 val get_package_version_for_authenticated_user :
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   package_version_id:int64 ->
   unit ->
@@ -488,7 +488,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] s
 @param package_version_id Unique identifier of the package version. *)
 
 val delete_package_version_for_authenticated_user :
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   package_version_id:int64 ->
   unit ->
@@ -510,7 +510,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] a
 @param package_version_id Unique identifier of the package version. *)
 
 val restore_package_version_for_authenticated_user :
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   package_version_id:int64 ->
   unit ->
@@ -549,8 +549,8 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] s
 
 val list_packages_for_user :
   username:string ->
-  package_type:List_packages_for_organization_package_type.t ->
-  ?visibility:List_packages_for_organization_visibility.t ->
+  package_type:Package_type.t ->
+  ?visibility:Visibility.t ->
   ?page:int ->
   ?per_page:int ->
   unit ->
@@ -577,7 +577,7 @@ The [internal] visibility is only supported for GitHub Packages registries that 
 
 val get_package_for_user :
   username:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   unit ->
   Package.t Openapi_runtime.op
@@ -597,7 +597,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] s
 
 val delete_package_for_user :
   username:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   unit ->
   unit Openapi_runtime.op
@@ -619,7 +619,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] a
 
 val restore_package_for_user :
   username:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   ?token:string ->
   unit ->
@@ -650,7 +650,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] a
 
 val get_all_package_versions_for_package_owned_by_user :
   username:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   unit ->
   Package_version.t list Openapi_runtime.op
@@ -670,7 +670,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] s
 
 val get_package_version_for_user :
   username:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   package_version_id:int64 ->
   unit ->
@@ -693,7 +693,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] s
 
 val delete_package_version_for_user :
   username:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   package_version_id:int64 ->
   unit ->
@@ -718,7 +718,7 @@ OAuth app tokens and personal access tokens (classic) need the [read:packages] a
 
 val restore_package_version_for_user :
   username:string ->
-  package_type:List_packages_for_organization_package_type.t ->
+  package_type:Package_type.t ->
   package_name:string ->
   package_version_id:int64 ->
   unit ->

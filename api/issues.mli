@@ -258,8 +258,8 @@ module Timeline_unassigned_issue_event =
 module Unassigned_issue_event = Schemas_issues.Unassigned_issue_event
 module Unlabeled_issue_event = Schemas_issues.Unlabeled_issue_event
 
-(** Type of the [filter] parameter of {!val-list}. *)
-module List_filter : sig
+(** Type of the [filter] parameter of {!val-list}, {!val-list_for_org} and {!val-list_for_authenticated_user}. *)
+module Filter : sig
   type t =
     | Assigned
     | Created
@@ -279,7 +279,7 @@ module List_filter : sig
   (** JSON codec. *)
 end
 
-(** Type of the [state] parameter of {!val-list}. *)
+(** Type of the [state] parameter of {!val-list}, {!val-list_for_org}, {!val-list_for_repo}, {!val-list_milestones} and {!val-list_for_authenticated_user}. *)
 module List_state : sig
   type t =
     | Open
@@ -297,7 +297,7 @@ module List_state : sig
   (** JSON codec. *)
 end
 
-(** Type of the [sort] parameter of {!val-list}. *)
+(** Type of the [sort] parameter of {!val-list}, {!val-list_for_org}, {!val-list_for_repo} and {!val-list_for_authenticated_user}. *)
 module List_sort : sig
   type t =
     | Created
@@ -315,7 +315,7 @@ module List_sort : sig
   (** JSON codec. *)
 end
 
-(** Type of the [direction] parameter of {!val-list}. *)
+(** Type of the [direction] parameter of {!val-list}, {!val-list_for_org}, {!val-list_for_repo} and {!val-list_for_authenticated_user}. *)
 module List_direction : sig
   type t =
     | Asc
@@ -2109,7 +2109,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  ?filter:List_filter.t ->
+  ?filter:Filter.t ->
   ?state:List_state.t ->
   ?labels:string ->
   ?sort:List_sort.t ->
@@ -2157,7 +2157,7 @@ This endpoint supports the following custom media types. For more information, s
 
 val list_for_org :
   org:string ->
-  ?filter:List_filter.t ->
+  ?filter:Filter.t ->
   ?state:List_state.t ->
   ?labels:string ->
   ?type_:string ->
@@ -3786,7 +3786,7 @@ Lists labels for issues in a milestone.
 @param page The page number of the results to fetch. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
 
 val list_for_authenticated_user :
-  ?filter:List_filter.t ->
+  ?filter:Filter.t ->
   ?state:List_state.t ->
   ?labels:string ->
   ?sort:List_sort.t ->

@@ -205,14 +205,14 @@ module List_sort = struct
     Jsont.map ~kind:"List_sort" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_direction = struct
+module Direction = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Create_body = struct
@@ -1033,8 +1033,7 @@ let list ~owner ~repo ?state ?head ?base ?sort ?direction ?per_page ?page () =
            Openapi_runtime.Query.opt "head" Stdlib.Fun.id head;
            Openapi_runtime.Query.opt "base" Stdlib.Fun.id base;
            Openapi_runtime.Query.opt "sort" List_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction" List_direction.to_string
-             direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -1080,8 +1079,7 @@ let list_review_comments_for_repo ~owner ~repo ?sort ?direction ?since ?per_page
          [
            Openapi_runtime.Query.opt "sort"
              List_review_comments_for_repo_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction" List_direction.to_string
-             direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "since" Openapi_runtime.date_time_to_string
              since;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
@@ -1190,8 +1188,7 @@ let list_review_comments ~owner ~repo ~pull_number ?sort ?direction ?since
          [
            Openapi_runtime.Query.opt "sort" List_review_comments_sort.to_string
              sort;
-           Openapi_runtime.Query.opt "direction" List_direction.to_string
-             direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "since" Openapi_runtime.date_time_to_string
              since;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;

@@ -288,8 +288,8 @@ module Update_in_org_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [role] parameter of {!val-list_members_in_org}. *)
-module List_members_in_org_role : sig
+(** Type of the [role] parameter of {!val-list_members_in_org} and {!val-list_members_legacy}. *)
+module Role : sig
   type t =
     | Member
     | Maintainer
@@ -571,7 +571,7 @@ The return hash contains a [role] field which refers to the Organization Invitat
 val list_members_in_org :
   org:string ->
   team_slug:string ->
-  ?role:List_members_in_org_role.t ->
+  ?role:Role.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -872,7 +872,7 @@ The return hash contains a [role] field which refers to the Organization Invitat
 
 val list_members_legacy :
   team_id:int64 ->
-  ?role:List_members_in_org_role.t ->
+  ?role:Role.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->

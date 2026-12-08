@@ -372,7 +372,7 @@ module List_tasks_for_repo_item = struct
     }
 end
 
-module List_tasks_for_repo_sort = struct
+module Sort = struct
   type t = Updated_at | Created_at | Other of string
 
   let of_string = function
@@ -385,20 +385,17 @@ module List_tasks_for_repo_sort = struct
     | Created_at -> "created_at"
     | Other s -> s
 
-  let jsont =
-    Jsont.map ~kind:"List_tasks_for_repo_sort" ~dec:of_string ~enc:to_string
-      Jsont.string
+  let jsont = Jsont.map ~kind:"Sort" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_tasks_for_repo_direction = struct
+module Direction = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_tasks_for_repo_direction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Create_task_in_repo_body = struct
@@ -875,10 +872,8 @@ let list_tasks_for_repo ~owner ~repo ?per_page ?page ?sort ?direction ?state
          [
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
-           Openapi_runtime.Query.opt "sort" List_tasks_for_repo_sort.to_string
-             sort;
-           Openapi_runtime.Query.opt "direction"
-             List_tasks_for_repo_direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" Sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "state" Stdlib.Fun.id state;
            Openapi_runtime.Query.opt "is_archived" Stdlib.string_of_bool
              is_archived;
@@ -935,10 +930,8 @@ let list_tasks ?per_page ?page ?sort ?direction ?state ?is_archived ?since () =
          [
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
-           Openapi_runtime.Query.opt "sort" List_tasks_for_repo_sort.to_string
-             sort;
-           Openapi_runtime.Query.opt "direction"
-             List_tasks_for_repo_direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" Sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "state" Stdlib.Fun.id state;
            Openapi_runtime.Query.opt "is_archived" Stdlib.string_of_bool
              is_archived;

@@ -264,7 +264,7 @@ module Add_field_for_org_body : sig
   (** JSON codec. *)
 end
 
-(** Type of the [fields] parameter of {!val-list_items_for_org}. *)
+(** Type of the [fields] parameter of {!val-list_items_for_org}, {!val-get_org_item}, {!val-list_view_items_for_org}, {!val-list_items_for_user}, {!val-get_user_item} and {!val-list_view_items_for_user}. *)
 module List_items_for_org_fields : sig
   type t =
     | String of string

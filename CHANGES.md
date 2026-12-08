@@ -9,8 +9,10 @@ First release.
   milliseconds and amounts in cents, which are `int64`s.
   Paginated lists follow the `Link` header. Checks such as "is this
   repository starred?" give a `bool`. Release assets are uploaded to
-  `uploads.github.com`, with their own media type. The payloads of
-  GitHub's 276 webhooks are types too, such as
+  `uploads.github.com`, with their own media type. Operations that
+  answer in other media types have a function for each, such as
+  `Repos.get_commit_diff`, `get_commit_patch` and `get_commit_sha`. The
+  payloads of GitHub's 276 webhooks are types too, such as
   `Github_api.Webhook_issues_opened`.
 - `github-graphql`: GitHub's GraphQL API, one module per type of its
   schema, for graphql-select's typed queries, generated with

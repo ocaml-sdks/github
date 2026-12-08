@@ -378,7 +378,7 @@ module Set_repo_subscription_body = struct
   let make ?subscribed ?ignored () = { subscribed; ignored }
 end
 
-module List_repos_starred_by_authenticated_user_sort = struct
+module Sort = struct
   type t = Created | Updated | Other of string
 
   let of_string = function
@@ -391,20 +391,17 @@ module List_repos_starred_by_authenticated_user_sort = struct
     | Updated -> "updated"
     | Other s -> s
 
-  let jsont =
-    Jsont.map ~kind:"List_repos_starred_by_authenticated_user_sort"
-      ~dec:of_string ~enc:to_string Jsont.string
+  let jsont = Jsont.map ~kind:"Sort" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_repos_starred_by_authenticated_user_direction = struct
+module Direction = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_repos_starred_by_authenticated_user_direction"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_repos_starred_by_user_item = struct
@@ -985,11 +982,8 @@ let list_repos_starred_by_authenticated_user ?sort ?direction ?per_page ?page ()
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "sort"
-             List_repos_starred_by_authenticated_user_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             List_repos_starred_by_authenticated_user_direction.to_string
-             direction;
+           Openapi_runtime.Query.opt "sort" Sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -1001,6 +995,32 @@ let list_repos_starred_by_authenticated_user ?sort ?direction ?per_page ?page ()
         offset_param = Stdlib.Option.None;
       }
     ~response:(Openapi_runtime.Link_page (Repository.jsont, Stdlib.Option.None))
+    ()
+
+let list_repos_starred_by_authenticated_user_star ?sort ?direction ?per_page
+    ?page () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:(Stdlib.String.concat "" [ "/user/starred" ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "sort" Sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
+           Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+           Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [ [ ("Accept", "application/vnd.github.v3.star+json") ] ])
+    ~paging:
+      {
+        Openapi_runtime.default_paging with
+        cursor_param = Stdlib.Option.Some "page";
+        page_param = Stdlib.Option.None;
+        offset_param = Stdlib.Option.None;
+      }
+    ~response:
+      (Openapi_runtime.Link_page (Starred_repository.jsont, Stdlib.Option.None))
     ()
 
 let check_repo_is_starred_by_authenticated_user ~owner ~repo () =
@@ -1162,11 +1182,8 @@ let list_repos_starred_by_user ~username ?sort ?direction ?per_page ?page () =
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "sort"
-             List_repos_starred_by_authenticated_user_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             List_repos_starred_by_authenticated_user_direction.to_string
-             direction;
+           Openapi_runtime.Query.opt "sort" Sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])

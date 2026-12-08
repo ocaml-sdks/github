@@ -344,8 +344,8 @@ module Update_collaborator_for_org_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [actor_type] parameter of {!val-update_collaborator_for_org}. *)
-module Update_collaborator_for_org_actor_type : sig
+(** Type of the [actor_type] parameter of {!val-update_collaborator_for_org}, {!val-remove_collaborator_for_org}, {!val-update_collaborator_for_user} and {!val-remove_collaborator_for_user}. *)
+module Actor_type : sig
   type t =
     | User
     | Team
@@ -763,7 +763,7 @@ Fine-grained tokens and GitHub App user access tokens must have been granted acc
 val update_collaborator_for_org :
   org:string ->
   space_number:int ->
-  actor_type:Update_collaborator_for_org_actor_type.t ->
+  actor_type:Actor_type.t ->
   actor_identifier:string ->
   body:Update_collaborator_for_org_body.t ->
   unit ->
@@ -789,7 +789,7 @@ Fine-grained tokens and GitHub App user access tokens must have been granted acc
 val remove_collaborator_for_org :
   org:string ->
   space_number:int ->
-  actor_type:Update_collaborator_for_org_actor_type.t ->
+  actor_type:Actor_type.t ->
   actor_identifier:string ->
   unit ->
   unit Openapi_runtime.op
@@ -1062,7 +1062,7 @@ OAuth app tokens and personal access tokens (classic) need the [user] scope to u
 val update_collaborator_for_user :
   username:string ->
   space_number:int ->
-  actor_type:Update_collaborator_for_org_actor_type.t ->
+  actor_type:Actor_type.t ->
   actor_identifier:string ->
   body:Update_collaborator_for_user_body.t ->
   unit ->
@@ -1086,7 +1086,7 @@ OAuth app tokens and personal access tokens (classic) need the [user] scope to u
 val remove_collaborator_for_user :
   username:string ->
   space_number:int ->
-  actor_type:Update_collaborator_for_org_actor_type.t ->
+  actor_type:Actor_type.t ->
   actor_identifier:string ->
   unit ->
   unit Openapi_runtime.op

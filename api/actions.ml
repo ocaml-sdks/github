@@ -1579,15 +1579,14 @@ module Get_actions_cache_list_sort = struct
       Jsont.string
 end
 
-module Get_actions_cache_list_direction = struct
+module Direction = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_actions_cache_list_direction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_concurrency_groups_for_repository_item = struct
@@ -1780,7 +1779,7 @@ module Remove_all_custom_labels_from_self_hosted_runner_for_repo_response =
 module Remove_custom_label_from_self_hosted_runner_for_repo_response =
   List_labels_for_self_hosted_runner_for_org_response
 
-module List_workflow_runs_for_repo_status = struct
+module Status = struct
   type t =
     | Completed
     | Action_required
@@ -1833,8 +1832,7 @@ module List_workflow_runs_for_repo_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_workflow_runs_for_repo_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_concurrency_groups_for_workflow_run_item_group_members_item_status =
@@ -3849,8 +3847,7 @@ let get_actions_cache_list ~owner ~repo ?per_page ?page ?ref ?key ?sort
            Openapi_runtime.Query.opt "key" Stdlib.Fun.id key;
            Openapi_runtime.Query.opt "sort"
              Get_actions_cache_list_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             Get_actions_cache_list_direction.to_string direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
          ])
     ~paging:
       {
@@ -4643,8 +4640,7 @@ let list_workflow_runs_for_repo ~owner ~repo ?actor ?branch ?event ?status
            Openapi_runtime.Query.opt "actor" Stdlib.Fun.id actor;
            Openapi_runtime.Query.opt "branch" Stdlib.Fun.id branch;
            Openapi_runtime.Query.opt "event" Stdlib.Fun.id event;
-           Openapi_runtime.Query.opt "status"
-             List_workflow_runs_for_repo_status.to_string status;
+           Openapi_runtime.Query.opt "status" Status.to_string status;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "created"
@@ -4752,8 +4748,7 @@ let list_workflow_run_artifacts ~owner ~repo ~run_id ?per_page ?page ?name
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "name" Stdlib.Fun.id name;
-           Openapi_runtime.Query.opt "direction"
-             Get_actions_cache_list_direction.to_string direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
          ])
     ~paging:
       {
@@ -5356,8 +5351,7 @@ let list_workflow_runs ~owner ~repo ~workflow_id ?actor ?branch ?event ?status
            Openapi_runtime.Query.opt "actor" Stdlib.Fun.id actor;
            Openapi_runtime.Query.opt "branch" Stdlib.Fun.id branch;
            Openapi_runtime.Query.opt "event" Stdlib.Fun.id event;
-           Openapi_runtime.Query.opt "status"
-             List_workflow_runs_for_repo_status.to_string status;
+           Openapi_runtime.Query.opt "status" Status.to_string status;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "created"

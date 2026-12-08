@@ -2,6 +2,31 @@
 
 [@@@warning "-30"]
 
+module Repository_hash_algorithm_hash_algorithm = struct
+  type t = Sha1 | Sha256 | Other of string
+
+  let of_string = function "sha1" -> Sha1 | "sha256" -> Sha256 | s -> Other s
+  let to_string = function Sha1 -> "sha1" | Sha256 -> "sha256" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Repository_hash_algorithm_hash_algorithm" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Repository_hash_algorithm = struct
+  type t = { hash_algorithm : Repository_hash_algorithm_hash_algorithm.t }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Repository_hash_algorithm" (fun hash_algorithm ->
+        { hash_algorithm })
+    |> Jsont.Object.mem "hash_algorithm"
+         Repository_hash_algorithm_hash_algorithm.jsont ~enc:(fun (r : t) ->
+           r.hash_algorithm)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hash_algorithm () = { hash_algorithm }
+end
+
 module Hook = struct
   type t = {
     type_ : string;

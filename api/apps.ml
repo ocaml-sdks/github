@@ -1489,7 +1489,7 @@ module List_repos_accessible_to_installation_item = struct
     }
 end
 
-module List_accounts_for_plan_sort = struct
+module Sort = struct
   type t = Created | Updated | Other of string
 
   let of_string = function
@@ -1502,20 +1502,17 @@ module List_accounts_for_plan_sort = struct
     | Updated -> "updated"
     | Other s -> s
 
-  let jsont =
-    Jsont.map ~kind:"List_accounts_for_plan_sort" ~dec:of_string ~enc:to_string
-      Jsont.string
+  let jsont = Jsont.map ~kind:"Sort" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_accounts_for_plan_direction = struct
+module Direction = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_accounts_for_plan_direction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_installation_repos_for_authenticated_user_item =
@@ -1813,10 +1810,8 @@ let list_accounts_for_plan ~plan_id ?sort ?direction ?per_page ?page () =
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "sort"
-             List_accounts_for_plan_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             List_accounts_for_plan_direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" Sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -1875,10 +1870,8 @@ let list_accounts_for_plan_stubbed ~plan_id ?sort ?direction ?per_page ?page ()
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "sort"
-             List_accounts_for_plan_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             List_accounts_for_plan_direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" Sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])

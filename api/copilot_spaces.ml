@@ -374,15 +374,14 @@ module Update_collaborator_for_org_body = struct
   let make ~role () = { role }
 end
 
-module Update_collaborator_for_org_actor_type = struct
+module Actor_type = struct
   type t = User | Team | Other of string
 
   let of_string = function "User" -> User | "Team" -> Team | s -> Other s
   let to_string = function User -> "User" | Team -> "Team" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_collaborator_for_org_actor_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Actor_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_resources_for_org_response = struct
@@ -750,8 +749,7 @@ let update_collaborator_for_org ~org ~space_number ~actor_type ~actor_identifier
            "/copilot-spaces/";
            Openapi_runtime.path_segment (Stdlib.string_of_int space_number);
            "/collaborators/";
-           Openapi_runtime.path_segment
-             (Update_collaborator_for_org_actor_type.to_string actor_type);
+           Openapi_runtime.path_segment (Actor_type.to_string actor_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id actor_identifier);
          ])
@@ -772,8 +770,7 @@ let remove_collaborator_for_org ~org ~space_number ~actor_type ~actor_identifier
            "/copilot-spaces/";
            Openapi_runtime.path_segment (Stdlib.string_of_int space_number);
            "/collaborators/";
-           Openapi_runtime.path_segment
-             (Update_collaborator_for_org_actor_type.to_string actor_type);
+           Openapi_runtime.path_segment (Actor_type.to_string actor_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id actor_identifier);
          ])
@@ -969,8 +966,7 @@ let update_collaborator_for_user ~username ~space_number ~actor_type
            "/copilot-spaces/";
            Openapi_runtime.path_segment (Stdlib.string_of_int space_number);
            "/collaborators/";
-           Openapi_runtime.path_segment
-             (Update_collaborator_for_org_actor_type.to_string actor_type);
+           Openapi_runtime.path_segment (Actor_type.to_string actor_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id actor_identifier);
          ])
@@ -991,8 +987,7 @@ let remove_collaborator_for_user ~username ~space_number ~actor_type
            "/copilot-spaces/";
            Openapi_runtime.path_segment (Stdlib.string_of_int space_number);
            "/collaborators/";
-           Openapi_runtime.path_segment
-             (Update_collaborator_for_org_actor_type.to_string actor_type);
+           Openapi_runtime.path_segment (Actor_type.to_string actor_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Fun.id actor_identifier);
          ])

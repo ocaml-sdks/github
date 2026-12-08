@@ -784,8 +784,8 @@ module List_automations_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [type] parameter of {!val-list_automations}. *)
-module List_automations_type : sig
+(** Type of the [type] parameter of {!val-list_automations} and {!val-list_repo_automations}. *)
+module Type : sig
   type t =
     | Personal
     | Shared
@@ -1883,7 +1883,7 @@ end
 val list_automations :
   ?page:int ->
   ?per_page:int ->
-  ?type_:List_automations_type.t ->
+  ?type_:Type.t ->
   unit ->
   List_automations_item.t Openapi_runtime.page Openapi_runtime.op
 (** List automations for user.
@@ -2116,7 +2116,7 @@ val list_repo_automations :
   repo:string ->
   ?page:int ->
   ?per_page:int ->
-  ?type_:List_automations_type.t ->
+  ?type_:Type.t ->
   ?tag_id:string ->
   ?is_tag_membership_included:bool ->
   unit ->

@@ -6,7 +6,7 @@ module Reaction = Schemas_reactions.Reaction
 module Reaction_content = Schemas_reactions.Reaction_content
 module Simple_user = Schemas_9dead1de.Simple_user
 
-module List_for_commit_comment_content = struct
+module List_content = struct
   type t =
     | M1
     | M1_2
@@ -41,8 +41,7 @@ module List_for_commit_comment_content = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_for_commit_comment_content" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"List_content" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Create_for_commit_comment_body_content = struct
@@ -335,8 +334,7 @@ let list_for_commit_comment ~owner ~repo ~comment_id ?content ?per_page ?page ()
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "content"
-             List_for_commit_comment_content.to_string content;
+           Openapi_runtime.Query.opt "content" List_content.to_string content;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -400,8 +398,7 @@ let list_for_issue_comment ~owner ~repo ~comment_id ?content ?per_page ?page ()
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "content"
-             List_for_commit_comment_content.to_string content;
+           Openapi_runtime.Query.opt "content" List_content.to_string content;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -464,8 +461,7 @@ let list_for_issue ~owner ~repo ~issue_number ?content ?per_page ?page () =
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "content"
-             List_for_commit_comment_content.to_string content;
+           Openapi_runtime.Query.opt "content" List_content.to_string content;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -528,8 +524,7 @@ let list_for_pull_request_review_comment ~owner ~repo ~comment_id ?content
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "content"
-             List_for_commit_comment_content.to_string content;
+           Openapi_runtime.Query.opt "content" List_content.to_string content;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])

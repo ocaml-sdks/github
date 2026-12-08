@@ -1531,8 +1531,8 @@ module Api_insights_route_stats_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [actor_type] parameter of {!val-api_insights_get_route_stats_by_actor}. *)
-module Api_insights_get_route_stats_by_actor_actor_type : sig
+(** Type of the [actor_type] parameter of {!val-api_insights_get_route_stats_by_actor}, {!val-api_insights_get_summary_stats_by_actor} and {!val-api_insights_get_time_stats_by_actor}. *)
+module Actor_type : sig
   type t =
     | Installation
     | Classic_pat
@@ -1551,8 +1551,8 @@ module Api_insights_get_route_stats_by_actor_actor_type : sig
   (** JSON codec. *)
 end
 
-(** Type of the [direction] parameter of {!val-api_insights_get_route_stats_by_actor}. *)
-module Api_insights_get_route_stats_by_actor_direction : sig
+(** Type of the [direction] parameter of {!val-api_insights_get_route_stats_by_actor}, {!val-api_insights_get_subject_stats}, {!val-api_insights_get_user_stats}, {!val-list_pat_grant_requests} and {!val-list_pat_grants}. *)
+module Direction : sig
   type t =
     | Asc
     | Desc
@@ -1617,7 +1617,7 @@ module Api_insights_subject_stats_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [sort] parameter of {!val-api_insights_get_subject_stats}. *)
+(** Type of the [sort] parameter of {!val-api_insights_get_subject_stats} and {!val-api_insights_get_user_stats}. *)
 module Api_insights_get_subject_stats_sort_item : sig
   type t =
     | Last_rate_limited_timestamp
@@ -1784,8 +1784,8 @@ module Create_invitation_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [filter] parameter of {!val-list_members}. *)
-module List_members_filter : sig
+(** Type of the [filter] parameter of {!val-list_members} and {!val-list_outside_collaborators}. *)
+module Filter : sig
   type t =
     | M2fa_disabled
     | M2fa_insecure
@@ -2858,13 +2858,13 @@ OAuth app tokens and personal access tokens (classic) need [admin:org_hook] scop
 
 val api_insights_get_route_stats_by_actor :
   org:string ->
-  actor_type:Api_insights_get_route_stats_by_actor_actor_type.t ->
+  actor_type:Actor_type.t ->
   actor_id:int64 ->
   min_timestamp:string ->
   ?max_timestamp:string ->
   ?page:int ->
   ?per_page:int ->
-  ?direction:Api_insights_get_route_stats_by_actor_direction.t ->
+  ?direction:Direction.t ->
   ?sort:Api_insights_get_route_stats_by_actor_sort_item.t list ->
   ?api_route_substring:string ->
   unit ->
@@ -2903,7 +2903,7 @@ val api_insights_get_subject_stats :
   ?max_timestamp:string ->
   ?page:int ->
   ?per_page:int ->
-  ?direction:Api_insights_get_route_stats_by_actor_direction.t ->
+  ?direction:Direction.t ->
   ?sort:Api_insights_get_subject_stats_sort_item.t list ->
   ?subject_name_substring:string ->
   unit ->
@@ -2977,7 +2977,7 @@ Under normal conditions, you can expect API data to appear within 4–6 hours af
 
 val api_insights_get_summary_stats_by_actor :
   org:string ->
-  actor_type:Api_insights_get_route_stats_by_actor_actor_type.t ->
+  actor_type:Actor_type.t ->
   actor_id:int64 ->
   min_timestamp:string ->
   ?max_timestamp:string ->
@@ -3052,7 +3052,7 @@ Under normal conditions, you can expect API data to appear within 4–6 hours af
 
 val api_insights_get_time_stats_by_actor :
   org:string ->
-  actor_type:Api_insights_get_route_stats_by_actor_actor_type.t ->
+  actor_type:Actor_type.t ->
   actor_id:int64 ->
   min_timestamp:string ->
   ?max_timestamp:string ->
@@ -3086,7 +3086,7 @@ val api_insights_get_user_stats :
   ?max_timestamp:string ->
   ?page:int ->
   ?per_page:int ->
-  ?direction:Api_insights_get_route_stats_by_actor_direction.t ->
+  ?direction:Direction.t ->
   ?sort:Api_insights_get_subject_stats_sort_item.t list ->
   ?actor_name_substring:string ->
   unit ->
@@ -3341,7 +3341,7 @@ To use this endpoint, the authenticated user must be an administrator for the or
 
 val list_members :
   org:string ->
-  ?filter:List_members_filter.t ->
+  ?filter:Filter.t ->
   ?role:List_members_role.t ->
   ?per_page:int ->
   ?page:int ->
@@ -3651,7 +3651,7 @@ OAuth app tokens and personal access tokens (classic) need the [admin:org] scope
 
 val list_outside_collaborators :
   org:string ->
-  ?filter:List_members_filter.t ->
+  ?filter:Filter.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -3703,7 +3703,7 @@ val list_pat_grant_requests :
   ?per_page:int ->
   ?page:int ->
   ?sort:string ->
-  ?direction:Api_insights_get_route_stats_by_actor_direction.t ->
+  ?direction:Direction.t ->
   ?owner:string list ->
   ?repository:string ->
   ?permission:string ->
@@ -3804,7 +3804,7 @@ val list_pat_grants :
   ?per_page:int ->
   ?page:int ->
   ?sort:string ->
-  ?direction:Api_insights_get_route_stats_by_actor_direction.t ->
+  ?direction:Direction.t ->
   ?owner:string list ->
   ?repository:string ->
   ?permission:string ->

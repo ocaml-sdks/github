@@ -2163,7 +2163,7 @@ module Api_insights_route_stats_item = struct
     }
 end
 
-module Api_insights_get_route_stats_by_actor_actor_type = struct
+module Actor_type = struct
   type t =
     | Installation
     | Classic_pat
@@ -2189,19 +2189,17 @@ module Api_insights_get_route_stats_by_actor_actor_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Api_insights_get_route_stats_by_actor_actor_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Actor_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Api_insights_get_route_stats_by_actor_direction = struct
+module Direction = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Api_insights_get_route_stats_by_actor_direction"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Api_insights_get_route_stats_by_actor_sort_item = struct
@@ -2556,7 +2554,7 @@ module Create_invitation_body = struct
     { invitee_id; email; role; team_ids }
 end
 
-module List_members_filter = struct
+module Filter = struct
   type t = M2fa_disabled | M2fa_insecure | All | Other of string
 
   let of_string = function
@@ -2572,8 +2570,7 @@ module List_members_filter = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_members_filter" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Filter" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_members_role = struct
@@ -3589,9 +3586,7 @@ let api_insights_get_route_stats_by_actor ~org ~actor_type ~actor_id
            "/orgs/";
            Openapi_runtime.path_segment (Stdlib.Fun.id org);
            "/insights/api/route-stats/";
-           Openapi_runtime.path_segment
-             (Api_insights_get_route_stats_by_actor_actor_type.to_string
-                actor_type);
+           Openapi_runtime.path_segment (Actor_type.to_string actor_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Int64.to_string actor_id);
          ])
@@ -3602,8 +3597,7 @@ let api_insights_get_route_stats_by_actor ~org ~actor_type ~actor_id
            Openapi_runtime.Query.opt "max_timestamp" Stdlib.Fun.id max_timestamp;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Openapi_runtime.Query.opt "direction"
-             Api_insights_get_route_stats_by_actor_direction.to_string direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt_list "sort"
              Api_insights_get_route_stats_by_actor_sort_item.to_string sort;
            Openapi_runtime.Query.opt "api_route_substring" Stdlib.Fun.id
@@ -3630,8 +3624,7 @@ let api_insights_get_subject_stats ~org ~min_timestamp ?max_timestamp ?page
            Openapi_runtime.Query.opt "max_timestamp" Stdlib.Fun.id max_timestamp;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Openapi_runtime.Query.opt "direction"
-             Api_insights_get_route_stats_by_actor_direction.to_string direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt_list "sort"
              Api_insights_get_subject_stats_sort_item.to_string sort;
            Openapi_runtime.Query.opt "subject_name_substring" Stdlib.Fun.id
@@ -3686,9 +3679,7 @@ let api_insights_get_summary_stats_by_actor ~org ~actor_type ~actor_id
            "/orgs/";
            Openapi_runtime.path_segment (Stdlib.Fun.id org);
            "/insights/api/summary-stats/";
-           Openapi_runtime.path_segment
-             (Api_insights_get_route_stats_by_actor_actor_type.to_string
-                actor_type);
+           Openapi_runtime.path_segment (Actor_type.to_string actor_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Int64.to_string actor_id);
          ])
@@ -3752,9 +3743,7 @@ let api_insights_get_time_stats_by_actor ~org ~actor_type ~actor_id
            "/orgs/";
            Openapi_runtime.path_segment (Stdlib.Fun.id org);
            "/insights/api/time-stats/";
-           Openapi_runtime.path_segment
-             (Api_insights_get_route_stats_by_actor_actor_type.to_string
-                actor_type);
+           Openapi_runtime.path_segment (Actor_type.to_string actor_type);
            "/";
            Openapi_runtime.path_segment (Stdlib.Int64.to_string actor_id);
          ])
@@ -3787,8 +3776,7 @@ let api_insights_get_user_stats ~org ~user_id ~min_timestamp ?max_timestamp
            Openapi_runtime.Query.opt "max_timestamp" Stdlib.Fun.id max_timestamp;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Openapi_runtime.Query.opt "direction"
-             Api_insights_get_route_stats_by_actor_direction.to_string direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt_list "sort"
              Api_insights_get_subject_stats_sort_item.to_string sort;
            Openapi_runtime.Query.opt "actor_name_substring" Stdlib.Fun.id
@@ -4022,8 +4010,7 @@ let list_members ~org ?filter ?role ?per_page ?page () =
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "filter" List_members_filter.to_string
-             filter;
+           Openapi_runtime.Query.opt "filter" Filter.to_string filter;
            Openapi_runtime.Query.opt "role" List_members_role.to_string role;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
@@ -4271,8 +4258,7 @@ let list_outside_collaborators ~org ?filter ?per_page ?page () =
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "filter" List_members_filter.to_string
-             filter;
+           Openapi_runtime.Query.opt "filter" Filter.to_string filter;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -4333,8 +4319,7 @@ let list_pat_grant_requests ~org ?per_page ?page ?sort ?direction ?owner
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "sort" Stdlib.Fun.id sort;
-           Openapi_runtime.Query.opt "direction"
-             Api_insights_get_route_stats_by_actor_direction.to_string direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt_list "owner" Stdlib.Fun.id owner;
            Openapi_runtime.Query.opt "repository" Stdlib.Fun.id repository;
            Openapi_runtime.Query.opt "permission" Stdlib.Fun.id permission;
@@ -4430,8 +4415,7 @@ let list_pat_grants ~org ?per_page ?page ?sort ?direction ?owner ?repository
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "sort" Stdlib.Fun.id sort;
-           Openapi_runtime.Query.opt "direction"
-             Api_insights_get_route_stats_by_actor_direction.to_string direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt_list "owner" Stdlib.Fun.id owner;
            Openapi_runtime.Query.opt "repository" Stdlib.Fun.id repository;
            Openapi_runtime.Query.opt "permission" Stdlib.Fun.id permission;

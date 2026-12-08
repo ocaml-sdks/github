@@ -2,10 +2,10 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
-(** Type of the [_links] member of {!Github_api.Content_file.t}.
+(** Type of the [_links] member of {!Github_api.Content_tree_entries_item.t}.
 
-@canonical Github_api.Content_file_links *)
-module Content_file_links : sig
+@canonical Github_api.Content_tree_entries_item_links *)
+module Content_tree_entries_item_links : sig
   type t = { git : string option; html : string option; self : string }
 
   val jsont : t Jsont.t

@@ -247,18 +247,17 @@ module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
 module Team_simple_type = Schemas_29f80392.Team_simple_type
 
-module List_alerts_for_org_direction = struct
+module Direction = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_alerts_for_org_direction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_alerts_for_org_sort = struct
+module Sort = struct
   type t = Created | Updated | Other of string
 
   let of_string = function
@@ -271,9 +270,7 @@ module List_alerts_for_org_sort = struct
     | Updated -> "updated"
     | Other s -> s
 
-  let jsont =
-    Jsont.map ~kind:"List_alerts_for_org_sort" ~dec:of_string ~enc:to_string
-      Jsont.string
+  let jsont = Jsont.map ~kind:"Sort" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Update_alert_body = struct
@@ -486,12 +483,10 @@ let list_alerts_for_org ~org ?tool_name ?tool_guid ?before ?after ?page
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Openapi_runtime.Query.opt "direction"
-             List_alerts_for_org_direction.to_string direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "state"
              Code_scanning_alert_state_query.to_string state;
-           Openapi_runtime.Query.opt "sort" List_alerts_for_org_sort.to_string
-             sort;
+           Openapi_runtime.Query.opt "sort" Sort.to_string sort;
            Openapi_runtime.Query.opt "severity"
              Code_scanning_alert_severity.to_string severity;
            Openapi_runtime.Query.opt "assignees" Stdlib.Fun.id assignees;
@@ -558,12 +553,10 @@ let list_alerts_for_repo ~owner ~repo ?tool_name ?tool_guid ?page ?per_page ?ref
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "ref" Stdlib.Fun.id ref;
            Openapi_runtime.Query.opt "pr" Stdlib.string_of_int pr;
-           Openapi_runtime.Query.opt "direction"
-             List_alerts_for_org_direction.to_string direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;
-           Openapi_runtime.Query.opt "sort" List_alerts_for_org_sort.to_string
-             sort;
+           Openapi_runtime.Query.opt "sort" Sort.to_string sort;
            Openapi_runtime.Query.opt "state"
              Code_scanning_alert_state_query.to_string state;
            Openapi_runtime.Query.opt "severity"
@@ -699,8 +692,7 @@ let list_recent_analyses ~owner ~repo ?tool_name ?tool_guid ?page ?per_page ?pr
            Openapi_runtime.Query.opt "pr" Stdlib.string_of_int pr;
            Openapi_runtime.Query.opt "ref" Stdlib.Fun.id ref;
            Openapi_runtime.Query.opt "sarif_id" Stdlib.Fun.id sarif_id;
-           Openapi_runtime.Query.opt "direction"
-             List_alerts_for_org_direction.to_string direction;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "sort" Stdlib.Fun.id sort;
          ])
     ~response:(Openapi_runtime.Json (Jsont.list Code_scanning_analysis.jsont))
@@ -719,6 +711,21 @@ let get_analysis ~owner ~repo ~analysis_id () =
            Openapi_runtime.path_segment (Stdlib.Int64.to_string analysis_id);
          ])
     ~response:(Openapi_runtime.Json Code_scanning_analysis.jsont) ()
+
+let get_analysis_sarif ~owner ~repo ~analysis_id () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/code-scanning/analyses/";
+           Openapi_runtime.path_segment (Stdlib.Int64.to_string analysis_id);
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/sarif+json") ] ])
+    ~response:(Openapi_runtime.Json Jsont.json) ()
 
 let delete_analysis ~owner ~repo ~analysis_id ?confirm_delete () =
   Openapi_runtime.make ~meth:`DELETE

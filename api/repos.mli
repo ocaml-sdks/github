@@ -96,10 +96,15 @@ module Community_health_file = Schemas_repos.Community_health_file
 module Community_profile = Schemas_repos.Community_profile
 module Community_profile_files = Schemas_repos.Community_profile_files
 module Content_file = Schemas_repos.Content_file
-module Content_file_links = Schemas_84ed8e39.Content_file_links
 module Content_submodule = Schemas_repos.Content_submodule
 module Content_symlink = Schemas_repos.Content_symlink
 module Content_traffic = Schemas_repos_2.Content_traffic
+module Content_tree = Schemas_repos.Content_tree
+module Content_tree_entries_item = Schemas_repos.Content_tree_entries_item
+
+module Content_tree_entries_item_links =
+  Schemas_84ed8e39.Content_tree_entries_item_links
+
 module Contributor = Schemas_repos.Contributor
 module Contributor_activity = Schemas_repos_2.Contributor_activity
 
@@ -330,10 +335,10 @@ module Repository_code_search_index_status =
 module Repository_collaborator_permission =
   Schemas_repos.Repository_collaborator_permission
 
-module Repository_hash_algorithm = Schemas_repos.Repository_hash_algorithm
+module Repository_hash_algorithm = Schemas_repos_2.Repository_hash_algorithm
 
 module Repository_hash_algorithm_hash_algorithm =
-  Schemas_repos.Repository_hash_algorithm_hash_algorithm
+  Schemas_repos_2.Repository_hash_algorithm_hash_algorithm
 
 module Repository_invitation = Schemas_repos.Repository_invitation
 
@@ -755,8 +760,8 @@ module List_for_org_sort : sig
   (** JSON codec. *)
 end
 
-(** Type of the [direction] parameter of {!val-list_for_org}. *)
-module List_for_org_direction : sig
+(** Type of the [direction] parameter of {!val-list_for_org}, {!val-list_for_authenticated_user} and {!val-list_for_user}. *)
+module List_direction : sig
   type t =
     | Asc
     | Desc
@@ -1156,8 +1161,8 @@ module Rule_suites_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [time_period] parameter of {!val-get_org_rule_suites}. *)
-module Get_org_rule_suites_time_period : sig
+(** Type of the [time_period] parameter of {!val-get_org_rule_suites} and {!val-get_repo_rule_suites}. *)
+module Get_time_period : sig
   type t =
     | Hour
     | Day
@@ -1175,7 +1180,7 @@ module Get_org_rule_suites_time_period : sig
   (** JSON codec. *)
 end
 
-(** Type of the [rule_suite_result] parameter of {!val-get_org_rule_suites}. *)
+(** Type of the [rule_suite_result] parameter of {!val-get_org_rule_suites} and {!val-get_repo_rule_suites}. *)
 module Get_org_rule_suites_rule_suite_result : sig
   type t =
     | Pass
@@ -1194,8 +1199,8 @@ module Get_org_rule_suites_rule_suite_result : sig
   (** JSON codec. *)
 end
 
-(** Type of the [evaluate_status] parameter of {!val-get_org_rule_suites}. *)
-module Get_org_rule_suites_evaluate_status : sig
+(** Type of the [evaluate_status] parameter of {!val-get_org_rule_suites} and {!val-get_repo_rule_suites}. *)
+module Evaluate_status : sig
   type t =
     | All
     | Active
@@ -3290,7 +3295,7 @@ module Create_pages_deployment_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [pages_deployment_id] parameter of {!val-get_pages_deployment}. *)
+(** Type of the [pages_deployment_id] parameter of {!val-get_pages_deployment} and {!val-cancel_pages_deployment}. *)
 module Get_pages_deployment_pages_deployment_id : sig
   type t =
     | Int of int64
@@ -3667,8 +3672,8 @@ module Replace_all_topics_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [per] parameter of {!val-get_clones}. *)
-module Get_clones_per : sig
+(** Type of the [per] parameter of {!val-get_clones} and {!val-get_views}. *)
+module Per : sig
   type t =
     | Day
     | Week
@@ -3772,8 +3777,8 @@ module List_for_authenticated_user_type : sig
   (** JSON codec. *)
 end
 
-(** Type of the [sort] parameter of {!val-list_for_authenticated_user}. *)
-module List_for_authenticated_user_sort : sig
+(** Type of the [sort] parameter of {!val-list_for_authenticated_user} and {!val-list_for_user}. *)
+module List_sort : sig
   type t =
     | Created
     | Updated
@@ -3960,7 +3965,7 @@ val list_for_org :
   org:string ->
   ?type_:List_for_org_type.t ->
   ?sort:List_for_org_sort.t ->
-  ?direction:List_for_org_direction.t ->
+  ?direction:List_direction.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -4052,10 +4057,10 @@ val get_org_rule_suites :
   org:string ->
   ?ref:string ->
   ?repository_name:string ->
-  ?time_period:Get_org_rule_suites_time_period.t ->
+  ?time_period:Get_time_period.t ->
   ?actor_name:string ->
   ?rule_suite_result:Get_org_rule_suites_rule_suite_result.t ->
-  ?evaluate_status:Get_org_rule_suites_evaluate_status.t ->
+  ?evaluate_status:Evaluate_status.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -5706,6 +5711,249 @@ Value | Description
 
 @param per_page The number of results per page (max 100). For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
 
+val get_commit_diff :
+  owner:string ->
+  repo:string ->
+  ref:string ->
+  ?page:int ->
+  ?per_page:int ->
+  unit ->
+  string Openapi_runtime.op
+(** Get a commit.
+
+Asks for the response as [application/vnd.github.diff] (the request's [Accept]).
+
+Returns the contents of a single commit reference. You must have [read] access for the repository to use this endpoint.
+
+{b Note:} If there are more than 300 files in the commit diff and the default JSON media type is requested, the response will include pagination link headers for the remaining files, up to a limit of 3000 files. Each page contains the static commit information, and the only changes are to the file listing.
+
+This endpoint supports the following custom media types. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types} Media types}." Pagination query parameters are not supported for these media types.
+
+{ul
+{- {b [application/vnd.github.diff]}: Returns the diff of the commit. Larger diffs may time out and return a 5xx status code.}
+{- {b [application/vnd.github.patch]}: Returns the patch of the commit. Diffs with binary data will have no [patch] property. Larger diffs may time out and return a 5xx status code.}
+{- {b [application/vnd.github.sha]}: Returns the commit's object ID. You can use this endpoint to check if a remote reference's object ID is the same as your local reference's object ID by providing the local object ID as the ETag.}}
+
+{b Signature verification object}
+
+The response will include a [verification] object that describes the result of verifying the commit's signature. The following fields are included in the [verification] object:
+
+Name | Type | Description
+
+[verified] | [boolean] | Indicates whether GitHub considers the signature in this commit to be verified.
+
+[reason] | [string] | The reason for verified value. Possible values and their meanings are enumerated in table below.
+
+[signature] | [string] | The signature that was extracted from the commit.
+
+[payload] | [string] | The value that was signed.
+
+[verified_at] | [string] | The date the signature was verified by GitHub.
+
+These are the possible values for [reason] in the [verification] object:
+
+Value | Description
+
+[expired_key] | The key that made the signature is expired.
+
+[not_signing_key] | The "signing" flag is not among the usage flags in the GPG key that made the signature.
+
+[gpgverify_error] | There was an error communicating with the signature verification service.
+
+[gpgverify_unavailable] | The signature verification service is currently unavailable.
+
+[unsigned] | The object does not include a signature.
+
+[unknown_signature_type] | A non-PGP signature was found in the commit.
+
+[no_user] | No user was associated with the [committer] email address in the commit.
+
+[unverified_email] | The [committer] email address in the commit was associated with a user, but the email address is not verified on their account.
+
+[bad_email] | The [committer] email address in the commit is not included in the identities of the PGP key that made the signature.
+
+[unknown_key] | The key that made the signature has not been registered with any user's account.
+
+[malformed_signature] | There was an error parsing the signature.
+
+[invalid] | The signature could not be cryptographically verified using the key whose key-id was found in the signature.
+
+[valid] | None of the above errors applied, so the signature is considered to be verified.
+
+{b Request:} [GET /repos/{owner}/{repo}/commits/{ref}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param ref The commit reference. Can be a commit SHA, branch name ([heads/BRANCH_NAME]), or tag name ([tags/TAG_NAME]). For more information, see "{{:https://git-scm.com/book/en/v2/Git-Internals-Git-References} Git References}" in the Git documentation.
+
+@param page The page number of the results to fetch. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}."
+
+@param per_page The number of results per page (max 100). For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
+
+val get_commit_patch :
+  owner:string ->
+  repo:string ->
+  ref:string ->
+  ?page:int ->
+  ?per_page:int ->
+  unit ->
+  string Openapi_runtime.op
+(** Get a commit.
+
+Asks for the response as [application/vnd.github.patch] (the request's [Accept]).
+
+Returns the contents of a single commit reference. You must have [read] access for the repository to use this endpoint.
+
+{b Note:} If there are more than 300 files in the commit diff and the default JSON media type is requested, the response will include pagination link headers for the remaining files, up to a limit of 3000 files. Each page contains the static commit information, and the only changes are to the file listing.
+
+This endpoint supports the following custom media types. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types} Media types}." Pagination query parameters are not supported for these media types.
+
+{ul
+{- {b [application/vnd.github.diff]}: Returns the diff of the commit. Larger diffs may time out and return a 5xx status code.}
+{- {b [application/vnd.github.patch]}: Returns the patch of the commit. Diffs with binary data will have no [patch] property. Larger diffs may time out and return a 5xx status code.}
+{- {b [application/vnd.github.sha]}: Returns the commit's object ID. You can use this endpoint to check if a remote reference's object ID is the same as your local reference's object ID by providing the local object ID as the ETag.}}
+
+{b Signature verification object}
+
+The response will include a [verification] object that describes the result of verifying the commit's signature. The following fields are included in the [verification] object:
+
+Name | Type | Description
+
+[verified] | [boolean] | Indicates whether GitHub considers the signature in this commit to be verified.
+
+[reason] | [string] | The reason for verified value. Possible values and their meanings are enumerated in table below.
+
+[signature] | [string] | The signature that was extracted from the commit.
+
+[payload] | [string] | The value that was signed.
+
+[verified_at] | [string] | The date the signature was verified by GitHub.
+
+These are the possible values for [reason] in the [verification] object:
+
+Value | Description
+
+[expired_key] | The key that made the signature is expired.
+
+[not_signing_key] | The "signing" flag is not among the usage flags in the GPG key that made the signature.
+
+[gpgverify_error] | There was an error communicating with the signature verification service.
+
+[gpgverify_unavailable] | The signature verification service is currently unavailable.
+
+[unsigned] | The object does not include a signature.
+
+[unknown_signature_type] | A non-PGP signature was found in the commit.
+
+[no_user] | No user was associated with the [committer] email address in the commit.
+
+[unverified_email] | The [committer] email address in the commit was associated with a user, but the email address is not verified on their account.
+
+[bad_email] | The [committer] email address in the commit is not included in the identities of the PGP key that made the signature.
+
+[unknown_key] | The key that made the signature has not been registered with any user's account.
+
+[malformed_signature] | There was an error parsing the signature.
+
+[invalid] | The signature could not be cryptographically verified using the key whose key-id was found in the signature.
+
+[valid] | None of the above errors applied, so the signature is considered to be verified.
+
+{b Request:} [GET /repos/{owner}/{repo}/commits/{ref}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param ref The commit reference. Can be a commit SHA, branch name ([heads/BRANCH_NAME]), or tag name ([tags/TAG_NAME]). For more information, see "{{:https://git-scm.com/book/en/v2/Git-Internals-Git-References} Git References}" in the Git documentation.
+
+@param page The page number of the results to fetch. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}."
+
+@param per_page The number of results per page (max 100). For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
+
+val get_commit_sha :
+  owner:string ->
+  repo:string ->
+  ref:string ->
+  ?page:int ->
+  ?per_page:int ->
+  unit ->
+  string Openapi_runtime.op
+(** Get a commit.
+
+Asks for the response as [application/vnd.github.sha] (the request's [Accept]).
+
+Returns the contents of a single commit reference. You must have [read] access for the repository to use this endpoint.
+
+{b Note:} If there are more than 300 files in the commit diff and the default JSON media type is requested, the response will include pagination link headers for the remaining files, up to a limit of 3000 files. Each page contains the static commit information, and the only changes are to the file listing.
+
+This endpoint supports the following custom media types. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types} Media types}." Pagination query parameters are not supported for these media types.
+
+{ul
+{- {b [application/vnd.github.diff]}: Returns the diff of the commit. Larger diffs may time out and return a 5xx status code.}
+{- {b [application/vnd.github.patch]}: Returns the patch of the commit. Diffs with binary data will have no [patch] property. Larger diffs may time out and return a 5xx status code.}
+{- {b [application/vnd.github.sha]}: Returns the commit's object ID. You can use this endpoint to check if a remote reference's object ID is the same as your local reference's object ID by providing the local object ID as the ETag.}}
+
+{b Signature verification object}
+
+The response will include a [verification] object that describes the result of verifying the commit's signature. The following fields are included in the [verification] object:
+
+Name | Type | Description
+
+[verified] | [boolean] | Indicates whether GitHub considers the signature in this commit to be verified.
+
+[reason] | [string] | The reason for verified value. Possible values and their meanings are enumerated in table below.
+
+[signature] | [string] | The signature that was extracted from the commit.
+
+[payload] | [string] | The value that was signed.
+
+[verified_at] | [string] | The date the signature was verified by GitHub.
+
+These are the possible values for [reason] in the [verification] object:
+
+Value | Description
+
+[expired_key] | The key that made the signature is expired.
+
+[not_signing_key] | The "signing" flag is not among the usage flags in the GPG key that made the signature.
+
+[gpgverify_error] | There was an error communicating with the signature verification service.
+
+[gpgverify_unavailable] | The signature verification service is currently unavailable.
+
+[unsigned] | The object does not include a signature.
+
+[unknown_signature_type] | A non-PGP signature was found in the commit.
+
+[no_user] | No user was associated with the [committer] email address in the commit.
+
+[unverified_email] | The [committer] email address in the commit was associated with a user, but the email address is not verified on their account.
+
+[bad_email] | The [committer] email address in the commit is not included in the identities of the PGP key that made the signature.
+
+[unknown_key] | The key that made the signature has not been registered with any user's account.
+
+[malformed_signature] | There was an error parsing the signature.
+
+[invalid] | The signature could not be cryptographically verified using the key whose key-id was found in the signature.
+
+[valid] | None of the above errors applied, so the signature is considered to be verified.
+
+{b Request:} [GET /repos/{owner}/{repo}/commits/{ref}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param ref The commit reference. Can be a commit SHA, branch name ([heads/BRANCH_NAME]), or tag name ([tags/TAG_NAME]). For more information, see "{{:https://git-scm.com/book/en/v2/Git-Internals-Git-References} Git References}" in the Git documentation.
+
+@param page The page number of the results to fetch. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}."
+
+@param per_page The number of results per page (max 100). For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
+
 val get_combined_status_for_ref :
   owner:string ->
   repo:string ->
@@ -5873,6 +6121,194 @@ Value | Description
 
 @param per_page The number of results per page (max 100). For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
 
+val compare_commits_diff :
+  owner:string ->
+  repo:string ->
+  basehead:string ->
+  ?page:int ->
+  ?per_page:int ->
+  unit ->
+  string Openapi_runtime.op
+(** Compare two commits.
+
+Asks for the response as [application/vnd.github.diff] (the request's [Accept]).
+
+Compares two commits against one another. You can compare refs (branches or tags) and commit SHAs in the same repository, or you can compare refs and commit SHAs that exist in different repositories within the same repository network, including fork branches. For more information about how to view a repository's network, see "{{:https://docs.github.com/repositories/viewing-activity-and-data-for-your-repository/understanding-connections-between-repositories} Understanding connections between repositories}."
+
+This endpoint is equivalent to running the [git log BASE..HEAD] command, but it returns commits in a different order. The [git log BASE..HEAD] command returns commits in reverse chronological order, whereas the API returns commits in chronological order.
+
+This endpoint supports the following custom media types. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types} Media types}."
+
+{ul
+{- {b [application/vnd.github.diff]}: Returns the diff of the commit.}
+{- {b [application/vnd.github.patch]}: Returns the patch of the commit. Diffs with binary data will have no [patch] property.}}
+
+The API response includes details about the files that were changed between the two commits. This includes the status of the change (if a file was added, removed, modified, or renamed), and details of the change itself. For example, files with a [renamed] status have a [previous_filename] field showing the previous filename of the file, and files with a [modified] status have a [patch] field showing the changes made to the file.
+
+When calling this endpoint without any paging parameter ([per_page] or [page]), the returned list is limited to 250 commits, and the last commit in the list is the most recent of the entire comparison.
+
+{b Working with large comparisons}
+
+To process a response with a large number of commits, use a query parameter ([per_page] or [page]) to paginate the results. When using pagination:
+
+{ul
+{- The list of changed files is only shown on the first page of results, and it includes up to 300 changed files for the entire comparison.}
+{- The results are returned in chronological order, but the last commit in the returned list may not be the most recent one in the entire set if there are more pages of results.}}
+
+For more information on working with pagination, see "{{:https://docs.github.com/rest/guides/using-pagination-in-the-rest-api} Using pagination in the REST API}."
+
+{b Signature verification object}
+
+The response will include a [verification] object that describes the result of verifying the commit's signature. The [verification] object includes the following fields:
+
+Name | Type | Description
+
+[verified] | [boolean] | Indicates whether GitHub considers the signature in this commit to be verified.
+
+[reason] | [string] | The reason for verified value. Possible values and their meanings are enumerated in table below.
+
+[signature] | [string] | The signature that was extracted from the commit.
+
+[payload] | [string] | The value that was signed.
+
+[verified_at] | [string] | The date the signature was verified by GitHub.
+
+These are the possible values for [reason] in the [verification] object:
+
+Value | Description
+
+[expired_key] | The key that made the signature is expired.
+
+[not_signing_key] | The "signing" flag is not among the usage flags in the GPG key that made the signature.
+
+[gpgverify_error] | There was an error communicating with the signature verification service.
+
+[gpgverify_unavailable] | The signature verification service is currently unavailable.
+
+[unsigned] | The object does not include a signature.
+
+[unknown_signature_type] | A non-PGP signature was found in the commit.
+
+[no_user] | No user was associated with the [committer] email address in the commit.
+
+[unverified_email] | The [committer] email address in the commit was associated with a user, but the email address is not verified on their account.
+
+[bad_email] | The [committer] email address in the commit is not included in the identities of the PGP key that made the signature.
+
+[unknown_key] | The key that made the signature has not been registered with any user's account.
+
+[malformed_signature] | There was an error parsing the signature.
+
+[invalid] | The signature could not be cryptographically verified using the key whose key-id was found in the signature.
+
+[valid] | None of the above errors applied, so the signature is considered to be verified.
+
+{b Request:} [GET /repos/{owner}/{repo}/compare/{basehead}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param basehead The base branch and head branch to compare. This parameter expects the format [BASE...HEAD]. Both must be branch names in [repo]. To compare with a branch that exists in a different repository in the same network as [repo], the [basehead] parameter expects the format [USERNAME:BASE...USERNAME:HEAD].
+
+@param page The page number of the results to fetch. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}."
+
+@param per_page The number of results per page (max 100). For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
+
+val compare_commits_patch :
+  owner:string ->
+  repo:string ->
+  basehead:string ->
+  ?page:int ->
+  ?per_page:int ->
+  unit ->
+  string Openapi_runtime.op
+(** Compare two commits.
+
+Asks for the response as [application/vnd.github.patch] (the request's [Accept]).
+
+Compares two commits against one another. You can compare refs (branches or tags) and commit SHAs in the same repository, or you can compare refs and commit SHAs that exist in different repositories within the same repository network, including fork branches. For more information about how to view a repository's network, see "{{:https://docs.github.com/repositories/viewing-activity-and-data-for-your-repository/understanding-connections-between-repositories} Understanding connections between repositories}."
+
+This endpoint is equivalent to running the [git log BASE..HEAD] command, but it returns commits in a different order. The [git log BASE..HEAD] command returns commits in reverse chronological order, whereas the API returns commits in chronological order.
+
+This endpoint supports the following custom media types. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types} Media types}."
+
+{ul
+{- {b [application/vnd.github.diff]}: Returns the diff of the commit.}
+{- {b [application/vnd.github.patch]}: Returns the patch of the commit. Diffs with binary data will have no [patch] property.}}
+
+The API response includes details about the files that were changed between the two commits. This includes the status of the change (if a file was added, removed, modified, or renamed), and details of the change itself. For example, files with a [renamed] status have a [previous_filename] field showing the previous filename of the file, and files with a [modified] status have a [patch] field showing the changes made to the file.
+
+When calling this endpoint without any paging parameter ([per_page] or [page]), the returned list is limited to 250 commits, and the last commit in the list is the most recent of the entire comparison.
+
+{b Working with large comparisons}
+
+To process a response with a large number of commits, use a query parameter ([per_page] or [page]) to paginate the results. When using pagination:
+
+{ul
+{- The list of changed files is only shown on the first page of results, and it includes up to 300 changed files for the entire comparison.}
+{- The results are returned in chronological order, but the last commit in the returned list may not be the most recent one in the entire set if there are more pages of results.}}
+
+For more information on working with pagination, see "{{:https://docs.github.com/rest/guides/using-pagination-in-the-rest-api} Using pagination in the REST API}."
+
+{b Signature verification object}
+
+The response will include a [verification] object that describes the result of verifying the commit's signature. The [verification] object includes the following fields:
+
+Name | Type | Description
+
+[verified] | [boolean] | Indicates whether GitHub considers the signature in this commit to be verified.
+
+[reason] | [string] | The reason for verified value. Possible values and their meanings are enumerated in table below.
+
+[signature] | [string] | The signature that was extracted from the commit.
+
+[payload] | [string] | The value that was signed.
+
+[verified_at] | [string] | The date the signature was verified by GitHub.
+
+These are the possible values for [reason] in the [verification] object:
+
+Value | Description
+
+[expired_key] | The key that made the signature is expired.
+
+[not_signing_key] | The "signing" flag is not among the usage flags in the GPG key that made the signature.
+
+[gpgverify_error] | There was an error communicating with the signature verification service.
+
+[gpgverify_unavailable] | The signature verification service is currently unavailable.
+
+[unsigned] | The object does not include a signature.
+
+[unknown_signature_type] | A non-PGP signature was found in the commit.
+
+[no_user] | No user was associated with the [committer] email address in the commit.
+
+[unverified_email] | The [committer] email address in the commit was associated with a user, but the email address is not verified on their account.
+
+[bad_email] | The [committer] email address in the commit is not included in the identities of the PGP key that made the signature.
+
+[unknown_key] | The key that made the signature has not been registered with any user's account.
+
+[malformed_signature] | There was an error parsing the signature.
+
+[invalid] | The signature could not be cryptographically verified using the key whose key-id was found in the signature.
+
+[valid] | None of the above errors applied, so the signature is considered to be verified.
+
+{b Request:} [GET /repos/{owner}/{repo}/compare/{basehead}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param basehead The base branch and head branch to compare. This parameter expects the format [BASE...HEAD]. Both must be branch names in [repo]. To compare with a branch that exists in a different repository in the same network as [repo], the [basehead] parameter expects the format [USERNAME:BASE...USERNAME:HEAD].
+
+@param page The page number of the results to fetch. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}."
+
+@param per_page The number of results per page (max 100). For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
+
 val get_content :
   owner:string ->
   repo:string ->
@@ -5881,6 +6317,55 @@ val get_content :
   unit ->
   Get_content_response.t Openapi_runtime.op
 (** Get repository content.
+
+Gets the contents of a file or directory in a repository. Specify the file path or directory with the [path] parameter. If you omit the [path] parameter, you will receive the contents of the repository's root directory.
+
+This endpoint supports the following custom media types. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types} Media types}."
+
+{ul
+{- {b [application/vnd.github.raw+json]}: Returns the raw file contents for files and symlinks.}
+{- {b [application/vnd.github.html+json]}: Returns the file contents in HTML. Markup languages are rendered to HTML using GitHub's open-source {{:https://github.com/github/markup} Markup library}.}
+{- {b [application/vnd.github.object+json]}: Returns the contents in a consistent object format regardless of the content type. For example, instead of an array of objects for a directory, the response will be an object with an [entries] attribute containing the array of objects.}}
+
+If the content is a directory: The response will be an array of objects, one object for each item in the directory.
+
+If the content is a symlink and the symlink's target is a normal file in the repository, then the API responds with the content of the file. Otherwise, the API responds with an object describing the symlink itself.
+
+If the content is a submodule, the [submodule_git_url] field identifies the location of the submodule repository, and the [sha] identifies a specific commit within the submodule repository. Git uses the given URL when cloning the submodule repository, and checks out the submodule at that specific commit. If the submodule repository is not hosted on github.com, the Git URLs ([git_url] and [_links["git"]]) and the github.com URLs ([html_url] and [_links["html"]]) will have null values.
+
+{b Notes}:
+
+{ul
+{- To get a repository's contents recursively, you can {{:https://docs.github.com/rest/git/trees#get-a-tree} recursively get the tree}.}
+{- This API has an upper limit of 1,000 files for a directory. If you need to retrieve more files, use the {{:https://docs.github.com/rest/git/trees#get-a-tree} Git Trees API}.}
+{- Download URLs expire and are meant to be used just once. To ensure the download URL does not expire, please use the contents API to obtain a fresh download URL for each download.}
+{- If the requested file's size is:
+
+{ul
+{- 1 MB or smaller: All features of this endpoint are supported.}
+{- Between 1-100 MB: Only the [raw] or [object] custom media types are supported. Both will work as normal, except that when using the [object] media type, the [content] field will be an empty string and the [encoding] field will be ["none"]. To get the contents of these larger files, use the [raw] media type.}
+{- Greater than 100 MB: This endpoint is not supported.}}}}
+
+{b Request:} [GET /repos/{owner}/{repo}/contents/{path}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param path path parameter
+
+@param ref The name of the commit/branch/tag. Default: the repository’s default branch. *)
+
+val get_content_object :
+  owner:string ->
+  repo:string ->
+  path:string ->
+  ?ref:string ->
+  unit ->
+  Content_tree.t Openapi_runtime.op
+(** Get repository content.
+
+Asks for the response as [application/vnd.github.object] (the request's [Accept]).
 
 Gets the contents of a file or directory in a repository. Specify the file path or directory with the [path] parameter. If you omit the [path] parameter, you will receive the contents of the repository's root directory.
 
@@ -7773,10 +8258,10 @@ val get_repo_rule_suites :
   owner:string ->
   repo:string ->
   ?ref:string ->
-  ?time_period:Get_org_rule_suites_time_period.t ->
+  ?time_period:Get_time_period.t ->
   ?actor_name:string ->
   ?rule_suite_result:Get_org_rule_suites_rule_suite_result.t ->
-  ?evaluate_status:Get_org_rule_suites_evaluate_status.t ->
+  ?evaluate_status:Evaluate_status.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -8153,7 +8638,7 @@ val replace_all_topics :
 val get_clones :
   owner:string ->
   repo:string ->
-  ?per:Get_clones_per.t ->
+  ?per:Per.t ->
   unit ->
   Clone_traffic.t Openapi_runtime.op
 (** Get repository clones.
@@ -8201,7 +8686,7 @@ Get the top 10 referrers over the last 14 days.
 val get_views :
   owner:string ->
   repo:string ->
-  ?per:Get_clones_per.t ->
+  ?per:Per.t ->
   unit ->
   View_traffic.t Openapi_runtime.op
 (** Get page views.
@@ -8324,8 +8809,8 @@ val list_for_authenticated_user :
   ?visibility:List_for_authenticated_user_visibility.t ->
   ?affiliation:string ->
   ?type_:List_for_authenticated_user_type.t ->
-  ?sort:List_for_authenticated_user_sort.t ->
-  ?direction:List_for_org_direction.t ->
+  ?sort:List_sort.t ->
+  ?direction:List_direction.t ->
   ?per_page:int ->
   ?page:int ->
   ?since:Ptime.t ->
@@ -8409,8 +8894,8 @@ val decline_invitation_for_authenticated_user :
 val list_for_user :
   username:string ->
   ?type_:List_for_user_type.t ->
-  ?sort:List_for_authenticated_user_sort.t ->
-  ?direction:List_for_org_direction.t ->
+  ?sort:List_sort.t ->
+  ?direction:List_direction.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->

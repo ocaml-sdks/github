@@ -256,7 +256,7 @@ module Timeline_unassigned_issue_event =
 module Unassigned_issue_event = Schemas_issues.Unassigned_issue_event
 module Unlabeled_issue_event = Schemas_issues.Unlabeled_issue_event
 
-module List_filter = struct
+module Filter = struct
   type t =
     | Assigned
     | Created
@@ -285,7 +285,7 @@ module List_filter = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_filter" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Filter" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_state = struct
@@ -2976,7 +2976,7 @@ let list ?filter ?state ?labels ?sort ?direction ?since ?collab ?orgs ?owned
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "filter" List_filter.to_string filter;
+           Openapi_runtime.Query.opt "filter" Filter.to_string filter;
            Openapi_runtime.Query.opt "state" List_state.to_string state;
            Openapi_runtime.Query.opt "labels" Stdlib.Fun.id labels;
            Openapi_runtime.Query.opt "sort" List_sort.to_string sort;
@@ -3012,7 +3012,7 @@ let list_for_org ~org ?filter ?state ?labels ?type_ ?sort ?direction ?since
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "filter" List_filter.to_string filter;
+           Openapi_runtime.Query.opt "filter" Filter.to_string filter;
            Openapi_runtime.Query.opt "state" List_state.to_string state;
            Openapi_runtime.Query.opt "labels" Stdlib.Fun.id labels;
            Openapi_runtime.Query.opt "type" Stdlib.Fun.id type_;
@@ -4298,7 +4298,7 @@ let list_for_authenticated_user ?filter ?state ?labels ?sort ?direction ?since
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "filter" List_filter.to_string filter;
+           Openapi_runtime.Query.opt "filter" Filter.to_string filter;
            Openapi_runtime.Query.opt "state" List_state.to_string state;
            Openapi_runtime.Query.opt "labels" Stdlib.Fun.id labels;
            Openapi_runtime.Query.opt "sort" List_sort.to_string sort;

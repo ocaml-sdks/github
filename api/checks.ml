@@ -247,7 +247,7 @@ module Set_suites_preferences_body = struct
   let make ?auto_trigger_checks () = { auto_trigger_checks }
 end
 
-module List_for_suite_status = struct
+module Status = struct
   type t = Queued | In_progress | Completed | Other of string
 
   let of_string = function
@@ -263,19 +263,17 @@ module List_for_suite_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_for_suite_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_for_suite_filter = struct
+module Filter = struct
   type t = Latest | All | Other of string
 
   let of_string = function "latest" -> Latest | "all" -> All | s -> Other s
   let to_string = function Latest -> "latest" | All -> "all" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_for_suite_filter" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Filter" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 let create ~owner ~repo ~body () =
@@ -426,10 +424,8 @@ let list_for_suite ~owner ~repo ~check_suite_id ?check_name ?status ?filter
       (Stdlib.List.concat
          [
            Openapi_runtime.Query.opt "check_name" Stdlib.Fun.id check_name;
-           Openapi_runtime.Query.opt "status" List_for_suite_status.to_string
-             status;
-           Openapi_runtime.Query.opt "filter" List_for_suite_filter.to_string
-             filter;
+           Openapi_runtime.Query.opt "status" Status.to_string status;
+           Openapi_runtime.Query.opt "filter" Filter.to_string filter;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -478,10 +474,8 @@ let list_for_ref ~owner ~repo ~ref ?check_name ?status ?filter ?per_page ?page
       (Stdlib.List.concat
          [
            Openapi_runtime.Query.opt "check_name" Stdlib.Fun.id check_name;
-           Openapi_runtime.Query.opt "status" List_for_suite_status.to_string
-             status;
-           Openapi_runtime.Query.opt "filter" List_for_suite_filter.to_string
-             filter;
+           Openapi_runtime.Query.opt "status" Status.to_string status;
+           Openapi_runtime.Query.opt "filter" Filter.to_string filter;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "app_id" Stdlib.Int64.to_string app_id;

@@ -2026,6 +2026,84 @@ module Commit_comparison : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [entries] member of {!Github_api.Content_tree.t}.
+
+@canonical Github_api.Content_tree_entries_item *)
+module Content_tree_entries_item : sig
+  type t = {
+    type_ : string;
+    size : int64;
+    name : string;
+    path : string;
+    sha : string;
+    url : string;
+    git_url : string option;
+    html_url : string option;
+    download_url : string option;
+    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    type_:string ->
+    size:int64 ->
+    name:string ->
+    path:string ->
+    sha:string ->
+    url:string ->
+    ?git_url:string ->
+    ?html_url:string ->
+    ?download_url:string ->
+    links:Schemas_84ed8e39.Content_tree_entries_item_links.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Content Tree
+
+@canonical Github_api.Content_tree *)
+module Content_tree : sig
+  type t = {
+    type_ : string;
+    size : int64;
+    name : string;
+    path : string;
+    sha : string;
+    content : string option;
+    url : string;
+    git_url : string option;
+    html_url : string option;
+    download_url : string option;
+    entries : Content_tree_entries_item.t list option;
+    encoding : string option;
+    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    type_:string ->
+    size:int64 ->
+    name:string ->
+    path:string ->
+    sha:string ->
+    ?content:string ->
+    url:string ->
+    ?git_url:string ->
+    ?html_url:string ->
+    ?download_url:string ->
+    ?entries:Content_tree_entries_item.t list ->
+    ?encoding:string ->
+    links:Schemas_84ed8e39.Content_tree_entries_item_links.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Content File
 
 @canonical Github_api.Content_file *)
@@ -2042,7 +2120,7 @@ module Content_file : sig
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_file_links.t;
+    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
     target : string option;  (** Example: ["actual/actual.md"]. *)
     submodule_git_url : string option;
         (** Example: ["git://example.com/defunkt/dotjs.git"]. *)
@@ -2063,7 +2141,7 @@ module Content_file : sig
     ?git_url:string ->
     ?html_url:string ->
     ?download_url:string ->
-    links:Schemas_84ed8e39.Content_file_links.t ->
+    links:Schemas_84ed8e39.Content_tree_entries_item_links.t ->
     ?target:string ->
     ?submodule_git_url:string ->
     unit ->
@@ -2086,7 +2164,7 @@ module Content_symlink : sig
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_file_links.t;
+    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
   }
 
   val jsont : t Jsont.t
@@ -2103,7 +2181,7 @@ module Content_symlink : sig
     ?git_url:string ->
     ?html_url:string ->
     ?download_url:string ->
-    links:Schemas_84ed8e39.Content_file_links.t ->
+    links:Schemas_84ed8e39.Content_tree_entries_item_links.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2124,7 +2202,7 @@ module Content_submodule : sig
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_file_links.t;
+    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
   }
 
   val jsont : t Jsont.t
@@ -2141,7 +2219,7 @@ module Content_submodule : sig
     ?git_url:string ->
     ?html_url:string ->
     ?download_url:string ->
-    links:Schemas_84ed8e39.Content_file_links.t ->
+    links:Schemas_84ed8e39.Content_tree_entries_item_links.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2787,43 +2865,5 @@ Example: [true]. *)
     app:Custom_deployment_rule_app.t ->
     unit ->
     t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The Git hash algorithm used by this repository.
-
-@canonical Github_api.Repository_hash_algorithm_hash_algorithm *)
-module Repository_hash_algorithm_hash_algorithm : sig
-  type t =
-    | Sha1
-    | Sha256
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Repository hash algorithm
-
-@canonical Github_api.Repository_hash_algorithm *)
-module Repository_hash_algorithm : sig
-  type t = {
-    hash_algorithm : Repository_hash_algorithm_hash_algorithm.t;
-        (** The Git hash algorithm used by this repository.
-
-Example: [sha1]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    hash_algorithm:Repository_hash_algorithm_hash_algorithm.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end

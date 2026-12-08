@@ -177,7 +177,7 @@ module List_alerts_for_enterprise_has = struct
     Jsont.map ~kind:"List_alerts_for_enterprise_has" ~dec ~enc Jsont.json
 end
 
-module List_alerts_for_enterprise_scope = struct
+module Scope = struct
   type t = Development | Runtime | Other of string
 
   let of_string = function
@@ -190,12 +190,10 @@ module List_alerts_for_enterprise_scope = struct
     | Runtime -> "runtime"
     | Other s -> s
 
-  let jsont =
-    Jsont.map ~kind:"List_alerts_for_enterprise_scope" ~dec:of_string
-      ~enc:to_string Jsont.string
+  let jsont = Jsont.map ~kind:"Scope" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_alerts_for_enterprise_sort = struct
+module Sort = struct
   type t = Created | Updated | Epss_percentage | Other of string
 
   let of_string = function
@@ -210,20 +208,17 @@ module List_alerts_for_enterprise_sort = struct
     | Epss_percentage -> "epss_percentage"
     | Other s -> s
 
-  let jsont =
-    Jsont.map ~kind:"List_alerts_for_enterprise_sort" ~dec:of_string
-      ~enc:to_string Jsont.string
+  let jsont = Jsont.map ~kind:"Sort" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_alerts_for_enterprise_direction = struct
+module Direction = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_alerts_for_enterprise_direction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Update_repository_access_for_enterprise_body = struct
@@ -586,13 +581,10 @@ let list_alerts_for_enterprise ~enterprise ?classification ?state ?severity
              (Openapi_runtime.Query.json List_alerts_for_enterprise_has.jsont)
              has;
            Openapi_runtime.Query.opt "assignee" Stdlib.Fun.id assignee;
-           Openapi_runtime.Query.opt "scope"
-             List_alerts_for_enterprise_scope.to_string scope;
+           Openapi_runtime.Query.opt "scope" Scope.to_string scope;
            Openapi_runtime.Query.opt "relationship" Stdlib.Fun.id relationship;
-           Openapi_runtime.Query.opt "sort"
-             List_alerts_for_enterprise_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             List_alerts_for_enterprise_direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" Sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
@@ -679,13 +671,10 @@ let list_alerts_for_org ~org ?classification ?state ?severity ?ecosystem
              has;
            Openapi_runtime.Query.opt "assignee" Stdlib.Fun.id assignee;
            Openapi_runtime.Query.opt "runtime_risk" Stdlib.Fun.id runtime_risk;
-           Openapi_runtime.Query.opt "scope"
-             List_alerts_for_enterprise_scope.to_string scope;
+           Openapi_runtime.Query.opt "scope" Scope.to_string scope;
            Openapi_runtime.Query.opt "relationship" Stdlib.Fun.id relationship;
-           Openapi_runtime.Query.opt "sort"
-             List_alerts_for_enterprise_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             List_alerts_for_enterprise_direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" Sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
@@ -911,13 +900,10 @@ let list_alerts_for_repo ~owner ~repo ?classification ?state ?severity
              (Openapi_runtime.Query.json List_alerts_for_enterprise_has.jsont)
              has;
            Openapi_runtime.Query.opt "assignee" Stdlib.Fun.id assignee;
-           Openapi_runtime.Query.opt "scope"
-             List_alerts_for_enterprise_scope.to_string scope;
+           Openapi_runtime.Query.opt "scope" Scope.to_string scope;
            Openapi_runtime.Query.opt "relationship" Stdlib.Fun.id relationship;
-           Openapi_runtime.Query.opt "sort"
-             List_alerts_for_enterprise_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             List_alerts_for_enterprise_direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" Sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;

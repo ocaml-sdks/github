@@ -94,10 +94,15 @@ module Community_health_file = Schemas_repos.Community_health_file
 module Community_profile = Schemas_repos.Community_profile
 module Community_profile_files = Schemas_repos.Community_profile_files
 module Content_file = Schemas_repos.Content_file
-module Content_file_links = Schemas_84ed8e39.Content_file_links
 module Content_submodule = Schemas_repos.Content_submodule
 module Content_symlink = Schemas_repos.Content_symlink
 module Content_traffic = Schemas_repos_2.Content_traffic
+module Content_tree = Schemas_repos.Content_tree
+module Content_tree_entries_item = Schemas_repos.Content_tree_entries_item
+
+module Content_tree_entries_item_links =
+  Schemas_84ed8e39.Content_tree_entries_item_links
+
 module Contributor = Schemas_repos.Contributor
 module Contributor_activity = Schemas_repos_2.Contributor_activity
 
@@ -328,10 +333,10 @@ module Repository_code_search_index_status =
 module Repository_collaborator_permission =
   Schemas_repos.Repository_collaborator_permission
 
-module Repository_hash_algorithm = Schemas_repos.Repository_hash_algorithm
+module Repository_hash_algorithm = Schemas_repos_2.Repository_hash_algorithm
 
 module Repository_hash_algorithm_hash_algorithm =
-  Schemas_repos.Repository_hash_algorithm_hash_algorithm
+  Schemas_repos_2.Repository_hash_algorithm_hash_algorithm
 
 module Repository_invitation = Schemas_repos.Repository_invitation
 
@@ -761,15 +766,14 @@ module List_for_org_sort = struct
       Jsont.string
 end
 
-module List_for_org_direction = struct
+module List_direction = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_for_org_direction" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Create_in_org_body_visibility = struct
@@ -1289,7 +1293,7 @@ module Rule_suites_item = struct
     }
 end
 
-module Get_org_rule_suites_time_period = struct
+module Get_time_period = struct
   type t = Hour | Day | Week | Month | Other of string
 
   let of_string = function
@@ -1307,8 +1311,7 @@ module Get_org_rule_suites_time_period = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_org_rule_suites_time_period" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Get_time_period" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Get_org_rule_suites_rule_suite_result = struct
@@ -1333,7 +1336,7 @@ module Get_org_rule_suites_rule_suite_result = struct
       ~enc:to_string Jsont.string
 end
 
-module Get_org_rule_suites_evaluate_status = struct
+module Evaluate_status = struct
   type t = All | Active | Evaluate | Other of string
 
   let of_string = function
@@ -1349,8 +1352,7 @@ module Get_org_rule_suites_evaluate_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_org_rule_suites_evaluate_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Evaluate_status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Update_org_ruleset_body_target = struct
@@ -4904,14 +4906,12 @@ module Replace_all_topics_body = struct
   let make ~names () = { names }
 end
 
-module Get_clones_per = struct
+module Per = struct
   type t = Day | Week | Other of string
 
   let of_string = function "day" -> Day | "week" -> Week | s -> Other s
   let to_string = function Day -> "day" | Week -> "week" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Get_clones_per" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont = Jsont.map ~kind:"Per" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Transfer_body = struct
@@ -5041,7 +5041,7 @@ module List_for_authenticated_user_type = struct
       ~enc:to_string Jsont.string
 end
 
-module List_for_authenticated_user_sort = struct
+module List_sort = struct
   type t = Created | Updated | Pushed | Full_name | Other of string
 
   let of_string = function
@@ -5059,8 +5059,7 @@ module List_for_authenticated_user_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_for_authenticated_user_sort" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"List_sort" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Create_for_authenticated_user_body = struct
@@ -5292,8 +5291,8 @@ let list_for_org ~org ?type_ ?sort ?direction ?per_page ?page () =
          [
            Openapi_runtime.Query.opt "type" List_for_org_type.to_string type_;
            Openapi_runtime.Query.opt "sort" List_for_org_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             List_for_org_direction.to_string direction;
+           Openapi_runtime.Query.opt "direction" List_direction.to_string
+             direction;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -5365,13 +5364,13 @@ let get_org_rule_suites ~org ?ref ?repository_name ?time_period ?actor_name
            Openapi_runtime.Query.opt "ref" Stdlib.Fun.id ref;
            Openapi_runtime.Query.opt "repository_name" Stdlib.Fun.id
              repository_name;
-           Openapi_runtime.Query.opt "time_period"
-             Get_org_rule_suites_time_period.to_string time_period;
+           Openapi_runtime.Query.opt "time_period" Get_time_period.to_string
+             time_period;
            Openapi_runtime.Query.opt "actor_name" Stdlib.Fun.id actor_name;
            Openapi_runtime.Query.opt "rule_suite_result"
              Get_org_rule_suites_rule_suite_result.to_string rule_suite_result;
-           Openapi_runtime.Query.opt "evaluate_status"
-             Get_org_rule_suites_evaluate_status.to_string evaluate_status;
+           Openapi_runtime.Query.opt "evaluate_status" Evaluate_status.to_string
+             evaluate_status;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -6578,6 +6577,72 @@ let get_commit ~owner ~repo ~ref ?page ?per_page () =
          ])
     ~response:(Openapi_runtime.Json Commit.jsont) ()
 
+let get_commit_diff ~owner ~repo ~ref ?page ?per_page () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/commits/";
+           Openapi_runtime.path_reserved (Stdlib.Fun.id ref);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+         ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Accept", "application/vnd.github.diff") ] ])
+    ~response:Openapi_runtime.Text ()
+
+let get_commit_patch ~owner ~repo ~ref ?page ?per_page () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/commits/";
+           Openapi_runtime.path_reserved (Stdlib.Fun.id ref);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+         ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Accept", "application/vnd.github.patch") ] ])
+    ~response:Openapi_runtime.Text ()
+
+let get_commit_sha ~owner ~repo ~ref ?page ?per_page () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/commits/";
+           Openapi_runtime.path_reserved (Stdlib.Fun.id ref);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+         ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Accept", "application/vnd.github.sha") ] ])
+    ~response:Openapi_runtime.Text ()
+
 let get_combined_status_for_ref ~owner ~repo ~ref ?per_page ?page () =
   Openapi_runtime.make ~meth:`GET
     ~path:
@@ -6661,6 +6726,50 @@ let compare_commits ~owner ~repo ~basehead ?page ?per_page () =
          ])
     ~response:(Openapi_runtime.Json Commit_comparison.jsont) ()
 
+let compare_commits_diff ~owner ~repo ~basehead ?page ?per_page () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/compare/";
+           Openapi_runtime.path_reserved (Stdlib.Fun.id basehead);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+         ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Accept", "application/vnd.github.diff") ] ])
+    ~response:Openapi_runtime.Text ()
+
+let compare_commits_patch ~owner ~repo ~basehead ?page ?per_page () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/compare/";
+           Openapi_runtime.path_reserved (Stdlib.Fun.id basehead);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+         ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Accept", "application/vnd.github.patch") ] ])
+    ~response:Openapi_runtime.Text ()
+
 let get_content ~owner ~repo ~path ?ref () =
   Openapi_runtime.make ~meth:`GET
     ~path:
@@ -6676,6 +6785,24 @@ let get_content ~owner ~repo ~path ?ref () =
     ~query:
       (Stdlib.List.concat [ Openapi_runtime.Query.opt "ref" Stdlib.Fun.id ref ])
     ~response:(Openapi_runtime.Json Get_content_response.jsont) ()
+
+let get_content_object ~owner ~repo ~path ?ref () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/contents/";
+           Openapi_runtime.path_reserved (Stdlib.Fun.id path);
+         ])
+    ~query:
+      (Stdlib.List.concat [ Openapi_runtime.Query.opt "ref" Stdlib.Fun.id ref ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Accept", "application/vnd.github.object") ] ])
+    ~response:(Openapi_runtime.Json Content_tree.jsont) ()
 
 let create_or_update_file_contents ~owner ~repo ~path ~body () =
   Openapi_runtime.make ~meth:`PUT
@@ -8231,13 +8358,13 @@ let get_repo_rule_suites ~owner ~repo ?ref ?time_period ?actor_name
       (Stdlib.List.concat
          [
            Openapi_runtime.Query.opt "ref" Stdlib.Fun.id ref;
-           Openapi_runtime.Query.opt "time_period"
-             Get_org_rule_suites_time_period.to_string time_period;
+           Openapi_runtime.Query.opt "time_period" Get_time_period.to_string
+             time_period;
            Openapi_runtime.Query.opt "actor_name" Stdlib.Fun.id actor_name;
            Openapi_runtime.Query.opt "rule_suite_result"
              Get_org_rule_suites_rule_suite_result.to_string rule_suite_result;
-           Openapi_runtime.Query.opt "evaluate_status"
-             Get_org_rule_suites_evaluate_status.to_string evaluate_status;
+           Openapi_runtime.Query.opt "evaluate_status" Evaluate_status.to_string
+             evaluate_status;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -8555,8 +8682,7 @@ let get_clones ~owner ~repo ?per () =
            "/traffic/clones";
          ])
     ~query:
-      (Stdlib.List.concat
-         [ Openapi_runtime.Query.opt "per" Get_clones_per.to_string per ])
+      (Stdlib.List.concat [ Openapi_runtime.Query.opt "per" Per.to_string per ])
     ~response:(Openapi_runtime.Json Clone_traffic.jsont) ()
 
 let get_top_paths ~owner ~repo () =
@@ -8599,8 +8725,7 @@ let get_views ~owner ~repo ?per () =
            "/traffic/views";
          ])
     ~query:
-      (Stdlib.List.concat
-         [ Openapi_runtime.Query.opt "per" Get_clones_per.to_string per ])
+      (Stdlib.List.concat [ Openapi_runtime.Query.opt "per" Per.to_string per ])
     ~response:(Openapi_runtime.Json View_traffic.jsont) ()
 
 let transfer ~owner ~repo ~body () =
@@ -8705,10 +8830,9 @@ let list_for_authenticated_user ?visibility ?affiliation ?type_ ?sort ?direction
            Openapi_runtime.Query.opt "affiliation" Stdlib.Fun.id affiliation;
            Openapi_runtime.Query.opt "type"
              List_for_authenticated_user_type.to_string type_;
-           Openapi_runtime.Query.opt "sort"
-             List_for_authenticated_user_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             List_for_org_direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" List_sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" List_direction.to_string
+             direction;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "since" Openapi_runtime.date_time_to_string
@@ -8787,10 +8911,9 @@ let list_for_user ~username ?type_ ?sort ?direction ?per_page ?page () =
       (Stdlib.List.concat
          [
            Openapi_runtime.Query.opt "type" List_for_user_type.to_string type_;
-           Openapi_runtime.Query.opt "sort"
-             List_for_authenticated_user_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             List_for_org_direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" List_sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" List_direction.to_string
+             direction;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])

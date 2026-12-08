@@ -332,7 +332,7 @@ module Update_in_org_body = struct
     }
 end
 
-module List_members_in_org_role = struct
+module Role = struct
   type t = Member | Maintainer | All | Other of string
 
   let of_string = function
@@ -347,9 +347,7 @@ module List_members_in_org_role = struct
     | All -> "all"
     | Other s -> s
 
-  let jsont =
-    Jsont.map ~kind:"List_members_in_org_role" ~dec:of_string ~enc:to_string
-      Jsont.string
+  let jsont = Jsont.map ~kind:"Role" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Add_or_update_membership_for_user_in_org_body_role = struct
@@ -648,8 +646,7 @@ let list_members_in_org ~org ~team_slug ?role ?per_page ?page () =
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "role" List_members_in_org_role.to_string
-             role;
+           Openapi_runtime.Query.opt "role" Role.to_string role;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])
@@ -888,8 +885,7 @@ let list_members_legacy ~team_id ?role ?per_page ?page () =
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "role" List_members_in_org_role.to_string
-             role;
+           Openapi_runtime.Query.opt "role" Role.to_string role;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
          ])

@@ -126,7 +126,7 @@ module Secret_scanning_scan_history_custom_pattern_backfill_scans_item =
 module Simple_repository = Schemas_7841dec4.Simple_repository
 module Simple_user = Schemas_9dead1de.Simple_user
 
-module List_alerts_for_org_state = struct
+module List_alerts_state = struct
   type t = Open | Resolved | Other of string
 
   let of_string = function
@@ -140,11 +140,11 @@ module List_alerts_for_org_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_alerts_for_org_state" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"List_alerts_state" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module List_alerts_for_org_sort = struct
+module List_alerts_sort = struct
   type t = Created | Updated | Other of string
 
   let of_string = function
@@ -158,22 +158,21 @@ module List_alerts_for_org_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_alerts_for_org_sort" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"List_alerts_sort" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module List_alerts_for_org_direction = struct
+module Direction = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_alerts_for_org_direction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_org_custom_patterns_state = struct
+module List_state = struct
   type t = Published | Unpublished | Other of string
 
   let of_string = function
@@ -187,11 +186,10 @@ module List_org_custom_patterns_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_org_custom_patterns_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"List_state" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_org_custom_patterns_push_protection = struct
+module Push_protection = struct
   type t = Enabled | Disabled | Other of string
 
   let of_string = function
@@ -205,11 +203,10 @@ module List_org_custom_patterns_push_protection = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_org_custom_patterns_push_protection" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Push_protection" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_org_custom_patterns_sort = struct
+module List_sort = struct
   type t = Created | Updated | Name | Other of string
 
   let of_string = function
@@ -225,8 +222,7 @@ module List_org_custom_patterns_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_org_custom_patterns_sort" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"List_sort" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Bulk_create_org_custom_patterns_body = struct
@@ -576,8 +572,7 @@ let list_alerts_for_org ~org ?state ?secret_type ?exclude_secret_types
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "state" List_alerts_for_org_state.to_string
-             state;
+           Openapi_runtime.Query.opt "state" List_alerts_state.to_string state;
            Openapi_runtime.Query.opt "secret_type" Stdlib.Fun.id secret_type;
            Openapi_runtime.Query.opt "exclude_secret_types" Stdlib.Fun.id
              exclude_secret_types;
@@ -586,10 +581,8 @@ let list_alerts_for_org ~org ?state ?secret_type ?exclude_secret_types
            Openapi_runtime.Query.opt "providers" Stdlib.Fun.id providers;
            Openapi_runtime.Query.opt "resolution" Stdlib.Fun.id resolution;
            Openapi_runtime.Query.opt "assignee" Stdlib.Fun.id assignee;
-           Openapi_runtime.Query.opt "sort" List_alerts_for_org_sort.to_string
-             sort;
-           Openapi_runtime.Query.opt "direction"
-             List_alerts_for_org_direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" List_alerts_sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
@@ -633,14 +626,11 @@ let list_org_custom_patterns ~org ?state ?push_protection ?sort ?direction
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "state"
-             List_org_custom_patterns_state.to_string state;
-           Openapi_runtime.Query.opt "push_protection"
-             List_org_custom_patterns_push_protection.to_string push_protection;
-           Openapi_runtime.Query.opt "sort"
-             List_org_custom_patterns_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             List_alerts_for_org_direction.to_string direction;
+           Openapi_runtime.Query.opt "state" List_state.to_string state;
+           Openapi_runtime.Query.opt "push_protection" Push_protection.to_string
+             push_protection;
+           Openapi_runtime.Query.opt "sort" List_sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;
          ])
@@ -743,8 +733,7 @@ let list_alerts_for_repo ~owner ~repo ?state ?secret_type ?exclude_secret_types
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "state" List_alerts_for_org_state.to_string
-             state;
+           Openapi_runtime.Query.opt "state" List_alerts_state.to_string state;
            Openapi_runtime.Query.opt "secret_type" Stdlib.Fun.id secret_type;
            Openapi_runtime.Query.opt "exclude_secret_types" Stdlib.Fun.id
              exclude_secret_types;
@@ -753,10 +742,8 @@ let list_alerts_for_repo ~owner ~repo ?state ?secret_type ?exclude_secret_types
            Openapi_runtime.Query.opt "providers" Stdlib.Fun.id providers;
            Openapi_runtime.Query.opt "resolution" Stdlib.Fun.id resolution;
            Openapi_runtime.Query.opt "assignee" Stdlib.Fun.id assignee;
-           Openapi_runtime.Query.opt "sort" List_alerts_for_org_sort.to_string
-             sort;
-           Openapi_runtime.Query.opt "direction"
-             List_alerts_for_org_direction.to_string direction;
+           Openapi_runtime.Query.opt "sort" List_alerts_sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
@@ -861,14 +848,11 @@ let list_repo_custom_patterns ~owner ~repo ?state ?push_protection ?sort
     ~query:
       (Stdlib.List.concat
          [
-           Openapi_runtime.Query.opt "state"
-             List_org_custom_patterns_state.to_string state;
-           Openapi_runtime.Query.opt "push_protection"
-             List_org_custom_patterns_push_protection.to_string push_protection;
-           Openapi_runtime.Query.opt "sort"
-             List_org_custom_patterns_sort.to_string sort;
-           Openapi_runtime.Query.opt "direction"
-             List_alerts_for_org_direction.to_string direction;
+           Openapi_runtime.Query.opt "state" List_state.to_string state;
+           Openapi_runtime.Query.opt "push_protection" Push_protection.to_string
+             push_protection;
+           Openapi_runtime.Query.opt "sort" List_sort.to_string sort;
+           Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;
          ])

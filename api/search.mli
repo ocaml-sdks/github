@@ -168,8 +168,8 @@ module Code_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [order] parameter of {!val-code}. *)
-module Code_order : sig
+(** Type of the [order] parameter of {!val-code}, {!val-commits}, {!val-issues_and_pull_requests}, {!val-labels}, {!val-repos} and {!val-users}. *)
+module Order : sig
   type t =
     | Desc
     | Asc
@@ -476,7 +476,7 @@ end
 val code :
   q:string ->
   ?sort:string ->
-  ?order:Code_order.t ->
+  ?order:Order.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -519,7 +519,7 @@ This endpoint requires you to authenticate and limits you to 10 requests per min
 val commits :
   q:string ->
   ?sort:Commits_sort.t ->
-  ?order:Code_order.t ->
+  ?order:Order.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -549,7 +549,7 @@ For example, if you want to find commits related to CSS in the {{:https://github
 val issues_and_pull_requests :
   q:string ->
   ?sort:Issues_and_pull_requests_sort.t ->
-  ?order:Code_order.t ->
+  ?order:Order.t ->
   ?per_page:int ->
   ?page:int ->
   ?advanced_search:string ->
@@ -596,7 +596,7 @@ val labels :
   repository_id:int64 ->
   q:string ->
   ?sort:Labels_sort.t ->
-  ?order:Code_order.t ->
+  ?order:Order.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -630,7 +630,7 @@ The labels that best match the query appear first in the search results.
 val repos :
   q:string ->
   ?sort:Repos_sort.t ->
-  ?order:Code_order.t ->
+  ?order:Order.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
@@ -688,7 +688,7 @@ This query searches for topics with the keyword [ruby] and limits the results to
 val users :
   q:string ->
   ?sort:Users_sort.t ->
-  ?order:Code_order.t ->
+  ?order:Order.t ->
   ?per_page:int ->
   ?page:int ->
   unit ->
