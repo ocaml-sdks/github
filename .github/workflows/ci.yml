@@ -4,6 +4,8 @@ name: CI
 on:
   push:
   pull_request:
+  # The spec-update workflow starts it on its branch: its pushes do not.
+  workflow_dispatch:
 
 # openapi-gen and graphql-gen are not released yet: pinned at a commit,
 # bumped with the code that needs it, so that their pushes do not break
@@ -25,7 +27,7 @@ jobs:
       - run: opam pin add -n "$OPENAPI_GEN"
       - run: opam pin add -n "$GRAPHQL_GEN"
       - run: opam install --deps-only --with-test $PACKAGES
-      # Not dependencies of a package: gen/gen.sh needs the generators and
+      # Not dependencies of a package: gen/gen-api.sh needs the generators and
       # ocamlformat; the examples link the curl backend and need mdx.
       - run: opam install openapi-gen graphql-gen ocamlformat.0.30.0 openapi-lwt-curl mdx
       # The opam files (generated from dune-project) as opam-repository
@@ -35,8 +37,8 @@ jobs:
       - run: opam exec -- dune test test
       # The examples and the README's code must compile.
       - run: opam exec -- dune build ./examples
-      # api/ and graphql/ must be what gen/gen.sh writes from gen/spec/.
-      - run: opam exec -- ./gen/gen.sh && git diff --stat --exit-code -- api graphql
+      # api/ and graphql/ must be what gen/gen-api.sh writes from gen/spec/.
+      - run: opam exec -- ./gen/gen-api.sh && git diff --stat --exit-code -- api graphql
 
   ocaml-4_14:
     # The packages that allow OCaml 4.14.

@@ -357,9 +357,16 @@ bindings are generated from its description.
 ## Repository layout
 
 - `api/`, `graphql/`, `webhooks/event.ml(i)`: the generated bindings.
-  Do not edit them: `gen/gen.sh` writes them again from `gen/spec/`.
+  Do not edit them: `gen/gen-api.sh` writes them again from `gen/spec/`.
 - `gen/`: GitHub's front end of openapi-gen, `gen/src/github_gen.ml`,
   and the specifications, at the commits that `gen/spec/VERSION` gives.
+  `gen/update-spec.sh` fetches the latest ones, regenerates the
+  bindings, and prints what changed in their interfaces. A workflow runs
+  it every Monday and opens a pull request when something changed. It
+  keeps the API version: when GitHub publishes a newer one, it opens an
+  issue instead.
+- `dev/tools/`: `api_diff`, which compares two trees of generated
+  modules for `gen/update-spec.sh`.
 - `lwt/`, `eio/`, `async/`: the runners.
 - `app/`, `webhooks/`: GitHub Apps and webhooks.
 - `examples/`, `test/`: example programs, and tests without network.
