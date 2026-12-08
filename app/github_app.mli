@@ -98,5 +98,5 @@ module Make (R : Openapi_runner.RUNNER) (_ : LOCK with type 'a io := 'a R.Io.t) 
       [Client.make (Openapi_runner.Headers [])].
 
       When GitHub refuses a token, the provider fails with
-      {!Openapi_runner.Error}, and so does the request that wanted it. *)
+      [Openapi_runner.Error], and so does the request that wanted it. *)
 end
