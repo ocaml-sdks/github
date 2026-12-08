@@ -69,7 +69,7 @@ let summary : (string option, t) Selection.t =
 let version : (string, t) Selection.t =
   Field.scalar "version" "String" Field.(non_null named) Jsont.string
 
-(** [files] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [files] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering of the returned package files.}

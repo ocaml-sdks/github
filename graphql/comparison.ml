@@ -55,7 +55,7 @@ let status : (Types.comparison_status, t) Selection.t =
     Field.(non_null named)
     Comparison_status.jsont
 
-(** [commits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [commits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

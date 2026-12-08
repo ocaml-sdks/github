@@ -88,7 +88,7 @@ let target : (Types.repository_ruleset_target option, t) Selection.t =
 let updated_at : (Ptime.t, t) Selection.t =
   Field.scalar "updatedAt" "DateTime" Field.(non_null named) Scalar.date_time
 
-(** [bypass_actors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [bypass_actors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -101,7 +101,7 @@ let bypass_actors_paged ?after ?first
       Connection.or_empty (bypass_actors ?after ?first (Connection.page sel)))
     after
 
-(** [rules] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [rules] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

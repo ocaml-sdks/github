@@ -339,7 +339,7 @@ let viewer_is_admin : (bool, t) Selection.t =
 let website_url : (Types.uri option, t) Selection.t =
   Field.scalar "websiteUrl" "URI" Field.named Uri.jsont
 
-(** [enterprise_teams] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [enterprise_teams] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [query]: The search string to look for.}
@@ -356,7 +356,7 @@ let enterprise_teams_paged ?query ?user_logins ?order_by ?after ?first
         (Connection.page sel))
     after
 
-(** [innersource_vulnerabilities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [innersource_vulnerabilities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for the returned vulnerabilities.}
@@ -374,7 +374,7 @@ let innersource_vulnerabilities_paged ?order_by ?ecosystem ?package ?severities
         ?after ?first (Connection.page sel))
     after
 
-(** [members] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [members] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [organization_logins]: Only return members within the organizations with these logins}
@@ -399,7 +399,7 @@ let members_paged ?organization_logins ?query ?order_by ?role ?deployment
         (Connection.page sel))
     after
 
-(** [organizations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [organizations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [query]: The search string to look for.}
@@ -415,7 +415,7 @@ let organizations_paged ?query ?viewer_organization_role ?order_by ?after ?first
         (Connection.page sel))
     after
 
-(** [repository_custom_properties] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [repository_custom_properties] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -429,7 +429,7 @@ let repository_custom_properties_paged ?after ?first
         (repository_custom_properties ?after ?first (Connection.page sel)))
     after
 
-(** [rulesets] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [rulesets] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -442,7 +442,7 @@ let rulesets_paged ?after ?first
       Connection.or_empty (rulesets ?after ?first (Connection.page sel)))
     after
 
-(** [user_namespace_repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [user_namespace_repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [query]: The search string to look for.}

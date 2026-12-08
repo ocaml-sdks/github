@@ -107,7 +107,7 @@ let target (sel : ('a, Types.git_object) Selection.t) :
     ('a option, t) Selection.t =
   Field.obj "target" "GitObject" Field.named sel
 
-(** [associated_pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [associated_pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [states]: A list of states to filter the pull requests by.}
@@ -126,7 +126,7 @@ let associated_pull_requests_paged ?states ?labels ?head_ref_name ?base_ref_name
         ?order_by ?after ?first (Connection.page sel))
     after
 
-(** [rules] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [rules] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

@@ -43,7 +43,7 @@ let number : (int, t) Selection.t =
 let size : (int64, t) Selection.t =
   Field.scalar "size" "Int" Field.(non_null named) Scalar.int
 
-(** [entries] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [entries] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

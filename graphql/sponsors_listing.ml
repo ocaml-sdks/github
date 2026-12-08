@@ -134,7 +134,7 @@ let tiers ?after ?before ?first ?last ?order_by ?include_unpublished
 let url : (Types.uri, t) Selection.t =
   Field.scalar "url" "URI" Field.(non_null named) Uri.jsont
 
-(** [tiers] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [tiers] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

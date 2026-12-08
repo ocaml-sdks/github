@@ -176,7 +176,7 @@ let vulnerabilities ?order_by ?ecosystem ?package ?severities ?classifications
 let withdrawn_at : (Ptime.t option, t) Selection.t =
   Field.scalar "withdrawnAt" "DateTime" Field.named Scalar.date_time
 
-(** [cwes] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [cwes] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -187,7 +187,7 @@ let cwes_paged ?after ?first (sel : ('a, Types.cwe) Selection.t) :
     (fun after -> cwes ?after ?first (Connection.page sel))
     after
 
-(** [vulnerabilities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [vulnerabilities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for the returned topics.}

@@ -153,7 +153,7 @@ let viewer_can_close : (bool, t) Selection.t =
 let viewer_can_reopen : (bool, t) Selection.t =
   Field.scalar "viewerCanReopen" "Boolean" Field.(non_null named) Jsont.bool
 
-(** [issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for issues returned from the connection.}
@@ -170,7 +170,7 @@ let issues_paged ?order_by ?labels ?states ?filter_by ?after ?first
         (Connection.page sel))
     after
 
-(** [pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [states]: A list of states to filter the pull requests by.}

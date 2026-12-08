@@ -277,7 +277,7 @@ let viewer_subscription : (Types.subscription_state option, t) Selection.t =
   Field.scalar "viewerSubscription" "SubscriptionState" Field.named
     Subscription_state.jsont
 
-(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -289,7 +289,7 @@ let comments_paged ?after ?first
     (fun after -> comments ?after ?first (Connection.page sel))
     after
 
-(** [labels] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [labels] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for labels returned from the connection.}
@@ -302,7 +302,7 @@ let labels_paged ?order_by ?after ?first (sel : ('a, Types.label) Selection.t) :
       Connection.or_empty (labels ?order_by ?after ?first (Connection.page sel)))
     after
 
-(** [reactions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [reactions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -316,7 +316,7 @@ let reactions_paged ?after ?first ?content ?order_by
       reactions ?after ?first ?content ?order_by (Connection.page sel))
     after
 
-(** [user_content_edits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [user_content_edits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

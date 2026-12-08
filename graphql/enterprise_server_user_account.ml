@@ -73,7 +73,7 @@ let remote_user_id : (int64, t) Selection.t =
 let updated_at : (Ptime.t, t) Selection.t =
   Field.scalar "updatedAt" "DateTime" Field.(non_null named) Scalar.date_time
 
-(** [emails] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [emails] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for Enterprise Server user account emails returned from the connection.}

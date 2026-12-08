@@ -80,7 +80,7 @@ let user_accounts_uploads ?order_by ?after ?before ?first ?last
       ]
     sel
 
-(** [user_accounts] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [user_accounts] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for Enterprise Server user accounts returned from the connection.}
@@ -93,7 +93,7 @@ let user_accounts_paged ?order_by ?after ?first
     (fun after -> user_accounts ?order_by ?after ?first (Connection.page sel))
     after
 
-(** [user_accounts_uploads] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [user_accounts_uploads] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for Enterprise Server user accounts uploads returned from the connection.}

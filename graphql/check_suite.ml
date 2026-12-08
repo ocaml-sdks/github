@@ -128,7 +128,7 @@ let workflow_run (sel : ('a, Types.workflow_run) Selection.t) :
     ('a option, t) Selection.t =
   Field.obj "workflowRun" "WorkflowRun" Field.named sel
 
-(** [check_runs] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [check_runs] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -142,7 +142,7 @@ let check_runs_paged ?after ?first ?filter_by
         (check_runs ?after ?first ?filter_by (Connection.page sel)))
     after
 
-(** [matching_pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [matching_pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [states]: A list of states to filter the pull requests by.}

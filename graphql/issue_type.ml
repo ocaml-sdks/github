@@ -79,7 +79,7 @@ let pinned_fields (sel : ('a, Types.issue_fields) Selection.t) :
     ('a list option, t) Selection.t =
   Field.obj "pinnedFields" "IssueFields" Field.(list (non_null named)) sel
 
-(** [issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for issues returned from the connection.}

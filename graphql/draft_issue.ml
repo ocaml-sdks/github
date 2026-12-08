@@ -100,7 +100,7 @@ let title : (string, t) Selection.t =
 let updated_at : (Ptime.t, t) Selection.t =
   Field.scalar "updatedAt" "DateTime" Field.(non_null named) Scalar.date_time
 
-(** [assignees] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [assignees] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -111,7 +111,7 @@ let assignees_paged ?after ?first (sel : ('a, Types.user) Selection.t) :
     (fun after -> assignees ?after ?first (Connection.page sel))
     after
 
-(** [project_v2_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [project_v2_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -123,7 +123,7 @@ let project_v2_items_paged ?after ?first
     (fun after -> project_v2_items ?after ?first (Connection.page sel))
     after
 
-(** [projects_v2] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [projects_v2] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

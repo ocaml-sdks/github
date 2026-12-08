@@ -96,7 +96,7 @@ let task : (string option, t) Selection.t =
 let updated_at : (Ptime.t, t) Selection.t =
   Field.scalar "updatedAt" "DateTime" Field.(non_null named) Scalar.date_time
 
-(** [statuses] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [statuses] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

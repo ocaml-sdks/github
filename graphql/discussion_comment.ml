@@ -224,7 +224,7 @@ let viewer_did_author : (bool, t) Selection.t =
 let viewer_has_upvoted : (bool, t) Selection.t =
   Field.scalar "viewerHasUpvoted" "Boolean" Field.(non_null named) Jsont.bool
 
-(** [reactions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [reactions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -238,7 +238,7 @@ let reactions_paged ?after ?first ?content ?order_by
       reactions ?after ?first ?content ?order_by (Connection.page sel))
     after
 
-(** [replies] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [replies] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -250,7 +250,7 @@ let replies_paged ?after ?first
     (fun after -> replies ?after ?first (Connection.page sel))
     after
 
-(** [user_content_edits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [user_content_edits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

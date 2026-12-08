@@ -170,7 +170,7 @@ let url : (Types.uri, t) Selection.t =
 let viewer_can_react : (bool, t) Selection.t =
   Field.scalar "viewerCanReact" "Boolean" Field.(non_null named) Jsont.bool
 
-(** [mentions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [mentions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -182,7 +182,7 @@ let mentions_paged ?after ?first (sel : ('a, Types.user) Selection.t) :
       Connection.or_empty (mentions ?after ?first (Connection.page sel)))
     after
 
-(** [reactions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [reactions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -196,7 +196,7 @@ let reactions_paged ?after ?first ?content ?order_by
       reactions ?after ?first ?content ?order_by (Connection.page sel))
     after
 
-(** [release_assets] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [release_assets] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

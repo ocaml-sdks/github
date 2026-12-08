@@ -101,7 +101,7 @@ let stargazers ?after ?before ?first ?last ?order_by
 let viewer_has_starred : (bool, t) Selection.t =
   Field.scalar "viewerHasStarred" "Boolean" Field.(non_null named) Jsont.bool
 
-(** [repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [privacy]: If non-null, filters repositories according to privacy. Internal repositories are considered private; consider using the visibility argument if only internal repositories are needed. Cannot be combined with the visibility argument.}
@@ -125,7 +125,7 @@ let repositories_paged ?privacy ?visibility ?order_by ?affiliations
         ?sponsorable_only (Connection.page sel))
     after
 
-(** [stargazers] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [stargazers] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

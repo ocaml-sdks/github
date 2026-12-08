@@ -148,7 +148,7 @@ let title : (string option, t) Selection.t =
 let url : (Types.uri, t) Selection.t =
   Field.scalar "url" "URI" Field.(non_null named) Uri.jsont
 
-(** [annotations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [annotations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -161,7 +161,7 @@ let annotations_paged ?after ?first
       Connection.or_empty (annotations ?after ?first (Connection.page sel)))
     after
 
-(** [steps] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [steps] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

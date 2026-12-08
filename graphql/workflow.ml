@@ -64,7 +64,7 @@ let updated_at : (Ptime.t, t) Selection.t =
 let url : (Types.uri, t) Selection.t =
   Field.scalar "url" "URI" Field.(non_null named) Uri.jsont
 
-(** [runs] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [runs] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

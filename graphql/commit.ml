@@ -375,7 +375,7 @@ let viewer_subscription : (Types.subscription_state option, t) Selection.t =
 let zipball_url : (Types.uri, t) Selection.t =
   Field.scalar "zipballUrl" "URI" Field.(non_null named) Uri.jsont
 
-(** [associated_pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [associated_pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -389,7 +389,7 @@ let associated_pull_requests_paged ?after ?first ?order_by
         (associated_pull_requests ?after ?first ?order_by (Connection.page sel)))
     after
 
-(** [authors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [authors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -400,7 +400,7 @@ let authors_paged ?after ?first (sel : ('a, Types.git_actor) Selection.t) :
     (fun after -> authors ?after ?first (Connection.page sel))
     after
 
-(** [check_suites] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [check_suites] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -414,7 +414,7 @@ let check_suites_paged ?after ?first ?filter_by
         (check_suites ?after ?first ?filter_by (Connection.page sel)))
     after
 
-(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -425,7 +425,7 @@ let comments_paged ?after ?first (sel : ('a, Types.commit_comment) Selection.t)
     (fun after -> comments ?after ?first (Connection.page sel))
     after
 
-(** [deployments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [deployments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [environments]: Environments to list deployments for}
@@ -440,7 +440,7 @@ let deployments_paged ?environments ?order_by ?after ?first
         (deployments ?environments ?order_by ?after ?first (Connection.page sel)))
     after
 
-(** [history] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [history] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -456,7 +456,7 @@ let history_paged ?after ?first ?path ?author ?since ?until
       history ?after ?first ?path ?author ?since ?until (Connection.page sel))
     after
 
-(** [parents] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [parents] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -467,7 +467,7 @@ let parents_paged ?after ?first (sel : ('a, Types.commit) Selection.t) :
     (fun after -> parents ?after ?first (Connection.page sel))
     after
 
-(** [submodules] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [submodules] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

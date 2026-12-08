@@ -115,7 +115,7 @@ let url : (Types.uri, t) Selection.t =
 let user (sel : ('a, Types.user) Selection.t) : ('a option, t) Selection.t =
   Field.obj "user" "User" Field.named sel
 
-(** [enterprise_installations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [enterprise_installations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [query]: The search string to look for.}
@@ -132,7 +132,7 @@ let enterprise_installations_paged ?query ?order_by ?role ?after ?first
         (Connection.page sel))
     after
 
-(** [organizations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [organizations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [query]: The search string to look for.}

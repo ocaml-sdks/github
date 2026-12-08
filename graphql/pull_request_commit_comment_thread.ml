@@ -53,7 +53,7 @@ let repository (sel : ('a, Types.repository) Selection.t) : ('a, t) Selection.t
     =
   Field.obj "repository" "Repository" Field.(non_null named) sel
 
-(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

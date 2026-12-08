@@ -99,7 +99,7 @@ let viewer_can_resolve : (bool, t) Selection.t =
 let viewer_can_unresolve : (bool, t) Selection.t =
   Field.scalar "viewerCanUnresolve" "Boolean" Field.(non_null named) Jsont.bool
 
-(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

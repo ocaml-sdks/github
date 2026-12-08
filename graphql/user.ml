@@ -1464,7 +1464,7 @@ let watching ?privacy ?visibility ?order_by ?affiliations ?owner_affiliations
 let website_url : (Types.uri option, t) Selection.t =
   Field.scalar "websiteUrl" "URI" Field.named Uri.jsont
 
-(** [commit_comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [commit_comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1476,7 +1476,7 @@ let commit_comments_paged ?after ?first
     (fun after -> commit_comments ?after ?first (Connection.page sel))
     after
 
-(** [enterprises] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [enterprises] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1492,7 +1492,7 @@ let enterprises_paged ?after ?first ?order_by ?membership_type
            (Connection.page sel)))
     after
 
-(** [followers] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [followers] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1503,7 +1503,7 @@ let followers_paged ?after ?first (sel : ('a, Types.user) Selection.t) :
     (fun after -> followers ?after ?first (Connection.page sel))
     after
 
-(** [following] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [following] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1514,7 +1514,7 @@ let following_paged ?after ?first (sel : ('a, Types.user) Selection.t) :
     (fun after -> following ?after ?first (Connection.page sel))
     after
 
-(** [gist_comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [gist_comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1525,7 +1525,7 @@ let gist_comments_paged ?after ?first
     (fun after -> gist_comments ?after ?first (Connection.page sel))
     after
 
-(** [gists] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [gists] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [privacy]: Filters Gists according to privacy.}
@@ -1538,7 +1538,7 @@ let gists_paged ?privacy ?order_by ?after ?first
     (fun after -> gists ?privacy ?order_by ?after ?first (Connection.page sel))
     after
 
-(** [issue_comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [issue_comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for issue comments returned from the connection.}
@@ -1550,7 +1550,7 @@ let issue_comments_paged ?order_by ?after ?first
     (fun after -> issue_comments ?order_by ?after ?first (Connection.page sel))
     after
 
-(** [issue_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [issue_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1564,7 +1564,7 @@ let issue_fields_paged ?after ?first ?order_by
         (issue_fields ?after ?first ?order_by (Connection.page sel)))
     after
 
-(** [issue_types] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [issue_types] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1578,7 +1578,7 @@ let issue_types_paged ?after ?first ?order_by
         (issue_types ?after ?first ?order_by (Connection.page sel)))
     after
 
-(** [issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for issues returned from the connection.}
@@ -1595,7 +1595,7 @@ let issues_paged ?order_by ?labels ?states ?filter_by ?after ?first
         (Connection.page sel))
     after
 
-(** [lifetime_received_sponsorship_values] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [lifetime_received_sponsorship_values] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1610,7 +1610,7 @@ let lifetime_received_sponsorship_values_paged ?after ?first ?order_by
         (Connection.page sel))
     after
 
-(** [lists] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [lists] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1621,7 +1621,7 @@ let lists_paged ?after ?first (sel : ('a, Types.user_list) Selection.t) :
     (fun after -> lists ?after ?first (Connection.page sel))
     after
 
-(** [organizations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [organizations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for the User's organizations.}
@@ -1633,7 +1633,7 @@ let organizations_paged ?order_by ?after ?first
     (fun after -> organizations ?order_by ?after ?first (Connection.page sel))
     after
 
-(** [packages] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [packages] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1650,7 +1650,7 @@ let packages_paged ?after ?first ?names ?repository_id ?package_type ?order_by
         (Connection.page sel))
     after
 
-(** [pinnable_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [pinnable_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [types]: Filter the types of pinnable items that are returned.}
@@ -1662,7 +1662,7 @@ let pinnable_items_paged ?types ?after ?first
     (fun after -> pinnable_items ?types ?after ?first (Connection.page sel))
     after
 
-(** [pinned_issue_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [pinned_issue_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1676,7 +1676,7 @@ let pinned_issue_fields_paged ?after ?first ?order_by
         (pinned_issue_fields ?after ?first ?order_by (Connection.page sel)))
     after
 
-(** [pinned_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [pinned_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [types]: Filter the types of pinned items that are returned.}
@@ -1688,7 +1688,7 @@ let pinned_items_paged ?types ?after ?first
     (fun after -> pinned_items ?types ?after ?first (Connection.page sel))
     after
 
-(** [planning_statuses] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [planning_statuses] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1702,7 +1702,7 @@ let planning_statuses_paged ?after ?first
         (planning_statuses ?after ?first (Connection.page sel)))
     after
 
-(** [projects_v2] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [projects_v2] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [query]: A project to search for under the owner.}
@@ -1718,7 +1718,7 @@ let projects_v2_paged ?query ?order_by ?min_permission_level ?after ?first
         (Connection.page sel))
     after
 
-(** [public_keys] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [public_keys] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1729,7 +1729,7 @@ let public_keys_paged ?after ?first (sel : ('a, Types.public_key) Selection.t) :
     (fun after -> public_keys ?after ?first (Connection.page sel))
     after
 
-(** [pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [pull_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [states]: A list of states to filter the pull requests by.}
@@ -1748,7 +1748,7 @@ let pull_requests_paged ?states ?labels ?head_ref_name ?base_ref_name ?order_by
         ?after ?first (Connection.page sel))
     after
 
-(** [recent_projects] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [recent_projects] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1759,7 +1759,7 @@ let recent_projects_paged ?after ?first
     (fun after -> recent_projects ?after ?first (Connection.page sel))
     after
 
-(** [repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [privacy]: If non-null, filters repositories according to privacy. Internal repositories are considered private; consider using the visibility argument if only internal repositories are needed. Cannot be combined with the visibility argument.}
@@ -1784,7 +1784,7 @@ let repositories_paged ?privacy ?visibility ?order_by ?affiliations
         ?is_archived ?is_fork (Connection.page sel))
     after
 
-(** [repositories_contributed_to] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [repositories_contributed_to] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [privacy]: If non-null, filters repositories according to privacy}
@@ -1805,7 +1805,7 @@ let repositories_contributed_to_paged ?privacy ?order_by ?is_locked ?has_issues
         (Connection.page sel))
     after
 
-(** [repository_discussion_comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [repository_discussion_comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1821,7 +1821,7 @@ let repository_discussion_comments_paged ?after ?first ?repository_id
         (Connection.page sel))
     after
 
-(** [repository_discussions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [repository_discussions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1839,7 +1839,7 @@ let repository_discussions_paged ?after ?first ?order_by ?repository_id
         ?states (Connection.page sel))
     after
 
-(** [saved_replies] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [saved_replies] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1853,7 +1853,7 @@ let saved_replies_paged ?after ?first ?order_by
         (saved_replies ?after ?first ?order_by (Connection.page sel)))
     after
 
-(** [social_accounts] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [social_accounts] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1865,7 +1865,7 @@ let social_accounts_paged ?after ?first
     (fun after -> social_accounts ?after ?first (Connection.page sel))
     after
 
-(** [sponsoring] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [sponsoring] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1877,7 +1877,7 @@ let sponsoring_paged ?after ?first ?order_by
     (fun after -> sponsoring ?after ?first ?order_by (Connection.page sel))
     after
 
-(** [sponsors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [sponsors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1891,7 +1891,7 @@ let sponsors_paged ?after ?first ?tier_id ?order_by
       sponsors ?after ?first ?tier_id ?order_by (Connection.page sel))
     after
 
-(** [sponsors_activities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [sponsors_activities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1913,7 +1913,7 @@ let sponsors_activities_paged ?after ?first ?period ?since ?until ?order_by
         ?include_as_sponsor ?include_private (Connection.page sel))
     after
 
-(** [sponsorship_newsletters] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [sponsorship_newsletters] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1927,7 +1927,7 @@ let sponsorship_newsletters_paged ?after ?first ?order_by
       sponsorship_newsletters ?after ?first ?order_by (Connection.page sel))
     after
 
-(** [sponsorships_as_maintainer] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [sponsorships_as_maintainer] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1944,7 +1944,7 @@ let sponsorships_as_maintainer_paged ?after ?first ?include_private ?order_by
         ?active_only (Connection.page sel))
     after
 
-(** [sponsorships_as_sponsor] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [sponsorships_as_sponsor] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1961,7 +1961,7 @@ let sponsorships_as_sponsor_paged ?after ?first ?order_by ?maintainer_logins
         ?active_only (Connection.page sel))
     after
 
-(** [starred_repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [starred_repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1976,7 +1976,7 @@ let starred_repositories_paged ?after ?first ?owned_by_viewer ?order_by
         (Connection.page sel))
     after
 
-(** [top_repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [top_repositories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1991,7 +1991,7 @@ let top_repositories_paged ?after ?first ~(order_by : Types.repository_order)
       top_repositories ?after ?first ~order_by ?since (Connection.page sel))
     after
 
-(** [watching] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [watching] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [privacy]: If non-null, filters repositories according to privacy. Internal repositories are considered private; consider using the visibility argument if only internal repositories are needed. Cannot be combined with the visibility argument.}

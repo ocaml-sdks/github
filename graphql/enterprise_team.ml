@@ -121,7 +121,7 @@ let updated_at : (Ptime.t, t) Selection.t =
 let viewer_can_administer : (bool, t) Selection.t =
   Field.scalar "viewerCanAdminister" "Boolean" Field.(non_null named) Jsont.bool
 
-(** [assigned_organizations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [assigned_organizations] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -134,7 +134,7 @@ let assigned_organizations_paged ?after ?first ?order_by
       assigned_organizations ?after ?first ?order_by (Connection.page sel))
     after
 
-(** [enterprise_team_members] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [enterprise_team_members] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

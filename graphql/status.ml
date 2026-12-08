@@ -56,7 +56,7 @@ let id : (t Id.t, t) Selection.t =
 let state : (Types.status_state, t) Selection.t =
   Field.scalar "state" "StatusState" Field.(non_null named) Status_state.jsont
 
-(** [combined_contexts] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [combined_contexts] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

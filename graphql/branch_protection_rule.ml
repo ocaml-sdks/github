@@ -275,7 +275,7 @@ let review_dismissal_allowances ?after ?before ?first ?last
       ]
     sel
 
-(** [branch_protection_rule_conflicts] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [branch_protection_rule_conflicts] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -288,7 +288,7 @@ let branch_protection_rule_conflicts_paged ?after ?first
       branch_protection_rule_conflicts ?after ?first (Connection.page sel))
     after
 
-(** [bypass_force_push_allowances] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [bypass_force_push_allowances] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -301,7 +301,7 @@ let bypass_force_push_allowances_paged ?after ?first
       bypass_force_push_allowances ?after ?first (Connection.page sel))
     after
 
-(** [bypass_pull_request_allowances] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [bypass_pull_request_allowances] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -314,7 +314,7 @@ let bypass_pull_request_allowances_paged ?after ?first
       bypass_pull_request_allowances ?after ?first (Connection.page sel))
     after
 
-(** [matching_refs] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [matching_refs] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [query]: Filters refs with query on name}
@@ -326,7 +326,7 @@ let matching_refs_paged ?query ?after ?first
     (fun after -> matching_refs ?query ?after ?first (Connection.page sel))
     after
 
-(** [push_allowances] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [push_allowances] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -338,7 +338,7 @@ let push_allowances_paged ?after ?first
     (fun after -> push_allowances ?after ?first (Connection.page sel))
     after
 
-(** [review_dismissal_allowances] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [review_dismissal_allowances] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

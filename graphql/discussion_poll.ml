@@ -54,7 +54,7 @@ let viewer_can_vote : (bool, t) Selection.t =
 let viewer_has_voted : (bool, t) Selection.t =
   Field.scalar "viewerHasVoted" "Boolean" Field.(non_null named) Jsont.bool
 
-(** [options] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [options] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

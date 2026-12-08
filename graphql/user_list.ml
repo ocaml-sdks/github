@@ -63,7 +63,7 @@ let updated_at : (Ptime.t, t) Selection.t =
 let user (sel : ('a, Types.user) Selection.t) : ('a, t) Selection.t =
   Field.obj "user" "User" Field.(non_null named) sel
 
-(** [items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

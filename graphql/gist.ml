@@ -142,7 +142,7 @@ let url : (Types.uri, t) Selection.t =
 let viewer_has_starred : (bool, t) Selection.t =
   Field.scalar "viewerHasStarred" "Boolean" Field.(non_null named) Jsont.bool
 
-(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -153,7 +153,7 @@ let comments_paged ?after ?first (sel : ('a, Types.gist_comment) Selection.t) :
     (fun after -> comments ?after ?first (Connection.page sel))
     after
 
-(** [forks] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [forks] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -165,7 +165,7 @@ let forks_paged ?after ?first ?order_by (sel : ('a, Types.gist) Selection.t) :
     (fun after -> forks ?after ?first ?order_by (Connection.page sel))
     after
 
-(** [stargazers] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [stargazers] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

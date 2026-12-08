@@ -853,7 +853,7 @@ let viewer_thread_subscription_status :
   Field.scalar "viewerThreadSubscriptionStatus" "ThreadSubscriptionState"
     Field.named Thread_subscription_state.jsont
 
-(** [assigned_actors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [assigned_actors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -864,7 +864,7 @@ let assigned_actors_paged ?after ?first (sel : ('a, Types.assignee) Selection.t)
     (fun after -> assigned_actors ?after ?first (Connection.page sel))
     after
 
-(** [assignees] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [assignees] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -875,7 +875,7 @@ let assignees_paged ?after ?first (sel : ('a, Types.user) Selection.t) :
     (fun after -> assignees ?after ?first (Connection.page sel))
     after
 
-(** [blocked_by] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [blocked_by] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for dependencies}
@@ -887,7 +887,7 @@ let blocked_by_paged ?order_by ?after ?first
     (fun after -> blocked_by ?order_by ?after ?first (Connection.page sel))
     after
 
-(** [blocking] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [blocking] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for dependencies}
@@ -899,7 +899,7 @@ let blocking_paged ?order_by ?after ?first (sel : ('a, Types.issue) Selection.t)
     (fun after -> blocking ?order_by ?after ?first (Connection.page sel))
     after
 
-(** [closed_by_pull_requests_references] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [closed_by_pull_requests_references] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [include_closed_prs]: Include closed PRs in results}
@@ -919,7 +919,7 @@ let closed_by_pull_requests_references_paged ?include_closed_prs ?order_by_state
            (Connection.page sel)))
     after
 
-(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [comments] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for issue comments returned from the connection.}
@@ -931,7 +931,7 @@ let comments_paged ?order_by ?after ?first
     (fun after -> comments ?order_by ?after ?first (Connection.page sel))
     after
 
-(** [issue_field_values] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [issue_field_values] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -945,7 +945,7 @@ let issue_field_values_paged ?after ?first
         (issue_field_values ?after ?first (Connection.page sel)))
     after
 
-(** [labels] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [labels] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for labels returned from the connection.}
@@ -958,7 +958,7 @@ let labels_paged ?order_by ?after ?first (sel : ('a, Types.label) Selection.t) :
       Connection.or_empty (labels ?order_by ?after ?first (Connection.page sel)))
     after
 
-(** [linked_branches] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [linked_branches] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -969,7 +969,7 @@ let linked_branches_paged ?after ?first
     (fun after -> linked_branches ?after ?first (Connection.page sel))
     after
 
-(** [participants] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [participants] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -980,7 +980,7 @@ let participants_paged ?after ?first (sel : ('a, Types.user) Selection.t) :
     (fun after -> participants ?after ?first (Connection.page sel))
     after
 
-(** [project_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [project_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [include_archived]: Include archived items.}
@@ -995,7 +995,7 @@ let project_items_paged ?include_archived ?after ?first
         (project_items ?include_archived ?after ?first (Connection.page sel)))
     after
 
-(** [projects_v2] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [projects_v2] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [query]: A project to search for under the owner.}
@@ -1011,7 +1011,7 @@ let projects_v2_paged ?query ?order_by ?min_permission_level ?after ?first
         (Connection.page sel))
     after
 
-(** [reactions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [reactions] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1025,7 +1025,7 @@ let reactions_paged ?after ?first ?content ?order_by
       reactions ?after ?first ?content ?order_by (Connection.page sel))
     after
 
-(** [relates_to] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [relates_to] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for related issues}
@@ -1037,7 +1037,7 @@ let relates_to_paged ?order_by ?after ?first
     (fun after -> relates_to ?order_by ?after ?first (Connection.page sel))
     after
 
-(** [sub_issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [sub_issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1048,7 +1048,7 @@ let sub_issues_paged ?after ?first (sel : ('a, Types.issue) Selection.t) :
     (fun after -> sub_issues ?after ?first (Connection.page sel))
     after
 
-(** [suggested_actors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [suggested_actors] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [query]: If provided, searches users by login or profile name}
@@ -1060,7 +1060,7 @@ let suggested_actors_paged ?query ?after ?first
     (fun after -> suggested_actors ?query ?after ?first (Connection.page sel))
     after
 
-(** [timeline_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [timeline_items] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [since]: Filter timeline items by a [since] timestamp.}
@@ -1077,7 +1077,7 @@ let timeline_items_paged ?since ?skip ?item_types ?after ?first
         (Connection.page sel))
     after
 
-(** [tracked_in_issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [tracked_in_issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1088,7 +1088,7 @@ let tracked_in_issues_paged ?after ?first (sel : ('a, Types.issue) Selection.t)
     (fun after -> tracked_in_issues ?after ?first (Connection.page sel))
     after
 
-(** [tracked_issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [tracked_issues] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -1099,7 +1099,7 @@ let tracked_issues_paged ?after ?first (sel : ('a, Types.issue) Selection.t) :
     (fun after -> tracked_issues ?after ?first (Connection.page sel))
     after
 
-(** [user_content_edits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [user_content_edits] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

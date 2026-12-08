@@ -52,7 +52,7 @@ let protection_rules ?after ?before ?first ?last
       ]
     sel
 
-(** [protection_rules] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [protection_rules] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

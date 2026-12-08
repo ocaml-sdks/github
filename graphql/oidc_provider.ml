@@ -52,7 +52,7 @@ let provider_type : (Types.oidc_provider_type, t) Selection.t =
 let tenant_id : (string, t) Selection.t =
   Field.scalar "tenantId" "String" Field.(non_null named) Jsont.string
 
-(** [external_identities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [external_identities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [members_only]: Filter to external identities with valid org membership only}

@@ -102,7 +102,7 @@ let url : (Types.uri, t) Selection.t =
 let workflow (sel : ('a, Types.workflow) Selection.t) : ('a, t) Selection.t =
   Field.obj "workflow" "Workflow" Field.(non_null named) sel
 
-(** [deployment_reviews] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [deployment_reviews] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -114,7 +114,7 @@ let deployment_reviews_paged ?after ?first
     (fun after -> deployment_reviews ?after ?first (Connection.page sel))
     after
 
-(** [pending_deployment_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [pending_deployment_requests] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

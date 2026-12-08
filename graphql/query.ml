@@ -492,7 +492,7 @@ let viewer (sel : ('a, Types.user) Selection.t) : ('a, Types.query) Selection.t
     =
   Field.obj "viewer" "User" Field.(non_null named) sel
 
-(** [marketplace_listings] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [marketplace_listings] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -518,7 +518,7 @@ let marketplace_listings_paged ?after ?first ?category_slug ?use_topic_aliases
         ?primary_category_only ?with_free_trials_only (Connection.page sel))
     after
 
-(** [search] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [search] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -532,7 +532,7 @@ let search_paged ?after ?first ~query ~type_
     (fun after -> search ?after ?first ~query ~type_ (Connection.page sel))
     after
 
-(** [security_advisories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [security_advisories] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for the returned topics.}
@@ -558,7 +558,7 @@ let security_advisories_paged ?order_by ?identifier ?published_since
         ?is_withdrawn ?after ?first (Connection.page sel))
     after
 
-(** [security_vulnerabilities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [security_vulnerabilities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [order_by]: Ordering options for the returned topics.}
@@ -578,7 +578,7 @@ let security_vulnerabilities_paged ?order_by ?ecosystem ?package ?severities
         ?classifications ?after ?first (Connection.page sel))
     after
 
-(** [sponsorables] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [sponsorables] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}

@@ -63,7 +63,7 @@ let signature_method : (Types.uri option, t) Selection.t =
 let sso_url : (Types.uri option, t) Selection.t =
   Field.scalar "ssoUrl" "URI" Field.named Uri.jsont
 
-(** [external_identities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [external_identities] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [members_only]: Filter to external identities with valid org membership only}

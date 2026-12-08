@@ -315,7 +315,7 @@ include (
  {- [order_by]: Ordering options for the project v2 fields returned from the connection.}} *)
     end)
 
-(** [fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -329,7 +329,7 @@ let fields_paged ?after ?first ?order_by
       Connection.or_empty (fields ?after ?first ?order_by (Connection.page sel)))
     after
 
-(** [group_by_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [group_by_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -344,7 +344,7 @@ let group_by_fields_paged ?after ?first ?order_by
         (group_by_fields ?after ?first ?order_by (Connection.page sel)))
     after
 
-(** [sort_by_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [sort_by_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
@@ -357,7 +357,7 @@ let sort_by_fields_paged ?after ?first
       Connection.or_empty (sort_by_fields ?after ?first (Connection.page sel)))
     after
 
-(** [vertical_group_by_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Graphql_select.Page}.
+(** [vertical_group_by_fields] page by page: the page after the cursor [after], with the query that gets the next one. See {!Page}.
 
 {ul
  {- [after]: Returns the elements in the list that come after the specified cursor.}
