@@ -161,6 +161,69 @@ Run it inside `Eio_main.run`. openapi-gen's [guide to running
 operations](https://github.com/ocaml-sdks/openapi-gen/blob/main/doc/runners.md)
 covers clients, pages, errors, retries and logs for the three runners.
 
+## GitHub Apps
+
+A GitHub App acts on the repositories where it is installed, with
+tokens of its own rather than a person's. The package `github-app` gets
+them. The app signs a **JSON Web Token** (JWT) with its private key,
+and exchanges it for an **installation access token**, which lasts an
+hour.
+`Github_app.Make` turns this into a credentials provider for a client:
+it gets a token, keeps it, and gets a new one five minutes before it
+expires or when GitHub rejects it.
+
+This function makes a client that acts as the app on a repository where
+it is installed. `app` is the app's client ID, and `pem` its private
+key:
+
+```ocaml
+module Lock = struct
+  type t = Lwt_mutex.t
+
+  let create = Lwt_mutex.create
+  let with_lock = Lwt_mutex.with_lock
+end
+
+module App = Github_app.Make (Github_lwt.Runner) (Lock)
+
+let app_client ~app ~pem ~owner ~repo =
+  let open Lwt.Syntax in
+  let key = match Github_app.key_of_pem pem with Ok k -> k | Error (`Msg m) -> failwith m in
+  let tokens = Github_lwt.Client.make (Openapi_runner.Headers []) in
+  let* r = App.run_as_app tokens ~app key (Github_api.Apps.get_repo_installation ~owner ~repo ()) in
+  match r with
+  | Error e -> Lwt.fail (Openapi_runner.Error e)
+  | Ok (i : Github_api.Installation.t) ->
+      let credentials = App.installation tokens ~app key ~installation_id:i.id in
+      Lwt.return (Github_lwt.Client.make ~credentials (Openapi_runner.Headers []))
+```
+
+`App.run_as_app` sends a request as the app itself, with a new JWT:
+here, to find the installation on the repository. `App.installation`
+is the provider, and the client that it is given gets the tokens. That
+client must not be the one that the provider serves: that one waits for
+a token before each request, and the request for the token would wait
+behind it.
+
+The lock lets one request at a time get a new token: the others wait
+for it. With Eio, the lock is a mutex:
+
+```ocaml
+module Eio_app =
+  Github_app.Make
+    (Github_eio.Runner)
+    (struct
+      type t = Eio.Mutex.t
+
+      let create = Eio.Mutex.create
+      let with_lock = Eio.Mutex.use_ro
+    end)
+```
+
+and with Async, a sequencer, `Async.Throttle.Sequencer.create
+~continue_on_error:true ()`, with `Async.Throttle.enqueue`.
+`github-app` works natively, not in JavaScript.
+
 ## Packages
 
 | Package | Contents |
@@ -170,6 +233,7 @@ covers clients, pages, errors, retries and logs for the three runners.
 | `github-api-lwt` | `Github_lwt`, which sends REST operations and GraphQL queries with Lwt. Link one of openapi-lwt's backends: `openapi-lwt-curl`, `openapi-lwt-cohttp` or, in JavaScript, `openapi-lwt-js` |
 | `github-api-eio` | `Github_eio`, the same with Eio |
 | `github-api-async` | `Github_async`, the same with Async |
+| `github-app` | `Github_app`, for GitHub Apps: JWTs, and installation tokens as credentials for the clients |
 
 `github-api-eio` and `github-api-async` need OCaml 5.1 or later. The
 other packages work with OCaml 4.14 or later.
@@ -181,7 +245,6 @@ bindings are generated from its description.
 
 - **Webhooks**: the payloads of GitHub's events, and the check of their
   signature.
-- **GitHub Apps**: signing in as an app, and its installation tokens.
 - The other media types of some operations, such as a commit as a diff.
 
 ## Repository layout

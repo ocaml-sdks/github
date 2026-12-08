@@ -1,0 +1,15 @@
+{0 github-app}
+
+Act as a GitHub App. {!Github_app.jwt} signs the JSON Web Token with
+which the app authenticates as itself, with its private key, and
+{!Github_app.Make} gives a credentials provider of installation access
+tokens for the clients of
+{{:https://ocaml-sdks.github.io/github/github-api-lwt/index.html}github-api-lwt},
+{{:https://ocaml-sdks.github.io/github/github-api-eio/index.html}github-api-eio} and
+{{:https://ocaml-sdks.github.io/github/github-api-async/index.html}github-api-async}.
+The provider keeps a token until five minutes before it expires, and
+gets a new one then, or when GitHub rejects it. The
+{{:https://github.com/ocaml-sdks/github#github-apps}README} has an
+example. Native only.
+
+{!modules: Github_app}
