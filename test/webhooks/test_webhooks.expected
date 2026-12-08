@@ -18,11 +18,11 @@ The description's examples:
   ping: ping, no action
   ping, as a form: ping, no action
   secret-scanning-alert-location-created: secret_scanning_alert_location, created
-  secret-scanning-alert-location-created, as a form (YAML, in the description): Error
+  secret-scanning-alert-location-created, as a form (YAML, in the description): Error: Expected JSON value but found a
 Others:
   an unknown event: something_new, no action (Other)
   an unknown action: check_run, teleported (Other)
-  a known action, a payload that does not decode: Error
-  not JSON: Error
-  a form without payload: Error
+  a known action, a payload that does not decode: Error: Missing members in Webhook_issues_opened object:  issue  repository  sender
+  not JSON: Error: Unclosed Webhook_ping object
+  a form without payload: Error: Github_webhooks.payload: no payload field in the form
   a form's payload: {"zen":"a b"}

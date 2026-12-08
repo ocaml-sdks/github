@@ -39,7 +39,7 @@ let show ?content_type ~event name body =
       Printf.printf "  %s: %s, %s%s\n" name (Github_webhooks.Event.event e)
         (Option.value (Github_webhooks.Event.action e) ~default:"no action")
         (match e with Other _ | Check_run (Other _) -> " (Other)" | _ -> "")
-  | Error _ -> Printf.printf "  %s: Error\n" name
+  | Error e -> Printf.printf "  %s: Error: %s\n" name e
 
 let () =
   print_endline "The description's examples:";

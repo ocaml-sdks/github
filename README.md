@@ -253,10 +253,8 @@ An event with actions, such as `issues`, has a variant of its actions:
 `Issues (Opened p)`, where `p` is a `Github_api.Webhook_issues_opened.t`.
 An event or an action that these bindings do not know is `Other`, with
 its payload as JSON. A payload that does not decode is an `Error`: the
-types follow GitHub's description, which is sometimes stricter than
-what GitHub sends. For instance, the description says that an
-installation's `created_at` is a date, and the `installation` events
-send a Unix time.
+types follow GitHub's description, which may require a member that an
+older payload lacks.
 
 ## Packages
 

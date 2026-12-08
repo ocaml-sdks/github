@@ -1091,11 +1091,11 @@ type t =
   | Other of string * Jsont.json
       (** An event that these bindings do not know: its name and its payload. *)
 
-val of_json : event:string -> Jsont.json -> (t, string) result
-(** [of_json ~event payload] is the event [event], the value of the
-    [X-GitHub-Event] header, with its payload: [Error] when the payload
-    does not decode, as when GitHub has changed it. An event or an
-    action that these bindings do not know is [Other]. *)
+val decode : event:string -> string -> (t, string) result
+(** [decode ~event payload] is the event [event], the value of the
+    [X-GitHub-Event] header, with its JSON payload: [Error] when the
+    payload does not decode, as when GitHub has changed it. An event or
+    an action that these bindings do not know is [Other]. *)
 
 val event : t -> string
 (** [event e] is the name of [e]'s event, such as ["issues"]. *)

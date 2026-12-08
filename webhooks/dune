@@ -4,4 +4,4 @@
 (library
  (name github_webhooks)
  (public_name github-webhooks)
- (libraries github_api jsont jsont.bytesrw digestif eqaf))
+ (libraries github_api openapi-runtime jsont digestif eqaf))

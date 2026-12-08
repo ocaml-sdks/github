@@ -144,11 +144,11 @@ let generate ~module_of (hooks : t list) =
     \      (** An event that these bindings do not know: its name and its payload. *)\n\n";
   Buffer.add_string ml "  | Other of string * Jsont.json\n\n";
   Buffer.add_string mli
-    "val of_json : event:string -> Jsont.json -> (t, string) result\n\
-     (** [of_json ~event payload] is the event [event], the value of the\n\
-    \    [X-GitHub-Event] header, with its payload: [Error] when the payload\n\
-    \    does not decode, as when GitHub has changed it. An event or an\n\
-    \    action that these bindings do not know is [Other]. *)\n\n\
+    "val decode : event:string -> string -> (t, string) result\n\
+     (** [decode ~event payload] is the event [event], the value of the\n\
+    \    [X-GitHub-Event] header, with its JSON payload: [Error] when the\n\
+    \    payload does not decode, as when GitHub has changed it. An event or\n\
+    \    an action that these bindings do not know is [Other]. *)\n\n\
      val event : t -> string\n\
      (** [event e] is the name of [e]'s event, such as [\"issues\"]. *)\n\n\
      val action : t -> string option\n\
@@ -161,24 +161,30 @@ let generate ~module_of (hooks : t list) =
     \  | Jsont.Object (mems, _) -> (\n\
     \      match Jsont.Json.find_mem \"action\" mems with Some (_, Jsont.String (a, _)) -> Some a | _ -> None)\n\
     \  | _ -> None\n\n\
-     let decode codec json f = Result.map f (Jsont.Json.decode codec json)\n\n\
-     let of_json ~event json =\n\
-    \  match (event, action_of json) with\n";
+     (* The payload's action, without decoding the rest. *)\n\
+     let action_jsont =\n\
+    \  Jsont.Object.(map (fun a -> a) |> opt_mem \"action\" Jsont.json ~enc:Fun.id |> skip_unknown |> finish)\n\n\
+     let action_of_text body =\n\
+    \  match Openapi_runtime.decode_json action_jsont body with Ok (Some (Jsont.String (a, _))) -> Some a | _ -> None\n\n\
+     let payload codec body f = Result.map f (Openapi_runtime.decode_json codec body)\n\
+     let other body f = payload Jsont.json body f\n\n\
+     let decode ~event body =\n\
+    \  match (event, action_of_text body) with\n";
   List.iter
     (fun e ->
       match hooks_of e with
       | [ ({ action = None; _ } as w) ] ->
-          Printf.bprintf ml "  | %S, _ -> decode %s.jsont json (fun p -> %s p)\n" e (payload w) (capitalize e)
+          Printf.bprintf ml "  | %S, _ -> payload %s.jsont body (fun p -> %s p)\n" e (payload w) (capitalize e)
       | ws ->
           List.iter
             (fun w ->
               let a = Option.get w.action in
-              Printf.bprintf ml "  | %S, Some %S -> decode %s.jsont json (fun p -> %s (%s.%s p))\n" e a (payload w)
+              Printf.bprintf ml "  | %S, Some %S -> payload %s.jsont body (fun p -> %s (%s.%s p))\n" e a (payload w)
                 (capitalize e) (capitalize e) (capitalize a))
             ws;
-          Printf.bprintf ml "  | %S, _ -> Ok (%s (%s.Other json))\n" e (capitalize e) (capitalize e))
+          Printf.bprintf ml "  | %S, _ -> other body (fun j -> %s (%s.Other j))\n" e (capitalize e) (capitalize e))
     events;
-  Buffer.add_string ml "  | _ -> Ok (Other (event, json))\n\nlet event = function\n";
+  Buffer.add_string ml "  | _ -> other body (fun j -> Other (event, j))\n\nlet event = function\n";
   List.iter (fun e -> Printf.bprintf ml "  | %s _ -> %S\n" (capitalize e) e) events;
   Buffer.add_string ml "  | Other (e, _) -> e\n\nlet action = function\n";
   List.iter

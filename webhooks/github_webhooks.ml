@@ -41,7 +41,4 @@ let payload ?content_type body =
 let decode ~event ?content_type body =
   match payload ?content_type body with
   | Error e -> Error e
-  | Ok json -> (
-      match Jsont_bytesrw.decode_string Jsont.json json with
-      | Error e -> Error e
-      | Ok json -> Event.of_json ~event json)
+  | Ok json -> Event.decode ~event json

@@ -5,8 +5,8 @@ First release.
 - `github-api`: GitHub's whole REST API, version 2026-03-10: 1,288
   operations in 46 modules, generated from GitHub's OpenAPI description
   with openapi-gen, with their documentation. Integers are `int`s,
-  except ids, Unix times, sizes in bytes and durations in milliseconds,
-  which are `int64`s.
+  except ids, Unix times, sizes in bytes or KB, durations in
+  milliseconds and amounts in cents, which are `int64`s.
   Paginated lists follow the `Link` header. Checks such as "is this
   repository starred?" give a `bool`. Release assets are uploaded to
   `uploads.github.com`, with their own media type. The payloads of
