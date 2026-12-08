@@ -130,7 +130,7 @@ let print_issues () =
   let client = Github_lwt.Client.from_env () in
   Lwt_main.run
     (let open Lwt.Syntax in
-     let+ r = Github_lwt.Graphql.run client (Graphql_select_openapi.Query.op query) in
+     let+ r = Github_lwt.Graphql.query client query in
      match r with
      | Ok (Some issues) ->
          List.iter

@@ -54,6 +54,6 @@ let mutation client name m show =
       | Error e ->
           fail name Graphql_select_openapi.pp_failure e;
           None)
-    (Gh.Graphql.run client (Graphql_select_openapi.Mutation.op m))
+    (Gh.Graphql.mutation client m)
 
 let summary () = Printf.printf "%d failure(s)\n" !failures

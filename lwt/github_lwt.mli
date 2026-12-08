@@ -18,6 +18,5 @@ include Openapi_lwt.S
 
 (** GraphQL queries, sent by the same clients as REST operations. Build
     a query with graphql-select and the modules of [github-graphql], and
-    send it with [Graphql.run client (Graphql_select_openapi.Query.op
-    query)]. *)
+    send it with [Graphql.query client query]. *)
 module Graphql : module type of Graphql_select_openapi.Make (Runner)

@@ -33,7 +33,7 @@ let rest : type a. string -> a Openapi_runtime.op -> (a -> string) -> unit Lwt.t
   match r with Ok v -> Printf.printf "ok    %s: %s\n%!" name (show v) | Error e -> fail name Openapi_runner.pp_error e
 
 let graphql name q show =
-  let+ r = Gh.Graphql.run client (G.Query.op q) in
+  let+ r = Gh.Graphql.query client q in
   match r with Ok v -> Printf.printf "ok    %s: %s\n%!" name (show v) | Error e -> fail name G.pp_failure e
 
 let main () =
@@ -89,14 +89,13 @@ let main () =
      of its own, through node(id:): they must be those that a page of 100
      gives, in the same order. *)
   let* r =
-    Gh.Graphql.run client
-      (G.Query.op
-         (Query.repository ~owner:"ocaml" ~name:"dune"
-            (Repository.issues_paged ~first:5 ~states:[ `OPEN ]
-               (let+ number = Issue.number
-                and+ all = Issue.labels ~first:100 (Connection.nodes Label.name)
-                and+ labels = Issue.labels_paged ~first:1 Label.name in
-                (number, Option.value all ~default:[], labels)))))
+    Gh.Graphql.query client
+      (Query.repository ~owner:"ocaml" ~name:"dune"
+         (Repository.issues_paged ~first:5 ~states:[ `OPEN ]
+            (let+ number = Issue.number
+             and+ all = Issue.labels ~first:100 (Connection.nodes Label.name)
+             and+ labels = Issue.labels_paged ~first:1 Label.name in
+             (number, Option.value all ~default:[], labels))))
   in
   let numbers (l : (int * _ * _) list) = List.map (fun (n, _, _) -> n) l in
   let* () =
@@ -134,7 +133,7 @@ let main () =
         match issues.next with
         | None -> Lwt.return (fail "issues_paged" Format.pp_print_string "no next page")
         | Some q -> (
-            let* r = Gh.Graphql.run client (G.Query.op q) in
+            let* r = Gh.Graphql.query client q in
             Lwt.return
             @@
             match r with
@@ -152,7 +151,7 @@ let main () =
   in
   (* Under Query: the next page repeats the field with the next cursor. *)
   let search = Query.search_paged ~first:3 ~query:"repo:ocaml/dune is:issue" ~type_:`ISSUE (Search_result_item.on_issue Issue.number) in
-  let* r = Gh.Graphql.run client (G.Query.op search) in
+  let* r = Gh.Graphql.query client search in
   let* () =
     match r with
     | Error e -> Lwt.return (fail "search_paged" G.pp_failure e)
@@ -160,7 +159,7 @@ let main () =
         match first.next with
         | None -> Lwt.return (fail "search_paged" Format.pp_print_string "no next page")
         | Some q -> (
-            let* r = Gh.Graphql.run client (G.Query.op q) in
+            let* r = Gh.Graphql.query client q in
             Lwt.return
             @@
             match r with

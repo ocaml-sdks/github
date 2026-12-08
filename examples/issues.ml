@@ -22,7 +22,7 @@ let query ~owner ~name =
    issue's labels, for an issue that has more than 10, come from a query of
    their own, which asks for that issue's labels alone. *)
 let all client ~owner ~name =
-  let* r = Gh.Graphql.run client (Graphql_select_openapi.Query.op (query ~owner ~name)) in
+  let* r = Gh.Graphql.query client (query ~owner ~name) in
   match r with
   | Error f -> Lwt.return (Error f)
   | Ok None -> Lwt.return (Ok [])
