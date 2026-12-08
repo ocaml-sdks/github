@@ -29,6 +29,11 @@ First release.
   installation tokens: it keeps a token until five minutes before it
   expires, gets a new one when GitHub rejects it, and one at a time.
   Native only.
+- `github-app.oauth`: user access tokens, which act for a person.
+  `Github_oauth.client` gives GitHub's endpoints, on github.com or a
+  GitHub Enterprise Server, to openapi-gen's `openapi-oauth2`, which
+  does the device flow, the web flow with a listener on `127.0.0.1`,
+  and the refresh of tokens that expire.
 - `github-webhooks`: GitHub's webhooks. `Github_webhooks.verify` checks
   a delivery's signature (`X-Hub-Signature-256`) in constant time, and
   `Github_webhooks.decode` reads its event (`X-GitHub-Event`) into a

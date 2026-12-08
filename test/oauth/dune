@@ -1,0 +1,5 @@
+; GitHub's OAuth endpoints (Github_oauth) against a scripted runner.
+(test
+ (name test_oauth)
+ (package github-app)
+ (libraries github_oauth openapi-oauth2 openapi-runtime openapi-runtime.runner))

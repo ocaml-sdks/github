@@ -1,0 +1,6 @@
+; GitHub's OAuth endpoints, for openapi-oauth2's flows: user access
+; tokens of GitHub Apps and OAuth apps. Works in JavaScript too.
+(library
+ (name github_oauth)
+ (public_name github-app.oauth)
+ (libraries openapi-oauth2))

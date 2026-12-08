@@ -8,11 +8,15 @@
 ;   (cloudflared tunnel --url http://localhost:8080), signatures and
 ;   payloads, JSON and form.
 ; - app_check: a GitHub App's JWT and installation token (APP_ID, APP_KEY).
+; - oauth_check: a GitHub App's user tokens (APP_CLIENT_ID): the device
+;   flow, refreshes, the credentials provider, and with
+;   APP_CLIENT_SECRET, the web flow. Interactive.
 ; Each file says how to run it. Dev profile only, and only when
 ; cohttp-lwt-unix is installed: no package depends on it.
 (executables
- (names token_check write_check webhook_check app_check)
+ (names token_check write_check webhook_check app_check oauth_check)
  (enabled_if (= %{profile} dev))
  (optional)
- (libraries github_api github_graphql github_lwt github_app github_webhooks graphql-select graphql-select-openapi
-  openapi-runtime openapi-runtime.runner openapi-lwt-curl lwt lwt.unix cohttp cohttp-lwt cohttp-lwt-unix))
+ (libraries github_api github_graphql github_lwt github_app github_webhooks github_oauth openapi-oauth2
+  openapi-oauth2.loopback graphql-select graphql-select-openapi
+  openapi-runtime openapi-runtime.runner openapi-lwt-curl lwt lwt.unix threads.posix ptime cohttp cohttp-lwt cohttp-lwt-unix))

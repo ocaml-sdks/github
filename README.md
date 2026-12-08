@@ -227,6 +227,58 @@ and with Async, a sequencer, `Async.Throttle.Sequencer.create
 ~continue_on_error:true ()`, with `Async.Throttle.enqueue`.
 `github-app` works natively, not in JavaScript.
 
+## Acting for a user
+
+A token can also act for a person: the user signs in on GitHub and
+allows the app, which then gets a **user access token**. It can do what
+both the app and the user may do. `Github_oauth.client`, in
+`github-app.oauth`, gives GitHub's endpoints to `openapi-oauth2`, which
+does the sign-in with any runner.
+
+The **device flow** suits command line tools. The program shows a code,
+which the user enters at `https://github.com/login/device`, and waits
+for the token. The app's settings must enable the device flow:
+
+```ocaml
+module Oauth = Openapi_oauth2.Make (Github_lwt.Runner) (Lock)
+
+let sign_in ~client_id =
+  let open Lwt.Syntax in
+  let app = Github_oauth.client client_id in
+  let http = Github_lwt.Client.make (Openapi_runner.Headers []) in
+  let* d = Oauth.device http app in
+  match d with
+  | Error e -> Lwt.return (Error e)
+  | Ok d ->
+      Printf.printf "Enter %s at %s\n%!" (Openapi_oauth2.user_code d) (Openapi_oauth2.verification_uri d);
+      Oauth.poll ~sleep:Lwt_unix.sleep http app d
+```
+
+A GitHub App's user tokens last 8 hours, and come with a refresh token
+that lasts 6 months. `Oauth.credentials` is a credentials provider that
+refreshes the token when it is due. Each refresh replaces the refresh
+token too, and the old one stops working, so the program saves each new
+token as it comes:
+
+```ocaml
+let user_client ~client_id token =
+  let save t =
+    (match Openapi_oauth2_loopback.save "github-token.json" t with Ok () -> () | Error m -> prerr_endline m);
+    Lwt.return_unit
+  in
+  let http = Github_lwt.Client.make (Openapi_runner.Headers []) in
+  let credentials = Oauth.credentials ~on_refresh:save http (Github_oauth.client client_id) token in
+  Github_lwt.Client.make ~credentials (Openapi_runner.Headers [])
+```
+
+The **web flow** opens GitHub's authorization page in the user's
+browser, which comes back to the program on `127.0.0.1`. It needs the
+app's client secret, and the "Redirect URI" `http://127.0.0.1/callback`
+in the app's settings, which matches whatever port the program listens
+on. openapi-gen's guide,
+[User tokens with OAuth](https://github.com/ocaml-sdks/openapi-gen/blob/0.1.0/doc/oauth2.md),
+shows it, with the other runners.
+
 ## Webhooks
 
 GitHub sends each event to a webhook as a `POST` request, whose body
@@ -267,7 +319,7 @@ read it, or store it to look at later.
 | `github-api-lwt` | `Github_lwt`, which sends REST operations and GraphQL queries with Lwt. Link one of openapi-lwt's backends: `openapi-lwt-curl`, `openapi-lwt-cohttp` or, in JavaScript, `openapi-lwt-js` |
 | `github-api-eio` | `Github_eio`, the same with Eio |
 | `github-api-async` | `Github_async`, the same with Async |
-| `github-app` | `Github_app`, for GitHub Apps: JWTs, and installation tokens as credentials for the clients |
+| `github-app` | `Github_app`, for GitHub Apps: JWTs, and installation tokens as credentials for the clients; `Github_oauth` (`github-app.oauth`), GitHub's endpoints for user tokens |
 | `github-webhooks` | `Github_webhooks`, for webhooks: the signature check, and the events with their payloads |
 
 `github-api-eio` and `github-api-async` need OCaml 5.1 or later. The

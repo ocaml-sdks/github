@@ -1,0 +1,10 @@
+github.com:
+  > POST https://github.com/login/device/code (Accept: application/json)
+  > POST https://github.com/login/oauth/access_token (Accept: application/json)
+  token ghu_ACCESS
+  authorization page: https://github.com/login/oauth/authorize
+GitHub Enterprise Server:
+  > POST https://github.example.com/login/device/code (Accept: application/json)
+  > POST https://github.example.com/login/oauth/access_token (Accept: application/json)
+  token ghu_ACCESS
+  authorization page: https://github.example.com/login/oauth/authorize
