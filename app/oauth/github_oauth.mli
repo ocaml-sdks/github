@@ -9,6 +9,7 @@
         type t = Lwt_mutex.t
         let create = Lwt_mutex.create
         let with_lock = Lwt_mutex.with_lock
+        let protect f = Lwt.no_cancel (f ())
       end
 
       module Oauth = Openapi_oauth2.Make (Github_lwt.Runner) (Lock)

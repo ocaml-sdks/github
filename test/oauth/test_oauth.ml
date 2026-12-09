@@ -38,6 +38,7 @@ module Oauth =
 
       let create () = ()
       let with_lock () f = f ()
+      let protect f = f ()
     end)
 
 let flows name app =

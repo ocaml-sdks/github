@@ -41,7 +41,10 @@ First release.
   `Github_oauth.client` gives GitHub's endpoints, on github.com or a
   GitHub Enterprise Server, to openapi-gen's `openapi-oauth2`, which
   does the device flow, the web flow with a listener on `127.0.0.1`,
-  and the refresh of tokens that expire.
+  and the refresh of tokens that expire. GitHub replaces a refresh
+  token each time it is used, so the lock that `openapi-oauth2` takes
+  has `protect`, under which a refresh goes on when the request that
+  started it is cancelled.
 - `github-webhooks`: GitHub's webhooks. `Github_webhooks.verify` checks
   a delivery's signature (`X-Hub-Signature-256`) in constant time, and
   `Github_webhooks.decode` reads its event (`X-GitHub-Event`) into a

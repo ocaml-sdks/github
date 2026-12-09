@@ -212,6 +212,7 @@ module Lock = struct
 
   let create = Lwt_mutex.create
   let with_lock = Lwt_mutex.with_lock
+  let protect f = Lwt.no_cancel (f ())
 end
 
 module App = Github_app.Make (Github_lwt.Runner) (Lock)
