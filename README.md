@@ -285,7 +285,8 @@ A GitHub App's user tokens last 8 hours, and come with a refresh token
 that lasts 6 months. `Oauth.credentials` is a credentials provider that
 refreshes the token when it is due. Each refresh replaces the refresh
 token too, and the old one stops working, so the program saves each new
-token as it comes:
+token as it comes, here with the package `openapi-oauth2-loopback`,
+which writes files that only their owner can read:
 
 ```ocaml
 let user_client ~client_id token =

@@ -11,7 +11,7 @@ on:
 # bumped with the code that needs it, so that their pushes do not break
 # this build.
 env:
-  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#471937011b88d9624ec56640a99c57ade01e38b2
+  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#f5b5a37c48a6e48847a47d529e868421cdf321b2
   GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#b82d0a2211a499a41d4bd58a879f490b30349124
   PACKAGES: ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam ./github-api-eio.opam ./github-api-async.opam ./github-app.opam ./github-webhooks.opam
 
@@ -28,8 +28,9 @@ jobs:
       - run: opam pin add -n "$GRAPHQL_GEN"
       - run: opam install --deps-only --with-test $PACKAGES
       # Not dependencies of a package: gen/gen-api.sh needs the generators and
-      # ocamlformat; the examples link the curl backend and need mdx.
-      - run: opam install openapi-gen graphql-gen ocamlformat.0.30.0 openapi-lwt-curl mdx
+      # ocamlformat; the examples link the curl backend and the OAuth
+      # listener, and need mdx.
+      - run: opam install openapi-gen graphql-gen ocamlformat.0.30.0 openapi-lwt-curl openapi-oauth2-loopback mdx
       # The opam files (generated from dune-project) as opam-repository
       # checks them.
       - run: opam lint *.opam

@@ -18,5 +18,5 @@
  (enabled_if (= %{profile} dev))
  (optional)
  (libraries github_api github_graphql github_lwt github_app github_webhooks github_oauth openapi-oauth2
-  openapi-oauth2.loopback graphql-select graphql-select-openapi
+  openapi-oauth2-loopback graphql-select graphql-select-openapi
   openapi-runtime openapi-runtime.runner openapi-lwt-curl lwt lwt.unix threads.posix ptime cohttp cohttp-lwt cohttp-lwt-unix))
