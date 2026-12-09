@@ -6,8 +6,9 @@
      refresh token no longer do;
    - the credentials provider, with a token that it takes for expired: it
      refreshes it once, and hands the new one to on_refresh;
-   - with APP_CLIENT_SECRET, the web flow too: the browser opens the
-     authorization page and comes back to 127.0.0.1.
+   - with APP_CLIENT_SECRET, a device code asked for with the client
+     secret, which GitHub must accept, and the web flow: the browser opens
+     the authorization page and comes back to 127.0.0.1.
 
    The app's settings must enable the device flow, and for the web flow,
    have the Redirect URI http://127.0.0.1/callback, which GitHub matches
@@ -142,6 +143,16 @@ let web secret =
           let* () = expect_refused "the code a second time" (fun () -> Oauth.exchange http session code) in
           Lwt.return_unit)
 
+(* openapi-oauth2 sends the client secret with the device code request
+   when the client has one (RFC 8628, 3.1), which GitHub does not
+   document: a code, not used, shows that GitHub accepts it. *)
+let device_with_secret secret =
+  let app = Github_oauth.client ~client_secret:secret client_id in
+  let* d = Oauth.device http app in
+  match d with
+  | Ok d -> Lwt.return (ok "device flow with the client secret" ("a code, " ^ O.user_code d ^ ", not to be entered"))
+  | Error e -> Lwt.return (fail "device flow with the client secret" pp_oauth e)
+
 let only_web = Sys.getenv_opt "ONLY" = Some "web"
 
 let main () =
@@ -157,7 +168,9 @@ let main () =
       | None -> Lwt.return_unit
   in
   match client_secret with
-  | Some s -> web s
+  | Some s ->
+      let* () = if only_web then Lwt.return_unit else device_with_secret s in
+      web s
   | None ->
       print_endline "(no APP_CLIENT_SECRET: no web flow)";
       Lwt.return_unit
