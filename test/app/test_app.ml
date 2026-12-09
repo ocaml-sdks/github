@@ -20,22 +20,31 @@ let b64url_decode s =
   | Ok s -> s
   | Error (`Msg m) -> failwith m
 
-let verify key token =
+(* The key as mirage-crypto's, for its public key and for PKCS#8:
+   Github_app.key is abstract. *)
+let rsa =
+  match X509.Private_key.decode_pem (read "app-key.pem") with
+  | Ok (`RSA k) -> k
+  | _ -> failwith "app-key.pem: not an RSA key"
+
+let verify token =
   match String.split_on_char '.' token with
   | [ header; payload; signature ] ->
       Mirage_crypto_pk.Rsa.PKCS1.verify
         ~hashp:(function `SHA256 -> true | _ -> false)
-        ~key:(Mirage_crypto_pk.Rsa.pub_of_priv key) ~signature:(b64url_decode signature)
+        ~key:(Mirage_crypto_pk.Rsa.pub_of_priv rsa) ~signature:(b64url_decode signature)
         (`Message (header ^ "." ^ payload))
   | _ -> false
 
 let keys () =
   print_endline "== Keys";
   (* The same key in PKCS#8. *)
-  let pkcs8 = X509.Private_key.encode_pem (`RSA key) in
+  let pkcs8 = X509.Private_key.encode_pem (`RSA rsa) in
   Printf.printf "PKCS#8 header: %s\n" (List.hd (String.split_on_char '\n' pkcs8));
+  (* RS256 signatures are deterministic: the same key signs the same JWT. *)
+  let jwt k = Github_app.jwt ~now:(time t0) ~app:"app" k in
   (match Github_app.key_of_pem pkcs8 with
-  | Ok k -> Printf.printf "PKCS#8: same key: %b\n" (X509.Private_key.encode_pem (`RSA k) = pkcs8)
+  | Ok k -> Printf.printf "PKCS#8: same key: %b\n" (jwt k = jwt key)
   | Error (`Msg m) -> Printf.printf "PKCS#8: %s\n" m);
   let ed25519 = X509.Private_key.encode_pem (X509.Private_key.generate ~seed:"test" `ED25519) in
   (match Github_app.key_of_pem ed25519 with
@@ -53,14 +62,14 @@ let jwt () =
       Printf.printf "header: %s\npayload: %s\nsignature: %d bytes\nverifies: %b\n" (b64url_decode header)
         (b64url_decode payload)
         (String.length (b64url_decode signature))
-        (verify key token);
+        (verify token);
       Printf.printf "no padding or URL-unsafe characters: %b\n"
         (String.for_all (fun c -> c <> '=' && c <> '+' && c <> '/') token);
       (* The payload of another app, with the same signature. *)
       let forged =
         String.concat "." [ header; Base64.encode_string ~pad:false ~alphabet:Base64.uri_safe_alphabet {|{"iss":"other"}|}; signature ]
       in
-      Printf.printf "forged payload verifies: %b\n" (verify key forged);
+      Printf.printf "forged payload verifies: %b\n" (verify forged);
       Printf.printf "same JWT for the same time: %b\n" (token = Github_app.jwt ~now:(time t0) ~app:"Iv23li\"x" key)
   | _ -> print_endline "not three parts"
 
@@ -117,7 +126,7 @@ let respond (r : Openapi_runner.http_request) =
   let auth = List.assoc_opt "Authorization" r.headers in
   let jwt_ok =
     match auth with
-    | Some a when String.starts_with ~prefix:"Bearer " a -> verify key (String.sub a 7 (String.length a - 7))
+    | Some a when String.starts_with ~prefix:"Bearer " a -> verify (String.sub a 7 (String.length a - 7))
     | _ -> false
   in
   Printf.printf "  -> %s %s, signed JWT: %b, body: %s\n" r.meth r.url jwt_ok (Option.value r.body ~default:"");

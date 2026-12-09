@@ -1,49 +1,21 @@
-type key = Mirage_crypto_pk.Rsa.priv
+type key = Openapi_jwt.key
 
 let key_of_pem pem =
-  match X509.Private_key.decode_pem pem with
-  | Ok (`RSA k) -> Ok k
-  | Ok _ -> Error (`Msg "Github_app.key_of_pem: not an RSA key")
-  | Error (`Msg m) -> Error (`Msg ("Github_app.key_of_pem: " ^ m))
-
-let base64url s = Base64.encode_string ~pad:false ~alphabet:Base64.uri_safe_alphabet s
-
-(* A JSON string. *)
-let json_string s =
-  let b = Buffer.create (String.length s + 2) in
-  Buffer.add_char b '"';
-  String.iter
-    (function
-      | '"' -> Buffer.add_string b "\\\""
-      | '\\' -> Buffer.add_string b "\\\\"
-      | c when Char.code c < 0x20 -> Buffer.add_string b (Printf.sprintf "\\u%04x" (Char.code c))
-      | c -> Buffer.add_char b c)
-    s;
-  Buffer.add_char b '"';
-  Buffer.contents b
-
-(* RSA signing masks its computation with random numbers, against timing
-   attacks. They come from a generator of our own that reads the system's
-   entropy (getrandom, getentropy, BCryptGenRandom) each time, rather than
-   from mirage-crypto's default generator: that one must be set up by the
-   program, and setting it here could clash with the program's own choice
-   (Eio's, for one). It holds no state, so domains can share it. *)
-let generator = Mirage_crypto_rng.create (module Mirage_crypto_rng_unix.Getentropy)
+  match Openapi_jwt.key_of_pem pem with Ok k -> Ok k | Error m -> Error (`Msg ("Github_app.key_of_pem: " ^ m))
 
 let jwt ?now ~app key =
   let now = match now with Some t -> t | None -> Ptime_clock.now () in
-  let t = Int64.of_float (Ptime.to_float_s now) in
+  let t = Float.trunc (Ptime.to_float_s now) in
+  let n name v = Jsont.Json.mem (Jsont.Json.name name) (Jsont.Json.number v) in
   (* Issued a minute ago, against clock drift; GitHub refuses an expiry
      more than ten minutes ahead. *)
-  let header = base64url {|{"alg":"RS256","typ":"JWT"}|} in
-  let payload =
-    base64url (Printf.sprintf {|{"iat":%Ld,"exp":%Ld,"iss":%s}|} (Int64.sub t 60L) (Int64.add t 540L) (json_string app))
-  in
-  let input = header ^ "." ^ payload in
-  let signature =
-    Mirage_crypto_pk.Rsa.PKCS1.sign ~mask:(`Yes_with generator) ~hash:`SHA256 ~key (`Message input)
-  in
-  input ^ "." ^ base64url signature
+  match
+    Openapi_oauth2.Jwt.encode (Openapi_jwt.signer key)
+      (Jsont.Json.object'
+         [ n "iat" (t -. 60.); n "exp" (t +. 540.); Jsont.Json.mem (Jsont.Json.name "iss") (Jsont.Json.string app) ])
+  with
+  | Ok jwt -> jwt
+  | Error m -> invalid_arg ("Github_app.jwt: " ^ m)
 
 module type LOCK = sig
   type 'a io

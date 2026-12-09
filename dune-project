@@ -46,10 +46,11 @@
 (package
  (name github-app)
  (synopsis "Act as a GitHub App, or for a user: JWTs, installation tokens, and OAuth user tokens for the GitHub runners")
- (description "Signs the JSON Web Tokens with which a GitHub App authenticates as itself, with the app's RSA private key, and gets installation access tokens, which it keeps and renews, as a credentials provider for the clients of github-api-lwt, github-api-eio and github-api-async. Native only. github-app.oauth gives GitHub's OAuth endpoints for openapi-oauth2, for user access tokens.")
+ (description "Signs the JSON Web Tokens with which a GitHub App authenticates as itself, with the app's RSA private key and openapi-jwt, and gets installation access tokens, which it keeps and renews, as a credentials provider for the clients of github-api-lwt, github-api-eio and github-api-async. Native only. github-app.oauth gives GitHub's OAuth endpoints for openapi-oauth2, for user access tokens.")
  (tags (github jwt))
- (depends (ocaml (>= 4.14)) dune (github-api (= :version)) (openapi-runtime (>= 0.1.0)) (x509 (>= 1.0.0)) (mirage-crypto-pk (>= 1.0.0)) (mirage-crypto-rng (>= 1.2.0)) (base64 (>= 3.0.0)) (ptime (>= 1.2.0))
-  (openapi-oauth2 (>= 0.1.0)) (lwt (and (>= 5.7.0) :with-test))))
+ (depends (ocaml (>= 4.14)) dune (github-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-jwt (>= 0.1.0)) (jsont (>= 0.4.0)) (ptime (>= 1.2.0))
+  (openapi-oauth2 (>= 0.1.0)) (lwt (and (>= 5.7.0) :with-test)) (x509 (and (>= 1.0.0) :with-test))
+  (mirage-crypto-pk (and (>= 1.0.0) :with-test)) (base64 (and (>= 3.0.0) :with-test))))
 
 (package
  (name github-webhooks)

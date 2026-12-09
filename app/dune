@@ -1,8 +1,8 @@
 ; GitHub Apps: JWTs signed with the app's private key, and installation
-; tokens as a credentials provider for any runner. Native only (x509,
-; mirage-crypto).
+; tokens as a credentials provider for any runner. Native only, as
+; openapi-jwt, which signs the JWTs.
 (library
  (name github_app)
  (public_name github-app)
- (libraries github_api openapi-runtime openapi-runtime.runner x509 mirage-crypto-pk mirage-crypto-rng
-  mirage-crypto-rng.unix base64 ptime ptime.clock.os))
+ (libraries github_api openapi-runtime openapi-runtime.runner openapi-oauth2 openapi-jwt jsont ptime
+  ptime.clock.os))

@@ -31,7 +31,8 @@ First release.
   (four requests at once, one mutation a second). A client without a
   token reads public data.
 - `github-app`: GitHub Apps. `Github_app.jwt` signs the app's JSON Web
-  Token with its private key (PKCS#1 or PKCS#8). `Github_app.Make`
+  Token with its private key (PKCS#1 or PKCS#8), with openapi-gen's
+  `openapi-jwt`, whose key type `Github_app.key` is. `Github_app.Make`
   gives, for any of the three runners, a credentials provider of
   installation tokens: it keeps a token until five minutes before it
   expires, gets a new one when GitHub rejects it, and one at a time.

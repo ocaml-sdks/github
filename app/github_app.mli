@@ -10,7 +10,7 @@
 
 (** {1 Keys and JWTs} *)
 
-type key = Mirage_crypto_pk.Rsa.priv
+type key = Openapi_jwt.key
 (** An app's RSA private key. *)
 
 val key_of_pem : string -> (key, [ `Msg of string ]) result
@@ -23,7 +23,10 @@ val jwt : ?now:Ptime.t -> app:string -> key -> string
     decimal number, app ID) is [app], signed with RS256. It was issued a
     minute before [now], against clock drift, and expires nine minutes
     after: GitHub refuses one that lasts more than ten minutes. [now] is
-    the system's time by default. *)
+    the system's time by default. openapi-jwt signs it, and
+    [Openapi_oauth2.Jwt] writes it.
+
+    Raises [Invalid_argument] if the key is too small for RS256. *)
 
 (** {1 Installation tokens} *)
 
