@@ -14,7 +14,7 @@ module Copilot_code_review_request = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~node_id ~state () = { node_id; state }
+  let make ~node_id () = { node_id; state = "PENDING" }
 end
 
 module Pull_request_merge_result = struct
@@ -315,7 +315,7 @@ module Pull_request_review = struct
     copilot_code_review_effort : string option;
     html_url : string;
     pull_request_url : string;
-    links : Schemas_8f1a7ffd.Pull_request_review_event_review_links.t;
+    links : Schemas_8f1a7ffd.Pull_request_review_links.t;
     submitted_at : Ptime.t option;
     commit_id : string option;
     body_html : string option;
@@ -381,8 +381,8 @@ module Pull_request_review = struct
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.pull_request_url)
     |> Jsont.Object.mem "_links"
-         Schemas_8f1a7ffd.Pull_request_review_event_review_links.jsont
-         ~enc:(fun (r : t) -> r.links)
+         Schemas_8f1a7ffd.Pull_request_review_links.jsont ~enc:(fun (r : t) ->
+           r.links)
     |> Jsont.Object.mem "submitted_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -458,14 +458,9 @@ module Review_comment = struct
   type t = {
     is_copilot_code_review : bool option;
     copilot_code_review_severity :
-      Schemas_3a918658.Pull_request_review_comment_copilot_code_review_severity
-      .t
-      option;
+      Schemas_3a918658.Review_comment_copilot_code_review_severity.t option;
     copilot_code_review_sources :
-      Schemas_3a918658
-      .Pull_request_review_comment_copilot_code_review_sources_item
-      .t
-      list
+      Schemas_3a918658.Review_comment_copilot_code_review_sources_item.t list
       option;
     url : string;
     pull_request_review_id : int64 option;
@@ -490,14 +485,12 @@ module Review_comment = struct
     body_html : string option;
     reactions : Schemas_ed0096a0.Reaction_rollup.t option;
     side : Review_comment_side.t option;
-    start_side :
-      Schemas_6b33a3dd.Pull_request_review_comment_start_side.t option;
+    start_side : Schemas_6b33a3dd.Review_comment_start_side.t option;
     line : int option;
     original_line : int option;
     start_line : int option;
     original_start_line : int option;
-    subject_type :
-      Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t option;
+    subject_type : Schemas_6b33a3dd.Review_comment_subject_type.t option;
   }
 
   let jsont =
@@ -575,16 +568,13 @@ module Review_comment = struct
          ~enc:(fun (r : t) -> r.is_copilot_code_review)
     |> Jsont.Object.mem "copilot_code_review_severity"
          (Jsont.option
-            Schemas_3a918658
-            .Pull_request_review_comment_copilot_code_review_severity
-            .jsont)
+            Schemas_3a918658.Review_comment_copilot_code_review_severity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.copilot_code_review_severity)
     |> Jsont.Object.mem "copilot_code_review_sources"
          (Jsont.option
             (Jsont.list
-               Schemas_3a918658
-               .Pull_request_review_comment_copilot_code_review_sources_item
+               Schemas_3a918658.Review_comment_copilot_code_review_sources_item
                .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.copilot_code_review_sources)
@@ -650,8 +640,7 @@ module Review_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.side)
     |> Jsont.Object.mem "start_side"
-         (Jsont.option
-            Schemas_6b33a3dd.Pull_request_review_comment_start_side.jsont)
+         (Jsont.option Schemas_6b33a3dd.Review_comment_start_side.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_side)
     |> Jsont.Object.mem "line" (Jsont.option Jsont.int)
@@ -667,8 +656,7 @@ module Review_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.original_start_line)
     |> Jsont.Object.mem "subject_type"
-         (Jsont.option
-            Schemas_6b33a3dd.Pull_request_review_comment_subject_type.jsont)
+         (Jsont.option Schemas_6b33a3dd.Review_comment_subject_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subject_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -747,8 +735,7 @@ end
 module Pull_request_stack_minimal_pull_requests_item = struct
   type t = {
     number : int;
-    state :
-      Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t;
+    state : Schemas_d8b0f170.Pull_request_stack_pull_request_state.t;
     draft : bool;
     merged_at : Ptime.t option;
     head : Pull_request_stack_minimal_pull_requests_item_head.t;
@@ -761,8 +748,8 @@ module Pull_request_stack_minimal_pull_requests_item = struct
     |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
     |> Jsont.Object.mem "state"
-         Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state
-         .jsont ~enc:(fun (r : t) -> r.state)
+         Schemas_d8b0f170.Pull_request_stack_pull_request_state.jsont
+         ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "draft" (Openapi_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.draft)
     |> Jsont.Object.mem "merged_at"
@@ -827,12 +814,11 @@ module Pull_request_stack_pull_request = struct
     id : int64;
     number : int;
     url : string;
-    head : Schemas_2fbbbe91.Pull_request_minimal_head.t;
-    base : Schemas_2fbbbe91.Pull_request_minimal_head.t;
+    head : Schemas_2fbbbe91.Pull_request_minimal_base.t;
+    base : Schemas_2fbbbe91.Pull_request_minimal_base.t;
     node_id : string;
     title : string;
-    state :
-      Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t;
+    state : Schemas_d8b0f170.Pull_request_stack_pull_request_state.t;
     merged_at : Ptime.t option;
     draft : bool;
     html_url : string;
@@ -875,17 +861,17 @@ module Pull_request_stack_pull_request = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "head" Schemas_2fbbbe91.Pull_request_minimal_head.jsont
+    |> Jsont.Object.mem "head" Schemas_2fbbbe91.Pull_request_minimal_base.jsont
          ~enc:(fun (r : t) -> r.head)
-    |> Jsont.Object.mem "base" Schemas_2fbbbe91.Pull_request_minimal_head.jsont
+    |> Jsont.Object.mem "base" Schemas_2fbbbe91.Pull_request_minimal_base.jsont
          ~enc:(fun (r : t) -> r.base)
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
     |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "state"
-         Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state
-         .jsont ~enc:(fun (r : t) -> r.state)
+         Schemas_d8b0f170.Pull_request_stack_pull_request_state.jsont
+         ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "merged_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none

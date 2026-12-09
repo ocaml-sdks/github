@@ -3,7 +3,7 @@
 [@@@warning "-30"]
 
 module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
 struct
   type t = TEAM | ROLE | Other of string
 
@@ -13,12 +13,12 @@ struct
   let jsont =
     Jsont.map
       ~kind:
-        "Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type"
+        "Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
 struct
   type t = ALWAYS | EXEMPT | Other of string
 
@@ -35,6 +35,6 @@ struct
   let jsont =
     Jsont.map
       ~kind:
-        "Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode"
+        "Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode"
       ~dec:of_string ~enc:to_string Jsont.string
 end

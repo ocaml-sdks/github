@@ -130,20 +130,6 @@ module Pinned_issue_comment = Schemas_602fe12b.Pinned_issue_comment
 module Pull_request_review_comment =
   Schemas_3a918658.Pull_request_review_comment
 
-module Pull_request_review_comment_copilot_code_review_severity =
-  Schemas_3a918658.Pull_request_review_comment_copilot_code_review_severity
-
-module Pull_request_review_comment_copilot_code_review_sources_item =
-  Schemas_3a918658.Pull_request_review_comment_copilot_code_review_sources_item
-
-module Pull_request_review_comment_copilot_code_review_sources_item_kind =
-  Schemas_3a918658
-  .Pull_request_review_comment_copilot_code_review_sources_item_kind
-
-module Pull_request_review_comment_copilot_code_review_sources_item_scope =
-  Schemas_3a918658
-  .Pull_request_review_comment_copilot_code_review_sources_item_scope
-
 module Pull_request_review_comment_links =
   Schemas_3a918658.Pull_request_review_comment_links
 
@@ -159,17 +145,10 @@ module Pull_request_review_comment_links_self =
 module Pull_request_review_comment_side =
   Schemas_3a918658.Pull_request_review_comment_side
 
-module Pull_request_review_comment_start_side =
-  Schemas_6b33a3dd.Pull_request_review_comment_start_side
+module Pull_request_review_links = Schemas_8f1a7ffd.Pull_request_review_links
 
-module Pull_request_review_comment_subject_type =
-  Schemas_6b33a3dd.Pull_request_review_comment_subject_type
-
-module Pull_request_review_event_review_links =
-  Schemas_8f1a7ffd.Pull_request_review_event_review_links
-
-module Pull_request_review_event_review_links_html =
-  Schemas_8f1a7ffd.Pull_request_review_event_review_links_html
+module Pull_request_review_links_html =
+  Schemas_8f1a7ffd.Pull_request_review_links_html
 
 module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
 
@@ -200,6 +179,23 @@ module Repository_squash_merge_commit_message =
 module Repository_squash_merge_commit_title =
   Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
+module Review_comment_copilot_code_review_severity =
+  Schemas_3a918658.Review_comment_copilot_code_review_severity
+
+module Review_comment_copilot_code_review_sources_item =
+  Schemas_3a918658.Review_comment_copilot_code_review_sources_item
+
+module Review_comment_copilot_code_review_sources_item_kind =
+  Schemas_3a918658.Review_comment_copilot_code_review_sources_item_kind
+
+module Review_comment_copilot_code_review_sources_item_scope =
+  Schemas_3a918658.Review_comment_copilot_code_review_sources_item_scope
+
+module Review_comment_start_side = Schemas_6b33a3dd.Review_comment_start_side
+
+module Review_comment_subject_type =
+  Schemas_6b33a3dd.Review_comment_subject_type
+
 module Review_dismissed_issue_event =
   Schemas_issues.Review_dismissed_issue_event
 
@@ -225,7 +221,7 @@ module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 
 module Timeline_assigned_issue_event =
   Schemas_issues.Timeline_assigned_issue_event
@@ -338,9 +334,9 @@ module Create_body_labels_item_with_id : sig
     id : int64 option;
     name : string option;
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     color : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with color = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -349,8 +345,8 @@ module Create_body_labels_item_with_id : sig
   val make :
     ?id:int64 ->
     ?name:string ->
-    ?description:string option ->
-    ?color:string option ->
+    ?description:string ->
+    ?color:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -420,7 +416,7 @@ Example: [In progress]. *)
 
 Example: [Epic].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with type_ = Some None }]. *)
     parent_issue_id : int64 option;
         (** The id of the parent issue to add this issue to as a sub-issue. {e NOTE: Only users with triage access to both the parent issue's repository and this repository can set the parent issue.} *)
   }
@@ -436,7 +432,7 @@ Example: [Epic].
     ?labels:Create_body_labels_item.t list ->
     ?assignees:string list ->
     ?issue_field_values:Create_body_issue_field_values_item.t list ->
-    ?type_:string option ->
+    ?type_:string ->
     ?parent_issue_id:int64 ->
     unit ->
     t
@@ -525,7 +521,7 @@ module Update_body_state_reason : sig
 end
 
 (** The confidence level for this label choice. *)
-module Update_body_labels_item_with_id_confidence : sig
+module Add_labels_body_3_item_confidence : sig
   type t =
     | Low
     | Medium
@@ -548,14 +544,14 @@ module Update_body_labels_item_with_id : sig
     id : int64 option;
     name : string option;
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     color : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with color = Some None }]. *)
     rationale : string option;
         (** Optional reasoning for selecting this label. *)
     suggest : bool option;
         (** If [true], the change is stored as a pending suggestion for human review rather than applied directly. *)
-    confidence : Update_body_labels_item_with_id_confidence.t option;
+    confidence : Add_labels_body_3_item_confidence.t option;
         (** The confidence level for this label choice. *)
   }
 
@@ -565,11 +561,11 @@ module Update_body_labels_item_with_id : sig
   val make :
     ?id:int64 ->
     ?name:string ->
-    ?description:string option ->
-    ?color:string option ->
+    ?description:string ->
+    ?color:string ->
     ?rationale:string ->
     ?suggest:bool ->
-    ?confidence:Update_body_labels_item_with_id_confidence.t ->
+    ?confidence:Add_labels_body_3_item_confidence.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -712,7 +708,7 @@ module Update_body_type_with_value : sig
 
 Example: [Epic].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with value = Some None }]. *)
     rationale : string option;
         (** Optional reasoning for selecting this type. *)
     suggest : bool option;
@@ -725,7 +721,7 @@ Example: [Epic].
   (** JSON codec. *)
 
   val make :
-    ?value:string option ->
+    ?value:string ->
     ?rationale:string ->
     ?suggest:bool ->
     ?confidence:Update_body_type_with_value_confidence.t ->
@@ -753,7 +749,7 @@ module Update_body : sig
     body : string option option;
         (** The contents of the issue.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with body = Some None }]. *)
     state : Update_body_state.t option;
         (** The open or closed state of the issue. *)
     status : string option;
@@ -765,13 +761,13 @@ Example: [In progress]. *)
 
 Example: [not_planned].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with state_reason = Some None }]. *)
     duplicate_issue_id : int64 option;
         (** The ID of the issue that this issue duplicates, used when marking this issue as a duplicate with [status: Duplicate] or [state_reason: duplicate]. The issue must exist and be accessible to the authenticated user. *)
     milestone : int option option;
         (** The [number] of the milestone to associate this issue with or use [null] to remove the current milestone. Only users with push access can set the milestone for issues. Without push access to the repository, milestone changes are silently dropped.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with milestone = Some None }]. *)
     labels : Update_body_labels_item.t list option;
         (** Labels to associate with this issue. Pass one or more labels to {e replace} the set of labels on this issue. Send an empty array ([[]]) to clear all labels from the issue. Only users with push access can set labels for issues. Without push access to the repository, label changes are silently dropped. *)
     assignees : Update_body_assignees_item.t list option;
@@ -781,7 +777,7 @@ Example: [not_planned].
     type_ : Update_body_type.t option option;
         (** The issue type to associate with this issue. Only users with push access can set the type for issues. Without push access to the repository, type changes are silently dropped.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with type_ = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -789,16 +785,16 @@ Example: [not_planned].
 
   val make :
     ?title:string ->
-    ?body:string option ->
+    ?body:string ->
     ?state:Update_body_state.t ->
     ?status:string ->
-    ?state_reason:Update_body_state_reason.t option ->
+    ?state_reason:Update_body_state_reason.t ->
     ?duplicate_issue_id:int64 ->
-    ?milestone:int option ->
+    ?milestone:int ->
     ?labels:Update_body_labels_item.t list ->
     ?assignees:Update_body_assignees_item.t list ->
     ?issue_field_values:Update_body_issue_field_values_item.t list ->
-    ?type_:Update_body_type.t option ->
+    ?type_:Update_body_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1640,7 +1636,7 @@ module Add_labels_body_with_labels_labels_item_with_name : sig
     rationale : string option;  (** Optional reasoning for adding this label. *)
     suggest : bool option;
         (** If [true], the label is stored as a pending suggestion for human review rather than applied directly. *)
-    confidence : Update_body_labels_item_with_id_confidence.t option;
+    confidence : Add_labels_body_3_item_confidence.t option;
         (** The confidence level for this label choice. *)
   }
 
@@ -1651,7 +1647,7 @@ module Add_labels_body_with_labels_labels_item_with_name : sig
     name:string ->
     ?rationale:string ->
     ?suggest:bool ->
-    ?confidence:Update_body_labels_item_with_id_confidence.t ->
+    ?confidence:Add_labels_body_3_item_confidence.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1689,7 +1685,7 @@ module Add_labels_body_3_item : sig
     rationale : string option;  (** Optional reasoning for adding this label. *)
     suggest : bool option;
         (** If [true], the label is stored as a pending suggestion for human review rather than applied directly. *)
-    confidence : Update_body_labels_item_with_id_confidence.t option;
+    confidence : Add_labels_body_3_item_confidence.t option;
         (** The confidence level for this label choice. *)
   }
 
@@ -1700,7 +1696,7 @@ module Add_labels_body_3_item : sig
     name:string ->
     ?rationale:string ->
     ?suggest:bool ->
-    ?confidence:Update_body_labels_item_with_id_confidence.t ->
+    ?confidence:Add_labels_body_3_item_confidence.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1733,7 +1729,7 @@ module Set_labels_body_1 : sig
 end
 
 (** Type of the [labels] member of {!Set_labels_body_3.t}. *)
-module Set_labels_body_3_labels_item : sig
+module Set_labels_body_4_item : sig
   type t = { name : string }
 
   val jsont : t Jsont.t
@@ -1745,12 +1741,12 @@ end
 
 (** An alternative of {!Set_labels_body.t}. *)
 module Set_labels_body_3 : sig
-  type t = { labels : Set_labels_body_3_labels_item.t list option }
+  type t = { labels : Set_labels_body_4_item.t list option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?labels:Set_labels_body_3_labels_item.t list -> unit -> t
+  val make : ?labels:Set_labels_body_4_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1760,7 +1756,7 @@ module Set_labels_body : sig
     | Set_labels_body_1 of Set_labels_body_1.t
     | List of string list
     | Set_labels_body_3 of Set_labels_body_3.t
-    | List_2 of Set_labels_body_3_labels_item.t list
+    | List_2 of Set_labels_body_4_item.t list
     | String of string
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 

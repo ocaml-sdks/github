@@ -2,11 +2,11 @@
 
 [@@@warning "-30"]
 
-module Pull_request_minimal_head_repo = struct
+module Pull_request_minimal_base_repo = struct
   type t = { id : int64; url : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_minimal_head_repo" (fun id url name ->
+    Jsont.Object.map ~kind:"Pull_request_minimal_base_repo" (fun id url name ->
         { id; url; name })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
@@ -19,21 +19,21 @@ module Pull_request_minimal_head_repo = struct
   let make ~id ~url ~name () = { id; url; name }
 end
 
-module Pull_request_minimal_head = struct
+module Pull_request_minimal_base = struct
   type t = {
     ref : string;
     sha : string;
-    repo : Pull_request_minimal_head_repo.t;
+    repo : Pull_request_minimal_base_repo.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_minimal_head" (fun ref sha repo ->
+    Jsont.Object.map ~kind:"Pull_request_minimal_base" (fun ref sha repo ->
         { ref; sha; repo })
     |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
     |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "repo" Pull_request_minimal_head_repo.jsont
+    |> Jsont.Object.mem "repo" Pull_request_minimal_base_repo.jsont
          ~enc:(fun (r : t) -> r.repo)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

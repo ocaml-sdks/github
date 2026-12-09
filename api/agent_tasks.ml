@@ -213,7 +213,7 @@ module List_tasks_for_repo_item_artifacts_item = struct
            r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~provider ~type_ ~data () = { provider; type_; data }
+  let make ~type_ ~data () = { provider = "github"; type_; data }
 end
 
 module List_tasks_for_repo_item_custom_agent = struct

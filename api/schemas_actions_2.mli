@@ -105,8 +105,8 @@ end
 
 (** Type of the [UBUNTU] member of {!Github_api.Workflow_usage_billable.t}.
 
-@canonical Github_api.Workflow_usage_billable_ubuntu *)
-module Workflow_usage_billable_ubuntu : sig
+@canonical Github_api.Workflow_usage_billable_macos *)
+module Workflow_usage_billable_macos : sig
   type t = { total_ms : int64 option }
 
   val jsont : t Jsont.t
@@ -121,18 +121,18 @@ end
 @canonical Github_api.Workflow_usage_billable *)
 module Workflow_usage_billable : sig
   type t = {
-    ubuntu : Workflow_usage_billable_ubuntu.t option;
-    macos : Workflow_usage_billable_ubuntu.t option;
-    windows : Workflow_usage_billable_ubuntu.t option;
+    ubuntu : Workflow_usage_billable_macos.t option;
+    macos : Workflow_usage_billable_macos.t option;
+    windows : Workflow_usage_billable_macos.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?ubuntu:Workflow_usage_billable_ubuntu.t ->
-    ?macos:Workflow_usage_billable_ubuntu.t ->
-    ?windows:Workflow_usage_billable_ubuntu.t ->
+    ?ubuntu:Workflow_usage_billable_macos.t ->
+    ?macos:Workflow_usage_billable_macos.t ->
+    ?windows:Workflow_usage_billable_macos.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

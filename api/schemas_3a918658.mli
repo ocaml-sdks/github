@@ -4,8 +4,8 @@
 
 (** The Copilot code review severity of this comment, or null if unavailable.
 
-@canonical Github_api.Pull_request_review_comment_copilot_code_review_severity *)
-module Pull_request_review_comment_copilot_code_review_severity : sig
+@canonical Github_api.Review_comment_copilot_code_review_severity *)
+module Review_comment_copilot_code_review_severity : sig
   type t =
     | Low
     | Medium
@@ -24,8 +24,8 @@ end
 
 (** The kind of contributing source.
 
-@canonical Github_api.Pull_request_review_comment_copilot_code_review_sources_item_kind *)
-module Pull_request_review_comment_copilot_code_review_sources_item_kind : sig
+@canonical Github_api.Review_comment_copilot_code_review_sources_item_kind *)
+module Review_comment_copilot_code_review_sources_item_kind : sig
   type t =
     | SKILL
     | MCP
@@ -45,8 +45,8 @@ end
 
 (** Where the custom agent comes from, if known.
 
-@canonical Github_api.Pull_request_review_comment_copilot_code_review_sources_item_scope *)
-module Pull_request_review_comment_copilot_code_review_sources_item_scope : sig
+@canonical Github_api.Review_comment_copilot_code_review_sources_item_scope *)
+module Review_comment_copilot_code_review_sources_item_scope : sig
   type t =
     | REPOSITORY
     | ORGANIZATION
@@ -66,10 +66,10 @@ end
 
 (** Type of the [copilot_code_review_sources] member of {!Github_api.Pull_request_review_comment.t}.
 
-@canonical Github_api.Pull_request_review_comment_copilot_code_review_sources_item *)
-module Pull_request_review_comment_copilot_code_review_sources_item : sig
+@canonical Github_api.Review_comment_copilot_code_review_sources_item *)
+module Review_comment_copilot_code_review_sources_item : sig
   type t = {
-    kind : Pull_request_review_comment_copilot_code_review_sources_item_kind.t;
+    kind : Review_comment_copilot_code_review_sources_item_kind.t;
         (** The kind of contributing source. *)
     name : string;
         (** The reported source name, or "custom instructions" for CUSTOM_INSTRUCTIONS. Copilot Dreaming's reviewer agent and checks skill are reported as one SKILL source named "Copilot dreaming". *)
@@ -77,9 +77,7 @@ module Pull_request_review_comment_copilot_code_review_sources_item : sig
         (** The validated repository-relative source path, if available. Commit OIDs are not exposed. *)
     contributor_id : string option;
         (** The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers. *)
-    scope :
-      Pull_request_review_comment_copilot_code_review_sources_item_scope.t
-      option;
+    scope : Review_comment_copilot_code_review_sources_item_scope.t option;
         (** Where the custom agent comes from, if known. *)
     plugin_name : string option;
         (** The display name of the plugin that supplied the custom agent, if known. *)
@@ -89,11 +87,11 @@ module Pull_request_review_comment_copilot_code_review_sources_item : sig
   (** JSON codec. *)
 
   val make :
-    kind:Pull_request_review_comment_copilot_code_review_sources_item_kind.t ->
+    kind:Review_comment_copilot_code_review_sources_item_kind.t ->
     name:string ->
     ?path:string ->
     ?contributor_id:string ->
-    ?scope:Pull_request_review_comment_copilot_code_review_sources_item_scope.t ->
+    ?scope:Review_comment_copilot_code_review_sources_item_scope.t ->
     ?plugin_name:string ->
     unit ->
     t
@@ -199,12 +197,12 @@ module Pull_request_review_comment : sig
 
 Example: [false]. *)
     copilot_code_review_severity :
-      Pull_request_review_comment_copilot_code_review_severity.t option;
+      Review_comment_copilot_code_review_severity.t option;
         (** The Copilot code review severity of this comment, or null if unavailable.
 
 Example: [null]. *)
     copilot_code_review_sources :
-      Pull_request_review_comment_copilot_code_review_sources_item.t list option;
+      Review_comment_copilot_code_review_sources_item.t list option;
         (** Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.
 
 Example: [{"kind":"SKILL","name":"code-review","path":".github/skills/code-review/SKILL.md"}]. *)
@@ -280,8 +278,7 @@ Example: [2]. *)
         (** The first line of the range for a multi-line comment.
 
 Example: [2]. *)
-    start_side :
-      Schemas_6b33a3dd.Pull_request_review_comment_start_side.t option;
+    start_side : Schemas_6b33a3dd.Review_comment_start_side.t option;
         (** The side of the first line of the range for a multi-line comment. *)
     line : int option;
         (** The line of the blob to which the comment applies. The last line of the range for a multi-line comment
@@ -293,8 +290,7 @@ Example: [2]. *)
 Example: [2]. *)
     side : Pull_request_review_comment_side.t option;
         (** The side of the diff to which the comment applies. The side of the last line of the range for a multi-line comment *)
-    subject_type :
-      Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t option;
+    subject_type : Schemas_6b33a3dd.Review_comment_subject_type.t option;
         (** The level at which the comment is targeted, can be a diff line or a file. *)
     reactions : Schemas_ed0096a0.Reaction_rollup.t option;
     body_html : string option;  (** Example: ["<p>comment body</p>"]. *)
@@ -306,10 +302,9 @@ Example: [2]. *)
 
   val make :
     ?is_copilot_code_review:bool ->
-    ?copilot_code_review_severity:
-      Pull_request_review_comment_copilot_code_review_severity.t ->
+    ?copilot_code_review_severity:Review_comment_copilot_code_review_severity.t ->
     ?copilot_code_review_sources:
-      Pull_request_review_comment_copilot_code_review_sources_item.t list ->
+      Review_comment_copilot_code_review_sources_item.t list ->
     url:string ->
     ?pull_request_review_id:int64 ->
     id:int64 ->
@@ -331,11 +326,11 @@ Example: [2]. *)
     links:Pull_request_review_comment_links.t ->
     ?start_line:int ->
     ?original_start_line:int ->
-    ?start_side:Schemas_6b33a3dd.Pull_request_review_comment_start_side.t ->
+    ?start_side:Schemas_6b33a3dd.Review_comment_start_side.t ->
     ?line:int ->
     ?original_line:int ->
     ?side:Pull_request_review_comment_side.t ->
-    ?subject_type:Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t ->
+    ?subject_type:Schemas_6b33a3dd.Review_comment_subject_type.t ->
     ?reactions:Schemas_ed0096a0.Reaction_rollup.t ->
     ?body_html:string ->
     ?body_text:string ->

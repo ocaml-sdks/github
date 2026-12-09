@@ -312,7 +312,8 @@ module Repository_advisory_create_vulnerabilities_item_package = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~ecosystem ?name () = { ecosystem; name }
+  let make ~ecosystem ?name () =
+    { ecosystem; name = Stdlib.Option.map Stdlib.Option.some name }
 end
 
 module Repository_advisory_create_vulnerabilities_item = struct
@@ -358,9 +359,11 @@ module Repository_advisory_create_vulnerabilities_item = struct
       ?vulnerable_functions () =
     {
       package;
-      vulnerable_version_range;
-      patched_versions;
-      vulnerable_functions;
+      vulnerable_version_range =
+        Stdlib.Option.map Stdlib.Option.some vulnerable_version_range;
+      patched_versions = Stdlib.Option.map Stdlib.Option.some patched_versions;
+      vulnerable_functions =
+        Stdlib.Option.map Stdlib.Option.some vulnerable_functions;
     }
 end
 
@@ -481,12 +484,13 @@ module Repository_advisory_create = struct
     {
       summary;
       description;
-      cve_id;
+      cve_id = Stdlib.Option.map Stdlib.Option.some cve_id;
       vulnerabilities;
-      cwe_ids;
-      credits;
-      severity;
-      cvss_vector_string;
+      cwe_ids = Stdlib.Option.map Stdlib.Option.some cwe_ids;
+      credits = Stdlib.Option.map Stdlib.Option.some credits;
+      severity = Stdlib.Option.map Stdlib.Option.some severity;
+      cvss_vector_string =
+        Stdlib.Option.map Stdlib.Option.some cvss_vector_string;
       start_private_fork;
     }
 end
@@ -554,10 +558,11 @@ module Private_vulnerability_report_create = struct
     {
       summary;
       description;
-      vulnerabilities;
-      cwe_ids;
-      severity;
-      cvss_vector_string;
+      vulnerabilities = Stdlib.Option.map Stdlib.Option.some vulnerabilities;
+      cwe_ids = Stdlib.Option.map Stdlib.Option.some cwe_ids;
+      severity = Stdlib.Option.map Stdlib.Option.some severity;
+      cvss_vector_string =
+        Stdlib.Option.map Stdlib.Option.some cvss_vector_string;
       start_private_fork;
     }
 end
@@ -677,15 +682,18 @@ module Repository_advisory_update = struct
     {
       summary;
       description;
-      cve_id;
+      cve_id = Stdlib.Option.map Stdlib.Option.some cve_id;
       vulnerabilities;
-      cwe_ids;
-      credits;
-      severity;
-      cvss_vector_string;
+      cwe_ids = Stdlib.Option.map Stdlib.Option.some cwe_ids;
+      credits = Stdlib.Option.map Stdlib.Option.some credits;
+      severity = Stdlib.Option.map Stdlib.Option.some severity;
+      cvss_vector_string =
+        Stdlib.Option.map Stdlib.Option.some cvss_vector_string;
       state;
-      collaborating_users;
-      collaborating_teams;
+      collaborating_users =
+        Stdlib.Option.map Stdlib.Option.some collaborating_users;
+      collaborating_teams =
+        Stdlib.Option.map Stdlib.Option.some collaborating_teams;
     }
 end
 

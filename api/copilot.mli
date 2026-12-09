@@ -6,16 +6,6 @@
 
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Copilot_organization_details =
   Schemas_copilot.Copilot_organization_details
 
@@ -123,11 +113,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -144,12 +134,22 @@ module
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Simple_user = Schemas_9dead1de.Simple_user
 module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 
 (** The enterprise's Copilot code review policy. *)
 module Set_enterprise_code_review_policy_body_policy_state : sig
@@ -417,11 +417,11 @@ module Set_organization_code_review_runner_body : sig
     runner_labels : string list option option;
         (** The runner labels for a labeled runner.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with runner_labels = Some None }]. *)
     runner_group_name : string option option;
         (** The runner group for a labeled runner.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with runner_group_name = Some None }]. *)
     allow_repository_customization : bool option;
         (** Whether repositories can use their own runner configuration. *)
   }
@@ -431,8 +431,8 @@ module Set_organization_code_review_runner_body : sig
 
   val make :
     runner_type:Set_organization_code_review_runner_body_runner_type.t ->
-    ?runner_labels:string list option ->
-    ?runner_group_name:string option ->
+    ?runner_labels:string list ->
+    ?runner_group_name:string ->
     ?allow_repository_customization:bool ->
     unit ->
     t
@@ -455,7 +455,7 @@ end
 
 (** The policy for which repositories can use Copilot cloud agent. Can be one of [all], [selected], or [none]. *)
 module
-  Get_copilot_coding_agent_permissions_organization_response_enabled_repositories : sig
+  Set_copilot_coding_agent_permissions_organization_body_enabled_repositories : sig
   type t =
     | All
     | Selected
@@ -476,7 +476,7 @@ end
 module Get_copilot_coding_agent_permissions_organization_response : sig
   type t = {
     enabled_repositories :
-      Get_copilot_coding_agent_permissions_organization_response_enabled_repositories
+      Set_copilot_coding_agent_permissions_organization_body_enabled_repositories
       .t;
         (** The policy for which repositories can use Copilot cloud agent. Can be one of [all], [selected], or [none]. *)
     selected_repositories_url : string option;
@@ -488,7 +488,7 @@ module Get_copilot_coding_agent_permissions_organization_response : sig
 
   val make :
     enabled_repositories:
-      Get_copilot_coding_agent_permissions_organization_response_enabled_repositories
+      Set_copilot_coding_agent_permissions_organization_body_enabled_repositories
       .t ->
     ?selected_repositories_url:string ->
     unit ->
@@ -500,7 +500,7 @@ end
 module Set_copilot_coding_agent_permissions_organization_body : sig
   type t = {
     enabled_repositories :
-      Get_copilot_coding_agent_permissions_organization_response_enabled_repositories
+      Set_copilot_coding_agent_permissions_organization_body_enabled_repositories
       .t;
         (** The policy for which repositories can use Copilot cloud agent. Can be one of [all], [selected], or [none]. *)
   }
@@ -510,7 +510,7 @@ module Set_copilot_coding_agent_permissions_organization_body : sig
 
   val make :
     enabled_repositories:
-      Get_copilot_coding_agent_permissions_organization_response_enabled_repositories
+      Set_copilot_coding_agent_permissions_organization_body_enabled_repositories
       .t ->
     unit ->
     t

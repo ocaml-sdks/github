@@ -118,7 +118,7 @@ module License_content = struct
     type_ : string;
     content : string;
     encoding : string;
-    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+    links : Schemas_84ed8e39.Content_file_links.t;
     license : Schemas_2ed823b1.License_simple.t option;
   }
 
@@ -177,8 +177,7 @@ module License_content = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "encoding" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.encoding)
-    |> Jsont.Object.mem "_links"
-         Schemas_84ed8e39.Content_tree_entries_item_links.jsont
+    |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
          ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.mem "license"
          (Jsont.option Schemas_2ed823b1.License_simple.jsont)

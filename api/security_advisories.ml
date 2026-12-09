@@ -4,17 +4,6 @@
 
 module Author_association = Schemas_bb59995c.Author_association
 module Code_of_conduct_simple = Schemas_e5b0c282.Code_of_conduct_simple
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Cvss_severities = Schemas_d3c8831d.Cvss_severities
 module Cvss_severities_cvss_v3 = Schemas_d3c8831d.Cvss_severities_cvss_v3
 module Cvss_severities_cvss_v4 = Schemas_d3c8831d.Cvss_severities_cvss_v4
@@ -136,11 +125,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -157,13 +146,23 @@ module
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Simple_repository = Schemas_7841dec4.Simple_repository
 module Simple_user = Schemas_9dead1de.Simple_user
 module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 module Vulnerability = Schemas_security_advisories.Vulnerability
 module Vulnerability_package = Schemas_c4c6d51d.Vulnerability_package
 

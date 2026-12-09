@@ -7,8 +7,8 @@ module Pull_request_minimal = struct
     id : int64;
     number : int;
     url : string;
-    head : Schemas_2fbbbe91.Pull_request_minimal_head.t;
-    base : Schemas_2fbbbe91.Pull_request_minimal_head.t;
+    head : Schemas_2fbbbe91.Pull_request_minimal_base.t;
+    base : Schemas_2fbbbe91.Pull_request_minimal_base.t;
   }
 
   let jsont =
@@ -20,9 +20,9 @@ module Pull_request_minimal = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "head" Schemas_2fbbbe91.Pull_request_minimal_head.jsont
+    |> Jsont.Object.mem "head" Schemas_2fbbbe91.Pull_request_minimal_base.jsont
          ~enc:(fun (r : t) -> r.head)
-    |> Jsont.Object.mem "base" Schemas_2fbbbe91.Pull_request_minimal_head.jsont
+    |> Jsont.Object.mem "base" Schemas_2fbbbe91.Pull_request_minimal_base.jsont
          ~enc:(fun (r : t) -> r.base)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

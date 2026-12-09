@@ -226,7 +226,7 @@ module Code_scanning_alert_state = struct
       Jsont.string
 end
 
-module Code_scanning_alert_rule_summary_security_severity_level = struct
+module Code_scanning_alert_rule_security_severity_level = struct
   type t = Low | Medium | High | Critical | Other of string
 
   let of_string = function
@@ -244,7 +244,7 @@ module Code_scanning_alert_rule_summary_security_severity_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_scanning_alert_rule_summary_security_severity_level"
+    Jsont.map ~kind:"Code_scanning_alert_rule_security_severity_level"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
@@ -252,10 +252,9 @@ module Code_scanning_alert_rule_summary = struct
   type t = {
     id : string option;
     name : string option;
-    severity :
-      Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t option;
+    severity : Schemas_c773c5f9.Code_scanning_alert_rule_severity.t option;
     security_severity_level :
-      Code_scanning_alert_rule_summary_security_severity_level.t option;
+      Code_scanning_alert_rule_security_severity_level.t option;
     description : string option;
     full_description : string option;
     tags : string list option;
@@ -294,13 +293,11 @@ module Code_scanning_alert_rule_summary = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "severity"
-         (Jsont.option
-            Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.jsont)
+         (Jsont.option Schemas_c773c5f9.Code_scanning_alert_rule_severity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.mem "security_severity_level"
-         (Jsont.option
-            Code_scanning_alert_rule_summary_security_severity_level.jsont)
+         (Jsont.option Code_scanning_alert_rule_security_severity_level.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.security_severity_level)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -1056,10 +1053,9 @@ module Code_scanning_alert_rule = struct
   type t = {
     id : string option;
     name : string option;
-    severity :
-      Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t option;
+    severity : Schemas_c773c5f9.Code_scanning_alert_rule_severity.t option;
     security_severity_level :
-      Code_scanning_alert_rule_summary_security_severity_level.t option;
+      Code_scanning_alert_rule_security_severity_level.t option;
     description : string option;
     full_description : string option;
     tags : string list option;
@@ -1098,13 +1094,11 @@ module Code_scanning_alert_rule = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "severity"
-         (Jsont.option
-            Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.jsont)
+         (Jsont.option Schemas_c773c5f9.Code_scanning_alert_rule_severity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.mem "security_severity_level"
-         (Jsont.option
-            Code_scanning_alert_rule_summary_security_severity_level.jsont)
+         (Jsont.option Code_scanning_alert_rule_security_severity_level.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.security_severity_level)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -2461,7 +2455,14 @@ module Code_scanning_default_setup_update = struct
 
   let make ?state ?runner_type ?runner_label ?query_suite ?threat_model
       ?languages () =
-    { state; runner_type; runner_label; query_suite; threat_model; languages }
+    {
+      state;
+      runner_type;
+      runner_label = Stdlib.Option.map Stdlib.Option.some runner_label;
+      query_suite;
+      threat_model;
+      languages;
+    }
 end
 
 module Code_scanning_default_setup_update_response = struct

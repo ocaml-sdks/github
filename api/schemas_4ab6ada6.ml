@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Discussion_answer_chosen_by_type = struct
+module Webhooks_user_type = struct
   type t = Bot | User | Organization | Other of string
 
   let of_string = function
@@ -18,11 +18,11 @@ module Discussion_answer_chosen_by_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Discussion_answer_chosen_by_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Webhooks_user_type" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module Discussion_answer_chosen_by = struct
+module Webhooks_release_author = struct
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -43,13 +43,13 @@ module Discussion_answer_chosen_by = struct
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Discussion_answer_chosen_by_type.t option;
+    type_ : Webhooks_user_type.t option;
     url : string option;
     user_view_type : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Discussion_answer_chosen_by"
+    Jsont.Object.map ~kind:"Webhooks_release_author"
       (fun
         avatar_url
         deleted
@@ -153,8 +153,7 @@ module Discussion_answer_chosen_by = struct
     |> Jsont.Object.mem "subscriptions_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Discussion_answer_chosen_by_type.jsont)
+    |> Jsont.Object.mem "type" (Jsont.option Webhooks_user_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -446,7 +445,7 @@ module Discussion_user = struct
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Discussion_answer_chosen_by_type.t option;
+    type_ : Webhooks_user_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -556,8 +555,7 @@ module Discussion_user = struct
     |> Jsont.Object.mem "subscriptions_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Discussion_answer_chosen_by_type.jsont)
+    |> Jsont.Object.mem "type" (Jsont.option Webhooks_user_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -602,7 +600,7 @@ module Discussion = struct
   type t = {
     active_lock_reason : string option;
     answer_chosen_at : string option;
-    answer_chosen_by : Discussion_answer_chosen_by.t option;
+    answer_chosen_by : Webhooks_release_author.t option;
     answer_html_url : string option;
     author_association : Discussion_author_association.t option;
     body : string;
@@ -683,7 +681,7 @@ module Discussion = struct
     |> Jsont.Object.mem "answer_chosen_at" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.answer_chosen_at)
     |> Jsont.Object.mem "answer_chosen_by"
-         (Jsont.option Discussion_answer_chosen_by.jsont)
+         (Jsont.option Webhooks_release_author.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.answer_chosen_by)
     |> Jsont.Object.mem "answer_html_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.answer_html_url)
@@ -770,12 +768,11 @@ module Discussion = struct
     }
 end
 
-module Pull_request_review_comment_event_comment_links_html = struct
+module Webhooks_review_comment_links_html = struct
   type t = { href : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Pull_request_review_comment_event_comment_links_html" (fun href ->
+    Jsont.Object.map ~kind:"Webhooks_review_comment_links_html" (fun href ->
         { href })
     |> Jsont.Object.mem "href" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.href)
@@ -784,24 +781,21 @@ module Pull_request_review_comment_event_comment_links_html = struct
   let make ~href () = { href }
 end
 
-module Pull_request_review_comment_event_comment_links = struct
+module Webhooks_review_comment_links = struct
   type t = {
-    html : Pull_request_review_comment_event_comment_links_html.t;
-    pull_request : Pull_request_review_comment_event_comment_links_html.t;
-    self : Pull_request_review_comment_event_comment_links_html.t;
+    html : Webhooks_review_comment_links_html.t;
+    pull_request : Webhooks_review_comment_links_html.t;
+    self : Webhooks_review_comment_links_html.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_review_comment_event_comment_links"
+    Jsont.Object.map ~kind:"Webhooks_review_comment_links"
       (fun html pull_request self -> { html; pull_request; self })
-    |> Jsont.Object.mem "html"
-         Pull_request_review_comment_event_comment_links_html.jsont
+    |> Jsont.Object.mem "html" Webhooks_review_comment_links_html.jsont
          ~enc:(fun (r : t) -> r.html)
-    |> Jsont.Object.mem "pull_request"
-         Pull_request_review_comment_event_comment_links_html.jsont
+    |> Jsont.Object.mem "pull_request" Webhooks_review_comment_links_html.jsont
          ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "self"
-         Pull_request_review_comment_event_comment_links_html.jsont
+    |> Jsont.Object.mem "self" Webhooks_review_comment_links_html.jsont
          ~enc:(fun (r : t) -> r.self)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

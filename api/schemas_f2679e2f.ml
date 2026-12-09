@@ -82,8 +82,8 @@ module Milestone = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
     |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "state" Milestone_state.jsont ~enc:(fun (r : t) ->
-        r.state)
+    |> Jsont.Object.mem "state" Milestone_state.jsont
+         ~dec_absent:Milestone_state.Open ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -113,9 +113,9 @@ module Milestone = struct
          ~enc:(fun (r : t) -> r.due_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~url ~html_url ~labels_url ~id ~node_id ~number ~state ~title
-      ?description ?creator ~open_issues ~closed_issues ?created_at ?updated_at
-      ?closed_at ?due_on () =
+  let make ~url ~html_url ~labels_url ~id ~node_id ~number
+      ?(state = Milestone_state.Open) ~title ?description ?creator ~open_issues
+      ~closed_issues ?created_at ?updated_at ?closed_at ?due_on () =
     {
       url;
       html_url;

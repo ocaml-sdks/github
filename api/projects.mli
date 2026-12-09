@@ -99,13 +99,13 @@ module Projects_v2_view_layout = Schemas_projects.Projects_v2_view_layout
 module Projects_v2_view_sort_by_item_item =
   Schemas_e77cc525.Projects_v2_view_sort_by_item_item
 
+module Pull_request_links = Schemas_c6322d4f.Pull_request_links
 module Pull_request_simple = Schemas_bc93caff.Pull_request_simple
-module Pull_request_simple_head = Schemas_bc93caff.Pull_request_simple_head
+module Pull_request_simple_base = Schemas_bc93caff.Pull_request_simple_base
 
 module Pull_request_simple_labels_item =
   Schemas_bc93caff.Pull_request_simple_labels_item
 
-module Pull_request_simple_links = Schemas_c6322d4f.Pull_request_simple_links
 module Pull_request_stack = Schemas_c6322d4f.Pull_request_stack
 module Pull_request_stack_base = Schemas_c6322d4f.Pull_request_stack_base
 module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
@@ -137,7 +137,7 @@ module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 
 (** Request body of {!val-create_draft_item_for_org}. *)
 module Create_draft_item_for_org_body : sig
@@ -210,7 +210,10 @@ end
 module Add_field_for_org_body_with_single_select_options : sig
   type t = {
     name : string;  (** The name of the field. *)
-    data_type : string;  (** The field's data type. *)
+    data_type : string;
+        (** The field's data type.
+
+Always ["single_select"]: [make] sets it. *)
     single_select_options : Projects_v2_field_single_select_option.t list;
         (** The options available for single select fields. At least one option must be provided when creating a single select field. *)
   }
@@ -220,7 +223,6 @@ module Add_field_for_org_body_with_single_select_options : sig
 
   val make :
     name:string ->
-    data_type:string ->
     single_select_options:Projects_v2_field_single_select_option.t list ->
     unit ->
     t
@@ -231,7 +233,10 @@ end
 module Add_field_for_org_body_with_iteration_configuration : sig
   type t = {
     name : string;  (** The name of the field. *)
-    data_type : string;  (** The field's data type. *)
+    data_type : string;
+        (** The field's data type.
+
+Always ["iteration"]: [make] sets it. *)
     iteration_configuration : Projects_v2_field_iteration_configuration.t;
         (** The configuration for iteration fields. *)
   }
@@ -241,7 +246,6 @@ module Add_field_for_org_body_with_iteration_configuration : sig
 
   val make :
     name:string ->
-    data_type:string ->
     iteration_configuration:Projects_v2_field_iteration_configuration.t ->
     unit ->
     t
@@ -265,7 +269,7 @@ module Add_field_for_org_body : sig
 end
 
 (** Type of the [fields] parameter of {!val-list_items_for_org}, {!val-get_org_item}, {!val-list_view_items_for_org}, {!val-list_items_for_user}, {!val-get_user_item} and {!val-list_view_items_for_user}. *)
-module List_items_for_org_fields : sig
+module Get_org_item_fields : sig
   type t =
     | String of string
     | List of string list
@@ -594,7 +598,7 @@ val list_items_for_org :
   org:string ->
   project_number:int ->
   ?q:string ->
-  ?fields:List_items_for_org_fields.t ->
+  ?fields:Get_org_item_fields.t ->
   ?before:string ->
   ?after:string ->
   ?per_page:int ->
@@ -644,7 +648,7 @@ val get_org_item :
   org:string ->
   project_number:int ->
   item_id:int64 ->
-  ?fields:List_items_for_org_fields.t ->
+  ?fields:Get_org_item_fields.t ->
   unit ->
   Projects_v2_item_with_content.t Openapi_runtime.op
 (** Get an item for an organization owned project.
@@ -722,7 +726,7 @@ val list_view_items_for_org :
   org:string ->
   project_number:int ->
   view_number:int ->
-  ?fields:List_items_for_org_fields.t ->
+  ?fields:Get_org_item_fields.t ->
   ?before:string ->
   ?after:string ->
   ?per_page:int ->
@@ -888,7 +892,7 @@ val list_items_for_user :
   ?after:string ->
   ?per_page:int ->
   ?q:string ->
-  ?fields:List_items_for_org_fields.t ->
+  ?fields:Get_org_item_fields.t ->
   unit ->
   Projects_v2_item_with_content.t Openapi_runtime.page Openapi_runtime.op
 (** List items for a user owned project.
@@ -935,7 +939,7 @@ val get_user_item :
   username:string ->
   project_number:int ->
   item_id:int64 ->
-  ?fields:List_items_for_org_fields.t ->
+  ?fields:Get_org_item_fields.t ->
   unit ->
   Projects_v2_item_with_content.t Openapi_runtime.op
 (** Get an item for a user owned project.
@@ -997,7 +1001,7 @@ val list_view_items_for_user :
   username:string ->
   project_number:int ->
   view_number:int ->
-  ?fields:List_items_for_org_fields.t ->
+  ?fields:Get_org_item_fields.t ->
   ?before:string ->
   ?after:string ->
   ?per_page:int ->

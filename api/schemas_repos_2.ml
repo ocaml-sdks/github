@@ -510,8 +510,8 @@ module Page = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~url ?status ?cname ?protected_domain_state
-      ?pending_domain_unverified_at ~custom_404 ?html_url ?build_type ?source
-      ~public ?https_certificate ?https_enforced () =
+      ?pending_domain_unverified_at ?(custom_404 = false) ?html_url ?build_type
+      ?source ~public ?https_certificate ?https_enforced () =
     {
       url;
       status;
@@ -1315,8 +1315,7 @@ end
 module Repository_rule_detailed_Commit_message_pattern = struct
   type t = {
     parameters :
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t
-      option;
+      Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
   }
 
   let jsont =
@@ -1324,8 +1323,7 @@ module Repository_rule_detailed_Commit_message_pattern = struct
       (fun parameters -> { parameters })
     |> Jsont.Object.mem "parameters"
          (Jsont.option
-            Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters
-            .jsont)
+            Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parameters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1336,8 +1334,7 @@ end
 module Repository_rule_detailed_Commit_author_email_pattern = struct
   type t = {
     parameters :
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t
-      option;
+      Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
   }
 
   let jsont =
@@ -1346,8 +1343,7 @@ module Repository_rule_detailed_Commit_author_email_pattern = struct
       (fun parameters -> { parameters })
     |> Jsont.Object.mem "parameters"
          (Jsont.option
-            Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters
-            .jsont)
+            Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parameters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1358,8 +1354,7 @@ end
 module Repository_rule_detailed_Committer_email_pattern = struct
   type t = {
     parameters :
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t
-      option;
+      Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
   }
 
   let jsont =
@@ -1367,8 +1362,7 @@ module Repository_rule_detailed_Committer_email_pattern = struct
       (fun parameters -> { parameters })
     |> Jsont.Object.mem "parameters"
          (Jsont.option
-            Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters
-            .jsont)
+            Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parameters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1379,8 +1373,7 @@ end
 module Repository_rule_detailed_Branch_name_pattern = struct
   type t = {
     parameters :
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t
-      option;
+      Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
   }
 
   let jsont =
@@ -1388,8 +1381,7 @@ module Repository_rule_detailed_Branch_name_pattern = struct
       (fun parameters -> { parameters })
     |> Jsont.Object.mem "parameters"
          (Jsont.option
-            Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters
-            .jsont)
+            Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parameters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1400,8 +1392,7 @@ end
 module Repository_rule_detailed_Tag_name_pattern = struct
   type t = {
     parameters :
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t
-      option;
+      Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
   }
 
   let jsont =
@@ -1409,8 +1400,7 @@ module Repository_rule_detailed_Tag_name_pattern = struct
       (fun parameters -> { parameters })
     |> Jsont.Object.mem "parameters"
          (Jsont.option
-            Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters
-            .jsont)
+            Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parameters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1988,7 +1978,7 @@ end
 module Tag = struct
   type t = {
     name : string;
-    commit : Schemas_f51078a5.Short_branch_commit.t;
+    commit : Schemas_f51078a5.Tag_commit.t;
     zipball_url : string;
     tarball_url : string;
     node_id : string;
@@ -2000,7 +1990,7 @@ module Tag = struct
         { name; commit; zipball_url; tarball_url; node_id })
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "commit" Schemas_f51078a5.Short_branch_commit.jsont
+    |> Jsont.Object.mem "commit" Schemas_f51078a5.Tag_commit.jsont
          ~enc:(fun (r : t) -> r.commit)
     |> Jsont.Object.mem "zipball_url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zipball_url)

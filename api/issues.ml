@@ -128,20 +128,6 @@ module Pinned_issue_comment = Schemas_602fe12b.Pinned_issue_comment
 module Pull_request_review_comment =
   Schemas_3a918658.Pull_request_review_comment
 
-module Pull_request_review_comment_copilot_code_review_severity =
-  Schemas_3a918658.Pull_request_review_comment_copilot_code_review_severity
-
-module Pull_request_review_comment_copilot_code_review_sources_item =
-  Schemas_3a918658.Pull_request_review_comment_copilot_code_review_sources_item
-
-module Pull_request_review_comment_copilot_code_review_sources_item_kind =
-  Schemas_3a918658
-  .Pull_request_review_comment_copilot_code_review_sources_item_kind
-
-module Pull_request_review_comment_copilot_code_review_sources_item_scope =
-  Schemas_3a918658
-  .Pull_request_review_comment_copilot_code_review_sources_item_scope
-
 module Pull_request_review_comment_links =
   Schemas_3a918658.Pull_request_review_comment_links
 
@@ -157,17 +143,10 @@ module Pull_request_review_comment_links_self =
 module Pull_request_review_comment_side =
   Schemas_3a918658.Pull_request_review_comment_side
 
-module Pull_request_review_comment_start_side =
-  Schemas_6b33a3dd.Pull_request_review_comment_start_side
+module Pull_request_review_links = Schemas_8f1a7ffd.Pull_request_review_links
 
-module Pull_request_review_comment_subject_type =
-  Schemas_6b33a3dd.Pull_request_review_comment_subject_type
-
-module Pull_request_review_event_review_links =
-  Schemas_8f1a7ffd.Pull_request_review_event_review_links
-
-module Pull_request_review_event_review_links_html =
-  Schemas_8f1a7ffd.Pull_request_review_event_review_links_html
+module Pull_request_review_links_html =
+  Schemas_8f1a7ffd.Pull_request_review_links_html
 
 module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
 
@@ -198,6 +177,23 @@ module Repository_squash_merge_commit_message =
 module Repository_squash_merge_commit_title =
   Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
+module Review_comment_copilot_code_review_severity =
+  Schemas_3a918658.Review_comment_copilot_code_review_severity
+
+module Review_comment_copilot_code_review_sources_item =
+  Schemas_3a918658.Review_comment_copilot_code_review_sources_item
+
+module Review_comment_copilot_code_review_sources_item_kind =
+  Schemas_3a918658.Review_comment_copilot_code_review_sources_item_kind
+
+module Review_comment_copilot_code_review_sources_item_scope =
+  Schemas_3a918658.Review_comment_copilot_code_review_sources_item_scope
+
+module Review_comment_start_side = Schemas_6b33a3dd.Review_comment_start_side
+
+module Review_comment_subject_type =
+  Schemas_6b33a3dd.Review_comment_subject_type
+
 module Review_dismissed_issue_event =
   Schemas_issues.Review_dismissed_issue_event
 
@@ -223,7 +219,7 @@ module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 
 module Timeline_assigned_issue_event =
   Schemas_issues.Timeline_assigned_issue_event
@@ -361,7 +357,13 @@ module Create_body_labels_item_with_id = struct
          ~enc:(fun (r : t) -> r.color)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?id ?name ?description ?color () = { id; name; description; color }
+  let make ?id ?name ?description ?color () =
+    {
+      id;
+      name;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      color = Stdlib.Option.map Stdlib.Option.some color;
+    }
 end
 
 module Create_body_labels_item = struct
@@ -521,7 +523,7 @@ module Create_body = struct
       labels;
       assignees;
       issue_field_values;
-      type_;
+      type_ = Stdlib.Option.map Stdlib.Option.some type_;
       parent_issue_id;
     }
 end
@@ -600,7 +602,7 @@ module Update_body_state_reason = struct
       Jsont.string
 end
 
-module Update_body_labels_item_with_id_confidence = struct
+module Add_labels_body_3_item_confidence = struct
   type t = Low | Medium | High | Other of string
 
   let of_string = function
@@ -616,7 +618,7 @@ module Update_body_labels_item_with_id_confidence = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_labels_item_with_id_confidence" ~dec:of_string
+    Jsont.map ~kind:"Add_labels_body_3_item_confidence" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -628,7 +630,7 @@ module Update_body_labels_item_with_id = struct
     color : string option option;
     rationale : string option;
     suggest : bool option;
-    confidence : Update_body_labels_item_with_id_confidence.t option;
+    confidence : Add_labels_body_3_item_confidence.t option;
   }
 
   let jsont =
@@ -654,13 +656,21 @@ module Update_body_labels_item_with_id = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suggest)
     |> Jsont.Object.mem "confidence"
-         (Jsont.option Update_body_labels_item_with_id_confidence.jsont)
+         (Jsont.option Add_labels_body_3_item_confidence.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.confidence)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?id ?name ?description ?color ?rationale ?suggest ?confidence () =
-    { id; name; description; color; rationale; suggest; confidence }
+    {
+      id;
+      name;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      color = Stdlib.Option.map Stdlib.Option.some color;
+      rationale;
+      suggest;
+      confidence;
+    }
 end
 
 module Update_body_labels_item = struct
@@ -885,7 +895,12 @@ module Update_body_type_with_value = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?value ?rationale ?suggest ?confidence () =
-    { value; rationale; suggest; confidence }
+    {
+      value = Stdlib.Option.map Stdlib.Option.some value;
+      rationale;
+      suggest;
+      confidence;
+    }
 end
 
 module Update_body_type = struct
@@ -1004,16 +1019,16 @@ module Update_body = struct
       ?milestone ?labels ?assignees ?issue_field_values ?type_ () =
     {
       title;
-      body;
+      body = Stdlib.Option.map Stdlib.Option.some body;
       state;
       status;
-      state_reason;
+      state_reason = Stdlib.Option.map Stdlib.Option.some state_reason;
       duplicate_issue_id;
-      milestone;
+      milestone = Stdlib.Option.map Stdlib.Option.some milestone;
       labels;
       assignees;
       issue_field_values;
-      type_;
+      type_ = Stdlib.Option.map Stdlib.Option.some type_;
     }
 end
 
@@ -2333,7 +2348,7 @@ module Add_labels_body_with_labels_labels_item_with_name = struct
     name : string;
     rationale : string option;
     suggest : bool option;
-    confidence : Update_body_labels_item_with_id_confidence.t option;
+    confidence : Add_labels_body_3_item_confidence.t option;
   }
 
   let jsont =
@@ -2349,7 +2364,7 @@ module Add_labels_body_with_labels_labels_item_with_name = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suggest)
     |> Jsont.Object.mem "confidence"
-         (Jsont.option Update_body_labels_item_with_id_confidence.jsont)
+         (Jsont.option Add_labels_body_3_item_confidence.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.confidence)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2410,7 +2425,7 @@ module Add_labels_body_3_item = struct
     name : string;
     rationale : string option;
     suggest : bool option;
-    confidence : Update_body_labels_item_with_id_confidence.t option;
+    confidence : Add_labels_body_3_item_confidence.t option;
   }
 
   let jsont =
@@ -2426,7 +2441,7 @@ module Add_labels_body_3_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.suggest)
     |> Jsont.Object.mem "confidence"
-         (Jsont.option Update_body_labels_item_with_id_confidence.jsont)
+         (Jsont.option Add_labels_body_3_item_confidence.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.confidence)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2484,12 +2499,11 @@ module Set_labels_body_1 = struct
   let make ?labels () = { labels }
 end
 
-module Set_labels_body_3_labels_item = struct
+module Set_labels_body_4_item = struct
   type t = { name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_labels_body_3_labels_item" (fun name ->
-        { name })
+    Jsont.Object.map ~kind:"Set_labels_body_4_item" (fun name -> { name })
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2498,12 +2512,12 @@ module Set_labels_body_3_labels_item = struct
 end
 
 module Set_labels_body_3 = struct
-  type t = { labels : Set_labels_body_3_labels_item.t list option }
+  type t = { labels : Set_labels_body_4_item.t list option }
 
   let jsont =
     Jsont.Object.map ~kind:"Set_labels_body_3" (fun labels -> { labels })
     |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.list Set_labels_body_3_labels_item.jsont))
+         (Jsont.option (Jsont.list Set_labels_body_4_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2516,7 +2530,7 @@ module Set_labels_body = struct
     | Set_labels_body_1 of Set_labels_body_1.t
     | List of string list
     | Set_labels_body_3 of Set_labels_body_3.t
-    | List_2 of Set_labels_body_3_labels_item.t list
+    | List_2 of Set_labels_body_4_item.t list
     | String of string
     | Other of Jsont.json
 
@@ -2536,7 +2550,7 @@ module Set_labels_body = struct
             Set_labels_body_3.jsont
             (fun x -> Set_labels_body_3 x);
           Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Set_labels_body_3_labels_item.jsont) (fun x -> List_2 x);
+            (Jsont.list Set_labels_body_4_item.jsont) (fun x -> List_2 x);
           Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
             Jsont.string (fun x -> String x);
         ]
@@ -2549,7 +2563,7 @@ module Set_labels_body = struct
           Openapi_runtime.Untagged.encode Set_labels_body_3.jsont x
       | List_2 x ->
           Openapi_runtime.Untagged.encode
-            (Jsont.list Set_labels_body_3_labels_item.jsont)
+            (Jsont.list Set_labels_body_4_item.jsont)
             x
       | String x -> Openapi_runtime.Untagged.encode Jsont.string x
       | Other j -> j

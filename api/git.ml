@@ -290,7 +290,13 @@ module Create_tree_body_tree_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?path ?mode ?type_ ?sha ?content () =
-    { path; mode; type_; sha; content }
+    {
+      path;
+      mode;
+      type_;
+      sha = Stdlib.Option.map Stdlib.Option.some sha;
+      content;
+    }
 end
 
 module Create_tree_body = struct

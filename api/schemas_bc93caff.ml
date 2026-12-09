@@ -42,7 +42,7 @@ module Pull_request_simple_labels_item = struct
     { id; node_id; url; name; description; color; default; archived_by }
 end
 
-module Pull_request_simple_head = struct
+module Pull_request_simple_base = struct
   type t = {
     label : string;
     ref : string;
@@ -52,7 +52,7 @@ module Pull_request_simple_head = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_simple_head"
+    Jsont.Object.map ~kind:"Pull_request_simple_base"
       (fun label ref repo sha user -> { label; ref; repo; sha; user })
     |> Jsont.Object.mem "label" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
@@ -99,9 +99,9 @@ module Pull_request_simple = struct
     assignees : Schemas_9dead1de.Simple_user.t list option;
     requested_reviewers : Schemas_9dead1de.Simple_user.t list option;
     requested_teams : Schemas_29f80392.Team.t list option;
-    head : Pull_request_simple_head.t;
-    base : Pull_request_simple_head.t;
-    links : Schemas_c6322d4f.Pull_request_simple_links.t;
+    head : Pull_request_simple_base.t;
+    base : Pull_request_simple_base.t;
+    links : Schemas_c6322d4f.Pull_request_links.t;
     author_association : Schemas_bb59995c.Author_association.t;
     auto_merge : Schemas_c6322d4f.Auto_merge.t option;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
@@ -261,13 +261,12 @@ module Pull_request_simple = struct
          (Jsont.option (Jsont.list Schemas_29f80392.Team.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.requested_teams)
-    |> Jsont.Object.mem "head" Pull_request_simple_head.jsont
+    |> Jsont.Object.mem "head" Pull_request_simple_base.jsont
          ~enc:(fun (r : t) -> r.head)
-    |> Jsont.Object.mem "base" Pull_request_simple_head.jsont
+    |> Jsont.Object.mem "base" Pull_request_simple_base.jsont
          ~enc:(fun (r : t) -> r.base)
-    |> Jsont.Object.mem "_links"
-         Schemas_c6322d4f.Pull_request_simple_links.jsont ~enc:(fun (r : t) ->
-           r.links)
+    |> Jsont.Object.mem "_links" Schemas_c6322d4f.Pull_request_links.jsont
+         ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.mem "author_association"
          Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
            r.author_association)

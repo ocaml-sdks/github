@@ -353,12 +353,12 @@ module
         (** The ID of the team or role selected as a bypass reviewer *)
     reviewer_type :
       Schemas_f13e2d82
-      .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+      .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
       .t;
         (** The type of the bypass reviewer *)
     mode :
       Schemas_f13e2d82
-      .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
+      .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
       .t
       option;
         (** The bypass mode for the reviewer *)
@@ -373,11 +373,11 @@ module
     reviewer_id:int64 ->
     reviewer_type:
       Schemas_f13e2d82
-      .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+      .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
       .t ->
     ?mode:
       Schemas_f13e2d82
-      .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
+      .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
       .t ->
     ?security_configuration_id:int64 ->
     unit ->
@@ -731,13 +731,13 @@ module Code_scanning_options : sig
     allow_advanced : bool option option;
         (** Whether to allow repos which use advanced setup
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allow_advanced = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?allow_advanced:bool option -> unit -> t
+  val make : ?allow_advanced:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -771,7 +771,7 @@ module Code_scanning_default_setup_options : sig
     runner_label : string option option;
         (** The label of the runner to use for code scanning default setup when runner_type is 'labeled'.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with runner_label = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -779,7 +779,7 @@ module Code_scanning_default_setup_options : sig
 
   val make :
     ?runner_type:Code_scanning_default_setup_options_runner_type.t ->
-    ?runner_label:string option ->
+    ?runner_label:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

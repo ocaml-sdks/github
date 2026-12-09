@@ -501,7 +501,7 @@ module Pull_request_review_comment_event_comment_user : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t option;
+    type_ : Schemas_4ab6ada6.Webhooks_user_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -529,7 +529,7 @@ module Pull_request_review_comment_event_comment_user : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t ->
+    ?type_:Schemas_4ab6ada6.Webhooks_user_type.t ->
     ?url:string ->
     ?user_view_type:string ->
     unit ->
@@ -594,7 +594,7 @@ module Pull_request_review_comment_event_comment : sig
     updated_at : Ptime.t option;
     html_url : string;
     pull_request_url : string;
-    links : Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links.t;
+    links : Schemas_4ab6ada6.Webhooks_review_comment_links.t;
     original_commit_id : string;
     reactions : Pull_request_review_comment_event_comment_reactions.t;
     in_reply_to_id : int64 option;
@@ -620,7 +620,7 @@ module Pull_request_review_comment_event_comment : sig
     ?updated_at:Ptime.t ->
     html_url:string ->
     pull_request_url:string ->
-    links:Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links.t ->
+    links:Schemas_4ab6ada6.Webhooks_review_comment_links.t ->
     original_commit_id:string ->
     reactions:Pull_request_review_comment_event_comment_reactions.t ->
     ?in_reply_to_id:int64 ->
@@ -665,7 +665,7 @@ module Pull_request_review_event_review : sig
     state : string option;
     html_url : string option;
     pull_request_url : string option;
-    links : Schemas_8f1a7ffd.Pull_request_review_event_review_links.t option;
+    links : Schemas_8f1a7ffd.Pull_request_review_links.t option;
     updated_at : string option;
   }
 
@@ -682,7 +682,7 @@ module Pull_request_review_event_review : sig
     ?state:string ->
     ?html_url:string ->
     ?pull_request_url:string ->
-    ?links:Schemas_8f1a7ffd.Pull_request_review_event_review_links.t ->
+    ?links:Schemas_8f1a7ffd.Pull_request_review_links.t ->
     ?updated_at:string ->
     unit ->
     t

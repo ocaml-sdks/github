@@ -50,12 +50,12 @@ struct
   let make ?include_ ?exclude ?protected () = { include_; exclude; protected }
 end
 
-module Actions_policy_org_conditions_with_repository_id_repository_id = struct
+module Actions_policy_conditions_with_repository_id_repository_id = struct
   type t = { repository_ids : int64 list option }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Actions_policy_org_conditions_with_repository_id_repository_id"
+      ~kind:"Actions_policy_conditions_with_repository_id_repository_id"
       (fun repository_ids -> { repository_ids })
     |> Jsont.Object.mem "repository_ids"
          (Jsont.option (Jsont.list Openapi_runtime.int64))

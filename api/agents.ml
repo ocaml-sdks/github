@@ -6,17 +6,6 @@ module Actions_public_key = Schemas_e72e58b5.Actions_public_key
 module Actions_secret = Schemas_e72e58b5.Actions_secret
 module Actions_variable = Schemas_e72e58b5.Actions_variable
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Empty_object = Schemas_a044a305.Empty_object
 
 module Fork_event_forkee_pull_request_creation_policy =
@@ -45,11 +34,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -65,6 +54,16 @@ module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module Simple_user = Schemas_9dead1de.Simple_user
 

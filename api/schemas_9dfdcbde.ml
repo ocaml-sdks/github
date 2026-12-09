@@ -566,13 +566,12 @@ module Repository = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.topics)
-    |> Jsont.Object.mem "has_issues" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_issues)
-    |> Jsont.Object.mem "has_projects"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_projects)
-    |> Jsont.Object.mem "has_wiki" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_wiki)
+    |> Jsont.Object.mem "has_issues" (Openapi_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.has_issues)
+    |> Jsont.Object.mem "has_projects" (Openapi_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.has_projects)
+    |> Jsont.Object.mem "has_wiki" (Openapi_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.has_wiki)
     |> Jsont.Object.mem "has_pages" (Openapi_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.has_pages)
     |> Jsont.Object.mem "has_discussions" (Jsont.option Jsont.bool)
@@ -664,9 +663,9 @@ module Repository = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~id ~node_id ~name ~full_name ?license ~forks ?permissions ~owner
-      ~private_ ~html_url ?description ~fork ~url ~archive_url ~assignees_url
-      ~blobs_url ~branches_url ~collaborators_url ~comments_url ~commits_url
-      ~compare_url ~contents_url ~contributors_url ~deployments_url
+      ?(private_ = false) ~html_url ?description ~fork ~url ~archive_url
+      ~assignees_url ~blobs_url ~branches_url ~collaborators_url ~comments_url
+      ~commits_url ~compare_url ~contents_url ~contributors_url ~deployments_url
       ~downloads_url ~events_url ~forks_url ~git_commits_url ~git_refs_url
       ~git_tags_url ~git_url ~issue_comment_url ~issue_events_url ~issues_url
       ~keys_url ~labels_url ~languages_url ~merges_url ~milestones_url
@@ -674,16 +673,16 @@ module Repository = struct
       ~statuses_url ~subscribers_url ~subscription_url ~tags_url ~teams_url
       ~trees_url ~clone_url ?mirror_url ~hooks_url ~svn_url ?homepage ?language
       ~forks_count ~stargazers_count ~watchers_count ~size ~default_branch
-      ~open_issues_count ?is_template ?topics ~has_issues ~has_projects
-      ~has_wiki ~has_pages ?has_discussions ?has_pull_requests
-      ?pull_request_creation_policy ~archived ~disabled ?visibility ?pushed_at
-      ?created_at ?updated_at ?allow_rebase_merge ?temp_clone_token
-      ?allow_squash_merge ?allow_auto_merge ?delete_branch_on_merge
-      ?allow_update_branch ?squash_merge_commit_title
-      ?squash_merge_commit_message ?merge_commit_title ?merge_commit_message
-      ?allow_merge_commit ?allow_forking ?web_commit_signoff_required
-      ~open_issues ~watchers ?starred_at ?anonymous_access_enabled
-      ?code_search_index_status () =
+      ~open_issues_count ?is_template ?topics ?(has_issues = true)
+      ?(has_projects = true) ?(has_wiki = true) ~has_pages ?has_discussions
+      ?has_pull_requests ?pull_request_creation_policy ?(archived = false)
+      ~disabled ?visibility ?pushed_at ?created_at ?updated_at
+      ?allow_rebase_merge ?temp_clone_token ?allow_squash_merge
+      ?allow_auto_merge ?delete_branch_on_merge ?allow_update_branch
+      ?squash_merge_commit_title ?squash_merge_commit_message
+      ?merge_commit_title ?merge_commit_message ?allow_merge_commit
+      ?allow_forking ?web_commit_signoff_required ~open_issues ~watchers
+      ?starred_at ?anonymous_access_enabled ?code_search_index_status () =
     {
       id;
       node_id;

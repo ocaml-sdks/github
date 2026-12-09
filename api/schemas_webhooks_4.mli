@@ -4,8 +4,8 @@
 
 (** Type of the [license] member of {!Github_api.Webhook_issues_opened_changes_old_repository.t}.
 
-@canonical Github_api.Webhook_issues_opened_changes_old_repository_license *)
-module Webhook_issues_opened_changes_old_repository_license : sig
+@canonical Github_api.Webhooks_pull_request_5_base_repo_license *)
+module Webhooks_pull_request_5_base_repo_license : sig
   type t = {
     key : string;
     name : string;
@@ -30,8 +30,8 @@ end
 
 (** Type of the [pushed_at] member of {!Github_api.Webhook_issues_opened_changes_old_repository.t}.
 
-@canonical Github_api.Webhook_issues_opened_changes_old_repository_pushed_at *)
-module Webhook_issues_opened_changes_old_repository_pushed_at : sig
+@canonical Github_api.Webhooks_pull_request_5_base_repo_pushed_at *)
+module Webhooks_pull_request_5_base_repo_pushed_at : sig
   type t =
     | Int of int64
     | Date_time of Ptime.t
@@ -43,8 +43,8 @@ end
 
 (** Type of the [visibility] member of {!Github_api.Webhook_issues_opened_changes_old_repository.t}.
 
-@canonical Github_api.Webhook_issues_opened_changes_old_repository_visibility *)
-module Webhook_issues_opened_changes_old_repository_visibility : sig
+@canonical Github_api.Webhooks_pull_request_5_base_repo_visibility *)
+module Webhooks_pull_request_5_base_repo_visibility : sig
   type t =
     | Public
     | Private
@@ -77,7 +77,10 @@ module Webhook_issues_opened_changes_old_repository : sig
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -89,8 +92,7 @@ module Webhook_issues_opened_changes_old_repository : sig
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     custom_properties : Jsont.json option;
         (** The custom properties that were defined for the repository. The keys are the custom property names, and the values are the corresponding custom property values. *)
     default_branch : string;  (** The default branch of the repository. *)
@@ -117,11 +119,20 @@ module Webhook_issues_opened_changes_old_repository : sig
     pull_request_creation_policy :
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
         (** The policy controlling who can create pull requests: all or collaborators_only. *)
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
     homepage : string option;
     hooks_url : string;
     html_url : string;
@@ -134,7 +145,7 @@ module Webhook_issues_opened_changes_old_repository : sig
     labels_url : string;
     language : string option;
     languages_url : string;
-    license : Webhook_issues_opened_changes_old_repository_license.t option;
+    license : Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merges_url : string;
     milestones_url : string;
@@ -145,12 +156,12 @@ module Webhook_issues_opened_changes_old_repository : sig
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
-    pushed_at : Webhook_issues_opened_changes_old_repository_pushed_at.t option;
+    pushed_at : Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
@@ -168,7 +179,7 @@ module Webhook_issues_opened_changes_old_repository : sig
     trees_url : string;
     updated_at : Ptime.t option;
     url : string;
-    visibility : Webhook_issues_opened_changes_old_repository_visibility.t;
+    visibility : Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
     web_commit_signoff_required : bool option;
@@ -186,7 +197,7 @@ module Webhook_issues_opened_changes_old_repository : sig
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -197,9 +208,7 @@ module Webhook_issues_opened_changes_old_repository : sig
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     ?custom_properties:Jsont.json ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
@@ -221,11 +230,11 @@ module Webhook_issues_opened_changes_old_repository : sig
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
-    has_downloads:bool ->
-    has_issues:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
     ?homepage:string ->
     hooks_url:string ->
     html_url:string ->
@@ -238,7 +247,7 @@ module Webhook_issues_opened_changes_old_repository : sig
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     merges_url:string ->
     milestones_url:string ->
@@ -249,12 +258,12 @@ module Webhook_issues_opened_changes_old_repository : sig
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:Webhook_issues_opened_changes_old_repository_pushed_at.t ->
+    ?pushed_at:Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
@@ -272,7 +281,7 @@ module Webhook_issues_opened_changes_old_repository : sig
     trees_url:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    visibility:Webhook_issues_opened_changes_old_repository_visibility.t ->
+    visibility:Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     ?web_commit_signoff_required:bool ->
@@ -311,8 +320,8 @@ module Webhook_issues_opened_issue : sig
   type t = {
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
-    assignees : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
+    assignees : Schemas_4ab6ada6.Webhooks_release_author.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string option;  (** Contents of the issue *)
@@ -325,8 +334,7 @@ module Webhook_issues_opened_issue : sig
     html_url : string;
     id : int64;
     labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list
-      option;
+      Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list option;
     labels_url : string;
     locked : bool option;
     milestone : Schemas_webhooks_3.Webhooks_issue_milestone.t option;
@@ -337,9 +345,7 @@ module Webhook_issues_opened_issue : sig
       Schemas_webhooks_3.Webhook_issues_edited_issue_performed_via_github_app.t
       option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_pull_request.t
-      option;
+    pull_request : Schemas_webhooks_3.Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     repository_url : string;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
@@ -348,8 +354,7 @@ module Webhook_issues_opened_issue : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Schemas_webhooks_3.Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_state.t option;
+    state : Schemas_webhooks_3.Webhooks_issue_state.t option;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -368,8 +373,8 @@ module Webhook_issues_opened_issue : sig
 
   val make :
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
-    assignees:Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list ->
+    ?assignee:Schemas_4ab6ada6.Webhooks_release_author.t ->
+    assignees:Schemas_4ab6ada6.Webhooks_release_author.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     ?closed_at:Ptime.t ->
@@ -380,8 +385,7 @@ module Webhook_issues_opened_issue : sig
     events_url:string ->
     html_url:string ->
     id:int64 ->
-    ?labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    ?labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     labels_url:string ->
     ?locked:bool ->
     ?milestone:Schemas_webhooks_3.Webhooks_issue_milestone.t ->
@@ -389,15 +393,14 @@ module Webhook_issues_opened_issue : sig
     number:int ->
     ?performed_via_github_app:
       Schemas_webhooks_3.Webhook_issues_edited_issue_performed_via_github_app.t ->
-    ?pull_request:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_pull_request.t ->
+    ?pull_request:Schemas_webhooks_3.Webhooks_issue_pull_request.t ->
     reactions:Schemas_4ab6ada6.Discussion_reactions.t ->
     repository_url:string ->
     ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Schemas_webhooks_3.Webhooks_issue_status.t ->
-    ?state:Schemas_webhooks_3.Webhook_issue_comment_created_issue_state.t ->
+    ?state:Schemas_webhooks_3.Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
@@ -414,7 +417,7 @@ end
 (** @canonical Github_api.Webhook_issues_opened *)
 module Webhook_issues_opened : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["opened"]: [make] sets it. *)
     changes : Webhook_issues_opened_changes.t option;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -433,7 +436,6 @@ module Webhook_issues_opened : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?changes:Webhook_issues_opened_changes.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -453,8 +455,8 @@ module Webhooks_issue_2 : sig
   type t = {
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
-    assignees : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
+    assignees : Schemas_4ab6ada6.Webhooks_release_author.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string option;  (** Contents of the issue *)
@@ -469,20 +471,14 @@ module Webhooks_issue_2 : sig
     labels : Schemas_webhooks_2.Webhooks_label.t list option;
     labels_url : string;
     locked : bool option;
-    milestone :
-      Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone.t option;
+    milestone : Schemas_webhooks_3.Webhooks_issue_2_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
     number : int;
     performed_via_github_app :
-      Schemas_webhooks_3
-      .Webhook_issues_opened_changes_old_issue_performed_via_github_app
-      .t
-      option;
+      Schemas_webhooks_3.Webhooks_issue_2_performed_via_github_app.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_pull_request.t
-      option;
+    pull_request : Schemas_webhooks_3.Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
@@ -493,8 +489,7 @@ module Webhooks_issue_2 : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Schemas_webhooks_3.Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_state.t option;
+    state : Schemas_webhooks_3.Webhooks_issue_state.t option;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -511,8 +506,8 @@ module Webhooks_issue_2 : sig
 
   val make :
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
-    assignees:Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list ->
+    ?assignee:Schemas_4ab6ada6.Webhooks_release_author.t ->
+    assignees:Schemas_4ab6ada6.Webhooks_release_author.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     ?closed_at:Ptime.t ->
@@ -526,15 +521,12 @@ module Webhooks_issue_2 : sig
     ?labels:Schemas_webhooks_2.Webhooks_label.t list ->
     labels_url:string ->
     ?locked:bool ->
-    ?milestone:Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone.t ->
+    ?milestone:Schemas_webhooks_3.Webhooks_issue_2_milestone.t ->
     node_id:string ->
     number:int ->
     ?performed_via_github_app:
-      Schemas_webhooks_3
-      .Webhook_issues_opened_changes_old_issue_performed_via_github_app
-      .t ->
-    ?pull_request:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_pull_request.t ->
+      Schemas_webhooks_3.Webhooks_issue_2_performed_via_github_app.t ->
+    ?pull_request:Schemas_webhooks_3.Webhooks_issue_pull_request.t ->
     reactions:Schemas_4ab6ada6.Discussion_reactions.t ->
     repository_url:string ->
     ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
@@ -542,7 +534,7 @@ module Webhooks_issue_2 : sig
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Schemas_webhooks_3.Webhooks_issue_status.t ->
-    ?state:Schemas_webhooks_3.Webhook_issue_comment_created_issue_state.t ->
+    ?state:Schemas_webhooks_3.Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
@@ -558,7 +550,7 @@ end
 (** @canonical Github_api.Webhook_issues_pinned *)
 module Webhook_issues_pinned : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["pinned"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -576,7 +568,6 @@ module Webhook_issues_pinned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Webhooks_issue_2.t ->
@@ -644,11 +635,7 @@ module Webhook_issues_reopened_issue_performed_via_github_app : sig
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner :
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t
-      option;
+    owner : Schemas_webhooks_3.Webhooks_release_1_author.t option;
     permissions :
       Schemas_webhooks.Webhook_check_suite_completed_check_suite_app_permissions
       .t
@@ -674,10 +661,7 @@ module Webhook_issues_reopened_issue_performed_via_github_app : sig
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t ->
+    ?owner:Schemas_webhooks_3.Webhooks_release_1_author.t ->
     ?permissions:
       Schemas_webhooks.Webhook_check_suite_completed_check_suite_app_permissions
       .t ->
@@ -695,8 +679,7 @@ module Webhook_issues_reopened_issue : sig
   type t = {
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
-    assignee :
-      Schemas_webhooks_3.Webhook_issues_milestoned_issue_assignee.t option;
+    assignee : Schemas_webhooks_3.Webhooks_alert_dismisser.t option;
     assignees :
       Schemas_webhooks_3.Webhook_issues_demilestoned_issue_assignee.t option
       list;
@@ -715,18 +698,15 @@ module Webhook_issues_reopened_issue : sig
     labels_url : string;
     locked : bool option;
     milestone :
-      Schemas_webhooks_3.Webhook_issues_demilestoned_issue_milestone.t option;
+      Schemas_webhooks_3.Webhook_issues_reopened_issue_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
     number : int;
     performed_via_github_app :
       Webhook_issues_reopened_issue_performed_via_github_app.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_pull_request.t
-      option;
-    reactions :
-      Schemas_webhooks_3.Webhook_issues_demilestoned_issue_reactions.t;
+    pull_request : Schemas_webhooks_3.Webhooks_issue_pull_request.t option;
+    reactions : Schemas_webhooks_3.Webhooks_release_1_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
         (** Comments provide a way for people to collaborate on an issue. *)
@@ -736,14 +716,14 @@ module Webhook_issues_reopened_issue : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Schemas_webhooks_3.Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state : Schemas_webhooks_3.Webhook_issue_comment_created_issue_state.t;
+    state : Schemas_webhooks_3.Webhooks_issue_state.t;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
     title : string;  (** Title of the issue *)
     updated_at : Ptime.t option;
     url : string;  (** URL for the issue *)
-    user : Schemas_webhooks_3.Webhook_issues_demilestoned_issue_user.t option;
+    user : Schemas_webhooks_3.Webhook_issues_reopened_issue_user.t option;
     type_ : Schemas_6ee156b4.Issue_type.t option;
         (** The type assigned to the issue. This is only present for issues in repositories where issue types are supported. *)
   }
@@ -753,7 +733,7 @@ module Webhook_issues_reopened_issue : sig
 
   val make :
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Schemas_webhooks_3.Webhook_issues_milestoned_issue_assignee.t ->
+    ?assignee:Schemas_webhooks_3.Webhooks_alert_dismisser.t ->
     assignees:
       Schemas_webhooks_3.Webhook_issues_demilestoned_issue_assignee.t option
       list ->
@@ -770,27 +750,26 @@ module Webhook_issues_reopened_issue : sig
     ?labels:Webhook_issues_reopened_issue_labels_item.t option list ->
     labels_url:string ->
     ?locked:bool ->
-    ?milestone:Schemas_webhooks_3.Webhook_issues_demilestoned_issue_milestone.t ->
+    ?milestone:Schemas_webhooks_3.Webhook_issues_reopened_issue_milestone.t ->
     node_id:string ->
     number:int ->
     ?performed_via_github_app:
       Webhook_issues_reopened_issue_performed_via_github_app.t ->
-    ?pull_request:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_pull_request.t ->
-    reactions:Schemas_webhooks_3.Webhook_issues_demilestoned_issue_reactions.t ->
+    ?pull_request:Schemas_webhooks_3.Webhooks_issue_pull_request.t ->
+    reactions:Schemas_webhooks_3.Webhooks_release_1_reactions.t ->
     repository_url:string ->
     ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
     ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Schemas_webhooks_3.Webhooks_issue_status.t ->
-    state:Schemas_webhooks_3.Webhook_issue_comment_created_issue_state.t ->
+    state:Schemas_webhooks_3.Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhook_issues_demilestoned_issue_user.t ->
+    ?user:Schemas_webhooks_3.Webhook_issues_reopened_issue_user.t ->
     ?type_:Schemas_6ee156b4.Issue_type.t ->
     unit ->
     t
@@ -800,7 +779,7 @@ end
 (** @canonical Github_api.Webhook_issues_reopened *)
 module Webhook_issues_reopened : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["reopened"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -818,7 +797,6 @@ module Webhook_issues_reopened : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Webhook_issues_reopened_issue.t ->
@@ -976,7 +954,7 @@ end
 (** @canonical Github_api.Webhook_issues_status_changed *)
 module Webhook_issues_status_changed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["status_changed"]: [make] sets it. *)
     changes : Webhook_issues_status_changed_changes.t;
         (** The changes to the issue. [state] and [state_reason] are only included when the status change also closed or reopened the issue, or changed the reason it was closed. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -998,7 +976,6 @@ module Webhook_issues_status_changed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Webhook_issues_status_changed_changes.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -1019,8 +996,8 @@ module Webhook_issues_transferred_changes_new_issue : sig
   type t = {
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
-    assignees : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
+    assignees : Schemas_4ab6ada6.Webhooks_release_author.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string option;  (** Contents of the issue *)
@@ -1033,24 +1010,17 @@ module Webhook_issues_transferred_changes_new_issue : sig
     html_url : string;
     id : int64;
     labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list
-      option;
+      Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list option;
     labels_url : string;
     locked : bool option;
-    milestone :
-      Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone.t option;
+    milestone : Schemas_webhooks_3.Webhooks_issue_2_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
     number : int;
     performed_via_github_app :
-      Schemas_webhooks_3
-      .Webhook_issues_opened_changes_old_issue_performed_via_github_app
-      .t
-      option;
+      Schemas_webhooks_3.Webhooks_issue_2_performed_via_github_app.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_pull_request.t
-      option;
+    pull_request : Schemas_webhooks_3.Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
@@ -1061,8 +1031,7 @@ module Webhook_issues_transferred_changes_new_issue : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Schemas_webhooks_3.Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_state.t option;
+    state : Schemas_webhooks_3.Webhooks_issue_state.t option;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -1079,8 +1048,8 @@ module Webhook_issues_transferred_changes_new_issue : sig
 
   val make :
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
-    assignees:Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list ->
+    ?assignee:Schemas_4ab6ada6.Webhooks_release_author.t ->
+    assignees:Schemas_4ab6ada6.Webhooks_release_author.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     ?closed_at:Ptime.t ->
@@ -1091,19 +1060,15 @@ module Webhook_issues_transferred_changes_new_issue : sig
     events_url:string ->
     html_url:string ->
     id:int64 ->
-    ?labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    ?labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     labels_url:string ->
     ?locked:bool ->
-    ?milestone:Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone.t ->
+    ?milestone:Schemas_webhooks_3.Webhooks_issue_2_milestone.t ->
     node_id:string ->
     number:int ->
     ?performed_via_github_app:
-      Schemas_webhooks_3
-      .Webhook_issues_opened_changes_old_issue_performed_via_github_app
-      .t ->
-    ?pull_request:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_pull_request.t ->
+      Schemas_webhooks_3.Webhooks_issue_2_performed_via_github_app.t ->
+    ?pull_request:Schemas_webhooks_3.Webhooks_issue_pull_request.t ->
     reactions:Schemas_4ab6ada6.Discussion_reactions.t ->
     repository_url:string ->
     ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
@@ -1111,7 +1076,7 @@ module Webhook_issues_transferred_changes_new_issue : sig
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Schemas_webhooks_3.Webhooks_issue_status.t ->
-    ?state:Schemas_webhooks_3.Webhook_issue_comment_created_issue_state.t ->
+    ?state:Schemas_webhooks_3.Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
@@ -1126,8 +1091,8 @@ end
 
 (** A git repository
 
-@canonical Github_api.Webhook_issues_transferred_changes_new_repository *)
-module Webhook_issues_transferred_changes_new_repository : sig
+@canonical Github_api.Webhook_push_repository *)
+module Webhook_push_repository : sig
   type t = {
     allow_auto_merge : bool option;
         (** Whether to allow auto-merge for pull requests. *)
@@ -1140,7 +1105,10 @@ module Webhook_issues_transferred_changes_new_repository : sig
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -1152,8 +1120,7 @@ module Webhook_issues_transferred_changes_new_repository : sig
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     custom_properties : Jsont.json option;
         (** The custom properties that were defined for the repository. The keys are the custom property names, and the values are the corresponding custom property values. *)
     default_branch : string;  (** The default branch of the repository. *)
@@ -1174,12 +1141,24 @@ module Webhook_issues_transferred_changes_new_repository : sig
     git_refs_url : string;
     git_tags_url : string;
     git_url : string;
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
-    has_discussions : bool;  (** Whether discussions are enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
+    has_discussions : bool;
+        (** Whether discussions are enabled.
+
+Default: [false]. *)
     has_pull_requests : bool option;  (** Whether pull requests are enabled. *)
     pull_request_creation_policy :
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
@@ -1196,7 +1175,7 @@ module Webhook_issues_transferred_changes_new_repository : sig
     labels_url : string;
     language : string option;
     languages_url : string;
-    license : Webhook_issues_opened_changes_old_repository_license.t option;
+    license : Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merges_url : string;
     milestones_url : string;
@@ -1207,12 +1186,12 @@ module Webhook_issues_transferred_changes_new_repository : sig
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
-    pushed_at : Webhook_issues_opened_changes_old_repository_pushed_at.t option;
+    pushed_at : Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
@@ -1230,7 +1209,7 @@ module Webhook_issues_transferred_changes_new_repository : sig
     trees_url : string;
     updated_at : Ptime.t option;
     url : string;
-    visibility : Webhook_issues_opened_changes_old_repository_visibility.t;
+    visibility : Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
     web_commit_signoff_required : bool option;
@@ -1248,7 +1227,7 @@ module Webhook_issues_transferred_changes_new_repository : sig
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -1259,9 +1238,7 @@ module Webhook_issues_transferred_changes_new_repository : sig
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     ?custom_properties:Jsont.json ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
@@ -1279,12 +1256,12 @@ module Webhook_issues_transferred_changes_new_repository : sig
     git_refs_url:string ->
     git_tags_url:string ->
     git_url:string ->
-    has_downloads:bool ->
-    has_issues:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
-    has_discussions:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
+    ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
@@ -1300,7 +1277,7 @@ module Webhook_issues_transferred_changes_new_repository : sig
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     merges_url:string ->
     milestones_url:string ->
@@ -1311,12 +1288,12 @@ module Webhook_issues_transferred_changes_new_repository : sig
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:Webhook_issues_opened_changes_old_repository_pushed_at.t ->
+    ?pushed_at:Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
@@ -1334,7 +1311,7 @@ module Webhook_issues_transferred_changes_new_repository : sig
     trees_url:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    visibility:Webhook_issues_opened_changes_old_repository_visibility.t ->
+    visibility:Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     ?web_commit_signoff_required:bool ->
@@ -1350,8 +1327,7 @@ module Webhook_issues_transferred_changes : sig
   type t = {
     new_issue : Webhook_issues_transferred_changes_new_issue.t;
         (** The {{:https://docs.github.com/rest/issues/issues#get-an-issue} issue} itself. *)
-    new_repository : Webhook_issues_transferred_changes_new_repository.t;
-        (** A git repository *)
+    new_repository : Webhook_push_repository.t;  (** A git repository *)
   }
 
   val jsont : t Jsont.t
@@ -1359,7 +1335,7 @@ module Webhook_issues_transferred_changes : sig
 
   val make :
     new_issue:Webhook_issues_transferred_changes_new_issue.t ->
-    new_repository:Webhook_issues_transferred_changes_new_repository.t ->
+    new_repository:Webhook_push_repository.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1368,7 +1344,7 @@ end
 (** @canonical Github_api.Webhook_issues_transferred *)
 module Webhook_issues_transferred : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["transferred"]: [make] sets it. *)
     changes : Webhook_issues_transferred_changes.t;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -1387,7 +1363,6 @@ module Webhook_issues_transferred : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Webhook_issues_transferred_changes.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -1403,7 +1378,7 @@ end
 (** @canonical Github_api.Webhook_issues_typed *)
 module Webhook_issues_typed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["typed"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -1423,7 +1398,6 @@ module Webhook_issues_typed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Schemas_webhooks_3.Webhooks_issue.t ->
@@ -1460,9 +1434,7 @@ module Webhooks_user_mannequin : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee_type.t
-      option;
+    type_ : Schemas_webhooks_3.Webhooks_user_mannequin_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -1490,8 +1462,7 @@ module Webhooks_user_mannequin : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee_type.t ->
+    ?type_:Schemas_webhooks_3.Webhooks_user_mannequin_type.t ->
     ?url:string ->
     ?user_view_type:string ->
     unit ->
@@ -1502,7 +1473,10 @@ end
 (** @canonical Github_api.Webhook_issues_unassigned *)
 module Webhook_issues_unassigned : sig
   type t = {
-    action : string;  (** The action that was performed. *)
+    action : string;
+        (** The action that was performed.
+
+Always ["unassigned"]: [make] sets it. *)
     assignee : Webhooks_user_mannequin.t option;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -1521,7 +1495,6 @@ module Webhook_issues_unassigned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?assignee:Webhooks_user_mannequin.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -1537,7 +1510,7 @@ end
 (** @canonical Github_api.Webhook_issues_unlabeled *)
 module Webhook_issues_unlabeled : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["unlabeled"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -1556,7 +1529,6 @@ module Webhook_issues_unlabeled : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Schemas_webhooks_3.Webhooks_issue.t ->
@@ -1578,7 +1550,7 @@ module Webhook_issues_unlocked_issue_performed_via_github_app : sig
     description : string option;
     events :
       Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_events_item
+      .Webhook_issues_unlocked_issue_performed_via_github_app_events_item
       .t
       list
       option;
@@ -1588,14 +1560,10 @@ module Webhook_issues_unlocked_issue_performed_via_github_app : sig
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner :
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t
-      option;
+    owner : Schemas_webhooks_3.Webhooks_release_1_author.t option;
     permissions :
       Schemas_webhooks_2
-      .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+      .Webhook_issues_locked_issue_performed_via_github_app_permissions
       .t
       option;
         (** The set of permissions for the GitHub app *)
@@ -1611,7 +1579,7 @@ module Webhook_issues_unlocked_issue_performed_via_github_app : sig
     ?description:string ->
     ?events:
       Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_events_item
+      .Webhook_issues_unlocked_issue_performed_via_github_app_events_item
       .t
       list ->
     ?external_url:string ->
@@ -1619,13 +1587,10 @@ module Webhook_issues_unlocked_issue_performed_via_github_app : sig
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t ->
+    ?owner:Schemas_webhooks_3.Webhooks_release_1_author.t ->
     ?permissions:
       Schemas_webhooks_2
-      .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+      .Webhook_issues_locked_issue_performed_via_github_app_permissions
       .t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
@@ -1641,17 +1606,8 @@ module Webhook_issues_unlocked_issue : sig
   type t = {
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
-    assignee :
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t
-      option;
-    assignees :
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t
-      option
-      list;
+    assignee : Schemas_webhooks_3.Webhooks_release_1_author.t option;
+    assignees : Schemas_webhooks_3.Webhooks_release_1_author.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string option;  (** Contents of the issue *)
@@ -1664,8 +1620,7 @@ module Webhook_issues_unlocked_issue : sig
     html_url : string;
     id : int64;
     labels :
-      Schemas_webhooks_3.Webhook_issues_demilestoned_issue_labels_item.t option
-      list
+      Schemas_webhooks_3.Webhook_issues_locked_issue_labels_item.t option list
       option;
     labels_url : string;
     locked : bool;
@@ -1677,11 +1632,8 @@ module Webhook_issues_unlocked_issue : sig
     performed_via_github_app :
       Webhook_issues_unlocked_issue_performed_via_github_app.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_pull_request.t
-      option;
-    reactions :
-      Schemas_webhooks_3.Webhook_issues_demilestoned_issue_reactions.t;
+    pull_request : Schemas_webhooks_3.Webhooks_issue_pull_request.t option;
+    reactions : Schemas_webhooks_3.Webhooks_release_1_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
         (** Comments provide a way for people to collaborate on an issue. *)
@@ -1691,8 +1643,7 @@ module Webhook_issues_unlocked_issue : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Schemas_webhooks_3.Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_state.t option;
+    state : Schemas_webhooks_3.Webhooks_issue_state.t option;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -1709,16 +1660,8 @@ module Webhook_issues_unlocked_issue : sig
 
   val make :
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
-    ?assignee:
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t ->
-    assignees:
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t
-      option
-      list ->
+    ?assignee:Schemas_webhooks_3.Webhooks_release_1_author.t ->
+    assignees:Schemas_webhooks_3.Webhooks_release_1_author.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     ?closed_at:Ptime.t ->
@@ -1730,8 +1673,7 @@ module Webhook_issues_unlocked_issue : sig
     html_url:string ->
     id:int64 ->
     ?labels:
-      Schemas_webhooks_3.Webhook_issues_demilestoned_issue_labels_item.t option
-      list ->
+      Schemas_webhooks_3.Webhook_issues_locked_issue_labels_item.t option list ->
     labels_url:string ->
     locked:bool ->
     ?milestone:Schemas_webhooks_3.Webhook_issues_locked_issue_milestone.t ->
@@ -1739,16 +1681,15 @@ module Webhook_issues_unlocked_issue : sig
     number:int ->
     ?performed_via_github_app:
       Webhook_issues_unlocked_issue_performed_via_github_app.t ->
-    ?pull_request:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_pull_request.t ->
-    reactions:Schemas_webhooks_3.Webhook_issues_demilestoned_issue_reactions.t ->
+    ?pull_request:Schemas_webhooks_3.Webhooks_issue_pull_request.t ->
+    reactions:Schemas_webhooks_3.Webhooks_release_1_reactions.t ->
     repository_url:string ->
     ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
     ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Schemas_webhooks_3.Webhooks_issue_status.t ->
-    ?state:Schemas_webhooks_3.Webhook_issue_comment_created_issue_state.t ->
+    ?state:Schemas_webhooks_3.Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
@@ -1764,7 +1705,7 @@ end
 (** @canonical Github_api.Webhook_issues_unlocked *)
 module Webhook_issues_unlocked : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["unlocked"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -1782,7 +1723,6 @@ module Webhook_issues_unlocked : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Webhook_issues_unlocked_issue.t ->
@@ -1797,7 +1737,7 @@ end
 (** @canonical Github_api.Webhook_issues_unpinned *)
 module Webhook_issues_unpinned : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["unpinned"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -1815,7 +1755,6 @@ module Webhook_issues_unpinned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Webhooks_issue_2.t ->
@@ -1830,7 +1769,7 @@ end
 (** @canonical Github_api.Webhook_issues_untyped *)
 module Webhook_issues_untyped : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["untyped"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -1850,7 +1789,6 @@ module Webhook_issues_untyped : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Schemas_webhooks_3.Webhooks_issue.t ->
@@ -1973,7 +1911,7 @@ end
 (** @canonical Github_api.Webhook_label_archived *)
 module Webhook_label_archived : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["archived"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -1990,7 +1928,6 @@ module Webhook_label_archived : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     label:Webhooks_label_archived.t ->
@@ -2005,7 +1942,7 @@ end
 (** @canonical Github_api.Webhook_label_created *)
 module Webhook_label_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -2022,7 +1959,6 @@ module Webhook_label_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     label:Schemas_webhooks_2.Webhooks_label.t ->
@@ -2037,7 +1973,7 @@ end
 (** @canonical Github_api.Webhook_label_deleted *)
 module Webhook_label_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -2054,7 +1990,6 @@ module Webhook_label_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     label:Schemas_webhooks_2.Webhooks_label.t ->
@@ -2084,8 +2019,8 @@ end
 
 (** Type of the [description] member of {!Github_api.Webhook_label_edited_changes.t}.
 
-@canonical Github_api.Webhook_label_edited_changes_description *)
-module Webhook_label_edited_changes_description : sig
+@canonical Github_api.Webhook_team_edited_changes_description *)
+module Webhook_team_edited_changes_description : sig
   type t = {
     from : string;
         (** The previous version of the description if the action was [edited]. *)
@@ -2100,8 +2035,8 @@ end
 
 (** Type of the [name] member of {!Github_api.Webhook_label_edited_changes.t}.
 
-@canonical Github_api.Webhook_label_edited_changes_name *)
-module Webhook_label_edited_changes_name : sig
+@canonical Github_api.Webhook_team_edited_changes_name *)
+module Webhook_team_edited_changes_name : sig
   type t = {
     from : string;
         (** The previous version of the name if the action was [edited]. *)
@@ -2120,8 +2055,8 @@ end
 module Webhook_label_edited_changes : sig
   type t = {
     color : Webhook_label_edited_changes_color.t option;
-    description : Webhook_label_edited_changes_description.t option;
-    name : Webhook_label_edited_changes_name.t option;
+    description : Webhook_team_edited_changes_description.t option;
+    name : Webhook_team_edited_changes_name.t option;
   }
 
   val jsont : t Jsont.t
@@ -2129,8 +2064,8 @@ module Webhook_label_edited_changes : sig
 
   val make :
     ?color:Webhook_label_edited_changes_color.t ->
-    ?description:Webhook_label_edited_changes_description.t ->
-    ?name:Webhook_label_edited_changes_name.t ->
+    ?description:Webhook_team_edited_changes_description.t ->
+    ?name:Webhook_team_edited_changes_name.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2139,7 +2074,7 @@ end
 (** @canonical Github_api.Webhook_label_edited *)
 module Webhook_label_edited : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["edited"]: [make] sets it. *)
     changes : Webhook_label_edited_changes.t option;
         (** The changes to the label if the action was [edited]. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -2158,7 +2093,6 @@ module Webhook_label_edited : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?changes:Webhook_label_edited_changes.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -2281,7 +2215,7 @@ end
 (** @canonical Github_api.Webhook_label_unarchived *)
 module Webhook_label_unarchived : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["unarchived"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -2298,7 +2232,6 @@ module Webhook_label_unarchived : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     label:Webhooks_label_unarchived.t ->
@@ -2513,7 +2446,7 @@ end
 (** @canonical Github_api.Webhook_marketplace_purchase_cancelled *)
 module Webhook_marketplace_purchase_cancelled : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["cancelled"]: [make] sets it. *)
     effective_date : string;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -2533,7 +2466,6 @@ module Webhook_marketplace_purchase_cancelled : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     effective_date:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -2580,7 +2512,7 @@ end
 (** @canonical Github_api.Webhook_marketplace_purchase_changed *)
 module Webhook_marketplace_purchase_changed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["changed"]: [make] sets it. *)
     effective_date : string;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -2601,7 +2533,6 @@ module Webhook_marketplace_purchase_changed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     effective_date:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -2649,7 +2580,7 @@ end
 (** @canonical Github_api.Webhook_marketplace_purchase_pending_change *)
 module Webhook_marketplace_purchase_pending_change : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["pending_change"]: [make] sets it. *)
     effective_date : string;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -2671,7 +2602,6 @@ module Webhook_marketplace_purchase_pending_change : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     effective_date:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -2761,6 +2691,7 @@ end
 module Webhook_marketplace_purchase_pending_change_cancelled : sig
   type t = {
     action : string;
+        (** Always ["pending_change_cancelled"]: [make] sets it. *)
     effective_date : string;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -2782,7 +2713,6 @@ module Webhook_marketplace_purchase_pending_change_cancelled : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     effective_date:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -2801,7 +2731,7 @@ end
 (** @canonical Github_api.Webhook_marketplace_purchase_purchased *)
 module Webhook_marketplace_purchase_purchased : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["purchased"]: [make] sets it. *)
     effective_date : string;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -2821,7 +2751,6 @@ module Webhook_marketplace_purchase_purchased : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     effective_date:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -2906,7 +2835,7 @@ end
 (** @canonical Github_api.Webhook_member_added *)
 module Webhook_member_added : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["added"]: [make] sets it. *)
     changes : Webhook_member_added_changes.t option;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -2924,7 +2853,6 @@ module Webhook_member_added : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?changes:Webhook_member_added_changes.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -2989,7 +2917,7 @@ end
 (** @canonical Github_api.Webhook_member_edited *)
 module Webhook_member_edited : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["edited"]: [make] sets it. *)
     changes : Webhook_member_edited_changes.t;
         (** The changes to the collaborator permissions *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3008,7 +2936,6 @@ module Webhook_member_edited : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Webhook_member_edited_changes.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3024,7 +2951,7 @@ end
 (** @canonical Github_api.Webhook_member_removed *)
 module Webhook_member_removed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["removed"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3041,7 +2968,6 @@ module Webhook_member_removed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?member:Schemas_webhooks_2.Webhooks_user.t ->
@@ -3055,8 +2981,8 @@ end
 
 (** Type of the [privacy] member of {!Github_api.Webhooks_team_parent.t}.
 
-@canonical Github_api.Webhooks_team_parent_privacy *)
-module Webhooks_team_parent_privacy : sig
+@canonical Github_api.Webhooks_team_privacy *)
+module Webhooks_team_privacy : sig
   type t =
     | Open
     | Closed
@@ -3075,8 +3001,8 @@ end
 
 (** Whether team members will receive notifications when their team is \@mentioned
 
-@canonical Github_api.Webhooks_team_parent_notification_setting *)
-module Webhooks_team_parent_notification_setting : sig
+@canonical Github_api.Webhooks_team_1_notification_setting *)
+module Webhooks_team_1_notification_setting : sig
   type t =
     | Notifications_enabled
     | Notifications_disabled
@@ -3105,14 +3031,13 @@ module Webhooks_team_parent : sig
     node_id : string;
     permission : string;
         (** Permission that the team will have for its repositories *)
-    privacy : Webhooks_team_parent_privacy.t;
-    notification_setting : Webhooks_team_parent_notification_setting.t;
+    privacy : Webhooks_team_privacy.t;
+    notification_setting : Webhooks_team_1_notification_setting.t;
         (** Whether team members will receive notifications when their team is \@mentioned *)
     repositories_url : string;
     slug : string;
     url : string;  (** URL for the team *)
-    type_ : Schemas_29f80392.Team_simple_type.t;
-        (** The ownership type of the team *)
+    type_ : Schemas_29f80392.Team_type.t;  (** The ownership type of the team *)
     organization_id : int64 option;
         (** Unique identifier of the organization to which this team belongs
 
@@ -3134,12 +3059,12 @@ Example: [42]. *)
     name:string ->
     node_id:string ->
     permission:string ->
-    privacy:Webhooks_team_parent_privacy.t ->
-    notification_setting:Webhooks_team_parent_notification_setting.t ->
+    privacy:Webhooks_team_privacy.t ->
+    notification_setting:Webhooks_team_1_notification_setting.t ->
     repositories_url:string ->
     slug:string ->
     url:string ->
-    type_:Schemas_29f80392.Team_simple_type.t ->
+    type_:Schemas_29f80392.Team_type.t ->
     ?organization_id:int64 ->
     ?enterprise_id:int64 ->
     unit ->
@@ -3181,12 +3106,12 @@ module Webhooks_team : sig
     parent : Webhooks_team_parent.t option;
     permission : string option;
         (** Permission that the team will have for its repositories *)
-    privacy : Webhooks_team_parent_privacy.t option;
+    privacy : Webhooks_team_privacy.t option;
     notification_setting : Webhooks_team_notification_setting.t option;
     repositories_url : string option;
     slug : string option;
     url : string option;  (** URL for the team *)
-    type_ : Schemas_29f80392.Team_simple_type.t option;
+    type_ : Schemas_29f80392.Team_type.t option;
         (** The ownership type of the team *)
     organization_id : int64 option;
         (** Unique identifier of the organization to which this team belongs
@@ -3211,12 +3136,12 @@ Example: [42]. *)
     ?node_id:string ->
     ?parent:Webhooks_team_parent.t ->
     ?permission:string ->
-    ?privacy:Webhooks_team_parent_privacy.t ->
+    ?privacy:Webhooks_team_privacy.t ->
     ?notification_setting:Webhooks_team_notification_setting.t ->
     ?repositories_url:string ->
     ?slug:string ->
     ?url:string ->
-    ?type_:Schemas_29f80392.Team_simple_type.t ->
+    ?type_:Schemas_29f80392.Team_type.t ->
     ?organization_id:int64 ->
     ?enterprise_id:int64 ->
     unit ->
@@ -3227,7 +3152,7 @@ end
 (** @canonical Github_api.Webhook_membership_added *)
 module Webhook_membership_added : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["added"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3238,8 +3163,10 @@ module Webhook_membership_added : sig
     repository : Schemas_webhooks.Repository_webhooks.t option;
         (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
     scope : string;
-        (** The scope of the membership. Currently, can only be [team]. *)
-    sender : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+        (** The scope of the membership. Currently, can only be [team].
+
+Always ["team"]: [make] sets it. *)
+    sender : Schemas_4ab6ada6.Webhooks_release_author.t option;
     team : Webhooks_team.t;
         (** Groups of organization members that gives permissions on specified repositories. *)
   }
@@ -3248,14 +3175,12 @@ module Webhook_membership_added : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?member:Schemas_webhooks_2.Webhooks_user.t ->
     organization:Schemas_webhooks.Organization_simple_webhooks.t ->
     ?repository:Schemas_webhooks.Repository_webhooks.t ->
-    scope:string ->
-    ?sender:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?sender:Schemas_4ab6ada6.Webhooks_release_author.t ->
     team:Webhooks_team.t ->
     unit ->
     t
@@ -3284,7 +3209,7 @@ end
 (** @canonical Github_api.Webhook_membership_removed *)
 module Webhook_membership_removed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["removed"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3296,7 +3221,7 @@ module Webhook_membership_removed : sig
         (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
     scope : Webhook_membership_removed_scope.t;
         (** The scope of the membership. Currently, can only be [team]. *)
-    sender : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    sender : Schemas_4ab6ada6.Webhooks_release_author.t option;
     team : Webhooks_team.t;
         (** Groups of organization members that gives permissions on specified repositories. *)
   }
@@ -3305,14 +3230,13 @@ module Webhook_membership_removed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?member:Schemas_webhooks_2.Webhooks_user.t ->
     organization:Schemas_webhooks.Organization_simple_webhooks.t ->
     ?repository:Schemas_webhooks.Repository_webhooks.t ->
     scope:Webhook_membership_removed_scope.t ->
-    ?sender:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?sender:Schemas_4ab6ada6.Webhooks_release_author.t ->
     team:Webhooks_team.t ->
     unit ->
     t
@@ -3349,7 +3273,7 @@ end
 (** @canonical Github_api.Webhook_merge_group_checks_requested *)
 module Webhook_merge_group_checks_requested : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["checks_requested"]: [make] sets it. *)
     installation : Schemas_webhooks.Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
     merge_group : Merge_group.t;
@@ -3365,7 +3289,6 @@ module Webhook_merge_group_checks_requested : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     merge_group:Merge_group.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -3399,7 +3322,7 @@ end
 (** @canonical Github_api.Webhook_merge_group_destroyed *)
 module Webhook_merge_group_destroyed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["destroyed"]: [make] sets it. *)
     reason : Webhook_merge_group_destroyed_reason.t option;
         (** Explains why the merge group is being destroyed. The group could have been merged, removed from the queue (dequeued), or invalidated by an earlier queue entry being dequeued (invalidated). *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3417,7 +3340,6 @@ module Webhook_merge_group_destroyed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?reason:Webhook_merge_group_destroyed_reason.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     merge_group:Merge_group.t ->
@@ -3576,7 +3498,7 @@ end
 (** @canonical Github_api.Webhook_meta_deleted *)
 module Webhook_meta_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     hook : Webhook_meta_deleted_hook.t;
@@ -3595,7 +3517,6 @@ module Webhook_meta_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     hook:Webhook_meta_deleted_hook.t ->
     hook_id:int64 ->
@@ -3611,7 +3532,7 @@ end
 (** @canonical Github_api.Webhook_milestone_closed *)
 module Webhook_milestone_closed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["closed"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3629,7 +3550,6 @@ module Webhook_milestone_closed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     milestone:Schemas_webhooks_3.Webhooks_milestone.t ->
@@ -3649,7 +3569,7 @@ module Webhooks_milestone_3 : sig
     closed_at : Ptime.t option;
     closed_issues : int;
     created_at : Ptime.t option;
-    creator : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    creator : Schemas_4ab6ada6.Webhooks_release_author.t option;
     description : string option;
     due_on : Ptime.t option;
     html_url : string;
@@ -3658,7 +3578,7 @@ module Webhooks_milestone_3 : sig
     node_id : string;
     number : int;  (** The number of the milestone. *)
     open_issues : int;
-    state : Schemas_webhooks_3.Webhooks_issue_milestone_state.t;
+    state : Schemas_webhooks_3.Webhooks_milestone_state.t;
         (** The state of the milestone. *)
     title : string;  (** The title of the milestone. *)
     updated_at : Ptime.t option;
@@ -3672,7 +3592,7 @@ module Webhooks_milestone_3 : sig
     ?closed_at:Ptime.t ->
     closed_issues:int ->
     ?created_at:Ptime.t ->
-    ?creator:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?creator:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?description:string ->
     ?due_on:Ptime.t ->
     html_url:string ->
@@ -3681,7 +3601,7 @@ module Webhooks_milestone_3 : sig
     node_id:string ->
     number:int ->
     open_issues:int ->
-    state:Schemas_webhooks_3.Webhooks_issue_milestone_state.t ->
+    state:Schemas_webhooks_3.Webhooks_milestone_state.t ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
@@ -3693,7 +3613,7 @@ end
 (** @canonical Github_api.Webhook_milestone_created *)
 module Webhook_milestone_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3711,7 +3631,6 @@ module Webhook_milestone_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     milestone:Webhooks_milestone_3.t ->
@@ -3726,7 +3645,7 @@ end
 (** @canonical Github_api.Webhook_milestone_deleted *)
 module Webhook_milestone_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3744,7 +3663,6 @@ module Webhook_milestone_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     milestone:Schemas_webhooks_3.Webhooks_milestone.t ->
@@ -3793,7 +3711,7 @@ end
 @canonical Github_api.Webhook_milestone_edited_changes *)
 module Webhook_milestone_edited_changes : sig
   type t = {
-    description : Webhook_label_edited_changes_description.t option;
+    description : Webhook_team_edited_changes_description.t option;
     due_on : Webhook_milestone_edited_changes_due_on.t option;
     title : Webhook_milestone_edited_changes_title.t option;
   }
@@ -3802,7 +3720,7 @@ module Webhook_milestone_edited_changes : sig
   (** JSON codec. *)
 
   val make :
-    ?description:Webhook_label_edited_changes_description.t ->
+    ?description:Webhook_team_edited_changes_description.t ->
     ?due_on:Webhook_milestone_edited_changes_due_on.t ->
     ?title:Webhook_milestone_edited_changes_title.t ->
     unit ->
@@ -3813,7 +3731,7 @@ end
 (** @canonical Github_api.Webhook_milestone_edited *)
 module Webhook_milestone_edited : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["edited"]: [make] sets it. *)
     changes : Webhook_milestone_edited_changes.t;
         (** The changes to the milestone if the action was [edited]. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3833,7 +3751,6 @@ module Webhook_milestone_edited : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Webhook_milestone_edited_changes.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3849,7 +3766,7 @@ end
 (** @canonical Github_api.Webhook_milestone_opened *)
 module Webhook_milestone_opened : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["opened"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3867,7 +3784,6 @@ module Webhook_milestone_opened : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     milestone:Webhooks_milestone_3.t ->
@@ -3882,7 +3798,7 @@ end
 (** @canonical Github_api.Webhook_org_block_blocked *)
 module Webhook_org_block_blocked : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["blocked"]: [make] sets it. *)
     blocked_user : Schemas_webhooks_2.Webhooks_user.t option;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -3899,7 +3815,6 @@ module Webhook_org_block_blocked : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?blocked_user:Schemas_webhooks_2.Webhooks_user.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->

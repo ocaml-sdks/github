@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Team_simple_type = struct
+module Team_type = struct
   type t = Enterprise | Organization | Other of string
 
   let of_string = function
@@ -16,8 +16,7 @@ module Team_simple_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Team_simple_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Team_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Team_simple = struct
@@ -35,7 +34,7 @@ module Team_simple = struct
     repositories_url : string;
     slug : string;
     ldap_dn : string option;
-    type_ : Team_simple_type.t;
+    type_ : Team_type.t;
     organization_id : int64 option;
     enterprise_id : int64 option;
   }
@@ -108,8 +107,7 @@ module Team_simple = struct
     |> Jsont.Object.mem "ldap_dn" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ldap_dn)
-    |> Jsont.Object.mem "type" Team_simple_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
+    |> Jsont.Object.mem "type" Team_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "organization_id" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.organization_id)
@@ -205,7 +203,7 @@ module Team = struct
     html_url : string;
     members_url : string;
     repositories_url : string;
-    type_ : Team_simple_type.t;
+    type_ : Team_type.t;
     access_source : Team_access_source.t option;
     organization_id : int64 option;
     enterprise_id : int64 option;
@@ -284,8 +282,7 @@ module Team = struct
     |> Jsont.Object.mem "repositories_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.repositories_url)
-    |> Jsont.Object.mem "type" Team_simple_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
+    |> Jsont.Object.mem "type" Team_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "access_source" (Jsont.option Team_access_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.access_source)

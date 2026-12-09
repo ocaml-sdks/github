@@ -2,9 +2,8 @@
 
 [@@@warning "-30"]
 
-module Actions_policy_org_conditions_with_repository_id_repository_id =
-  Schemas_a74f0318
-  .Actions_policy_org_conditions_with_repository_id_repository_id
+module Actions_policy_conditions_with_repository_id_repository_id =
+  Schemas_a74f0318.Actions_policy_conditions_with_repository_id_repository_id
 
 module Actions_policy_org_conditions_with_repository_name_repository_name =
   Schemas_a74f0318
@@ -23,17 +22,14 @@ module Auto_merge_merge_method = Schemas_c6322d4f.Auto_merge_merge_method
 module Autolink = Schemas_repos.Autolink
 module Branch_protection = Schemas_repos.Branch_protection
 
+module Branch_protection_allow_deletions =
+  Schemas_repos.Branch_protection_allow_deletions
+
 module Branch_protection_allow_fork_syncing =
   Schemas_repos.Branch_protection_allow_fork_syncing
 
 module Branch_protection_lock_branch =
   Schemas_repos.Branch_protection_lock_branch
-
-module Branch_protection_required_linear_history =
-  Schemas_repos.Branch_protection_required_linear_history
-
-module Branch_protection_required_signatures =
-  Schemas_repos.Branch_protection_required_signatures
 
 module Branch_restriction_policy = Schemas_repos.Branch_restriction_policy
 
@@ -61,17 +57,6 @@ module Check_immutable_releases = Schemas_repos_2.Check_immutable_releases
 module Clone_traffic = Schemas_repos_2.Clone_traffic
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 module Code_of_conduct_simple = Schemas_e5b0c282.Code_of_conduct_simple
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Codeowners_errors = Schemas_repos.Codeowners_errors
 
 module Codeowners_errors_errors_item =
@@ -94,15 +79,12 @@ module Community_health_file = Schemas_repos.Community_health_file
 module Community_profile = Schemas_repos.Community_profile
 module Community_profile_files = Schemas_repos.Community_profile_files
 module Content_file = Schemas_repos.Content_file
+module Content_file_links = Schemas_84ed8e39.Content_file_links
 module Content_submodule = Schemas_repos.Content_submodule
 module Content_symlink = Schemas_repos.Content_symlink
 module Content_traffic = Schemas_repos_2.Content_traffic
 module Content_tree = Schemas_repos.Content_tree
 module Content_tree_entries_item = Schemas_repos.Content_tree_entries_item
-
-module Content_tree_entries_item_links =
-  Schemas_84ed8e39.Content_tree_entries_item_links
-
 module Contributor = Schemas_repos.Contributor
 module Contributor_activity = Schemas_repos_2.Contributor_activity
 
@@ -268,6 +250,9 @@ module Protected_branch = Schemas_repos.Protected_branch
 module Protected_branch_admin_enforced =
   Schemas_repos.Protected_branch_admin_enforced
 
+module Protected_branch_allow_deletions =
+  Schemas_repos.Protected_branch_allow_deletions
+
 module Protected_branch_allow_fork_syncing =
   Schemas_repos.Protected_branch_allow_fork_syncing
 
@@ -289,9 +274,6 @@ module Protected_branch_pull_request_review_dismissal_restrictions =
 module Protected_branch_required_conversation_resolution =
   Schemas_repos.Protected_branch_required_conversation_resolution
 
-module Protected_branch_required_linear_history =
-  Schemas_repos.Protected_branch_required_linear_history
-
 module Protected_branch_required_pull_request_reviews =
   Schemas_repos.Protected_branch_required_pull_request_reviews
 
@@ -304,19 +286,22 @@ module Protected_branch_required_pull_request_reviews_dismissal_restrictions =
   Schemas_repos
   .Protected_branch_required_pull_request_reviews_dismissal_restrictions
 
+module Protected_branch_required_signatures =
+  Schemas_repos.Protected_branch_required_signatures
+
 module Protected_branch_required_status_check =
   Schemas_repos.Protected_branch_required_status_check
 
 module Protected_branch_required_status_check_checks_item =
   Schemas_repos.Protected_branch_required_status_check_checks_item
 
+module Pull_request_links = Schemas_c6322d4f.Pull_request_links
 module Pull_request_simple = Schemas_bc93caff.Pull_request_simple
-module Pull_request_simple_head = Schemas_bc93caff.Pull_request_simple_head
+module Pull_request_simple_base = Schemas_bc93caff.Pull_request_simple_base
 
 module Pull_request_simple_labels_item =
   Schemas_bc93caff.Pull_request_simple_labels_item
 
-module Pull_request_simple_links = Schemas_c6322d4f.Pull_request_simple_links
 module Pull_request_stack = Schemas_c6322d4f.Pull_request_stack
 module Pull_request_stack_base = Schemas_c6322d4f.Pull_request_stack_base
 module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
@@ -385,12 +370,6 @@ module Repository_rule_commit_author_email_pattern =
 
 module Repository_rule_commit_message_pattern =
   Schemas_d9f6d092.Repository_rule_commit_message_pattern
-
-module Repository_rule_commit_message_pattern_parameters =
-  Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters
-
-module Repository_rule_commit_message_pattern_parameters_operator =
-  Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters_operator
 
 module Repository_rule_committer_email_pattern =
   Schemas_d9f6d092.Repository_rule_committer_email_pattern
@@ -558,6 +537,12 @@ module Repository_rule_required_status_checks_parameters =
 module Repository_rule_tag_name_pattern =
   Schemas_d9f6d092.Repository_rule_tag_name_pattern
 
+module Repository_rule_tag_name_pattern_parameters =
+  Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters
+
+module Repository_rule_tag_name_pattern_parameters_operator =
+  Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters_operator
+
 module Repository_rule_update = Schemas_d9f6d092.Repository_rule_update
 
 module Repository_rule_update_parameters =
@@ -672,11 +657,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -693,8 +678,17 @@ module
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Short_branch = Schemas_repos.Short_branch
-module Short_branch_commit = Schemas_f51078a5.Short_branch_commit
 module Simple_commit_status = Schemas_repos.Simple_commit_status
 module Simple_user = Schemas_9dead1de.Simple_user
 module Status = Schemas_repos.Status
@@ -704,11 +698,12 @@ module Status_check_policy_checks_item =
   Schemas_repos.Status_check_policy_checks_item
 
 module Tag = Schemas_repos_2.Tag
+module Tag_commit = Schemas_f51078a5.Tag_commit
 module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 module Topic = Schemas_repos_2.Topic
 module Traffic = Schemas_repos_2.Traffic
 module Verification = Schemas_53ececbf.Verification
@@ -776,7 +771,7 @@ module List_direction = struct
     Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Create_in_org_body_visibility = struct
+module Update_body_visibility = struct
   type t = Public | Private | Other of string
 
   let of_string = function
@@ -790,11 +785,11 @@ module Create_in_org_body_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_in_org_body_visibility" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Update_body_visibility" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module Create_in_org_body_squash_merge_commit_title = struct
+module Update_body_squash_merge_commit_title = struct
   type t = PR_TITLE | COMMIT_OR_PR_TITLE | Other of string
 
   let of_string = function
@@ -808,11 +803,11 @@ module Create_in_org_body_squash_merge_commit_title = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_in_org_body_squash_merge_commit_title"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Update_body_squash_merge_commit_title" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Create_in_org_body_squash_merge_commit_message = struct
+module Update_body_squash_merge_commit_message = struct
   type t = PR_BODY | COMMIT_MESSAGES | BLANK | Other of string
 
   let of_string = function
@@ -828,11 +823,11 @@ module Create_in_org_body_squash_merge_commit_message = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_in_org_body_squash_merge_commit_message"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Update_body_squash_merge_commit_message" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Create_in_org_body_merge_commit_title = struct
+module Update_body_merge_commit_title = struct
   type t = PR_TITLE | MERGE_MESSAGE | Other of string
 
   let of_string = function
@@ -846,11 +841,11 @@ module Create_in_org_body_merge_commit_title = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_in_org_body_merge_commit_title" ~dec:of_string
+    Jsont.map ~kind:"Update_body_merge_commit_title" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Create_in_org_body_merge_commit_message = struct
+module Update_body_merge_commit_message = struct
   type t = PR_BODY | PR_TITLE | BLANK | Other of string
 
   let of_string = function
@@ -866,7 +861,7 @@ module Create_in_org_body_merge_commit_message = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_in_org_body_merge_commit_message" ~dec:of_string
+    Jsont.map ~kind:"Update_body_merge_commit_message" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -887,7 +882,7 @@ module Create_in_org_body = struct
     description : string option;
     homepage : string option;
     private_ : bool option;
-    visibility : Create_in_org_body_visibility.t option;
+    visibility : Update_body_visibility.t option;
     has_issues : bool option;
     has_projects : bool option;
     has_wiki : bool option;
@@ -903,12 +898,11 @@ module Create_in_org_body = struct
     allow_auto_merge : bool option;
     delete_branch_on_merge : bool option;
     use_squash_pr_title_as_default : bool option;
-    squash_merge_commit_title :
-      Create_in_org_body_squash_merge_commit_title.t option;
+    squash_merge_commit_title : Update_body_squash_merge_commit_title.t option;
     squash_merge_commit_message :
-      Create_in_org_body_squash_merge_commit_message.t option;
-    merge_commit_title : Create_in_org_body_merge_commit_title.t option;
-    merge_commit_message : Create_in_org_body_merge_commit_message.t option;
+      Update_body_squash_merge_commit_message.t option;
+    merge_commit_title : Update_body_merge_commit_title.t option;
+    merge_commit_message : Update_body_merge_commit_message.t option;
     hash_algorithm : Create_in_org_body_hash_algorithm.t option;
     custom_properties : Jsont.json option;
   }
@@ -982,8 +976,7 @@ module Create_in_org_body = struct
     |> Jsont.Object.mem "private" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_)
-    |> Jsont.Object.mem "visibility"
-         (Jsont.option Create_in_org_body_visibility.jsont)
+    |> Jsont.Object.mem "visibility" (Jsont.option Update_body_visibility.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.mem "has_issues" (Jsont.option Jsont.bool)
@@ -1033,19 +1026,19 @@ module Create_in_org_body = struct
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.use_squash_pr_title_as_default)
     |> Jsont.Object.mem "squash_merge_commit_title"
-         (Jsont.option Create_in_org_body_squash_merge_commit_title.jsont)
+         (Jsont.option Update_body_squash_merge_commit_title.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.squash_merge_commit_title)
     |> Jsont.Object.mem "squash_merge_commit_message"
-         (Jsont.option Create_in_org_body_squash_merge_commit_message.jsont)
+         (Jsont.option Update_body_squash_merge_commit_message.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.squash_merge_commit_message)
     |> Jsont.Object.mem "merge_commit_title"
-         (Jsont.option Create_in_org_body_merge_commit_title.jsont)
+         (Jsont.option Update_body_merge_commit_title.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.merge_commit_title)
     |> Jsont.Object.mem "merge_commit_message"
-         (Jsont.option Create_in_org_body_merge_commit_message.jsont)
+         (Jsont.option Update_body_merge_commit_message.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.merge_commit_message)
     |> Jsont.Object.mem "hash_algorithm"
@@ -1789,7 +1782,7 @@ module Update_body = struct
     description : string option;
     homepage : string option;
     private_ : bool option;
-    visibility : Create_in_org_body_visibility.t option;
+    visibility : Update_body_visibility.t option;
     security_and_analysis : Update_body_security_and_analysis.t option option;
     has_issues : bool option;
     has_projects : bool option;
@@ -1806,12 +1799,11 @@ module Update_body = struct
     delete_branch_on_merge : bool option;
     allow_update_branch : bool option;
     use_squash_pr_title_as_default : bool option;
-    squash_merge_commit_title :
-      Create_in_org_body_squash_merge_commit_title.t option;
+    squash_merge_commit_title : Update_body_squash_merge_commit_title.t option;
     squash_merge_commit_message :
-      Create_in_org_body_squash_merge_commit_message.t option;
-    merge_commit_title : Create_in_org_body_merge_commit_title.t option;
-    merge_commit_message : Create_in_org_body_merge_commit_message.t option;
+      Update_body_squash_merge_commit_message.t option;
+    merge_commit_title : Update_body_merge_commit_title.t option;
+    merge_commit_message : Update_body_merge_commit_message.t option;
     archived : bool option;
     allow_forking : bool option;
     web_commit_signoff_required : bool option;
@@ -1889,8 +1881,7 @@ module Update_body = struct
     |> Jsont.Object.mem "private" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_)
-    |> Jsont.Object.mem "visibility"
-         (Jsont.option Create_in_org_body_visibility.jsont)
+    |> Jsont.Object.mem "visibility" (Jsont.option Update_body_visibility.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.mem "security_and_analysis"
@@ -1942,19 +1933,19 @@ module Update_body = struct
          ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
            r.use_squash_pr_title_as_default)
     |> Jsont.Object.mem "squash_merge_commit_title"
-         (Jsont.option Create_in_org_body_squash_merge_commit_title.jsont)
+         (Jsont.option Update_body_squash_merge_commit_title.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.squash_merge_commit_title)
     |> Jsont.Object.mem "squash_merge_commit_message"
-         (Jsont.option Create_in_org_body_squash_merge_commit_message.jsont)
+         (Jsont.option Update_body_squash_merge_commit_message.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.squash_merge_commit_message)
     |> Jsont.Object.mem "merge_commit_title"
-         (Jsont.option Create_in_org_body_merge_commit_title.jsont)
+         (Jsont.option Update_body_merge_commit_title.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.merge_commit_title)
     |> Jsont.Object.mem "merge_commit_message"
-         (Jsont.option Create_in_org_body_merge_commit_message.jsont)
+         (Jsont.option Update_body_merge_commit_message.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.merge_commit_message)
     |> Jsont.Object.mem "archived" (Jsont.option Jsont.bool)
@@ -1983,7 +1974,8 @@ module Update_body = struct
       homepage;
       private_;
       visibility;
-      security_and_analysis;
+      security_and_analysis =
+        Stdlib.Option.map Stdlib.Option.some security_and_analysis;
       has_issues;
       has_projects;
       has_wiki;
@@ -2076,7 +2068,7 @@ module List_activities_activity_type = struct
       ~enc:to_string Jsont.string
 end
 
-module Create_attestation_body_bundle_verification_material = struct
+module Create_attestation_body_bundle_dsse_envelope = struct
   type t = Jsont.json
 
   let jsont = Jsont.json
@@ -2086,9 +2078,8 @@ module Create_attestation_body_bundle = struct
   type t = {
     media_type : string option;
     verification_material :
-      Create_attestation_body_bundle_verification_material.t option;
-    dsse_envelope :
-      Create_attestation_body_bundle_verification_material.t option;
+      Create_attestation_body_bundle_dsse_envelope.t option;
+    dsse_envelope : Create_attestation_body_bundle_dsse_envelope.t option;
   }
 
   let jsont =
@@ -2099,13 +2090,11 @@ module Create_attestation_body_bundle = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.media_type)
     |> Jsont.Object.mem "verificationMaterial"
-         (Jsont.option
-            Create_attestation_body_bundle_verification_material.jsont)
+         (Jsont.option Create_attestation_body_bundle_dsse_envelope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.verification_material)
     |> Jsont.Object.mem "dsseEnvelope"
-         (Jsont.option
-            Create_attestation_body_bundle_verification_material.jsont)
+         (Jsont.option Create_attestation_body_bundle_dsse_envelope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dsse_envelope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2207,12 +2196,11 @@ module Create_autolink_body = struct
     { key_prefix; url_template; is_alphanumeric }
 end
 
-module Update_branch_protection_body_required_status_checks_checks_item = struct
+module Update_status_check_protection_body_checks_item = struct
   type t = { context : string; app_id : int64 option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Update_branch_protection_body_required_status_checks_checks_item"
+    Jsont.Object.map ~kind:"Update_status_check_protection_body_checks_item"
       (fun context app_id -> { context; app_id })
     |> Jsont.Object.mem "context" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.context)
@@ -2228,9 +2216,7 @@ module Update_branch_protection_body_required_status_checks = struct
   type t = {
     strict : bool;
     contexts : string list;
-    checks :
-      Update_branch_protection_body_required_status_checks_checks_item.t list
-      option;
+    checks : Update_status_check_protection_body_checks_item.t list option;
   }
 
   let jsont =
@@ -2245,9 +2231,7 @@ module Update_branch_protection_body_required_status_checks = struct
          ~enc:(fun (r : t) -> r.contexts)
     |> Jsont.Object.mem "checks"
          (Jsont.option
-            (Jsont.list
-               Update_branch_protection_body_required_status_checks_checks_item
-               .jsont))
+            (Jsont.list Update_status_check_protection_body_checks_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.checks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2255,8 +2239,7 @@ module Update_branch_protection_body_required_status_checks = struct
   let make ~strict ~contexts ?checks () = { strict; contexts; checks }
 end
 
-module
-  Update_branch_protection_body_required_pull_request_reviews_dismissal_restrictions =
+module Update_pull_request_review_protection_body_dismissal_restrictions =
 struct
   type t = {
     users : string list option;
@@ -2266,8 +2249,7 @@ struct
 
   let jsont =
     Jsont.Object.map
-      ~kind:
-        "Update_branch_protection_body_required_pull_request_reviews_dismissal_restrictions"
+      ~kind:"Update_pull_request_review_protection_body_dismissal_restrictions"
       (fun users teams apps -> { users; teams; apps })
     |> Jsont.Object.mem "users"
          (Jsont.option (Jsont.list Jsont.string))
@@ -2286,8 +2268,7 @@ struct
   let make ?users ?teams ?apps () = { users; teams; apps }
 end
 
-module
-  Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances =
+module Update_pull_request_review_protection_body_bypass_pull_request_allowances =
 struct
   type t = {
     users : string list option;
@@ -2298,7 +2279,7 @@ struct
   let jsont =
     Jsont.Object.map
       ~kind:
-        "Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances"
+        "Update_pull_request_review_protection_body_bypass_pull_request_allowances"
       (fun users teams apps -> { users; teams; apps })
     |> Jsont.Object.mem "users"
          (Jsont.option (Jsont.list Jsont.string))
@@ -2320,15 +2301,13 @@ end
 module Update_branch_protection_body_required_pull_request_reviews = struct
   type t = {
     dismissal_restrictions :
-      Update_branch_protection_body_required_pull_request_reviews_dismissal_restrictions
-      .t
-      option;
+      Update_pull_request_review_protection_body_dismissal_restrictions.t option;
     dismiss_stale_reviews : bool option;
     require_code_owner_reviews : bool option;
     required_approving_review_count : int option;
     require_last_push_approval : bool option;
     bypass_pull_request_allowances :
-      Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances
+      Update_pull_request_review_protection_body_bypass_pull_request_allowances
       .t
       option;
   }
@@ -2354,7 +2333,7 @@ module Update_branch_protection_body_required_pull_request_reviews = struct
         })
     |> Jsont.Object.mem "dismissal_restrictions"
          (Jsont.option
-            Update_branch_protection_body_required_pull_request_reviews_dismissal_restrictions
+            Update_pull_request_review_protection_body_dismissal_restrictions
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dismissal_restrictions)
@@ -2373,7 +2352,7 @@ module Update_branch_protection_body_required_pull_request_reviews = struct
          ~enc:(fun (r : t) -> r.require_last_push_approval)
     |> Jsont.Object.mem "bypass_pull_request_allowances"
          (Jsont.option
-            Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances
+            Update_pull_request_review_protection_body_bypass_pull_request_allowances
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bypass_pull_request_allowances)
@@ -2514,7 +2493,8 @@ module Update_branch_protection_body = struct
       required_pull_request_reviews;
       restrictions;
       required_linear_history;
-      allow_force_pushes;
+      allow_force_pushes =
+        Stdlib.Option.map Stdlib.Option.some allow_force_pushes;
       allow_deletions;
       block_creations;
       required_conversation_resolution;
@@ -2526,15 +2506,13 @@ end
 module Update_pull_request_review_protection_body = struct
   type t = {
     dismissal_restrictions :
-      Update_branch_protection_body_required_pull_request_reviews_dismissal_restrictions
-      .t
-      option;
+      Update_pull_request_review_protection_body_dismissal_restrictions.t option;
     dismiss_stale_reviews : bool option;
     require_code_owner_reviews : bool option;
     required_approving_review_count : int option;
     require_last_push_approval : bool option;
     bypass_pull_request_allowances :
-      Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances
+      Update_pull_request_review_protection_body_bypass_pull_request_allowances
       .t
       option;
   }
@@ -2559,7 +2537,7 @@ module Update_pull_request_review_protection_body = struct
         })
     |> Jsont.Object.mem "dismissal_restrictions"
          (Jsont.option
-            Update_branch_protection_body_required_pull_request_reviews_dismissal_restrictions
+            Update_pull_request_review_protection_body_dismissal_restrictions
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dismissal_restrictions)
@@ -2578,7 +2556,7 @@ module Update_pull_request_review_protection_body = struct
          ~enc:(fun (r : t) -> r.require_last_push_approval)
     |> Jsont.Object.mem "bypass_pull_request_allowances"
          (Jsont.option
-            Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances
+            Update_pull_request_review_protection_body_bypass_pull_request_allowances
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bypass_pull_request_allowances)
@@ -2601,9 +2579,7 @@ module Update_status_check_protection_body = struct
   type t = {
     strict : bool option;
     contexts : string list option;
-    checks :
-      Update_branch_protection_body_required_status_checks_checks_item.t list
-      option;
+    checks : Update_status_check_protection_body_checks_item.t list option;
   }
 
   let jsont =
@@ -2618,9 +2594,7 @@ module Update_status_check_protection_body = struct
          ~enc:(fun (r : t) -> r.contexts)
     |> Jsont.Object.mem "checks"
          (Jsont.option
-            (Jsont.list
-               Update_branch_protection_body_required_status_checks_checks_item
-               .jsont))
+            (Jsont.list Update_status_check_protection_body_checks_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.checks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -3409,7 +3383,7 @@ module Create_deployment_body = struct
       required_contexts;
       payload;
       environment;
-      description;
+      description = Stdlib.Option.map Stdlib.Option.some description;
       transient_environment;
       production_environment;
     }
@@ -3683,7 +3657,13 @@ module Create_or_update_environment_body = struct
 
   let make ?wait_timer ?prevent_self_review ?reviewers ?deployment_branch_policy
       () =
-    { wait_timer; prevent_self_review; reviewers; deployment_branch_policy }
+    {
+      wait_timer;
+      prevent_self_review;
+      reviewers = Stdlib.Option.map Stdlib.Option.some reviewers;
+      deployment_branch_policy =
+        Stdlib.Option.map Stdlib.Option.some deployment_branch_policy;
+    }
 end
 
 module List_deployment_branch_policies_response = struct
@@ -4274,7 +4254,12 @@ module Update_information_about_pages_site_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?cname ?https_enforced ?build_type ?source () =
-    { cname; https_enforced; build_type; source }
+    {
+      cname = Stdlib.Option.map Stdlib.Option.some cname;
+      https_enforced;
+      build_type;
+      source;
+    }
 end
 
 module Create_pages_deployment_body = struct
@@ -4307,14 +4292,14 @@ module Create_pages_deployment_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.environment)
     |> Jsont.Object.mem "pages_build_version"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.pages_build_version)
+         (Openapi_runtime.lenient "GITHUB_SHA" Jsont.string)
+         ~dec_absent:"GITHUB_SHA" ~enc:(fun (r : t) -> r.pages_build_version)
     |> Jsont.Object.mem "oidc_token" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.oidc_token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?artifact_id ?artifact_url ?environment ~pages_build_version
-      ~oidc_token () =
+  let make ?artifact_id ?artifact_url ?environment
+      ?(pages_build_version = "GITHUB_SHA") ~oidc_token () =
     { artifact_id; artifact_url; environment; pages_build_version; oidc_token }
 end
 
@@ -4889,7 +4874,12 @@ module Create_commit_status_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~state ?target_url ?description ?context () =
-    { state; target_url; description; context }
+    {
+      state;
+      target_url = Stdlib.Option.map Stdlib.Option.some target_url;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      context;
+    }
 end
 
 module Replace_all_topics_body = struct
@@ -5081,12 +5071,11 @@ module Create_for_authenticated_user_body = struct
     allow_rebase_merge : bool option;
     allow_auto_merge : bool option;
     delete_branch_on_merge : bool option;
-    squash_merge_commit_title :
-      Create_in_org_body_squash_merge_commit_title.t option;
+    squash_merge_commit_title : Update_body_squash_merge_commit_title.t option;
     squash_merge_commit_message :
-      Create_in_org_body_squash_merge_commit_message.t option;
-    merge_commit_title : Create_in_org_body_merge_commit_title.t option;
-    merge_commit_message : Create_in_org_body_merge_commit_message.t option;
+      Update_body_squash_merge_commit_message.t option;
+    merge_commit_title : Update_body_merge_commit_title.t option;
+    merge_commit_message : Update_body_merge_commit_message.t option;
     has_downloads : bool option;
     is_template : bool option;
     hash_algorithm : Create_in_org_body_hash_algorithm.t option;
@@ -5197,19 +5186,19 @@ module Create_for_authenticated_user_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_branch_on_merge)
     |> Jsont.Object.mem "squash_merge_commit_title"
-         (Jsont.option Create_in_org_body_squash_merge_commit_title.jsont)
+         (Jsont.option Update_body_squash_merge_commit_title.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.squash_merge_commit_title)
     |> Jsont.Object.mem "squash_merge_commit_message"
-         (Jsont.option Create_in_org_body_squash_merge_commit_message.jsont)
+         (Jsont.option Update_body_squash_merge_commit_message.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.squash_merge_commit_message)
     |> Jsont.Object.mem "merge_commit_title"
-         (Jsont.option Create_in_org_body_merge_commit_title.jsont)
+         (Jsont.option Update_body_merge_commit_title.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.merge_commit_title)
     |> Jsont.Object.mem "merge_commit_message"
-         (Jsont.option Create_in_org_body_merge_commit_message.jsont)
+         (Jsont.option Update_body_merge_commit_message.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.merge_commit_message)
     |> Jsont.Object.mem "has_downloads" (Jsont.option Jsont.bool)

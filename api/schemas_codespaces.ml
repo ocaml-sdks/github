@@ -467,7 +467,7 @@ module Codespace = struct
     }
 end
 
-module Codespaces_org_secret_visibility = struct
+module Codespaces_secret_visibility = struct
   type t = All | Private | Selected | Other of string
 
   let of_string = function
@@ -483,8 +483,8 @@ module Codespaces_org_secret_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Codespaces_org_secret_visibility" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Codespaces_secret_visibility" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Codespaces_org_secret = struct
@@ -492,7 +492,7 @@ module Codespaces_org_secret = struct
     name : string;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    visibility : Codespaces_org_secret_visibility.t;
+    visibility : Codespaces_secret_visibility.t;
     selected_repositories_url : string option;
   }
 
@@ -510,7 +510,7 @@ module Codespaces_org_secret = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "visibility" Codespaces_org_secret_visibility.jsont
+    |> Jsont.Object.mem "visibility" Codespaces_secret_visibility.jsont
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.mem "selected_repositories_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -601,7 +601,7 @@ module Codespaces_secret = struct
     name : string;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
-    visibility : Codespaces_org_secret_visibility.t;
+    visibility : Codespaces_secret_visibility.t;
     selected_repositories_url : string;
   }
 
@@ -619,7 +619,7 @@ module Codespaces_secret = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "visibility" Codespaces_org_secret_visibility.jsont
+    |> Jsont.Object.mem "visibility" Codespaces_secret_visibility.jsont
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.mem "selected_repositories_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""

@@ -22,17 +22,6 @@ module Check_suite_preference_preferences_auto_trigger_checks_item =
 
 module Check_suite_status = Schemas_checks.Check_suite_status
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Deployment_simple = Schemas_759bab63.Deployment_simple
 module Empty_object = Schemas_a044a305.Empty_object
 module Enterprise = Schemas_e4080804.Enterprise
@@ -50,21 +39,21 @@ module Minimal_repository_permissions =
   Schemas_bcba3c72.Minimal_repository_permissions
 
 module Pull_request_minimal = Schemas_a1779a0a.Pull_request_minimal
-module Pull_request_minimal_head = Schemas_2fbbbe91.Pull_request_minimal_head
+module Pull_request_minimal_base = Schemas_2fbbbe91.Pull_request_minimal_base
 
-module Pull_request_minimal_head_repo =
-  Schemas_2fbbbe91.Pull_request_minimal_head_repo
+module Pull_request_minimal_base_repo =
+  Schemas_2fbbbe91.Pull_request_minimal_base_repo
 
 module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -81,6 +70,16 @@ module
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Simple_commit = Schemas_0cc17e76.Simple_commit
 module Simple_commit_author = Schemas_0cc17e76.Simple_commit_author
 module Simple_commit_committer = Schemas_0cc17e76.Simple_commit_committer
@@ -88,12 +87,12 @@ module Simple_user = Schemas_9dead1de.Simple_user
 
 (** An alternative of {!Create_body.t}. *)
 module Create_body_1 : sig
-  type t = { status : string }
+  type t = { status : string  (** Always ["completed"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : status:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -174,13 +173,15 @@ module Set_suites_preferences_body_auto_trigger_checks_item : sig
   type t = {
     app_id : int64;  (** The [id] of the GitHub App. *)
     setting : bool;
-        (** Set to [true] to enable automatic creation of CheckSuite events upon pushes to the repository, or [false] to disable them. *)
+        (** Set to [true] to enable automatic creation of CheckSuite events upon pushes to the repository, or [false] to disable them.
+
+Default: [true]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : app_id:int64 -> setting:bool -> unit -> t
+  val make : app_id:int64 -> ?setting:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

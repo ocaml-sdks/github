@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** An action that Agent Merge is explicitly allowed to perform. *)
-module Get_agent_merge_enrollment_response_allowed_actions_item : sig
+module Put_agent_merge_enrollment_body_allowed_actions_item : sig
   type t =
     | Fix_ci
     | Resolve_merge_conflicts
@@ -40,7 +40,7 @@ end
 module Get_agent_merge_enrollment_response : sig
   type t = {
     allowed_actions :
-      Get_agent_merge_enrollment_response_allowed_actions_item.t list;
+      Put_agent_merge_enrollment_body_allowed_actions_item.t list;
         (** The set of actions which Copilot may perform on the pull request.
 
 Example: [fix_ci]. *)
@@ -62,8 +62,7 @@ Example: [{"id":9876}]. *)
   (** JSON codec. *)
 
   val make :
-    allowed_actions:
-      Get_agent_merge_enrollment_response_allowed_actions_item.t list ->
+    allowed_actions:Put_agent_merge_enrollment_body_allowed_actions_item.t list ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     user:Get_agent_merge_enrollment_response_user.t ->
@@ -76,7 +75,7 @@ end
 module Put_agent_merge_enrollment_body : sig
   type t = {
     allowed_actions :
-      Get_agent_merge_enrollment_response_allowed_actions_item.t list;
+      Put_agent_merge_enrollment_body_allowed_actions_item.t list;
         (** The set of actions that Copilot may perform on the pull request.
 
 Example: [fix_ci]. *)
@@ -86,8 +85,7 @@ Example: [fix_ci]. *)
   (** JSON codec. *)
 
   val make :
-    allowed_actions:
-      Get_agent_merge_enrollment_response_allowed_actions_item.t list ->
+    allowed_actions:Put_agent_merge_enrollment_body_allowed_actions_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

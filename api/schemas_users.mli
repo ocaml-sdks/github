@@ -445,18 +445,16 @@ module User_create_issue_field : sig
     description : string option option;
         (** Description of the issue field.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    data_type : Schemas_48cbc486.Organization_create_issue_field_data_type.t;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
+    data_type : Schemas_48cbc486.User_create_issue_field_data_type.t;
         (** The data type of the issue field. *)
     visibility : User_create_issue_field_visibility.t option;
         (** The visibility of the issue field. Can be [restricted] (visible only to the owner and to collaborators on the repository the field is read through) or [all] (visible to all users who can see issues). Defaults to [restricted]. *)
     options :
-      Schemas_48cbc486.Organization_create_issue_field_options_item.t list
-      option
-      option;
+      Schemas_48cbc486.User_create_issue_field_options_item.t list option option;
         (** Options for select fields. Required when data_type is 'single_select' or 'multi_select'.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with options = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -464,12 +462,10 @@ module User_create_issue_field : sig
 
   val make :
     name:string ->
-    ?description:string option ->
-    data_type:Schemas_48cbc486.Organization_create_issue_field_data_type.t ->
+    ?description:string ->
+    data_type:Schemas_48cbc486.User_create_issue_field_data_type.t ->
     ?visibility:User_create_issue_field_visibility.t ->
-    ?options:
-      Schemas_48cbc486.Organization_create_issue_field_options_item.t list
-      option ->
+    ?options:Schemas_48cbc486.User_create_issue_field_options_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -501,12 +497,11 @@ module User_update_issue_field : sig
     description : string option option;
         (** Description of the issue field.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     visibility : User_update_issue_field_visibility.t option;
         (** The visibility of the issue field. Can be [restricted] (visible only to the owner and to collaborators on the repository the field is read through) or [all] (visible to all users who can see issues). *)
     options :
-      Schemas_48cbc486.Organization_update_issue_field_options_item.t list
-      option;
+      Schemas_48cbc486.User_update_issue_field_options_item.t list option;
         (** Options for select fields. Only applicable when updating single_select or multi_select fields. When provided, this array {b replaces} the entire existing set of options rather than adding to or updating individual options. To retain or update an existing option, include it in the array with its [id]. Options sent without an [id] are treated as new options and may cause existing options to be deleted and recreated. *)
   }
 
@@ -515,10 +510,9 @@ module User_update_issue_field : sig
 
   val make :
     ?name:string ->
-    ?description:string option ->
+    ?description:string ->
     ?visibility:User_update_issue_field_visibility.t ->
-    ?options:
-      Schemas_48cbc486.Organization_update_issue_field_options_item.t list ->
+    ?options:Schemas_48cbc486.User_update_issue_field_options_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

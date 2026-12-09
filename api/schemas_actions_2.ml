@@ -161,11 +161,11 @@ module Workflow_dispatch_response = struct
     { workflow_run_id; run_url; html_url }
 end
 
-module Workflow_usage_billable_ubuntu = struct
+module Workflow_usage_billable_macos = struct
   type t = { total_ms : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workflow_usage_billable_ubuntu" (fun total_ms ->
+    Jsont.Object.map ~kind:"Workflow_usage_billable_macos" (fun total_ms ->
         { total_ms })
     |> Jsont.Object.mem "total_ms" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -177,24 +177,24 @@ end
 
 module Workflow_usage_billable = struct
   type t = {
-    ubuntu : Workflow_usage_billable_ubuntu.t option;
-    macos : Workflow_usage_billable_ubuntu.t option;
-    windows : Workflow_usage_billable_ubuntu.t option;
+    ubuntu : Workflow_usage_billable_macos.t option;
+    macos : Workflow_usage_billable_macos.t option;
+    windows : Workflow_usage_billable_macos.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Workflow_usage_billable"
       (fun ubuntu macos windows -> { ubuntu; macos; windows })
     |> Jsont.Object.mem "UBUNTU"
-         (Jsont.option Workflow_usage_billable_ubuntu.jsont)
+         (Jsont.option Workflow_usage_billable_macos.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ubuntu)
     |> Jsont.Object.mem "MACOS"
-         (Jsont.option Workflow_usage_billable_ubuntu.jsont)
+         (Jsont.option Workflow_usage_billable_macos.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.macos)
     |> Jsont.Object.mem "WINDOWS"
-         (Jsont.option Workflow_usage_billable_ubuntu.jsont)
+         (Jsont.option Workflow_usage_billable_macos.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.windows)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

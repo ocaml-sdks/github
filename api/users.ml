@@ -21,19 +21,6 @@ module Issue_type_request = Schemas_48cbc486.Issue_type_request
 module Issue_type_request_color = Schemas_48cbc486.Issue_type_request_color
 module Key = Schemas_users.Key
 module Key_simple = Schemas_users.Key_simple
-
-module Organization_create_issue_field_data_type =
-  Schemas_48cbc486.Organization_create_issue_field_data_type
-
-module Organization_create_issue_field_options_item =
-  Schemas_48cbc486.Organization_create_issue_field_options_item
-
-module Organization_create_issue_field_options_item_color =
-  Schemas_48cbc486.Organization_create_issue_field_options_item_color
-
-module Organization_update_issue_field_options_item =
-  Schemas_48cbc486.Organization_update_issue_field_options_item
-
 module Private_user = Schemas_users.Private_user
 module Public_user = Schemas_users.Public_user
 module Public_user_plan = Schemas_users.Public_user_plan
@@ -42,12 +29,24 @@ module Social_account = Schemas_users.Social_account
 module Ssh_signing_key = Schemas_users.Ssh_signing_key
 module User_create_issue_field = Schemas_users.User_create_issue_field
 
+module User_create_issue_field_data_type =
+  Schemas_48cbc486.User_create_issue_field_data_type
+
+module User_create_issue_field_options_item =
+  Schemas_48cbc486.User_create_issue_field_options_item
+
+module User_create_issue_field_options_item_color =
+  Schemas_48cbc486.User_create_issue_field_options_item_color
+
 module User_create_issue_field_visibility =
   Schemas_users.User_create_issue_field_visibility
 
 module User_issue_field = Schemas_users.User_issue_field
 module User_issue_field_visibility = Schemas_users.User_issue_field_visibility
 module User_update_issue_field = Schemas_users.User_update_issue_field
+
+module User_update_issue_field_options_item =
+  Schemas_48cbc486.User_update_issue_field_options_item
 
 module User_update_issue_field_visibility =
   Schemas_users.User_update_issue_field_visibility
@@ -294,7 +293,16 @@ module Update_authenticated_body = struct
 
   let make ?name ?email ?blog ?twitter_username ?company ?location ?hireable
       ?bio () =
-    { name; email; blog; twitter_username; company; location; hireable; bio }
+    {
+      name;
+      email;
+      blog;
+      twitter_username = Stdlib.Option.map Stdlib.Option.some twitter_username;
+      company;
+      location;
+      hireable;
+      bio;
+    }
 end
 
 module Set_primary_email_visibility_for_authenticated_user_body_visibility =

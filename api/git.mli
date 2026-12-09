@@ -241,7 +241,7 @@ module Create_tree_body_tree_item : sig
 
 {b Note:} Use either [tree.sha] or [content] to specify the contents of the entry. Using both [tree.sha] and [content] will return an error.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with sha = Some None }]. *)
     content : string option;
         (** The content you want this file to have. GitHub will write this blob out and use that SHA for this entry. Use either this, or [tree.sha].
 
@@ -255,7 +255,7 @@ module Create_tree_body_tree_item : sig
     ?path:string ->
     ?mode:Create_tree_body_tree_item_mode.t ->
     ?type_:Create_tree_body_tree_item_type.t ->
-    ?sha:string option ->
+    ?sha:string ->
     ?content:string ->
     unit ->
     t

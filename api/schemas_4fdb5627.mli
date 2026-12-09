@@ -4,8 +4,8 @@
 
 (** Type of the [status] member of {!Github_api.Security_and_analysis_advanced_security.t}.
 
-@canonical Github_api.Security_and_analysis_advanced_security_status *)
-module Security_and_analysis_advanced_security_status : sig
+@canonical Github_api.Security_and_analysis_code_security_status *)
+module Security_and_analysis_code_security_status : sig
   type t =
     | Enabled
     | Disabled
@@ -27,13 +27,12 @@ For standalone Code Scanning or Secret Protection products, this parameter canno
 
 @canonical Github_api.Security_and_analysis_advanced_security *)
 module Security_and_analysis_advanced_security : sig
-  type t = { status : Security_and_analysis_advanced_security_status.t option }
+  type t = { status : Security_and_analysis_code_security_status.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?status:Security_and_analysis_advanced_security_status.t -> unit -> t
+  val make : ?status:Security_and_analysis_code_security_status.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -41,13 +40,12 @@ end
 
 @canonical Github_api.Security_and_analysis_code_security *)
 module Security_and_analysis_code_security : sig
-  type t = { status : Security_and_analysis_advanced_security_status.t option }
+  type t = { status : Security_and_analysis_code_security_status.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?status:Security_and_analysis_advanced_security_status.t -> unit -> t
+  val make : ?status:Security_and_analysis_code_security_status.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -99,12 +97,12 @@ module
         (** The ID of the team or role selected as a bypass reviewer *)
     reviewer_type :
       Schemas_f13e2d82
-      .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+      .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
       .t;
         (** The type of the bypass reviewer *)
     mode :
       Schemas_f13e2d82
-      .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
+      .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
       .t
       option;
         (** The bypass mode for the reviewer *)
@@ -117,11 +115,11 @@ module
     reviewer_id:int64 ->
     reviewer_type:
       Schemas_f13e2d82
-      .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+      .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
       .t ->
     ?mode:
       Schemas_f13e2d82
-      .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
+      .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
       .t ->
     unit ->
     t

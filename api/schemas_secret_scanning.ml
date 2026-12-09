@@ -303,8 +303,7 @@ module Organization_secret_scanning_alert = struct
     push_protection_bypass_request_comment : string option;
     push_protection_bypass_request_html_url : string option;
     resolution_comment : string option;
-    validity :
-      Schemas_96276ea3.Organization_secret_scanning_alert_validity.t option;
+    validity : Schemas_96276ea3.Secret_scanning_alert_validity.t option;
     publicly_leaked : bool option;
     multi_repo : bool option;
     is_base64_encoded : bool option;
@@ -475,8 +474,7 @@ module Organization_secret_scanning_alert = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.resolution_comment)
     |> Jsont.Object.mem "validity"
-         (Jsont.option
-            Schemas_96276ea3.Organization_secret_scanning_alert_validity.jsont)
+         (Jsont.option Schemas_96276ea3.Secret_scanning_alert_validity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validity)
     |> Jsont.Object.mem "publicly_leaked" (Jsont.option Jsont.bool)
@@ -561,7 +559,7 @@ module Organization_secret_scanning_alert = struct
     }
 end
 
-module Secret_scanning_custom_pattern_with_dry_run_state = struct
+module Secret_scanning_custom_pattern_state = struct
   type t = Published | Unpublished | Other of string
 
   let of_string = function
@@ -575,8 +573,8 @@ module Secret_scanning_custom_pattern_with_dry_run_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Secret_scanning_custom_pattern_with_dry_run_state"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Secret_scanning_custom_pattern_state" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Secret_scanning_custom_pattern_with_dry_run = struct
@@ -585,7 +583,7 @@ module Secret_scanning_custom_pattern_with_dry_run = struct
     name : string;
     pattern : string;
     slug : string;
-    state : Secret_scanning_custom_pattern_with_dry_run_state.t;
+    state : Secret_scanning_custom_pattern_state.t;
     push_protection_enabled : bool;
     start_delimiter : string option;
     end_delimiter : string option;
@@ -636,8 +634,7 @@ module Secret_scanning_custom_pattern_with_dry_run = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.mem "slug" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "state"
-         Secret_scanning_custom_pattern_with_dry_run_state.jsont
+    |> Jsont.Object.mem "state" Secret_scanning_custom_pattern_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "push_protection_enabled"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
@@ -749,7 +746,7 @@ module Secret_scanning_custom_pattern = struct
     name : string;
     pattern : string;
     slug : string;
-    state : Secret_scanning_custom_pattern_with_dry_run_state.t;
+    state : Secret_scanning_custom_pattern_state.t;
     push_protection_enabled : bool;
     start_delimiter : string option;
     end_delimiter : string option;
@@ -800,8 +797,7 @@ module Secret_scanning_custom_pattern = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.mem "slug" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "state"
-         Secret_scanning_custom_pattern_with_dry_run_state.jsont
+    |> Jsont.Object.mem "state" Secret_scanning_custom_pattern_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "push_protection_enabled"
          (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
@@ -870,7 +866,11 @@ module Secret_scanning_custom_pattern_to_delete = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~pattern_id ?custom_pattern_version () =
-    { pattern_id; custom_pattern_version }
+    {
+      pattern_id;
+      custom_pattern_version =
+        Stdlib.Option.map Stdlib.Option.some custom_pattern_version;
+    }
 end
 
 module Secret_scanning_custom_pattern_to_update = struct
@@ -1167,8 +1167,7 @@ module Secret_scanning_alert = struct
     push_protection_bypass_request_reviewer_comment : string option;
     push_protection_bypass_request_comment : string option;
     push_protection_bypass_request_html_url : string option;
-    validity :
-      Schemas_96276ea3.Organization_secret_scanning_alert_validity.t option;
+    validity : Schemas_96276ea3.Secret_scanning_alert_validity.t option;
     publicly_leaked : bool option;
     multi_repo : bool option;
     is_base64_encoded : bool option;
@@ -1333,8 +1332,7 @@ module Secret_scanning_alert = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.push_protection_bypass_request_html_url)
     |> Jsont.Object.mem "validity"
-         (Jsont.option
-            Schemas_96276ea3.Organization_secret_scanning_alert_validity.jsont)
+         (Jsont.option Schemas_96276ea3.Secret_scanning_alert_validity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validity)
     |> Jsont.Object.mem "publicly_leaked" (Jsont.option Jsont.bool)
@@ -1444,8 +1442,7 @@ module Secret_scanning_alert_with_metadata = struct
     push_protection_bypass_request_reviewer_comment : string option;
     push_protection_bypass_request_comment : string option;
     push_protection_bypass_request_html_url : string option;
-    validity :
-      Schemas_96276ea3.Organization_secret_scanning_alert_validity.t option;
+    validity : Schemas_96276ea3.Secret_scanning_alert_validity.t option;
     publicly_leaked : bool option;
     multi_repo : bool option;
     is_base64_encoded : bool option;
@@ -1614,8 +1611,7 @@ module Secret_scanning_alert_with_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.push_protection_bypass_request_html_url)
     |> Jsont.Object.mem "validity"
-         (Jsont.option
-            Schemas_96276ea3.Organization_secret_scanning_alert_validity.jsont)
+         (Jsont.option Schemas_96276ea3.Secret_scanning_alert_validity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.validity)
     |> Jsont.Object.mem "publicly_leaked" (Jsont.option Jsont.bool)

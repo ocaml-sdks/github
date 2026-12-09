@@ -352,7 +352,9 @@ Example: [pending]. *)
     custom_404 : bool;
         (** Whether the Page has a custom 404 page.
 
-Example: [false]. *)
+Example: [false].
+
+Default: [false]. *)
     html_url : string option;
         (** The web address the Page can be accessed from.
 
@@ -382,7 +384,7 @@ Example: [true]. *)
     ?cname:string ->
     ?protected_domain_state:Page_protected_domain_state.t ->
     ?pending_domain_unverified_at:Ptime.t ->
-    custom_404:bool ->
+    ?custom_404:bool ->
     ?html_url:string ->
     ?build_type:Page_build_type.t ->
     ?source:Pages_source_hash.t ->
@@ -864,16 +866,14 @@ end
 module Repository_rule_detailed_Commit_message_pattern : sig
   type t = {
     parameters :
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t
-      option;
+      Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?parameters:
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t ->
+    ?parameters:Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -885,16 +885,14 @@ end
 module Repository_rule_detailed_Commit_author_email_pattern : sig
   type t = {
     parameters :
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t
-      option;
+      Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?parameters:
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t ->
+    ?parameters:Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -906,16 +904,14 @@ end
 module Repository_rule_detailed_Committer_email_pattern : sig
   type t = {
     parameters :
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t
-      option;
+      Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?parameters:
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t ->
+    ?parameters:Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -927,16 +923,14 @@ end
 module Repository_rule_detailed_Branch_name_pattern : sig
   type t = {
     parameters :
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t
-      option;
+      Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?parameters:
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t ->
+    ?parameters:Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -948,16 +942,14 @@ end
 module Repository_rule_detailed_Tag_name_pattern : sig
   type t = {
     parameters :
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t
-      option;
+      Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?parameters:
-      Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters.t ->
+    ?parameters:Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1270,7 +1262,7 @@ end
 module Tag : sig
   type t = {
     name : string;  (** Example: [v0.1]. *)
-    commit : Schemas_f51078a5.Short_branch_commit.t;
+    commit : Schemas_f51078a5.Tag_commit.t;
     zipball_url : string;
         (** Example: [https://github.com/octocat/Hello-World/zipball/v0.1]. *)
     tarball_url : string;
@@ -1283,7 +1275,7 @@ module Tag : sig
 
   val make :
     name:string ->
-    commit:Schemas_f51078a5.Short_branch_commit.t ->
+    commit:Schemas_f51078a5.Tag_commit.t ->
     zipball_url:string ->
     tarball_url:string ->
     node_id:string ->

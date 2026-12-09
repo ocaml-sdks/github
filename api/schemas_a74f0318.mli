@@ -47,10 +47,10 @@ module Actions_policy_org_conditions_with_repository_name_repository_name : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [repository_id] member of {!Github_api.Actions_policy_org_conditions_with_repository_id.t}.
+(** Type of the [repository_id] member of {!Github_api.Actions_policy_conditions_with_repository_id.t}.
 
-@canonical Github_api.Actions_policy_org_conditions_with_repository_id_repository_id *)
-module Actions_policy_org_conditions_with_repository_id_repository_id : sig
+@canonical Github_api.Actions_policy_conditions_with_repository_id_repository_id *)
+module Actions_policy_conditions_with_repository_id_repository_id : sig
   type t = {
     repository_ids : int64 list option;
         (** The repository IDs that the ruleset applies to. One of these IDs must match for the condition to pass. *)

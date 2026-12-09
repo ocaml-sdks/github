@@ -142,8 +142,7 @@ module Organization_secret_scanning_alert : sig
         (** The URL to a push protection bypass request. *)
     resolution_comment : string option;
         (** The comment that was optionally added when this alert was closed *)
-    validity :
-      Schemas_96276ea3.Organization_secret_scanning_alert_validity.t option;
+    validity : Schemas_96276ea3.Secret_scanning_alert_validity.t option;
         (** The token status as of the latest validity check. *)
     publicly_leaked : bool option;
         (** Whether the secret was publicly leaked. *)
@@ -192,7 +191,7 @@ module Organization_secret_scanning_alert : sig
     ?push_protection_bypass_request_comment:string ->
     ?push_protection_bypass_request_html_url:string ->
     ?resolution_comment:string ->
-    ?validity:Schemas_96276ea3.Organization_secret_scanning_alert_validity.t ->
+    ?validity:Schemas_96276ea3.Secret_scanning_alert_validity.t ->
     ?publicly_leaked:bool ->
     ?multi_repo:bool ->
     ?is_base64_encoded:bool ->
@@ -209,8 +208,8 @@ end
 
 (** The state of the custom pattern.
 
-@canonical Github_api.Secret_scanning_custom_pattern_with_dry_run_state *)
-module Secret_scanning_custom_pattern_with_dry_run_state : sig
+@canonical Github_api.Secret_scanning_custom_pattern_state *)
+module Secret_scanning_custom_pattern_state : sig
   type t =
     | Published
     | Unpublished
@@ -236,7 +235,7 @@ module Secret_scanning_custom_pattern_with_dry_run : sig
     pattern : string;  (** The regular expression of the custom pattern. *)
     slug : string;
         (** A URL-friendly identifier for the custom pattern, derived from its name. *)
-    state : Secret_scanning_custom_pattern_with_dry_run_state.t;
+    state : Secret_scanning_custom_pattern_state.t;
         (** The state of the custom pattern. *)
     push_protection_enabled : bool;
         (** Whether push protection is enabled for this custom pattern. *)
@@ -264,7 +263,7 @@ module Secret_scanning_custom_pattern_with_dry_run : sig
     name:string ->
     pattern:string ->
     slug:string ->
-    state:Secret_scanning_custom_pattern_with_dry_run_state.t ->
+    state:Secret_scanning_custom_pattern_state.t ->
     push_protection_enabled:bool ->
     ?start_delimiter:string ->
     ?end_delimiter:string ->
@@ -320,7 +319,7 @@ module Secret_scanning_custom_pattern : sig
     pattern : string;  (** The regular expression of the custom pattern. *)
     slug : string;
         (** A URL-friendly identifier for the custom pattern, derived from its name. *)
-    state : Secret_scanning_custom_pattern_with_dry_run_state.t;
+    state : Secret_scanning_custom_pattern_state.t;
         (** The state of the custom pattern. *)
     push_protection_enabled : bool;
         (** Whether push protection is enabled for this custom pattern. *)
@@ -348,7 +347,7 @@ module Secret_scanning_custom_pattern : sig
     name:string ->
     pattern:string ->
     slug:string ->
-    state:Secret_scanning_custom_pattern_with_dry_run_state.t ->
+    state:Secret_scanning_custom_pattern_state.t ->
     push_protection_enabled:bool ->
     ?start_delimiter:string ->
     ?end_delimiter:string ->
@@ -371,14 +370,13 @@ module Secret_scanning_custom_pattern_to_delete : sig
     custom_pattern_version : string option option;
         (** The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with custom_pattern_version = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    pattern_id:int64 -> ?custom_pattern_version:string option -> unit -> t
+  val make : pattern_id:int64 -> ?custom_pattern_version:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -596,8 +594,7 @@ module Secret_scanning_alert : sig
         (** An optional comment when requesting a push protection bypass. *)
     push_protection_bypass_request_html_url : string option;
         (** The URL to a push protection bypass request. *)
-    validity :
-      Schemas_96276ea3.Organization_secret_scanning_alert_validity.t option;
+    validity : Schemas_96276ea3.Secret_scanning_alert_validity.t option;
         (** The token status as of the latest validity check. *)
     publicly_leaked : bool option;
         (** Whether the detected secret was publicly leaked. *)
@@ -645,7 +642,7 @@ module Secret_scanning_alert : sig
     ?push_protection_bypass_request_reviewer_comment:string ->
     ?push_protection_bypass_request_comment:string ->
     ?push_protection_bypass_request_html_url:string ->
-    ?validity:Schemas_96276ea3.Organization_secret_scanning_alert_validity.t ->
+    ?validity:Schemas_96276ea3.Secret_scanning_alert_validity.t ->
     ?publicly_leaked:bool ->
     ?multi_repo:bool ->
     ?is_base64_encoded:bool ->
@@ -705,8 +702,7 @@ module Secret_scanning_alert_with_metadata : sig
         (** An optional comment when requesting a push protection bypass. *)
     push_protection_bypass_request_html_url : string option;
         (** The URL to a push protection bypass request. *)
-    validity :
-      Schemas_96276ea3.Organization_secret_scanning_alert_validity.t option;
+    validity : Schemas_96276ea3.Secret_scanning_alert_validity.t option;
         (** The token status as of the latest validity check. *)
     publicly_leaked : bool option;
         (** Whether the detected secret was publicly leaked. *)
@@ -757,7 +753,7 @@ module Secret_scanning_alert_with_metadata : sig
     ?push_protection_bypass_request_reviewer_comment:string ->
     ?push_protection_bypass_request_comment:string ->
     ?push_protection_bypass_request_html_url:string ->
-    ?validity:Schemas_96276ea3.Organization_secret_scanning_alert_validity.t ->
+    ?validity:Schemas_96276ea3.Secret_scanning_alert_validity.t ->
     ?publicly_leaked:bool ->
     ?multi_repo:bool ->
     ?is_base64_encoded:bool ->

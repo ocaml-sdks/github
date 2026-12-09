@@ -4,8 +4,8 @@
 
 (** The state of the Dependabot alert.
 
-@canonical Github_api.Dependabot_alert_with_repository_state *)
-module Dependabot_alert_with_repository_state : sig
+@canonical Github_api.Dependabot_alert_state *)
+module Dependabot_alert_state : sig
   type t =
     | Auto_dismissed
     | Dismissed
@@ -42,8 +42,8 @@ end
 
 (** The execution scope of the vulnerable dependency.
 
-@canonical Github_api.Dependabot_alert_with_repository_dependency_scope *)
-module Dependabot_alert_with_repository_dependency_scope : sig
+@canonical Github_api.Dependabot_alert_dependency_scope *)
+module Dependabot_alert_dependency_scope : sig
   type t =
     | Development
     | Runtime
@@ -63,8 +63,8 @@ end
 
 {b Note:} We are rolling out support for dependency relationship across ecosystems. This value will be "unknown" for all dependencies in unsupported ecosystems.
 
-@canonical Github_api.Dependabot_alert_with_repository_dependency_relationship *)
-module Dependabot_alert_with_repository_dependency_relationship : sig
+@canonical Github_api.Dependabot_alert_dependency_relationship *)
+module Dependabot_alert_dependency_relationship : sig
   type t =
     | Unknown
     | Direct
@@ -84,8 +84,8 @@ end
 
 (** Details for the vulnerable dependency.
 
-@canonical Github_api.Dependabot_alert_with_repository_dependency *)
-module Dependabot_alert_with_repository_dependency : sig
+@canonical Github_api.Dependabot_alert_dependency *)
+module Dependabot_alert_dependency : sig
   type t = {
     package : Dependabot_alert_package.t option;
         (** Details for the vulnerable package. *)
@@ -97,10 +97,9 @@ module Dependabot_alert_with_repository_dependency : sig
 An empty string can indicate an unconstrained dependency. The stored value is limited to 64 bytes; longer requirements may have been truncated and may no longer form a complete, valid version constraint.
 
 When multiple vulnerable versions of a dependency correspond to the same alert, this field contains one recorded version or constraint and may not represent all vulnerable versions. *)
-    scope : Dependabot_alert_with_repository_dependency_scope.t option;
+    scope : Dependabot_alert_dependency_scope.t option;
         (** The execution scope of the vulnerable dependency. *)
-    relationship :
-      Dependabot_alert_with_repository_dependency_relationship.t option;
+    relationship : Dependabot_alert_dependency_relationship.t option;
         (** The vulnerable dependency's relationship to your project.
 
 {b Note:} We are rolling out support for dependency relationship across ecosystems. This value will be "unknown" for all dependencies in unsupported ecosystems. *)
@@ -113,8 +112,8 @@ When multiple vulnerable versions of a dependency correspond to the same alert, 
     ?package:Dependabot_alert_package.t ->
     ?manifest_path:string ->
     ?version_requirement:string ->
-    ?scope:Dependabot_alert_with_repository_dependency_scope.t ->
-    ?relationship:Dependabot_alert_with_repository_dependency_relationship.t ->
+    ?scope:Dependabot_alert_dependency_scope.t ->
+    ?relationship:Dependabot_alert_dependency_relationship.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -356,8 +355,8 @@ end
 
 (** The reason that the alert was dismissed.
 
-@canonical Github_api.Dependabot_alert_with_repository_dismissed_reason *)
-module Dependabot_alert_with_repository_dismissed_reason : sig
+@canonical Github_api.Dependabot_alert_dismissed_reason *)
+module Dependabot_alert_dismissed_reason : sig
   type t =
     | Fix_started
     | Inaccurate
@@ -452,8 +451,8 @@ end
 {- [unavailable]: no verdict has been computed for the alert yet.}
 {- [disabled]: reachability analysis is not enabled for the repository.}}
 
-@canonical Github_api.Dependabot_alert_with_repository_reachability_verdict *)
-module Dependabot_alert_with_repository_reachability_verdict : sig
+@canonical Github_api.Dependabot_alert_reachability_verdict *)
+module Dependabot_alert_reachability_verdict : sig
   type t =
     | Reachable
     | Unreachable
@@ -474,8 +473,8 @@ end
 
 (** The reason for the reachability verdict. This field is omitted when reachability analysis is disabled or no result has been computed.
 
-@canonical Github_api.Dependabot_alert_with_repository_reachability_reason *)
-module Dependabot_alert_with_repository_reachability_reason : sig
+@canonical Github_api.Dependabot_alert_reachability_reason *)
+module Dependabot_alert_reachability_reason : sig
   type t =
     | Unknown
     | Unavailable_unsupported_ecosystem
@@ -504,10 +503,10 @@ end
 
 (** The reachability result for the vulnerability that triggered the alert, indicating whether a vulnerable function is reachable from the repository's own code.
 
-@canonical Github_api.Dependabot_alert_with_repository_reachability *)
-module Dependabot_alert_with_repository_reachability : sig
+@canonical Github_api.Dependabot_alert_reachability *)
+module Dependabot_alert_reachability : sig
   type t = {
-    verdict : Dependabot_alert_with_repository_reachability_verdict.t;
+    verdict : Dependabot_alert_reachability_verdict.t;
         (** The reachability verdict for the alert.
 
 {ul
@@ -516,7 +515,7 @@ module Dependabot_alert_with_repository_reachability : sig
 {- [potentially_reachable]: reachability could not be determined with confidence; review manually.}
 {- [unavailable]: no verdict has been computed for the alert yet.}
 {- [disabled]: reachability analysis is not enabled for the repository.}} *)
-    reason : Dependabot_alert_with_repository_reachability_reason.t option;
+    reason : Dependabot_alert_reachability_reason.t option;
         (** The reason for the reachability verdict. This field is omitted when reachability analysis is disabled or no result has been computed. *)
   }
 
@@ -524,8 +523,8 @@ module Dependabot_alert_with_repository_reachability : sig
   (** JSON codec. *)
 
   val make :
-    verdict:Dependabot_alert_with_repository_reachability_verdict.t ->
-    ?reason:Dependabot_alert_with_repository_reachability_reason.t ->
+    verdict:Dependabot_alert_reachability_verdict.t ->
+    ?reason:Dependabot_alert_reachability_reason.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -537,9 +536,8 @@ end
 module Dependabot_alert : sig
   type t = {
     number : int;  (** The security alert number. *)
-    state : Dependabot_alert_with_repository_state.t;
-        (** The state of the Dependabot alert. *)
-    dependency : Dependabot_alert_with_repository_dependency.t;
+    state : Dependabot_alert_state.t;  (** The state of the Dependabot alert. *)
+    dependency : Dependabot_alert_dependency.t;
         (** Details for the vulnerable dependency. *)
     security_advisory : Dependabot_alert_security_advisory.t;
         (** Details for the GitHub Security Advisory. *)
@@ -554,8 +552,7 @@ module Dependabot_alert : sig
     dismissed_at : Ptime.t option;
         (** The time that the alert was dismissed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     dismissed_by : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
-    dismissed_reason :
-      Dependabot_alert_with_repository_dismissed_reason.t option;
+    dismissed_reason : Dependabot_alert_dismissed_reason.t option;
         (** The reason that the alert was dismissed. *)
     dismissed_comment : string option;
         (** An optional comment associated with the alert's dismissal. *)
@@ -567,7 +564,7 @@ module Dependabot_alert : sig
         (** Information about an active dismissal request for this Dependabot alert. *)
     assignees : Schemas_9dead1de.Simple_user.t list option;
         (** The users assigned to this alert. *)
-    reachability : Dependabot_alert_with_repository_reachability.t option;
+    reachability : Dependabot_alert_reachability.t option;
         (** The reachability result for the vulnerability that triggered the alert, indicating whether a vulnerable function is reachable from the repository's own code. *)
   }
 
@@ -576,8 +573,8 @@ module Dependabot_alert : sig
 
   val make :
     ?number:int ->
-    state:Dependabot_alert_with_repository_state.t ->
-    dependency:Dependabot_alert_with_repository_dependency.t ->
+    state:Dependabot_alert_state.t ->
+    dependency:Dependabot_alert_dependency.t ->
     security_advisory:Dependabot_alert_security_advisory.t ->
     security_vulnerability:Dependabot_alert_security_vulnerability.t ->
     ?url:string ->
@@ -586,13 +583,13 @@ module Dependabot_alert : sig
     ?updated_at:Ptime.t ->
     ?dismissed_at:Ptime.t ->
     ?dismissed_by:Schemas_9dead1de.Simple_user.t ->
-    ?dismissed_reason:Dependabot_alert_with_repository_dismissed_reason.t ->
+    ?dismissed_reason:Dependabot_alert_dismissed_reason.t ->
     ?dismissed_comment:string ->
     ?fixed_at:Ptime.t ->
     ?auto_dismissed_at:Ptime.t ->
     ?dismissal_request:Dependabot_alert_dismissal_request_simple.t ->
     ?assignees:Schemas_9dead1de.Simple_user.t list ->
-    ?reachability:Dependabot_alert_with_repository_reachability.t ->
+    ?reachability:Dependabot_alert_reachability.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

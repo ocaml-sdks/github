@@ -403,7 +403,10 @@ Example: [Team Environment]. *)
     forks : int;
     permissions : Schemas_a6ca531f.Repository_permissions.t option;
     owner : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-    private_ : bool;  (** Whether the repository is private or public. *)
+    private_ : bool;
+        (** Whether the repository is private or public.
+
+Default: [false]. *)
     html_url : string;
         (** Example: [https://github.com/octocat/Hello-World]. *)
     description : string option;  (** Example: [This your first repo!]. *)
@@ -511,20 +514,31 @@ Example: [true]. *)
     topics : string list option;
     custom_properties : Jsont.json option;
         (** The custom properties that were defined for the repository. The keys are the custom property names, and the values are the corresponding custom property values. *)
-    has_issues : bool;  (** Whether issues are enabled.
+    has_issues : bool;
+        (** Whether issues are enabled.
 
-Example: [true]. *)
-    has_projects : bool;  (** Whether projects are enabled.
+Example: [true].
 
-Example: [true]. *)
-    has_wiki : bool;  (** Whether the wiki is enabled.
+Default: [true]. *)
+    has_projects : bool;
+        (** Whether projects are enabled.
 
-Example: [true]. *)
+Example: [true].
+
+Default: [true]. *)
+    has_wiki : bool;
+        (** Whether the wiki is enabled.
+
+Example: [true].
+
+Default: [true]. *)
     has_pages : bool;
     has_downloads : bool;
         (** Whether downloads are enabled.
 
-Example: [true]. *)
+Example: [true].
+
+Default: [true]. *)
     has_discussions : bool option;
         (** Whether discussions are enabled.
 
@@ -536,7 +550,10 @@ Example: [true]. *)
     pull_request_creation_policy :
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
         (** The policy controlling who can create pull requests: all or collaborators_only. *)
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     disabled : bool;  (** Returns whether or not this repository disabled. *)
     visibility : string option;
         (** The repository visibility: public, private, or internal. *)
@@ -625,7 +642,7 @@ Example: [true]. *)
     forks:int ->
     ?permissions:Schemas_a6ca531f.Repository_permissions.t ->
     owner:Schemas_9dead1de.Simple_user.t ->
-    private_:bool ->
+    ?private_:bool ->
     html_url:string ->
     ?description:string ->
     fork:bool ->
@@ -682,16 +699,16 @@ Example: [true]. *)
     ?is_template:bool ->
     ?topics:string list ->
     ?custom_properties:Jsont.json ->
-    has_issues:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
+    ?has_issues:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
     has_pages:bool ->
-    has_downloads:bool ->
+    ?has_downloads:bool ->
     ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
-    archived:bool ->
+    ?archived:bool ->
     disabled:bool ->
     ?visibility:string ->
     ?pushed_at:Ptime.t ->
@@ -727,7 +744,7 @@ end
 (** @canonical Github_api.Webhook_branch_protection_configuration_disabled *)
 module Webhook_branch_protection_configuration_disabled : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["disabled"]: [make] sets it. *)
     enterprise : Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Simple_installation.t option;
@@ -743,7 +760,6 @@ module Webhook_branch_protection_configuration_disabled : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
     ?organization:Organization_simple_webhooks.t ->
@@ -757,7 +773,7 @@ end
 (** @canonical Github_api.Webhook_branch_protection_configuration_enabled *)
 module Webhook_branch_protection_configuration_enabled : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["enabled"]: [make] sets it. *)
     enterprise : Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Simple_installation.t option;
@@ -773,7 +789,6 @@ module Webhook_branch_protection_configuration_enabled : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
     ?organization:Organization_simple_webhooks.t ->
@@ -786,8 +801,8 @@ end
 
 (** Type of the [allow_deletions_enforcement_level] member of {!Github_api.Webhooks_rule.t}.
 
-@canonical Github_api.Webhooks_rule_allow_deletions_enforcement_level *)
-module Webhooks_rule_allow_deletions_enforcement_level : sig
+@canonical Github_api.Webhooks_rule_merge_queue_enforcement_level *)
+module Webhooks_rule_merge_queue_enforcement_level : sig
   type t =
     | Off
     | Non_admins
@@ -831,9 +846,9 @@ module Webhooks_rule : sig
   type t = {
     admin_enforced : bool;
     allow_deletions_enforcement_level :
-      Webhooks_rule_allow_deletions_enforcement_level.t;
+      Webhooks_rule_merge_queue_enforcement_level.t;
     allow_force_pushes_enforcement_level :
-      Webhooks_rule_allow_deletions_enforcement_level.t;
+      Webhooks_rule_merge_queue_enforcement_level.t;
     authorized_actor_names : string list;
     authorized_actors_only : bool;
     authorized_dismissal_actors_only : bool;
@@ -843,31 +858,31 @@ module Webhooks_rule : sig
     id : int64;
     ignore_approvals_from_contributors : bool;
     linear_history_requirement_enforcement_level :
-      Webhooks_rule_allow_deletions_enforcement_level.t;
+      Webhooks_rule_merge_queue_enforcement_level.t;
     lock_branch_enforcement_level :
       Webhooks_rule_lock_branch_enforcement_level.t;
         (** The enforcement level of the branch lock setting. [off] means the branch is not locked, [non_admins] means the branch is read-only for non_admins, and [everyone] means the branch is read-only for everyone. *)
     lock_allows_fork_sync : bool option;
         (** Whether users can pull changes from upstream when the branch is locked. Set to [true] to allow users to pull changes from upstream when the branch is locked. This setting is only applicable for forks. *)
     merge_queue_enforcement_level :
-      Webhooks_rule_allow_deletions_enforcement_level.t;
+      Webhooks_rule_merge_queue_enforcement_level.t;
     name : string;
     pull_request_reviews_enforcement_level :
-      Webhooks_rule_allow_deletions_enforcement_level.t;
+      Webhooks_rule_merge_queue_enforcement_level.t;
     repository_id : int64;
     require_code_owner_review : bool;
     require_last_push_approval : bool option;
         (** Whether the most recent push must be approved by someone other than the person who pushed it *)
     required_approving_review_count : int;
     required_conversation_resolution_level :
-      Webhooks_rule_allow_deletions_enforcement_level.t;
+      Webhooks_rule_merge_queue_enforcement_level.t;
     required_deployments_enforcement_level :
-      Webhooks_rule_allow_deletions_enforcement_level.t;
+      Webhooks_rule_merge_queue_enforcement_level.t;
     required_status_checks : string list;
     required_status_checks_enforcement_level :
-      Webhooks_rule_allow_deletions_enforcement_level.t;
+      Webhooks_rule_merge_queue_enforcement_level.t;
     signature_requirement_enforcement_level :
-      Webhooks_rule_allow_deletions_enforcement_level.t;
+      Webhooks_rule_merge_queue_enforcement_level.t;
     strict_required_status_checks_policy : bool;
     updated_at : Ptime.t option;
   }
@@ -878,9 +893,9 @@ module Webhooks_rule : sig
   val make :
     admin_enforced:bool ->
     allow_deletions_enforcement_level:
-      Webhooks_rule_allow_deletions_enforcement_level.t ->
+      Webhooks_rule_merge_queue_enforcement_level.t ->
     allow_force_pushes_enforcement_level:
-      Webhooks_rule_allow_deletions_enforcement_level.t ->
+      Webhooks_rule_merge_queue_enforcement_level.t ->
     authorized_actor_names:string list ->
     authorized_actors_only:bool ->
     authorized_dismissal_actors_only:bool ->
@@ -890,27 +905,26 @@ module Webhooks_rule : sig
     id:int64 ->
     ignore_approvals_from_contributors:bool ->
     linear_history_requirement_enforcement_level:
-      Webhooks_rule_allow_deletions_enforcement_level.t ->
+      Webhooks_rule_merge_queue_enforcement_level.t ->
     lock_branch_enforcement_level:Webhooks_rule_lock_branch_enforcement_level.t ->
     ?lock_allows_fork_sync:bool ->
-    merge_queue_enforcement_level:
-      Webhooks_rule_allow_deletions_enforcement_level.t ->
+    merge_queue_enforcement_level:Webhooks_rule_merge_queue_enforcement_level.t ->
     name:string ->
     pull_request_reviews_enforcement_level:
-      Webhooks_rule_allow_deletions_enforcement_level.t ->
+      Webhooks_rule_merge_queue_enforcement_level.t ->
     repository_id:int64 ->
     require_code_owner_review:bool ->
     ?require_last_push_approval:bool ->
     required_approving_review_count:int ->
     required_conversation_resolution_level:
-      Webhooks_rule_allow_deletions_enforcement_level.t ->
+      Webhooks_rule_merge_queue_enforcement_level.t ->
     required_deployments_enforcement_level:
-      Webhooks_rule_allow_deletions_enforcement_level.t ->
+      Webhooks_rule_merge_queue_enforcement_level.t ->
     required_status_checks:string list ->
     required_status_checks_enforcement_level:
-      Webhooks_rule_allow_deletions_enforcement_level.t ->
+      Webhooks_rule_merge_queue_enforcement_level.t ->
     signature_requirement_enforcement_level:
-      Webhooks_rule_allow_deletions_enforcement_level.t ->
+      Webhooks_rule_merge_queue_enforcement_level.t ->
     strict_required_status_checks_policy:bool ->
     ?updated_at:Ptime.t ->
     unit ->
@@ -921,7 +935,7 @@ end
 (** @canonical Github_api.Webhook_branch_protection_rule_created *)
 module Webhook_branch_protection_rule_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     enterprise : Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Simple_installation.t option;
@@ -939,7 +953,6 @@ module Webhook_branch_protection_rule_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
     ?organization:Organization_simple_webhooks.t ->
@@ -954,7 +967,7 @@ end
 (** @canonical Github_api.Webhook_branch_protection_rule_deleted *)
 module Webhook_branch_protection_rule_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     enterprise : Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Simple_installation.t option;
@@ -972,7 +985,6 @@ module Webhook_branch_protection_rule_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
     ?organization:Organization_simple_webhooks.t ->
@@ -1012,15 +1024,15 @@ end
 
 (** Type of the [linear_history_requirement_enforcement_level] member of {!Github_api.Webhook_branch_protection_rule_edited_changes.t}.
 
-@canonical Github_api.Webhook_branch_protection_rule_edited_changes_linear_history_requirement_enforcement_level *)
+@canonical Github_api.Webhook_branch_protection_rule_edited_changes_lock_branch_enforcement_level *)
 module
-  Webhook_branch_protection_rule_edited_changes_linear_history_requirement_enforcement_level : sig
-  type t = { from : Webhooks_rule_allow_deletions_enforcement_level.t }
+  Webhook_branch_protection_rule_edited_changes_lock_branch_enforcement_level : sig
+  type t = { from : Webhooks_rule_merge_queue_enforcement_level.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : from:Webhooks_rule_allow_deletions_enforcement_level.t -> unit -> t
+  val make : from:Webhooks_rule_merge_queue_enforcement_level.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1039,17 +1051,17 @@ module Webhook_branch_protection_rule_edited_changes : sig
     authorized_dismissal_actors_only :
       Webhook_branch_protection_rule_edited_changes_admin_enforced.t option;
     linear_history_requirement_enforcement_level :
-      Webhook_branch_protection_rule_edited_changes_linear_history_requirement_enforcement_level
+      Webhook_branch_protection_rule_edited_changes_lock_branch_enforcement_level
       .t
       option;
     lock_branch_enforcement_level :
-      Webhook_branch_protection_rule_edited_changes_linear_history_requirement_enforcement_level
+      Webhook_branch_protection_rule_edited_changes_lock_branch_enforcement_level
       .t
       option;
     lock_allows_fork_sync :
       Webhook_branch_protection_rule_edited_changes_admin_enforced.t option;
     pull_request_reviews_enforcement_level :
-      Webhook_branch_protection_rule_edited_changes_linear_history_requirement_enforcement_level
+      Webhook_branch_protection_rule_edited_changes_lock_branch_enforcement_level
       .t
       option;
     require_last_push_approval :
@@ -1058,7 +1070,7 @@ module Webhook_branch_protection_rule_edited_changes : sig
       Webhook_branch_protection_rule_edited_changes_authorized_actor_names.t
       option;
     required_status_checks_enforcement_level :
-      Webhook_branch_protection_rule_edited_changes_linear_history_requirement_enforcement_level
+      Webhook_branch_protection_rule_edited_changes_lock_branch_enforcement_level
       .t
       option;
   }
@@ -1076,22 +1088,22 @@ module Webhook_branch_protection_rule_edited_changes : sig
     ?authorized_dismissal_actors_only:
       Webhook_branch_protection_rule_edited_changes_admin_enforced.t ->
     ?linear_history_requirement_enforcement_level:
-      Webhook_branch_protection_rule_edited_changes_linear_history_requirement_enforcement_level
+      Webhook_branch_protection_rule_edited_changes_lock_branch_enforcement_level
       .t ->
     ?lock_branch_enforcement_level:
-      Webhook_branch_protection_rule_edited_changes_linear_history_requirement_enforcement_level
+      Webhook_branch_protection_rule_edited_changes_lock_branch_enforcement_level
       .t ->
     ?lock_allows_fork_sync:
       Webhook_branch_protection_rule_edited_changes_admin_enforced.t ->
     ?pull_request_reviews_enforcement_level:
-      Webhook_branch_protection_rule_edited_changes_linear_history_requirement_enforcement_level
+      Webhook_branch_protection_rule_edited_changes_lock_branch_enforcement_level
       .t ->
     ?require_last_push_approval:
       Webhook_branch_protection_rule_edited_changes_admin_enforced.t ->
     ?required_status_checks:
       Webhook_branch_protection_rule_edited_changes_authorized_actor_names.t ->
     ?required_status_checks_enforcement_level:
-      Webhook_branch_protection_rule_edited_changes_linear_history_requirement_enforcement_level
+      Webhook_branch_protection_rule_edited_changes_lock_branch_enforcement_level
       .t ->
     unit ->
     t
@@ -1101,7 +1113,7 @@ end
 (** @canonical Github_api.Webhook_branch_protection_rule_edited *)
 module Webhook_branch_protection_rule_edited : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["edited"]: [make] sets it. *)
     changes : Webhook_branch_protection_rule_edited_changes.t option;
         (** If the action was [edited], the changes to the rule. *)
     enterprise : Enterprise_webhooks.t option;
@@ -1121,7 +1133,6 @@ module Webhook_branch_protection_rule_edited : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?changes:Webhook_branch_protection_rule_edited_changes.t ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
@@ -1461,7 +1472,7 @@ end
 (** @canonical Github_api.Webhook_check_run_requested_action *)
 module Webhook_check_run_requested_action : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["requested_action"]: [make] sets it. *)
     check_run : Check_run_with_simple_check_suite.t;
         (** A check performed on the code of a given code change *)
     installation : Simple_installation.t option;
@@ -1482,7 +1493,6 @@ module Webhook_check_run_requested_action : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     check_run:Check_run_with_simple_check_suite.t ->
     ?installation:Simple_installation.t ->
     ?enterprise:Enterprise_webhooks.t ->
@@ -1599,8 +1609,8 @@ end
 
 (** Type of the [actions] member of {!Github_api.Webhook_check_suite_completed_check_suite_app_permissions.t}.
 
-@canonical Github_api.Webhook_check_suite_completed_check_suite_app_permissions_actions *)
-module Webhook_check_suite_completed_check_suite_app_permissions_actions : sig
+@canonical Github_api.Webhooks_issue_performed_via_github_app_permissions_keys *)
+module Webhooks_issue_performed_via_github_app_permissions_keys : sig
   type t =
     | Read
     | Write
@@ -1618,9 +1628,8 @@ end
 
 (** Type of the [organization_projects] member of {!Github_api.Webhook_check_suite_completed_check_suite_app_permissions.t}.
 
-@canonical Github_api.Webhook_check_suite_completed_check_suite_app_permissions_organization_projects *)
-module
-  Webhook_check_suite_completed_check_suite_app_permissions_organization_projects : sig
+@canonical Github_api.Webhooks_issue_performed_via_github_app_permissions_organization_projects *)
+module Webhooks_issue_performed_via_github_app_permissions_organization_projects : sig
   type t =
     | Read
     | Write
@@ -1642,146 +1651,125 @@ end
 @canonical Github_api.Webhook_check_suite_completed_check_suite_app_permissions *)
 module Webhook_check_suite_completed_check_suite_app_permissions : sig
   type t = {
-    actions :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+    actions : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     administration :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    checks :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    checks : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     content_references :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     contents :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     deployments :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     discussions :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    emails :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    emails : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     environments :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    issues :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    keys :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    members :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    issues : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    keys : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    members : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     metadata :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_administration :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_hooks :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_packages :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_plan :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_projects :
-      Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+      Webhooks_issue_performed_via_github_app_permissions_organization_projects
       .t
       option;
     organization_secrets :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_self_hosted_runners :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_user_blocking :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     packages :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    pages :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    pages : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     pull_requests :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     repository_hooks :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     repository_projects :
-      Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+      Webhooks_issue_performed_via_github_app_permissions_organization_projects
       .t
       option;
     secret_scanning_alerts :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    secrets :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    secrets : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     security_events :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     security_scanning_alert :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     single_file :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     statuses :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     vulnerability_alerts :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     workflows :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?actions:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?administration:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?checks:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+    ?actions:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?administration:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?checks:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?content_references:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?contents:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?deployments:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?discussions:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?emails:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?environments:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?issues:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?keys:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?members:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?metadata:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?contents:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?deployments:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?discussions:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?emails:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?environments:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?issues:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?keys:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?members:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?metadata:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_administration:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_hooks:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_packages:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_plan:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_projects:
-      Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+      Webhooks_issue_performed_via_github_app_permissions_organization_projects
       .t ->
     ?organization_secrets:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_self_hosted_runners:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_user_blocking:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?packages:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?pages:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?pull_requests:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?repository_hooks:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?packages:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?pages:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?pull_requests:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?repository_hooks:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?repository_projects:
-      Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+      Webhooks_issue_performed_via_github_app_permissions_organization_projects
       .t ->
     ?secret_scanning_alerts:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?secrets:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?security_events:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?secrets:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?security_events:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?security_scanning_alert:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?single_file:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?statuses:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?single_file:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?statuses:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?vulnerability_alerts:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?workflows:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?workflows:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1803,7 +1791,7 @@ module Webhook_check_suite_completed_check_suite_app : sig
     client_id : string option;  (** The client ID of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions :
       Webhook_check_suite_completed_check_suite_app_permissions.t option;
         (** The set of permissions for the GitHub app *)
@@ -1824,7 +1812,7 @@ module Webhook_check_suite_completed_check_suite_app : sig
     ?client_id:string ->
     name:string ->
     node_id:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Webhook_check_suite_completed_check_suite_app_permissions.t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
@@ -1861,8 +1849,8 @@ end
 
 (** Metaproperties for Git author/committer information.
 
-@canonical Github_api.Webhook_check_suite_completed_check_suite_head_commit_author *)
-module Webhook_check_suite_completed_check_suite_head_commit_author : sig
+@canonical Github_api.Webhook_push_head_commit_author *)
+module Webhook_push_head_commit_author : sig
   type t = {
     date : Ptime.t option;
     email : string option;
@@ -1888,9 +1876,9 @@ end
 @canonical Github_api.Webhook_check_suite_completed_check_suite_head_commit *)
 module Webhook_check_suite_completed_check_suite_head_commit : sig
   type t = {
-    author : Webhook_check_suite_completed_check_suite_head_commit_author.t;
+    author : Webhook_push_head_commit_author.t;
         (** Metaproperties for Git author/committer information. *)
-    committer : Webhook_check_suite_completed_check_suite_head_commit_author.t;
+    committer : Webhook_push_head_commit_author.t;
         (** Metaproperties for Git author/committer information. *)
     id : string;
     message : string;
@@ -1902,8 +1890,8 @@ module Webhook_check_suite_completed_check_suite_head_commit : sig
   (** JSON codec. *)
 
   val make :
-    author:Webhook_check_suite_completed_check_suite_head_commit_author.t ->
-    committer:Webhook_check_suite_completed_check_suite_head_commit_author.t ->
+    author:Webhook_push_head_commit_author.t ->
+    committer:Webhook_push_head_commit_author.t ->
     id:string ->
     message:string ->
     timestamp:string ->
@@ -1913,10 +1901,10 @@ module Webhook_check_suite_completed_check_suite_head_commit : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [repo] member of {!Github_api.Webhook_check_suite_completed_check_suite_pull_requests_item_base.t}.
+(** Type of the [repo] member of {!Github_api.Webhook_deployment_created_workflow_run_pull_requests_item_base.t}.
 
-@canonical Github_api.Webhook_check_suite_completed_check_suite_pull_requests_item_base_repo *)
-module Webhook_check_suite_completed_check_suite_pull_requests_item_base_repo : sig
+@canonical Github_api.Webhook_deployment_created_workflow_run_pull_requests_item_base_repo *)
+module Webhook_deployment_created_workflow_run_pull_requests_item_base_repo : sig
   type t = { id : int64; name : string; url : string }
 
   val jsont : t Jsont.t
@@ -1926,14 +1914,14 @@ module Webhook_check_suite_completed_check_suite_pull_requests_item_base_repo : 
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [base] member of {!Github_api.Webhook_check_suite_completed_check_suite_pull_requests_item.t}.
+(** Type of the [base] member of {!Github_api.Webhook_deployment_created_workflow_run_pull_requests_item.t}.
 
-@canonical Github_api.Webhook_check_suite_completed_check_suite_pull_requests_item_base *)
-module Webhook_check_suite_completed_check_suite_pull_requests_item_base : sig
+@canonical Github_api.Webhook_deployment_created_workflow_run_pull_requests_item_base *)
+module Webhook_deployment_created_workflow_run_pull_requests_item_base : sig
   type t = {
     ref : string;
     repo :
-      Webhook_check_suite_completed_check_suite_pull_requests_item_base_repo.t;
+      Webhook_deployment_created_workflow_run_pull_requests_item_base_repo.t;
     sha : string;
   }
 
@@ -1942,8 +1930,7 @@ module Webhook_check_suite_completed_check_suite_pull_requests_item_base : sig
 
   val make :
     ref:string ->
-    repo:
-      Webhook_check_suite_completed_check_suite_pull_requests_item_base_repo.t ->
+    repo:Webhook_deployment_created_workflow_run_pull_requests_item_base_repo.t ->
     sha:string ->
     unit ->
     t
@@ -1952,11 +1939,11 @@ end
 
 (** Type of the [pull_requests] member of {!Github_api.Webhook_check_suite_completed_check_suite.t}.
 
-@canonical Github_api.Webhook_check_suite_completed_check_suite_pull_requests_item *)
-module Webhook_check_suite_completed_check_suite_pull_requests_item : sig
+@canonical Github_api.Webhook_deployment_created_workflow_run_pull_requests_item *)
+module Webhook_deployment_created_workflow_run_pull_requests_item : sig
   type t = {
-    base : Webhook_check_suite_completed_check_suite_pull_requests_item_base.t;
-    head : Webhook_check_suite_completed_check_suite_pull_requests_item_base.t;
+    base : Webhook_deployment_created_workflow_run_pull_requests_item_base.t;
+    head : Webhook_deployment_created_workflow_run_pull_requests_item_base.t;
     id : int64;
     number : int;
     url : string;
@@ -1966,8 +1953,8 @@ module Webhook_check_suite_completed_check_suite_pull_requests_item : sig
   (** JSON codec. *)
 
   val make :
-    base:Webhook_check_suite_completed_check_suite_pull_requests_item_base.t ->
-    head:Webhook_check_suite_completed_check_suite_pull_requests_item_base.t ->
+    base:Webhook_deployment_created_workflow_run_pull_requests_item_base.t ->
+    head:Webhook_deployment_created_workflow_run_pull_requests_item_base.t ->
     id:int64 ->
     number:int ->
     url:string ->
@@ -2019,7 +2006,7 @@ module Webhook_check_suite_completed_check_suite : sig
     latest_check_runs_count : int;
     node_id : string;
     pull_requests :
-      Webhook_check_suite_completed_check_suite_pull_requests_item.t list;
+      Webhook_deployment_created_workflow_run_pull_requests_item.t list;
         (** An array of pull requests that match this check suite. A pull request matches a check suite if they have the same [head_sha] and [head_branch]. When the check suite's [head_branch] is in a forked repository it will be [null] and the [pull_requests] array will be empty. *)
     rerequestable : bool option;
     runs_rerequestable : bool option;
@@ -2046,7 +2033,7 @@ module Webhook_check_suite_completed_check_suite : sig
     latest_check_runs_count:int ->
     node_id:string ->
     pull_requests:
-      Webhook_check_suite_completed_check_suite_pull_requests_item.t list ->
+      Webhook_deployment_created_workflow_run_pull_requests_item.t list ->
     ?rerequestable:bool ->
     ?runs_rerequestable:bool ->
     ?status:Webhook_check_suite_completed_check_suite_status.t ->
@@ -2060,7 +2047,7 @@ end
 (** @canonical Github_api.Webhook_check_suite_completed *)
 module Webhook_check_suite_completed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["completed"]: [make] sets it. *)
     check_suite : Webhook_check_suite_completed_check_suite.t;
         (** The {{:https://docs.github.com/rest/checks/suites#get-a-check-suite} check_suite}. *)
     enterprise : Enterprise_webhooks.t option;
@@ -2078,7 +2065,6 @@ module Webhook_check_suite_completed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     check_suite:Webhook_check_suite_completed_check_suite.t ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
@@ -2165,170 +2151,144 @@ end
 @canonical Github_api.Webhook_check_suite_requested_check_suite_app_permissions *)
 module Webhook_check_suite_requested_check_suite_app_permissions : sig
   type t = {
-    actions :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+    actions : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     administration :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     artifact_metadata :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     attestations :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    checks :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    checks : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     code_quality :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     content_references :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     contents :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     copilot_requests : string option;
     deployments :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     discussions :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    drives :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    emails :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    drives : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    emails : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     environments :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    issues :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    keys :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    members :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    issues : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    keys : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    members : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     merge_queues :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     metadata :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    models :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    models : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_administration :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_hooks :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_packages :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_plan :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_projects :
-      Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+      Webhooks_issue_performed_via_github_app_permissions_organization_projects
       .t
       option;
     organization_secrets :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_self_hosted_runners :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     organization_user_blocking :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     packages :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    pages :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    pages : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     pull_requests :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     repository_hooks :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     repository_projects :
-      Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+      Webhooks_issue_performed_via_github_app_permissions_organization_projects
       .t
       option;
     secret_scanning_alerts :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
-    secrets :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
+    secrets : Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     security_events :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     security_scanning_alert :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     single_file :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     statuses :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     vulnerability_alerts :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
     workflows :
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t option;
+      Webhooks_issue_performed_via_github_app_permissions_keys.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?actions:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?administration:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+    ?actions:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?administration:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?artifact_metadata:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?attestations:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?checks:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?code_quality:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?attestations:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?checks:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?code_quality:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?content_references:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?contents:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?contents:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?copilot_requests:string ->
-    ?deployments:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?discussions:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?drives:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?emails:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?environments:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?issues:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?keys:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?members:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?merge_queues:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?metadata:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?models:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+    ?deployments:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?discussions:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?drives:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?emails:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?environments:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?issues:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?keys:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?members:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?merge_queues:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?metadata:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?models:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_administration:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_hooks:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_packages:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_plan:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_projects:
-      Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+      Webhooks_issue_performed_via_github_app_permissions_organization_projects
       .t ->
     ?organization_secrets:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_self_hosted_runners:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?organization_user_blocking:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?packages:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?pages:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?pull_requests:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?repository_hooks:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?packages:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?pages:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?pull_requests:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?repository_hooks:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?repository_projects:
-      Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+      Webhooks_issue_performed_via_github_app_permissions_organization_projects
       .t ->
     ?secret_scanning_alerts:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?secrets:Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?security_events:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?secrets:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?security_events:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?security_scanning_alert:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?single_file:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?statuses:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?single_file:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?statuses:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     ?vulnerability_alerts:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
-    ?workflows:
-      Webhook_check_suite_completed_check_suite_app_permissions_actions.t ->
+      Webhooks_issue_performed_via_github_app_permissions_keys.t ->
+    ?workflows:Webhooks_issue_performed_via_github_app_permissions_keys.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2350,7 +2310,7 @@ module Webhook_check_suite_requested_check_suite_app : sig
     client_id : string option;  (** Client ID of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions :
       Webhook_check_suite_requested_check_suite_app_permissions.t option;
         (** The set of permissions for the GitHub app *)
@@ -2371,7 +2331,7 @@ module Webhook_check_suite_requested_check_suite_app : sig
     ?client_id:string ->
     name:string ->
     node_id:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Webhook_check_suite_requested_check_suite_app_permissions.t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
@@ -2447,7 +2407,7 @@ module Webhook_check_suite_requested_check_suite : sig
     latest_check_runs_count : int;
     node_id : string;
     pull_requests :
-      Webhook_check_suite_completed_check_suite_pull_requests_item.t list;
+      Webhook_deployment_created_workflow_run_pull_requests_item.t list;
         (** An array of pull requests that match this check suite. A pull request matches a check suite if they have the same [head_sha] and [head_branch]. When the check suite's [head_branch] is in a forked repository it will be [null] and the [pull_requests] array will be empty. *)
     rerequestable : bool option;
     runs_rerequestable : bool option;
@@ -2474,7 +2434,7 @@ module Webhook_check_suite_requested_check_suite : sig
     latest_check_runs_count:int ->
     node_id:string ->
     pull_requests:
-      Webhook_check_suite_completed_check_suite_pull_requests_item.t list ->
+      Webhook_deployment_created_workflow_run_pull_requests_item.t list ->
     ?rerequestable:bool ->
     ?runs_rerequestable:bool ->
     ?status:Webhook_check_suite_requested_check_suite_status.t ->
@@ -2488,7 +2448,7 @@ end
 (** @canonical Github_api.Webhook_check_suite_requested *)
 module Webhook_check_suite_requested : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["requested"]: [make] sets it. *)
     check_suite : Webhook_check_suite_requested_check_suite.t;
         (** The {{:https://docs.github.com/rest/checks/suites#get-a-check-suite} check_suite}. *)
     enterprise : Enterprise_webhooks.t option;
@@ -2506,7 +2466,6 @@ module Webhook_check_suite_requested : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     check_suite:Webhook_check_suite_requested_check_suite.t ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
@@ -2599,7 +2558,7 @@ module Webhook_check_suite_rerequested_check_suite_app : sig
     client_id : string option;  (** The Client ID for the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions :
       Webhook_check_suite_requested_check_suite_app_permissions.t option;
         (** The set of permissions for the GitHub app *)
@@ -2620,7 +2579,7 @@ module Webhook_check_suite_rerequested_check_suite_app : sig
     ?client_id:string ->
     name:string ->
     node_id:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Webhook_check_suite_requested_check_suite_app_permissions.t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
@@ -2675,7 +2634,7 @@ module Webhook_check_suite_rerequested_check_suite : sig
     latest_check_runs_count : int;
     node_id : string;
     pull_requests :
-      Webhook_check_suite_completed_check_suite_pull_requests_item.t list;
+      Webhook_deployment_created_workflow_run_pull_requests_item.t list;
         (** An array of pull requests that match this check suite. A pull request matches a check suite if they have the same [head_sha] and [head_branch]. When the check suite's [head_branch] is in a forked repository it will be [null] and the [pull_requests] array will be empty. *)
     rerequestable : bool option;
     runs_rerequestable : bool option;
@@ -2702,7 +2661,7 @@ module Webhook_check_suite_rerequested_check_suite : sig
     latest_check_runs_count:int ->
     node_id:string ->
     pull_requests:
-      Webhook_check_suite_completed_check_suite_pull_requests_item.t list ->
+      Webhook_deployment_created_workflow_run_pull_requests_item.t list ->
     ?rerequestable:bool ->
     ?runs_rerequestable:bool ->
     ?status:Webhook_check_suite_requested_check_suite_status.t ->
@@ -2716,7 +2675,7 @@ end
 (** @canonical Github_api.Webhook_check_suite_rerequested *)
 module Webhook_check_suite_rerequested : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["rerequested"]: [make] sets it. *)
     check_suite : Webhook_check_suite_rerequested_check_suite.t;
         (** The {{:https://docs.github.com/rest/checks/suites#get-a-check-suite} check_suite}. *)
     enterprise : Enterprise_webhooks.t option;
@@ -2734,7 +2693,6 @@ module Webhook_check_suite_rerequested : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     check_suite:Webhook_check_suite_rerequested_check_suite.t ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
@@ -2748,8 +2706,8 @@ end
 
 (** The reason for dismissing or closing the alert.
 
-@canonical Github_api.Webhook_code_scanning_alert_appeared_in_branch_alert_dismissed_reason *)
-module Webhook_code_scanning_alert_appeared_in_branch_alert_dismissed_reason : sig
+@canonical Github_api.Webhook_code_scanning_alert_fixed_alert_dismissed_reason *)
+module Webhook_code_scanning_alert_fixed_alert_dismissed_reason : sig
   type t =
     | False_positive
     | Won_t_fix
@@ -2767,11 +2725,10 @@ module Webhook_code_scanning_alert_appeared_in_branch_alert_dismissed_reason : s
   (** JSON codec. *)
 end
 
-(** Type of the [location] member of {!Github_api.Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance.t}.
+(** Type of the [location] member of {!Github_api.Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t}.
 
-@canonical Github_api.Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance_location *)
-module
-  Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance_location : sig
+@canonical Github_api.Webhook_code_scanning_alert_fixed_alert_most_recent_instance_location *)
+module Webhook_code_scanning_alert_fixed_alert_most_recent_instance_location : sig
   type t = {
     end_column : int option;
     end_line : int option;
@@ -2796,9 +2753,8 @@ end
 
 (** State of a code scanning alert.
 
-@canonical Github_api.Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance_state *)
-module
-  Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance_state : sig
+@canonical Github_api.Webhook_code_scanning_alert_fixed_alert_most_recent_instance_state *)
+module Webhook_code_scanning_alert_fixed_alert_most_recent_instance_state : sig
   type t =
     | Open
     | Dismissed
@@ -2817,8 +2773,8 @@ end
 
 (** Type of the [most_recent_instance] member of {!Github_api.Webhook_code_scanning_alert_appeared_in_branch_alert.t}.
 
-@canonical Github_api.Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance *)
-module Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance : sig
+@canonical Github_api.Webhook_code_scanning_alert_fixed_alert_most_recent_instance *)
+module Webhook_code_scanning_alert_fixed_alert_most_recent_instance : sig
   type t = {
     analysis_key : string;
         (** Identifies the configuration under which the analysis was executed. For example, in GitHub Actions this includes the workflow filename and job name. *)
@@ -2829,16 +2785,13 @@ module Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
     environment : string;
         (** Identifies the variable values associated with the environment in which the analysis that generated this alert instance was performed, such as the language that was analyzed. *)
     location :
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance_location
-      .t
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance_location.t
       option;
     message :
       Schemas_c773c5f9.Code_scanning_alert_instance_list_message.t option;
     ref : string;
         (** The full Git reference, formatted as [refs/heads/<branch name>]. *)
-    state :
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance_state
-      .t;
+    state : Webhook_code_scanning_alert_fixed_alert_most_recent_instance_state.t;
         (** State of a code scanning alert. *)
   }
 
@@ -2852,13 +2805,10 @@ module Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
     ?commit_sha:string ->
     environment:string ->
     ?location:
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance_location
-      .t ->
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance_location.t ->
     ?message:Schemas_c773c5f9.Code_scanning_alert_instance_list_message.t ->
     ref:string ->
-    state:
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance_state
-      .t ->
+    state:Webhook_code_scanning_alert_fixed_alert_most_recent_instance_state.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2866,15 +2816,14 @@ end
 
 (** Type of the [rule] member of {!Github_api.Webhook_code_scanning_alert_appeared_in_branch_alert.t}.
 
-@canonical Github_api.Webhook_code_scanning_alert_appeared_in_branch_alert_rule *)
-module Webhook_code_scanning_alert_appeared_in_branch_alert_rule : sig
+@canonical Github_api.Webhook_code_scanning_alert_reopened_by_user_alert_rule *)
+module Webhook_code_scanning_alert_reopened_by_user_alert_rule : sig
   type t = {
     description : string;
         (** A short description of the rule used to detect the alert. *)
     id : string;
         (** A unique identifier for the rule used to detect the alert. *)
-    severity :
-      Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t option;
+    severity : Schemas_c773c5f9.Code_scanning_alert_rule_severity.t option;
         (** The severity of the alert. *)
   }
 
@@ -2884,7 +2833,7 @@ module Webhook_code_scanning_alert_appeared_in_branch_alert_rule : sig
   val make :
     description:string ->
     id:string ->
-    ?severity:Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t ->
+    ?severity:Schemas_c773c5f9.Code_scanning_alert_rule_severity.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2892,8 +2841,8 @@ end
 
 (** State of a code scanning alert. Events for alerts found outside the default branch will return a [null] value until they are dismissed or fixed.
 
-@canonical Github_api.Webhook_code_scanning_alert_appeared_in_branch_alert_state *)
-module Webhook_code_scanning_alert_appeared_in_branch_alert_state : sig
+@canonical Github_api.Webhook_code_scanning_alert_reopened_alert_state *)
+module Webhook_code_scanning_alert_reopened_alert_state : sig
   type t =
     | Open
     | Dismissed
@@ -2912,8 +2861,8 @@ end
 
 (** Type of the [tool] member of {!Github_api.Webhook_code_scanning_alert_appeared_in_branch_alert.t}.
 
-@canonical Github_api.Webhook_code_scanning_alert_appeared_in_branch_alert_tool *)
-module Webhook_code_scanning_alert_appeared_in_branch_alert_tool : sig
+@canonical Github_api.Webhook_code_scanning_alert_reopened_by_user_alert_tool *)
+module Webhook_code_scanning_alert_reopened_by_user_alert_tool : sig
   type t = {
     name : string;
         (** The name of the tool used to generate the code scanning analysis alert. *)
@@ -2938,25 +2887,22 @@ module Webhook_code_scanning_alert_appeared_in_branch_alert : sig
         (** The time that the alert was created in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ.] *)
     dismissed_at : Ptime.t option;
         (** The time that the alert was dismissed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    dismissed_by : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    dismissed_by : Schemas_4ab6ada6.Webhooks_release_author.t option;
     dismissed_comment : string option;
         (** The dismissal comment associated with the dismissal of the alert. *)
     dismissed_reason :
-      Webhook_code_scanning_alert_appeared_in_branch_alert_dismissed_reason.t
-      option;
+      Webhook_code_scanning_alert_fixed_alert_dismissed_reason.t option;
         (** The reason for dismissing or closing the alert. *)
     fixed_at : Jsont.json option;
         (** The time that the alert was fixed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     html_url : string;  (** The GitHub URL of the alert resource. *)
     most_recent_instance :
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
-      .t
-      option;
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t option;
     number : int;  (** The code scanning alert number. *)
-    rule : Webhook_code_scanning_alert_appeared_in_branch_alert_rule.t;
-    state : Webhook_code_scanning_alert_appeared_in_branch_alert_state.t option;
+    rule : Webhook_code_scanning_alert_reopened_by_user_alert_rule.t;
+    state : Webhook_code_scanning_alert_reopened_alert_state.t option;
         (** State of a code scanning alert. Events for alerts found outside the default branch will return a [null] value until they are dismissed or fixed. *)
-    tool : Webhook_code_scanning_alert_appeared_in_branch_alert_tool.t;
+    tool : Webhook_code_scanning_alert_reopened_by_user_alert_tool.t;
     url : string;
   }
 
@@ -2967,19 +2913,17 @@ module Webhook_code_scanning_alert_appeared_in_branch_alert : sig
     ?assignees:Schemas_9dead1de.Simple_user.t list ->
     ?created_at:Ptime.t ->
     ?dismissed_at:Ptime.t ->
-    ?dismissed_by:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?dismissed_by:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?dismissed_comment:string ->
-    ?dismissed_reason:
-      Webhook_code_scanning_alert_appeared_in_branch_alert_dismissed_reason.t ->
+    ?dismissed_reason:Webhook_code_scanning_alert_fixed_alert_dismissed_reason.t ->
     ?fixed_at:Jsont.json ->
     html_url:string ->
     ?most_recent_instance:
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
-      .t ->
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t ->
     number:int ->
-    rule:Webhook_code_scanning_alert_appeared_in_branch_alert_rule.t ->
-    ?state:Webhook_code_scanning_alert_appeared_in_branch_alert_state.t ->
-    tool:Webhook_code_scanning_alert_appeared_in_branch_alert_tool.t ->
+    rule:Webhook_code_scanning_alert_reopened_by_user_alert_rule.t ->
+    ?state:Webhook_code_scanning_alert_reopened_alert_state.t ->
+    tool:Webhook_code_scanning_alert_reopened_by_user_alert_tool.t ->
     url:string ->
     unit ->
     t
@@ -2989,7 +2933,7 @@ end
 (** @canonical Github_api.Webhook_code_scanning_alert_appeared_in_branch *)
 module Webhook_code_scanning_alert_appeared_in_branch : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["appeared_in_branch"]: [make] sets it. *)
     alert : Webhook_code_scanning_alert_appeared_in_branch_alert.t;
         (** The code scanning alert involved in the event. *)
     commit_oid : string;
@@ -3011,7 +2955,6 @@ module Webhook_code_scanning_alert_appeared_in_branch : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Webhook_code_scanning_alert_appeared_in_branch_alert.t ->
     commit_oid:string ->
     ?enterprise:Enterprise_webhooks.t ->
@@ -3027,8 +2970,8 @@ end
 
 (** Type of the [rule] member of {!Github_api.Webhook_code_scanning_alert_closed_by_user_alert.t}.
 
-@canonical Github_api.Webhook_code_scanning_alert_closed_by_user_alert_rule *)
-module Webhook_code_scanning_alert_closed_by_user_alert_rule : sig
+@canonical Github_api.Webhook_code_scanning_alert_fixed_alert_rule *)
+module Webhook_code_scanning_alert_fixed_alert_rule : sig
   type t = {
     description : string;
         (** A short description of the rule used to detect the alert. *)
@@ -3039,8 +2982,7 @@ module Webhook_code_scanning_alert_closed_by_user_alert_rule : sig
     id : string;
         (** A unique identifier for the rule used to detect the alert. *)
     name : string option;
-    severity :
-      Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t option;
+    severity : Schemas_c773c5f9.Code_scanning_alert_rule_severity.t option;
         (** The severity of the alert. *)
     tags : string list option;
   }
@@ -3055,7 +2997,7 @@ module Webhook_code_scanning_alert_closed_by_user_alert_rule : sig
     ?help_uri:string ->
     id:string ->
     ?name:string ->
-    ?severity:Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t ->
+    ?severity:Schemas_c773c5f9.Code_scanning_alert_rule_severity.t ->
     ?tags:string list ->
     unit ->
     t
@@ -3083,8 +3025,8 @@ end
 
 (** Type of the [tool] member of {!Github_api.Webhook_code_scanning_alert_closed_by_user_alert.t}.
 
-@canonical Github_api.Webhook_code_scanning_alert_closed_by_user_alert_tool *)
-module Webhook_code_scanning_alert_closed_by_user_alert_tool : sig
+@canonical Github_api.Webhook_code_scanning_alert_fixed_alert_tool *)
+module Webhook_code_scanning_alert_fixed_alert_tool : sig
   type t = {
     guid : string option;
     name : string;
@@ -3110,28 +3052,24 @@ module Webhook_code_scanning_alert_closed_by_user_alert : sig
         (** The time that the alert was created in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ.] *)
     dismissed_at : Ptime.t option;
         (** The time that the alert was dismissed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    dismissed_by : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    dismissed_by : Schemas_4ab6ada6.Webhooks_release_author.t option;
     dismissed_comment : string option;
         (** The dismissal comment associated with the dismissal of the alert. *)
     dismissed_reason :
-      Webhook_code_scanning_alert_appeared_in_branch_alert_dismissed_reason.t
-      option;
+      Webhook_code_scanning_alert_fixed_alert_dismissed_reason.t option;
         (** The reason for dismissing or closing the alert. *)
     fixed_at : Jsont.json option;
         (** The time that the alert was fixed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     html_url : string;  (** The GitHub URL of the alert resource. *)
     most_recent_instance :
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
-      .t
-      option;
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t option;
     number : int;  (** The code scanning alert number. *)
-    rule : Webhook_code_scanning_alert_closed_by_user_alert_rule.t;
+    rule : Webhook_code_scanning_alert_fixed_alert_rule.t;
     state : Webhook_code_scanning_alert_closed_by_user_alert_state.t;
         (** State of a code scanning alert. *)
-    tool : Webhook_code_scanning_alert_closed_by_user_alert_tool.t;
+    tool : Webhook_code_scanning_alert_fixed_alert_tool.t;
     url : string;
-    dismissal_approved_by :
-      Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    dismissal_approved_by : Schemas_4ab6ada6.Webhooks_release_author.t option;
   }
 
   val jsont : t Jsont.t
@@ -3141,21 +3079,19 @@ module Webhook_code_scanning_alert_closed_by_user_alert : sig
     ?assignees:Schemas_9dead1de.Simple_user.t list ->
     ?created_at:Ptime.t ->
     ?dismissed_at:Ptime.t ->
-    ?dismissed_by:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?dismissed_by:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?dismissed_comment:string ->
-    ?dismissed_reason:
-      Webhook_code_scanning_alert_appeared_in_branch_alert_dismissed_reason.t ->
+    ?dismissed_reason:Webhook_code_scanning_alert_fixed_alert_dismissed_reason.t ->
     ?fixed_at:Jsont.json ->
     html_url:string ->
     ?most_recent_instance:
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
-      .t ->
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t ->
     number:int ->
-    rule:Webhook_code_scanning_alert_closed_by_user_alert_rule.t ->
+    rule:Webhook_code_scanning_alert_fixed_alert_rule.t ->
     state:Webhook_code_scanning_alert_closed_by_user_alert_state.t ->
-    tool:Webhook_code_scanning_alert_closed_by_user_alert_tool.t ->
+    tool:Webhook_code_scanning_alert_fixed_alert_tool.t ->
     url:string ->
-    ?dismissal_approved_by:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?dismissal_approved_by:Schemas_4ab6ada6.Webhooks_release_author.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -3164,7 +3100,7 @@ end
 (** @canonical Github_api.Webhook_code_scanning_alert_closed_by_user *)
 module Webhook_code_scanning_alert_closed_by_user : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["closed_by_user"]: [make] sets it. *)
     alert : Webhook_code_scanning_alert_closed_by_user_alert.t;
         (** The code scanning alert involved in the event. *)
     commit_oid : string;
@@ -3186,7 +3122,6 @@ module Webhook_code_scanning_alert_closed_by_user : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Webhook_code_scanning_alert_closed_by_user_alert.t ->
     commit_oid:string ->
     ?enterprise:Enterprise_webhooks.t ->
@@ -3257,11 +3192,9 @@ module Webhook_code_scanning_alert_created_alert : sig
     html_url : string;  (** The GitHub URL of the alert resource. *)
     instances_url : string option;
     most_recent_instance :
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
-      .t
-      option;
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t option;
     number : int;  (** The code scanning alert number. *)
-    rule : Webhook_code_scanning_alert_closed_by_user_alert_rule.t;
+    rule : Webhook_code_scanning_alert_fixed_alert_rule.t;
     state : Webhook_code_scanning_alert_created_alert_state.t option;
         (** State of a code scanning alert. Events for alerts found outside the default branch will return a [null] value until they are dismissed or fixed. *)
     tool : Webhook_code_scanning_alert_created_alert_tool.t option;
@@ -3284,10 +3217,9 @@ module Webhook_code_scanning_alert_created_alert : sig
     html_url:string ->
     ?instances_url:string ->
     ?most_recent_instance:
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
-      .t ->
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t ->
     number:int ->
-    rule:Webhook_code_scanning_alert_closed_by_user_alert_rule.t ->
+    rule:Webhook_code_scanning_alert_fixed_alert_rule.t ->
     ?state:Webhook_code_scanning_alert_created_alert_state.t ->
     ?tool:Webhook_code_scanning_alert_created_alert_tool.t ->
     ?updated_at:string ->
@@ -3302,7 +3234,7 @@ end
 (** @canonical Github_api.Webhook_code_scanning_alert_created *)
 module Webhook_code_scanning_alert_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     alert : Webhook_code_scanning_alert_created_alert.t;
         (** The code scanning alert involved in the event. *)
     commit_oid : string;
@@ -3324,7 +3256,6 @@ module Webhook_code_scanning_alert_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Webhook_code_scanning_alert_created_alert.t ->
     commit_oid:string ->
     ?enterprise:Enterprise_webhooks.t ->
@@ -3348,26 +3279,23 @@ module Webhook_code_scanning_alert_fixed_alert : sig
         (** The time that the alert was created in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ.] *)
     dismissed_at : Ptime.t option;
         (** The time that the alert was dismissed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
-    dismissed_by : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    dismissed_by : Schemas_4ab6ada6.Webhooks_release_author.t option;
     dismissed_comment : string option;
         (** The dismissal comment associated with the dismissal of the alert. *)
     dismissed_reason :
-      Webhook_code_scanning_alert_appeared_in_branch_alert_dismissed_reason.t
-      option;
+      Webhook_code_scanning_alert_fixed_alert_dismissed_reason.t option;
         (** The reason for dismissing or closing the alert. *)
     fixed_at : Jsont.json option;
         (** The time that the alert was fixed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     html_url : string;  (** The GitHub URL of the alert resource. *)
     instances_url : string option;
     most_recent_instance :
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
-      .t
-      option;
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t option;
     number : int;  (** The code scanning alert number. *)
-    rule : Webhook_code_scanning_alert_closed_by_user_alert_rule.t;
+    rule : Webhook_code_scanning_alert_fixed_alert_rule.t;
     state : string option;
         (** State of a code scanning alert. Events for alerts found outside the default branch will return a [null] value until they are dismissed or fixed. *)
-    tool : Webhook_code_scanning_alert_closed_by_user_alert_tool.t;
+    tool : Webhook_code_scanning_alert_fixed_alert_tool.t;
     url : string;
   }
 
@@ -3378,20 +3306,18 @@ module Webhook_code_scanning_alert_fixed_alert : sig
     ?assignees:Schemas_9dead1de.Simple_user.t list ->
     ?created_at:Ptime.t ->
     ?dismissed_at:Ptime.t ->
-    ?dismissed_by:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?dismissed_by:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?dismissed_comment:string ->
-    ?dismissed_reason:
-      Webhook_code_scanning_alert_appeared_in_branch_alert_dismissed_reason.t ->
+    ?dismissed_reason:Webhook_code_scanning_alert_fixed_alert_dismissed_reason.t ->
     ?fixed_at:Jsont.json ->
     html_url:string ->
     ?instances_url:string ->
     ?most_recent_instance:
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
-      .t ->
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t ->
     number:int ->
-    rule:Webhook_code_scanning_alert_closed_by_user_alert_rule.t ->
+    rule:Webhook_code_scanning_alert_fixed_alert_rule.t ->
     ?state:string ->
-    tool:Webhook_code_scanning_alert_closed_by_user_alert_tool.t ->
+    tool:Webhook_code_scanning_alert_fixed_alert_tool.t ->
     url:string ->
     unit ->
     t
@@ -3401,7 +3327,7 @@ end
 (** @canonical Github_api.Webhook_code_scanning_alert_fixed *)
 module Webhook_code_scanning_alert_fixed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["fixed"]: [make] sets it. *)
     alert : Webhook_code_scanning_alert_fixed_alert.t;
         (** The code scanning alert involved in the event. *)
     commit_oid : string;
@@ -3423,7 +3349,6 @@ module Webhook_code_scanning_alert_fixed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Webhook_code_scanning_alert_fixed_alert.t ->
     commit_oid:string ->
     ?enterprise:Enterprise_webhooks.t ->
@@ -3457,14 +3382,12 @@ module Webhook_code_scanning_alert_reopened_alert : sig
     html_url : string;  (** The GitHub URL of the alert resource. *)
     instances_url : string option;
     most_recent_instance :
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
-      .t
-      option;
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t option;
     number : int;  (** The code scanning alert number. *)
-    rule : Webhook_code_scanning_alert_closed_by_user_alert_rule.t;
-    state : Webhook_code_scanning_alert_appeared_in_branch_alert_state.t option;
+    rule : Webhook_code_scanning_alert_fixed_alert_rule.t;
+    state : Webhook_code_scanning_alert_reopened_alert_state.t option;
         (** State of a code scanning alert. Events for alerts found outside the default branch will return a [null] value until they are dismissed or fixed. *)
-    tool : Webhook_code_scanning_alert_closed_by_user_alert_tool.t;
+    tool : Webhook_code_scanning_alert_fixed_alert_tool.t;
     updated_at : string option;
     url : string;
     dismissal_approved_by : Jsont.json option;
@@ -3484,12 +3407,11 @@ module Webhook_code_scanning_alert_reopened_alert : sig
     html_url:string ->
     ?instances_url:string ->
     ?most_recent_instance:
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
-      .t ->
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t ->
     number:int ->
-    rule:Webhook_code_scanning_alert_closed_by_user_alert_rule.t ->
-    ?state:Webhook_code_scanning_alert_appeared_in_branch_alert_state.t ->
-    tool:Webhook_code_scanning_alert_closed_by_user_alert_tool.t ->
+    rule:Webhook_code_scanning_alert_fixed_alert_rule.t ->
+    ?state:Webhook_code_scanning_alert_reopened_alert_state.t ->
+    tool:Webhook_code_scanning_alert_fixed_alert_tool.t ->
     ?updated_at:string ->
     url:string ->
     ?dismissal_approved_by:Jsont.json ->
@@ -3501,7 +3423,7 @@ end
 (** @canonical Github_api.Webhook_code_scanning_alert_reopened *)
 module Webhook_code_scanning_alert_reopened : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["reopened"]: [make] sets it. *)
     alert : Webhook_code_scanning_alert_reopened_alert.t;
         (** The code scanning alert involved in the event. *)
     commit_oid : string option;
@@ -3523,7 +3445,6 @@ module Webhook_code_scanning_alert_reopened : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Webhook_code_scanning_alert_reopened_alert.t ->
     ?commit_oid:string ->
     ?enterprise:Enterprise_webhooks.t ->
@@ -3575,14 +3496,12 @@ module Webhook_code_scanning_alert_reopened_by_user_alert : sig
         (** The time that the alert was fixed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     html_url : string;  (** The GitHub URL of the alert resource. *)
     most_recent_instance :
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
-      .t
-      option;
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t option;
     number : int;  (** The code scanning alert number. *)
-    rule : Webhook_code_scanning_alert_appeared_in_branch_alert_rule.t;
+    rule : Webhook_code_scanning_alert_reopened_by_user_alert_rule.t;
     state : Webhook_code_scanning_alert_reopened_by_user_alert_state.t option;
         (** State of a code scanning alert. Events for alerts found outside the default branch will return a [null] value until they are dismissed or fixed. *)
-    tool : Webhook_code_scanning_alert_appeared_in_branch_alert_tool.t;
+    tool : Webhook_code_scanning_alert_reopened_by_user_alert_tool.t;
     url : string;
   }
 
@@ -3599,12 +3518,11 @@ module Webhook_code_scanning_alert_reopened_by_user_alert : sig
     ?fixed_at:Jsont.json ->
     html_url:string ->
     ?most_recent_instance:
-      Webhook_code_scanning_alert_appeared_in_branch_alert_most_recent_instance
-      .t ->
+      Webhook_code_scanning_alert_fixed_alert_most_recent_instance.t ->
     number:int ->
-    rule:Webhook_code_scanning_alert_appeared_in_branch_alert_rule.t ->
+    rule:Webhook_code_scanning_alert_reopened_by_user_alert_rule.t ->
     ?state:Webhook_code_scanning_alert_reopened_by_user_alert_state.t ->
-    tool:Webhook_code_scanning_alert_appeared_in_branch_alert_tool.t ->
+    tool:Webhook_code_scanning_alert_reopened_by_user_alert_tool.t ->
     url:string ->
     unit ->
     t
@@ -3614,7 +3532,7 @@ end
 (** @canonical Github_api.Webhook_code_scanning_alert_reopened_by_user *)
 module Webhook_code_scanning_alert_reopened_by_user : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["reopened_by_user"]: [make] sets it. *)
     alert : Webhook_code_scanning_alert_reopened_by_user_alert.t;
         (** The code scanning alert involved in the event. *)
     commit_oid : string;
@@ -3636,7 +3554,6 @@ module Webhook_code_scanning_alert_reopened_by_user : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Webhook_code_scanning_alert_reopened_by_user_alert.t ->
     commit_oid:string ->
     ?enterprise:Enterprise_webhooks.t ->
@@ -3653,7 +3570,7 @@ end
 (** @canonical Github_api.Webhook_code_scanning_alert_updated_assignment *)
 module Webhook_code_scanning_alert_updated_assignment : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["updated_assignment"]: [make] sets it. *)
     alert : Webhook_code_scanning_alert_appeared_in_branch_alert.t;
         (** The code scanning alert involved in the event. *)
     enterprise : Enterprise_webhooks.t option;
@@ -3671,7 +3588,6 @@ module Webhook_code_scanning_alert_updated_assignment : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Webhook_code_scanning_alert_appeared_in_branch_alert.t ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
@@ -3735,7 +3651,10 @@ end
 (** @canonical Github_api.Webhook_commit_comment_created *)
 module Webhook_commit_comment_created : sig
   type t = {
-    action : string;  (** The action performed. Can be [created]. *)
+    action : string;
+        (** The action performed. Can be [created].
+
+Always ["created"]: [make] sets it. *)
     comment : Webhook_commit_comment_created_comment.t;
         (** The commit comment resource. *)
     enterprise : Enterprise_webhooks.t option;
@@ -3753,7 +3672,6 @@ module Webhook_commit_comment_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     comment:Webhook_commit_comment_created_comment.t ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
@@ -3829,7 +3747,7 @@ end
 (** @canonical Github_api.Webhook_custom_property_created *)
 module Webhook_custom_property_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     definition : Schemas_7330a49a.Custom_property.t;
         (** Custom property defined on an organization *)
     enterprise : Enterprise_webhooks.t option;
@@ -3845,7 +3763,6 @@ module Webhook_custom_property_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     definition:Schemas_7330a49a.Custom_property.t ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
@@ -3874,7 +3791,7 @@ end
 (** @canonical Github_api.Webhook_custom_property_deleted *)
 module Webhook_custom_property_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     definition : Webhook_custom_property_deleted_definition.t;
     enterprise : Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -3889,7 +3806,6 @@ module Webhook_custom_property_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     definition:Webhook_custom_property_deleted_definition.t ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
@@ -3903,7 +3819,7 @@ end
 (** @canonical Github_api.Webhook_custom_property_promoted_to_enterprise *)
 module Webhook_custom_property_promoted_to_enterprise : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["promote_to_enterprise"]: [make] sets it. *)
     definition : Schemas_7330a49a.Custom_property.t;
         (** Custom property defined on an organization *)
     enterprise : Enterprise_webhooks.t option;
@@ -3919,7 +3835,6 @@ module Webhook_custom_property_promoted_to_enterprise : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     definition:Schemas_7330a49a.Custom_property.t ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
@@ -3933,7 +3848,7 @@ end
 (** @canonical Github_api.Webhook_custom_property_updated *)
 module Webhook_custom_property_updated : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["updated"]: [make] sets it. *)
     definition : Schemas_7330a49a.Custom_property.t;
         (** Custom property defined on an organization *)
     enterprise : Enterprise_webhooks.t option;
@@ -3949,7 +3864,6 @@ module Webhook_custom_property_updated : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     definition:Schemas_7330a49a.Custom_property.t ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
@@ -3963,7 +3877,7 @@ end
 (** @canonical Github_api.Webhook_custom_property_values_updated *)
 module Webhook_custom_property_values_updated : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["updated"]: [make] sets it. *)
     enterprise : Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Simple_installation.t option;
@@ -3983,7 +3897,6 @@ module Webhook_custom_property_values_updated : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Enterprise_webhooks.t ->
     ?installation:Simple_installation.t ->
     repository:Repository_webhooks.t ->
@@ -4055,7 +3968,7 @@ end
 (** @canonical Github_api.Webhook_dependabot_alert_assignees_changed *)
 module Webhook_dependabot_alert_assignees_changed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["assignees_changed"]: [make] sets it. *)
     alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
     installation : Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
@@ -4072,7 +3985,6 @@ module Webhook_dependabot_alert_assignees_changed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Schemas_cfc8bf20.Dependabot_alert.t ->
     ?installation:Simple_installation.t ->
     ?organization:Organization_simple_webhooks.t ->
@@ -4087,7 +3999,7 @@ end
 (** @canonical Github_api.Webhook_dependabot_alert_auto_dismissed *)
 module Webhook_dependabot_alert_auto_dismissed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["auto_dismissed"]: [make] sets it. *)
     alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
     installation : Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
@@ -4104,7 +4016,6 @@ module Webhook_dependabot_alert_auto_dismissed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Schemas_cfc8bf20.Dependabot_alert.t ->
     ?installation:Simple_installation.t ->
     ?organization:Organization_simple_webhooks.t ->
@@ -4119,7 +4030,7 @@ end
 (** @canonical Github_api.Webhook_dependabot_alert_auto_reopened *)
 module Webhook_dependabot_alert_auto_reopened : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["auto_reopened"]: [make] sets it. *)
     alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
     installation : Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
@@ -4136,7 +4047,6 @@ module Webhook_dependabot_alert_auto_reopened : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Schemas_cfc8bf20.Dependabot_alert.t ->
     ?installation:Simple_installation.t ->
     ?organization:Organization_simple_webhooks.t ->
@@ -4151,7 +4061,7 @@ end
 (** @canonical Github_api.Webhook_dependabot_alert_created *)
 module Webhook_dependabot_alert_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
     installation : Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
@@ -4168,7 +4078,6 @@ module Webhook_dependabot_alert_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Schemas_cfc8bf20.Dependabot_alert.t ->
     ?installation:Simple_installation.t ->
     ?organization:Organization_simple_webhooks.t ->
@@ -4183,7 +4092,7 @@ end
 (** @canonical Github_api.Webhook_dependabot_alert_dismissed *)
 module Webhook_dependabot_alert_dismissed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["dismissed"]: [make] sets it. *)
     alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
     installation : Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
@@ -4200,7 +4109,6 @@ module Webhook_dependabot_alert_dismissed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Schemas_cfc8bf20.Dependabot_alert.t ->
     ?installation:Simple_installation.t ->
     ?organization:Organization_simple_webhooks.t ->
@@ -4215,7 +4123,7 @@ end
 (** @canonical Github_api.Webhook_dependabot_alert_fixed *)
 module Webhook_dependabot_alert_fixed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["fixed"]: [make] sets it. *)
     alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
     installation : Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
@@ -4232,7 +4140,6 @@ module Webhook_dependabot_alert_fixed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Schemas_cfc8bf20.Dependabot_alert.t ->
     ?installation:Simple_installation.t ->
     ?organization:Organization_simple_webhooks.t ->

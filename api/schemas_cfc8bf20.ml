@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Dependabot_alert_with_repository_state = struct
+module Dependabot_alert_state = struct
   type t = Auto_dismissed | Dismissed | Fixed | Open | Other of string
 
   let of_string = function
@@ -20,8 +20,8 @@ module Dependabot_alert_with_repository_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependabot_alert_with_repository_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Dependabot_alert_state" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Dependabot_alert_package = struct
@@ -39,7 +39,7 @@ module Dependabot_alert_package = struct
   let make ?(ecosystem = "") ?(name = "") () = { ecosystem; name }
 end
 
-module Dependabot_alert_with_repository_dependency_scope = struct
+module Dependabot_alert_dependency_scope = struct
   type t = Development | Runtime | Other of string
 
   let of_string = function
@@ -53,11 +53,11 @@ module Dependabot_alert_with_repository_dependency_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependabot_alert_with_repository_dependency_scope"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Dependabot_alert_dependency_scope" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Dependabot_alert_with_repository_dependency_relationship = struct
+module Dependabot_alert_dependency_relationship = struct
   type t = Unknown | Direct | Transitive | Inconclusive | Other of string
 
   let of_string = function
@@ -75,22 +75,21 @@ module Dependabot_alert_with_repository_dependency_relationship = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependabot_alert_with_repository_dependency_relationship"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Dependabot_alert_dependency_relationship" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Dependabot_alert_with_repository_dependency = struct
+module Dependabot_alert_dependency = struct
   type t = {
     package : Dependabot_alert_package.t option;
     manifest_path : string option;
     version_requirement : string option;
-    scope : Dependabot_alert_with_repository_dependency_scope.t option;
-    relationship :
-      Dependabot_alert_with_repository_dependency_relationship.t option;
+    scope : Dependabot_alert_dependency_scope.t option;
+    relationship : Dependabot_alert_dependency_relationship.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependabot_alert_with_repository_dependency"
+    Jsont.Object.map ~kind:"Dependabot_alert_dependency"
       (fun package manifest_path version_requirement scope relationship ->
         { package; manifest_path; version_requirement; scope; relationship })
     |> Jsont.Object.mem "package" (Jsont.option Dependabot_alert_package.jsont)
@@ -103,12 +102,11 @@ module Dependabot_alert_with_repository_dependency = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.version_requirement)
     |> Jsont.Object.mem "scope"
-         (Jsont.option Dependabot_alert_with_repository_dependency_scope.jsont)
+         (Jsont.option Dependabot_alert_dependency_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.mem "relationship"
-         (Jsont.option
-            Dependabot_alert_with_repository_dependency_relationship.jsont)
+         (Jsont.option Dependabot_alert_dependency_relationship.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.relationship)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -421,7 +419,7 @@ module Dependabot_alert_security_advisory = struct
     }
 end
 
-module Dependabot_alert_with_repository_dismissed_reason = struct
+module Dependabot_alert_dismissed_reason = struct
   type t =
     | Fix_started
     | Inaccurate
@@ -447,8 +445,8 @@ module Dependabot_alert_with_repository_dismissed_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependabot_alert_with_repository_dismissed_reason"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Dependabot_alert_dismissed_reason" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Dependabot_alert_dismissal_request_simple_status = struct
@@ -527,7 +525,7 @@ module Dependabot_alert_dismissal_request_simple = struct
     { id; status; requester; created_at; url }
 end
 
-module Dependabot_alert_with_repository_reachability_verdict = struct
+module Dependabot_alert_reachability_verdict = struct
   type t =
     | Reachable
     | Unreachable
@@ -553,11 +551,11 @@ module Dependabot_alert_with_repository_reachability_verdict = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependabot_alert_with_repository_reachability_verdict"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Dependabot_alert_reachability_verdict" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Dependabot_alert_with_repository_reachability_reason = struct
+module Dependabot_alert_reachability_reason = struct
   type t =
     | Unknown
     | Unavailable_unsupported_ecosystem
@@ -627,25 +625,23 @@ module Dependabot_alert_with_repository_reachability_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependabot_alert_with_repository_reachability_reason"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Dependabot_alert_reachability_reason" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Dependabot_alert_with_repository_reachability = struct
+module Dependabot_alert_reachability = struct
   type t = {
-    verdict : Dependabot_alert_with_repository_reachability_verdict.t;
-    reason : Dependabot_alert_with_repository_reachability_reason.t option;
+    verdict : Dependabot_alert_reachability_verdict.t;
+    reason : Dependabot_alert_reachability_reason.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependabot_alert_with_repository_reachability"
+    Jsont.Object.map ~kind:"Dependabot_alert_reachability"
       (fun verdict reason -> { verdict; reason })
-    |> Jsont.Object.mem "verdict"
-         Dependabot_alert_with_repository_reachability_verdict.jsont
+    |> Jsont.Object.mem "verdict" Dependabot_alert_reachability_verdict.jsont
          ~enc:(fun (r : t) -> r.verdict)
     |> Jsont.Object.mem "reason"
-         (Jsont.option
-            Dependabot_alert_with_repository_reachability_reason.jsont)
+         (Jsont.option Dependabot_alert_reachability_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -656,8 +652,8 @@ end
 module Dependabot_alert = struct
   type t = {
     number : int;
-    state : Dependabot_alert_with_repository_state.t;
-    dependency : Dependabot_alert_with_repository_dependency.t;
+    state : Dependabot_alert_state.t;
+    dependency : Dependabot_alert_dependency.t;
     security_advisory : Dependabot_alert_security_advisory.t;
     security_vulnerability : Dependabot_alert_security_vulnerability.t;
     url : string;
@@ -666,14 +662,13 @@ module Dependabot_alert = struct
     updated_at : Ptime.t option;
     dismissed_at : Ptime.t option;
     dismissed_by : Schemas_9dead1de.Simple_user.t option;
-    dismissed_reason :
-      Dependabot_alert_with_repository_dismissed_reason.t option;
+    dismissed_reason : Dependabot_alert_dismissed_reason.t option;
     dismissed_comment : string option;
     fixed_at : Ptime.t option;
     auto_dismissed_at : Ptime.t option;
     dismissal_request : Dependabot_alert_dismissal_request_simple.t option;
     assignees : Schemas_9dead1de.Simple_user.t list option;
-    reachability : Dependabot_alert_with_repository_reachability.t option;
+    reachability : Dependabot_alert_reachability.t option;
   }
 
   let jsont =
@@ -720,11 +715,10 @@ module Dependabot_alert = struct
         })
     |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "state" Dependabot_alert_with_repository_state.jsont
+    |> Jsont.Object.mem "state" Dependabot_alert_state.jsont
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "dependency"
-         Dependabot_alert_with_repository_dependency.jsont ~enc:(fun (r : t) ->
-           r.dependency)
+    |> Jsont.Object.mem "dependency" Dependabot_alert_dependency.jsont
+         ~enc:(fun (r : t) -> r.dependency)
     |> Jsont.Object.mem "security_advisory"
          Dependabot_alert_security_advisory.jsont ~enc:(fun (r : t) ->
            r.security_advisory)
@@ -751,7 +745,7 @@ module Dependabot_alert = struct
          (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dismissed_by)
     |> Jsont.Object.mem "dismissed_reason"
-         (Jsont.option Dependabot_alert_with_repository_dismissed_reason.jsont)
+         (Jsont.option Dependabot_alert_dismissed_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dismissed_reason)
     |> Jsont.Object.mem "dismissed_comment" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
@@ -773,7 +767,7 @@ module Dependabot_alert = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "reachability"
-         (Jsont.option Dependabot_alert_with_repository_reachability.jsont)
+         (Jsont.option Dependabot_alert_reachability.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reachability)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

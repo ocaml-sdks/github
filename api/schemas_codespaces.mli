@@ -307,8 +307,8 @@ end
 
 (** The type of repositories in the organization that the secret is visible to
 
-@canonical Github_api.Codespaces_org_secret_visibility *)
-module Codespaces_org_secret_visibility : sig
+@canonical Github_api.Codespaces_secret_visibility *)
+module Codespaces_secret_visibility : sig
   type t =
     | All
     | Private
@@ -337,7 +337,7 @@ Example: [SECRET_NAME]. *)
         (** The date and time at which the secret was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. *)
     updated_at : Ptime.t option;
         (** The date and time at which the secret was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. *)
-    visibility : Codespaces_org_secret_visibility.t;
+    visibility : Codespaces_secret_visibility.t;
         (** The type of repositories in the organization that the secret is visible to *)
     selected_repositories_url : string option;
         (** The API URL at which the list of repositories this secret is visible to can be retrieved
@@ -352,7 +352,7 @@ Example: [https://api.github.com/orgs/ORGANIZATION/codespaces/secrets/SECRET_NAM
     name:string ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
-    visibility:Codespaces_org_secret_visibility.t ->
+    visibility:Codespaces_secret_visibility.t ->
     ?selected_repositories_url:string ->
     unit ->
     t
@@ -442,7 +442,7 @@ Example: [SECRET_NAME]. *)
         (** The date and time at which the secret was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. *)
     updated_at : Ptime.t option;
         (** The date and time at which the secret was last updated, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. *)
-    visibility : Codespaces_org_secret_visibility.t;
+    visibility : Codespaces_secret_visibility.t;
         (** The type of repositories in the organization that the secret is visible to *)
     selected_repositories_url : string;
         (** The API URL at which the list of repositories this secret is visible to can be retrieved
@@ -457,7 +457,7 @@ Example: [https://api.github.com/user/secrets/SECRET_NAME/repositories]. *)
     name:string ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
-    visibility:Codespaces_org_secret_visibility.t ->
+    visibility:Codespaces_secret_visibility.t ->
     selected_repositories_url:string ->
     unit ->
     t

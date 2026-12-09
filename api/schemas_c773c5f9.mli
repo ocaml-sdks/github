@@ -4,8 +4,8 @@
 
 (** The severity of the alert.
 
-@canonical Github_api.Code_scanning_alert_rule_summary_severity *)
-module Code_scanning_alert_rule_summary_severity : sig
+@canonical Github_api.Code_scanning_alert_rule_severity *)
+module Code_scanning_alert_rule_severity : sig
   type t =
     | None
     | Note

@@ -5,7 +5,7 @@
 (** @canonical Github_api.Webhook_projects_v2_item_reordered *)
 module Webhook_projects_v2_item_reordered : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["reordered"]: [make] sets it. *)
     changes : Schemas_webhooks_5.Webhook_projects_v2_item_reordered_changes.t;
     installation : Schemas_webhooks.Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
@@ -20,7 +20,6 @@ module Webhook_projects_v2_item_reordered : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Schemas_webhooks_5.Webhook_projects_v2_item_reordered_changes.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -34,7 +33,7 @@ end
 (** @canonical Github_api.Webhook_projects_v2_item_restored *)
 module Webhook_projects_v2_item_restored : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["restored"]: [make] sets it. *)
     changes : Schemas_webhooks_5.Webhooks_project_changes.t;
     installation : Schemas_webhooks.Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
@@ -49,7 +48,6 @@ module Webhook_projects_v2_item_restored : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Schemas_webhooks_5.Webhooks_project_changes.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -63,7 +61,7 @@ end
 (** @canonical Github_api.Webhook_projects_v2_project_reopened *)
 module Webhook_projects_v2_project_reopened : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["reopened"]: [make] sets it. *)
     installation : Schemas_webhooks.Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
     organization : Schemas_webhooks.Organization_simple_webhooks.t;
@@ -76,7 +74,6 @@ module Webhook_projects_v2_project_reopened : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     organization:Schemas_webhooks.Organization_simple_webhooks.t ->
     projects_v2:Schemas_e77cc525.Projects_v2.t ->
@@ -89,7 +86,7 @@ end
 (** @canonical Github_api.Webhook_projects_v2_status_update_created *)
 module Webhook_projects_v2_status_update_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     installation : Schemas_webhooks.Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
     organization : Schemas_webhooks.Organization_simple_webhooks.t;
@@ -103,7 +100,6 @@ module Webhook_projects_v2_status_update_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     organization:Schemas_webhooks.Organization_simple_webhooks.t ->
     projects_v2_status_update:Schemas_e77cc525.Projects_v2_status_update.t ->
@@ -116,7 +112,7 @@ end
 (** @canonical Github_api.Webhook_projects_v2_status_update_deleted *)
 module Webhook_projects_v2_status_update_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     installation : Schemas_webhooks.Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
     organization : Schemas_webhooks.Organization_simple_webhooks.t;
@@ -130,7 +126,6 @@ module Webhook_projects_v2_status_update_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     organization:Schemas_webhooks.Organization_simple_webhooks.t ->
     projects_v2_status_update:Schemas_e77cc525.Projects_v2_status_update.t ->
@@ -142,8 +137,8 @@ end
 
 (** Type of the [from] member of {!Github_api.Webhook_projects_v2_status_update_edited_changes_status.t}.
 
-@canonical Github_api.Webhook_projects_v2_status_update_edited_changes_status_from *)
-module Webhook_projects_v2_status_update_edited_changes_status_from : sig
+@canonical Github_api.Webhook_projects_v2_status_update_edited_changes_status_to *)
+module Webhook_projects_v2_status_update_edited_changes_status_to : sig
   type t =
     | INACTIVE
     | ON_TRACK
@@ -167,17 +162,16 @@ end
 @canonical Github_api.Webhook_projects_v2_status_update_edited_changes_status *)
 module Webhook_projects_v2_status_update_edited_changes_status : sig
   type t = {
-    from :
-      Webhook_projects_v2_status_update_edited_changes_status_from.t option;
-    to_ : Webhook_projects_v2_status_update_edited_changes_status_from.t option;
+    from : Webhook_projects_v2_status_update_edited_changes_status_to.t option;
+    to_ : Webhook_projects_v2_status_update_edited_changes_status_to.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?from:Webhook_projects_v2_status_update_edited_changes_status_from.t ->
-    ?to_:Webhook_projects_v2_status_update_edited_changes_status_from.t ->
+    ?from:Webhook_projects_v2_status_update_edited_changes_status_to.t ->
+    ?to_:Webhook_projects_v2_status_update_edited_changes_status_to.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -225,7 +219,7 @@ end
 (** @canonical Github_api.Webhook_projects_v2_status_update_edited *)
 module Webhook_projects_v2_status_update_edited : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["edited"]: [make] sets it. *)
     changes : Webhook_projects_v2_status_update_edited_changes.t option;
     installation : Schemas_webhooks.Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
@@ -240,7 +234,6 @@ module Webhook_projects_v2_status_update_edited : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?changes:Webhook_projects_v2_status_update_edited_changes.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -281,45 +274,31 @@ end
 
 (** Type of the [_links] member of {!Github_api.Webhook_pull_request_assigned_pull_request.t}.
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_links *)
-module Webhook_pull_request_assigned_pull_request_links : sig
+@canonical Github_api.Webhooks_pull_request_5_links *)
+module Webhooks_pull_request_5_links : sig
   type t = {
-    comments :
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t;
-    commits :
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t;
-    html :
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t;
-    issue :
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t;
-    review_comment :
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t;
-    review_comments :
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t;
-    self :
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t;
-    statuses :
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t;
+    comments : Schemas_4ab6ada6.Webhooks_review_comment_links_html.t;
+    commits : Schemas_4ab6ada6.Webhooks_review_comment_links_html.t;
+    html : Schemas_4ab6ada6.Webhooks_review_comment_links_html.t;
+    issue : Schemas_4ab6ada6.Webhooks_review_comment_links_html.t;
+    review_comment : Schemas_4ab6ada6.Webhooks_review_comment_links_html.t;
+    review_comments : Schemas_4ab6ada6.Webhooks_review_comment_links_html.t;
+    self : Schemas_4ab6ada6.Webhooks_review_comment_links_html.t;
+    statuses : Schemas_4ab6ada6.Webhooks_review_comment_links_html.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    comments:
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t ->
-    commits:
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t ->
-    html:Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t ->
-    issue:
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t ->
-    review_comment:
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t ->
-    review_comments:
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t ->
-    self:Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t ->
-    statuses:
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t ->
+    comments:Schemas_4ab6ada6.Webhooks_review_comment_links_html.t ->
+    commits:Schemas_4ab6ada6.Webhooks_review_comment_links_html.t ->
+    html:Schemas_4ab6ada6.Webhooks_review_comment_links_html.t ->
+    issue:Schemas_4ab6ada6.Webhooks_review_comment_links_html.t ->
+    review_comment:Schemas_4ab6ada6.Webhooks_review_comment_links_html.t ->
+    review_comments:Schemas_4ab6ada6.Webhooks_review_comment_links_html.t ->
+    self:Schemas_4ab6ada6.Webhooks_review_comment_links_html.t ->
+    statuses:Schemas_4ab6ada6.Webhooks_review_comment_links_html.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -327,8 +306,8 @@ end
 
 (** The merge method to use.
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_auto_merge_merge_method *)
-module Webhook_pull_request_assigned_pull_request_auto_merge_merge_method : sig
+@canonical Github_api.Webhooks_pull_request_5_auto_merge_merge_method *)
+module Webhooks_pull_request_5_auto_merge_merge_method : sig
   type t =
     | Merge
     | Squash
@@ -347,14 +326,13 @@ end
 
 (** The status of auto merging a pull request.
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_auto_merge *)
-module Webhook_pull_request_assigned_pull_request_auto_merge : sig
+@canonical Github_api.Webhooks_pull_request_5_auto_merge *)
+module Webhooks_pull_request_5_auto_merge : sig
   type t = {
     commit_message : string option;  (** Commit message for the merge commit. *)
     commit_title : string option;  (** Title for the merge commit message. *)
-    enabled_by : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
-    merge_method :
-      Webhook_pull_request_assigned_pull_request_auto_merge_merge_method.t;
+    enabled_by : Schemas_4ab6ada6.Webhooks_release_author.t option;
+    merge_method : Webhooks_pull_request_5_auto_merge_merge_method.t;
         (** The merge method to use. *)
   }
 
@@ -364,9 +342,8 @@ module Webhook_pull_request_assigned_pull_request_auto_merge : sig
   val make :
     ?commit_message:string ->
     ?commit_title:string ->
-    ?enabled_by:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
-    merge_method:
-      Webhook_pull_request_assigned_pull_request_auto_merge_merge_method.t ->
+    ?enabled_by:Schemas_4ab6ada6.Webhooks_release_author.t ->
+    merge_method:Webhooks_pull_request_5_auto_merge_merge_method.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -379,8 +356,8 @@ end
 {- [PR_BODY] - default to the pull request's body.}
 {- [BLANK] - default to a blank commit message.}}
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message *)
-module Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message : sig
+@canonical Github_api.Webhooks_pull_request_5_base_repo_merge_commit_message *)
+module Webhooks_pull_request_5_base_repo_merge_commit_message : sig
   type t =
     | PR_BODY
     | PR_TITLE
@@ -403,8 +380,8 @@ end
 {- [PR_TITLE] - default to the pull request's title.}
 {- [MERGE_MESSAGE] - default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).}}
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title *)
-module Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title : sig
+@canonical Github_api.Webhooks_pull_request_5_base_repo_merge_commit_title *)
+module Webhooks_pull_request_5_base_repo_merge_commit_title : sig
   type t =
     | PR_TITLE
     | MERGE_MESSAGE
@@ -427,9 +404,8 @@ end
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}}
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message *)
-module
-  Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message : sig
+@canonical Github_api.Webhooks_pull_request_5_base_repo_squash_merge_commit_message *)
+module Webhooks_pull_request_5_base_repo_squash_merge_commit_message : sig
   type t =
     | PR_BODY
     | COMMIT_MESSAGES
@@ -452,9 +428,8 @@ end
 {- [PR_TITLE] - default to the pull request's title.}
 {- [COMMIT_OR_PR_TITLE] - default to the commit's title (if only one commit) or the pull request's title (when more than one commit).}}
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title *)
-module
-  Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title : sig
+@canonical Github_api.Webhooks_pull_request_5_base_repo_squash_merge_commit_title *)
+module Webhooks_pull_request_5_base_repo_squash_merge_commit_title : sig
   type t =
     | PR_TITLE
     | COMMIT_OR_PR_TITLE
@@ -472,8 +447,8 @@ end
 
 (** A git repository
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_base_repo *)
-module Webhook_pull_request_assigned_pull_request_base_repo : sig
+@canonical Github_api.Webhook_pull_request_locked_pull_request_base_repo *)
+module Webhook_pull_request_locked_pull_request_base_repo : sig
   type t = {
     allow_auto_merge : bool option;
         (** Whether to allow auto-merge for pull requests. *)
@@ -486,7 +461,10 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -498,8 +476,7 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     default_branch : string;  (** The default branch of the repository. *)
     delete_branch_on_merge : bool option;
         (** Whether to delete head branches when pull requests are merged *)
@@ -518,12 +495,24 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
     git_refs_url : string;
     git_tags_url : string;
     git_url : string;
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
-    has_discussions : bool;  (** Whether discussions are enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
+    has_discussions : bool;
+        (** Whether discussions are enabled.
+
+Default: [false]. *)
     has_pull_requests : bool option;  (** Whether pull requests are enabled. *)
     pull_request_creation_policy :
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
@@ -541,13 +530,10 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
     language : string option;
     languages_url : string;
     license :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t option;
         (** The default value for a merge commit message.
 
 {ul
@@ -555,8 +541,7 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
 {- [PR_BODY] - default to the pull request's body.}
 {- [BLANK] - default to a blank commit message.}} *)
     merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_title.t option;
         (** The default value for a merge commit title.
 
 {ul
@@ -571,22 +556,18 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
     pushed_at :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
     squash_merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t option;
         (** The default value for a squash merge commit message:
 
 {ul
@@ -594,9 +575,7 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}} *)
     squash_merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t option;
         (** The default value for a squash merge commit title:
 
 {ul
@@ -617,8 +596,7 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
     updated_at : Ptime.t option;
     url : string;
     visibility :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
     web_commit_signoff_required : bool option;
@@ -636,7 +614,7 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -647,9 +625,7 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
     deployments_url:string ->
@@ -666,12 +642,12 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
     git_refs_url:string ->
     git_tags_url:string ->
     git_url:string ->
-    has_downloads:bool ->
-    has_issues:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
-    has_discussions:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
+    ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
@@ -687,14 +663,11 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     ?merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t ->
-    ?merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t ->
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t ->
+    ?merge_commit_title:Webhooks_pull_request_5_base_repo_merge_commit_title.t ->
     merges_url:string ->
     milestones_url:string ->
     ?mirror_url:string ->
@@ -704,23 +677,19 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t ->
+    ?pushed_at:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
     ?squash_merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t ->
     ?squash_merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t ->
     ssh_url:string ->
     ?stargazers:int ->
     stargazers_count:int ->
@@ -735,9 +704,7 @@ module Webhook_pull_request_assigned_pull_request_base_repo : sig
     trees_url:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    visibility:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t ->
+    visibility:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     ?web_commit_signoff_required:bool ->
@@ -748,12 +715,12 @@ end
 
 (** Type of the [base] member of {!Github_api.Webhook_pull_request_assigned_pull_request.t}.
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_base *)
-module Webhook_pull_request_assigned_pull_request_base : sig
+@canonical Github_api.Webhook_pull_request_locked_pull_request_base *)
+module Webhook_pull_request_locked_pull_request_base : sig
   type t = {
     label : string;
     ref : string;
-    repo : Webhook_pull_request_assigned_pull_request_base_repo.t;
+    repo : Webhook_pull_request_locked_pull_request_base_repo.t;
         (** A git repository *)
     sha : string;
     user : Schemas_4ab6ada6.Discussion_user.t option;
@@ -765,7 +732,7 @@ module Webhook_pull_request_assigned_pull_request_base : sig
   val make :
     label:string ->
     ref:string ->
-    repo:Webhook_pull_request_assigned_pull_request_base_repo.t ->
+    repo:Webhook_pull_request_locked_pull_request_base_repo.t ->
     sha:string ->
     ?user:Schemas_4ab6ada6.Discussion_user.t ->
     unit ->
@@ -775,8 +742,8 @@ end
 
 (** A git repository
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_head_repo *)
-module Webhook_pull_request_assigned_pull_request_head_repo : sig
+@canonical Github_api.Webhook_pull_request_locked_pull_request_head_repo *)
+module Webhook_pull_request_locked_pull_request_head_repo : sig
   type t = {
     allow_auto_merge : bool option;
         (** Whether to allow auto-merge for pull requests. *)
@@ -789,7 +756,10 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -801,8 +771,7 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     default_branch : string;  (** The default branch of the repository. *)
     delete_branch_on_merge : bool option;
         (** Whether to delete head branches when pull requests are merged *)
@@ -821,12 +790,24 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
     git_refs_url : string;
     git_tags_url : string;
     git_url : string;
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
-    has_discussions : bool;  (** Whether discussions are enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
+    has_discussions : bool;
+        (** Whether discussions are enabled.
+
+Default: [false]. *)
     has_pull_requests : bool option;  (** Whether pull requests are enabled. *)
     pull_request_creation_policy :
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
@@ -844,13 +825,10 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
     language : string option;
     languages_url : string;
     license :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t option;
         (** The default value for a merge commit message.
 
 {ul
@@ -858,8 +836,7 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
 {- [PR_BODY] - default to the pull request's body.}
 {- [BLANK] - default to a blank commit message.}} *)
     merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_title.t option;
         (** The default value for a merge commit title.
 
 {ul
@@ -874,22 +851,18 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
     pushed_at :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
     squash_merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t option;
         (** The default value for a squash merge commit message:
 
 {ul
@@ -897,9 +870,7 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}} *)
     squash_merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t option;
         (** The default value for a squash merge commit title:
 
 {ul
@@ -920,8 +891,7 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
     updated_at : Ptime.t option;
     url : string;
     visibility :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
     web_commit_signoff_required : bool option;
@@ -939,7 +909,7 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -950,9 +920,7 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
     deployments_url:string ->
@@ -969,12 +937,12 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
     git_refs_url:string ->
     git_tags_url:string ->
     git_url:string ->
-    has_downloads:bool ->
-    has_issues:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
-    has_discussions:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
+    ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
@@ -990,14 +958,11 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     ?merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t ->
-    ?merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t ->
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t ->
+    ?merge_commit_title:Webhooks_pull_request_5_base_repo_merge_commit_title.t ->
     merges_url:string ->
     milestones_url:string ->
     ?mirror_url:string ->
@@ -1007,23 +972,19 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t ->
+    ?pushed_at:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
     ?squash_merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t ->
     ?squash_merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t ->
     ssh_url:string ->
     ?stargazers:int ->
     stargazers_count:int ->
@@ -1038,9 +999,7 @@ module Webhook_pull_request_assigned_pull_request_head_repo : sig
     trees_url:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    visibility:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t ->
+    visibility:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     ?web_commit_signoff_required:bool ->
@@ -1051,12 +1010,12 @@ end
 
 (** Type of the [head] member of {!Github_api.Webhook_pull_request_assigned_pull_request.t}.
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_head *)
-module Webhook_pull_request_assigned_pull_request_head : sig
+@canonical Github_api.Webhook_pull_request_locked_pull_request_head *)
+module Webhook_pull_request_locked_pull_request_head : sig
   type t = {
     label : string option;
     ref : string;
-    repo : Webhook_pull_request_assigned_pull_request_head_repo.t option;
+    repo : Webhook_pull_request_locked_pull_request_head_repo.t option;
         (** A git repository *)
     sha : string;
     user : Schemas_4ab6ada6.Discussion_user.t option;
@@ -1068,7 +1027,7 @@ module Webhook_pull_request_assigned_pull_request_head : sig
   val make :
     ?label:string ->
     ref:string ->
-    ?repo:Webhook_pull_request_assigned_pull_request_head_repo.t ->
+    ?repo:Webhook_pull_request_locked_pull_request_head_repo.t ->
     sha:string ->
     ?user:Schemas_4ab6ada6.Discussion_user.t ->
     unit ->
@@ -1076,11 +1035,10 @@ module Webhook_pull_request_assigned_pull_request_head : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [parent] member of {!Github_api.Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team.t}.
+(** Type of the [parent] member of {!Github_api.Webhook_pull_request_locked_pull_request_requested_reviewers_item_team.t}.
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team_parent *)
-module
-  Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team_parent : sig
+@canonical Github_api.Webhook_pull_request_assigned_pull_request_requested_teams_item_parent *)
+module Webhook_pull_request_assigned_pull_request_requested_teams_item_parent : sig
   type t = {
     description : string option;  (** Description of the team *)
     html_url : string;
@@ -1090,7 +1048,7 @@ module
     node_id : string;
     permission : string;
         (** Permission that the team will have for its repositories *)
-    privacy : Schemas_webhooks_4.Webhooks_team_parent_privacy.t;
+    privacy : Schemas_webhooks_4.Webhooks_team_privacy.t;
     repositories_url : string;
     slug : string;
     url : string;  (** URL for the team *)
@@ -1107,7 +1065,7 @@ module
     name:string ->
     node_id:string ->
     permission:string ->
-    privacy:Schemas_webhooks_4.Webhooks_team_parent_privacy.t ->
+    privacy:Schemas_webhooks_4.Webhooks_team_privacy.t ->
     repositories_url:string ->
     slug:string ->
     url:string ->
@@ -1118,8 +1076,8 @@ end
 
 (** Groups of organization members that gives permissions on specified repositories.
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team *)
-module Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team : sig
+@canonical Github_api.Webhook_pull_request_locked_pull_request_requested_reviewers_item_team *)
+module Webhook_pull_request_locked_pull_request_requested_reviewers_item_team : sig
   type t = {
     deleted : bool option;
     description : string option;  (** Description of the team *)
@@ -1129,12 +1087,11 @@ module Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team 
     name : string;  (** Name of the team *)
     node_id : string;
     parent :
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team_parent
-      .t
+      Webhook_pull_request_assigned_pull_request_requested_teams_item_parent.t
       option;
     permission : string;
         (** Permission that the team will have for its repositories *)
-    privacy : Schemas_webhooks_4.Webhooks_team_parent_privacy.t;
+    privacy : Schemas_webhooks_4.Webhooks_team_privacy.t;
     repositories_url : string;
     slug : string;
     url : string;  (** URL for the team *)
@@ -1152,10 +1109,9 @@ module Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team 
     name:string ->
     node_id:string ->
     ?parent:
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team_parent
-      .t ->
+      Webhook_pull_request_assigned_pull_request_requested_teams_item_parent.t ->
     permission:string ->
-    privacy:Schemas_webhooks_4.Webhooks_team_parent_privacy.t ->
+    privacy:Schemas_webhooks_4.Webhooks_team_privacy.t ->
     repositories_url:string ->
     slug:string ->
     url:string ->
@@ -1166,14 +1122,12 @@ end
 
 (** Type of the [requested_reviewers] member of {!Github_api.Webhook_pull_request_assigned_pull_request.t}.
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_requested_reviewers_item *)
-module Webhook_pull_request_assigned_pull_request_requested_reviewers_item : sig
+@canonical Github_api.Webhook_pull_request_locked_pull_request_requested_reviewers_item *)
+module Webhook_pull_request_locked_pull_request_requested_reviewers_item : sig
   type t =
-    | User of Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t
-        (** User *)
+    | User of Schemas_webhooks_3.Webhooks_issue_assignee.t  (** User *)
     | Team of
-        Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team
-        .t
+        Webhook_pull_request_locked_pull_request_requested_reviewers_item_team.t
         (** Groups of organization members that gives permissions on specified repositories. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -1183,8 +1137,8 @@ end
 
 (** Groups of organization members that gives permissions on specified repositories.
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_requested_teams_item *)
-module Webhook_pull_request_assigned_pull_request_requested_teams_item : sig
+@canonical Github_api.Webhooks_pull_request_5_requested_teams_item *)
+module Webhooks_pull_request_5_requested_teams_item : sig
   type t = {
     deleted : bool option;
     description : string option;  (** Description of the team *)
@@ -1194,12 +1148,11 @@ module Webhook_pull_request_assigned_pull_request_requested_teams_item : sig
     name : string;  (** Name of the team *)
     node_id : string option;
     parent :
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team_parent
-      .t
+      Webhook_pull_request_assigned_pull_request_requested_teams_item_parent.t
       option;
     permission : string option;
         (** Permission that the team will have for its repositories *)
-    privacy : Schemas_webhooks_4.Webhooks_team_parent_privacy.t option;
+    privacy : Schemas_webhooks_4.Webhooks_team_privacy.t option;
     repositories_url : string option;
     slug : string option;
     url : string option;  (** URL for the team *)
@@ -1217,10 +1170,9 @@ module Webhook_pull_request_assigned_pull_request_requested_teams_item : sig
     name:string ->
     ?node_id:string ->
     ?parent:
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item_team_parent
-      .t ->
+      Webhook_pull_request_assigned_pull_request_requested_teams_item_parent.t ->
     ?permission:string ->
-    ?privacy:Schemas_webhooks_4.Webhooks_team_parent_privacy.t ->
+    ?privacy:Schemas_webhooks_4.Webhooks_team_privacy.t ->
     ?repositories_url:string ->
     ?slug:string ->
     ?url:string ->
@@ -1231,8 +1183,8 @@ end
 
 (** State of this Pull Request. Either [open] or [closed].
 
-@canonical Github_api.Webhook_pull_request_assigned_pull_request_state *)
-module Webhook_pull_request_assigned_pull_request_state : sig
+@canonical Github_api.Webhooks_pull_request_5_state *)
+module Webhooks_pull_request_5_state : sig
   type t =
     | Open
     | Closed
@@ -1253,20 +1205,17 @@ end
 @canonical Github_api.Webhook_pull_request_assigned_pull_request *)
 module Webhook_pull_request_assigned_pull_request : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
     additions : int option;
-    assignee :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t option;
-    assignees :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t option
-      list;
+    assignee : Schemas_webhooks_3.Webhooks_issue_assignee.t option;
+    assignees : Schemas_webhooks_3.Webhooks_issue_assignee.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
-    base : Webhook_pull_request_assigned_pull_request_base.t;
+    base : Webhook_pull_request_locked_pull_request_base.t;
     body : string option;
     changed_files : int option;
     closed_at : Ptime.t option;
@@ -1278,12 +1227,11 @@ module Webhook_pull_request_assigned_pull_request : sig
     deletions : int option;
     diff_url : string;
     draft : bool;  (** Indicates whether or not the pull request is a draft. *)
-    head : Webhook_pull_request_assigned_pull_request_head.t;
+    head : Webhook_pull_request_locked_pull_request_head.t;
     html_url : string;
     id : int64;
     issue_url : string;
-    labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list;
     locked : bool;
     maintainer_can_modify : bool option;
         (** Indicates whether maintainers can modify the pull request. *)
@@ -1291,7 +1239,7 @@ module Webhook_pull_request_assigned_pull_request : sig
     mergeable_state : string option;
     merged : bool option;
     merged_at : Ptime.t option;
-    merged_by : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    merged_by : Schemas_4ab6ada6.Webhooks_release_author.t option;
     milestone : Schemas_webhooks_3.Webhooks_issue_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
@@ -1300,37 +1248,34 @@ module Webhook_pull_request_assigned_pull_request : sig
     patch_url : string;
     rebaseable : bool option;
     requested_reviewers :
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments : int option;
     review_comments_url : string;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
-    state : Webhook_pull_request_assigned_pull_request_state.t;
+    state : Webhooks_pull_request_5_state.t;
         (** State of this Pull Request. Either [open] or [closed]. *)
     statuses_url : string;
     title : string;  (** The title of the pull request. *)
     updated_at : Ptime.t option;
     url : string;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
     ?additions:int ->
-    ?assignee:Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t ->
-    assignees:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t option
-      list ->
+    ?assignee:Schemas_webhooks_3.Webhooks_issue_assignee.t ->
+    assignees:Schemas_webhooks_3.Webhooks_issue_assignee.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
-    base:Webhook_pull_request_assigned_pull_request_base.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
+    base:Webhook_pull_request_locked_pull_request_base.t ->
     ?body:string ->
     ?changed_files:int ->
     ?closed_at:Ptime.t ->
@@ -1342,38 +1287,36 @@ module Webhook_pull_request_assigned_pull_request : sig
     ?deletions:int ->
     diff_url:string ->
     draft:bool ->
-    head:Webhook_pull_request_assigned_pull_request_head.t ->
+    head:Webhook_pull_request_locked_pull_request_head.t ->
     html_url:string ->
     id:int64 ->
     issue_url:string ->
-    labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     locked:bool ->
     ?maintainer_can_modify:bool ->
     ?mergeable:bool ->
     ?mergeable_state:string ->
     ?merged:bool ->
     ?merged_at:Ptime.t ->
-    ?merged_by:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?merged_by:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?milestone:Schemas_webhooks_3.Webhooks_issue_milestone.t ->
     node_id:string ->
     number:int ->
     patch_url:string ->
     ?rebaseable:bool ->
     requested_reviewers:
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     ?review_comments:int ->
     review_comments_url:string ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
-    state:Webhook_pull_request_assigned_pull_request_state.t ->
+    state:Webhooks_pull_request_5_state.t ->
     statuses_url:string ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1382,7 +1325,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_assigned *)
 module Webhook_pull_request_assigned : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["assigned"]: [make] sets it. *)
     assignee : Schemas_webhooks_2.Webhooks_user.t option;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -1401,7 +1344,6 @@ module Webhook_pull_request_assigned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?assignee:Schemas_webhooks_2.Webhooks_user.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -1431,7 +1373,10 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -1443,8 +1388,7 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     default_branch : string;  (** The default branch of the repository. *)
     delete_branch_on_merge : bool option;
         (** Whether to delete head branches when pull requests are merged *)
@@ -1463,16 +1407,28 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
     git_refs_url : string;
     git_tags_url : string;
     git_url : string;
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
-    has_discussions : bool;  (** Whether discussions are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
+    has_discussions : bool;
+        (** Whether discussions are enabled.
+
+Default: [false]. *)
     has_pull_requests : bool option;  (** Whether pull requests are enabled. *)
     pull_request_creation_policy :
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
         (** The policy controlling who can create pull requests: all or collaborators_only. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
     homepage : string option;
     hooks_url : string;
     html_url : string;
@@ -1486,13 +1442,10 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
     language : string option;
     languages_url : string;
     license :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t option;
         (** The default value for a merge commit message.
 
 {ul
@@ -1500,8 +1453,7 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
 {- [PR_BODY] - default to the pull request's body.}
 {- [BLANK] - default to a blank commit message.}} *)
     merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_title.t option;
         (** The default value for a merge commit title.
 
 {ul
@@ -1516,22 +1468,18 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
     pushed_at :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
     squash_merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t option;
         (** The default value for a squash merge commit message:
 
 {ul
@@ -1539,9 +1487,7 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}} *)
     squash_merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t option;
         (** The default value for a squash merge commit title:
 
 {ul
@@ -1562,8 +1508,7 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
     updated_at : Ptime.t option;
     url : string;
     visibility :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
     web_commit_signoff_required : bool option;
@@ -1581,7 +1526,7 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -1592,9 +1537,7 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
     deployments_url:string ->
@@ -1611,15 +1554,15 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
     git_refs_url:string ->
     git_tags_url:string ->
     git_url:string ->
-    has_downloads:bool ->
-    has_issues:bool ->
-    has_discussions:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
+    ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
     ?homepage:string ->
     hooks_url:string ->
     html_url:string ->
@@ -1632,14 +1575,11 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     ?merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t ->
-    ?merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t ->
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t ->
+    ?merge_commit_title:Webhooks_pull_request_5_base_repo_merge_commit_title.t ->
     merges_url:string ->
     milestones_url:string ->
     ?mirror_url:string ->
@@ -1649,23 +1589,19 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t ->
+    ?pushed_at:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
     ?squash_merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t ->
     ?squash_merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t ->
     ssh_url:string ->
     ?stargazers:int ->
     stargazers_count:int ->
@@ -1680,9 +1616,7 @@ module Webhook_pull_request_auto_merge_disabled_pull_request_base_repo : sig
     trees_url:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    visibility:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t ->
+    visibility:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     ?web_commit_signoff_required:bool ->
@@ -1723,16 +1657,16 @@ end
 @canonical Github_api.Webhook_pull_request_auto_merge_disabled_pull_request *)
 module Webhook_pull_request_auto_merge_disabled_pull_request : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
     additions : int option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
     assignees :
       Schemas_webhooks_2.Webhooks_reviewers_item_reviewer.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
     base : Webhook_pull_request_auto_merge_disabled_pull_request_base.t;
     body : string option;
@@ -1746,12 +1680,11 @@ module Webhook_pull_request_auto_merge_disabled_pull_request : sig
     deletions : int option;
     diff_url : string;
     draft : bool;  (** Indicates whether or not the pull request is a draft. *)
-    head : Webhook_pull_request_assigned_pull_request_base.t;
+    head : Webhook_pull_request_locked_pull_request_base.t;
     html_url : string;
     id : int64;
     issue_url : string;
-    labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list;
     locked : bool;
     maintainer_can_modify : bool option;
         (** Indicates whether maintainers can modify the pull request. *)
@@ -1759,9 +1692,8 @@ module Webhook_pull_request_auto_merge_disabled_pull_request : sig
     mergeable_state : string option;
     merged : bool option;
     merged_at : Ptime.t option;
-    merged_by : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
-    milestone :
-      Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone.t option;
+    merged_by : Schemas_4ab6ada6.Webhooks_release_author.t option;
+    milestone : Schemas_webhooks_3.Webhooks_issue_2_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
     number : int;
@@ -1769,34 +1701,33 @@ module Webhook_pull_request_auto_merge_disabled_pull_request : sig
     patch_url : string;
     rebaseable : bool option;
     requested_reviewers :
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments : int option;
     review_comments_url : string;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
-    state : Webhook_pull_request_assigned_pull_request_state.t;
+    state : Webhooks_pull_request_5_state.t;
         (** State of this Pull Request. Either [open] or [closed]. *)
     statuses_url : string;
     title : string;  (** The title of the pull request. *)
     updated_at : Ptime.t option;
     url : string;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
     ?additions:int ->
-    ?assignee:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?assignee:Schemas_4ab6ada6.Webhooks_release_author.t ->
     assignees:Schemas_webhooks_2.Webhooks_reviewers_item_reviewer.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
     base:Webhook_pull_request_auto_merge_disabled_pull_request_base.t ->
     ?body:string ->
     ?changed_files:int ->
@@ -1809,38 +1740,36 @@ module Webhook_pull_request_auto_merge_disabled_pull_request : sig
     ?deletions:int ->
     diff_url:string ->
     draft:bool ->
-    head:Webhook_pull_request_assigned_pull_request_base.t ->
+    head:Webhook_pull_request_locked_pull_request_base.t ->
     html_url:string ->
     id:int64 ->
     issue_url:string ->
-    labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     locked:bool ->
     ?maintainer_can_modify:bool ->
     ?mergeable:bool ->
     ?mergeable_state:string ->
     ?merged:bool ->
     ?merged_at:Ptime.t ->
-    ?merged_by:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
-    ?milestone:Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone.t ->
+    ?merged_by:Schemas_4ab6ada6.Webhooks_release_author.t ->
+    ?milestone:Schemas_webhooks_3.Webhooks_issue_2_milestone.t ->
     node_id:string ->
     number:int ->
     patch_url:string ->
     ?rebaseable:bool ->
     requested_reviewers:
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     ?review_comments:int ->
     review_comments_url:string ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
-    state:Webhook_pull_request_assigned_pull_request_state.t ->
+    state:Webhooks_pull_request_5_state.t ->
     statuses_url:string ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1849,7 +1778,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_auto_merge_disabled *)
 module Webhook_pull_request_auto_merge_disabled : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["auto_merge_disabled"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -1868,7 +1797,6 @@ module Webhook_pull_request_auto_merge_disabled : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     number:int ->
@@ -1898,7 +1826,10 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -1910,8 +1841,7 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     default_branch : string;  (** The default branch of the repository. *)
     delete_branch_on_merge : bool option;
         (** Whether to delete head branches when pull requests are merged *)
@@ -1930,12 +1860,24 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
     git_refs_url : string;
     git_tags_url : string;
     git_url : string;
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
-    has_discussions : bool;  (** Whether discussions are enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
+    has_discussions : bool;
+        (** Whether discussions are enabled.
+
+Default: [false]. *)
     has_pull_requests : bool option;  (** Whether pull requests are enabled. *)
     pull_request_creation_policy :
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
@@ -1953,13 +1895,10 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
     language : string option;
     languages_url : string;
     license :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t option;
         (** The default value for a merge commit message.
 
 {ul
@@ -1967,8 +1906,7 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
 {- [PR_BODY] - default to the pull request's body.}
 {- [BLANK] - default to a blank commit message.}} *)
     merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_title.t option;
         (** The default value for a merge commit title.
 
 {ul
@@ -1983,22 +1921,18 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
     pushed_at :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
     squash_merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t option;
         (** The default value for a squash merge commit message:
 
 {ul
@@ -2006,9 +1940,7 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}} *)
     squash_merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t option;
         (** The default value for a squash merge commit title:
 
 {ul
@@ -2029,8 +1961,7 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
     updated_at : Ptime.t option;
     url : string;
     visibility :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
     web_commit_signoff_required : bool option;
@@ -2048,7 +1979,7 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -2059,9 +1990,7 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
     deployments_url:string ->
@@ -2078,12 +2007,12 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
     git_refs_url:string ->
     git_tags_url:string ->
     git_url:string ->
-    has_downloads:bool ->
-    has_issues:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
-    has_discussions:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
+    ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
@@ -2099,14 +2028,11 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     ?merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t ->
-    ?merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t ->
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t ->
+    ?merge_commit_title:Webhooks_pull_request_5_base_repo_merge_commit_title.t ->
     merges_url:string ->
     milestones_url:string ->
     ?mirror_url:string ->
@@ -2116,23 +2042,19 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t ->
+    ?pushed_at:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
     ?squash_merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t ->
     ?squash_merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t ->
     ssh_url:string ->
     ?stargazers:int ->
     stargazers_count:int ->
@@ -2147,9 +2069,7 @@ module Webhook_pull_request_auto_merge_enabled_pull_request_head_repo : sig
     trees_url:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    visibility:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t ->
+    visibility:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     ?web_commit_signoff_required:bool ->
@@ -2190,18 +2110,18 @@ end
 @canonical Github_api.Webhook_pull_request_auto_merge_enabled_pull_request *)
 module Webhook_pull_request_auto_merge_enabled_pull_request : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
     additions : int option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
     assignees :
       Schemas_webhooks_2.Webhooks_reviewers_item_reviewer.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
-    base : Webhook_pull_request_assigned_pull_request_base.t;
+    base : Webhook_pull_request_locked_pull_request_base.t;
     body : string option;
     changed_files : int option;
     closed_at : Ptime.t option;
@@ -2217,8 +2137,7 @@ module Webhook_pull_request_auto_merge_enabled_pull_request : sig
     html_url : string;
     id : int64;
     issue_url : string;
-    labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list;
     locked : bool;
     maintainer_can_modify : bool option;
         (** Indicates whether maintainers can modify the pull request. *)
@@ -2226,7 +2145,7 @@ module Webhook_pull_request_auto_merge_enabled_pull_request : sig
     mergeable_state : string option;
     merged : bool option;
     merged_at : Ptime.t option;
-    merged_by : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    merged_by : Schemas_4ab6ada6.Webhooks_release_author.t option;
     milestone : Schemas_webhooks_3.Webhooks_issue_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
@@ -2235,35 +2154,34 @@ module Webhook_pull_request_auto_merge_enabled_pull_request : sig
     patch_url : string;
     rebaseable : bool option;
     requested_reviewers :
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments : int option;
     review_comments_url : string;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
-    state : Webhook_pull_request_assigned_pull_request_state.t;
+    state : Webhooks_pull_request_5_state.t;
         (** State of this Pull Request. Either [open] or [closed]. *)
     statuses_url : string;
     title : string;  (** The title of the pull request. *)
     updated_at : Ptime.t option;
     url : string;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
     ?additions:int ->
-    ?assignee:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?assignee:Schemas_4ab6ada6.Webhooks_release_author.t ->
     assignees:Schemas_webhooks_2.Webhooks_reviewers_item_reviewer.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
-    base:Webhook_pull_request_assigned_pull_request_base.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
+    base:Webhook_pull_request_locked_pull_request_base.t ->
     ?body:string ->
     ?changed_files:int ->
     ?closed_at:Ptime.t ->
@@ -2279,34 +2197,32 @@ module Webhook_pull_request_auto_merge_enabled_pull_request : sig
     html_url:string ->
     id:int64 ->
     issue_url:string ->
-    labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     locked:bool ->
     ?maintainer_can_modify:bool ->
     ?mergeable:bool ->
     ?mergeable_state:string ->
     ?merged:bool ->
     ?merged_at:Ptime.t ->
-    ?merged_by:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?merged_by:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?milestone:Schemas_webhooks_3.Webhooks_issue_milestone.t ->
     node_id:string ->
     number:int ->
     patch_url:string ->
     ?rebaseable:bool ->
     requested_reviewers:
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     ?review_comments:int ->
     review_comments_url:string ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
-    state:Webhook_pull_request_assigned_pull_request_state.t ->
+    state:Webhooks_pull_request_5_state.t ->
     statuses_url:string ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2315,7 +2231,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_auto_merge_enabled *)
 module Webhook_pull_request_auto_merge_enabled : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["auto_merge_enabled"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -2334,7 +2250,6 @@ module Webhook_pull_request_auto_merge_enabled : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     number:int ->
@@ -2497,9 +2412,9 @@ Example: [Amazing new feature]. *)
     assignees : Schemas_9dead1de.Simple_user.t list option;
     requested_reviewers : Schemas_9dead1de.Simple_user.t list option;
     requested_teams : Schemas_29f80392.Team_simple.t list option;
-    head : Schemas_d8b0f170.Pull_request_head.t;
-    base : Schemas_d8b0f170.Pull_request_head.t;
-    links : Schemas_c6322d4f.Pull_request_simple_links.t;
+    head : Schemas_d8b0f170.Pull_request_base.t;
+    base : Schemas_d8b0f170.Pull_request_base.t;
+    links : Schemas_c6322d4f.Pull_request_links.t;
     author_association : Schemas_bb59995c.Author_association.t;
         (** How the author is associated with the repository.
 
@@ -2597,9 +2512,9 @@ Example: [true]. *)
     ?assignees:Schemas_9dead1de.Simple_user.t list ->
     ?requested_reviewers:Schemas_9dead1de.Simple_user.t list ->
     ?requested_teams:Schemas_29f80392.Team_simple.t list ->
-    head:Schemas_d8b0f170.Pull_request_head.t ->
-    base:Schemas_d8b0f170.Pull_request_head.t ->
-    links:Schemas_c6322d4f.Pull_request_simple_links.t ->
+    head:Schemas_d8b0f170.Pull_request_base.t ->
+    base:Schemas_d8b0f170.Pull_request_base.t ->
+    links:Schemas_c6322d4f.Pull_request_links.t ->
     author_association:Schemas_bb59995c.Author_association.t ->
     ?auto_merge:Schemas_c6322d4f.Auto_merge.t ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
@@ -2633,7 +2548,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_closed *)
 module Webhook_pull_request_closed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["closed"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -2651,7 +2566,6 @@ module Webhook_pull_request_closed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     number:int ->
@@ -2667,7 +2581,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_converted_to_draft *)
 module Webhook_pull_request_converted_to_draft : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["converted_to_draft"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -2685,7 +2599,6 @@ module Webhook_pull_request_converted_to_draft : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     number:int ->
@@ -2714,7 +2627,10 @@ module Webhooks_pull_request_5_base_repo : sig
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -2726,8 +2642,7 @@ module Webhooks_pull_request_5_base_repo : sig
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     default_branch : string;  (** The default branch of the repository. *)
     delete_branch_on_merge : bool option;
         (** Whether to delete head branches when pull requests are merged *)
@@ -2746,12 +2661,24 @@ module Webhooks_pull_request_5_base_repo : sig
     git_refs_url : string;
     git_tags_url : string;
     git_url : string;
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
-    has_discussions : bool;  (** Whether discussions are enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
+    has_discussions : bool;
+        (** Whether discussions are enabled.
+
+Default: [false]. *)
     has_pull_requests : bool option;  (** Whether pull requests are enabled. *)
     pull_request_creation_policy :
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
@@ -2769,13 +2696,10 @@ module Webhooks_pull_request_5_base_repo : sig
     language : string option;
     languages_url : string;
     license :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t option;
         (** The default value for a merge commit message.
 
 {ul
@@ -2783,8 +2707,7 @@ module Webhooks_pull_request_5_base_repo : sig
 {- [PR_BODY] - default to the pull request's body.}
 {- [BLANK] - default to a blank commit message.}} *)
     merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_title.t option;
         (** The default value for a merge commit title.
 
 {ul
@@ -2799,22 +2722,18 @@ module Webhooks_pull_request_5_base_repo : sig
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
     pushed_at :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
     squash_merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t option;
         (** The default value for a squash merge commit message:
 
 {ul
@@ -2822,9 +2741,7 @@ module Webhooks_pull_request_5_base_repo : sig
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}} *)
     squash_merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t option;
         (** The default value for a squash merge commit title:
 
 {ul
@@ -2847,8 +2764,7 @@ module Webhooks_pull_request_5_base_repo : sig
     use_squash_pr_title_as_default : bool option;
         (** Whether a squash merge commit can use the pull request title as default. *)
     visibility :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
     web_commit_signoff_required : bool option;
@@ -2866,7 +2782,7 @@ module Webhooks_pull_request_5_base_repo : sig
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -2877,9 +2793,7 @@ module Webhooks_pull_request_5_base_repo : sig
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
     deployments_url:string ->
@@ -2896,12 +2810,12 @@ module Webhooks_pull_request_5_base_repo : sig
     git_refs_url:string ->
     git_tags_url:string ->
     git_url:string ->
-    has_downloads:bool ->
-    has_issues:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
-    has_discussions:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
+    ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
@@ -2917,14 +2831,11 @@ module Webhooks_pull_request_5_base_repo : sig
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     ?merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t ->
-    ?merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t ->
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t ->
+    ?merge_commit_title:Webhooks_pull_request_5_base_repo_merge_commit_title.t ->
     merges_url:string ->
     milestones_url:string ->
     ?mirror_url:string ->
@@ -2934,23 +2845,19 @@ module Webhooks_pull_request_5_base_repo : sig
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t ->
+    ?pushed_at:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
     ?squash_merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t ->
     ?squash_merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t ->
     ssh_url:string ->
     ?stargazers:int ->
     stargazers_count:int ->
@@ -2966,9 +2873,7 @@ module Webhooks_pull_request_5_base_repo : sig
     ?updated_at:Ptime.t ->
     url:string ->
     ?use_squash_pr_title_as_default:bool ->
-    visibility:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t ->
+    visibility:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     ?web_commit_signoff_required:bool ->
@@ -3009,7 +2914,7 @@ end
 module Webhooks_pull_request_5_requested_reviewers_item : sig
   type t =
     | User of Schemas_webhooks_2.Webhooks_reviewers_item_reviewer.t  (** User *)
-    | Team of Webhook_pull_request_assigned_pull_request_requested_teams_item.t
+    | Team of Webhooks_pull_request_5_requested_teams_item.t
         (** Groups of organization members that gives permissions on specified repositories. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -3022,18 +2927,16 @@ end
 @canonical Github_api.Webhooks_pull_request_5 *)
 module Webhooks_pull_request_5 : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
     additions : int option;
-    assignee :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Schemas_webhooks_3.Webhooks_issue_assignee.t option;
     assignees :
-      Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item.t option
-      list;
+      Schemas_webhooks_3.Webhooks_pull_request_5_assignees_item.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
     base : Webhooks_pull_request_5_base.t;
     body : string option;
@@ -3051,8 +2954,7 @@ module Webhooks_pull_request_5 : sig
     html_url : string;
     id : int64;
     issue_url : string;
-    labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list;
     locked : bool;
     maintainer_can_modify : bool option;
         (** Indicates whether maintainers can modify the pull request. *)
@@ -3060,8 +2962,7 @@ module Webhooks_pull_request_5 : sig
     mergeable_state : string option;
     merged : bool option;
     merged_at : Ptime.t option;
-    merged_by :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t option;
+    merged_by : Schemas_webhooks_3.Webhooks_issue_assignee.t option;
     milestone : Schemas_webhooks_3.Webhooks_issue_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
@@ -3071,35 +2972,33 @@ module Webhooks_pull_request_5 : sig
     rebaseable : bool option;
     requested_reviewers :
       Webhooks_pull_request_5_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments : int option;
     review_comments_url : string;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
-    state : Webhook_pull_request_assigned_pull_request_state.t;
+    state : Webhooks_pull_request_5_state.t;
         (** State of this Pull Request. Either [open] or [closed]. *)
     statuses_url : string;
     title : string;  (** The title of the pull request. *)
     updated_at : Ptime.t option;
     url : string;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
     ?additions:int ->
-    ?assignee:Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t ->
+    ?assignee:Schemas_webhooks_3.Webhooks_issue_assignee.t ->
     assignees:
-      Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item.t option
-      list ->
+      Schemas_webhooks_3.Webhooks_pull_request_5_assignees_item.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
     base:Webhooks_pull_request_5_base.t ->
     ?body:string ->
     ?changed_files:int ->
@@ -3116,33 +3015,31 @@ module Webhooks_pull_request_5 : sig
     html_url:string ->
     id:int64 ->
     issue_url:string ->
-    labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     locked:bool ->
     ?maintainer_can_modify:bool ->
     ?mergeable:bool ->
     ?mergeable_state:string ->
     ?merged:bool ->
     ?merged_at:Ptime.t ->
-    ?merged_by:Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t ->
+    ?merged_by:Schemas_webhooks_3.Webhooks_issue_assignee.t ->
     ?milestone:Schemas_webhooks_3.Webhooks_issue_milestone.t ->
     node_id:string ->
     number:int ->
     patch_url:string ->
     ?rebaseable:bool ->
     requested_reviewers:Webhooks_pull_request_5_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     ?review_comments:int ->
     review_comments_url:string ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
-    state:Webhook_pull_request_assigned_pull_request_state.t ->
+    state:Webhooks_pull_request_5_state.t ->
     statuses_url:string ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -3151,7 +3048,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_demilestoned *)
 module Webhook_pull_request_demilestoned : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["demilestoned"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3171,7 +3068,6 @@ module Webhook_pull_request_demilestoned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?milestone:Schemas_f2679e2f.Milestone.t ->
@@ -3201,7 +3097,10 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -3213,8 +3112,7 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     default_branch : string;  (** The default branch of the repository. *)
     delete_branch_on_merge : bool option;
         (** Whether to delete head branches when pull requests are merged *)
@@ -3233,12 +3131,24 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
     git_refs_url : string;
     git_tags_url : string;
     git_url : string;
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
-    has_discussions : bool;  (** Whether discussions are enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
+    has_discussions : bool;
+        (** Whether discussions are enabled.
+
+Default: [false]. *)
     has_pull_requests : bool option;  (** Whether pull requests are enabled. *)
     pull_request_creation_policy :
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
@@ -3256,13 +3166,10 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
     language : string option;
     languages_url : string;
     license :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t option;
         (** The default value for a merge commit message.
 
 {ul
@@ -3270,8 +3177,7 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
 {- [PR_BODY] - default to the pull request's body.}
 {- [BLANK] - default to a blank commit message.}} *)
     merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_title.t option;
         (** The default value for a merge commit title.
 
 {ul
@@ -3286,22 +3192,18 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
     pushed_at :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
     squash_merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t option;
         (** The default value for a squash merge commit message:
 
 {ul
@@ -3309,9 +3211,7 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}} *)
     squash_merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t option;
         (** The default value for a squash merge commit title:
 
 {ul
@@ -3334,8 +3234,7 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
     use_squash_pr_title_as_default : bool option;
         (** Whether a squash merge commit can use the pull request title as default. **This property is closing down. Please use [squash_merge_commit_title] instead. *)
     visibility :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
     web_commit_signoff_required : bool option;
@@ -3353,7 +3252,7 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -3364,9 +3263,7 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
     deployments_url:string ->
@@ -3383,12 +3280,12 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
     git_refs_url:string ->
     git_tags_url:string ->
     git_url:string ->
-    has_downloads:bool ->
-    has_issues:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
-    has_discussions:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
+    ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
@@ -3404,14 +3301,11 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     ?merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t ->
-    ?merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t ->
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t ->
+    ?merge_commit_title:Webhooks_pull_request_5_base_repo_merge_commit_title.t ->
     merges_url:string ->
     milestones_url:string ->
     ?mirror_url:string ->
@@ -3421,23 +3315,19 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t ->
+    ?pushed_at:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
     ?squash_merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t ->
     ?squash_merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t ->
     ssh_url:string ->
     ?stargazers:int ->
     stargazers_count:int ->
@@ -3453,9 +3343,7 @@ module Webhook_pull_request_dequeued_pull_request_base_repo : sig
     ?updated_at:Ptime.t ->
     url:string ->
     ?use_squash_pr_title_as_default:bool ->
-    visibility:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t ->
+    visibility:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     ?web_commit_signoff_required:bool ->
@@ -3496,8 +3384,8 @@ end
 @canonical Github_api.Webhook_pull_request_dequeued_pull_request_requested_reviewers_item *)
 module Webhook_pull_request_dequeued_pull_request_requested_reviewers_item : sig
   type t =
-    | User of Schemas_4ab6ada6.Discussion_answer_chosen_by.t  (** User *)
-    | Team of Webhook_pull_request_assigned_pull_request_requested_teams_item.t
+    | User of Schemas_4ab6ada6.Webhooks_release_author.t  (** User *)
+    | Team of Webhooks_pull_request_5_requested_teams_item.t
         (** Groups of organization members that gives permissions on specified repositories. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -3510,16 +3398,16 @@ end
 @canonical Github_api.Webhook_pull_request_dequeued_pull_request *)
 module Webhook_pull_request_dequeued_pull_request : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
     additions : int option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
     assignees :
       Schemas_webhooks_2.Webhooks_reviewers_item_reviewer.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
     base : Webhook_pull_request_dequeued_pull_request_base.t;
     body : string option;
@@ -3537,8 +3425,7 @@ module Webhook_pull_request_dequeued_pull_request : sig
     html_url : string;
     id : int64;
     issue_url : string;
-    labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list;
     locked : bool;
     maintainer_can_modify : bool option;
         (** Indicates whether maintainers can modify the pull request. *)
@@ -3546,7 +3433,7 @@ module Webhook_pull_request_dequeued_pull_request : sig
     mergeable_state : string option;
     merged : bool option;
     merged_at : Ptime.t option;
-    merged_by : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    merged_by : Schemas_4ab6ada6.Webhooks_release_author.t option;
     milestone : Schemas_webhooks_3.Webhooks_issue_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
@@ -3556,33 +3443,32 @@ module Webhook_pull_request_dequeued_pull_request : sig
     rebaseable : bool option;
     requested_reviewers :
       Webhook_pull_request_dequeued_pull_request_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments : int option;
     review_comments_url : string;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
-    state : Webhook_pull_request_assigned_pull_request_state.t;
+    state : Webhooks_pull_request_5_state.t;
         (** State of this Pull Request. Either [open] or [closed]. *)
     statuses_url : string;
     title : string;  (** The title of the pull request. *)
     updated_at : Ptime.t option;
     url : string;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
     ?additions:int ->
-    ?assignee:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?assignee:Schemas_4ab6ada6.Webhooks_release_author.t ->
     assignees:Schemas_webhooks_2.Webhooks_reviewers_item_reviewer.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
     base:Webhook_pull_request_dequeued_pull_request_base.t ->
     ?body:string ->
     ?changed_files:int ->
@@ -3599,15 +3485,14 @@ module Webhook_pull_request_dequeued_pull_request : sig
     html_url:string ->
     id:int64 ->
     issue_url:string ->
-    labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     locked:bool ->
     ?maintainer_can_modify:bool ->
     ?mergeable:bool ->
     ?mergeable_state:string ->
     ?merged:bool ->
     ?merged_at:Ptime.t ->
-    ?merged_by:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?merged_by:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?milestone:Schemas_webhooks_3.Webhooks_issue_milestone.t ->
     node_id:string ->
     number:int ->
@@ -3615,18 +3500,17 @@ module Webhook_pull_request_dequeued_pull_request : sig
     ?rebaseable:bool ->
     requested_reviewers:
       Webhook_pull_request_dequeued_pull_request_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     ?review_comments:int ->
     review_comments_url:string ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
-    state:Webhook_pull_request_assigned_pull_request_state.t ->
+    state:Webhooks_pull_request_5_state.t ->
     statuses_url:string ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -3664,7 +3548,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_dequeued *)
 module Webhook_pull_request_dequeued : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["dequeued"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3683,7 +3567,6 @@ module Webhook_pull_request_dequeued : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     number:int ->
@@ -3702,16 +3585,16 @@ end
 @canonical Github_api.Webhook_pull_request_edited_changes_base *)
 module Webhook_pull_request_edited_changes_base : sig
   type t = {
-    ref : Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body.t;
-    sha : Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body.t;
+    ref : Schemas_webhooks_2.Webhook_discussion_edited_changes_body.t;
+    sha : Schemas_webhooks_2.Webhook_discussion_edited_changes_body.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ref:Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body.t ->
-    sha:Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body.t ->
+    ref:Schemas_webhooks_2.Webhook_discussion_edited_changes_body.t ->
+    sha:Schemas_webhooks_2.Webhook_discussion_edited_changes_body.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -3742,7 +3625,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_edited *)
 module Webhook_pull_request_edited : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["edited"]: [make] sets it. *)
     changes : Webhook_pull_request_edited_changes.t;
         (** The changes to the comment if the action was [edited]. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3762,7 +3645,6 @@ module Webhook_pull_request_edited : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Webhook_pull_request_edited_changes.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3792,7 +3674,10 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -3804,8 +3689,7 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     default_branch : string;  (** The default branch of the repository. *)
     delete_branch_on_merge : bool option;
         (** Whether to delete head branches when pull requests are merged *)
@@ -3824,12 +3708,24 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
     git_refs_url : string;
     git_tags_url : string;
     git_url : string;
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
-    has_discussions : bool;  (** Whether discussions are enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
+    has_discussions : bool;
+        (** Whether discussions are enabled.
+
+Default: [false]. *)
     has_pull_requests : bool option;  (** Whether pull requests are enabled. *)
     pull_request_creation_policy :
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
@@ -3847,13 +3743,10 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
     language : string option;
     languages_url : string;
     license :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t option;
         (** The default value for a merge commit message.
 
 {ul
@@ -3861,8 +3754,7 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
 {- [PR_BODY] - default to the pull request's body.}
 {- [BLANK] - default to a blank commit message.}} *)
     merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_title.t option;
         (** The default value for a merge commit title.
 
 {ul
@@ -3877,22 +3769,18 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
     pushed_at :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
     squash_merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t option;
         (** The default value for a squash merge commit message:
 
 {ul
@@ -3900,9 +3788,7 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}} *)
     squash_merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t option;
         (** The default value for a squash merge commit title:
 
 {ul
@@ -3925,8 +3811,7 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
     use_squash_pr_title_as_default : bool option;
         (** Whether a squash merge commit can use the pull request title as default. **This property is closing down. Please use [squash_merge_commit_title] instead. *)
     visibility :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
     web_commit_signoff_required : bool option;
@@ -3944,7 +3829,7 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -3955,9 +3840,7 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
     deployments_url:string ->
@@ -3974,12 +3857,12 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
     git_refs_url:string ->
     git_tags_url:string ->
     git_url:string ->
-    has_downloads:bool ->
-    has_issues:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
-    has_discussions:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
+    ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
@@ -3995,14 +3878,11 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     ?merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t ->
-    ?merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t ->
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t ->
+    ?merge_commit_title:Webhooks_pull_request_5_base_repo_merge_commit_title.t ->
     merges_url:string ->
     milestones_url:string ->
     ?mirror_url:string ->
@@ -4012,23 +3892,19 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t ->
+    ?pushed_at:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
     ?squash_merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t ->
     ?squash_merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t ->
     ssh_url:string ->
     ?stargazers:int ->
     stargazers_count:int ->
@@ -4044,9 +3920,7 @@ module Webhook_pull_request_enqueued_pull_request_base_repo : sig
     ?updated_at:Ptime.t ->
     url:string ->
     ?use_squash_pr_title_as_default:bool ->
-    visibility:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t ->
+    visibility:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     ?web_commit_signoff_required:bool ->
@@ -4087,16 +3961,16 @@ end
 @canonical Github_api.Webhook_pull_request_enqueued_pull_request *)
 module Webhook_pull_request_enqueued_pull_request : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
     additions : int option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
     assignees :
       Schemas_webhooks_2.Webhooks_reviewers_item_reviewer.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
     base : Webhook_pull_request_enqueued_pull_request_base.t;
     body : string option;
@@ -4114,8 +3988,7 @@ module Webhook_pull_request_enqueued_pull_request : sig
     html_url : string;
     id : int64;
     issue_url : string;
-    labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list;
     locked : bool;
     maintainer_can_modify : bool option;
         (** Indicates whether maintainers can modify the pull request. *)
@@ -4123,7 +3996,7 @@ module Webhook_pull_request_enqueued_pull_request : sig
     mergeable_state : string option;
     merged : bool option;
     merged_at : Ptime.t option;
-    merged_by : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    merged_by : Schemas_4ab6ada6.Webhooks_release_author.t option;
     milestone : Schemas_webhooks_3.Webhooks_issue_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
@@ -4133,33 +4006,32 @@ module Webhook_pull_request_enqueued_pull_request : sig
     rebaseable : bool option;
     requested_reviewers :
       Webhook_pull_request_dequeued_pull_request_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments : int option;
     review_comments_url : string;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
-    state : Webhook_pull_request_assigned_pull_request_state.t;
+    state : Webhooks_pull_request_5_state.t;
         (** State of this Pull Request. Either [open] or [closed]. *)
     statuses_url : string;
     title : string;  (** The title of the pull request. *)
     updated_at : Ptime.t option;
     url : string;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
     ?additions:int ->
-    ?assignee:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?assignee:Schemas_4ab6ada6.Webhooks_release_author.t ->
     assignees:Schemas_webhooks_2.Webhooks_reviewers_item_reviewer.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
     base:Webhook_pull_request_enqueued_pull_request_base.t ->
     ?body:string ->
     ?changed_files:int ->
@@ -4176,15 +4048,14 @@ module Webhook_pull_request_enqueued_pull_request : sig
     html_url:string ->
     id:int64 ->
     issue_url:string ->
-    labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     locked:bool ->
     ?maintainer_can_modify:bool ->
     ?mergeable:bool ->
     ?mergeable_state:string ->
     ?merged:bool ->
     ?merged_at:Ptime.t ->
-    ?merged_by:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?merged_by:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?milestone:Schemas_webhooks_3.Webhooks_issue_milestone.t ->
     node_id:string ->
     number:int ->
@@ -4192,18 +4063,17 @@ module Webhook_pull_request_enqueued_pull_request : sig
     ?rebaseable:bool ->
     requested_reviewers:
       Webhook_pull_request_dequeued_pull_request_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     ?review_comments:int ->
     review_comments_url:string ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
-    state:Webhook_pull_request_assigned_pull_request_state.t ->
+    state:Webhooks_pull_request_5_state.t ->
     statuses_url:string ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -4212,7 +4082,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_enqueued *)
 module Webhook_pull_request_enqueued : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["enqueued"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -4230,7 +4100,6 @@ module Webhook_pull_request_enqueued : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     number:int ->
@@ -4248,20 +4117,18 @@ end
 @canonical Github_api.Webhook_pull_request_labeled_pull_request *)
 module Webhook_pull_request_labeled_pull_request : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
     additions : int option;
-    assignee :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Schemas_webhooks_3.Webhooks_issue_assignee.t option;
     assignees :
-      Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item.t option
-      list;
+      Schemas_webhooks_3.Webhooks_pull_request_5_assignees_item.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
-    base : Webhook_pull_request_assigned_pull_request_base.t;
+    base : Webhook_pull_request_locked_pull_request_base.t;
     body : string option;
     changed_files : int option;
     closed_at : Ptime.t option;
@@ -4273,7 +4140,7 @@ module Webhook_pull_request_labeled_pull_request : sig
     deletions : int option;
     diff_url : string;
     draft : bool;  (** Indicates whether or not the pull request is a draft. *)
-    head : Webhook_pull_request_assigned_pull_request_head.t;
+    head : Webhook_pull_request_locked_pull_request_head.t;
     html_url : string;
     id : int64;
     issue_url : string;
@@ -4285,8 +4152,7 @@ module Webhook_pull_request_labeled_pull_request : sig
     mergeable_state : string option;
     merged : bool option;
     merged_at : Ptime.t option;
-    merged_by :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t option;
+    merged_by : Schemas_webhooks_3.Webhooks_issue_assignee.t option;
     milestone : Schemas_webhooks_3.Webhooks_issue_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
@@ -4295,37 +4161,35 @@ module Webhook_pull_request_labeled_pull_request : sig
     patch_url : string;
     rebaseable : bool option;
     requested_reviewers :
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments : int option;
     review_comments_url : string;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
-    state : Webhook_pull_request_assigned_pull_request_state.t;
+    state : Webhooks_pull_request_5_state.t;
         (** State of this Pull Request. Either [open] or [closed]. *)
     statuses_url : string;
     title : string;  (** The title of the pull request. *)
     updated_at : Ptime.t option;
     url : string;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
     ?additions:int ->
-    ?assignee:Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t ->
+    ?assignee:Schemas_webhooks_3.Webhooks_issue_assignee.t ->
     assignees:
-      Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item.t option
-      list ->
+      Schemas_webhooks_3.Webhooks_pull_request_5_assignees_item.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
-    base:Webhook_pull_request_assigned_pull_request_base.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
+    base:Webhook_pull_request_locked_pull_request_base.t ->
     ?body:string ->
     ?changed_files:int ->
     ?closed_at:Ptime.t ->
@@ -4337,7 +4201,7 @@ module Webhook_pull_request_labeled_pull_request : sig
     ?deletions:int ->
     diff_url:string ->
     draft:bool ->
-    head:Webhook_pull_request_assigned_pull_request_head.t ->
+    head:Webhook_pull_request_locked_pull_request_head.t ->
     html_url:string ->
     id:int64 ->
     issue_url:string ->
@@ -4348,26 +4212,25 @@ module Webhook_pull_request_labeled_pull_request : sig
     ?mergeable_state:string ->
     ?merged:bool ->
     ?merged_at:Ptime.t ->
-    ?merged_by:Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t ->
+    ?merged_by:Schemas_webhooks_3.Webhooks_issue_assignee.t ->
     ?milestone:Schemas_webhooks_3.Webhooks_issue_milestone.t ->
     node_id:string ->
     number:int ->
     patch_url:string ->
     ?rebaseable:bool ->
     requested_reviewers:
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     ?review_comments:int ->
     review_comments_url:string ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
-    state:Webhook_pull_request_assigned_pull_request_state.t ->
+    state:Webhooks_pull_request_5_state.t ->
     statuses_url:string ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -4376,7 +4239,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_labeled *)
 module Webhook_pull_request_labeled : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["labeled"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -4395,7 +4258,6 @@ module Webhook_pull_request_labeled : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?label:Schemas_webhooks_2.Webhooks_label.t ->
@@ -4414,19 +4276,18 @@ end
 @canonical Github_api.Webhook_pull_request_locked_pull_request *)
 module Webhook_pull_request_locked_pull_request : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
     additions : int option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
     assignees :
-      Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item.t option
-      list;
+      Schemas_webhooks_3.Webhooks_pull_request_5_assignees_item.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
-    base : Webhook_pull_request_assigned_pull_request_base.t;
+    base : Webhook_pull_request_locked_pull_request_base.t;
     body : string option;
     changed_files : int option;
     closed_at : Ptime.t option;
@@ -4438,12 +4299,11 @@ module Webhook_pull_request_locked_pull_request : sig
     deletions : int option;
     diff_url : string;
     draft : bool;  (** Indicates whether or not the pull request is a draft. *)
-    head : Webhook_pull_request_assigned_pull_request_head.t;
+    head : Webhook_pull_request_locked_pull_request_head.t;
     html_url : string;
     id : int64;
     issue_url : string;
-    labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list;
     locked : bool;
     maintainer_can_modify : bool option;
         (** Indicates whether maintainers can modify the pull request. *)
@@ -4451,10 +4311,8 @@ module Webhook_pull_request_locked_pull_request : sig
     mergeable_state : string option;
     merged : bool option;
     merged_at : Ptime.t option;
-    merged_by :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t option;
-    milestone :
-      Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone.t option;
+    merged_by : Schemas_webhooks_3.Webhooks_issue_assignee.t option;
+    milestone : Schemas_webhooks_3.Webhooks_issue_2_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
     number : int;
@@ -4462,37 +4320,35 @@ module Webhook_pull_request_locked_pull_request : sig
     patch_url : string;
     rebaseable : bool option;
     requested_reviewers :
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments : int option;
     review_comments_url : string;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
-    state : Webhook_pull_request_assigned_pull_request_state.t;
+    state : Webhooks_pull_request_5_state.t;
         (** State of this Pull Request. Either [open] or [closed]. *)
     statuses_url : string;
     title : string;  (** The title of the pull request. *)
     updated_at : Ptime.t option;
     url : string;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
     ?additions:int ->
-    ?assignee:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?assignee:Schemas_4ab6ada6.Webhooks_release_author.t ->
     assignees:
-      Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item.t option
-      list ->
+      Schemas_webhooks_3.Webhooks_pull_request_5_assignees_item.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
-    base:Webhook_pull_request_assigned_pull_request_base.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
+    base:Webhook_pull_request_locked_pull_request_base.t ->
     ?body:string ->
     ?changed_files:int ->
     ?closed_at:Ptime.t ->
@@ -4504,38 +4360,36 @@ module Webhook_pull_request_locked_pull_request : sig
     ?deletions:int ->
     diff_url:string ->
     draft:bool ->
-    head:Webhook_pull_request_assigned_pull_request_head.t ->
+    head:Webhook_pull_request_locked_pull_request_head.t ->
     html_url:string ->
     id:int64 ->
     issue_url:string ->
-    labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     locked:bool ->
     ?maintainer_can_modify:bool ->
     ?mergeable:bool ->
     ?mergeable_state:string ->
     ?merged:bool ->
     ?merged_at:Ptime.t ->
-    ?merged_by:Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t ->
-    ?milestone:Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone.t ->
+    ?merged_by:Schemas_webhooks_3.Webhooks_issue_assignee.t ->
+    ?milestone:Schemas_webhooks_3.Webhooks_issue_2_milestone.t ->
     node_id:string ->
     number:int ->
     patch_url:string ->
     ?rebaseable:bool ->
     requested_reviewers:
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     ?review_comments:int ->
     review_comments_url:string ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
-    state:Webhook_pull_request_assigned_pull_request_state.t ->
+    state:Webhooks_pull_request_5_state.t ->
     statuses_url:string ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -4544,7 +4398,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_locked *)
 module Webhook_pull_request_locked : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["locked"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -4562,7 +4416,6 @@ module Webhook_pull_request_locked : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     number:int ->
@@ -4578,7 +4431,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_milestoned *)
 module Webhook_pull_request_milestoned : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["milestoned"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -4598,7 +4451,6 @@ module Webhook_pull_request_milestoned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?milestone:Schemas_f2679e2f.Milestone.t ->
@@ -4615,7 +4467,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_opened *)
 module Webhook_pull_request_opened : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["opened"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -4633,7 +4485,6 @@ module Webhook_pull_request_opened : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     number:int ->
@@ -4649,7 +4500,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_ready_for_review *)
 module Webhook_pull_request_ready_for_review : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["ready_for_review"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -4667,7 +4518,6 @@ module Webhook_pull_request_ready_for_review : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     number:int ->
@@ -4683,7 +4533,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_reopened *)
 module Webhook_pull_request_reopened : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["reopened"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -4701,7 +4551,6 @@ module Webhook_pull_request_reopened : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     number:int ->
@@ -4716,8 +4565,8 @@ end
 
 (** The side of the first line of the range for a multi-line comment.
 
-@canonical Github_api.Webhook_pull_request_review_comment_created_comment_side *)
-module Webhook_pull_request_review_comment_created_comment_side : sig
+@canonical Github_api.Webhooks_review_comment_side *)
+module Webhooks_review_comment_side : sig
   type t =
     | LEFT
     | RIGHT
@@ -4738,7 +4587,7 @@ end
 @canonical Github_api.Webhook_pull_request_review_comment_created_comment *)
 module Webhook_pull_request_review_comment_created_comment : sig
   type t = {
-    links : Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links.t;
+    links : Schemas_4ab6ada6.Webhooks_review_comment_links.t;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string;  (** The text of the comment. *)
@@ -4769,15 +4618,13 @@ module Webhook_pull_request_review_comment_created_comment : sig
     pull_request_url : string;
         (** URL for the pull request that the review comment belongs to. *)
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
-    side : Webhook_pull_request_review_comment_created_comment_side.t;
+    side : Webhooks_review_comment_side.t;
         (** The side of the first line of the range for a multi-line comment. *)
     start_line : int option;
         (** The first line of the range for a multi-line comment. *)
-    start_side :
-      Schemas_6b33a3dd.Pull_request_review_comment_start_side.t option;
+    start_side : Schemas_6b33a3dd.Review_comment_start_side.t option;
         (** The side of the first line of the range for a multi-line comment. *)
-    subject_type :
-      Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t option;
+    subject_type : Schemas_6b33a3dd.Review_comment_subject_type.t option;
         (** The level at which the comment is targeted, can be a diff line or a file. *)
     updated_at : Ptime.t option;
     url : string;  (** URL for the pull request review comment *)
@@ -4788,7 +4635,7 @@ module Webhook_pull_request_review_comment_created_comment : sig
   (** JSON codec. *)
 
   val make :
-    links:Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links.t ->
+    links:Schemas_4ab6ada6.Webhooks_review_comment_links.t ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     body:string ->
     commit_id:string ->
@@ -4808,10 +4655,10 @@ module Webhook_pull_request_review_comment_created_comment : sig
     ?pull_request_review_id:int64 ->
     pull_request_url:string ->
     reactions:Schemas_4ab6ada6.Discussion_reactions.t ->
-    side:Webhook_pull_request_review_comment_created_comment_side.t ->
+    side:Webhooks_review_comment_side.t ->
     ?start_line:int ->
-    ?start_side:Schemas_6b33a3dd.Pull_request_review_comment_start_side.t ->
-    ?subject_type:Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t ->
+    ?start_side:Schemas_6b33a3dd.Review_comment_start_side.t ->
+    ?subject_type:Schemas_6b33a3dd.Review_comment_subject_type.t ->
     ?updated_at:Ptime.t ->
     url:string ->
     ?user:Schemas_4ab6ada6.Discussion_user.t ->
@@ -4836,7 +4683,10 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -4848,8 +4698,7 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     default_branch : string;  (** The default branch of the repository. *)
     delete_branch_on_merge : bool option;
         (** Whether to delete head branches when pull requests are merged *)
@@ -4868,11 +4717,20 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
     git_refs_url : string;
     git_tags_url : string;
     git_url : string;
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
     has_discussions : bool option;  (** Whether discussions are enabled. *)
     has_pull_requests : bool option;  (** Whether pull requests are enabled. *)
     pull_request_creation_policy :
@@ -4891,13 +4749,10 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
     language : string option;
     languages_url : string;
     license :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t option;
         (** The default value for a merge commit message.
 
 {ul
@@ -4905,8 +4760,7 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
 {- [PR_BODY] - default to the pull request's body.}
 {- [BLANK] - default to a blank commit message.}} *)
     merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_title.t option;
         (** The default value for a merge commit title.
 
 {ul
@@ -4921,22 +4775,18 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
     pushed_at :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
     squash_merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t option;
         (** The default value for a squash merge commit message:
 
 {ul
@@ -4944,9 +4794,7 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}} *)
     squash_merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t option;
         (** The default value for a squash merge commit title:
 
 {ul
@@ -4967,8 +4815,7 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
     updated_at : Ptime.t option;
     url : string;
     visibility :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
     web_commit_signoff_required : bool option;
@@ -4986,7 +4833,7 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -4997,9 +4844,7 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
     deployments_url:string ->
@@ -5016,11 +4861,11 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
     git_refs_url:string ->
     git_tags_url:string ->
     git_url:string ->
-    has_downloads:bool ->
-    has_issues:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
     ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
@@ -5037,14 +4882,11 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     ?merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t ->
-    ?merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t ->
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t ->
+    ?merge_commit_title:Webhooks_pull_request_5_base_repo_merge_commit_title.t ->
     merges_url:string ->
     milestones_url:string ->
     ?mirror_url:string ->
@@ -5054,23 +4896,19 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t ->
+    ?pushed_at:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
     ?squash_merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_message
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_message.t ->
     ?squash_merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_squash_merge_commit_title
-      .t ->
+      Webhooks_pull_request_5_base_repo_squash_merge_commit_title.t ->
     ssh_url:string ->
     ?stargazers:int ->
     stargazers_count:int ->
@@ -5085,9 +4923,7 @@ module Webhook_pull_request_review_comment_created_pull_request_head_repo : sig
     trees_url:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    visibility:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t ->
+    visibility:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     ?web_commit_signoff_required:bool ->
@@ -5130,19 +4966,17 @@ end
 @canonical Github_api.Webhook_pull_request_review_comment_created_pull_request *)
 module Webhook_pull_request_review_comment_created_pull_request : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
-    assignee :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Schemas_webhooks_3.Webhooks_issue_assignee.t option;
     assignees :
-      Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item.t option
-      list;
+      Schemas_webhooks_3.Webhooks_pull_request_5_assignees_item.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
-    base : Webhook_pull_request_assigned_pull_request_base.t;
+    base : Webhook_pull_request_locked_pull_request_base.t;
     body : string option;
     closed_at : string option;
     comments_url : string;
@@ -5154,8 +4988,7 @@ module Webhook_pull_request_review_comment_created_pull_request : sig
     html_url : string;
     id : int64;
     issue_url : string;
-    labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list;
     locked : bool;
     merged_at : string option;
     milestone : Schemas_webhooks_3.Webhooks_issue_milestone.t option;
@@ -5164,35 +4997,32 @@ module Webhook_pull_request_review_comment_created_pull_request : sig
     number : int;
     patch_url : string;
     requested_reviewers :
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments_url : string;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
-    state :
-      Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t;
+    state : Schemas_d8b0f170.Pull_request_stack_pull_request_state.t;
     statuses_url : string;
     title : string;
     updated_at : string;
     url : string;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t ->
+    ?assignee:Schemas_webhooks_3.Webhooks_issue_assignee.t ->
     assignees:
-      Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item.t option
-      list ->
+      Schemas_webhooks_3.Webhooks_pull_request_5_assignees_item.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
-    base:Webhook_pull_request_assigned_pull_request_base.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
+    base:Webhook_pull_request_locked_pull_request_base.t ->
     ?body:string ->
     ?closed_at:string ->
     comments_url:string ->
@@ -5204,8 +5034,7 @@ module Webhook_pull_request_review_comment_created_pull_request : sig
     html_url:string ->
     id:int64 ->
     issue_url:string ->
-    labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     locked:bool ->
     ?merged_at:string ->
     ?milestone:Schemas_webhooks_3.Webhooks_issue_milestone.t ->
@@ -5213,18 +5042,17 @@ module Webhook_pull_request_review_comment_created_pull_request : sig
     number:int ->
     patch_url:string ->
     requested_reviewers:
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     review_comments_url:string ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
-    state:Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t ->
+    state:Schemas_d8b0f170.Pull_request_stack_pull_request_state.t ->
     statuses_url:string ->
     title:string ->
     updated_at:string ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5233,7 +5061,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_review_comment_created *)
 module Webhook_pull_request_review_comment_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     comment : Webhook_pull_request_review_comment_created_comment.t;
         (** The {{:https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request} comment} itself. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -5252,7 +5080,6 @@ module Webhook_pull_request_review_comment_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     comment:Webhook_pull_request_review_comment_created_comment.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -5270,7 +5097,7 @@ end
 @canonical Github_api.Webhooks_review_comment *)
 module Webhooks_review_comment : sig
   type t = {
-    links : Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links.t;
+    links : Schemas_4ab6ada6.Webhooks_review_comment_links.t;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string;  (** The text of the comment. *)
@@ -5301,15 +5128,13 @@ module Webhooks_review_comment : sig
     pull_request_url : string;
         (** URL for the pull request that the review comment belongs to. *)
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
-    side : Webhook_pull_request_review_comment_created_comment_side.t;
+    side : Webhooks_review_comment_side.t;
         (** The side of the first line of the range for a multi-line comment. *)
     start_line : int option;
         (** The first line of the range for a multi-line comment. *)
-    start_side :
-      Schemas_6b33a3dd.Pull_request_review_comment_start_side.t option;
+    start_side : Schemas_6b33a3dd.Review_comment_start_side.t option;
         (** The side of the first line of the range for a multi-line comment. *)
-    subject_type :
-      Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t option;
+    subject_type : Schemas_6b33a3dd.Review_comment_subject_type.t option;
         (** The level at which the comment is targeted, can be a diff line or a file. *)
     updated_at : Ptime.t option;
     url : string;  (** URL for the pull request review comment *)
@@ -5320,7 +5145,7 @@ module Webhooks_review_comment : sig
   (** JSON codec. *)
 
   val make :
-    links:Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links.t ->
+    links:Schemas_4ab6ada6.Webhooks_review_comment_links.t ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     body:string ->
     commit_id:string ->
@@ -5340,10 +5165,10 @@ module Webhooks_review_comment : sig
     ?pull_request_review_id:int64 ->
     pull_request_url:string ->
     reactions:Schemas_4ab6ada6.Discussion_reactions.t ->
-    side:Webhook_pull_request_review_comment_created_comment_side.t ->
+    side:Webhooks_review_comment_side.t ->
     ?start_line:int ->
-    ?start_side:Schemas_6b33a3dd.Pull_request_review_comment_start_side.t ->
-    ?subject_type:Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t ->
+    ?start_side:Schemas_6b33a3dd.Review_comment_start_side.t ->
+    ?subject_type:Schemas_6b33a3dd.Review_comment_subject_type.t ->
     ?updated_at:Ptime.t ->
     url:string ->
     ?user:Schemas_4ab6ada6.Discussion_user.t ->
@@ -5354,12 +5179,12 @@ end
 
 (** Type of the [head] member of {!Github_api.Webhook_pull_request_review_comment_deleted_pull_request.t}.
 
-@canonical Github_api.Webhook_pull_request_review_comment_deleted_pull_request_head *)
-module Webhook_pull_request_review_comment_deleted_pull_request_head : sig
+@canonical Github_api.Webhook_pull_request_unlocked_pull_request_head *)
+module Webhook_pull_request_unlocked_pull_request_head : sig
   type t = {
     label : string;
     ref : string;
-    repo : Webhook_pull_request_assigned_pull_request_head_repo.t option;
+    repo : Webhook_pull_request_locked_pull_request_head_repo.t option;
         (** A git repository *)
     sha : string;
     user : Schemas_4ab6ada6.Discussion_user.t option;
@@ -5371,7 +5196,7 @@ module Webhook_pull_request_review_comment_deleted_pull_request_head : sig
   val make :
     label:string ->
     ref:string ->
-    ?repo:Webhook_pull_request_assigned_pull_request_head_repo.t ->
+    ?repo:Webhook_pull_request_locked_pull_request_head_repo.t ->
     sha:string ->
     ?user:Schemas_4ab6ada6.Discussion_user.t ->
     unit ->
@@ -5384,17 +5209,17 @@ end
 @canonical Github_api.Webhook_pull_request_review_comment_deleted_pull_request *)
 module Webhook_pull_request_review_comment_deleted_pull_request : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
     assignees :
       Schemas_webhooks_2.Webhooks_reviewers_item_reviewer.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
-    base : Webhook_pull_request_assigned_pull_request_base.t;
+    base : Webhook_pull_request_locked_pull_request_base.t;
     body : string option;
     closed_at : string option;
     comments_url : string;
@@ -5402,48 +5227,44 @@ module Webhook_pull_request_review_comment_deleted_pull_request : sig
     created_at : string;
     diff_url : string;
     draft : bool option;
-    head : Webhook_pull_request_review_comment_deleted_pull_request_head.t;
+    head : Webhook_pull_request_unlocked_pull_request_head.t;
     html_url : string;
     id : int64;
     issue_url : string;
-    labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list;
     locked : bool;
     merged_at : string option;
-    milestone :
-      Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone.t option;
+    milestone : Schemas_webhooks_3.Webhooks_issue_2_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
     number : int;
     patch_url : string;
     requested_reviewers :
       Webhook_pull_request_dequeued_pull_request_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments_url : string;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
-    state :
-      Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t;
+    state : Schemas_d8b0f170.Pull_request_stack_pull_request_state.t;
     statuses_url : string;
     title : string;
     updated_at : string;
     url : string;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?assignee:Schemas_4ab6ada6.Webhooks_release_author.t ->
     assignees:Schemas_webhooks_2.Webhooks_reviewers_item_reviewer.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
-    base:Webhook_pull_request_assigned_pull_request_base.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
+    base:Webhook_pull_request_locked_pull_request_base.t ->
     ?body:string ->
     ?closed_at:string ->
     comments_url:string ->
@@ -5451,31 +5272,29 @@ module Webhook_pull_request_review_comment_deleted_pull_request : sig
     created_at:string ->
     diff_url:string ->
     ?draft:bool ->
-    head:Webhook_pull_request_review_comment_deleted_pull_request_head.t ->
+    head:Webhook_pull_request_unlocked_pull_request_head.t ->
     html_url:string ->
     id:int64 ->
     issue_url:string ->
-    labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     locked:bool ->
     ?merged_at:string ->
-    ?milestone:Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone.t ->
+    ?milestone:Schemas_webhooks_3.Webhooks_issue_2_milestone.t ->
     node_id:string ->
     number:int ->
     patch_url:string ->
     requested_reviewers:
       Webhook_pull_request_dequeued_pull_request_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     review_comments_url:string ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
-    state:Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t ->
+    state:Schemas_d8b0f170.Pull_request_stack_pull_request_state.t ->
     statuses_url:string ->
     title:string ->
     updated_at:string ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5484,7 +5303,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_review_comment_deleted *)
 module Webhook_pull_request_review_comment_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     comment : Webhooks_review_comment.t;
         (** The {{:https://docs.github.com/rest/pulls/comments#get-a-review-comment-for-a-pull-request} comment} itself. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -5503,7 +5322,6 @@ module Webhook_pull_request_review_comment_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     comment:Webhooks_review_comment.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -5540,9 +5358,7 @@ module Webhook_pull_request_review_comment_edited_pull_request_user : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee_type.t
-      option;
+    type_ : Schemas_webhooks_3.Webhooks_user_mannequin_type.t option;
     user_view_type : string option;
     url : string option;
   }
@@ -5570,8 +5386,7 @@ module Webhook_pull_request_review_comment_edited_pull_request_user : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee_type.t ->
+    ?type_:Schemas_webhooks_3.Webhooks_user_mannequin_type.t ->
     ?user_view_type:string ->
     ?url:string ->
     unit ->
@@ -5584,16 +5399,16 @@ end
 @canonical Github_api.Webhook_pull_request_review_comment_edited_pull_request *)
 module Webhook_pull_request_review_comment_edited_pull_request : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
-    assignees : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
+    assignees : Schemas_4ab6ada6.Webhooks_release_author.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
-    base : Webhook_pull_request_assigned_pull_request_base.t;
+    base : Webhook_pull_request_locked_pull_request_base.t;
     body : string option;
     closed_at : string option;
     comments_url : string;
@@ -5601,12 +5416,11 @@ module Webhook_pull_request_review_comment_edited_pull_request : sig
     created_at : string;
     diff_url : string;
     draft : bool option;
-    head : Webhook_pull_request_review_comment_deleted_pull_request_head.t;
+    head : Webhook_pull_request_unlocked_pull_request_head.t;
     html_url : string;
     id : int64;
     issue_url : string;
-    labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list;
     locked : bool;
     merged_at : string option;
     milestone : Schemas_webhooks_3.Webhooks_issue_milestone.t option;
@@ -5616,14 +5430,12 @@ module Webhook_pull_request_review_comment_edited_pull_request : sig
     patch_url : string;
     requested_reviewers :
       Webhook_pull_request_dequeued_pull_request_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments_url : string;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
-    state :
-      Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t;
+    state : Schemas_d8b0f170.Pull_request_stack_pull_request_state.t;
     statuses_url : string;
     title : string;
     updated_at : string;
@@ -5635,13 +5447,13 @@ module Webhook_pull_request_review_comment_edited_pull_request : sig
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
-    assignees:Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list ->
+    ?assignee:Schemas_4ab6ada6.Webhooks_release_author.t ->
+    assignees:Schemas_4ab6ada6.Webhooks_release_author.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
-    base:Webhook_pull_request_assigned_pull_request_base.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
+    base:Webhook_pull_request_locked_pull_request_base.t ->
     ?body:string ->
     ?closed_at:string ->
     comments_url:string ->
@@ -5649,12 +5461,11 @@ module Webhook_pull_request_review_comment_edited_pull_request : sig
     created_at:string ->
     diff_url:string ->
     ?draft:bool ->
-    head:Webhook_pull_request_review_comment_deleted_pull_request_head.t ->
+    head:Webhook_pull_request_unlocked_pull_request_head.t ->
     html_url:string ->
     id:int64 ->
     issue_url:string ->
-    labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     locked:bool ->
     ?merged_at:string ->
     ?milestone:Schemas_webhooks_3.Webhooks_issue_milestone.t ->
@@ -5663,12 +5474,11 @@ module Webhook_pull_request_review_comment_edited_pull_request : sig
     patch_url:string ->
     requested_reviewers:
       Webhook_pull_request_dequeued_pull_request_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     review_comments_url:string ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
-    state:Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t ->
+    state:Schemas_d8b0f170.Pull_request_stack_pull_request_state.t ->
     statuses_url:string ->
     title:string ->
     updated_at:string ->
@@ -5682,7 +5492,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_review_comment_edited *)
 module Webhook_pull_request_review_comment_edited : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["edited"]: [make] sets it. *)
     changes : Schemas_webhooks_3.Webhooks_changes.t;
         (** The changes to the comment. *)
     comment : Webhooks_review_comment.t;
@@ -5703,7 +5513,6 @@ module Webhook_pull_request_review_comment_edited : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Schemas_webhooks_3.Webhooks_changes.t ->
     comment:Webhooks_review_comment.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
@@ -5722,19 +5531,17 @@ end
 @canonical Github_api.Webhook_pull_request_review_dismissed_pull_request *)
 module Webhook_pull_request_review_dismissed_pull_request : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
-    assignee :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Schemas_webhooks_3.Webhooks_issue_assignee.t option;
     assignees :
-      Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item.t option
-      list;
+      Schemas_webhooks_3.Webhooks_pull_request_5_assignees_item.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
-    base : Webhook_pull_request_assigned_pull_request_base.t;
+    base : Webhook_pull_request_locked_pull_request_base.t;
     body : string option;
     closed_at : string option;
     comments_url : string;
@@ -5742,50 +5549,45 @@ module Webhook_pull_request_review_dismissed_pull_request : sig
     created_at : string;
     diff_url : string;
     draft : bool;
-    head : Webhook_pull_request_review_comment_deleted_pull_request_head.t;
+    head : Webhook_pull_request_unlocked_pull_request_head.t;
     html_url : string;
     id : int64;
     issue_url : string;
-    labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list;
     locked : bool;
     merged_at : string option;
-    milestone :
-      Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone.t option;
+    milestone : Schemas_webhooks_3.Webhooks_issue_2_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
     number : int;
     patch_url : string;
     requested_reviewers :
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments_url : string;
     stack : Schemas_c6322d4f.Pull_request_stack.t option;
         (** The stack information associated with a pull request. *)
-    state :
-      Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t;
+    state : Schemas_d8b0f170.Pull_request_stack_pull_request_state.t;
     statuses_url : string;
     title : string;
     updated_at : string;
     url : string;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t ->
+    ?assignee:Schemas_webhooks_3.Webhooks_issue_assignee.t ->
     assignees:
-      Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item.t option
-      list ->
+      Schemas_webhooks_3.Webhooks_pull_request_5_assignees_item.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
-    base:Webhook_pull_request_assigned_pull_request_base.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
+    base:Webhook_pull_request_locked_pull_request_base.t ->
     ?body:string ->
     ?closed_at:string ->
     comments_url:string ->
@@ -5793,31 +5595,29 @@ module Webhook_pull_request_review_dismissed_pull_request : sig
     created_at:string ->
     diff_url:string ->
     draft:bool ->
-    head:Webhook_pull_request_review_comment_deleted_pull_request_head.t ->
+    head:Webhook_pull_request_unlocked_pull_request_head.t ->
     html_url:string ->
     id:int64 ->
     issue_url:string ->
-    labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     locked:bool ->
     ?merged_at:string ->
-    ?milestone:Schemas_webhooks_3.Webhook_issues_deleted_issue_milestone.t ->
+    ?milestone:Schemas_webhooks_3.Webhooks_issue_2_milestone.t ->
     node_id:string ->
     number:int ->
     patch_url:string ->
     requested_reviewers:
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     review_comments_url:string ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
-    state:Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t ->
+    state:Schemas_d8b0f170.Pull_request_stack_pull_request_state.t ->
     statuses_url:string ->
     title:string ->
     updated_at:string ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5825,22 +5625,19 @@ end
 
 (** Type of the [_links] member of {!Github_api.Webhook_pull_request_review_dismissed_review.t}.
 
-@canonical Github_api.Webhook_pull_request_review_dismissed_review_links *)
-module Webhook_pull_request_review_dismissed_review_links : sig
+@canonical Github_api.Webhooks_review_links *)
+module Webhooks_review_links : sig
   type t = {
-    html :
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t;
-    pull_request :
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t;
+    html : Schemas_4ab6ada6.Webhooks_review_comment_links_html.t;
+    pull_request : Schemas_4ab6ada6.Webhooks_review_comment_links_html.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    html:Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t ->
-    pull_request:
-      Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html.t ->
+    html:Schemas_4ab6ada6.Webhooks_review_comment_links_html.t ->
+    pull_request:Schemas_4ab6ada6.Webhooks_review_comment_links_html.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5871,7 +5668,7 @@ end
 @canonical Github_api.Webhook_pull_request_review_dismissed_review *)
 module Webhook_pull_request_review_dismissed_review : sig
   type t = {
-    links : Webhook_pull_request_review_dismissed_review_links.t;
+    links : Webhooks_review_links.t;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string option;  (** The text of the review. *)
@@ -5883,14 +5680,14 @@ module Webhook_pull_request_review_dismissed_review : sig
     state : Webhook_pull_request_review_dismissed_review_state.t;
     submitted_at : Ptime.t option;
     updated_at : Ptime.t option;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_review_dismissed_review_links.t ->
+    links:Webhooks_review_links.t ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     commit_id:string ->
@@ -5901,7 +5698,7 @@ module Webhook_pull_request_review_dismissed_review : sig
     state:Webhook_pull_request_review_dismissed_review_state.t ->
     ?submitted_at:Ptime.t ->
     ?updated_at:Ptime.t ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5910,7 +5707,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_review_dismissed *)
 module Webhook_pull_request_review_dismissed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["dismissed"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -5929,7 +5726,6 @@ module Webhook_pull_request_review_dismissed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -5974,7 +5770,10 @@ module Webhook_pull_request_review_edited_pull_request_base_repo : sig
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -5986,8 +5785,7 @@ module Webhook_pull_request_review_edited_pull_request_base_repo : sig
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     default_branch : string;  (** The default branch of the repository. *)
     delete_branch_on_merge : bool option;
         (** Whether to delete head branches when pull requests are merged *)
@@ -6006,11 +5804,20 @@ module Webhook_pull_request_review_edited_pull_request_base_repo : sig
     git_refs_url : string;
     git_tags_url : string;
     git_url : string;
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
     homepage : string option;
     hooks_url : string;
     html_url : string;
@@ -6024,8 +5831,7 @@ module Webhook_pull_request_review_edited_pull_request_base_repo : sig
     language : string option;
     languages_url : string;
     license :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merges_url : string;
     milestones_url : string;
@@ -6036,15 +5842,13 @@ module Webhook_pull_request_review_edited_pull_request_base_repo : sig
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
     pushed_at :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
@@ -6063,8 +5867,7 @@ module Webhook_pull_request_review_edited_pull_request_base_repo : sig
     updated_at : Ptime.t option;
     url : string;
     visibility :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
   }
@@ -6080,7 +5883,7 @@ module Webhook_pull_request_review_edited_pull_request_base_repo : sig
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -6091,9 +5894,7 @@ module Webhook_pull_request_review_edited_pull_request_base_repo : sig
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
     deployments_url:string ->
@@ -6110,11 +5911,11 @@ module Webhook_pull_request_review_edited_pull_request_base_repo : sig
     git_refs_url:string ->
     git_tags_url:string ->
     git_url:string ->
-    has_downloads:bool ->
-    has_issues:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
     ?homepage:string ->
     hooks_url:string ->
     html_url:string ->
@@ -6127,8 +5928,7 @@ module Webhook_pull_request_review_edited_pull_request_base_repo : sig
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     merges_url:string ->
     milestones_url:string ->
@@ -6139,14 +5939,12 @@ module Webhook_pull_request_review_edited_pull_request_base_repo : sig
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t ->
+    ?pushed_at:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
@@ -6164,9 +5962,7 @@ module Webhook_pull_request_review_edited_pull_request_base_repo : sig
     trees_url:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    visibility:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t ->
+    visibility:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     unit ->
@@ -6217,7 +6013,10 @@ module Webhook_pull_request_review_edited_pull_request_head_repo : sig
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -6229,8 +6028,7 @@ module Webhook_pull_request_review_edited_pull_request_head_repo : sig
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     default_branch : string;  (** The default branch of the repository. *)
     delete_branch_on_merge : bool option;
         (** Whether to delete head branches when pull requests are merged *)
@@ -6249,11 +6047,20 @@ module Webhook_pull_request_review_edited_pull_request_head_repo : sig
     git_refs_url : string;
     git_tags_url : string;
     git_url : string;
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
     homepage : string option;
     hooks_url : string;
     html_url : string;
@@ -6267,8 +6074,7 @@ module Webhook_pull_request_review_edited_pull_request_head_repo : sig
     language : string option;
     languages_url : string;
     license :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merges_url : string;
     milestones_url : string;
@@ -6279,15 +6085,13 @@ module Webhook_pull_request_review_edited_pull_request_head_repo : sig
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
     pushed_at :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
@@ -6306,8 +6110,7 @@ module Webhook_pull_request_review_edited_pull_request_head_repo : sig
     updated_at : Ptime.t option;
     url : string;
     visibility :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
   }
@@ -6323,7 +6126,7 @@ module Webhook_pull_request_review_edited_pull_request_head_repo : sig
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -6334,9 +6137,7 @@ module Webhook_pull_request_review_edited_pull_request_head_repo : sig
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
     deployments_url:string ->
@@ -6353,11 +6154,11 @@ module Webhook_pull_request_review_edited_pull_request_head_repo : sig
     git_refs_url:string ->
     git_tags_url:string ->
     git_url:string ->
-    has_downloads:bool ->
-    has_issues:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
     ?homepage:string ->
     hooks_url:string ->
     html_url:string ->
@@ -6370,8 +6171,7 @@ module Webhook_pull_request_review_edited_pull_request_head_repo : sig
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     merges_url:string ->
     milestones_url:string ->
@@ -6382,14 +6182,12 @@ module Webhook_pull_request_review_edited_pull_request_head_repo : sig
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t ->
+    ?pushed_at:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
@@ -6407,9 +6205,7 @@ module Webhook_pull_request_review_edited_pull_request_head_repo : sig
     trees_url:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    visibility:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t ->
+    visibility:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     unit ->
@@ -6449,17 +6245,15 @@ end
 @canonical Github_api.Webhook_pull_request_review_edited_pull_request *)
 module Webhook_pull_request_review_edited_pull_request : sig
   type t = {
-    links : Webhook_pull_request_assigned_pull_request_links.t;
+    links : Webhooks_pull_request_5_links.t;
     active_lock_reason :
       Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t option;
-    assignee :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Schemas_webhooks_3.Webhooks_issue_assignee.t option;
     assignees :
-      Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item.t option
-      list;
+      Schemas_webhooks_3.Webhooks_pull_request_5_assignees_item.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
-    auto_merge : Webhook_pull_request_assigned_pull_request_auto_merge.t option;
+    auto_merge : Webhooks_pull_request_5_auto_merge.t option;
         (** The status of auto merging a pull request. *)
     base : Webhook_pull_request_review_edited_pull_request_base.t;
     body : string option;
@@ -6473,8 +6267,7 @@ module Webhook_pull_request_review_edited_pull_request : sig
     html_url : string;
     id : int64;
     issue_url : string;
-    labels :
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list;
     locked : bool;
     merged_at : string option;
     milestone : Schemas_webhooks_3.Webhooks_issue_milestone.t option;
@@ -6483,32 +6276,29 @@ module Webhook_pull_request_review_edited_pull_request : sig
     number : int;
     patch_url : string;
     requested_reviewers :
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list;
-    requested_teams :
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list;
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list;
+    requested_teams : Webhooks_pull_request_5_requested_teams_item.t list;
     review_comment_url : string;
     review_comments_url : string;
-    state :
-      Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t;
+    state : Schemas_d8b0f170.Pull_request_stack_pull_request_state.t;
     statuses_url : string;
     title : string;
     updated_at : string;
     url : string;
-    user : Schemas_webhooks_3.Webhooks_issue_comment_user.t option;
+    user : Schemas_webhooks_3.Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_assigned_pull_request_links.t ->
+    links:Webhooks_pull_request_5_links.t ->
     ?active_lock_reason:Schemas_webhooks_3.Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Schemas_webhooks_3.Webhook_issue_comment_created_issue_assignee.t ->
+    ?assignee:Schemas_webhooks_3.Webhooks_issue_assignee.t ->
     assignees:
-      Schemas_webhooks_3.Webhook_issues_edited_issue_assignees_item.t option
-      list ->
+      Schemas_webhooks_3.Webhooks_pull_request_5_assignees_item.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
-    ?auto_merge:Webhook_pull_request_assigned_pull_request_auto_merge.t ->
+    ?auto_merge:Webhooks_pull_request_5_auto_merge.t ->
     base:Webhook_pull_request_review_edited_pull_request_base.t ->
     ?body:string ->
     ?closed_at:string ->
@@ -6521,8 +6311,7 @@ module Webhook_pull_request_review_edited_pull_request : sig
     html_url:string ->
     id:int64 ->
     issue_url:string ->
-    labels:
-      Schemas_webhooks_3.Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.t list ->
     locked:bool ->
     ?merged_at:string ->
     ?milestone:Schemas_webhooks_3.Webhooks_issue_milestone.t ->
@@ -6530,17 +6319,16 @@ module Webhook_pull_request_review_edited_pull_request : sig
     number:int ->
     patch_url:string ->
     requested_reviewers:
-      Webhook_pull_request_assigned_pull_request_requested_reviewers_item.t list ->
-    requested_teams:
-      Webhook_pull_request_assigned_pull_request_requested_teams_item.t list ->
+      Webhook_pull_request_locked_pull_request_requested_reviewers_item.t list ->
+    requested_teams:Webhooks_pull_request_5_requested_teams_item.t list ->
     review_comment_url:string ->
     review_comments_url:string ->
-    state:Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t ->
+    state:Schemas_d8b0f170.Pull_request_stack_pull_request_state.t ->
     statuses_url:string ->
     title:string ->
     updated_at:string ->
     url:string ->
-    ?user:Schemas_webhooks_3.Webhooks_issue_comment_user.t ->
+    ?user:Schemas_webhooks_3.Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -6551,7 +6339,7 @@ end
 @canonical Github_api.Webhooks_review *)
 module Webhooks_review : sig
   type t = {
-    links : Webhook_pull_request_review_dismissed_review_links.t;
+    links : Webhooks_review_links.t;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string option;  (** The text of the review. *)
@@ -6570,7 +6358,7 @@ module Webhooks_review : sig
   (** JSON codec. *)
 
   val make :
-    links:Webhook_pull_request_review_dismissed_review_links.t ->
+    links:Webhooks_review_links.t ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     commit_id:string ->
@@ -6590,7 +6378,7 @@ end
 (** @canonical Github_api.Webhook_pull_request_review_edited *)
 module Webhook_pull_request_review_edited : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["edited"]: [make] sets it. *)
     changes : Webhook_pull_request_review_edited_changes.t;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -6609,7 +6397,6 @@ module Webhook_pull_request_review_edited : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Webhook_pull_request_review_edited_changes.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -6681,7 +6468,10 @@ module
         (** Whether to allow squash merges for pull requests. *)
     allow_update_branch : bool option;
     archive_url : string;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     assignees_url : string;
     blobs_url : string;
     branches_url : string;
@@ -6693,8 +6483,7 @@ module
     contents_url : string;
     contributors_url : string;
     created_at :
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t;
+      Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t;
     default_branch : string;  (** The default branch of the repository. *)
     delete_branch_on_merge : bool option;
         (** Whether to delete head branches when pull requests are merged *)
@@ -6713,12 +6502,24 @@ module
     git_refs_url : string;
     git_tags_url : string;
     git_url : string;
-    has_downloads : bool;  (** Whether downloads are enabled. *)
-    has_issues : bool;  (** Whether issues are enabled. *)
+    has_downloads : bool;
+        (** Whether downloads are enabled.
+
+Default: [true]. *)
+    has_issues : bool;  (** Whether issues are enabled.
+
+Default: [true]. *)
     has_pages : bool;
-    has_projects : bool;  (** Whether projects are enabled. *)
-    has_wiki : bool;  (** Whether the wiki is enabled. *)
-    has_discussions : bool;  (** Whether discussions are enabled. *)
+    has_projects : bool;  (** Whether projects are enabled.
+
+Default: [true]. *)
+    has_wiki : bool;  (** Whether the wiki is enabled.
+
+Default: [true]. *)
+    has_discussions : bool;
+        (** Whether discussions are enabled.
+
+Default: [false]. *)
     has_pull_requests : bool option;  (** Whether pull requests are enabled. *)
     pull_request_creation_policy :
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t option;
@@ -6736,13 +6537,10 @@ module
     language : string option;
     languages_url : string;
     license :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t option;
     master_branch : string option;
     merge_commit_message :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t option;
         (** The default value for a merge commit message.
 
 {ul
@@ -6750,8 +6548,7 @@ module
 {- [PR_BODY] - default to the pull request's body.}
 {- [BLANK] - default to a blank commit message.}} *)
     merge_commit_title :
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t
-      option;
+      Webhooks_pull_request_5_base_repo_merge_commit_title.t option;
         (** The default value for a merge commit title.
 
 {ul
@@ -6766,15 +6563,13 @@ module
     open_issues : int;
     open_issues_count : int;
     organization : string option;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Schemas_webhooks_2.Webhook_fork_forkee_permissions.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     public : bool option;
     pulls_url : string;
     pushed_at :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t
-      option;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t option;
     releases_url : string;
     role_name : string option;
     size : int64;
@@ -6803,8 +6598,7 @@ module
     updated_at : Ptime.t option;
     url : string;
     visibility :
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t;
+      Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t;
     watchers : int;
     watchers_count : int;
     web_commit_signoff_required : bool option;
@@ -6822,7 +6616,7 @@ module
     ?allow_squash_merge:bool ->
     ?allow_update_branch:bool ->
     archive_url:string ->
-    archived:bool ->
+    ?archived:bool ->
     assignees_url:string ->
     blobs_url:string ->
     branches_url:string ->
@@ -6833,9 +6627,7 @@ module
     compare_url:string ->
     contents_url:string ->
     contributors_url:string ->
-    created_at:
-      Schemas_webhooks_3.Webhook_issues_opened_changes_old_repository_created_at
-      .t ->
+    created_at:Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.t ->
     default_branch:string ->
     ?delete_branch_on_merge:bool ->
     deployments_url:string ->
@@ -6852,12 +6644,12 @@ module
     git_refs_url:string ->
     git_tags_url:string ->
     git_url:string ->
-    has_downloads:bool ->
-    has_issues:bool ->
+    ?has_downloads:bool ->
+    ?has_issues:bool ->
     has_pages:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
-    has_discussions:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
+    ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:
       Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy.t ->
@@ -6873,14 +6665,11 @@ module
     labels_url:string ->
     ?language:string ->
     languages_url:string ->
-    ?license:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_license.t ->
+    ?license:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_license.t ->
     ?master_branch:string ->
     ?merge_commit_message:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_message
-      .t ->
-    ?merge_commit_title:
-      Webhook_pull_request_assigned_pull_request_base_repo_merge_commit_title.t ->
+      Webhooks_pull_request_5_base_repo_merge_commit_message.t ->
+    ?merge_commit_title:Webhooks_pull_request_5_base_repo_merge_commit_title.t ->
     merges_url:string ->
     milestones_url:string ->
     ?mirror_url:string ->
@@ -6890,14 +6679,12 @@ module
     open_issues:int ->
     open_issues_count:int ->
     ?organization:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Schemas_webhooks_2.Webhook_fork_forkee_permissions.t ->
     private_:bool ->
     ?public:bool ->
     pulls_url:string ->
-    ?pushed_at:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_pushed_at
-      .t ->
+    ?pushed_at:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_pushed_at.t ->
     releases_url:string ->
     ?role_name:string ->
     size:int64 ->
@@ -6921,9 +6708,7 @@ module
     trees_url:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    visibility:
-      Schemas_webhooks_4.Webhook_issues_opened_changes_old_repository_visibility
-      .t ->
+    visibility:Schemas_webhooks_4.Webhooks_pull_request_5_base_repo_visibility.t ->
     watchers:int ->
     watchers_count:int ->
     ?web_commit_signoff_required:bool ->

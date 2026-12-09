@@ -14,7 +14,7 @@ module Link = struct
   let make ~href () = { href }
 end
 
-module Pull_request_simple_links = struct
+module Pull_request_links = struct
   type t = {
     comments : Link.t;
     commits : Link.t;
@@ -27,7 +27,7 @@ module Pull_request_simple_links = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_simple_links"
+    Jsont.Object.map ~kind:"Pull_request_links"
       (fun
         comments
         commits

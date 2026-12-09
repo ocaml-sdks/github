@@ -4,8 +4,8 @@
 
 (** The token status as of the latest validity check.
 
-@canonical Github_api.Organization_secret_scanning_alert_validity *)
-module Organization_secret_scanning_alert_validity : sig
+@canonical Github_api.Secret_scanning_alert_validity *)
+module Secret_scanning_alert_validity : sig
   type t =
     | Active
     | Inactive

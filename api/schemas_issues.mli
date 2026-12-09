@@ -1873,7 +1873,7 @@ Example: [This looks great.]. *)
         (** Example: [https://github.com/octocat/Hello-World/pull/12#pullrequestreview-80]. *)
     pull_request_url : string;
         (** Example: [https://api.github.com/repos/octocat/Hello-World/pulls/12]. *)
-    links : Schemas_8f1a7ffd.Pull_request_review_event_review_links.t;
+    links : Schemas_8f1a7ffd.Pull_request_review_links.t;
     submitted_at : Ptime.t option;
     updated_at : Ptime.t option;
     commit_id : string;
@@ -1900,7 +1900,7 @@ Example: [OWNER]. *)
     state:string ->
     html_url:string ->
     pull_request_url:string ->
-    links:Schemas_8f1a7ffd.Pull_request_review_event_review_links.t ->
+    links:Schemas_8f1a7ffd.Pull_request_review_links.t ->
     ?submitted_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     commit_id:string ->

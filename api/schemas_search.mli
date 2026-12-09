@@ -107,7 +107,7 @@ module Commit_search_result_item_commit : sig
         (** Metaproperties for Git author/committer information. *)
     comment_count : int;
     message : string;
-    tree : Schemas_f51078a5.Short_branch_commit.t;
+    tree : Schemas_f51078a5.Tag_commit.t;
     url : string;
     verification : Schemas_53ececbf.Verification.t option;
   }
@@ -120,7 +120,7 @@ module Commit_search_result_item_commit : sig
     ?committer:Schemas_945e40c2.Git_user.t ->
     comment_count:int ->
     message:string ->
-    tree:Schemas_f51078a5.Short_branch_commit.t ->
+    tree:Schemas_f51078a5.Tag_commit.t ->
     url:string ->
     ?verification:Schemas_53ececbf.Verification.t ->
     unit ->
@@ -584,10 +584,10 @@ module Repo_search_result_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [topic_relation] member of {!Github_api.Topic_search_result_item_related_item.t}.
+(** Type of the [topic_relation] member of {!Github_api.Topic_search_result_item_aliases_item.t}.
 
-@canonical Github_api.Topic_search_result_item_related_item_topic_relation *)
-module Topic_search_result_item_related_item_topic_relation : sig
+@canonical Github_api.Topic_search_result_item_aliases_item_topic_relation *)
+module Topic_search_result_item_aliases_item_topic_relation : sig
   type t = {
     id : int64 option;
     name : string option;
@@ -610,18 +610,18 @@ end
 
 (** Type of the [related] member of {!Github_api.Topic_search_result_item.t}.
 
-@canonical Github_api.Topic_search_result_item_related_item *)
-module Topic_search_result_item_related_item : sig
+@canonical Github_api.Topic_search_result_item_aliases_item *)
+module Topic_search_result_item_aliases_item : sig
   type t = {
     topic_relation :
-      Topic_search_result_item_related_item_topic_relation.t option;
+      Topic_search_result_item_aliases_item_topic_relation.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?topic_relation:Topic_search_result_item_related_item_topic_relation.t ->
+    ?topic_relation:Topic_search_result_item_aliases_item_topic_relation.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -646,8 +646,8 @@ module Topic_search_result_item : sig
     repository_count : int option;
     logo_url : string option;
     text_matches : Search_result_text_matches_item.t list option;
-    related : Topic_search_result_item_related_item.t list option;
-    aliases : Topic_search_result_item_related_item.t list option;
+    related : Topic_search_result_item_aliases_item.t list option;
+    aliases : Topic_search_result_item_aliases_item.t list option;
   }
 
   val jsont : t Jsont.t
@@ -668,8 +668,8 @@ module Topic_search_result_item : sig
     ?repository_count:int ->
     ?logo_url:string ->
     ?text_matches:Search_result_text_matches_item.t list ->
-    ?related:Topic_search_result_item_related_item.t list ->
-    ?aliases:Topic_search_result_item_related_item.t list ->
+    ?related:Topic_search_result_item_aliases_item.t list ->
+    ?aliases:Topic_search_result_item_aliases_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

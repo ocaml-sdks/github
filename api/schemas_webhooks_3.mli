@@ -97,18 +97,16 @@ end
 @canonical Github_api.Webhook_installation_target_renamed_changes *)
 module Webhook_installation_target_renamed_changes : sig
   type t = {
-    login :
-      Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body.t option;
-    slug :
-      Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body.t option;
+    login : Schemas_webhooks_2.Webhook_discussion_edited_changes_body.t option;
+    slug : Schemas_webhooks_2.Webhook_discussion_edited_changes_body.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?login:Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body.t ->
-    ?slug:Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body.t ->
+    ?login:Schemas_webhooks_2.Webhook_discussion_edited_changes_body.t ->
+    ?slug:Schemas_webhooks_2.Webhook_discussion_edited_changes_body.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -118,7 +116,7 @@ end
 module Webhook_installation_target_renamed : sig
   type t = {
     account : Webhook_installation_target_renamed_account.t;
-    action : string;
+    action : string;  (** Always ["renamed"]: [make] sets it. *)
     changes : Webhook_installation_target_renamed_changes.t;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -137,7 +135,6 @@ module Webhook_installation_target_renamed : sig
 
   val make :
     account:Webhook_installation_target_renamed_account.t ->
-    action:string ->
     changes:Webhook_installation_target_renamed_changes.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     installation:Schemas_webhooks.Simple_installation.t ->
@@ -153,7 +150,7 @@ end
 (** @canonical Github_api.Webhook_installation_unsuspend *)
 module Webhook_installation_unsuspend : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["unsuspend"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_a1d62ef6.Installation.t;  (** Installation *)
@@ -171,7 +168,6 @@ module Webhook_installation_unsuspend : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     installation:Schemas_a1d62ef6.Installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -232,10 +228,10 @@ module Webhook_issue_comment_created_comment : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [type] member of {!Github_api.Webhook_issue_comment_created_issue_assignee.t}.
+(** Type of the [type] member of {!Github_api.Webhooks_issue_assignee.t}.
 
-@canonical Github_api.Webhook_issue_comment_created_issue_assignee_type *)
-module Webhook_issue_comment_created_issue_assignee_type : sig
+@canonical Github_api.Webhooks_user_mannequin_type *)
+module Webhooks_user_mannequin_type : sig
   type t =
     | Bot
     | User
@@ -255,8 +251,8 @@ end
 
 (** Type of the [assignee] member of {!Github_api.Webhook_issue_comment_created_issue.t}.
 
-@canonical Github_api.Webhook_issue_comment_created_issue_assignee *)
-module Webhook_issue_comment_created_issue_assignee : sig
+@canonical Github_api.Webhooks_issue_assignee *)
+module Webhooks_issue_assignee : sig
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -277,7 +273,7 @@ module Webhook_issue_comment_created_issue_assignee : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Webhook_issue_comment_created_issue_assignee_type.t option;
+    type_ : Webhooks_user_mannequin_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -305,7 +301,7 @@ module Webhook_issue_comment_created_issue_assignee : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Webhook_issue_comment_created_issue_assignee_type.t ->
+    ?type_:Webhooks_user_mannequin_type.t ->
     ?url:string ->
     ?user_view_type:string ->
     unit ->
@@ -315,8 +311,8 @@ end
 
 (** Type of the [labels] member of {!Github_api.Webhook_issue_comment_created_issue.t}.
 
-@canonical Github_api.Webhook_issue_comment_created_issue_labels_item *)
-module Webhook_issue_comment_created_issue_labels_item : sig
+@canonical Github_api.Webhooks_pull_request_5_labels_item *)
+module Webhooks_pull_request_5_labels_item : sig
   type t = {
     color : string;
         (** 6-character hex code, without the leading #, identifying the color *)
@@ -346,8 +342,8 @@ end
 
 (** Type of the [pull_request] member of {!Github_api.Webhook_issue_comment_created_issue.t}.
 
-@canonical Github_api.Webhook_issue_comment_created_issue_pull_request *)
-module Webhook_issue_comment_created_issue_pull_request : sig
+@canonical Github_api.Webhooks_issue_pull_request *)
+module Webhooks_issue_pull_request : sig
   type t = {
     diff_url : string option;
     html_url : string option;
@@ -372,8 +368,8 @@ end
 
 (** Type of the [reactions] member of {!Github_api.Webhook_issue_comment_created_issue.t}.
 
-@canonical Github_api.Webhook_issue_comment_created_issue_reactions *)
-module Webhook_issue_comment_created_issue_reactions : sig
+@canonical Github_api.Webhook_issues_closed_issue_reactions *)
+module Webhook_issues_closed_issue_reactions : sig
   type t = {
     v1 : int;
     v1_2 : int;
@@ -408,8 +404,8 @@ end
 
 (** State of the issue; either 'open' or 'closed'
 
-@canonical Github_api.Webhook_issue_comment_created_issue_state *)
-module Webhook_issue_comment_created_issue_state : sig
+@canonical Github_api.Webhooks_issue_state *)
+module Webhooks_issue_state : sig
   type t =
     | Open
     | Closed
@@ -427,8 +423,8 @@ end
 
 (** Type of the [user] member of {!Github_api.Webhook_issue_comment_created_issue.t}.
 
-@canonical Github_api.Webhook_issue_comment_created_issue_user *)
-module Webhook_issue_comment_created_issue_user : sig
+@canonical Github_api.Webhook_issue_comment_edited_issue_user *)
+module Webhook_issue_comment_edited_issue_user : sig
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -491,7 +487,7 @@ end
 module Webhook_issue_comment_created_issue : sig
   type t = {
     active_lock_reason : string option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Webhooks_issue_assignee.t option;
     assignees : Jsont.json option list;
     author_association : string;
     body : string option;
@@ -503,20 +499,20 @@ module Webhook_issue_comment_created_issue : sig
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Webhooks_pull_request_5_labels_item.t list;
     labels_url : string;
     locked : bool;
     milestone : Jsont.json option;
     node_id : string;
     number : int;
     performed_via_github_app : Jsont.json option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issue_comment_created_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhook_issues_closed_issue_reactions.t;
     repository_url : string;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
     issue_dependencies_summary :
       Schemas_602fe12b.Issue_dependencies_summary.t option;
-    state : Webhook_issue_comment_created_issue_state.t;
+    state : Webhooks_issue_state.t;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -525,7 +521,7 @@ module Webhook_issue_comment_created_issue : sig
         (** The type assigned to the issue. This is only present for issues in repositories where issue types are supported. *)
     updated_at : string;
     url : string;
-    user : Webhook_issue_comment_created_issue_user.t;
+    user : Webhook_issue_comment_edited_issue_user.t;
   }
 
   val jsont : t Jsont.t
@@ -533,7 +529,7 @@ module Webhook_issue_comment_created_issue : sig
 
   val make :
     ?active_lock_reason:string ->
-    ?assignee:Webhook_issue_comment_created_issue_assignee.t ->
+    ?assignee:Webhooks_issue_assignee.t ->
     assignees:Jsont.json option list ->
     author_association:string ->
     ?body:string ->
@@ -545,26 +541,26 @@ module Webhook_issue_comment_created_issue : sig
     events_url:string ->
     html_url:string ->
     id:int64 ->
-    labels:Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Webhooks_pull_request_5_labels_item.t list ->
     labels_url:string ->
     locked:bool ->
     ?milestone:Jsont.json ->
     node_id:string ->
     number:int ->
     ?performed_via_github_app:Jsont.json ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
-    reactions:Webhook_issue_comment_created_issue_reactions.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
+    reactions:Webhook_issues_closed_issue_reactions.t ->
     repository_url:string ->
     ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
-    state:Webhook_issue_comment_created_issue_state.t ->
+    state:Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
     ?type_:Schemas_6ee156b4.Issue_type.t ->
     updated_at:string ->
     url:string ->
-    user:Webhook_issue_comment_created_issue_user.t ->
+    user:Webhook_issue_comment_edited_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -573,7 +569,7 @@ end
 (** @canonical Github_api.Webhook_issue_comment_created *)
 module Webhook_issue_comment_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     comment : Webhook_issue_comment_created_comment.t;
         (** The {{:https://docs.github.com/rest/issues/comments#get-an-issue-comment} comment} itself. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -593,7 +589,6 @@ module Webhook_issue_comment_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     comment:Webhook_issue_comment_created_comment.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -608,8 +603,8 @@ end
 
 (** Type of the [user] member of {!Github_api.Webhooks_issue_comment.t}.
 
-@canonical Github_api.Webhooks_issue_comment_user *)
-module Webhooks_issue_comment_user : sig
+@canonical Github_api.Webhooks_issue_user *)
+module Webhooks_issue_user : sig
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -630,7 +625,7 @@ module Webhooks_issue_comment_user : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Webhook_issue_comment_created_issue_assignee_type.t option;
+    type_ : Webhooks_user_mannequin_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -658,7 +653,7 @@ module Webhooks_issue_comment_user : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Webhook_issue_comment_created_issue_assignee_type.t ->
+    ?type_:Webhooks_user_mannequin_type.t ->
     ?url:string ->
     ?user_view_type:string ->
     unit ->
@@ -684,7 +679,7 @@ module Webhooks_issue_comment : sig
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     updated_at : Ptime.t option;
     url : string;  (** URL for the issue comment *)
-    user : Webhooks_issue_comment_user.t option;
+    user : Webhooks_issue_user.t option;
     pin : Schemas_602fe12b.Pinned_issue_comment.t option;
         (** Context around who pinned an issue comment and when it was pinned. *)
     minimized : Schemas_602fe12b.Issue_comment_minimized.t option;
@@ -706,7 +701,7 @@ module Webhooks_issue_comment : sig
     reactions:Schemas_4ab6ada6.Discussion_reactions.t ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Webhooks_issue_comment_user.t ->
+    ?user:Webhooks_issue_user.t ->
     ?pin:Schemas_602fe12b.Pinned_issue_comment.t ->
     ?minimized:Schemas_602fe12b.Issue_comment_minimized.t ->
     unit ->
@@ -716,8 +711,8 @@ end
 
 (** Type of the [user] member of {!Github_api.Webhook_issue_comment_deleted_issue.t}.
 
-@canonical Github_api.Webhook_issue_comment_deleted_issue_user *)
-module Webhook_issue_comment_deleted_issue_user : sig
+@canonical Github_api.Webhook_issues_closed_issue_user *)
+module Webhook_issues_closed_issue_user : sig
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -780,7 +775,7 @@ end
 module Webhook_issue_comment_deleted_issue : sig
   type t = {
     active_lock_reason : string option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Webhooks_issue_assignee.t option;
     assignees : Jsont.json option list;
     author_association : string;
     body : string option;
@@ -792,20 +787,20 @@ module Webhook_issue_comment_deleted_issue : sig
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Webhooks_pull_request_5_labels_item.t list;
     labels_url : string;
     locked : bool;
     milestone : Jsont.json option;
     node_id : string;
     number : int;
     performed_via_github_app : Jsont.json option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issue_comment_created_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhook_issues_closed_issue_reactions.t;
     repository_url : string;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
     issue_dependencies_summary :
       Schemas_602fe12b.Issue_dependencies_summary.t option;
-    state : Webhook_issue_comment_created_issue_state.t;
+    state : Webhooks_issue_state.t;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -814,7 +809,7 @@ module Webhook_issue_comment_deleted_issue : sig
         (** The type assigned to the issue. This is only present for issues in repositories where issue types are supported. *)
     updated_at : string;
     url : string;
-    user : Webhook_issue_comment_deleted_issue_user.t;
+    user : Webhook_issues_closed_issue_user.t;
   }
 
   val jsont : t Jsont.t
@@ -822,7 +817,7 @@ module Webhook_issue_comment_deleted_issue : sig
 
   val make :
     ?active_lock_reason:string ->
-    ?assignee:Webhook_issue_comment_created_issue_assignee.t ->
+    ?assignee:Webhooks_issue_assignee.t ->
     assignees:Jsont.json option list ->
     author_association:string ->
     ?body:string ->
@@ -834,26 +829,26 @@ module Webhook_issue_comment_deleted_issue : sig
     events_url:string ->
     html_url:string ->
     id:int64 ->
-    labels:Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Webhooks_pull_request_5_labels_item.t list ->
     labels_url:string ->
     locked:bool ->
     ?milestone:Jsont.json ->
     node_id:string ->
     number:int ->
     ?performed_via_github_app:Jsont.json ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
-    reactions:Webhook_issue_comment_created_issue_reactions.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
+    reactions:Webhook_issues_closed_issue_reactions.t ->
     repository_url:string ->
     ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
-    state:Webhook_issue_comment_created_issue_state.t ->
+    state:Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
     ?type_:Schemas_6ee156b4.Issue_type.t ->
     updated_at:string ->
     url:string ->
-    user:Webhook_issue_comment_deleted_issue_user.t ->
+    user:Webhook_issues_closed_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -862,7 +857,7 @@ end
 (** @canonical Github_api.Webhook_issue_comment_deleted *)
 module Webhook_issue_comment_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     comment : Webhooks_issue_comment.t;
         (** The {{:https://docs.github.com/rest/issues/comments#get-an-issue-comment} comment} itself. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -882,7 +877,6 @@ module Webhook_issue_comment_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     comment:Webhooks_issue_comment.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -927,7 +921,7 @@ end
 module Webhook_issue_comment_edited_issue : sig
   type t = {
     active_lock_reason : string option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Webhooks_issue_assignee.t option;
     assignees : Jsont.json option list;
     author_association : string;
     body : string option;
@@ -939,20 +933,20 @@ module Webhook_issue_comment_edited_issue : sig
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Webhooks_pull_request_5_labels_item.t list;
     labels_url : string;
     locked : bool;
     milestone : Jsont.json option;
     node_id : string;
     number : int;
     performed_via_github_app : Jsont.json option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issue_comment_created_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhook_issues_closed_issue_reactions.t;
     repository_url : string;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
     issue_dependencies_summary :
       Schemas_602fe12b.Issue_dependencies_summary.t option;
-    state : Webhook_issue_comment_created_issue_state.t;
+    state : Webhooks_issue_state.t;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -961,7 +955,7 @@ module Webhook_issue_comment_edited_issue : sig
         (** The type assigned to the issue. This is only present for issues in repositories where issue types are supported. *)
     updated_at : string;
     url : string;
-    user : Webhook_issue_comment_created_issue_user.t;
+    user : Webhook_issue_comment_edited_issue_user.t;
   }
 
   val jsont : t Jsont.t
@@ -969,7 +963,7 @@ module Webhook_issue_comment_edited_issue : sig
 
   val make :
     ?active_lock_reason:string ->
-    ?assignee:Webhook_issue_comment_created_issue_assignee.t ->
+    ?assignee:Webhooks_issue_assignee.t ->
     assignees:Jsont.json option list ->
     author_association:string ->
     ?body:string ->
@@ -981,26 +975,26 @@ module Webhook_issue_comment_edited_issue : sig
     events_url:string ->
     html_url:string ->
     id:int64 ->
-    labels:Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Webhooks_pull_request_5_labels_item.t list ->
     labels_url:string ->
     locked:bool ->
     ?milestone:Jsont.json ->
     node_id:string ->
     number:int ->
     ?performed_via_github_app:Jsont.json ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
-    reactions:Webhook_issue_comment_created_issue_reactions.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
+    reactions:Webhook_issues_closed_issue_reactions.t ->
     repository_url:string ->
     ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
-    state:Webhook_issue_comment_created_issue_state.t ->
+    state:Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
     ?type_:Schemas_6ee156b4.Issue_type.t ->
     updated_at:string ->
     url:string ->
-    user:Webhook_issue_comment_created_issue_user.t ->
+    user:Webhook_issue_comment_edited_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1009,7 +1003,7 @@ end
 (** @canonical Github_api.Webhook_issue_comment_edited *)
 module Webhook_issue_comment_edited : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["edited"]: [make] sets it. *)
     changes : Webhooks_changes.t;  (** The changes to the comment. *)
     comment : Webhooks_issue_comment.t;
         (** The {{:https://docs.github.com/rest/issues/comments#get-an-issue-comment} comment} itself. *)
@@ -1030,7 +1024,6 @@ module Webhook_issue_comment_edited : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Webhooks_changes.t ->
     comment:Webhooks_issue_comment.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
@@ -1050,7 +1043,7 @@ end
 module Webhook_issue_comment_pinned_issue : sig
   type t = {
     active_lock_reason : string option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Webhooks_issue_assignee.t option;
     assignees : Jsont.json option list;
     author_association : string;
     body : string option;
@@ -1062,20 +1055,20 @@ module Webhook_issue_comment_pinned_issue : sig
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Webhooks_pull_request_5_labels_item.t list;
     labels_url : string;
     locked : bool;
     milestone : Jsont.json option;
     node_id : string;
     number : int;
     performed_via_github_app : Jsont.json option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issue_comment_created_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhook_issues_closed_issue_reactions.t;
     repository_url : string;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
     issue_dependencies_summary :
       Schemas_602fe12b.Issue_dependencies_summary.t option;
-    state : Webhook_issue_comment_created_issue_state.t;
+    state : Webhooks_issue_state.t;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -1084,7 +1077,7 @@ module Webhook_issue_comment_pinned_issue : sig
         (** The type assigned to the issue. This is only present for issues in repositories where issue types are supported. *)
     updated_at : string;
     url : string;
-    user : Webhook_issue_comment_deleted_issue_user.t;
+    user : Webhook_issues_closed_issue_user.t;
   }
 
   val jsont : t Jsont.t
@@ -1092,7 +1085,7 @@ module Webhook_issue_comment_pinned_issue : sig
 
   val make :
     ?active_lock_reason:string ->
-    ?assignee:Webhook_issue_comment_created_issue_assignee.t ->
+    ?assignee:Webhooks_issue_assignee.t ->
     assignees:Jsont.json option list ->
     author_association:string ->
     ?body:string ->
@@ -1104,26 +1097,26 @@ module Webhook_issue_comment_pinned_issue : sig
     events_url:string ->
     html_url:string ->
     id:int64 ->
-    labels:Webhook_issue_comment_created_issue_labels_item.t list ->
+    labels:Webhooks_pull_request_5_labels_item.t list ->
     labels_url:string ->
     locked:bool ->
     ?milestone:Jsont.json ->
     node_id:string ->
     number:int ->
     ?performed_via_github_app:Jsont.json ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
-    reactions:Webhook_issue_comment_created_issue_reactions.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
+    reactions:Webhook_issues_closed_issue_reactions.t ->
     repository_url:string ->
     ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
-    state:Webhook_issue_comment_created_issue_state.t ->
+    state:Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
     ?type_:Schemas_6ee156b4.Issue_type.t ->
     updated_at:string ->
     url:string ->
-    user:Webhook_issue_comment_deleted_issue_user.t ->
+    user:Webhook_issues_closed_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1132,7 +1125,7 @@ end
 (** @canonical Github_api.Webhook_issue_comment_pinned *)
 module Webhook_issue_comment_pinned : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["pinned"]: [make] sets it. *)
     comment : Webhooks_issue_comment.t;
         (** The {{:https://docs.github.com/rest/issues/comments#get-an-issue-comment} comment} itself. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -1152,7 +1145,6 @@ module Webhook_issue_comment_pinned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     comment:Webhooks_issue_comment.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -1168,7 +1160,7 @@ end
 (** @canonical Github_api.Webhook_issue_comment_unpinned *)
 module Webhook_issue_comment_unpinned : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["unpinned"]: [make] sets it. *)
     comment : Webhooks_issue_comment.t;
         (** The {{:https://docs.github.com/rest/issues/comments#get-an-issue-comment} comment} itself. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -1188,7 +1180,6 @@ module Webhook_issue_comment_unpinned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     comment:Webhooks_issue_comment.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -1204,7 +1195,7 @@ end
 (** @canonical Github_api.Webhook_issue_dependencies_blocked_by_added *)
 module Webhook_issue_dependencies_blocked_by_added : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["blocked_by_added"]: [make] sets it. *)
     blocked_issue_id : float option;  (** The ID of the blocked issue. *)
     blocked_issue : Schemas_92fa0394.Issue.t option;
         (** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. *)
@@ -1226,7 +1217,6 @@ module Webhook_issue_dependencies_blocked_by_added : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?blocked_issue_id:float ->
     ?blocked_issue:Schemas_92fa0394.Issue.t ->
     ?blocking_issue_id:float ->
@@ -1244,7 +1234,7 @@ end
 (** @canonical Github_api.Webhook_issue_dependencies_blocked_by_removed *)
 module Webhook_issue_dependencies_blocked_by_removed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["blocked_by_removed"]: [make] sets it. *)
     blocked_issue_id : float option;  (** The ID of the blocked issue. *)
     blocked_issue : Schemas_92fa0394.Issue.t option;
         (** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. *)
@@ -1266,7 +1256,6 @@ module Webhook_issue_dependencies_blocked_by_removed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?blocked_issue_id:float ->
     ?blocked_issue:Schemas_92fa0394.Issue.t ->
     ?blocking_issue_id:float ->
@@ -1284,7 +1273,7 @@ end
 (** @canonical Github_api.Webhook_issue_dependencies_blocking_added *)
 module Webhook_issue_dependencies_blocking_added : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["blocking_added"]: [make] sets it. *)
     blocked_issue_id : float option;  (** The ID of the blocked issue. *)
     blocked_issue : Schemas_92fa0394.Issue.t option;
         (** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. *)
@@ -1306,7 +1295,6 @@ module Webhook_issue_dependencies_blocking_added : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?blocked_issue_id:float ->
     ?blocked_issue:Schemas_92fa0394.Issue.t ->
     ?blocked_issue_repo:Schemas_9dfdcbde.Repository.t ->
@@ -1324,7 +1312,7 @@ end
 (** @canonical Github_api.Webhook_issue_dependencies_blocking_removed *)
 module Webhook_issue_dependencies_blocking_removed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["blocking_removed"]: [make] sets it. *)
     blocked_issue_id : float option;  (** The ID of the blocked issue. *)
     blocked_issue : Schemas_92fa0394.Issue.t option;
         (** Issues are a great way to keep track of tasks, enhancements, and bugs for your projects. *)
@@ -1346,7 +1334,6 @@ module Webhook_issue_dependencies_blocking_removed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?blocked_issue_id:float ->
     ?blocked_issue:Schemas_92fa0394.Issue.t ->
     ?blocked_issue_repo:Schemas_9dfdcbde.Repository.t ->
@@ -1364,7 +1351,7 @@ end
 (** @canonical Github_api.Webhook_issue_relates_to_added *)
 module Webhook_issue_relates_to_added : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["relates_to_added"]: [make] sets it. *)
     issue_id : float option;
         (** The ID of the issue the relationship was added to. *)
     issue : Schemas_92fa0394.Issue.t option;
@@ -1386,7 +1373,6 @@ module Webhook_issue_relates_to_added : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?issue_id:float ->
     ?issue:Schemas_92fa0394.Issue.t ->
     ?related_issue_id:float ->
@@ -1403,7 +1389,7 @@ end
 (** @canonical Github_api.Webhook_issue_relates_to_removed *)
 module Webhook_issue_relates_to_removed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["relates_to_removed"]: [make] sets it. *)
     issue_id : float option;
         (** The ID of the issue the relationship was removed from. *)
     issue : Schemas_92fa0394.Issue.t option;
@@ -1425,7 +1411,6 @@ module Webhook_issue_relates_to_removed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?issue_id:float ->
     ?issue:Schemas_92fa0394.Issue.t ->
     ?related_issue_id:float ->
@@ -1462,8 +1447,8 @@ end
 
 (** The state of the milestone.
 
-@canonical Github_api.Webhooks_issue_milestone_state *)
-module Webhooks_issue_milestone_state : sig
+@canonical Github_api.Webhooks_milestone_state *)
+module Webhooks_milestone_state : sig
   type t =
     | Open
     | Closed
@@ -1487,7 +1472,7 @@ module Webhooks_issue_milestone : sig
     closed_at : Ptime.t option;
     closed_issues : int;
     created_at : Ptime.t option;
-    creator : Webhook_issue_comment_created_issue_assignee.t option;
+    creator : Webhooks_issue_assignee.t option;
     description : string option;
     due_on : Ptime.t option;
     html_url : string;
@@ -1496,8 +1481,7 @@ module Webhooks_issue_milestone : sig
     node_id : string;
     number : int;  (** The number of the milestone. *)
     open_issues : int;
-    state : Webhooks_issue_milestone_state.t;
-        (** The state of the milestone. *)
+    state : Webhooks_milestone_state.t;  (** The state of the milestone. *)
     title : string;  (** The title of the milestone. *)
     updated_at : Ptime.t option;
     url : string;
@@ -1510,7 +1494,7 @@ module Webhooks_issue_milestone : sig
     ?closed_at:Ptime.t ->
     closed_issues:int ->
     ?created_at:Ptime.t ->
-    ?creator:Webhook_issue_comment_created_issue_assignee.t ->
+    ?creator:Webhooks_issue_assignee.t ->
     ?description:string ->
     ?due_on:Ptime.t ->
     html_url:string ->
@@ -1519,7 +1503,7 @@ module Webhooks_issue_milestone : sig
     node_id:string ->
     number:int ->
     open_issues:int ->
-    state:Webhooks_issue_milestone_state.t ->
+    state:Webhooks_milestone_state.t ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
@@ -1598,173 +1582,140 @@ end
 module Webhooks_issue_performed_via_github_app_permissions : sig
   type t = {
     actions :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     administration :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     checks :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     content_references :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     contents :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     deployments :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     discussions :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     emails :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     environments :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     issues :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     keys :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     members :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     metadata :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_administration :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_hooks :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_packages :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_plan :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_projects :
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+      .Webhooks_issue_performed_via_github_app_permissions_organization_projects
       .t
       option;
     organization_secrets :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_self_hosted_runners :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_user_blocking :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     packages :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     pages :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     pull_requests :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     repository_hooks :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     repository_projects :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     secret_scanning_alerts :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     secrets :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     security_events :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     security_scanning_alert :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     single_file :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     statuses :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     vulnerability_alerts :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     workflows :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
   }
@@ -1774,140 +1725,107 @@ module Webhooks_issue_performed_via_github_app_permissions : sig
 
   val make :
     ?actions:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?administration:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?checks:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?content_references:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?contents:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?deployments:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?discussions:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?emails:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?environments:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?issues:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?keys:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?members:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?metadata:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_administration:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_hooks:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_packages:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_plan:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_projects:
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+      .Webhooks_issue_performed_via_github_app_permissions_organization_projects
       .t ->
     ?organization_secrets:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_self_hosted_runners:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_user_blocking:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?packages:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?pages:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?pull_requests:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?repository_hooks:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?repository_projects:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?secret_scanning_alerts:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?secrets:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?security_events:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?security_scanning_alert:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?single_file:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?statuses:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?vulnerability_alerts:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?workflows:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     unit ->
     t
@@ -1928,7 +1846,7 @@ module Webhooks_issue_performed_via_github_app : sig
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Webhooks_issue_performed_via_github_app_permissions.t option;
         (** The set of permissions for the GitHub app *)
     slug : string option;  (** The slug name of the GitHub app *)
@@ -1947,7 +1865,7 @@ module Webhooks_issue_performed_via_github_app : sig
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Webhooks_issue_performed_via_github_app_permissions.t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
@@ -1988,8 +1906,8 @@ end
 module Webhooks_issue : sig
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
-    assignees : Webhook_issue_comment_created_issue_assignee.t option list;
+    assignee : Webhooks_issue_assignee.t option;
+    assignees : Webhooks_issue_assignee.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string option;  (** Contents of the issue *)
@@ -2010,7 +1928,7 @@ module Webhooks_issue : sig
     number : int;
     performed_via_github_app : Webhooks_issue_performed_via_github_app.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
+    pull_request : Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
@@ -2021,7 +1939,7 @@ module Webhooks_issue : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -2030,7 +1948,7 @@ module Webhooks_issue : sig
         (** The type assigned to the issue. This is only present for issues in repositories where issue types are supported. *)
     updated_at : Ptime.t option;
     url : string;  (** URL for the issue *)
-    user : Webhooks_issue_comment_user.t option;
+    user : Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
@@ -2038,8 +1956,8 @@ module Webhooks_issue : sig
 
   val make :
     ?active_lock_reason:Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Webhook_issue_comment_created_issue_assignee.t ->
-    assignees:Webhook_issue_comment_created_issue_assignee.t option list ->
+    ?assignee:Webhooks_issue_assignee.t ->
+    assignees:Webhooks_issue_assignee.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     ?closed_at:Ptime.t ->
@@ -2057,7 +1975,7 @@ module Webhooks_issue : sig
     node_id:string ->
     number:int ->
     ?performed_via_github_app:Webhooks_issue_performed_via_github_app.t ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
     reactions:Schemas_4ab6ada6.Discussion_reactions.t ->
     repository_url:string ->
     ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
@@ -2065,14 +1983,14 @@ module Webhooks_issue : sig
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Webhooks_issue_status.t ->
-    ?state:Webhook_issue_comment_created_issue_state.t ->
+    ?state:Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
     ?type_:Schemas_6ee156b4.Issue_type.t ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Webhooks_issue_comment_user.t ->
+    ?user:Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2081,7 +1999,10 @@ end
 (** @canonical Github_api.Webhook_issues_assigned *)
 module Webhook_issues_assigned : sig
   type t = {
-    action : string;  (** The action that was performed. *)
+    action : string;
+        (** The action that was performed.
+
+Always ["assigned"]: [make] sets it. *)
     assignee : Schemas_webhooks_2.Webhooks_user.t option;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -2100,7 +2021,6 @@ module Webhook_issues_assigned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?assignee:Schemas_webhooks_2.Webhooks_user.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -2157,8 +2077,8 @@ module Webhook_issues_closed_issue : sig
     node_id : string;
     number : int;
     performed_via_github_app : Jsont.json option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issue_comment_created_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhook_issues_closed_issue_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
         (** Comments provide a way for people to collaborate on an issue. *)
@@ -2176,7 +2096,7 @@ module Webhook_issues_closed_issue : sig
         (** The type assigned to the issue. This is only present for issues in repositories where issue types are supported. *)
     updated_at : string;
     url : string;
-    user : Webhook_issue_comment_deleted_issue_user.t;
+    user : Webhook_issues_closed_issue_user.t;
   }
 
   val jsont : t Jsont.t
@@ -2203,8 +2123,8 @@ module Webhook_issues_closed_issue : sig
     node_id:string ->
     number:int ->
     ?performed_via_github_app:Jsont.json ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
-    reactions:Webhook_issue_comment_created_issue_reactions.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
+    reactions:Webhook_issues_closed_issue_reactions.t ->
     repository_url:string ->
     ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
     ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
@@ -2218,7 +2138,7 @@ module Webhook_issues_closed_issue : sig
     ?type_:Schemas_6ee156b4.Issue_type.t ->
     updated_at:string ->
     url:string ->
-    user:Webhook_issue_comment_deleted_issue_user.t ->
+    user:Webhook_issues_closed_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2227,7 +2147,10 @@ end
 (** @canonical Github_api.Webhook_issues_closed *)
 module Webhook_issues_closed : sig
   type t = {
-    action : string;  (** The action that was performed. *)
+    action : string;
+        (** The action that was performed.
+
+Always ["closed"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -2245,7 +2168,6 @@ module Webhook_issues_closed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Webhook_issues_closed_issue.t ->
@@ -2259,13 +2181,13 @@ end
 
 (** A collection of related issues and pull requests.
 
-@canonical Github_api.Webhook_issues_deleted_issue_milestone *)
-module Webhook_issues_deleted_issue_milestone : sig
+@canonical Github_api.Webhooks_issue_2_milestone *)
+module Webhooks_issue_2_milestone : sig
   type t = {
     closed_at : Ptime.t option;
     closed_issues : int;
     created_at : Ptime.t option;
-    creator : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    creator : Schemas_4ab6ada6.Webhooks_release_author.t option;
     description : string option;
     due_on : Ptime.t option;
     html_url : string;
@@ -2274,8 +2196,7 @@ module Webhook_issues_deleted_issue_milestone : sig
     node_id : string;
     number : int;  (** The number of the milestone. *)
     open_issues : int;
-    state : Webhooks_issue_milestone_state.t;
-        (** The state of the milestone. *)
+    state : Webhooks_milestone_state.t;  (** The state of the milestone. *)
     title : string;  (** The title of the milestone. *)
     updated_at : Ptime.t option;
     url : string;
@@ -2288,7 +2209,7 @@ module Webhook_issues_deleted_issue_milestone : sig
     ?closed_at:Ptime.t ->
     closed_issues:int ->
     ?created_at:Ptime.t ->
-    ?creator:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?creator:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?description:string ->
     ?due_on:Ptime.t ->
     html_url:string ->
@@ -2297,7 +2218,7 @@ module Webhook_issues_deleted_issue_milestone : sig
     node_id:string ->
     number:int ->
     open_issues:int ->
-    state:Webhooks_issue_milestone_state.t ->
+    state:Webhooks_milestone_state.t ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
@@ -2385,10 +2306,10 @@ module Webhook_issues_deleted_issue_performed_via_github_app : sig
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions :
       Schemas_webhooks_2
-      .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+      .Webhook_issues_locked_issue_performed_via_github_app_permissions
       .t
       option;
         (** The set of permissions for the GitHub app *)
@@ -2409,10 +2330,10 @@ module Webhook_issues_deleted_issue_performed_via_github_app : sig
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:
       Schemas_webhooks_2
-      .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+      .Webhook_issues_locked_issue_performed_via_github_app_permissions
       .t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
@@ -2427,8 +2348,8 @@ end
 module Webhook_issues_deleted_issue : sig
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
-    assignees : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
+    assignees : Schemas_4ab6ada6.Webhooks_release_author.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string option;  (** Contents of the issue *)
@@ -2440,17 +2361,17 @@ module Webhook_issues_deleted_issue : sig
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issue_comment_created_issue_labels_item.t list option;
+    labels : Webhooks_pull_request_5_labels_item.t list option;
     labels_url : string;
     locked : bool option;
-    milestone : Webhook_issues_deleted_issue_milestone.t option;
+    milestone : Webhooks_issue_2_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
     number : int;
     performed_via_github_app :
       Webhook_issues_deleted_issue_performed_via_github_app.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
+    pull_request : Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
@@ -2461,7 +2382,7 @@ module Webhook_issues_deleted_issue : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -2478,8 +2399,8 @@ module Webhook_issues_deleted_issue : sig
 
   val make :
     ?active_lock_reason:Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
-    assignees:Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list ->
+    ?assignee:Schemas_4ab6ada6.Webhooks_release_author.t ->
+    assignees:Schemas_4ab6ada6.Webhooks_release_author.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     ?closed_at:Ptime.t ->
@@ -2490,15 +2411,15 @@ module Webhook_issues_deleted_issue : sig
     events_url:string ->
     html_url:string ->
     id:int64 ->
-    ?labels:Webhook_issue_comment_created_issue_labels_item.t list ->
+    ?labels:Webhooks_pull_request_5_labels_item.t list ->
     labels_url:string ->
     ?locked:bool ->
-    ?milestone:Webhook_issues_deleted_issue_milestone.t ->
+    ?milestone:Webhooks_issue_2_milestone.t ->
     node_id:string ->
     number:int ->
     ?performed_via_github_app:
       Webhook_issues_deleted_issue_performed_via_github_app.t ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
     reactions:Schemas_4ab6ada6.Discussion_reactions.t ->
     repository_url:string ->
     ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
@@ -2506,7 +2427,7 @@ module Webhook_issues_deleted_issue : sig
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Webhooks_issue_status.t ->
-    ?state:Webhook_issue_comment_created_issue_state.t ->
+    ?state:Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
@@ -2522,7 +2443,7 @@ end
 (** @canonical Github_api.Webhook_issues_deleted *)
 module Webhook_issues_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -2540,7 +2461,6 @@ module Webhook_issues_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Webhook_issues_deleted_issue.t ->
@@ -2576,7 +2496,7 @@ module Webhook_issues_demilestoned_issue_assignee : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Webhook_issue_comment_created_issue_assignee_type.t option;
+    type_ : Webhooks_user_mannequin_type.t option;
     url : string option;
   }
 
@@ -2603,7 +2523,7 @@ module Webhook_issues_demilestoned_issue_assignee : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Webhook_issue_comment_created_issue_assignee_type.t ->
+    ?type_:Webhooks_user_mannequin_type.t ->
     ?url:string ->
     unit ->
     t
@@ -2612,8 +2532,8 @@ end
 
 (** Type of the [labels] member of {!Github_api.Webhook_issues_demilestoned_issue.t}.
 
-@canonical Github_api.Webhook_issues_demilestoned_issue_labels_item *)
-module Webhook_issues_demilestoned_issue_labels_item : sig
+@canonical Github_api.Webhook_issues_locked_issue_labels_item *)
+module Webhook_issues_locked_issue_labels_item : sig
   type t = {
     color : string;
         (** 6-character hex code, without the leading #, identifying the color *)
@@ -2641,10 +2561,10 @@ module Webhook_issues_demilestoned_issue_labels_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [creator] member of {!Github_api.Webhook_issues_demilestoned_issue_milestone.t}.
+(** Type of the [creator] member of {!Github_api.Webhook_issues_reopened_issue_milestone.t}.
 
-@canonical Github_api.Webhook_issues_demilestoned_issue_milestone_creator *)
-module Webhook_issues_demilestoned_issue_milestone_creator : sig
+@canonical Github_api.Webhook_issues_reopened_issue_milestone_creator *)
+module Webhook_issues_reopened_issue_milestone_creator : sig
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -2665,7 +2585,7 @@ module Webhook_issues_demilestoned_issue_milestone_creator : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Webhook_issue_comment_created_issue_assignee_type.t option;
+    type_ : Webhooks_user_mannequin_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -2693,7 +2613,7 @@ module Webhook_issues_demilestoned_issue_milestone_creator : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Webhook_issue_comment_created_issue_assignee_type.t ->
+    ?type_:Webhooks_user_mannequin_type.t ->
     ?url:string ->
     ?user_view_type:string ->
     unit ->
@@ -2703,13 +2623,13 @@ end
 
 (** A collection of related issues and pull requests.
 
-@canonical Github_api.Webhook_issues_demilestoned_issue_milestone *)
-module Webhook_issues_demilestoned_issue_milestone : sig
+@canonical Github_api.Webhook_issues_reopened_issue_milestone *)
+module Webhook_issues_reopened_issue_milestone : sig
   type t = {
     closed_at : Ptime.t option;
     closed_issues : int;
     created_at : Ptime.t option;
-    creator : Webhook_issues_demilestoned_issue_milestone_creator.t option;
+    creator : Webhook_issues_reopened_issue_milestone_creator.t option;
     description : string option;
     due_on : Ptime.t option;
     html_url : string;
@@ -2718,8 +2638,7 @@ module Webhook_issues_demilestoned_issue_milestone : sig
     node_id : string;
     number : int;  (** The number of the milestone. *)
     open_issues : int;
-    state : Webhooks_issue_milestone_state.t;
-        (** The state of the milestone. *)
+    state : Webhooks_milestone_state.t;  (** The state of the milestone. *)
     title : string;  (** The title of the milestone. *)
     updated_at : Ptime.t option;
     url : string;
@@ -2732,7 +2651,7 @@ module Webhook_issues_demilestoned_issue_milestone : sig
     ?closed_at:Ptime.t ->
     closed_issues:int ->
     ?created_at:Ptime.t ->
-    ?creator:Webhook_issues_demilestoned_issue_milestone_creator.t ->
+    ?creator:Webhook_issues_reopened_issue_milestone_creator.t ->
     ?description:string ->
     ?due_on:Ptime.t ->
     html_url:string ->
@@ -2741,7 +2660,7 @@ module Webhook_issues_demilestoned_issue_milestone : sig
     node_id:string ->
     number:int ->
     open_issues:int ->
-    state:Webhooks_issue_milestone_state.t ->
+    state:Webhooks_milestone_state.t ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
@@ -2752,8 +2671,8 @@ end
 
 (** Type of the [events] member of {!Github_api.Webhook_issues_demilestoned_issue_performed_via_github_app.t}.
 
-@canonical Github_api.Webhook_issues_demilestoned_issue_performed_via_github_app_events_item *)
-module Webhook_issues_demilestoned_issue_performed_via_github_app_events_item : sig
+@canonical Github_api.Webhook_issues_unlocked_issue_performed_via_github_app_events_item *)
+module Webhook_issues_unlocked_issue_performed_via_github_app_events_item : sig
   type t =
     | Branch_protection_rule
     | Check_run
@@ -2814,8 +2733,8 @@ end
 
 (** Type of the [owner] member of {!Github_api.Webhook_issues_demilestoned_issue_performed_via_github_app.t}.
 
-@canonical Github_api.Webhook_issues_demilestoned_issue_performed_via_github_app_owner *)
-module Webhook_issues_demilestoned_issue_performed_via_github_app_owner : sig
+@canonical Github_api.Webhooks_release_1_author *)
+module Webhooks_release_1_author : sig
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -2836,7 +2755,7 @@ module Webhook_issues_demilestoned_issue_performed_via_github_app_owner : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t option;
+    type_ : Schemas_4ab6ada6.Webhooks_user_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -2864,7 +2783,7 @@ module Webhook_issues_demilestoned_issue_performed_via_github_app_owner : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t ->
+    ?type_:Schemas_4ab6ada6.Webhooks_user_type.t ->
     ?url:string ->
     ?user_view_type:string ->
     unit ->
@@ -2880,8 +2799,7 @@ module Webhook_issues_demilestoned_issue_performed_via_github_app : sig
     created_at : Ptime.t option;
     description : string option;
     events :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_events_item.t
-      list
+      Webhook_issues_unlocked_issue_performed_via_github_app_events_item.t list
       option;
         (** The list of events for the GitHub app *)
     external_url : string option;
@@ -2889,8 +2807,7 @@ module Webhook_issues_demilestoned_issue_performed_via_github_app : sig
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option;
+    owner : Webhooks_release_1_author.t option;
     permissions : Webhooks_issue_performed_via_github_app_permissions.t option;
         (** The set of permissions for the GitHub app *)
     slug : string option;  (** The slug name of the GitHub app *)
@@ -2904,14 +2821,13 @@ module Webhook_issues_demilestoned_issue_performed_via_github_app : sig
     ?created_at:Ptime.t ->
     ?description:string ->
     ?events:
-      Webhook_issues_demilestoned_issue_performed_via_github_app_events_item.t
-      list ->
+      Webhook_issues_unlocked_issue_performed_via_github_app_events_item.t list ->
     ?external_url:string ->
     html_url:string ->
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t ->
+    ?owner:Webhooks_release_1_author.t ->
     ?permissions:Webhooks_issue_performed_via_github_app_permissions.t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
@@ -2922,8 +2838,8 @@ end
 
 (** Type of the [reactions] member of {!Github_api.Webhook_issues_demilestoned_issue.t}.
 
-@canonical Github_api.Webhook_issues_demilestoned_issue_reactions *)
-module Webhook_issues_demilestoned_issue_reactions : sig
+@canonical Github_api.Webhooks_release_1_reactions *)
+module Webhooks_release_1_reactions : sig
   type t = {
     v1 : int;
     v1_2 : int;
@@ -2958,8 +2874,8 @@ end
 
 (** Type of the [user] member of {!Github_api.Webhook_issues_demilestoned_issue.t}.
 
-@canonical Github_api.Webhook_issues_demilestoned_issue_user *)
-module Webhook_issues_demilestoned_issue_user : sig
+@canonical Github_api.Webhook_issues_reopened_issue_user *)
+module Webhook_issues_reopened_issue_user : sig
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -2980,7 +2896,7 @@ module Webhook_issues_demilestoned_issue_user : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Webhook_issue_comment_created_issue_assignee_type.t option;
+    type_ : Webhooks_user_mannequin_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -3008,7 +2924,7 @@ module Webhook_issues_demilestoned_issue_user : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Webhook_issue_comment_created_issue_assignee_type.t ->
+    ?type_:Webhooks_user_mannequin_type.t ->
     ?url:string ->
     ?user_view_type:string ->
     unit ->
@@ -3035,18 +2951,18 @@ module Webhook_issues_demilestoned_issue : sig
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issues_demilestoned_issue_labels_item.t option list option;
+    labels : Webhook_issues_locked_issue_labels_item.t option list option;
     labels_url : string;
     locked : bool option;
-    milestone : Webhook_issues_demilestoned_issue_milestone.t option;
+    milestone : Webhook_issues_reopened_issue_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
     number : int;
     performed_via_github_app :
       Webhook_issues_demilestoned_issue_performed_via_github_app.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issues_demilestoned_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhooks_release_1_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
         (** Comments provide a way for people to collaborate on an issue. *)
@@ -3056,7 +2972,7 @@ module Webhook_issues_demilestoned_issue : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -3065,7 +2981,7 @@ module Webhook_issues_demilestoned_issue : sig
         (** The type assigned to the issue. This is only present for issues in repositories where issue types are supported. *)
     updated_at : Ptime.t option;
     url : string;  (** URL for the issue *)
-    user : Webhook_issues_demilestoned_issue_user.t option;
+    user : Webhook_issues_reopened_issue_user.t option;
   }
 
   val jsont : t Jsont.t
@@ -3085,30 +3001,30 @@ module Webhook_issues_demilestoned_issue : sig
     events_url:string ->
     html_url:string ->
     id:int64 ->
-    ?labels:Webhook_issues_demilestoned_issue_labels_item.t option list ->
+    ?labels:Webhook_issues_locked_issue_labels_item.t option list ->
     labels_url:string ->
     ?locked:bool ->
-    ?milestone:Webhook_issues_demilestoned_issue_milestone.t ->
+    ?milestone:Webhook_issues_reopened_issue_milestone.t ->
     node_id:string ->
     number:int ->
     ?performed_via_github_app:
       Webhook_issues_demilestoned_issue_performed_via_github_app.t ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
-    reactions:Webhook_issues_demilestoned_issue_reactions.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
+    reactions:Webhooks_release_1_reactions.t ->
     repository_url:string ->
     ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
     ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Webhooks_issue_status.t ->
-    ?state:Webhook_issue_comment_created_issue_state.t ->
+    ?state:Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
     ?type_:Schemas_6ee156b4.Issue_type.t ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Webhook_issues_demilestoned_issue_user.t ->
+    ?user:Webhook_issues_reopened_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -3122,7 +3038,7 @@ module Webhooks_milestone : sig
     closed_at : Ptime.t option;
     closed_issues : int;
     created_at : Ptime.t option;
-    creator : Webhook_issue_comment_created_issue_assignee.t option;
+    creator : Webhooks_issue_assignee.t option;
     description : string option;
     due_on : Ptime.t option;
     html_url : string;
@@ -3131,8 +3047,7 @@ module Webhooks_milestone : sig
     node_id : string;
     number : int;  (** The number of the milestone. *)
     open_issues : int;
-    state : Webhooks_issue_milestone_state.t;
-        (** The state of the milestone. *)
+    state : Webhooks_milestone_state.t;  (** The state of the milestone. *)
     title : string;  (** The title of the milestone. *)
     updated_at : Ptime.t option;
     url : string;
@@ -3145,7 +3060,7 @@ module Webhooks_milestone : sig
     ?closed_at:Ptime.t ->
     closed_issues:int ->
     ?created_at:Ptime.t ->
-    ?creator:Webhook_issue_comment_created_issue_assignee.t ->
+    ?creator:Webhooks_issue_assignee.t ->
     ?description:string ->
     ?due_on:Ptime.t ->
     html_url:string ->
@@ -3154,7 +3069,7 @@ module Webhooks_milestone : sig
     node_id:string ->
     number:int ->
     open_issues:int ->
-    state:Webhooks_issue_milestone_state.t ->
+    state:Webhooks_milestone_state.t ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
@@ -3166,7 +3081,7 @@ end
 (** @canonical Github_api.Webhook_issues_demilestoned *)
 module Webhook_issues_demilestoned : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["demilestoned"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3186,7 +3101,6 @@ module Webhook_issues_demilestoned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Webhook_issues_demilestoned_issue.t ->
@@ -3234,8 +3148,8 @@ end
 
 (** Type of the [assignees] member of {!Github_api.Webhook_issues_edited_issue.t}.
 
-@canonical Github_api.Webhook_issues_edited_issue_assignees_item *)
-module Webhook_issues_edited_issue_assignees_item : sig
+@canonical Github_api.Webhooks_pull_request_5_assignees_item *)
+module Webhooks_pull_request_5_assignees_item : sig
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -3256,7 +3170,7 @@ module Webhook_issues_edited_issue_assignees_item : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Webhook_issue_comment_created_issue_assignee_type.t option;
+    type_ : Webhooks_user_mannequin_type.t option;
     url : string option;
   }
 
@@ -3283,7 +3197,7 @@ module Webhook_issues_edited_issue_assignees_item : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Webhook_issue_comment_created_issue_assignee_type.t ->
+    ?type_:Webhooks_user_mannequin_type.t ->
     ?url:string ->
     unit ->
     t
@@ -3371,7 +3285,7 @@ module Webhook_issues_edited_issue_performed_via_github_app : sig
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Webhooks_issue_performed_via_github_app_permissions.t option;
         (** The set of permissions for the GitHub app *)
     slug : string option;  (** The slug name of the GitHub app *)
@@ -3391,7 +3305,7 @@ module Webhook_issues_edited_issue_performed_via_github_app : sig
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Webhooks_issue_performed_via_github_app_permissions.t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
@@ -3406,8 +3320,8 @@ end
 module Webhook_issues_edited_issue : sig
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
-    assignees : Webhook_issues_edited_issue_assignees_item.t option list;
+    assignee : Webhooks_issue_assignee.t option;
+    assignees : Webhooks_pull_request_5_assignees_item.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string option;  (** Contents of the issue *)
@@ -3429,7 +3343,7 @@ module Webhook_issues_edited_issue : sig
     performed_via_github_app :
       Webhook_issues_edited_issue_performed_via_github_app.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
+    pull_request : Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
@@ -3440,7 +3354,7 @@ module Webhook_issues_edited_issue : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -3449,7 +3363,7 @@ module Webhook_issues_edited_issue : sig
     title : string;  (** Title of the issue *)
     updated_at : Ptime.t option;
     url : string;  (** URL for the issue *)
-    user : Webhooks_issue_comment_user.t option;
+    user : Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
@@ -3457,8 +3371,8 @@ module Webhook_issues_edited_issue : sig
 
   val make :
     ?active_lock_reason:Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Webhook_issue_comment_created_issue_assignee.t ->
-    assignees:Webhook_issues_edited_issue_assignees_item.t option list ->
+    ?assignee:Webhooks_issue_assignee.t ->
+    assignees:Webhooks_pull_request_5_assignees_item.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     ?closed_at:Ptime.t ->
@@ -3477,7 +3391,7 @@ module Webhook_issues_edited_issue : sig
     number:int ->
     ?performed_via_github_app:
       Webhook_issues_edited_issue_performed_via_github_app.t ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
     reactions:Schemas_4ab6ada6.Discussion_reactions.t ->
     repository_url:string ->
     ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
@@ -3485,14 +3399,14 @@ module Webhook_issues_edited_issue : sig
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Webhooks_issue_status.t ->
-    ?state:Webhook_issue_comment_created_issue_state.t ->
+    ?state:Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     ?type_:Schemas_6ee156b4.Issue_type.t ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Webhooks_issue_comment_user.t ->
+    ?user:Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -3501,7 +3415,7 @@ end
 (** @canonical Github_api.Webhook_issues_edited *)
 module Webhook_issues_edited : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["edited"]: [make] sets it. *)
     changes : Webhook_issues_edited_changes.t;  (** The changes to the issue. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
@@ -3521,7 +3435,6 @@ module Webhook_issues_edited : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Webhook_issues_edited_changes.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3770,7 +3683,7 @@ end
 (** @canonical Github_api.Webhook_issues_field_added *)
 module Webhook_issues_field_added : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["field_added"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3794,7 +3707,6 @@ module Webhook_issues_field_added : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Webhooks_issue.t ->
@@ -3869,7 +3781,7 @@ end
 (** @canonical Github_api.Webhook_issues_field_removed *)
 module Webhook_issues_field_removed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["field_removed"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -3891,7 +3803,6 @@ module Webhook_issues_field_removed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Webhooks_issue.t ->
@@ -4022,7 +3933,7 @@ module Webhook_issues_labeled_issue_performed_via_github_app : sig
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Webhooks_issue_performed_via_github_app_permissions.t option;
         (** The set of permissions for the GitHub app *)
     slug : string option;  (** The slug name of the GitHub app *)
@@ -4042,7 +3953,7 @@ module Webhook_issues_labeled_issue_performed_via_github_app : sig
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:Webhooks_issue_performed_via_github_app_permissions.t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
@@ -4057,8 +3968,8 @@ end
 module Webhook_issues_labeled_issue : sig
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
-    assignees : Webhook_issues_edited_issue_assignees_item.t option list;
+    assignee : Webhooks_issue_assignee.t option;
+    assignees : Webhooks_pull_request_5_assignees_item.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string option;  (** Contents of the issue *)
@@ -4080,7 +3991,7 @@ module Webhook_issues_labeled_issue : sig
     performed_via_github_app :
       Webhook_issues_labeled_issue_performed_via_github_app.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
+    pull_request : Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
@@ -4091,7 +4002,7 @@ module Webhook_issues_labeled_issue : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -4100,7 +4011,7 @@ module Webhook_issues_labeled_issue : sig
     title : string;  (** Title of the issue *)
     updated_at : Ptime.t option;
     url : string;  (** URL for the issue *)
-    user : Webhooks_issue_comment_user.t option;
+    user : Webhooks_issue_user.t option;
   }
 
   val jsont : t Jsont.t
@@ -4108,8 +4019,8 @@ module Webhook_issues_labeled_issue : sig
 
   val make :
     ?active_lock_reason:Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Webhook_issue_comment_created_issue_assignee.t ->
-    assignees:Webhook_issues_edited_issue_assignees_item.t option list ->
+    ?assignee:Webhooks_issue_assignee.t ->
+    assignees:Webhooks_pull_request_5_assignees_item.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     ?closed_at:Ptime.t ->
@@ -4128,7 +4039,7 @@ module Webhook_issues_labeled_issue : sig
     number:int ->
     ?performed_via_github_app:
       Webhook_issues_labeled_issue_performed_via_github_app.t ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
     reactions:Schemas_4ab6ada6.Discussion_reactions.t ->
     repository_url:string ->
     ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
@@ -4136,14 +4047,14 @@ module Webhook_issues_labeled_issue : sig
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Webhooks_issue_status.t ->
-    ?state:Webhook_issue_comment_created_issue_state.t ->
+    ?state:Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     ?type_:Schemas_6ee156b4.Issue_type.t ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
-    ?user:Webhooks_issue_comment_user.t ->
+    ?user:Webhooks_issue_user.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -4152,7 +4063,7 @@ end
 (** @canonical Github_api.Webhook_issues_labeled *)
 module Webhook_issues_labeled : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["labeled"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -4171,7 +4082,6 @@ module Webhook_issues_labeled : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Webhook_issues_labeled_issue.t ->
@@ -4192,8 +4102,7 @@ module Webhook_issues_locked_issue_milestone : sig
     closed_at : Ptime.t option;
     closed_issues : int;
     created_at : Ptime.t option;
-    creator :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option;
+    creator : Webhooks_release_1_author.t option;
     description : string option;
     due_on : Ptime.t option;
     html_url : string;
@@ -4202,8 +4111,7 @@ module Webhook_issues_locked_issue_milestone : sig
     node_id : string;
     number : int;  (** The number of the milestone. *)
     open_issues : int;
-    state : Webhooks_issue_milestone_state.t;
-        (** The state of the milestone. *)
+    state : Webhooks_milestone_state.t;  (** The state of the milestone. *)
     title : string;  (** The title of the milestone. *)
     updated_at : Ptime.t option;
     url : string;
@@ -4216,7 +4124,7 @@ module Webhook_issues_locked_issue_milestone : sig
     ?closed_at:Ptime.t ->
     closed_issues:int ->
     ?created_at:Ptime.t ->
-    ?creator:Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t ->
+    ?creator:Webhooks_release_1_author.t ->
     ?description:string ->
     ?due_on:Ptime.t ->
     html_url:string ->
@@ -4225,7 +4133,7 @@ module Webhook_issues_locked_issue_milestone : sig
     node_id:string ->
     number:int ->
     open_issues:int ->
-    state:Webhooks_issue_milestone_state.t ->
+    state:Webhooks_milestone_state.t ->
     title:string ->
     ?updated_at:Ptime.t ->
     url:string ->
@@ -4314,11 +4222,10 @@ module Webhook_issues_locked_issue_performed_via_github_app : sig
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option;
+    owner : Webhooks_release_1_author.t option;
     permissions :
       Schemas_webhooks_2
-      .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+      .Webhook_issues_locked_issue_performed_via_github_app_permissions
       .t
       option;
         (** The set of permissions for the GitHub app *)
@@ -4339,10 +4246,10 @@ module Webhook_issues_locked_issue_performed_via_github_app : sig
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t ->
+    ?owner:Webhooks_release_1_author.t ->
     ?permissions:
       Schemas_webhooks_2
-      .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+      .Webhook_issues_locked_issue_performed_via_github_app_permissions
       .t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
@@ -4375,7 +4282,7 @@ module Webhook_issues_locked_issue_user : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t option;
+    type_ : Schemas_4ab6ada6.Webhooks_user_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -4403,7 +4310,7 @@ module Webhook_issues_locked_issue_user : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t ->
+    ?type_:Schemas_4ab6ada6.Webhooks_user_type.t ->
     ?url:string ->
     ?user_view_type:string ->
     unit ->
@@ -4417,11 +4324,8 @@ end
 module Webhook_issues_locked_issue : sig
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option;
-    assignees :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option
-      list;
+    assignee : Webhooks_release_1_author.t option;
+    assignees : Webhooks_release_1_author.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string option;  (** Contents of the issue *)
@@ -4433,7 +4337,7 @@ module Webhook_issues_locked_issue : sig
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issues_demilestoned_issue_labels_item.t option list option;
+    labels : Webhook_issues_locked_issue_labels_item.t option list option;
     labels_url : string;
     locked : bool;
     milestone : Webhook_issues_locked_issue_milestone.t option;
@@ -4443,8 +4347,8 @@ module Webhook_issues_locked_issue : sig
     performed_via_github_app :
       Webhook_issues_locked_issue_performed_via_github_app.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issues_demilestoned_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhooks_release_1_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
         (** Comments provide a way for people to collaborate on an issue. *)
@@ -4454,7 +4358,7 @@ module Webhook_issues_locked_issue : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -4471,10 +4375,8 @@ module Webhook_issues_locked_issue : sig
 
   val make :
     ?active_lock_reason:Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t ->
-    assignees:
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option
-      list ->
+    ?assignee:Webhooks_release_1_author.t ->
+    assignees:Webhooks_release_1_author.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     ?closed_at:Ptime.t ->
@@ -4485,7 +4387,7 @@ module Webhook_issues_locked_issue : sig
     events_url:string ->
     html_url:string ->
     id:int64 ->
-    ?labels:Webhook_issues_demilestoned_issue_labels_item.t option list ->
+    ?labels:Webhook_issues_locked_issue_labels_item.t option list ->
     labels_url:string ->
     locked:bool ->
     ?milestone:Webhook_issues_locked_issue_milestone.t ->
@@ -4493,15 +4395,15 @@ module Webhook_issues_locked_issue : sig
     number:int ->
     ?performed_via_github_app:
       Webhook_issues_locked_issue_performed_via_github_app.t ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
-    reactions:Webhook_issues_demilestoned_issue_reactions.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
+    reactions:Webhooks_release_1_reactions.t ->
     repository_url:string ->
     ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
     ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Webhooks_issue_status.t ->
-    ?state:Webhook_issue_comment_created_issue_state.t ->
+    ?state:Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     ?type_:Schemas_6ee156b4.Issue_type.t ->
@@ -4517,7 +4419,7 @@ end
 (** @canonical Github_api.Webhook_issues_locked *)
 module Webhook_issues_locked : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["locked"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -4535,7 +4437,6 @@ module Webhook_issues_locked : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Webhook_issues_locked_issue.t ->
@@ -4549,8 +4450,8 @@ end
 
 (** Type of the [assignee] member of {!Github_api.Webhook_issues_milestoned_issue.t}.
 
-@canonical Github_api.Webhook_issues_milestoned_issue_assignee *)
-module Webhook_issues_milestoned_issue_assignee : sig
+@canonical Github_api.Webhooks_alert_dismisser *)
+module Webhooks_alert_dismisser : sig
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -4571,7 +4472,7 @@ module Webhook_issues_milestoned_issue_assignee : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t option;
+    type_ : Schemas_4ab6ada6.Webhooks_user_type.t option;
     url : string option;
   }
 
@@ -4598,7 +4499,7 @@ module Webhook_issues_milestoned_issue_assignee : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t ->
+    ?type_:Schemas_4ab6ada6.Webhooks_user_type.t ->
     ?url:string ->
     unit ->
     t
@@ -4621,8 +4522,7 @@ module Webhook_issues_milestoned_issue_performed_via_github_app : sig
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option;
+    owner : Webhooks_release_1_author.t option;
     permissions : Webhooks_issue_performed_via_github_app_permissions.t option;
         (** The set of permissions for the GitHub app *)
     slug : string option;  (** The slug name of the GitHub app *)
@@ -4642,7 +4542,7 @@ module Webhook_issues_milestoned_issue_performed_via_github_app : sig
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t ->
+    ?owner:Webhooks_release_1_author.t ->
     ?permissions:Webhooks_issue_performed_via_github_app_permissions.t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
@@ -4657,8 +4557,8 @@ end
 module Webhook_issues_milestoned_issue : sig
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee : Webhook_issues_milestoned_issue_assignee.t option;
-    assignees : Webhook_issues_milestoned_issue_assignee.t option list;
+    assignee : Webhooks_alert_dismisser.t option;
+    assignees : Webhooks_alert_dismisser.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
         (** How the author is associated with the repository. *)
     body : string option;  (** Contents of the issue *)
@@ -4670,18 +4570,18 @@ module Webhook_issues_milestoned_issue : sig
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issues_demilestoned_issue_labels_item.t option list option;
+    labels : Webhook_issues_locked_issue_labels_item.t option list option;
     labels_url : string;
     locked : bool option;
-    milestone : Webhook_issues_demilestoned_issue_milestone.t option;
+    milestone : Webhook_issues_reopened_issue_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string;
     number : int;
     performed_via_github_app :
       Webhook_issues_milestoned_issue_performed_via_github_app.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issues_demilestoned_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhooks_release_1_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
         (** Comments provide a way for people to collaborate on an issue. *)
@@ -4691,7 +4591,7 @@ module Webhook_issues_milestoned_issue : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -4708,8 +4608,8 @@ module Webhook_issues_milestoned_issue : sig
 
   val make :
     ?active_lock_reason:Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Webhook_issues_milestoned_issue_assignee.t ->
-    assignees:Webhook_issues_milestoned_issue_assignee.t option list ->
+    ?assignee:Webhooks_alert_dismisser.t ->
+    assignees:Webhooks_alert_dismisser.t option list ->
     author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     ?closed_at:Ptime.t ->
@@ -4720,23 +4620,23 @@ module Webhook_issues_milestoned_issue : sig
     events_url:string ->
     html_url:string ->
     id:int64 ->
-    ?labels:Webhook_issues_demilestoned_issue_labels_item.t option list ->
+    ?labels:Webhook_issues_locked_issue_labels_item.t option list ->
     labels_url:string ->
     ?locked:bool ->
-    ?milestone:Webhook_issues_demilestoned_issue_milestone.t ->
+    ?milestone:Webhook_issues_reopened_issue_milestone.t ->
     node_id:string ->
     number:int ->
     ?performed_via_github_app:
       Webhook_issues_milestoned_issue_performed_via_github_app.t ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
-    reactions:Webhook_issues_demilestoned_issue_reactions.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
+    reactions:Webhooks_release_1_reactions.t ->
     repository_url:string ->
     ?pinned_comment:Schemas_602fe12b.Issue_comment.t ->
     ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Webhooks_issue_status.t ->
-    ?state:Webhook_issue_comment_created_issue_state.t ->
+    ?state:Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     title:string ->
@@ -4752,7 +4652,7 @@ end
 (** @canonical Github_api.Webhook_issues_milestoned *)
 module Webhook_issues_milestoned : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["milestoned"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -4772,7 +4672,6 @@ module Webhook_issues_milestoned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     issue:Webhook_issues_milestoned_issue.t ->
@@ -4787,14 +4686,13 @@ end
 
 (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
 
-@canonical Github_api.Webhook_issues_opened_changes_old_issue_performed_via_github_app *)
-module Webhook_issues_opened_changes_old_issue_performed_via_github_app : sig
+@canonical Github_api.Webhooks_issue_2_performed_via_github_app *)
+module Webhooks_issue_2_performed_via_github_app : sig
   type t = {
     created_at : Ptime.t option;
     description : string option;
     events :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_events_item.t
-      list
+      Webhook_issues_unlocked_issue_performed_via_github_app_events_item.t list
       option;
         (** The list of events for the GitHub app *)
     external_url : string option;
@@ -4802,10 +4700,10 @@ module Webhook_issues_opened_changes_old_issue_performed_via_github_app : sig
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions :
       Schemas_webhooks_2
-      .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+      .Webhook_issues_locked_issue_performed_via_github_app_permissions
       .t
       option;
         (** The set of permissions for the GitHub app *)
@@ -4820,17 +4718,16 @@ module Webhook_issues_opened_changes_old_issue_performed_via_github_app : sig
     ?created_at:Ptime.t ->
     ?description:string ->
     ?events:
-      Webhook_issues_demilestoned_issue_performed_via_github_app_events_item.t
-      list ->
+      Webhook_issues_unlocked_issue_performed_via_github_app_events_item.t list ->
     ?external_url:string ->
     html_url:string ->
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:
       Schemas_webhooks_2
-      .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+      .Webhook_issues_locked_issue_performed_via_github_app_permissions
       .t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
@@ -4845,9 +4742,8 @@ end
 module Webhook_issues_opened_changes_old_issue : sig
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
-    assignees :
-      Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list option;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
+    assignees : Schemas_4ab6ada6.Webhooks_release_author.t option list option;
     author_association :
       Schemas_4ab6ada6.Discussion_author_association.t option;
         (** How the author is associated with the repository. *)
@@ -4860,17 +4756,17 @@ module Webhook_issues_opened_changes_old_issue : sig
     events_url : string option;
     html_url : string option;
     id : int64;
-    labels : Webhook_issue_comment_created_issue_labels_item.t list option;
+    labels : Webhooks_pull_request_5_labels_item.t list option;
     labels_url : string option;
     locked : bool option;
-    milestone : Webhook_issues_deleted_issue_milestone.t option;
+    milestone : Webhooks_issue_2_milestone.t option;
         (** A collection of related issues and pull requests. *)
     node_id : string option;
     number : int;
     performed_via_github_app :
-      Webhook_issues_opened_changes_old_issue_performed_via_github_app.t option;
+      Webhooks_issue_2_performed_via_github_app.t option;
         (** GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub apps are first class actors within GitHub. *)
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
+    pull_request : Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t option;
     repository_url : string option;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
@@ -4879,7 +4775,7 @@ module Webhook_issues_opened_changes_old_issue : sig
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
         (** The status of the issue, or [null] if it has none. Issue statuses are in public preview and subject to change. *)
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
         (** State of the issue; either 'open' or 'closed' *)
     state_reason : string option;
     timeline_url : string option;
@@ -4898,8 +4794,8 @@ module Webhook_issues_opened_changes_old_issue : sig
 
   val make :
     ?active_lock_reason:Webhooks_issue_active_lock_reason.t ->
-    ?assignee:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
-    ?assignees:Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list ->
+    ?assignee:Schemas_4ab6ada6.Webhooks_release_author.t ->
+    ?assignees:Schemas_4ab6ada6.Webhooks_release_author.t option list ->
     ?author_association:Schemas_4ab6ada6.Discussion_author_association.t ->
     ?body:string ->
     ?closed_at:Ptime.t ->
@@ -4910,22 +4806,21 @@ module Webhook_issues_opened_changes_old_issue : sig
     ?events_url:string ->
     ?html_url:string ->
     id:int64 ->
-    ?labels:Webhook_issue_comment_created_issue_labels_item.t list ->
+    ?labels:Webhooks_pull_request_5_labels_item.t list ->
     ?labels_url:string ->
     ?locked:bool ->
-    ?milestone:Webhook_issues_deleted_issue_milestone.t ->
+    ?milestone:Webhooks_issue_2_milestone.t ->
     ?node_id:string ->
     number:int ->
-    ?performed_via_github_app:
-      Webhook_issues_opened_changes_old_issue_performed_via_github_app.t ->
-    ?pull_request:Webhook_issue_comment_created_issue_pull_request.t ->
+    ?performed_via_github_app:Webhooks_issue_2_performed_via_github_app.t ->
+    ?pull_request:Webhooks_issue_pull_request.t ->
     ?reactions:Schemas_4ab6ada6.Discussion_reactions.t ->
     ?repository_url:string ->
     ?sub_issues_summary:Schemas_602fe12b.Sub_issues_summary.t ->
     ?issue_dependencies_summary:Schemas_602fe12b.Issue_dependencies_summary.t ->
     ?issue_field_values:Schemas_602fe12b.Issue_field_value.t list ->
     ?status:Webhooks_issue_status.t ->
-    ?state:Webhook_issue_comment_created_issue_state.t ->
+    ?state:Webhooks_issue_state.t ->
     ?state_reason:string ->
     ?timeline_url:string ->
     ?title:string ->
@@ -4941,8 +4836,8 @@ end
 
 (** Type of the [created_at] member of {!Github_api.Webhook_issues_opened_changes_old_repository.t}.
 
-@canonical Github_api.Webhook_issues_opened_changes_old_repository_created_at *)
-module Webhook_issues_opened_changes_old_repository_created_at : sig
+@canonical Github_api.Webhooks_pull_request_5_base_repo_created_at *)
+module Webhooks_pull_request_5_base_repo_created_at : sig
   type t =
     | Int of int64
     | Date_time of Ptime.t

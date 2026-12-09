@@ -7,9 +7,6 @@
 module Billing_ai_credit_usage_report_org =
   Schemas_billing.Billing_ai_credit_usage_report_org
 
-module Billing_ai_credit_usage_report_org_time_period =
-  Schemas_billing.Billing_ai_credit_usage_report_org_time_period
-
 module Billing_ai_credit_usage_report_org_usage_items_item =
   Schemas_billing.Billing_ai_credit_usage_report_org_usage_items_item
 
@@ -38,6 +35,9 @@ module Billing_usage_report_user_usage_items_item =
 module Billing_usage_summary_report_org =
   Schemas_billing.Billing_usage_summary_report_org
 
+module Billing_usage_summary_report_org_time_period =
+  Schemas_billing.Billing_usage_summary_report_org_time_period
+
 module Billing_usage_summary_report_org_usage_items_item =
   Schemas_billing.Billing_usage_summary_report_org_usage_items_item
 
@@ -53,9 +53,6 @@ module Create_budget_budget = Schemas_billing.Create_budget_budget
 module Create_budget_budget_budget_alerting =
   Schemas_billing.Create_budget_budget_budget_alerting
 
-module Create_budget_budget_budget_scope =
-  Schemas_billing.Create_budget_budget_budget_scope
-
 module Delete_budget = Schemas_billing.Delete_budget
 module Get_all_budgets = Schemas_billing.Get_all_budgets
 
@@ -64,6 +61,7 @@ module Get_all_budgets_effective_budget =
 
 module Get_budget = Schemas_billing.Get_budget
 module Get_budget_budget_alerting = Schemas_billing.Get_budget_budget_alerting
+module Get_budget_budget_scope = Schemas_billing.Get_budget_budget_scope
 module Update_budget = Schemas_billing.Update_budget
 module Update_budget_budget = Schemas_billing.Update_budget_budget
 

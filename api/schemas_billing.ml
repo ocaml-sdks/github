@@ -2,11 +2,11 @@
 
 [@@@warning "-30"]
 
-module Billing_ai_credit_usage_report_org_time_period = struct
+module Billing_usage_summary_report_org_time_period = struct
   type t = { year : int; month : int option; day : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_ai_credit_usage_report_org_time_period"
+    Jsont.Object.map ~kind:"Billing_usage_summary_report_org_time_period"
       (fun year month day -> { year; month; day })
     |> Jsont.Object.mem "year" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.year)
@@ -154,7 +154,7 @@ end
 
 module Billing_ai_credit_usage_report_org = struct
   type t = {
-    time_period : Billing_ai_credit_usage_report_org_time_period.t;
+    time_period : Billing_usage_summary_report_org_time_period.t;
     organization : string;
     user : string option;
     product : string option;
@@ -167,8 +167,8 @@ module Billing_ai_credit_usage_report_org = struct
       (fun time_period organization user product model usage_items ->
         { time_period; organization; user; product; model; usage_items })
     |> Jsont.Object.mem "timePeriod"
-         Billing_ai_credit_usage_report_org_time_period.jsont
-         ~enc:(fun (r : t) -> r.time_period)
+         Billing_usage_summary_report_org_time_period.jsont ~enc:(fun (r : t) ->
+           r.time_period)
     |> Jsont.Object.mem "organization" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.organization)
     |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
@@ -393,7 +393,7 @@ module Get_all_budgets = struct
     { budgets; user; effective_budget; has_next_page; total_count }
 end
 
-module Create_budget_budget_budget_scope = struct
+module Get_budget_budget_scope = struct
   type t =
     | Enterprise
     | Organization
@@ -425,8 +425,8 @@ module Create_budget_budget_budget_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_budget_budget_budget_scope" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Get_budget_budget_scope" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Create_budget_budget_budget_alerting = struct
@@ -450,7 +450,7 @@ end
 module Create_budget_budget = struct
   type t = {
     id : string option;
-    budget_scope : Create_budget_budget_budget_scope.t option;
+    budget_scope : Get_budget_budget_scope.t option;
     budget_entity_name : string option;
     user : string option;
     consumed_amount : float option;
@@ -494,7 +494,7 @@ module Create_budget_budget = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "budget_scope"
-         (Jsont.option Create_budget_budget_budget_scope.jsont)
+         (Jsont.option Get_budget_budget_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.budget_scope)
     |> Jsont.Object.mem "budget_entity_name" (Jsont.option Jsont.string)
@@ -582,7 +582,7 @@ end
 module Get_budget = struct
   type t = {
     id : string;
-    budget_scope : Create_budget_budget_budget_scope.t;
+    budget_scope : Get_budget_budget_scope.t;
     budget_entity_name : string;
     user : string option;
     budget_amount : int;
@@ -621,7 +621,7 @@ module Get_budget = struct
         })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "budget_scope" Create_budget_budget_budget_scope.jsont
+    |> Jsont.Object.mem "budget_scope" Get_budget_budget_scope.jsont
          ~enc:(fun (r : t) -> r.budget_scope)
     |> Jsont.Object.mem "budget_entity_name"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -684,7 +684,7 @@ end
 module Update_budget_budget = struct
   type t = {
     id : string option;
-    budget_scope : Create_budget_budget_budget_scope.t option;
+    budget_scope : Get_budget_budget_scope.t option;
     budget_entity_name : string option;
     user : string option;
     consumed_amount : float option;
@@ -728,7 +728,7 @@ module Update_budget_budget = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "budget_scope"
-         (Jsont.option Create_budget_budget_budget_scope.jsont)
+         (Jsont.option Get_budget_budget_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.budget_scope)
     |> Jsont.Object.mem "budget_entity_name" (Jsont.option Jsont.string)
@@ -900,7 +900,7 @@ end
 
 module Billing_premium_request_usage_report_org = struct
   type t = {
-    time_period : Billing_ai_credit_usage_report_org_time_period.t;
+    time_period : Billing_usage_summary_report_org_time_period.t;
     organization : string;
     user : string option;
     product : string option;
@@ -914,8 +914,8 @@ module Billing_premium_request_usage_report_org = struct
       (fun time_period organization user product model usage_items ->
         { time_period; organization; user; product; model; usage_items })
     |> Jsont.Object.mem "timePeriod"
-         Billing_ai_credit_usage_report_org_time_period.jsont
-         ~enc:(fun (r : t) -> r.time_period)
+         Billing_usage_summary_report_org_time_period.jsont ~enc:(fun (r : t) ->
+           r.time_period)
     |> Jsont.Object.mem "organization" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.organization)
     |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
@@ -1126,7 +1126,7 @@ end
 
 module Billing_usage_summary_report_org = struct
   type t = {
-    time_period : Billing_ai_credit_usage_report_org_time_period.t;
+    time_period : Billing_usage_summary_report_org_time_period.t;
     organization : string;
     repository : string option;
     product : string option;
@@ -1139,8 +1139,8 @@ module Billing_usage_summary_report_org = struct
       (fun time_period organization repository product sku usage_items ->
         { time_period; organization; repository; product; sku; usage_items })
     |> Jsont.Object.mem "timePeriod"
-         Billing_ai_credit_usage_report_org_time_period.jsont
-         ~enc:(fun (r : t) -> r.time_period)
+         Billing_usage_summary_report_org_time_period.jsont ~enc:(fun (r : t) ->
+           r.time_period)
     |> Jsont.Object.mem "organization" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.organization)
     |> Jsont.Object.mem "repository" (Jsont.option Jsont.string)
@@ -1166,7 +1166,7 @@ end
 
 module Billing_ai_credit_usage_report_user = struct
   type t = {
-    time_period : Billing_ai_credit_usage_report_org_time_period.t;
+    time_period : Billing_usage_summary_report_org_time_period.t;
     user : string;
     product : string option;
     model : string option;
@@ -1178,8 +1178,8 @@ module Billing_ai_credit_usage_report_user = struct
       (fun time_period user product model usage_items ->
         { time_period; user; product; model; usage_items })
     |> Jsont.Object.mem "timePeriod"
-         Billing_ai_credit_usage_report_org_time_period.jsont
-         ~enc:(fun (r : t) -> r.time_period)
+         Billing_usage_summary_report_org_time_period.jsont ~enc:(fun (r : t) ->
+           r.time_period)
     |> Jsont.Object.mem "user" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
@@ -1202,7 +1202,7 @@ end
 
 module Billing_premium_request_usage_report_user = struct
   type t = {
-    time_period : Billing_ai_credit_usage_report_org_time_period.t;
+    time_period : Billing_usage_summary_report_org_time_period.t;
     user : string;
     product : string option;
     model : string option;
@@ -1215,8 +1215,8 @@ module Billing_premium_request_usage_report_user = struct
       (fun time_period user product model usage_items ->
         { time_period; user; product; model; usage_items })
     |> Jsont.Object.mem "timePeriod"
-         Billing_ai_credit_usage_report_org_time_period.jsont
-         ~enc:(fun (r : t) -> r.time_period)
+         Billing_usage_summary_report_org_time_period.jsont ~enc:(fun (r : t) ->
+           r.time_period)
     |> Jsont.Object.mem "user" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
@@ -1337,7 +1337,7 @@ end
 
 module Billing_usage_summary_report_user = struct
   type t = {
-    time_period : Billing_ai_credit_usage_report_org_time_period.t;
+    time_period : Billing_usage_summary_report_org_time_period.t;
     user : string;
     repository : string option;
     product : string option;
@@ -1350,8 +1350,8 @@ module Billing_usage_summary_report_user = struct
       (fun time_period user repository product sku usage_items ->
         { time_period; user; repository; product; sku; usage_items })
     |> Jsont.Object.mem "timePeriod"
-         Billing_ai_credit_usage_report_org_time_period.jsont
-         ~enc:(fun (r : t) -> r.time_period)
+         Billing_usage_summary_report_org_time_period.jsont ~enc:(fun (r : t) ->
+           r.time_period)
     |> Jsont.Object.mem "user" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "repository" (Jsont.option Jsont.string)

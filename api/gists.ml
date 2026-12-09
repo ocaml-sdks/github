@@ -109,7 +109,8 @@ module Update_body_files_value = struct
          ~enc:(fun (r : t) -> r.filename)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?content ?filename () = { content; filename }
+  let make ?content ?filename () =
+    { content; filename = Stdlib.Option.map Stdlib.Option.some filename }
 end
 
 module Update_body = struct

@@ -14,13 +14,15 @@ Example: [RRR_kwDOAA]. *)
     state : string;
         (** The current state of the review request.
 
-Example: [PENDING]. *)
+Example: [PENDING].
+
+Always ["PENDING"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : node_id:string -> state:string -> unit -> t
+  val make : node_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -260,7 +262,7 @@ Example: [null]. *)
         (** Example: [https://github.com/octocat/Hello-World/pull/12#pullrequestreview-80]. *)
     pull_request_url : string;
         (** Example: [https://api.github.com/repos/octocat/Hello-World/pulls/12]. *)
-    links : Schemas_8f1a7ffd.Pull_request_review_event_review_links.t;
+    links : Schemas_8f1a7ffd.Pull_request_review_links.t;
     submitted_at : Ptime.t option;
     commit_id : string option;
         (** A commit SHA for the review. If the commit object was garbage collected or forcibly deleted, then it no longer exists in Git and this value will be [null].
@@ -287,7 +289,7 @@ Example: [OWNER]. *)
     ?copilot_code_review_effort:string ->
     html_url:string ->
     pull_request_url:string ->
-    links:Schemas_8f1a7ffd.Pull_request_review_event_review_links.t ->
+    links:Schemas_8f1a7ffd.Pull_request_review_links.t ->
     ?submitted_at:Ptime.t ->
     ?commit_id:string ->
     ?body_html:string ->
@@ -349,17 +351,12 @@ module Review_comment : sig
 
 Example: [false]. *)
     copilot_code_review_severity :
-      Schemas_3a918658.Pull_request_review_comment_copilot_code_review_severity
-      .t
-      option;
+      Schemas_3a918658.Review_comment_copilot_code_review_severity.t option;
         (** The Copilot code review severity of this comment, or null if unavailable.
 
 Example: [null]. *)
     copilot_code_review_sources :
-      Schemas_3a918658
-      .Pull_request_review_comment_copilot_code_review_sources_item
-      .t
-      list
+      Schemas_3a918658.Review_comment_copilot_code_review_sources_item.t list
       option;
         (** Sources reported as contributing to this comment; may be incomplete.
 
@@ -398,8 +395,7 @@ Example: [OWNER]. *)
     reactions : Schemas_ed0096a0.Reaction_rollup.t option;
     side : Review_comment_side.t option;
         (** The side of the first line of the range for a multi-line comment. *)
-    start_side :
-      Schemas_6b33a3dd.Pull_request_review_comment_start_side.t option;
+    start_side : Schemas_6b33a3dd.Review_comment_start_side.t option;
         (** The side of the first line of the range for a multi-line comment. *)
     line : int option;
         (** The line of the blob to which the comment applies. The last line of the range for a multi-line comment
@@ -417,8 +413,7 @@ Example: [2]. *)
         (** The original first line of the range for a multi-line comment.
 
 Example: [2]. *)
-    subject_type :
-      Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t option;
+    subject_type : Schemas_6b33a3dd.Review_comment_subject_type.t option;
         (** The level at which the comment is targeted, can be a diff line or a file. *)
   }
 
@@ -428,13 +423,9 @@ Example: [2]. *)
   val make :
     ?is_copilot_code_review:bool ->
     ?copilot_code_review_severity:
-      Schemas_3a918658.Pull_request_review_comment_copilot_code_review_severity
-      .t ->
+      Schemas_3a918658.Review_comment_copilot_code_review_severity.t ->
     ?copilot_code_review_sources:
-      Schemas_3a918658
-      .Pull_request_review_comment_copilot_code_review_sources_item
-      .t
-      list ->
+      Schemas_3a918658.Review_comment_copilot_code_review_sources_item.t list ->
     url:string ->
     ?pull_request_review_id:int64 ->
     id:int64 ->
@@ -458,12 +449,12 @@ Example: [2]. *)
     ?body_html:string ->
     ?reactions:Schemas_ed0096a0.Reaction_rollup.t ->
     ?side:Review_comment_side.t ->
-    ?start_side:Schemas_6b33a3dd.Pull_request_review_comment_start_side.t ->
+    ?start_side:Schemas_6b33a3dd.Review_comment_start_side.t ->
     ?line:int ->
     ?original_line:int ->
     ?start_line:int ->
     ?original_start_line:int ->
-    ?subject_type:Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t ->
+    ?subject_type:Schemas_6b33a3dd.Review_comment_subject_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -501,8 +492,7 @@ end
 module Pull_request_stack_minimal_pull_requests_item : sig
   type t = {
     number : int;
-    state :
-      Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t;
+    state : Schemas_d8b0f170.Pull_request_stack_pull_request_state.t;
     draft : bool;
     merged_at : Ptime.t option;
     head : Pull_request_stack_minimal_pull_requests_item_head.t;
@@ -513,7 +503,7 @@ module Pull_request_stack_minimal_pull_requests_item : sig
 
   val make :
     number:int ->
-    state:Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t ->
+    state:Schemas_d8b0f170.Pull_request_stack_pull_request_state.t ->
     draft:bool ->
     ?merged_at:Ptime.t ->
     head:Pull_request_stack_minimal_pull_requests_item_head.t ->
@@ -559,12 +549,11 @@ module Pull_request_stack_pull_request : sig
     id : int64;
     number : int;
     url : string;
-    head : Schemas_2fbbbe91.Pull_request_minimal_head.t;
-    base : Schemas_2fbbbe91.Pull_request_minimal_head.t;
+    head : Schemas_2fbbbe91.Pull_request_minimal_base.t;
+    base : Schemas_2fbbbe91.Pull_request_minimal_base.t;
     node_id : string;
     title : string;
-    state :
-      Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t;
+    state : Schemas_d8b0f170.Pull_request_stack_pull_request_state.t;
     merged_at : Ptime.t option;
     draft : bool;
     html_url : string;
@@ -578,11 +567,11 @@ module Pull_request_stack_pull_request : sig
     id:int64 ->
     number:int ->
     url:string ->
-    head:Schemas_2fbbbe91.Pull_request_minimal_head.t ->
-    base:Schemas_2fbbbe91.Pull_request_minimal_head.t ->
+    head:Schemas_2fbbbe91.Pull_request_minimal_base.t ->
+    base:Schemas_2fbbbe91.Pull_request_minimal_base.t ->
     node_id:string ->
     title:string ->
-    state:Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state.t ->
+    state:Schemas_d8b0f170.Pull_request_stack_pull_request_state.t ->
     ?merged_at:Ptime.t ->
     draft:bool ->
     html_url:string ->

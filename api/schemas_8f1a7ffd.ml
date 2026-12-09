@@ -2,12 +2,12 @@
 
 [@@@warning "-30"]
 
-module Pull_request_review_event_review_links_html = struct
+module Pull_request_review_links_html = struct
   type t = { href : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_review_event_review_links_html"
-      (fun href -> { href })
+    Jsont.Object.map ~kind:"Pull_request_review_links_html" (fun href ->
+        { href })
     |> Jsont.Object.mem "href" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.href)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -15,20 +15,19 @@ module Pull_request_review_event_review_links_html = struct
   let make ~href () = { href }
 end
 
-module Pull_request_review_event_review_links = struct
+module Pull_request_review_links = struct
   type t = {
-    html : Pull_request_review_event_review_links_html.t;
-    pull_request : Pull_request_review_event_review_links_html.t;
+    html : Pull_request_review_links_html.t;
+    pull_request : Pull_request_review_links_html.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_review_event_review_links"
-      (fun html pull_request -> { html; pull_request })
-    |> Jsont.Object.mem "html" Pull_request_review_event_review_links_html.jsont
+    Jsont.Object.map ~kind:"Pull_request_review_links" (fun html pull_request ->
+        { html; pull_request })
+    |> Jsont.Object.mem "html" Pull_request_review_links_html.jsont
          ~enc:(fun (r : t) -> r.html)
-    |> Jsont.Object.mem "pull_request"
-         Pull_request_review_event_review_links_html.jsont ~enc:(fun (r : t) ->
-           r.pull_request)
+    |> Jsont.Object.mem "pull_request" Pull_request_review_links_html.jsont
+         ~enc:(fun (r : t) -> r.pull_request)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~html ~pull_request () = { html; pull_request }

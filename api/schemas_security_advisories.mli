@@ -176,7 +176,7 @@ module Repository_advisory_create_vulnerabilities_item_package : sig
     name : string option option;
         (** The unique package name within its ecosystem.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -184,7 +184,7 @@ module Repository_advisory_create_vulnerabilities_item_package : sig
 
   val make :
     ecosystem:Schemas_c4c6d51d.Security_advisory_ecosystems.t ->
-    ?name:string option ->
+    ?name:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -200,15 +200,15 @@ module Repository_advisory_create_vulnerabilities_item : sig
     vulnerable_version_range : string option option;
         (** The range of the package versions affected by the vulnerability.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with vulnerable_version_range = Some None }]. *)
     patched_versions : string option option;
         (** The package version(s) that resolve the vulnerability.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with patched_versions = Some None }]. *)
     vulnerable_functions : string list option option;
         (** The functions in the package that are affected.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with vulnerable_functions = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -216,9 +216,9 @@ module Repository_advisory_create_vulnerabilities_item : sig
 
   val make :
     package:Repository_advisory_create_vulnerabilities_item_package.t ->
-    ?vulnerable_version_range:string option ->
-    ?patched_versions:string option ->
-    ?vulnerable_functions:string list option ->
+    ?vulnerable_version_range:string ->
+    ?patched_versions:string ->
+    ?vulnerable_functions:string list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -275,25 +275,25 @@ module Repository_advisory_create : sig
     cve_id : string option option;
         (** The Common Vulnerabilities and Exposures (CVE) ID.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cve_id = Some None }]. *)
     vulnerabilities : Repository_advisory_create_vulnerabilities_item.t list;
         (** A product affected by the vulnerability detailed in a repository security advisory. *)
     cwe_ids : string list option option;
         (** A list of Common Weakness Enumeration (CWE) IDs.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cwe_ids = Some None }]. *)
     credits : Repository_advisory_create_credits_item.t list option option;
         (** A list of users receiving credit for their participation in the security advisory.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with credits = Some None }]. *)
     severity : Repository_advisory_create_severity.t option option;
         (** The severity of the advisory. You must choose between setting this field or [cvss_vector_string].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with severity = Some None }]. *)
     cvss_vector_string : string option option;
         (** The CVSS vector that calculates the severity of the advisory. You must choose between setting this field or [severity].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cvss_vector_string = Some None }]. *)
     start_private_fork : bool option;
         (** Whether to create a temporary private fork of the repository to collaborate on a fix. *)
   }
@@ -304,12 +304,12 @@ module Repository_advisory_create : sig
   val make :
     summary:string ->
     description:string ->
-    ?cve_id:string option ->
+    ?cve_id:string ->
     vulnerabilities:Repository_advisory_create_vulnerabilities_item.t list ->
-    ?cwe_ids:string list option ->
-    ?credits:Repository_advisory_create_credits_item.t list option ->
-    ?severity:Repository_advisory_create_severity.t option ->
-    ?cvss_vector_string:string option ->
+    ?cwe_ids:string list ->
+    ?credits:Repository_advisory_create_credits_item.t list ->
+    ?severity:Repository_advisory_create_severity.t ->
+    ?cvss_vector_string:string ->
     ?start_private_fork:bool ->
     unit ->
     t
@@ -326,19 +326,19 @@ module Private_vulnerability_report_create : sig
       Repository_advisory_create_vulnerabilities_item.t list option option;
         (** An array of products affected by the vulnerability detailed in a repository security advisory.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with vulnerabilities = Some None }]. *)
     cwe_ids : string list option option;
         (** A list of Common Weakness Enumeration (CWE) IDs.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cwe_ids = Some None }]. *)
     severity : Repository_advisory_create_severity.t option option;
         (** The severity of the advisory. You must choose between setting this field or [cvss_vector_string].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with severity = Some None }]. *)
     cvss_vector_string : string option option;
         (** The CVSS vector that calculates the severity of the advisory. You must choose between setting this field or [severity].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cvss_vector_string = Some None }]. *)
     start_private_fork : bool option;
         (** Whether to create a temporary private fork of the repository to collaborate on a fix. The fork is created only if you are permitted to create one; otherwise, this parameter is ignored and the report is still created. *)
   }
@@ -349,11 +349,10 @@ module Private_vulnerability_report_create : sig
   val make :
     summary:string ->
     description:string ->
-    ?vulnerabilities:
-      Repository_advisory_create_vulnerabilities_item.t list option ->
-    ?cwe_ids:string list option ->
-    ?severity:Repository_advisory_create_severity.t option ->
-    ?cvss_vector_string:string option ->
+    ?vulnerabilities:Repository_advisory_create_vulnerabilities_item.t list ->
+    ?cwe_ids:string list ->
+    ?severity:Repository_advisory_create_severity.t ->
+    ?cvss_vector_string:string ->
     ?start_private_fork:bool ->
     unit ->
     t
@@ -389,36 +388,36 @@ module Repository_advisory_update : sig
     cve_id : string option option;
         (** The Common Vulnerabilities and Exposures (CVE) ID.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cve_id = Some None }]. *)
     vulnerabilities :
       Repository_advisory_create_vulnerabilities_item.t list option;
         (** A product affected by the vulnerability detailed in a repository security advisory. *)
     cwe_ids : string list option option;
         (** A list of Common Weakness Enumeration (CWE) IDs.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cwe_ids = Some None }]. *)
     credits : Repository_advisory_create_credits_item.t list option option;
         (** A list of users receiving credit for their participation in the security advisory.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with credits = Some None }]. *)
     severity : Repository_advisory_create_severity.t option option;
         (** The severity of the advisory. You must choose between setting this field or [cvss_vector_string].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with severity = Some None }]. *)
     cvss_vector_string : string option option;
         (** The CVSS vector that calculates the severity of the advisory. You must choose between setting this field or [severity].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cvss_vector_string = Some None }]. *)
     state : Repository_advisory_update_state.t option;
         (** The state of the advisory. *)
     collaborating_users : string list option option;
         (** A list of usernames who have been granted write access to the advisory.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with collaborating_users = Some None }]. *)
     collaborating_teams : string list option option;
         (** A list of team slugs which have been granted write access to the advisory.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with collaborating_teams = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -427,15 +426,15 @@ module Repository_advisory_update : sig
   val make :
     ?summary:string ->
     ?description:string ->
-    ?cve_id:string option ->
+    ?cve_id:string ->
     ?vulnerabilities:Repository_advisory_create_vulnerabilities_item.t list ->
-    ?cwe_ids:string list option ->
-    ?credits:Repository_advisory_create_credits_item.t list option ->
-    ?severity:Repository_advisory_create_severity.t option ->
-    ?cvss_vector_string:string option ->
+    ?cwe_ids:string list ->
+    ?credits:Repository_advisory_create_credits_item.t list ->
+    ?severity:Repository_advisory_create_severity.t ->
+    ?cvss_vector_string:string ->
     ?state:Repository_advisory_update_state.t ->
-    ?collaborating_users:string list option ->
-    ?collaborating_teams:string list option ->
+    ?collaborating_users:string list ->
+    ?collaborating_teams:string list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

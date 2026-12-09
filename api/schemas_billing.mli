@@ -4,8 +4,8 @@
 
 (** Type of the [timePeriod] member of {!Github_api.Billing_ai_credit_usage_report_org.t}.
 
-@canonical Github_api.Billing_ai_credit_usage_report_org_time_period *)
-module Billing_ai_credit_usage_report_org_time_period : sig
+@canonical Github_api.Billing_usage_summary_report_org_time_period *)
+module Billing_usage_summary_report_org_time_period : sig
   type t = {
     year : int;  (** The year for the usage report. *)
     month : int option;  (** The month for the usage report. *)
@@ -78,7 +78,7 @@ end
 (** @canonical Github_api.Billing_ai_credit_usage_report_org *)
 module Billing_ai_credit_usage_report_org : sig
   type t = {
-    time_period : Billing_ai_credit_usage_report_org_time_period.t;
+    time_period : Billing_usage_summary_report_org_time_period.t;
     organization : string;  (** The unique identifier of the organization. *)
     user : string option;  (** The name of the user for the usage report. *)
     product : string option;  (** The product for the usage report. *)
@@ -90,7 +90,7 @@ module Billing_ai_credit_usage_report_org : sig
   (** JSON codec. *)
 
   val make :
-    time_period:Billing_ai_credit_usage_report_org_time_period.t ->
+    time_period:Billing_usage_summary_report_org_time_period.t ->
     organization:string ->
     ?user:string ->
     ?product:string ->
@@ -259,8 +259,8 @@ end
 
 (** The type of scope for the budget
 
-@canonical Github_api.Create_budget_budget_budget_scope *)
-module Create_budget_budget_budget_scope : sig
+@canonical Github_api.Get_budget_budget_scope *)
+module Get_budget_budget_scope : sig
   type t =
     | Enterprise
     | Organization
@@ -309,7 +309,7 @@ end
 module Create_budget_budget : sig
   type t = {
     id : string option;  (** ID of the budget. *)
-    budget_scope : Create_budget_budget_budget_scope.t option;
+    budget_scope : Get_budget_budget_scope.t option;
         (** The type of scope for the budget
 
 Example: [enterprise]. *)
@@ -355,7 +355,7 @@ Example: [2026-12-31]. *)
 
   val make :
     ?id:string ->
-    ?budget_scope:Create_budget_budget_budget_scope.t ->
+    ?budget_scope:Get_budget_budget_scope.t ->
     ?budget_entity_name:string ->
     ?user:string ->
     ?consumed_amount:float ->
@@ -411,7 +411,7 @@ end
 module Get_budget : sig
   type t = {
     id : string;  (** ID of the budget. *)
-    budget_scope : Create_budget_budget_budget_scope.t;
+    budget_scope : Get_budget_budget_scope.t;
         (** The type of scope for the budget
 
 Example: [enterprise]. *)
@@ -449,7 +449,7 @@ Example: [12.5]. *)
 
   val make :
     id:string ->
-    budget_scope:Create_budget_budget_budget_scope.t ->
+    budget_scope:Get_budget_budget_scope.t ->
     budget_entity_name:string ->
     ?user:string ->
     budget_amount:int ->
@@ -491,7 +491,7 @@ end
 module Update_budget_budget : sig
   type t = {
     id : string option;  (** ID of the budget. *)
-    budget_scope : Create_budget_budget_budget_scope.t option;
+    budget_scope : Get_budget_budget_scope.t option;
         (** The type of scope for the budget
 
 Example: [enterprise]. *)
@@ -537,7 +537,7 @@ Example: [2026-12-31]. *)
 
   val make :
     ?id:string ->
-    ?budget_scope:Create_budget_budget_budget_scope.t ->
+    ?budget_scope:Get_budget_budget_scope.t ->
     ?budget_entity_name:string ->
     ?user:string ->
     ?consumed_amount:float ->
@@ -623,7 +623,7 @@ end
 (** @canonical Github_api.Billing_premium_request_usage_report_org *)
 module Billing_premium_request_usage_report_org : sig
   type t = {
-    time_period : Billing_ai_credit_usage_report_org_time_period.t;
+    time_period : Billing_usage_summary_report_org_time_period.t;
     organization : string;  (** The unique identifier of the organization. *)
     user : string option;  (** The name of the user for the usage report. *)
     product : string option;  (** The product for the usage report. *)
@@ -636,7 +636,7 @@ module Billing_premium_request_usage_report_org : sig
   (** JSON codec. *)
 
   val make :
-    time_period:Billing_ai_credit_usage_report_org_time_period.t ->
+    time_period:Billing_usage_summary_report_org_time_period.t ->
     organization:string ->
     ?user:string ->
     ?product:string ->
@@ -736,7 +736,7 @@ end
 (** @canonical Github_api.Billing_usage_summary_report_org *)
 module Billing_usage_summary_report_org : sig
   type t = {
-    time_period : Billing_ai_credit_usage_report_org_time_period.t;
+    time_period : Billing_usage_summary_report_org_time_period.t;
     organization : string;  (** The unique identifier of the organization. *)
     repository : string option;
         (** The name of the repository for the usage report. *)
@@ -749,7 +749,7 @@ module Billing_usage_summary_report_org : sig
   (** JSON codec. *)
 
   val make :
-    time_period:Billing_ai_credit_usage_report_org_time_period.t ->
+    time_period:Billing_usage_summary_report_org_time_period.t ->
     organization:string ->
     ?repository:string ->
     ?product:string ->
@@ -763,7 +763,7 @@ end
 (** @canonical Github_api.Billing_ai_credit_usage_report_user *)
 module Billing_ai_credit_usage_report_user : sig
   type t = {
-    time_period : Billing_ai_credit_usage_report_org_time_period.t;
+    time_period : Billing_usage_summary_report_org_time_period.t;
     user : string;  (** The unique identifier of the user. *)
     product : string option;  (** The product for the usage report. *)
     model : string option;  (** The model for the usage report. *)
@@ -774,7 +774,7 @@ module Billing_ai_credit_usage_report_user : sig
   (** JSON codec. *)
 
   val make :
-    time_period:Billing_ai_credit_usage_report_org_time_period.t ->
+    time_period:Billing_usage_summary_report_org_time_period.t ->
     user:string ->
     ?product:string ->
     ?model:string ->
@@ -787,7 +787,7 @@ end
 (** @canonical Github_api.Billing_premium_request_usage_report_user *)
 module Billing_premium_request_usage_report_user : sig
   type t = {
-    time_period : Billing_ai_credit_usage_report_org_time_period.t;
+    time_period : Billing_usage_summary_report_org_time_period.t;
     user : string;  (** The unique identifier of the user. *)
     product : string option;  (** The product for the usage report. *)
     model : string option;  (** The model for the usage report. *)
@@ -799,7 +799,7 @@ module Billing_premium_request_usage_report_user : sig
   (** JSON codec. *)
 
   val make :
-    time_period:Billing_ai_credit_usage_report_org_time_period.t ->
+    time_period:Billing_usage_summary_report_org_time_period.t ->
     user:string ->
     ?product:string ->
     ?model:string ->
@@ -862,7 +862,7 @@ end
 (** @canonical Github_api.Billing_usage_summary_report_user *)
 module Billing_usage_summary_report_user : sig
   type t = {
-    time_period : Billing_ai_credit_usage_report_org_time_period.t;
+    time_period : Billing_usage_summary_report_org_time_period.t;
     user : string;  (** The unique identifier of the user. *)
     repository : string option;
         (** The name of the repository for the usage report. *)
@@ -875,7 +875,7 @@ module Billing_usage_summary_report_user : sig
   (** JSON codec. *)
 
   val make :
-    time_period:Billing_ai_credit_usage_report_org_time_period.t ->
+    time_period:Billing_usage_summary_report_org_time_period.t ->
     user:string ->
     ?repository:string ->
     ?product:string ->

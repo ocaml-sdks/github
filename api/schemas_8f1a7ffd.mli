@@ -2,10 +2,10 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
-(** Type of the [html] member of {!Github_api.Pull_request_review_event_review_links.t}.
+(** Type of the [html] member of {!Github_api.Pull_request_review_links.t}.
 
-@canonical Github_api.Pull_request_review_event_review_links_html *)
-module Pull_request_review_event_review_links_html : sig
+@canonical Github_api.Pull_request_review_links_html *)
+module Pull_request_review_links_html : sig
   type t = { href : string }
 
   val jsont : t Jsont.t
@@ -17,19 +17,19 @@ end
 
 (** Type of the [_links] member of {!Github_api.Pull_request_review_event_review.t}.
 
-@canonical Github_api.Pull_request_review_event_review_links *)
-module Pull_request_review_event_review_links : sig
+@canonical Github_api.Pull_request_review_links *)
+module Pull_request_review_links : sig
   type t = {
-    html : Pull_request_review_event_review_links_html.t;
-    pull_request : Pull_request_review_event_review_links_html.t;
+    html : Pull_request_review_links_html.t;
+    pull_request : Pull_request_review_links_html.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    html:Pull_request_review_event_review_links_html.t ->
-    pull_request:Pull_request_review_event_review_links_html.t ->
+    html:Pull_request_review_links_html.t ->
+    pull_request:Pull_request_review_links_html.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

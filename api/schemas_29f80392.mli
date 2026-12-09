@@ -4,8 +4,8 @@
 
 (** The ownership type of the team
 
-@canonical Github_api.Team_simple_type *)
-module Team_simple_type : sig
+@canonical Github_api.Team_type *)
+module Team_type : sig
   type t =
     | Enterprise
     | Organization
@@ -64,7 +64,7 @@ Example: [notifications_enabled]. *)
         (** Distinguished Name (DN) that team maps to within LDAP environment
 
 Example: [uid=example,ou=users,dc=github,dc=com]. *)
-    type_ : Team_simple_type.t;  (** The ownership type of the team *)
+    type_ : Team_type.t;  (** The ownership type of the team *)
     organization_id : int64 option;
         (** Unique identifier of the organization to which this team belongs
 
@@ -92,7 +92,7 @@ Example: [42]. *)
     repositories_url:string ->
     slug:string ->
     ?ldap_dn:string ->
-    type_:Team_simple_type.t ->
+    type_:Team_type.t ->
     ?organization_id:int64 ->
     ?enterprise_id:int64 ->
     unit ->
@@ -165,7 +165,7 @@ module Team : sig
         (** Example: [https://github.com/orgs/rails/teams/core]. *)
     members_url : string;
     repositories_url : string;
-    type_ : Team_simple_type.t;  (** The ownership type of the team *)
+    type_ : Team_type.t;  (** The ownership type of the team *)
     access_source : Team_access_source.t option;
         (** How the team's access to the repository was granted. This property is only present when the team is returned in a repository context, such as [GET /repos/{owner}/{repo}/teams].
 
@@ -199,7 +199,7 @@ Example: [42]. *)
     html_url:string ->
     members_url:string ->
     repositories_url:string ->
-    type_:Team_simple_type.t ->
+    type_:Team_type.t ->
     ?access_source:Team_access_source.t ->
     ?organization_id:int64 ->
     ?enterprise_id:int64 ->

@@ -97,13 +97,13 @@ module Projects_v2_view_layout = Schemas_projects.Projects_v2_view_layout
 module Projects_v2_view_sort_by_item_item =
   Schemas_e77cc525.Projects_v2_view_sort_by_item_item
 
+module Pull_request_links = Schemas_c6322d4f.Pull_request_links
 module Pull_request_simple = Schemas_bc93caff.Pull_request_simple
-module Pull_request_simple_head = Schemas_bc93caff.Pull_request_simple_head
+module Pull_request_simple_base = Schemas_bc93caff.Pull_request_simple_base
 
 module Pull_request_simple_labels_item =
   Schemas_bc93caff.Pull_request_simple_labels_item
 
-module Pull_request_simple_links = Schemas_c6322d4f.Pull_request_simple_links
 module Pull_request_stack = Schemas_c6322d4f.Pull_request_stack
 module Pull_request_stack_base = Schemas_c6322d4f.Pull_request_stack_base
 module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
@@ -135,7 +135,7 @@ module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 
 module Create_draft_item_for_org_body = struct
   type t = { title : string; body : string option }
@@ -228,8 +228,8 @@ module Add_field_for_org_body_with_single_select_options = struct
          ~enc:(fun (r : t) -> r.single_select_options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name ~data_type ~single_select_options () =
-    { name; data_type; single_select_options }
+  let make ~name ~single_select_options () =
+    { name; data_type = "single_select"; single_select_options }
 end
 
 module Add_field_for_org_body_with_iteration_configuration = struct
@@ -252,8 +252,8 @@ module Add_field_for_org_body_with_iteration_configuration = struct
            r.iteration_configuration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name ~data_type ~iteration_configuration () =
-    { name; data_type; iteration_configuration }
+  let make ~name ~iteration_configuration () =
+    { name; data_type = "iteration"; iteration_configuration }
 end
 
 module Add_field_for_org_body = struct
@@ -314,7 +314,7 @@ module Add_field_for_org_body = struct
     Jsont.map ~kind:"Add_field_for_org_body" ~dec ~enc Jsont.json
 end
 
-module List_items_for_org_fields = struct
+module Get_org_item_fields = struct
   type t = String of string | List of string list | Other of Jsont.json
 
   let jsont =
@@ -333,7 +333,7 @@ module List_items_for_org_fields = struct
       | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
       | Other j -> j
     in
-    Jsont.map ~kind:"List_items_for_org_fields" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Get_org_item_fields" ~dec ~enc Jsont.json
 end
 
 module Add_item_for_org_body_type = struct
@@ -736,7 +736,7 @@ let list_items_for_org ~org ~project_number ?q ?fields ?before ?after ?per_page
          [
            Openapi_runtime.Query.opt "q" Stdlib.Fun.id q;
            Openapi_runtime.Query.opt "fields"
-             (Openapi_runtime.Query.json List_items_for_org_fields.jsont)
+             (Openapi_runtime.Query.json Get_org_item_fields.jsont)
              fields;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;
@@ -784,7 +784,7 @@ let get_org_item ~org ~project_number ~item_id ?fields () =
       (Stdlib.List.concat
          [
            Openapi_runtime.Query.opt "fields"
-             (Openapi_runtime.Query.json List_items_for_org_fields.jsont)
+             (Openapi_runtime.Query.json Get_org_item_fields.jsont)
              fields;
          ])
     ~response:(Openapi_runtime.Json Projects_v2_item_with_content.jsont) ()
@@ -850,7 +850,7 @@ let list_view_items_for_org ~org ~project_number ~view_number ?fields ?before
       (Stdlib.List.concat
          [
            Openapi_runtime.Query.opt "fields"
-             (Openapi_runtime.Query.json List_items_for_org_fields.jsont)
+             (Openapi_runtime.Query.json Get_org_item_fields.jsont)
              fields;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;
@@ -1015,7 +1015,7 @@ let list_items_for_user ~username ~project_number ?before ?after ?per_page ?q
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "q" Stdlib.Fun.id q;
            Openapi_runtime.Query.opt "fields"
-             (Openapi_runtime.Query.json List_items_for_org_fields.jsont)
+             (Openapi_runtime.Query.json Get_org_item_fields.jsont)
              fields;
          ])
     ~paging:
@@ -1060,7 +1060,7 @@ let get_user_item ~username ~project_number ~item_id ?fields () =
       (Stdlib.List.concat
          [
            Openapi_runtime.Query.opt "fields"
-             (Openapi_runtime.Query.json List_items_for_org_fields.jsont)
+             (Openapi_runtime.Query.json Get_org_item_fields.jsont)
              fields;
          ])
     ~response:(Openapi_runtime.Json Projects_v2_item_with_content.jsont) ()
@@ -1112,7 +1112,7 @@ let list_view_items_for_user ~username ~project_number ~view_number ?fields
       (Stdlib.List.concat
          [
            Openapi_runtime.Query.opt "fields"
-             (Openapi_runtime.Query.json List_items_for_org_fields.jsont)
+             (Openapi_runtime.Query.json Get_org_item_fields.jsont)
              fields;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
            Openapi_runtime.Query.opt "after" Stdlib.Fun.id after;

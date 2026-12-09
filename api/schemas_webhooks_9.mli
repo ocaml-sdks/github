@@ -5,7 +5,7 @@
 (** @canonical Github_api.Webhook_workflow_job_completed *)
 module Webhook_workflow_job_completed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["completed"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -25,7 +25,6 @@ module Webhook_workflow_job_completed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -173,7 +172,7 @@ end
 (** @canonical Github_api.Webhook_workflow_job_in_progress *)
 module Webhook_workflow_job_in_progress : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["in_progress"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -192,7 +191,6 @@ module Webhook_workflow_job_in_progress : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -362,7 +360,7 @@ end
 (** @canonical Github_api.Webhook_workflow_job_queued *)
 module Webhook_workflow_job_queued : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["queued"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -381,7 +379,6 @@ module Webhook_workflow_job_queued : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -510,7 +507,7 @@ end
 (** @canonical Github_api.Webhook_workflow_job_waiting *)
 module Webhook_workflow_job_waiting : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["waiting"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -529,7 +526,6 @@ module Webhook_workflow_job_waiting : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -625,8 +621,8 @@ end
 
 (** Type of the [head_repository] member of {!Github_api.Webhook_workflow_run_completed_workflow_run.t}.
 
-@canonical Github_api.Webhook_workflow_run_completed_workflow_run_head_repository *)
-module Webhook_workflow_run_completed_workflow_run_head_repository : sig
+@canonical Github_api.Webhook_workflow_run_completed_workflow_run_repository *)
+module Webhook_workflow_run_completed_workflow_run_repository : sig
   type t = {
     archive_url : string;
     assignees_url : string;
@@ -662,11 +658,7 @@ module Webhook_workflow_run_completed_workflow_run_head_repository : sig
     name : string;  (** The name of the repository. *)
     node_id : string;
     notifications_url : string;
-    owner :
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t
-      option;
+    owner : Schemas_webhooks_3.Webhooks_release_1_author.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     pulls_url : string;
     releases_url : string;
@@ -718,10 +710,7 @@ module Webhook_workflow_run_completed_workflow_run_head_repository : sig
     name:string ->
     node_id:string ->
     notifications_url:string ->
-    ?owner:
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t ->
+    ?owner:Schemas_webhooks_3.Webhooks_release_1_author.t ->
     private_:bool ->
     pulls_url:string ->
     releases_url:string ->
@@ -844,11 +833,7 @@ end
 @canonical Github_api.Webhook_workflow_run_completed_workflow_run *)
 module Webhook_workflow_run_completed_workflow_run : sig
   type t = {
-    actor :
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t
-      option;
+    actor : Schemas_webhooks_3.Webhooks_release_1_author.t option;
     artifacts_url : string;
     cancel_url : string;
     check_suite_id : int64;
@@ -860,8 +845,7 @@ module Webhook_workflow_run_completed_workflow_run : sig
     event : string;
     head_branch : string option;
     head_commit : Webhook_workflow_run_completed_workflow_run_head_commit.t;
-    head_repository :
-      Webhook_workflow_run_completed_workflow_run_head_repository.t;
+    head_repository : Webhook_workflow_run_completed_workflow_run_repository.t;
     head_sha : string;
     html_url : string;
     id : int64;
@@ -878,17 +862,13 @@ module Webhook_workflow_run_completed_workflow_run : sig
       Webhook_workflow_run_completed_workflow_run_referenced_workflows_item.t
       list
       option;
-    repository : Webhook_workflow_run_completed_workflow_run_head_repository.t;
+    repository : Webhook_workflow_run_completed_workflow_run_repository.t;
     rerun_url : string;
     run_attempt : int;
     run_number : int;
     run_started_at : Ptime.t option;
     status : Webhook_workflow_run_completed_workflow_run_status.t;
-    triggering_actor :
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t
-      option;
+    triggering_actor : Schemas_webhooks_3.Webhooks_release_1_author.t option;
     updated_at : Ptime.t option;
     url : string;
     workflow_id : int64;
@@ -903,10 +883,7 @@ Example: [Simple Workflow]. *)
   (** JSON codec. *)
 
   val make :
-    ?actor:
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t ->
+    ?actor:Schemas_webhooks_3.Webhooks_release_1_author.t ->
     artifacts_url:string ->
     cancel_url:string ->
     check_suite_id:int64 ->
@@ -917,8 +894,7 @@ Example: [Simple Workflow]. *)
     event:string ->
     ?head_branch:string ->
     head_commit:Webhook_workflow_run_completed_workflow_run_head_commit.t ->
-    head_repository:
-      Webhook_workflow_run_completed_workflow_run_head_repository.t ->
+    head_repository:Webhook_workflow_run_completed_workflow_run_repository.t ->
     head_sha:string ->
     html_url:string ->
     id:int64 ->
@@ -934,16 +910,13 @@ Example: [Simple Workflow]. *)
     ?referenced_workflows:
       Webhook_workflow_run_completed_workflow_run_referenced_workflows_item.t
       list ->
-    repository:Webhook_workflow_run_completed_workflow_run_head_repository.t ->
+    repository:Webhook_workflow_run_completed_workflow_run_repository.t ->
     rerun_url:string ->
     run_attempt:int ->
     run_number:int ->
     ?run_started_at:Ptime.t ->
     status:Webhook_workflow_run_completed_workflow_run_status.t ->
-    ?triggering_actor:
-      Schemas_webhooks_3
-      .Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-      .t ->
+    ?triggering_actor:Schemas_webhooks_3.Webhooks_release_1_author.t ->
     ?updated_at:Ptime.t ->
     url:string ->
     workflow_id:int64 ->
@@ -957,7 +930,7 @@ end
 (** @canonical Github_api.Webhook_workflow_run_completed *)
 module Webhook_workflow_run_completed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["completed"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -975,7 +948,6 @@ module Webhook_workflow_run_completed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -1052,8 +1024,7 @@ module Webhook_workflow_run_in_progress_workflow_run_head_repository : sig
     name : string option;  (** The name of the repository. *)
     node_id : string;
     notifications_url : string;
-    owner :
-      Schemas_webhooks_3.Webhook_issues_milestoned_issue_assignee.t option;
+    owner : Schemas_webhooks_3.Webhooks_alert_dismisser.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     pulls_url : string;
     releases_url : string;
@@ -1105,7 +1076,7 @@ module Webhook_workflow_run_in_progress_workflow_run_head_repository : sig
     ?name:string ->
     node_id:string ->
     notifications_url:string ->
-    ?owner:Schemas_webhooks_3.Webhook_issues_milestoned_issue_assignee.t ->
+    ?owner:Schemas_webhooks_3.Webhooks_alert_dismisser.t ->
     private_:bool ->
     pulls_url:string ->
     releases_url:string ->
@@ -1161,8 +1132,7 @@ module Webhook_workflow_run_in_progress_workflow_run_repository : sig
     name : string;  (** The name of the repository. *)
     node_id : string;
     notifications_url : string;
-    owner :
-      Schemas_webhooks_3.Webhook_issues_milestoned_issue_assignee.t option;
+    owner : Schemas_webhooks_3.Webhooks_alert_dismisser.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     pulls_url : string;
     releases_url : string;
@@ -1214,7 +1184,7 @@ module Webhook_workflow_run_in_progress_workflow_run_repository : sig
     name:string ->
     node_id:string ->
     notifications_url:string ->
-    ?owner:Schemas_webhooks_3.Webhook_issues_milestoned_issue_assignee.t ->
+    ?owner:Schemas_webhooks_3.Webhooks_alert_dismisser.t ->
     private_:bool ->
     pulls_url:string ->
     releases_url:string ->
@@ -1258,8 +1228,7 @@ end
 @canonical Github_api.Webhook_workflow_run_in_progress_workflow_run *)
 module Webhook_workflow_run_in_progress_workflow_run : sig
   type t = {
-    actor :
-      Schemas_webhooks_3.Webhook_issues_milestoned_issue_assignee.t option;
+    actor : Schemas_webhooks_3.Webhooks_alert_dismisser.t option;
     artifacts_url : string;
     cancel_url : string;
     check_suite_id : int64;
@@ -1295,8 +1264,7 @@ module Webhook_workflow_run_in_progress_workflow_run : sig
     run_number : int;
     run_started_at : Ptime.t option;
     status : Webhook_workflow_run_in_progress_workflow_run_status.t;
-    triggering_actor :
-      Schemas_webhooks_3.Webhook_issues_milestoned_issue_assignee.t option;
+    triggering_actor : Schemas_webhooks_3.Webhooks_alert_dismisser.t option;
     updated_at : Ptime.t option;
     url : string;
     workflow_id : int64;
@@ -1307,7 +1275,7 @@ module Webhook_workflow_run_in_progress_workflow_run : sig
   (** JSON codec. *)
 
   val make :
-    ?actor:Schemas_webhooks_3.Webhook_issues_milestoned_issue_assignee.t ->
+    ?actor:Schemas_webhooks_3.Webhooks_alert_dismisser.t ->
     artifacts_url:string ->
     cancel_url:string ->
     check_suite_id:int64 ->
@@ -1341,8 +1309,7 @@ module Webhook_workflow_run_in_progress_workflow_run : sig
     run_number:int ->
     ?run_started_at:Ptime.t ->
     status:Webhook_workflow_run_in_progress_workflow_run_status.t ->
-    ?triggering_actor:
-      Schemas_webhooks_3.Webhook_issues_milestoned_issue_assignee.t ->
+    ?triggering_actor:Schemas_webhooks_3.Webhooks_alert_dismisser.t ->
     ?updated_at:Ptime.t ->
     url:string ->
     workflow_id:int64 ->
@@ -1355,7 +1322,7 @@ end
 (** @canonical Github_api.Webhook_workflow_run_in_progress *)
 module Webhook_workflow_run_in_progress : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["in_progress"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -1373,7 +1340,6 @@ module Webhook_workflow_run_in_progress : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -1414,8 +1380,8 @@ end
 
 (** Type of the [head_repository] member of {!Github_api.Webhook_workflow_run_requested_workflow_run.t}.
 
-@canonical Github_api.Webhook_workflow_run_requested_workflow_run_head_repository *)
-module Webhook_workflow_run_requested_workflow_run_head_repository : sig
+@canonical Github_api.Webhook_workflow_run_requested_workflow_run_repository *)
+module Webhook_workflow_run_requested_workflow_run_repository : sig
   type t = {
     archive_url : string;
     assignees_url : string;
@@ -1451,7 +1417,7 @@ module Webhook_workflow_run_requested_workflow_run_head_repository : sig
     name : string;  (** The name of the repository. *)
     node_id : string;
     notifications_url : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     pulls_url : string;
     releases_url : string;
@@ -1503,7 +1469,7 @@ module Webhook_workflow_run_requested_workflow_run_head_repository : sig
     name:string ->
     node_id:string ->
     notifications_url:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     private_:bool ->
     pulls_url:string ->
     releases_url:string ->
@@ -1527,11 +1493,11 @@ module Webhook_workflow_run_requested_workflow_run_pull_requests_item : sig
   type t = {
     base :
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item_base
+      .Webhook_deployment_created_workflow_run_pull_requests_item_base
       .t;
     head :
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item_base
+      .Webhook_deployment_created_workflow_run_pull_requests_item_base
       .t;
     id : float;
     number : float;
@@ -1544,11 +1510,11 @@ module Webhook_workflow_run_requested_workflow_run_pull_requests_item : sig
   val make :
     base:
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item_base
+      .Webhook_deployment_created_workflow_run_pull_requests_item_base
       .t ->
     head:
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item_base
+      .Webhook_deployment_created_workflow_run_pull_requests_item_base
       .t ->
     id:float ->
     number:float ->
@@ -1563,7 +1529,7 @@ end
 @canonical Github_api.Webhook_workflow_run_requested_workflow_run *)
 module Webhook_workflow_run_requested_workflow_run : sig
   type t = {
-    actor : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    actor : Schemas_4ab6ada6.Webhooks_release_author.t option;
     artifacts_url : string;
     cancel_url : string;
     check_suite_id : int64;
@@ -1576,8 +1542,7 @@ module Webhook_workflow_run_requested_workflow_run : sig
     head_branch : string option;
     head_commit :
       Schemas_webhooks.Webhook_check_suite_completed_check_suite_head_commit.t;
-    head_repository :
-      Webhook_workflow_run_requested_workflow_run_head_repository.t;
+    head_repository : Webhook_workflow_run_requested_workflow_run_repository.t;
     head_sha : string;
     html_url : string;
     id : int64;
@@ -1595,13 +1560,13 @@ module Webhook_workflow_run_requested_workflow_run : sig
       .t
       list
       option;
-    repository : Webhook_workflow_run_requested_workflow_run_head_repository.t;
+    repository : Webhook_workflow_run_requested_workflow_run_repository.t;
     rerun_url : string;
     run_attempt : int;
     run_number : int;
     run_started_at : Ptime.t option;
     status : Webhook_workflow_run_completed_workflow_run_status.t;
-    triggering_actor : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    triggering_actor : Schemas_4ab6ada6.Webhooks_release_author.t option;
     updated_at : Ptime.t option;
     url : string;
     workflow_id : int64;
@@ -1613,7 +1578,7 @@ module Webhook_workflow_run_requested_workflow_run : sig
   (** JSON codec. *)
 
   val make :
-    ?actor:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?actor:Schemas_4ab6ada6.Webhooks_release_author.t ->
     artifacts_url:string ->
     cancel_url:string ->
     check_suite_id:int64 ->
@@ -1625,8 +1590,7 @@ module Webhook_workflow_run_requested_workflow_run : sig
     ?head_branch:string ->
     head_commit:
       Schemas_webhooks.Webhook_check_suite_completed_check_suite_head_commit.t ->
-    head_repository:
-      Webhook_workflow_run_requested_workflow_run_head_repository.t ->
+    head_repository:Webhook_workflow_run_requested_workflow_run_repository.t ->
     head_sha:string ->
     html_url:string ->
     id:int64 ->
@@ -1643,13 +1607,13 @@ module Webhook_workflow_run_requested_workflow_run : sig
       .Webhook_deployment_created_workflow_run_referenced_workflows_item
       .t
       list ->
-    repository:Webhook_workflow_run_requested_workflow_run_head_repository.t ->
+    repository:Webhook_workflow_run_requested_workflow_run_repository.t ->
     rerun_url:string ->
     run_attempt:int ->
     run_number:int ->
     ?run_started_at:Ptime.t ->
     status:Webhook_workflow_run_completed_workflow_run_status.t ->
-    ?triggering_actor:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?triggering_actor:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?updated_at:Ptime.t ->
     url:string ->
     workflow_id:int64 ->
@@ -1663,7 +1627,7 @@ end
 (** @canonical Github_api.Webhook_workflow_run_requested *)
 module Webhook_workflow_run_requested : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["requested"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -1681,7 +1645,6 @@ module Webhook_workflow_run_requested : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->

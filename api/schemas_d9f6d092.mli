@@ -53,7 +53,7 @@ module Repository_ruleset_bypass_actor : sig
     actor_id : int64 option option;
         (** The ID of the actor that can bypass a ruleset. Required for [Integration], [RepositoryRole], [Team], and [User] actor types. If [actor_type] is [OrganizationAdmin], [actor_id] is ignored. If [actor_type] is [DeployKey], this should be null. [OrganizationAdmin] is not applicable for personal repositories.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with actor_id = Some None }]. *)
     actor_type : Repository_ruleset_bypass_actor_actor_type.t;
         (** The type of actor that can bypass a ruleset. *)
     bypass_mode : Repository_ruleset_bypass_actor_bypass_mode.t option;
@@ -64,7 +64,7 @@ module Repository_ruleset_bypass_actor : sig
   (** JSON codec. *)
 
   val make :
-    ?actor_id:int64 option ->
+    ?actor_id:int64 ->
     actor_type:Repository_ruleset_bypass_actor_actor_type.t ->
     ?bypass_mode:Repository_ruleset_bypass_actor_bypass_mode.t ->
     unit ->
@@ -137,7 +137,7 @@ module Org_ruleset_conditions_repository_id_and_ref_name : sig
     ref_name : Repository_ruleset_conditions_ref_name.t option;
     repository_id :
       Schemas_a74f0318
-      .Actions_policy_org_conditions_with_repository_id_repository_id
+      .Actions_policy_conditions_with_repository_id_repository_id
       .t;
   }
 
@@ -148,7 +148,7 @@ module Org_ruleset_conditions_repository_id_and_ref_name : sig
     ?ref_name:Repository_ruleset_conditions_ref_name.t ->
     repository_id:
       Schemas_a74f0318
-      .Actions_policy_org_conditions_with_repository_id_repository_id
+      .Actions_policy_conditions_with_repository_id_repository_id
       .t ->
     unit ->
     t
@@ -418,13 +418,16 @@ module Repository_rule_params_reviewer : sig
   type t = {
     id : int64;
         (** ID of the reviewer which must review changes to matching files. *)
-    type_ : string;  (** The type of the reviewer *)
+    type_ : string;
+        (** The type of the reviewer
+
+Always ["Team"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : id:int64 -> type_:string -> unit -> t
+  val make : id:int64 -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -578,8 +581,8 @@ end
 
 (** The operator to use for matching.
 
-@canonical Github_api.Repository_rule_commit_message_pattern_parameters_operator *)
-module Repository_rule_commit_message_pattern_parameters_operator : sig
+@canonical Github_api.Repository_rule_tag_name_pattern_parameters_operator *)
+module Repository_rule_tag_name_pattern_parameters_operator : sig
   type t =
     | Starts_with
     | Ends_with
@@ -599,13 +602,13 @@ end
 
 (** Type of the [parameters] member of {!Github_api.Repository_rule_commit_message_pattern.t}.
 
-@canonical Github_api.Repository_rule_commit_message_pattern_parameters *)
-module Repository_rule_commit_message_pattern_parameters : sig
+@canonical Github_api.Repository_rule_tag_name_pattern_parameters *)
+module Repository_rule_tag_name_pattern_parameters : sig
   type t = {
     name : string option;  (** How this rule appears when configuring it. *)
     negate : bool option;
         (** If true, the rule will fail if the pattern matches. *)
-    operator : Repository_rule_commit_message_pattern_parameters_operator.t;
+    operator : Repository_rule_tag_name_pattern_parameters_operator.t;
         (** The operator to use for matching. *)
     pattern : string;  (** The pattern to match with. *)
   }
@@ -616,7 +619,7 @@ module Repository_rule_commit_message_pattern_parameters : sig
   val make :
     ?name:string ->
     ?negate:bool ->
-    operator:Repository_rule_commit_message_pattern_parameters_operator.t ->
+    operator:Repository_rule_tag_name_pattern_parameters_operator.t ->
     pattern:string ->
     unit ->
     t
@@ -627,15 +630,13 @@ end
 
 @canonical Github_api.Repository_rule_commit_message_pattern *)
 module Repository_rule_commit_message_pattern : sig
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
+  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?parameters:Repository_rule_commit_message_pattern_parameters.t -> unit -> t
+    ?parameters:Repository_rule_tag_name_pattern_parameters.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -643,15 +644,13 @@ end
 
 @canonical Github_api.Repository_rule_commit_author_email_pattern *)
 module Repository_rule_commit_author_email_pattern : sig
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
+  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?parameters:Repository_rule_commit_message_pattern_parameters.t -> unit -> t
+    ?parameters:Repository_rule_tag_name_pattern_parameters.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -659,15 +658,13 @@ end
 
 @canonical Github_api.Repository_rule_committer_email_pattern *)
 module Repository_rule_committer_email_pattern : sig
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
+  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?parameters:Repository_rule_commit_message_pattern_parameters.t -> unit -> t
+    ?parameters:Repository_rule_tag_name_pattern_parameters.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -675,15 +672,13 @@ end
 
 @canonical Github_api.Repository_rule_branch_name_pattern *)
 module Repository_rule_branch_name_pattern : sig
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
+  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?parameters:Repository_rule_commit_message_pattern_parameters.t -> unit -> t
+    ?parameters:Repository_rule_tag_name_pattern_parameters.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -691,15 +686,13 @@ end
 
 @canonical Github_api.Repository_rule_tag_name_pattern *)
 module Repository_rule_tag_name_pattern : sig
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
+  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?parameters:Repository_rule_commit_message_pattern_parameters.t -> unit -> t
+    ?parameters:Repository_rule_tag_name_pattern_parameters.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -6,17 +6,6 @@
 
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 module Code_of_conduct_simple = Schemas_e5b0c282.Code_of_conduct_simple
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Codespace = Schemas_codespaces.Codespace
 module Codespace_export_details = Schemas_codespaces.Codespace_export_details
 module Codespace_git_status = Schemas_codespaces.Codespace_git_status
@@ -36,14 +25,14 @@ module Codespace_with_full_repository =
 
 module Codespaces_org_secret = Schemas_codespaces.Codespaces_org_secret
 
-module Codespaces_org_secret_visibility =
-  Schemas_codespaces.Codespaces_org_secret_visibility
-
 module Codespaces_permissions_check_for_devcontainer =
   Schemas_codespaces.Codespaces_permissions_check_for_devcontainer
 
 module Codespaces_public_key = Schemas_codespaces.Codespaces_public_key
 module Codespaces_secret = Schemas_codespaces.Codespaces_secret
+
+module Codespaces_secret_visibility =
+  Schemas_codespaces.Codespaces_secret_visibility
 
 module Codespaces_user_public_key =
   Schemas_codespaces.Codespaces_user_public_key
@@ -105,11 +94,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -125,6 +114,16 @@ module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module Simple_user = Schemas_9dead1de.Simple_user
 
@@ -284,7 +283,7 @@ module List_in_repository_for_authenticated_user_response =
 (** Response of {!val-list_in_repository_for_authenticated_user}. *)
 
 (** The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces [location], which is closing down. *)
-module Create_with_repo_for_authenticated_user_body_geo : sig
+module Create_with_pr_for_authenticated_user_body_geo : sig
   type t =
     | Europe_west
     | Southeast_asia
@@ -309,7 +308,7 @@ module Create_with_repo_for_authenticated_user_body : sig
         (** Git ref (typically a branch name) for this codespace *)
     location : string option;
         (** The requested location for a new codespace. Best efforts are made to respect this upon creation. Assigned by IP if not provided. *)
-    geo : Create_with_repo_for_authenticated_user_body_geo.t option;
+    geo : Create_with_pr_for_authenticated_user_body_geo.t option;
         (** The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces [location], which is closing down. *)
     client_ip : string option;
         (** IP for location auto-detection when proxying a request *)
@@ -333,7 +332,7 @@ module Create_with_repo_for_authenticated_user_body : sig
   val make :
     ?ref:string ->
     ?location:string ->
-    ?geo:Create_with_repo_for_authenticated_user_body_geo.t ->
+    ?geo:Create_with_pr_for_authenticated_user_body_geo.t ->
     ?client_ip:string ->
     ?machine:string ->
     ?devcontainer_path:string ->
@@ -444,7 +443,7 @@ module Create_with_pr_for_authenticated_user_body : sig
   type t = {
     location : string option;
         (** The requested location for a new codespace. Best efforts are made to respect this upon creation. Assigned by IP if not provided. *)
-    geo : Create_with_repo_for_authenticated_user_body_geo.t option;
+    geo : Create_with_pr_for_authenticated_user_body_geo.t option;
         (** The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces [location], which is closing down. *)
     client_ip : string option;
         (** IP for location auto-detection when proxying a request *)
@@ -467,7 +466,7 @@ module Create_with_pr_for_authenticated_user_body : sig
 
   val make :
     ?location:string ->
-    ?geo:Create_with_repo_for_authenticated_user_body_geo.t ->
+    ?geo:Create_with_pr_for_authenticated_user_body_geo.t ->
     ?client_ip:string ->
     ?machine:string ->
     ?devcontainer_path:string ->
@@ -492,7 +491,7 @@ module Create_for_authenticated_user_body_with_repository_id : sig
         (** Git ref (typically a branch name) for this codespace *)
     location : string option;
         (** The requested location for a new codespace. Best efforts are made to respect this upon creation. Assigned by IP if not provided. *)
-    geo : Create_with_repo_for_authenticated_user_body_geo.t option;
+    geo : Create_with_pr_for_authenticated_user_body_geo.t option;
         (** The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces [location], which is closing down. *)
     client_ip : string option;
         (** IP for location auto-detection when proxying a request *)
@@ -517,7 +516,7 @@ module Create_for_authenticated_user_body_with_repository_id : sig
     repository_id:int64 ->
     ?ref:string ->
     ?location:string ->
-    ?geo:Create_with_repo_for_authenticated_user_body_geo.t ->
+    ?geo:Create_with_pr_for_authenticated_user_body_geo.t ->
     ?client_ip:string ->
     ?machine:string ->
     ?devcontainer_path:string ->
@@ -553,7 +552,7 @@ module Create_for_authenticated_user_body_with_pull_request : sig
         (** Pull request number for this codespace *)
     location : string option;
         (** The requested location for a new codespace. Best efforts are made to respect this upon creation. Assigned by IP if not provided. *)
-    geo : Create_with_repo_for_authenticated_user_body_geo.t option;
+    geo : Create_with_pr_for_authenticated_user_body_geo.t option;
         (** The geographic area for this codespace. If not specified, the value is assigned by IP. This property replaces [location], which is closing down. *)
     machine : string option;  (** Machine type to use for this codespace *)
     devcontainer_path : string option;
@@ -571,7 +570,7 @@ module Create_for_authenticated_user_body_with_pull_request : sig
     pull_request:
       Create_for_authenticated_user_body_with_pull_request_pull_request.t ->
     ?location:string ->
-    ?geo:Create_with_repo_for_authenticated_user_body_geo.t ->
+    ?geo:Create_with_pr_for_authenticated_user_body_geo.t ->
     ?machine:string ->
     ?devcontainer_path:string ->
     ?working_directory:string ->

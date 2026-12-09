@@ -4234,7 +4234,7 @@ module Timeline_reviewed_event = struct
     state : string;
     html_url : string;
     pull_request_url : string;
-    links : Schemas_8f1a7ffd.Pull_request_review_event_review_links.t;
+    links : Schemas_8f1a7ffd.Pull_request_review_links.t;
     submitted_at : Ptime.t option;
     updated_at : Ptime.t option;
     commit_id : string;
@@ -4297,8 +4297,8 @@ module Timeline_reviewed_event = struct
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.pull_request_url)
     |> Jsont.Object.mem "_links"
-         Schemas_8f1a7ffd.Pull_request_review_event_review_links.jsont
-         ~enc:(fun (r : t) -> r.links)
+         Schemas_8f1a7ffd.Pull_request_review_links.jsont ~enc:(fun (r : t) ->
+           r.links)
     |> Jsont.Object.mem "submitted_at"
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none

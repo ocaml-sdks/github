@@ -981,7 +981,7 @@ module Pull_request_review_comment_event_comment_user = struct
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t option;
+    type_ : Schemas_4ab6ada6.Webhooks_user_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -1094,7 +1094,7 @@ module Pull_request_review_comment_event_comment_user = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions_url)
     |> Jsont.Object.mem "type"
-         (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by_type.jsont)
+         (Jsont.option Schemas_4ab6ada6.Webhooks_user_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -1219,7 +1219,7 @@ module Pull_request_review_comment_event_comment = struct
     updated_at : Ptime.t option;
     html_url : string;
     pull_request_url : string;
-    links : Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links.t;
+    links : Schemas_4ab6ada6.Webhooks_review_comment_links.t;
     original_commit_id : string;
     reactions : Pull_request_review_comment_event_comment_reactions.t;
     in_reply_to_id : int64 option;
@@ -1313,7 +1313,7 @@ module Pull_request_review_comment_event_comment = struct
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.pull_request_url)
     |> Jsont.Object.mem "_links"
-         Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links.jsont
+         Schemas_4ab6ada6.Webhooks_review_comment_links.jsont
          ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.mem "original_commit_id"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -1388,7 +1388,7 @@ module Pull_request_review_event_review = struct
     state : string option;
     html_url : string option;
     pull_request_url : string option;
-    links : Schemas_8f1a7ffd.Pull_request_review_event_review_links.t option;
+    links : Schemas_8f1a7ffd.Pull_request_review_links.t option;
     updated_at : string option;
   }
 
@@ -1448,8 +1448,7 @@ module Pull_request_review_event_review = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_url)
     |> Jsont.Object.mem "_links"
-         (Jsont.option
-            Schemas_8f1a7ffd.Pull_request_review_event_review_links.jsont)
+         (Jsont.option Schemas_8f1a7ffd.Pull_request_review_links.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)

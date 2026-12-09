@@ -430,7 +430,7 @@ module Team_full = struct
     updated_at : Ptime.t option;
     organization : Team_organization.t;
     ldap_dn : string option;
-    type_ : Schemas_29f80392.Team_simple_type.t;
+    type_ : Schemas_29f80392.Team_type.t;
     organization_id : int64 option;
     enterprise_id : int64 option;
   }
@@ -534,7 +534,7 @@ module Team_full = struct
     |> Jsont.Object.mem "ldap_dn" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ldap_dn)
-    |> Jsont.Object.mem "type" Schemas_29f80392.Team_simple_type.jsont
+    |> Jsont.Object.mem "type" Schemas_29f80392.Team_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "organization_id" (Jsont.option Openapi_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -816,13 +816,14 @@ module Team_membership = struct
         { url; role; state })
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "role" Team_membership_role.jsont ~enc:(fun (r : t) ->
-        r.role)
+    |> Jsont.Object.mem "role" Team_membership_role.jsont
+         ~dec_absent:Team_membership_role.Member ~enc:(fun (r : t) -> r.role)
     |> Jsont.Object.mem "state" Team_membership_state.jsont ~enc:(fun (r : t) ->
         r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~url ~role ~state () = { url; role; state }
+  let make ~url ?(role = Team_membership_role.Member) ~state () =
+    { url; role; state }
 end
 
 module Team_repository = struct
@@ -1254,13 +1255,12 @@ module Team_repository = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.topics)
-    |> Jsont.Object.mem "has_issues" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_issues)
-    |> Jsont.Object.mem "has_projects"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_projects)
-    |> Jsont.Object.mem "has_wiki" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_wiki)
+    |> Jsont.Object.mem "has_issues" (Openapi_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.has_issues)
+    |> Jsont.Object.mem "has_projects" (Openapi_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.has_projects)
+    |> Jsont.Object.mem "has_wiki" (Openapi_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.has_wiki)
     |> Jsont.Object.mem "has_pages" (Openapi_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.has_pages)
     |> Jsont.Object.mem "archived" (Openapi_runtime.lenient false Jsont.bool)
@@ -1322,7 +1322,7 @@ module Team_repository = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~id ~node_id ~name ~full_name ?license ~forks ?permissions ?role_name
-      ?owner ~private_ ~html_url ?description ~fork ~url ~archive_url
+      ?owner ?(private_ = false) ~html_url ?description ~fork ~url ~archive_url
       ~assignees_url ~blobs_url ~branches_url ~collaborators_url ~comments_url
       ~commits_url ~compare_url ~contents_url ~contributors_url ~deployments_url
       ~downloads_url ~events_url ~forks_url ~git_commits_url ~git_refs_url
@@ -1332,13 +1332,13 @@ module Team_repository = struct
       ~statuses_url ~subscribers_url ~subscription_url ~tags_url ~teams_url
       ~trees_url ~clone_url ?mirror_url ~hooks_url ~svn_url ?homepage ?language
       ~forks_count ~stargazers_count ~watchers_count ~size ~default_branch
-      ~open_issues_count ?is_template ?topics ~has_issues ~has_projects
-      ~has_wiki ~has_pages ~archived ~disabled ?visibility ?pushed_at
-      ?created_at ?updated_at ?allow_rebase_merge ?temp_clone_token
-      ?allow_squash_merge ?allow_auto_merge ?delete_branch_on_merge
-      ?allow_merge_commit ?allow_forking ?web_commit_signoff_required
-      ?subscribers_count ?network_count ~open_issues ~watchers ?master_branch ()
-      =
+      ~open_issues_count ?is_template ?topics ?(has_issues = true)
+      ?(has_projects = true) ?(has_wiki = true) ~has_pages ?(archived = false)
+      ~disabled ?visibility ?pushed_at ?created_at ?updated_at
+      ?allow_rebase_merge ?temp_clone_token ?allow_squash_merge
+      ?allow_auto_merge ?delete_branch_on_merge ?allow_merge_commit
+      ?allow_forking ?web_commit_signoff_required ?subscribers_count
+      ?network_count ~open_issues ~watchers ?master_branch () =
     {
       id;
       node_id;

@@ -6,16 +6,6 @@
 
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Fork_event_forkee_pull_request_creation_policy =
   Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
 
@@ -34,11 +24,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -54,6 +44,16 @@ module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module Simple_user = Schemas_9dead1de.Simple_user
 module Team = Schemas_29f80392.Team
@@ -73,7 +73,7 @@ module Team_organization = Schemas_teams.Team_organization
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_repository = Schemas_teams.Team_repository
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 
 (** Type of the [team_type] parameter of {!val-list}. *)
 module List_team_type : sig
@@ -265,11 +265,11 @@ module Update_in_org_body : sig
     parent_team_id : int64 option option;
         (** The ID of a team to set as the parent team.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with parent_team_id = Some None }]. *)
     parent_team_slug : string option option;
         (** The slug of a team to set as the parent team. Ignored when [parent_team_id] is also provided.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with parent_team_slug = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -281,8 +281,8 @@ module Update_in_org_body : sig
     ?privacy:Update_in_org_body_privacy.t ->
     ?notification_setting:Update_in_org_body_notification_setting.t ->
     ?permission:Update_in_org_body_permission.t ->
-    ?parent_team_id:int64 option ->
-    ?parent_team_slug:string option ->
+    ?parent_team_id:int64 ->
+    ?parent_team_slug:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -397,11 +397,11 @@ module Update_legacy_body : sig
     parent_team_id : int64 option option;
         (** The ID of a team to set as the parent team.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with parent_team_id = Some None }]. *)
     parent_team_slug : string option option;
         (** The slug of a team to set as the parent team. Ignored when [parent_team_id] is also provided.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with parent_team_slug = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -413,8 +413,8 @@ module Update_legacy_body : sig
     ?privacy:Update_legacy_body_privacy.t ->
     ?notification_setting:Update_in_org_body_notification_setting.t ->
     ?permission:Update_in_org_body_permission.t ->
-    ?parent_team_id:int64 option ->
-    ?parent_team_slug:string option ->
+    ?parent_team_id:int64 ->
+    ?parent_team_slug:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

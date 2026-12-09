@@ -4,9 +4,8 @@
 
 (** {1 Types} *)
 
-module Actions_policy_org_conditions_with_repository_id_repository_id =
-  Schemas_a74f0318
-  .Actions_policy_org_conditions_with_repository_id_repository_id
+module Actions_policy_conditions_with_repository_id_repository_id =
+  Schemas_a74f0318.Actions_policy_conditions_with_repository_id_repository_id
 
 module Actions_policy_org_conditions_with_repository_name_repository_name =
   Schemas_a74f0318
@@ -25,17 +24,14 @@ module Auto_merge_merge_method = Schemas_c6322d4f.Auto_merge_merge_method
 module Autolink = Schemas_repos.Autolink
 module Branch_protection = Schemas_repos.Branch_protection
 
+module Branch_protection_allow_deletions =
+  Schemas_repos.Branch_protection_allow_deletions
+
 module Branch_protection_allow_fork_syncing =
   Schemas_repos.Branch_protection_allow_fork_syncing
 
 module Branch_protection_lock_branch =
   Schemas_repos.Branch_protection_lock_branch
-
-module Branch_protection_required_linear_history =
-  Schemas_repos.Branch_protection_required_linear_history
-
-module Branch_protection_required_signatures =
-  Schemas_repos.Branch_protection_required_signatures
 
 module Branch_restriction_policy = Schemas_repos.Branch_restriction_policy
 
@@ -63,17 +59,6 @@ module Check_immutable_releases = Schemas_repos_2.Check_immutable_releases
 module Clone_traffic = Schemas_repos_2.Clone_traffic
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 module Code_of_conduct_simple = Schemas_e5b0c282.Code_of_conduct_simple
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Codeowners_errors = Schemas_repos.Codeowners_errors
 
 module Codeowners_errors_errors_item =
@@ -96,15 +81,12 @@ module Community_health_file = Schemas_repos.Community_health_file
 module Community_profile = Schemas_repos.Community_profile
 module Community_profile_files = Schemas_repos.Community_profile_files
 module Content_file = Schemas_repos.Content_file
+module Content_file_links = Schemas_84ed8e39.Content_file_links
 module Content_submodule = Schemas_repos.Content_submodule
 module Content_symlink = Schemas_repos.Content_symlink
 module Content_traffic = Schemas_repos_2.Content_traffic
 module Content_tree = Schemas_repos.Content_tree
 module Content_tree_entries_item = Schemas_repos.Content_tree_entries_item
-
-module Content_tree_entries_item_links =
-  Schemas_84ed8e39.Content_tree_entries_item_links
-
 module Contributor = Schemas_repos.Contributor
 module Contributor_activity = Schemas_repos_2.Contributor_activity
 
@@ -270,6 +252,9 @@ module Protected_branch = Schemas_repos.Protected_branch
 module Protected_branch_admin_enforced =
   Schemas_repos.Protected_branch_admin_enforced
 
+module Protected_branch_allow_deletions =
+  Schemas_repos.Protected_branch_allow_deletions
+
 module Protected_branch_allow_fork_syncing =
   Schemas_repos.Protected_branch_allow_fork_syncing
 
@@ -291,9 +276,6 @@ module Protected_branch_pull_request_review_dismissal_restrictions =
 module Protected_branch_required_conversation_resolution =
   Schemas_repos.Protected_branch_required_conversation_resolution
 
-module Protected_branch_required_linear_history =
-  Schemas_repos.Protected_branch_required_linear_history
-
 module Protected_branch_required_pull_request_reviews =
   Schemas_repos.Protected_branch_required_pull_request_reviews
 
@@ -306,19 +288,22 @@ module Protected_branch_required_pull_request_reviews_dismissal_restrictions =
   Schemas_repos
   .Protected_branch_required_pull_request_reviews_dismissal_restrictions
 
+module Protected_branch_required_signatures =
+  Schemas_repos.Protected_branch_required_signatures
+
 module Protected_branch_required_status_check =
   Schemas_repos.Protected_branch_required_status_check
 
 module Protected_branch_required_status_check_checks_item =
   Schemas_repos.Protected_branch_required_status_check_checks_item
 
+module Pull_request_links = Schemas_c6322d4f.Pull_request_links
 module Pull_request_simple = Schemas_bc93caff.Pull_request_simple
-module Pull_request_simple_head = Schemas_bc93caff.Pull_request_simple_head
+module Pull_request_simple_base = Schemas_bc93caff.Pull_request_simple_base
 
 module Pull_request_simple_labels_item =
   Schemas_bc93caff.Pull_request_simple_labels_item
 
-module Pull_request_simple_links = Schemas_c6322d4f.Pull_request_simple_links
 module Pull_request_stack = Schemas_c6322d4f.Pull_request_stack
 module Pull_request_stack_base = Schemas_c6322d4f.Pull_request_stack_base
 module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
@@ -387,12 +372,6 @@ module Repository_rule_commit_author_email_pattern =
 
 module Repository_rule_commit_message_pattern =
   Schemas_d9f6d092.Repository_rule_commit_message_pattern
-
-module Repository_rule_commit_message_pattern_parameters =
-  Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters
-
-module Repository_rule_commit_message_pattern_parameters_operator =
-  Schemas_d9f6d092.Repository_rule_commit_message_pattern_parameters_operator
 
 module Repository_rule_committer_email_pattern =
   Schemas_d9f6d092.Repository_rule_committer_email_pattern
@@ -560,6 +539,12 @@ module Repository_rule_required_status_checks_parameters =
 module Repository_rule_tag_name_pattern =
   Schemas_d9f6d092.Repository_rule_tag_name_pattern
 
+module Repository_rule_tag_name_pattern_parameters =
+  Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters
+
+module Repository_rule_tag_name_pattern_parameters_operator =
+  Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters_operator
+
 module Repository_rule_update = Schemas_d9f6d092.Repository_rule_update
 
 module Repository_rule_update_parameters =
@@ -674,11 +659,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -695,8 +680,17 @@ module
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Short_branch = Schemas_repos.Short_branch
-module Short_branch_commit = Schemas_f51078a5.Short_branch_commit
 module Simple_commit_status = Schemas_repos.Simple_commit_status
 module Simple_user = Schemas_9dead1de.Simple_user
 module Status = Schemas_repos.Status
@@ -706,11 +700,12 @@ module Status_check_policy_checks_item =
   Schemas_repos.Status_check_policy_checks_item
 
 module Tag = Schemas_repos_2.Tag
+module Tag_commit = Schemas_f51078a5.Tag_commit
 module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 module Topic = Schemas_repos_2.Topic
 module Traffic = Schemas_repos_2.Traffic
 module Verification = Schemas_53ececbf.Verification
@@ -778,7 +773,7 @@ module List_direction : sig
 end
 
 (** The visibility of the repository. *)
-module Create_in_org_body_visibility : sig
+module Update_body_visibility : sig
   type t =
     | Public
     | Private
@@ -801,7 +796,7 @@ The default value for a squash merge commit title:
 {ul
 {- [PR_TITLE] - default to the pull request's title.}
 {- [COMMIT_OR_PR_TITLE] - default to the commit's title (if only one commit) or the pull request's title (when more than one commit).}} *)
-module Create_in_org_body_squash_merge_commit_title : sig
+module Update_body_squash_merge_commit_title : sig
   type t =
     | PR_TITLE
     | COMMIT_OR_PR_TITLE
@@ -823,7 +818,7 @@ end
 {- [PR_BODY] - default to the pull request's body.}
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}} *)
-module Create_in_org_body_squash_merge_commit_message : sig
+module Update_body_squash_merge_commit_message : sig
   type t =
     | PR_BODY
     | COMMIT_MESSAGES
@@ -847,7 +842,7 @@ The default value for a merge commit title.
 {ul
 {- [PR_TITLE] - default to the pull request's title.}
 {- [MERGE_MESSAGE] - default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).}} *)
-module Create_in_org_body_merge_commit_title : sig
+module Update_body_merge_commit_title : sig
   type t =
     | PR_TITLE
     | MERGE_MESSAGE
@@ -869,7 +864,7 @@ end
 {- [PR_TITLE] - default to the pull request's title.}
 {- [PR_BODY] - default to the pull request's body.}
 {- [BLANK] - default to a blank commit message.}} *)
-module Create_in_org_body_merge_commit_message : sig
+module Update_body_merge_commit_message : sig
   type t =
     | PR_BODY
     | PR_TITLE
@@ -917,7 +912,7 @@ module Create_in_org_body : sig
     homepage : string option;
         (** A URL with more information about the repository. *)
     private_ : bool option;  (** Whether the repository is private. *)
-    visibility : Create_in_org_body_visibility.t option;
+    visibility : Update_body_visibility.t option;
         (** The visibility of the repository. *)
     has_issues : bool option;
         (** Either [true] to enable issues for this repository or [false] to disable them. *)
@@ -953,8 +948,7 @@ Example: [true]. *)
         (** Either [true] to allow squash-merge commits to use pull request title, or [false] to use commit message. {b This property is closing down. Please use [squash_merge_commit_title] instead.}
 
 {b Deprecated.} *)
-    squash_merge_commit_title :
-      Create_in_org_body_squash_merge_commit_title.t option;
+    squash_merge_commit_title : Update_body_squash_merge_commit_title.t option;
         (** Required when using [squash_merge_commit_message].
 
 The default value for a squash merge commit title:
@@ -963,14 +957,14 @@ The default value for a squash merge commit title:
 {- [PR_TITLE] - default to the pull request's title.}
 {- [COMMIT_OR_PR_TITLE] - default to the commit's title (if only one commit) or the pull request's title (when more than one commit).}} *)
     squash_merge_commit_message :
-      Create_in_org_body_squash_merge_commit_message.t option;
+      Update_body_squash_merge_commit_message.t option;
         (** The default value for a squash merge commit message:
 
 {ul
 {- [PR_BODY] - default to the pull request's body.}
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}} *)
-    merge_commit_title : Create_in_org_body_merge_commit_title.t option;
+    merge_commit_title : Update_body_merge_commit_title.t option;
         (** Required when using [merge_commit_message].
 
 The default value for a merge commit title.
@@ -978,7 +972,7 @@ The default value for a merge commit title.
 {ul
 {- [PR_TITLE] - default to the pull request's title.}
 {- [MERGE_MESSAGE] - default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).}} *)
-    merge_commit_message : Create_in_org_body_merge_commit_message.t option;
+    merge_commit_message : Update_body_merge_commit_message.t option;
         (** The default value for a merge commit message.
 
 {ul
@@ -1005,7 +999,7 @@ The default value for a merge commit title.
     ?description:string ->
     ?homepage:string ->
     ?private_:bool ->
-    ?visibility:Create_in_org_body_visibility.t ->
+    ?visibility:Update_body_visibility.t ->
     ?has_issues:bool ->
     ?has_projects:bool ->
     ?has_wiki:bool ->
@@ -1021,11 +1015,10 @@ The default value for a merge commit title.
     ?allow_auto_merge:bool ->
     ?delete_branch_on_merge:bool ->
     ?use_squash_pr_title_as_default:bool ->
-    ?squash_merge_commit_title:Create_in_org_body_squash_merge_commit_title.t ->
-    ?squash_merge_commit_message:
-      Create_in_org_body_squash_merge_commit_message.t ->
-    ?merge_commit_title:Create_in_org_body_merge_commit_title.t ->
-    ?merge_commit_message:Create_in_org_body_merge_commit_message.t ->
+    ?squash_merge_commit_title:Update_body_squash_merge_commit_title.t ->
+    ?squash_merge_commit_message:Update_body_squash_merge_commit_message.t ->
+    ?merge_commit_title:Update_body_merge_commit_title.t ->
+    ?merge_commit_message:Update_body_merge_commit_message.t ->
     ?hash_algorithm:Create_in_org_body_hash_algorithm.t ->
     ?custom_properties:Jsont.json ->
     unit ->
@@ -1549,7 +1542,7 @@ module Update_body : sig
         (** A URL with more information about the repository. *)
     private_ : bool option;
         (** Either [true] to make the repository private or [false] to make it public. Default: [false]. {b Note}: You will get a [422] error if the organization restricts {{:https://docs.github.com/articles/repository-permission-levels-for-an-organization#changing-the-visibility-of-repositories} changing repository visibility} to organization owners and a non-owner tries to change the value of private. *)
-    visibility : Create_in_org_body_visibility.t option;
+    visibility : Update_body_visibility.t option;
         (** The visibility of the repository. *)
     security_and_analysis : Update_body_security_and_analysis.t option option;
         (** Specify which security and analysis features to enable or disable for the repository.
@@ -1560,7 +1553,7 @@ For example, to enable GitHub Advanced Security, use this data in the body of th
 
 You can check which security and analysis features are currently enabled by using a [GET /repos/{owner}/{repo}] request.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with security_and_analysis = Some None }]. *)
     has_issues : bool option;
         (** Either [true] to enable issues for this repository or [false] to disable them. *)
     has_projects : bool option;
@@ -1592,8 +1585,7 @@ You can check which security and analysis features are currently enabled by usin
         (** Either [true] to allow squash-merge commits to use pull request title, or [false] to use commit message. {b This property is closing down. Please use [squash_merge_commit_title] instead.}
 
 {b Deprecated.} *)
-    squash_merge_commit_title :
-      Create_in_org_body_squash_merge_commit_title.t option;
+    squash_merge_commit_title : Update_body_squash_merge_commit_title.t option;
         (** Required when using [squash_merge_commit_message].
 
 The default value for a squash merge commit title:
@@ -1602,14 +1594,14 @@ The default value for a squash merge commit title:
 {- [PR_TITLE] - default to the pull request's title.}
 {- [COMMIT_OR_PR_TITLE] - default to the commit's title (if only one commit) or the pull request's title (when more than one commit).}} *)
     squash_merge_commit_message :
-      Create_in_org_body_squash_merge_commit_message.t option;
+      Update_body_squash_merge_commit_message.t option;
         (** The default value for a squash merge commit message:
 
 {ul
 {- [PR_BODY] - default to the pull request's body.}
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}} *)
-    merge_commit_title : Create_in_org_body_merge_commit_title.t option;
+    merge_commit_title : Update_body_merge_commit_title.t option;
         (** Required when using [merge_commit_message].
 
 The default value for a merge commit title.
@@ -1617,7 +1609,7 @@ The default value for a merge commit title.
 {ul
 {- [PR_TITLE] - default to the pull request's title.}
 {- [MERGE_MESSAGE] - default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).}} *)
-    merge_commit_message : Create_in_org_body_merge_commit_message.t option;
+    merge_commit_message : Update_body_merge_commit_message.t option;
         (** The default value for a merge commit message.
 
 {ul
@@ -1640,8 +1632,8 @@ The default value for a merge commit title.
     ?description:string ->
     ?homepage:string ->
     ?private_:bool ->
-    ?visibility:Create_in_org_body_visibility.t ->
-    ?security_and_analysis:Update_body_security_and_analysis.t option ->
+    ?visibility:Update_body_visibility.t ->
+    ?security_and_analysis:Update_body_security_and_analysis.t ->
     ?has_issues:bool ->
     ?has_projects:bool ->
     ?has_wiki:bool ->
@@ -1656,11 +1648,10 @@ The default value for a merge commit title.
     ?delete_branch_on_merge:bool ->
     ?allow_update_branch:bool ->
     ?use_squash_pr_title_as_default:bool ->
-    ?squash_merge_commit_title:Create_in_org_body_squash_merge_commit_title.t ->
-    ?squash_merge_commit_message:
-      Create_in_org_body_squash_merge_commit_message.t ->
-    ?merge_commit_title:Create_in_org_body_merge_commit_title.t ->
-    ?merge_commit_message:Create_in_org_body_merge_commit_message.t ->
+    ?squash_merge_commit_title:Update_body_squash_merge_commit_title.t ->
+    ?squash_merge_commit_message:Update_body_squash_merge_commit_message.t ->
+    ?merge_commit_title:Update_body_merge_commit_title.t ->
+    ?merge_commit_message:Update_body_merge_commit_message.t ->
     ?archived:bool ->
     ?allow_forking:bool ->
     ?web_commit_signoff_required:bool ->
@@ -1728,7 +1719,7 @@ module List_activities_activity_type : sig
 end
 
 (** Type of the [verificationMaterial] member of {!Create_attestation_body_bundle.t}. *)
-module Create_attestation_body_bundle_verification_material : sig
+module Create_attestation_body_bundle_dsse_envelope : sig
   type t = Jsont.json
   (** Arbitrary JSON object. *)
 
@@ -1741,9 +1732,8 @@ module Create_attestation_body_bundle : sig
   type t = {
     media_type : string option;
     verification_material :
-      Create_attestation_body_bundle_verification_material.t option;
-    dsse_envelope :
-      Create_attestation_body_bundle_verification_material.t option;
+      Create_attestation_body_bundle_dsse_envelope.t option;
+    dsse_envelope : Create_attestation_body_bundle_dsse_envelope.t option;
   }
 
   val jsont : t Jsont.t
@@ -1751,9 +1741,8 @@ module Create_attestation_body_bundle : sig
 
   val make :
     ?media_type:string ->
-    ?verification_material:
-      Create_attestation_body_bundle_verification_material.t ->
-    ?dsse_envelope:Create_attestation_body_bundle_verification_material.t ->
+    ?verification_material:Create_attestation_body_bundle_dsse_envelope.t ->
+    ?dsse_envelope:Create_attestation_body_bundle_dsse_envelope.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1840,7 +1829,7 @@ module Create_autolink_body : sig
 end
 
 (** Type of the [checks] member of {!Update_branch_protection_body_required_status_checks.t}. *)
-module Update_branch_protection_body_required_status_checks_checks_item : sig
+module Update_status_check_protection_body_checks_item : sig
   type t = {
     context : string;  (** The name of the required check *)
     app_id : int64 option;
@@ -1862,9 +1851,7 @@ module Update_branch_protection_body_required_status_checks : sig
         (** {b Closing down notice}: The list of status checks to require in order to merge into this branch. If any of these checks have recently been set by a particular GitHub App, they will be required to come from that app in future for the branch to merge. Use [checks] instead of [contexts] for more fine-grained control.
 
 {b Deprecated.} *)
-    checks :
-      Update_branch_protection_body_required_status_checks_checks_item.t list
-      option;
+    checks : Update_status_check_protection_body_checks_item.t list option;
         (** The list of status checks to require in order to merge into this branch. *)
   }
 
@@ -1874,16 +1861,14 @@ module Update_branch_protection_body_required_status_checks : sig
   val make :
     strict:bool ->
     contexts:string list ->
-    ?checks:
-      Update_branch_protection_body_required_status_checks_checks_item.t list ->
+    ?checks:Update_status_check_protection_body_checks_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Specify which users, teams, and apps can dismiss pull request reviews. Pass an empty [dismissal_restrictions] object to disable. User and team [dismissal_restrictions] are only available for organization-owned repositories. Omit this parameter for personal repositories. *)
-module
-  Update_branch_protection_body_required_pull_request_reviews_dismissal_restrictions : sig
+module Update_pull_request_review_protection_body_dismissal_restrictions : sig
   type t = {
     users : string list option;
         (** The list of user [login]s with dismissal access *)
@@ -1902,8 +1887,7 @@ module
 end
 
 (** Allow specific users, teams, or apps to bypass pull request requirements. *)
-module
-  Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances : sig
+module Update_pull_request_review_protection_body_bypass_pull_request_allowances : sig
   type t = {
     users : string list option;
         (** The list of user [login]s allowed to bypass pull request requirements. *)
@@ -1925,9 +1909,7 @@ end
 module Update_branch_protection_body_required_pull_request_reviews : sig
   type t = {
     dismissal_restrictions :
-      Update_branch_protection_body_required_pull_request_reviews_dismissal_restrictions
-      .t
-      option;
+      Update_pull_request_review_protection_body_dismissal_restrictions.t option;
         (** Specify which users, teams, and apps can dismiss pull request reviews. Pass an empty [dismissal_restrictions] object to disable. User and team [dismissal_restrictions] are only available for organization-owned repositories. Omit this parameter for personal repositories. *)
     dismiss_stale_reviews : bool option;
         (** Set to [true] if you want to automatically dismiss approving reviews when someone pushes a new commit. *)
@@ -1938,7 +1920,7 @@ module Update_branch_protection_body_required_pull_request_reviews : sig
     require_last_push_approval : bool option;
         (** Whether the most recent push must be approved by someone other than the person who pushed it. Default: [false]. *)
     bypass_pull_request_allowances :
-      Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances
+      Update_pull_request_review_protection_body_bypass_pull_request_allowances
       .t
       option;
         (** Allow specific users, teams, or apps to bypass pull request requirements. *)
@@ -1949,14 +1931,13 @@ module Update_branch_protection_body_required_pull_request_reviews : sig
 
   val make :
     ?dismissal_restrictions:
-      Update_branch_protection_body_required_pull_request_reviews_dismissal_restrictions
-      .t ->
+      Update_pull_request_review_protection_body_dismissal_restrictions.t ->
     ?dismiss_stale_reviews:bool ->
     ?require_code_owner_reviews:bool ->
     ?required_approving_review_count:int ->
     ?require_last_push_approval:bool ->
     ?bypass_pull_request_allowances:
-      Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances
+      Update_pull_request_review_protection_body_bypass_pull_request_allowances
       .t ->
     unit ->
     t
@@ -2003,7 +1984,9 @@ module Update_branch_protection_body : sig
            \"{{:https://docs.github.com/github/administering-a-repository/enabling-force-pushes-to-a-protected-branch} \
            Enabling force pushes to a protected branch}\" in the GitHub Help \
            documentation.\"\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out. \
+           [make] takes the value itself; to send [null], update the record: \
+           [{ (make ...) with allow_force_pushes = Some None }]."]
     allow_deletions : bool option;
         (** Allows deletion of the protected branch by anyone with write access to the repository. Set to [false] to prevent deletion of the protected branch. Default: [false]. For more information, see "{{:https://docs.github.com/github/administering-a-repository/enabling-force-pushes-to-a-protected-branch} Enabling force pushes to a protected branch}" in the GitHub Help documentation. *)
     block_creations : bool option;
@@ -2027,7 +2010,7 @@ module Update_branch_protection_body : sig
       Update_branch_protection_body_required_pull_request_reviews.t ->
     ?restrictions:Update_branch_protection_body_restrictions.t ->
     ?required_linear_history:bool ->
-    ?allow_force_pushes:bool option ->
+    ?allow_force_pushes:bool ->
     ?allow_deletions:bool ->
     ?block_creations:bool ->
     ?required_conversation_resolution:bool ->
@@ -2042,9 +2025,7 @@ end
 module Update_pull_request_review_protection_body : sig
   type t = {
     dismissal_restrictions :
-      Update_branch_protection_body_required_pull_request_reviews_dismissal_restrictions
-      .t
-      option;
+      Update_pull_request_review_protection_body_dismissal_restrictions.t option;
         (** Specify which users, teams, and apps can dismiss pull request reviews. Pass an empty [dismissal_restrictions] object to disable. User and team [dismissal_restrictions] are only available for organization-owned repositories. Omit this parameter for personal repositories. *)
     dismiss_stale_reviews : bool option;
         (** Set to [true] if you want to automatically dismiss approving reviews when someone pushes a new commit. *)
@@ -2055,7 +2036,7 @@ module Update_pull_request_review_protection_body : sig
     require_last_push_approval : bool option;
         (** Whether the most recent push must be approved by someone other than the person who pushed it. Default: [false] *)
     bypass_pull_request_allowances :
-      Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances
+      Update_pull_request_review_protection_body_bypass_pull_request_allowances
       .t
       option;
         (** Allow specific users, teams, or apps to bypass pull request requirements. *)
@@ -2066,14 +2047,13 @@ module Update_pull_request_review_protection_body : sig
 
   val make :
     ?dismissal_restrictions:
-      Update_branch_protection_body_required_pull_request_reviews_dismissal_restrictions
-      .t ->
+      Update_pull_request_review_protection_body_dismissal_restrictions.t ->
     ?dismiss_stale_reviews:bool ->
     ?require_code_owner_reviews:bool ->
     ?required_approving_review_count:int ->
     ?require_last_push_approval:bool ->
     ?bypass_pull_request_allowances:
-      Update_branch_protection_body_required_pull_request_reviews_bypass_pull_request_allowances
+      Update_pull_request_review_protection_body_bypass_pull_request_allowances
       .t ->
     unit ->
     t
@@ -2089,9 +2069,7 @@ module Update_status_check_protection_body : sig
         (** {b Closing down notice}: The list of status checks to require in order to merge into this branch. If any of these checks have recently been set by a particular GitHub App, they will be required to come from that app in future for the branch to merge. Use [checks] instead of [contexts] for more fine-grained control.
 
 {b Deprecated.} *)
-    checks :
-      Update_branch_protection_body_required_status_checks_checks_item.t list
-      option;
+    checks : Update_status_check_protection_body_checks_item.t list option;
         (** The list of status checks to require in order to merge into this branch. *)
   }
 
@@ -2101,8 +2079,7 @@ module Update_status_check_protection_body : sig
   val make :
     ?strict:bool ->
     ?contexts:string list ->
-    ?checks:
-      Update_branch_protection_body_required_status_checks_checks_item.t list ->
+    ?checks:Update_status_check_protection_body_checks_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2545,7 +2522,7 @@ module Create_deployment_body : sig
     description : string option option;
         (** Short description of the deployment.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     transient_environment : bool option;
         (** Specifies if the given environment is specific to the deployment and will no longer exist at some point in the future. Default: [false] *)
     production_environment : bool option;
@@ -2562,7 +2539,7 @@ module Create_deployment_body : sig
     ?required_contexts:string list ->
     ?payload:Create_deployment_body_payload.t ->
     ?environment:string ->
-    ?description:string option ->
+    ?description:string ->
     ?transient_environment:bool ->
     ?production_environment:bool ->
     unit ->
@@ -2720,11 +2697,11 @@ Example: [false]. *)
       Create_or_update_environment_body_reviewers_item.t list option option;
         (** The people or teams that may review jobs that reference the environment. You can list up to six users or teams as reviewers. The reviewers must have at least read access to the repository. Only one of the required reviewers needs to approve the job for it to proceed.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with reviewers = Some None }]. *)
     deployment_branch_policy : Deployment_branch_policy_settings.t option option;
         (** The type of deployment branch policy for this environment. To allow all branches to deploy, set to [null].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with deployment_branch_policy = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -2733,8 +2710,8 @@ Example: [false]. *)
   val make :
     ?wait_timer:int ->
     ?prevent_self_review:bool ->
-    ?reviewers:Create_or_update_environment_body_reviewers_item.t list option ->
-    ?deployment_branch_policy:Deployment_branch_policy_settings.t option ->
+    ?reviewers:Create_or_update_environment_body_reviewers_item.t list ->
+    ?deployment_branch_policy:Deployment_branch_policy_settings.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -3245,7 +3222,7 @@ module Update_information_about_pages_site_body : sig
     cname : string option option;
         (** Specify a custom domain for the repository. Sending a [null] value will remove the custom domain. For more about custom domains, see "{{:https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site} Using a custom domain with GitHub Pages}."
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cname = Some None }]. *)
     https_enforced : bool option;
         (** Specify whether HTTPS should be enforced for the repository. *)
     build_type : Update_information_about_pages_site_body_build_type.t option;
@@ -3257,7 +3234,7 @@ module Update_information_about_pages_site_body : sig
   (** JSON codec. *)
 
   val make :
-    ?cname:string option ->
+    ?cname:string ->
     ?https_enforced:bool ->
     ?build_type:Update_information_about_pages_site_body_build_type.t ->
     ?source:Update_information_about_pages_site_body_source.t ->
@@ -3276,7 +3253,9 @@ module Create_pages_deployment_body : sig
     environment : string option;
         (** The target environment for this GitHub Pages deployment. *)
     pages_build_version : string;
-        (** A unique string that represents the version of the build for this deployment. *)
+        (** A unique string that represents the version of the build for this deployment.
+
+Default: ["GITHUB_SHA"]. *)
     oidc_token : string;
         (** The OIDC token issued by GitHub Actions certifying the origin of the deployment. *)
   }
@@ -3288,7 +3267,7 @@ module Create_pages_deployment_body : sig
     ?artifact_id:float ->
     ?artifact_url:string ->
     ?environment:string ->
-    pages_build_version:string ->
+    ?pages_build_version:string ->
     oidc_token:string ->
     unit ->
     t
@@ -3636,11 +3615,11 @@ module Create_commit_status_body : sig
     target_url : string option option;
         (** The target URL to associate with this status. This URL will be linked from the GitHub UI to allow users to easily see the source of the status. For example, if your continuous integration system is posting build status, you would want to provide the deep link for the build output for this specific SHA: [http://ci.example.com/user/repo/build/sha]
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with target_url = Some None }]. *)
     description : string option option;
         (** A short description of the status.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     context : string option;
         (** A string label to differentiate this status from the status of other systems. This field is case-insensitive. *)
   }
@@ -3650,8 +3629,8 @@ module Create_commit_status_body : sig
 
   val make :
     state:Create_commit_status_body_state.t ->
-    ?target_url:string option ->
-    ?description:string option ->
+    ?target_url:string ->
+    ?description:string ->
     ?context:string ->
     unit ->
     t
@@ -3855,8 +3834,7 @@ Example: [false]. *)
         (** Whether to delete head branches when pull requests are merged
 
 Example: [false]. *)
-    squash_merge_commit_title :
-      Create_in_org_body_squash_merge_commit_title.t option;
+    squash_merge_commit_title : Update_body_squash_merge_commit_title.t option;
         (** Required when using [squash_merge_commit_message].
 
 The default value for a squash merge commit title:
@@ -3865,14 +3843,14 @@ The default value for a squash merge commit title:
 {- [PR_TITLE] - default to the pull request's title.}
 {- [COMMIT_OR_PR_TITLE] - default to the commit's title (if only one commit) or the pull request's title (when more than one commit).}} *)
     squash_merge_commit_message :
-      Create_in_org_body_squash_merge_commit_message.t option;
+      Update_body_squash_merge_commit_message.t option;
         (** The default value for a squash merge commit message:
 
 {ul
 {- [PR_BODY] - default to the pull request's body.}
 {- [COMMIT_MESSAGES] - default to the branch's commit messages.}
 {- [BLANK] - default to a blank commit message.}} *)
-    merge_commit_title : Create_in_org_body_merge_commit_title.t option;
+    merge_commit_title : Update_body_merge_commit_title.t option;
         (** Required when using [merge_commit_message].
 
 The default value for a merge commit title.
@@ -3880,7 +3858,7 @@ The default value for a merge commit title.
 {ul
 {- [PR_TITLE] - default to the pull request's title.}
 {- [MERGE_MESSAGE] - default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).}} *)
-    merge_commit_message : Create_in_org_body_merge_commit_message.t option;
+    merge_commit_message : Update_body_merge_commit_message.t option;
         (** The default value for a merge commit message.
 
 {ul
@@ -3926,11 +3904,10 @@ Example: [true]. *)
     ?allow_rebase_merge:bool ->
     ?allow_auto_merge:bool ->
     ?delete_branch_on_merge:bool ->
-    ?squash_merge_commit_title:Create_in_org_body_squash_merge_commit_title.t ->
-    ?squash_merge_commit_message:
-      Create_in_org_body_squash_merge_commit_message.t ->
-    ?merge_commit_title:Create_in_org_body_merge_commit_title.t ->
-    ?merge_commit_message:Create_in_org_body_merge_commit_message.t ->
+    ?squash_merge_commit_title:Update_body_squash_merge_commit_title.t ->
+    ?squash_merge_commit_message:Update_body_squash_merge_commit_message.t ->
+    ?merge_commit_title:Update_body_merge_commit_title.t ->
+    ?merge_commit_message:Update_body_merge_commit_message.t ->
     ?has_downloads:bool ->
     ?is_template:bool ->
     ?hash_algorithm:Create_in_org_body_hash_algorithm.t ->

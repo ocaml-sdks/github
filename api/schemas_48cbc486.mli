@@ -60,8 +60,8 @@ end
 
 (** The data type of the issue field.
 
-@canonical Github_api.Organization_create_issue_field_data_type *)
-module Organization_create_issue_field_data_type : sig
+@canonical Github_api.User_create_issue_field_data_type *)
+module User_create_issue_field_data_type : sig
   type t =
     | Text
     | Date
@@ -82,8 +82,8 @@ end
 
 (** Color for the option.
 
-@canonical Github_api.Organization_create_issue_field_options_item_color *)
-module Organization_create_issue_field_options_item_color : sig
+@canonical Github_api.User_create_issue_field_options_item_color *)
+module User_create_issue_field_options_item_color : sig
   type t =
     | Gray
     | Blue
@@ -107,15 +107,15 @@ end
 
 (** Type of the [options] member of {!Github_api.Organization_create_issue_field.t}.
 
-@canonical Github_api.Organization_create_issue_field_options_item *)
-module Organization_create_issue_field_options_item : sig
+@canonical Github_api.User_create_issue_field_options_item *)
+module User_create_issue_field_options_item : sig
   type t = {
     name : string;  (** Name of the option. *)
     description : string option option;
         (** Description of the option.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    color : Organization_create_issue_field_options_item_color.t;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
+    color : User_create_issue_field_options_item_color.t;
         (** Color for the option. *)
     priority : int;  (** Priority of the option for ordering. *)
   }
@@ -125,8 +125,8 @@ module Organization_create_issue_field_options_item : sig
 
   val make :
     name:string ->
-    ?description:string option ->
-    color:Organization_create_issue_field_options_item_color.t ->
+    ?description:string ->
+    color:User_create_issue_field_options_item_color.t ->
     priority:int ->
     unit ->
     t
@@ -135,8 +135,8 @@ end
 
 (** Type of the [options] member of {!Github_api.Organization_update_issue_field.t}.
 
-@canonical Github_api.Organization_update_issue_field_options_item *)
-module Organization_update_issue_field_options_item : sig
+@canonical Github_api.User_update_issue_field_options_item *)
+module User_update_issue_field_options_item : sig
   type t = {
     id : int64 option;
         (** The id of an existing option to retain or update. Omit this when creating a new option. *)
@@ -144,8 +144,8 @@ module Organization_update_issue_field_options_item : sig
     description : string option option;
         (** Description of the option.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    color : Organization_create_issue_field_options_item_color.t;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
+    color : User_create_issue_field_options_item_color.t;
         (** Color for the option. *)
     priority : int;  (** Priority of the option for ordering. *)
   }
@@ -156,8 +156,8 @@ module Organization_update_issue_field_options_item : sig
   val make :
     ?id:int64 ->
     name:string ->
-    ?description:string option ->
-    color:Organization_create_issue_field_options_item_color.t ->
+    ?description:string ->
+    color:User_create_issue_field_options_item_color.t ->
     priority:int ->
     unit ->
     t
@@ -197,11 +197,11 @@ module Issue_type_request : sig
     description : string option option;
         (** Description of the issue type.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     color : Issue_type_request_color.t option option;
         (** Color for the issue type.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with color = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -210,8 +210,8 @@ module Issue_type_request : sig
   val make :
     name:string ->
     is_enabled:bool ->
-    ?description:string option ->
-    ?color:Issue_type_request_color.t option ->
+    ?description:string ->
+    ?color:Issue_type_request_color.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

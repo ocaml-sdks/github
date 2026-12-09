@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Security_and_analysis_advanced_security_status = struct
+module Security_and_analysis_code_security_status = struct
   type t = Enabled | Disabled | Other of string
 
   let of_string = function
@@ -16,18 +16,18 @@ module Security_and_analysis_advanced_security_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Security_and_analysis_advanced_security_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Security_and_analysis_code_security_status" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Security_and_analysis_advanced_security = struct
-  type t = { status : Security_and_analysis_advanced_security_status.t option }
+  type t = { status : Security_and_analysis_code_security_status.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Security_and_analysis_advanced_security"
       (fun status -> { status })
     |> Jsont.Object.mem "status"
-         (Jsont.option Security_and_analysis_advanced_security_status.jsont)
+         (Jsont.option Security_and_analysis_code_security_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -36,13 +36,13 @@ module Security_and_analysis_advanced_security = struct
 end
 
 module Security_and_analysis_code_security = struct
-  type t = { status : Security_and_analysis_advanced_security_status.t option }
+  type t = { status : Security_and_analysis_code_security_status.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Security_and_analysis_code_security" (fun status ->
         { status })
     |> Jsont.Object.mem "status"
-         (Jsont.option Security_and_analysis_advanced_security_status.jsont)
+         (Jsont.option Security_and_analysis_code_security_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -93,11 +93,11 @@ struct
     reviewer_id : int64;
     reviewer_type :
       Schemas_f13e2d82
-      .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+      .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
       .t;
     mode :
       Schemas_f13e2d82
-      .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
+      .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
       .t
       option;
   }
@@ -113,12 +113,12 @@ struct
          ~enc:(fun (r : t) -> r.reviewer_id)
     |> Jsont.Object.mem "reviewer_type"
          Schemas_f13e2d82
-         .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+         .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
          .jsont ~enc:(fun (r : t) -> r.reviewer_type)
     |> Jsont.Object.mem "mode"
          (Jsont.option
             Schemas_f13e2d82
-            .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
+            .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mode)

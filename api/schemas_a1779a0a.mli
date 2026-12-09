@@ -10,8 +10,8 @@ module Pull_request_minimal : sig
     id : int64;
     number : int;
     url : string;
-    head : Schemas_2fbbbe91.Pull_request_minimal_head.t;
-    base : Schemas_2fbbbe91.Pull_request_minimal_head.t;
+    head : Schemas_2fbbbe91.Pull_request_minimal_base.t;
+    base : Schemas_2fbbbe91.Pull_request_minimal_base.t;
   }
 
   val jsont : t Jsont.t
@@ -21,8 +21,8 @@ module Pull_request_minimal : sig
     id:int64 ->
     number:int ->
     url:string ->
-    head:Schemas_2fbbbe91.Pull_request_minimal_head.t ->
-    base:Schemas_2fbbbe91.Pull_request_minimal_head.t ->
+    head:Schemas_2fbbbe91.Pull_request_minimal_base.t ->
+    base:Schemas_2fbbbe91.Pull_request_minimal_base.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

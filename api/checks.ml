@@ -20,17 +20,6 @@ module Check_suite_preference_preferences_auto_trigger_checks_item =
 
 module Check_suite_status = Schemas_checks.Check_suite_status
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Deployment_simple = Schemas_759bab63.Deployment_simple
 module Empty_object = Schemas_a044a305.Empty_object
 module Enterprise = Schemas_e4080804.Enterprise
@@ -48,21 +37,21 @@ module Minimal_repository_permissions =
   Schemas_bcba3c72.Minimal_repository_permissions
 
 module Pull_request_minimal = Schemas_a1779a0a.Pull_request_minimal
-module Pull_request_minimal_head = Schemas_2fbbbe91.Pull_request_minimal_head
+module Pull_request_minimal_base = Schemas_2fbbbe91.Pull_request_minimal_base
 
-module Pull_request_minimal_head_repo =
-  Schemas_2fbbbe91.Pull_request_minimal_head_repo
+module Pull_request_minimal_base_repo =
+  Schemas_2fbbbe91.Pull_request_minimal_base_repo
 
 module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -79,6 +68,16 @@ module
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Simple_commit = Schemas_0cc17e76.Simple_commit
 module Simple_commit_author = Schemas_0cc17e76.Simple_commit_author
 module Simple_commit_committer = Schemas_0cc17e76.Simple_commit_committer
@@ -93,7 +92,7 @@ module Create_body_1 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~status () = { status }
+  let make () = { status = "completed" }
 end
 
 module Create_body_2_status = struct
@@ -220,11 +219,11 @@ module Set_suites_preferences_body_auto_trigger_checks_item = struct
     |> Jsont.Object.mem "app_id"
          (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.app_id)
-    |> Jsont.Object.mem "setting" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.setting)
+    |> Jsont.Object.mem "setting" (Openapi_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.setting)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~app_id ~setting () = { app_id; setting }
+  let make ~app_id ?(setting = true) () = { app_id; setting }
 end
 
 module Set_suites_preferences_body = struct

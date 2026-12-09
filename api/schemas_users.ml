@@ -1014,12 +1014,10 @@ module User_create_issue_field = struct
   type t = {
     name : string;
     description : string option option;
-    data_type : Schemas_48cbc486.Organization_create_issue_field_data_type.t;
+    data_type : Schemas_48cbc486.User_create_issue_field_data_type.t;
     visibility : User_create_issue_field_visibility.t option;
     options :
-      Schemas_48cbc486.Organization_create_issue_field_options_item.t list
-      option
-      option;
+      Schemas_48cbc486.User_create_issue_field_options_item.t list option option;
   }
 
   let jsont =
@@ -1032,7 +1030,7 @@ module User_create_issue_field = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "data_type"
-         Schemas_48cbc486.Organization_create_issue_field_data_type.jsont
+         Schemas_48cbc486.User_create_issue_field_data_type.jsont
          ~enc:(fun (r : t) -> r.data_type)
     |> Jsont.Object.mem "visibility"
          (Jsont.option User_create_issue_field_visibility.jsont)
@@ -1041,14 +1039,19 @@ module User_create_issue_field = struct
     |> Jsont.Object.mem "options"
          (Openapi_runtime.nullable
             (Jsont.list
-               Schemas_48cbc486.Organization_create_issue_field_options_item
-               .jsont))
+               Schemas_48cbc486.User_create_issue_field_options_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~name ?description ~data_type ?visibility ?options () =
-    { name; description; data_type; visibility; options }
+    {
+      name;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      data_type;
+      visibility;
+      options = Stdlib.Option.map Stdlib.Option.some options;
+    }
 end
 
 module User_update_issue_field_visibility = struct
@@ -1075,8 +1078,7 @@ module User_update_issue_field = struct
     description : string option option;
     visibility : User_update_issue_field_visibility.t option;
     options :
-      Schemas_48cbc486.Organization_update_issue_field_options_item.t list
-      option;
+      Schemas_48cbc486.User_update_issue_field_options_item.t list option;
   }
 
   let jsont =
@@ -1096,14 +1098,18 @@ module User_update_issue_field = struct
     |> Jsont.Object.mem "options"
          (Jsont.option
             (Jsont.list
-               Schemas_48cbc486.Organization_update_issue_field_options_item
-               .jsont))
+               Schemas_48cbc486.User_update_issue_field_options_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?name ?description ?visibility ?options () =
-    { name; description; visibility; options }
+    {
+      name;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      visibility;
+      options;
+    }
 end
 
 module Key = struct

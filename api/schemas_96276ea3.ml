@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Organization_secret_scanning_alert_validity = struct
+module Secret_scanning_alert_validity = struct
   type t = Active | Inactive | Unknown | Other of string
 
   let of_string = function
@@ -18,7 +18,7 @@ module Organization_secret_scanning_alert_validity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Organization_secret_scanning_alert_validity" ~dec:of_string
+    Jsont.map ~kind:"Secret_scanning_alert_validity" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 

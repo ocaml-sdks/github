@@ -21,8 +21,9 @@ module Link = Schemas_c6322d4f.Link
 module Milestone = Schemas_f2679e2f.Milestone
 module Milestone_state = Schemas_f2679e2f.Milestone_state
 module Pull_request = Schemas_d8b0f170.Pull_request
-module Pull_request_head = Schemas_d8b0f170.Pull_request_head
+module Pull_request_base = Schemas_d8b0f170.Pull_request_base
 module Pull_request_labels_item = Schemas_d8b0f170.Pull_request_labels_item
+module Pull_request_links = Schemas_c6322d4f.Pull_request_links
 
 module Pull_request_merge_async_result =
   Schemas_pulls.Pull_request_merge_async_result
@@ -52,29 +53,15 @@ module Pull_request_merge_async_result_status =
   Schemas_pulls.Pull_request_merge_async_result_status
 
 module Pull_request_merge_result = Schemas_pulls.Pull_request_merge_result
-module Pull_request_minimal_head = Schemas_2fbbbe91.Pull_request_minimal_head
+module Pull_request_minimal_base = Schemas_2fbbbe91.Pull_request_minimal_base
 
-module Pull_request_minimal_head_repo =
-  Schemas_2fbbbe91.Pull_request_minimal_head_repo
+module Pull_request_minimal_base_repo =
+  Schemas_2fbbbe91.Pull_request_minimal_base_repo
 
 module Pull_request_review = Schemas_pulls.Pull_request_review
 
 module Pull_request_review_comment =
   Schemas_3a918658.Pull_request_review_comment
-
-module Pull_request_review_comment_copilot_code_review_severity =
-  Schemas_3a918658.Pull_request_review_comment_copilot_code_review_severity
-
-module Pull_request_review_comment_copilot_code_review_sources_item =
-  Schemas_3a918658.Pull_request_review_comment_copilot_code_review_sources_item
-
-module Pull_request_review_comment_copilot_code_review_sources_item_kind =
-  Schemas_3a918658
-  .Pull_request_review_comment_copilot_code_review_sources_item_kind
-
-module Pull_request_review_comment_copilot_code_review_sources_item_scope =
-  Schemas_3a918658
-  .Pull_request_review_comment_copilot_code_review_sources_item_scope
 
 module Pull_request_review_comment_links =
   Schemas_3a918658.Pull_request_review_comment_links
@@ -91,26 +78,18 @@ module Pull_request_review_comment_links_self =
 module Pull_request_review_comment_side =
   Schemas_3a918658.Pull_request_review_comment_side
 
-module Pull_request_review_comment_start_side =
-  Schemas_6b33a3dd.Pull_request_review_comment_start_side
+module Pull_request_review_links = Schemas_8f1a7ffd.Pull_request_review_links
 
-module Pull_request_review_comment_subject_type =
-  Schemas_6b33a3dd.Pull_request_review_comment_subject_type
-
-module Pull_request_review_event_review_links =
-  Schemas_8f1a7ffd.Pull_request_review_event_review_links
-
-module Pull_request_review_event_review_links_html =
-  Schemas_8f1a7ffd.Pull_request_review_event_review_links_html
+module Pull_request_review_links_html =
+  Schemas_8f1a7ffd.Pull_request_review_links_html
 
 module Pull_request_review_request = Schemas_pulls.Pull_request_review_request
 module Pull_request_simple = Schemas_bc93caff.Pull_request_simple
-module Pull_request_simple_head = Schemas_bc93caff.Pull_request_simple_head
+module Pull_request_simple_base = Schemas_bc93caff.Pull_request_simple_base
 
 module Pull_request_simple_labels_item =
   Schemas_bc93caff.Pull_request_simple_labels_item
 
-module Pull_request_simple_links = Schemas_c6322d4f.Pull_request_simple_links
 module Pull_request_stack = Schemas_c6322d4f.Pull_request_stack
 module Pull_request_stack_base = Schemas_c6322d4f.Pull_request_stack_base
 module Pull_request_stack_minimal = Schemas_pulls.Pull_request_stack_minimal
@@ -124,11 +103,11 @@ module Pull_request_stack_minimal_pull_requests_item =
 module Pull_request_stack_minimal_pull_requests_item_head =
   Schemas_pulls.Pull_request_stack_minimal_pull_requests_item_head
 
-module Pull_request_stack_minimal_pull_requests_item_state =
-  Schemas_d8b0f170.Pull_request_stack_minimal_pull_requests_item_state
-
 module Pull_request_stack_pull_request =
   Schemas_pulls.Pull_request_stack_pull_request
+
+module Pull_request_stack_pull_request_state =
+  Schemas_d8b0f170.Pull_request_stack_pull_request_state
 
 module Pull_request_state = Schemas_d8b0f170.Pull_request_state
 module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
@@ -155,14 +134,32 @@ module Repository_squash_merge_commit_title =
   Schemas_9dfdcbde.Repository_squash_merge_commit_title
 
 module Review_comment = Schemas_pulls.Review_comment
+
+module Review_comment_copilot_code_review_severity =
+  Schemas_3a918658.Review_comment_copilot_code_review_severity
+
+module Review_comment_copilot_code_review_sources_item =
+  Schemas_3a918658.Review_comment_copilot_code_review_sources_item
+
+module Review_comment_copilot_code_review_sources_item_kind =
+  Schemas_3a918658.Review_comment_copilot_code_review_sources_item_kind
+
+module Review_comment_copilot_code_review_sources_item_scope =
+  Schemas_3a918658.Review_comment_copilot_code_review_sources_item_scope
+
 module Review_comment_links = Schemas_pulls.Review_comment_links
 module Review_comment_side = Schemas_pulls.Review_comment_side
+module Review_comment_start_side = Schemas_6b33a3dd.Review_comment_start_side
+
+module Review_comment_subject_type =
+  Schemas_6b33a3dd.Review_comment_subject_type
+
 module Simple_user = Schemas_9dead1de.Simple_user
 module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 module Verification = Schemas_53ececbf.Verification
 
 module List_state = struct

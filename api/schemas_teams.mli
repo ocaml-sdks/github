@@ -213,8 +213,7 @@ Example: [push]. *)
         (** The {{:https://www.ldap.com/ldap-dns-and-rdns} distinguished name} (DN) of the LDAP entry to map to a team.
 
 Example: [cn=Enterprise Ops,ou=teams,dc=github,dc=com]. *)
-    type_ : Schemas_29f80392.Team_simple_type.t;
-        (** The ownership type of the team *)
+    type_ : Schemas_29f80392.Team_type.t;  (** The ownership type of the team *)
     organization_id : int64 option;
         (** Unique identifier of the organization to which this team belongs
 
@@ -248,7 +247,7 @@ Example: [42]. *)
     ?updated_at:Ptime.t ->
     organization:Team_organization.t ->
     ?ldap_dn:string ->
-    type_:Schemas_29f80392.Team_simple_type.t ->
+    type_:Schemas_29f80392.Team_type.t ->
     ?organization_id:int64 ->
     ?enterprise_id:int64 ->
     unit ->
@@ -403,7 +402,9 @@ module Team_membership : sig
     role : Team_membership_role.t;
         (** The role of the user in the team.
 
-Example: [member]. *)
+Example: [member].
+
+Default: ["member"]. *)
     state : Team_membership_state.t;
         (** The state of the user's membership in the team. *)
   }
@@ -413,7 +414,7 @@ Example: [member]. *)
 
   val make :
     url:string ->
-    role:Team_membership_role.t ->
+    ?role:Team_membership_role.t ->
     state:Team_membership_state.t ->
     unit ->
     t
@@ -439,7 +440,10 @@ Example: [Team Environment]. *)
     permissions : Schemas_a6ca531f.Repository_permissions.t option;
     role_name : string option;  (** Example: [admin]. *)
     owner : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
-    private_ : bool;  (** Whether the repository is private or public. *)
+    private_ : bool;
+        (** Whether the repository is private or public.
+
+Default: [false]. *)
     html_url : string;
         (** Example: [https://github.com/octocat/Hello-World]. *)
     description : string option;  (** Example: [This your first repo!]. *)
@@ -542,17 +546,29 @@ Example: [master]. *)
 
 Example: [true]. *)
     topics : string list option;
-    has_issues : bool;  (** Whether issues are enabled.
+    has_issues : bool;
+        (** Whether issues are enabled.
 
-Example: [true]. *)
-    has_projects : bool;  (** Whether projects are enabled.
+Example: [true].
 
-Example: [true]. *)
-    has_wiki : bool;  (** Whether the wiki is enabled.
+Default: [true]. *)
+    has_projects : bool;
+        (** Whether projects are enabled.
 
-Example: [true]. *)
+Example: [true].
+
+Default: [true]. *)
+    has_wiki : bool;
+        (** Whether the wiki is enabled.
+
+Example: [true].
+
+Default: [true]. *)
     has_pages : bool;
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     disabled : bool;  (** Returns whether or not this repository disabled. *)
     visibility : string option;
         (** The repository visibility: public, private, or internal. *)
@@ -609,7 +625,7 @@ Example: [false]. *)
     ?permissions:Schemas_a6ca531f.Repository_permissions.t ->
     ?role_name:string ->
     ?owner:Schemas_9dead1de.Simple_user.t ->
-    private_:bool ->
+    ?private_:bool ->
     html_url:string ->
     ?description:string ->
     fork:bool ->
@@ -665,11 +681,11 @@ Example: [false]. *)
     open_issues_count:int ->
     ?is_template:bool ->
     ?topics:string list ->
-    has_issues:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
+    ?has_issues:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
     has_pages:bool ->
-    archived:bool ->
+    ?archived:bool ->
     disabled:bool ->
     ?visibility:string ->
     ?pushed_at:Ptime.t ->

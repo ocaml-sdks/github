@@ -40,7 +40,9 @@ Example: [42]. *)
     state : Milestone_state.t;
         (** The state of the milestone.
 
-Example: [open]. *)
+Example: [open].
+
+Default: ["open"]. *)
     title : string;  (** The title of the milestone.
 
 Example: [v1.0]. *)
@@ -65,7 +67,7 @@ Example: [v1.0]. *)
     id:int64 ->
     node_id:string ->
     number:int ->
-    state:Milestone_state.t ->
+    ?state:Milestone_state.t ->
     title:string ->
     ?description:string ->
     ?creator:Schemas_9dead1de.Simple_user.t ->

@@ -7,9 +7,6 @@
 module Organization_secret_scanning_alert =
   Schemas_secret_scanning.Organization_secret_scanning_alert
 
-module Organization_secret_scanning_alert_validity =
-  Schemas_96276ea3.Organization_secret_scanning_alert_validity
-
 module Secret_scanning_alert = Schemas_secret_scanning.Secret_scanning_alert
 
 module Secret_scanning_alert_metadata_item =
@@ -21,11 +18,17 @@ module Secret_scanning_alert_resolution =
 module Secret_scanning_alert_state =
   Schemas_secret_scanning.Secret_scanning_alert_state
 
+module Secret_scanning_alert_validity =
+  Schemas_96276ea3.Secret_scanning_alert_validity
+
 module Secret_scanning_alert_with_metadata =
   Schemas_secret_scanning.Secret_scanning_alert_with_metadata
 
 module Secret_scanning_custom_pattern =
   Schemas_secret_scanning.Secret_scanning_custom_pattern
+
+module Secret_scanning_custom_pattern_state =
+  Schemas_secret_scanning.Secret_scanning_custom_pattern_state
 
 module Secret_scanning_custom_pattern_to_create =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_to_create
@@ -38,9 +41,6 @@ module Secret_scanning_custom_pattern_to_update =
 
 module Secret_scanning_custom_pattern_with_dry_run =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_with_dry_run
-
-module Secret_scanning_custom_pattern_with_dry_run_state =
-  Schemas_secret_scanning.Secret_scanning_custom_pattern_with_dry_run_state
 
 module Secret_scanning_first_detected_location =
   Schemas_secret_scanning.Secret_scanning_first_detected_location
@@ -368,7 +368,7 @@ module Update_org_pattern_configs_body_custom_pattern_settings_item : sig
     custom_pattern_version : string option option;
         (** The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with custom_pattern_version = Some None }]. *)
     push_protection_setting :
       Update_org_pattern_configs_body_custom_pattern_settings_item_push_protection_setting
       .t
@@ -381,7 +381,7 @@ module Update_org_pattern_configs_body_custom_pattern_settings_item : sig
 
   val make :
     ?token_type:string ->
-    ?custom_pattern_version:string option ->
+    ?custom_pattern_version:string ->
     ?push_protection_setting:
       Update_org_pattern_configs_body_custom_pattern_settings_item_push_protection_setting
       .t ->
@@ -396,7 +396,7 @@ module Update_org_pattern_configs_body : sig
     pattern_config_version : string option option;
         (** The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with pattern_config_version = Some None }]. *)
     provider_pattern_settings :
       Update_org_pattern_configs_body_provider_pattern_settings_item.t list
       option;
@@ -410,7 +410,7 @@ module Update_org_pattern_configs_body : sig
   (** JSON codec. *)
 
   val make :
-    ?pattern_config_version:string option ->
+    ?pattern_config_version:string ->
     ?provider_pattern_settings:
       Update_org_pattern_configs_body_provider_pattern_settings_item.t list ->
     ?custom_pattern_settings:
@@ -459,19 +459,19 @@ module Update_alert_body : sig
     resolution : Secret_scanning_alert_resolution.t option option;
         (** {b Required when the [state] is [resolved].} The reason for resolving the alert.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with resolution = Some None }]. *)
     resolution_comment : string option option;
         (** An optional comment when closing or reopening an alert. Cannot be updated or deleted.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with resolution_comment = Some None }]. *)
     assignee : string option option;
         (** The username of the user to assign to the alert. Set to [null] to unassign the alert.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with assignee = Some None }]. *)
     validity : Update_alert_body_validity.t option option;
         (** Sets the validity of the secret scanning alert. Can be [active], [inactive], or [null] to clear the override.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with validity = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -479,10 +479,10 @@ module Update_alert_body : sig
 
   val make :
     ?state:Secret_scanning_alert_state.t ->
-    ?resolution:Secret_scanning_alert_resolution.t option ->
-    ?resolution_comment:string option ->
-    ?assignee:string option ->
-    ?validity:Update_alert_body_validity.t option ->
+    ?resolution:Secret_scanning_alert_resolution.t ->
+    ?resolution_comment:string ->
+    ?assignee:string ->
+    ?validity:Update_alert_body_validity.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -306,7 +306,7 @@ module Create_org_private_registry_body = struct
     {
       registry_type;
       url;
-      username;
+      username = Stdlib.Option.map Stdlib.Option.some username;
       replaces_base;
       encrypted_value;
       key_id;
@@ -553,7 +553,7 @@ module Update_org_private_registry_body = struct
     {
       registry_type;
       url;
-      username;
+      username = Stdlib.Option.map Stdlib.Option.some username;
       replaces_base;
       encrypted_value;
       key_id;

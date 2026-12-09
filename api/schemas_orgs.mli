@@ -462,18 +462,16 @@ module Organization_create_issue_field : sig
     description : string option option;
         (** Description of the issue field.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    data_type : Schemas_48cbc486.Organization_create_issue_field_data_type.t;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
+    data_type : Schemas_48cbc486.User_create_issue_field_data_type.t;
         (** The data type of the issue field. *)
     visibility : Organization_create_issue_field_visibility.t option;
         (** The visibility of the issue field. Can be [restricted] (visible to organization members and to collaborators on the repository the field is read through) or [all] (visible to all users who can see issues). [organization_members_only] is deprecated. Use [restricted] instead. Removal will be announced for a future REST API version; existing REST API versions will continue to support this value. Only used when the visibility settings feature is enabled. Defaults to [organization_members_only]. *)
     options :
-      Schemas_48cbc486.Organization_create_issue_field_options_item.t list
-      option
-      option;
+      Schemas_48cbc486.User_create_issue_field_options_item.t list option option;
         (** Options for select fields. Required when data_type is 'single_select' or 'multi_select'.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with options = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -481,12 +479,10 @@ module Organization_create_issue_field : sig
 
   val make :
     name:string ->
-    ?description:string option ->
-    data_type:Schemas_48cbc486.Organization_create_issue_field_data_type.t ->
+    ?description:string ->
+    data_type:Schemas_48cbc486.User_create_issue_field_data_type.t ->
     ?visibility:Organization_create_issue_field_visibility.t ->
-    ?options:
-      Schemas_48cbc486.Organization_create_issue_field_options_item.t list
-      option ->
+    ?options:Schemas_48cbc486.User_create_issue_field_options_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -519,12 +515,11 @@ module Organization_update_issue_field : sig
     description : string option option;
         (** Description of the issue field.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     visibility : Organization_update_issue_field_visibility.t option;
         (** The visibility of the issue field. Can be [restricted] (visible to organization members and to collaborators on the repository the field is read through) or [all] (visible to all users who can see issues). [organization_members_only] is deprecated. Use [restricted] instead. Removal will be announced for a future REST API version; existing REST API versions will continue to support this value. Only used when the visibility settings feature is enabled. *)
     options :
-      Schemas_48cbc486.Organization_update_issue_field_options_item.t list
-      option;
+      Schemas_48cbc486.User_update_issue_field_options_item.t list option;
         (** Options for select fields. Only applicable when updating single_select or multi_select fields. When provided, this array {b replaces} the entire existing set of options rather than adding to or updating individual options. To retain or update an existing option, include it in the array with its [id]. Options sent without an [id] are treated as new options and may cause existing options to be deleted and recreated. *)
   }
 
@@ -533,10 +528,9 @@ module Organization_update_issue_field : sig
 
   val make :
     ?name:string ->
-    ?description:string option ->
+    ?description:string ->
     ?visibility:Organization_update_issue_field_visibility.t ->
-    ?options:
-      Schemas_48cbc486.Organization_update_issue_field_options_item.t list ->
+    ?options:Schemas_48cbc486.User_update_issue_field_options_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -770,8 +764,7 @@ Example: [direct]. *)
     repositories_url : string;
     parent : Schemas_29f80392.Team_simple.t option;
         (** Groups of organization members that gives permissions on specified repositories. *)
-    type_ : Schemas_29f80392.Team_simple_type.t;
-        (** The ownership type of the team *)
+    type_ : Schemas_29f80392.Team_type.t;  (** The ownership type of the team *)
     organization_id : int64 option;
         (** Unique identifier of the organization to which this team belongs
 
@@ -801,7 +794,7 @@ Example: [42]. *)
     members_url:string ->
     repositories_url:string ->
     ?parent:Schemas_29f80392.Team_simple.t ->
-    type_:Schemas_29f80392.Team_simple_type.t ->
+    type_:Schemas_29f80392.Team_type.t ->
     ?organization_id:int64 ->
     ?enterprise_id:int64 ->
     unit ->
@@ -910,8 +903,8 @@ end
 
 (** Type of repository selection requested.
 
-@canonical Github_api.Organization_programmatic_access_grant_request_repository_selection *)
-module Organization_programmatic_access_grant_request_repository_selection : sig
+@canonical Github_api.Organization_programmatic_access_grant_repository_selection *)
+module Organization_programmatic_access_grant_repository_selection : sig
   type t =
     | None
     | All
@@ -930,8 +923,8 @@ end
 
 (** Permissions requested, categorized by type of permission.
 
-@canonical Github_api.Organization_programmatic_access_grant_request_permissions *)
-module Organization_programmatic_access_grant_request_permissions : sig
+@canonical Github_api.Organization_programmatic_access_grant_permissions *)
+module Organization_programmatic_access_grant_permissions : sig
   type t = {
     organization : string Openapi_runtime.String_map.t option;
     repository : string Openapi_runtime.String_map.t option;
@@ -960,11 +953,11 @@ module Organization_programmatic_access_grant_request : sig
     reason : string option;  (** Reason for requesting access. *)
     owner : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     repository_selection :
-      Organization_programmatic_access_grant_request_repository_selection.t;
+      Organization_programmatic_access_grant_repository_selection.t;
         (** Type of repository selection requested. *)
     repositories_url : string;
         (** URL to the list of repositories requested to be accessed via fine-grained personal access token. Should only be followed when [repository_selection] is [subset]. *)
-    permissions : Organization_programmatic_access_grant_request_permissions.t;
+    permissions : Organization_programmatic_access_grant_permissions.t;
         (** Permissions requested, categorized by type of permission. *)
     created_at : string;
         (** Date and time when the request for access was created. *)
@@ -988,9 +981,9 @@ module Organization_programmatic_access_grant_request : sig
     ?reason:string ->
     owner:Schemas_9dead1de.Simple_user.t ->
     repository_selection:
-      Organization_programmatic_access_grant_request_repository_selection.t ->
+      Organization_programmatic_access_grant_repository_selection.t ->
     repositories_url:string ->
-    permissions:Organization_programmatic_access_grant_request_permissions.t ->
+    permissions:Organization_programmatic_access_grant_permissions.t ->
     created_at:string ->
     token_id:int64 ->
     token_name:string ->
@@ -1011,11 +1004,11 @@ module Organization_programmatic_access_grant : sig
         (** Unique identifier of the fine-grained personal access token grant. The [pat_id] used to get details about an approved fine-grained personal access token. *)
     owner : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
     repository_selection :
-      Organization_programmatic_access_grant_request_repository_selection.t;
+      Organization_programmatic_access_grant_repository_selection.t;
         (** Type of repository selection requested. *)
     repositories_url : string;
         (** URL to the list of repositories the fine-grained personal access token can access. Only follow when [repository_selection] is [subset]. *)
-    permissions : Organization_programmatic_access_grant_request_permissions.t;
+    permissions : Organization_programmatic_access_grant_permissions.t;
         (** Permissions requested, categorized by type of permission. *)
     access_granted_at : string;
         (** Date and time when the fine-grained personal access token was approved to access the organization. *)
@@ -1038,9 +1031,9 @@ module Organization_programmatic_access_grant : sig
     id:int64 ->
     owner:Schemas_9dead1de.Simple_user.t ->
     repository_selection:
-      Organization_programmatic_access_grant_request_repository_selection.t ->
+      Organization_programmatic_access_grant_repository_selection.t ->
     repositories_url:string ->
-    permissions:Organization_programmatic_access_grant_request_permissions.t ->
+    permissions:Organization_programmatic_access_grant_permissions.t ->
     access_granted_at:string ->
     token_id:int64 ->
     token_name:string ->
@@ -1121,8 +1114,8 @@ end
 
 (** Default value of the property
 
-@canonical Github_api.Custom_property_batch_item_payload_default_value *)
-module Custom_property_batch_item_payload_default_value : sig
+@canonical Github_api.Custom_property_set_payload_default_value *)
+module Custom_property_set_payload_default_value : sig
   type t =
     | String of string
     | List of string list
@@ -1143,32 +1136,31 @@ module Custom_property_batch_item_payload : sig
 
 Example: [single_select]. *)
     required : bool option;  (** Whether the property is required. *)
-    default_value :
-      Custom_property_batch_item_payload_default_value.t option option;
+    default_value : Custom_property_set_payload_default_value.t option option;
         (** Default value of the property
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_value = Some None }]. *)
     description : string option option;
         (** Short description of the property
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     allowed_values : string list option option;
         (** An ordered list of the allowed values of the property. The property can have up to 200 allowed values.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_values = Some None }]. *)
     values_editable_by :
       Schemas_7330a49a.Custom_property_values_editable_by.t option option;
         (** Who can edit the values of the property
 
 Example: [org_actors].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with values_editable_by = Some None }]. *)
     regex : string option option;
         (** A regular expression (RE2 syntax) that values of the property must match. Only supported for properties with a [value_type] of [string].
 
 Example: [^[a-z0-9-]+$].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with regex = Some None }]. *)
     require_explicit_values : bool option;
         (** Whether setting properties values is mandatory *)
   }
@@ -1180,12 +1172,11 @@ Example: [^[a-z0-9-]+$].
     property_name:string ->
     value_type:Schemas_7330a49a.Custom_property_value_type.t ->
     ?required:bool ->
-    ?default_value:Custom_property_batch_item_payload_default_value.t option ->
-    ?description:string option ->
-    ?allowed_values:string list option ->
-    ?values_editable_by:
-      Schemas_7330a49a.Custom_property_values_editable_by.t option ->
-    ?regex:string option ->
+    ?default_value:Custom_property_set_payload_default_value.t ->
+    ?description:string ->
+    ?allowed_values:string list ->
+    ?values_editable_by:Schemas_7330a49a.Custom_property_values_editable_by.t ->
+    ?regex:string ->
     ?require_explicit_values:bool ->
     unit ->
     t
@@ -1202,32 +1193,31 @@ module Custom_property_set_payload : sig
 
 Example: [single_select]. *)
     required : bool option;  (** Whether the property is required. *)
-    default_value :
-      Custom_property_batch_item_payload_default_value.t option option;
+    default_value : Custom_property_set_payload_default_value.t option option;
         (** Default value of the property
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_value = Some None }]. *)
     description : string option option;
         (** Short description of the property
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     allowed_values : string list option option;
         (** An ordered list of the allowed values of the property. The property can have up to 200 allowed values.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_values = Some None }]. *)
     values_editable_by :
       Schemas_7330a49a.Custom_property_values_editable_by.t option option;
         (** Who can edit the values of the property
 
 Example: [org_actors].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with values_editable_by = Some None }]. *)
     regex : string option option;
         (** A regular expression (RE2 syntax) that values of the property must match. Only supported for properties with a [value_type] of [string].
 
 Example: [^[a-z0-9-]+$].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with regex = Some None }]. *)
     require_explicit_values : bool option;
         (** Whether setting properties values is mandatory *)
   }
@@ -1238,12 +1228,11 @@ Example: [^[a-z0-9-]+$].
   val make :
     value_type:Schemas_7330a49a.Custom_property_value_type.t ->
     ?required:bool ->
-    ?default_value:Custom_property_batch_item_payload_default_value.t option ->
-    ?description:string option ->
-    ?allowed_values:string list option ->
-    ?values_editable_by:
-      Schemas_7330a49a.Custom_property_values_editable_by.t option ->
-    ?regex:string option ->
+    ?default_value:Custom_property_set_payload_default_value.t ->
+    ?description:string ->
+    ?allowed_values:string list ->
+    ?values_editable_by:Schemas_7330a49a.Custom_property_values_editable_by.t ->
+    ?regex:string ->
     ?require_explicit_values:bool ->
     unit ->
     t

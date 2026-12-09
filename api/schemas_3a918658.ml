@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Pull_request_review_comment_copilot_code_review_severity = struct
+module Review_comment_copilot_code_review_severity = struct
   type t = Low | Medium | High | Other of string
 
   let of_string = function
@@ -18,12 +18,11 @@ module Pull_request_review_comment_copilot_code_review_severity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pull_request_review_comment_copilot_code_review_severity"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Review_comment_copilot_code_review_severity" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Pull_request_review_comment_copilot_code_review_sources_item_kind =
-struct
+module Review_comment_copilot_code_review_sources_item_kind = struct
   type t = SKILL | MCP | CUSTOM_INSTRUCTIONS | CUSTOM_AGENT | Other of string
 
   let of_string = function
@@ -41,13 +40,11 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Pull_request_review_comment_copilot_code_review_sources_item_kind"
+    Jsont.map ~kind:"Review_comment_copilot_code_review_sources_item_kind"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Pull_request_review_comment_copilot_code_review_sources_item_scope =
-struct
+module Review_comment_copilot_code_review_sources_item_scope = struct
   type t = REPOSITORY | ORGANIZATION | ENTERPRISE | PLUGIN | Other of string
 
   let of_string = function
@@ -65,30 +62,26 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Pull_request_review_comment_copilot_code_review_sources_item_scope"
+    Jsont.map ~kind:"Review_comment_copilot_code_review_sources_item_scope"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Pull_request_review_comment_copilot_code_review_sources_item = struct
+module Review_comment_copilot_code_review_sources_item = struct
   type t = {
-    kind : Pull_request_review_comment_copilot_code_review_sources_item_kind.t;
+    kind : Review_comment_copilot_code_review_sources_item_kind.t;
     name : string;
     path : string option;
     contributor_id : string option;
-    scope :
-      Pull_request_review_comment_copilot_code_review_sources_item_scope.t
-      option;
+    scope : Review_comment_copilot_code_review_sources_item_scope.t option;
     plugin_name : string option;
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Pull_request_review_comment_copilot_code_review_sources_item"
+    Jsont.Object.map ~kind:"Review_comment_copilot_code_review_sources_item"
       (fun kind name path contributor_id scope plugin_name ->
         { kind; name; path; contributor_id; scope; plugin_name })
     |> Jsont.Object.mem "kind"
-         Pull_request_review_comment_copilot_code_review_sources_item_kind.jsont
+         Review_comment_copilot_code_review_sources_item_kind.jsont
          ~enc:(fun (r : t) -> r.kind)
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -100,8 +93,7 @@ module Pull_request_review_comment_copilot_code_review_sources_item = struct
          ~enc:(fun (r : t) -> r.contributor_id)
     |> Jsont.Object.mem "scope"
          (Jsont.option
-            Pull_request_review_comment_copilot_code_review_sources_item_scope
-            .jsont)
+            Review_comment_copilot_code_review_sources_item_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.mem "plugin_name" (Jsont.option Jsont.string)
@@ -189,9 +181,9 @@ module Pull_request_review_comment = struct
   type t = {
     is_copilot_code_review : bool option;
     copilot_code_review_severity :
-      Pull_request_review_comment_copilot_code_review_severity.t option;
+      Review_comment_copilot_code_review_severity.t option;
     copilot_code_review_sources :
-      Pull_request_review_comment_copilot_code_review_sources_item.t list option;
+      Review_comment_copilot_code_review_sources_item.t list option;
     url : string;
     pull_request_review_id : int64 option;
     id : int64;
@@ -213,13 +205,11 @@ module Pull_request_review_comment = struct
     links : Pull_request_review_comment_links.t;
     start_line : int option;
     original_start_line : int option;
-    start_side :
-      Schemas_6b33a3dd.Pull_request_review_comment_start_side.t option;
+    start_side : Schemas_6b33a3dd.Review_comment_start_side.t option;
     line : int option;
     original_line : int option;
     side : Pull_request_review_comment_side.t option;
-    subject_type :
-      Schemas_6b33a3dd.Pull_request_review_comment_subject_type.t option;
+    subject_type : Schemas_6b33a3dd.Review_comment_subject_type.t option;
     reactions : Schemas_ed0096a0.Reaction_rollup.t option;
     body_html : string option;
     body_text : string option;
@@ -299,15 +289,12 @@ module Pull_request_review_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.is_copilot_code_review)
     |> Jsont.Object.mem "copilot_code_review_severity"
-         (Jsont.option
-            Pull_request_review_comment_copilot_code_review_severity.jsont)
+         (Jsont.option Review_comment_copilot_code_review_severity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.copilot_code_review_severity)
     |> Jsont.Object.mem "copilot_code_review_sources"
          (Jsont.option
-            (Jsont.list
-               Pull_request_review_comment_copilot_code_review_sources_item
-               .jsont))
+            (Jsont.list Review_comment_copilot_code_review_sources_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.copilot_code_review_sources)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
@@ -366,8 +353,7 @@ module Pull_request_review_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.original_start_line)
     |> Jsont.Object.mem "start_side"
-         (Jsont.option
-            Schemas_6b33a3dd.Pull_request_review_comment_start_side.jsont)
+         (Jsont.option Schemas_6b33a3dd.Review_comment_start_side.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_side)
     |> Jsont.Object.mem "line" (Jsont.option Jsont.int)
@@ -381,8 +367,7 @@ module Pull_request_review_comment = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.side)
     |> Jsont.Object.mem "subject_type"
-         (Jsont.option
-            Schemas_6b33a3dd.Pull_request_review_comment_subject_type.jsont)
+         (Jsont.option Schemas_6b33a3dd.Review_comment_subject_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subject_type)
     |> Jsont.Object.mem "reactions"

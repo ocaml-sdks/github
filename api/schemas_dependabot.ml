@@ -5,8 +5,8 @@
 module Dependabot_alert_with_repository = struct
   type t = {
     number : int;
-    state : Schemas_cfc8bf20.Dependabot_alert_with_repository_state.t;
-    dependency : Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency.t;
+    state : Schemas_cfc8bf20.Dependabot_alert_state.t;
+    dependency : Schemas_cfc8bf20.Dependabot_alert_dependency.t;
     security_advisory : Schemas_cfc8bf20.Dependabot_alert_security_advisory.t;
     security_vulnerability :
       Schemas_cfc8bf20.Dependabot_alert_security_vulnerability.t;
@@ -17,16 +17,14 @@ module Dependabot_alert_with_repository = struct
     dismissed_at : Ptime.t option;
     dismissed_by : Schemas_9dead1de.Simple_user.t option;
     dismissed_reason :
-      Schemas_cfc8bf20.Dependabot_alert_with_repository_dismissed_reason.t
-      option;
+      Schemas_cfc8bf20.Dependabot_alert_dismissed_reason.t option;
     dismissed_comment : string option;
     fixed_at : Ptime.t option;
     auto_dismissed_at : Ptime.t option;
     dismissal_request :
       Schemas_cfc8bf20.Dependabot_alert_dismissal_request_simple.t option;
     assignees : Schemas_9dead1de.Simple_user.t list option;
-    reachability :
-      Schemas_cfc8bf20.Dependabot_alert_with_repository_reachability.t option;
+    reachability : Schemas_cfc8bf20.Dependabot_alert_reachability.t option;
     repository : Schemas_7841dec4.Simple_repository.t;
   }
 
@@ -76,12 +74,11 @@ module Dependabot_alert_with_repository = struct
         })
     |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "state"
-         Schemas_cfc8bf20.Dependabot_alert_with_repository_state.jsont
+    |> Jsont.Object.mem "state" Schemas_cfc8bf20.Dependabot_alert_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "dependency"
-         Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency.jsont
-         ~enc:(fun (r : t) -> r.dependency)
+         Schemas_cfc8bf20.Dependabot_alert_dependency.jsont ~enc:(fun (r : t) ->
+           r.dependency)
     |> Jsont.Object.mem "security_advisory"
          Schemas_cfc8bf20.Dependabot_alert_security_advisory.jsont
          ~enc:(fun (r : t) -> r.security_advisory)
@@ -108,10 +105,8 @@ module Dependabot_alert_with_repository = struct
          (Jsont.option Schemas_9dead1de.Simple_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dismissed_by)
     |> Jsont.Object.mem "dismissed_reason"
-         (Jsont.option
-            Schemas_cfc8bf20.Dependabot_alert_with_repository_dismissed_reason
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.dismissed_reason)
+         (Jsont.option Schemas_cfc8bf20.Dependabot_alert_dismissed_reason.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dismissed_reason)
     |> Jsont.Object.mem "dismissed_comment" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.dismissed_comment)
@@ -133,8 +128,7 @@ module Dependabot_alert_with_repository = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "reachability"
-         (Jsont.option
-            Schemas_cfc8bf20.Dependabot_alert_with_repository_reachability.jsont)
+         (Jsont.option Schemas_cfc8bf20.Dependabot_alert_reachability.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reachability)
     |> Jsont.Object.mem "repository" Schemas_7841dec4.Simple_repository.jsont
@@ -350,7 +344,11 @@ module Dependabot_runner_settings_update = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~runner_type ?runner_labels ?runner_group () =
-    { runner_type; runner_labels; runner_group }
+    {
+      runner_type;
+      runner_labels;
+      runner_group = Stdlib.Option.map Stdlib.Option.some runner_group;
+    }
 end
 
 module Dependabot_secret = struct

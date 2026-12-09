@@ -17,8 +17,8 @@ end
 
 (** Type of the [_links] member of {!Github_api.Pull_request_simple.t}.
 
-@canonical Github_api.Pull_request_simple_links *)
-module Pull_request_simple_links : sig
+@canonical Github_api.Pull_request_links *)
+module Pull_request_links : sig
   type t = {
     comments : Link.t;  (** Hypermedia Link *)
     commits : Link.t;  (** Hypermedia Link *)

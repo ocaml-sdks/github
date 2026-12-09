@@ -37,8 +37,8 @@ end
 
 (** Type of the [head] member of {!Github_api.Pull_request_simple.t}.
 
-@canonical Github_api.Pull_request_simple_head *)
-module Pull_request_simple_head : sig
+@canonical Github_api.Pull_request_simple_base *)
+module Pull_request_simple_base : sig
   type t = {
     label : string;
     ref : string;
@@ -105,9 +105,9 @@ module Pull_request_simple : sig
     assignees : Schemas_9dead1de.Simple_user.t list option;
     requested_reviewers : Schemas_9dead1de.Simple_user.t list option;
     requested_teams : Schemas_29f80392.Team.t list option;
-    head : Pull_request_simple_head.t;
-    base : Pull_request_simple_head.t;
-    links : Schemas_c6322d4f.Pull_request_simple_links.t;
+    head : Pull_request_simple_base.t;
+    base : Pull_request_simple_base.t;
+    links : Schemas_c6322d4f.Pull_request_links.t;
     author_association : Schemas_bb59995c.Author_association.t;
         (** How the author is associated with the repository.
 
@@ -154,9 +154,9 @@ Example: [false]. *)
     ?assignees:Schemas_9dead1de.Simple_user.t list ->
     ?requested_reviewers:Schemas_9dead1de.Simple_user.t list ->
     ?requested_teams:Schemas_29f80392.Team.t list ->
-    head:Pull_request_simple_head.t ->
-    base:Pull_request_simple_head.t ->
-    links:Schemas_c6322d4f.Pull_request_simple_links.t ->
+    head:Pull_request_simple_base.t ->
+    base:Pull_request_simple_base.t ->
+    links:Schemas_c6322d4f.Pull_request_links.t ->
     author_association:Schemas_bb59995c.Author_association.t ->
     ?auto_merge:Schemas_c6322d4f.Auto_merge.t ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->

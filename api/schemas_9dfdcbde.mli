@@ -151,7 +151,10 @@ Example: [Team Environment]. *)
     forks : int;
     permissions : Schemas_a6ca531f.Repository_permissions.t option;
     owner : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-    private_ : bool;  (** Whether the repository is private or public. *)
+    private_ : bool;
+        (** Whether the repository is private or public.
+
+Default: [false]. *)
     html_url : string;
         (** Example: [https://github.com/octocat/Hello-World]. *)
     description : string option;  (** Example: [This your first repo!]. *)
@@ -257,15 +260,24 @@ Example: [master]. *)
 
 Example: [true]. *)
     topics : string list option;
-    has_issues : bool;  (** Whether issues are enabled.
+    has_issues : bool;
+        (** Whether issues are enabled.
 
-Example: [true]. *)
-    has_projects : bool;  (** Whether projects are enabled.
+Example: [true].
 
-Example: [true]. *)
-    has_wiki : bool;  (** Whether the wiki is enabled.
+Default: [true]. *)
+    has_projects : bool;
+        (** Whether projects are enabled.
 
-Example: [true]. *)
+Example: [true].
+
+Default: [true]. *)
+    has_wiki : bool;
+        (** Whether the wiki is enabled.
+
+Example: [true].
+
+Default: [true]. *)
     has_pages : bool;
     has_discussions : bool option;
         (** Whether discussions are enabled.
@@ -280,7 +292,10 @@ Example: [true]. *)
         (** The policy controlling who can create pull requests: all or collaborators_only.
 
 Example: [all]. *)
-    archived : bool;  (** Whether the repository is archived. *)
+    archived : bool;
+        (** Whether the repository is archived.
+
+Default: [false]. *)
     disabled : bool;  (** Returns whether or not this repository disabled. *)
     visibility : string option;
         (** The repository visibility: public, private, or internal. *)
@@ -364,7 +379,7 @@ Example: [true]. *)
     forks:int ->
     ?permissions:Schemas_a6ca531f.Repository_permissions.t ->
     owner:Schemas_9dead1de.Simple_user.t ->
-    private_:bool ->
+    ?private_:bool ->
     html_url:string ->
     ?description:string ->
     fork:bool ->
@@ -420,14 +435,14 @@ Example: [true]. *)
     open_issues_count:int ->
     ?is_template:bool ->
     ?topics:string list ->
-    has_issues:bool ->
-    has_projects:bool ->
-    has_wiki:bool ->
+    ?has_issues:bool ->
+    ?has_projects:bool ->
+    ?has_wiki:bool ->
     has_pages:bool ->
     ?has_discussions:bool ->
     ?has_pull_requests:bool ->
     ?pull_request_creation_policy:Repository_pull_request_creation_policy.t ->
-    archived:bool ->
+    ?archived:bool ->
     disabled:bool ->
     ?visibility:string ->
     ?pushed_at:Ptime.t ->

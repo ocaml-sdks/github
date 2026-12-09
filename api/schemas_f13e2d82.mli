@@ -4,9 +4,9 @@
 
 (** The type of the bypass reviewer
 
-@canonical Github_api.Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type *)
+@canonical Github_api.Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type *)
 module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type : sig
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type : sig
   type t =
     | TEAM
     | ROLE
@@ -24,9 +24,9 @@ end
 
 (** The bypass mode for the reviewer
 
-@canonical Github_api.Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode *)
+@canonical Github_api.Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode *)
 module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode : sig
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode : sig
   type t =
     | ALWAYS
     | EXEMPT

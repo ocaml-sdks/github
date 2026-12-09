@@ -7,17 +7,6 @@
 module Actor = Schemas_activity.Actor
 module Author_association = Schemas_bb59995c.Author_association
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Commit_comment_event = Schemas_activity.Commit_comment_event
 
 module Commit_comment_event_comment =
@@ -26,12 +15,6 @@ module Commit_comment_event_comment =
 module Create_event = Schemas_activity.Create_event
 module Delete_event = Schemas_activity.Delete_event
 module Discussion = Schemas_4ab6ada6.Discussion
-
-module Discussion_answer_chosen_by =
-  Schemas_4ab6ada6.Discussion_answer_chosen_by
-
-module Discussion_answer_chosen_by_type =
-  Schemas_4ab6ada6.Discussion_answer_chosen_by_type
 
 module Discussion_author_association =
   Schemas_4ab6ada6.Discussion_author_association
@@ -99,22 +82,16 @@ module Minimal_repository_permissions =
 module Pinned_issue_comment = Schemas_602fe12b.Pinned_issue_comment
 module Pull_request_event = Schemas_activity.Pull_request_event
 module Pull_request_minimal = Schemas_a1779a0a.Pull_request_minimal
-module Pull_request_minimal_head = Schemas_2fbbbe91.Pull_request_minimal_head
+module Pull_request_minimal_base = Schemas_2fbbbe91.Pull_request_minimal_base
 
-module Pull_request_minimal_head_repo =
-  Schemas_2fbbbe91.Pull_request_minimal_head_repo
+module Pull_request_minimal_base_repo =
+  Schemas_2fbbbe91.Pull_request_minimal_base_repo
 
 module Pull_request_review_comment_event =
   Schemas_activity.Pull_request_review_comment_event
 
 module Pull_request_review_comment_event_comment =
   Schemas_activity.Pull_request_review_comment_event_comment
-
-module Pull_request_review_comment_event_comment_links =
-  Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links
-
-module Pull_request_review_comment_event_comment_links_html =
-  Schemas_4ab6ada6.Pull_request_review_comment_event_comment_links_html
 
 module Pull_request_review_comment_event_comment_reactions =
   Schemas_activity.Pull_request_review_comment_event_comment_reactions
@@ -127,11 +104,10 @@ module Pull_request_review_event = Schemas_activity.Pull_request_review_event
 module Pull_request_review_event_review =
   Schemas_activity.Pull_request_review_event_review
 
-module Pull_request_review_event_review_links =
-  Schemas_8f1a7ffd.Pull_request_review_event_review_links
+module Pull_request_review_links = Schemas_8f1a7ffd.Pull_request_review_links
 
-module Pull_request_review_event_review_links_html =
-  Schemas_8f1a7ffd.Pull_request_review_event_review_links_html
+module Pull_request_review_links_html =
+  Schemas_8f1a7ffd.Pull_request_review_links_html
 
 module Push_event = Schemas_activity.Push_event
 module Reaction_rollup = Schemas_ed0096a0.Reaction_rollup
@@ -167,11 +143,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -188,6 +164,16 @@ module
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Simple_user = Schemas_9dead1de.Simple_user
 module Stargazer = Schemas_activity.Stargazer
 module Stargazer_history = Schemas_activity.Stargazer_history
@@ -197,6 +183,15 @@ module Thread = Schemas_activity.Thread
 module Thread_subject = Schemas_activity.Thread_subject
 module Thread_subscription = Schemas_activity.Thread_subscription
 module Watch_event = Schemas_activity.Watch_event
+module Webhooks_release_author = Schemas_4ab6ada6.Webhooks_release_author
+
+module Webhooks_review_comment_links =
+  Schemas_4ab6ada6.Webhooks_review_comment_links
+
+module Webhooks_review_comment_links_html =
+  Schemas_4ab6ada6.Webhooks_review_comment_links_html
+
+module Webhooks_user_type = Schemas_4ab6ada6.Webhooks_user_type
 
 (** Request body of {!val-mark_notifications_as_read}. *)
 module Mark_notifications_as_read_body : sig

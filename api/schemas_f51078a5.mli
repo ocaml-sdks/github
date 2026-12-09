@@ -4,8 +4,8 @@
 
 (** Type of the [commit] member of {!Github_api.Short_branch.t}.
 
-@canonical Github_api.Short_branch_commit *)
-module Short_branch_commit : sig
+@canonical Github_api.Tag_commit *)
+module Tag_commit : sig
   type t = { sha : string; url : string }
 
   val jsont : t Jsont.t

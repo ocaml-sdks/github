@@ -91,13 +91,13 @@ module Update_body_files_value : sig
     filename : string option option;
         (** The new filename for the file.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with filename = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?content:string -> ?filename:string option -> unit -> t
+  val make : ?content:string -> ?filename:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

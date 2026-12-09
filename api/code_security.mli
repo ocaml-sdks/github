@@ -97,16 +97,6 @@ module
   Schemas_code_security
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item
 
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Code_security_configuration_secret_scanning_extended_metadata =
   Schemas_code_security
   .Code_security_configuration_secret_scanning_extended_metadata
@@ -135,13 +125,23 @@ module Code_security_configuration_secret_scanning_validity_checks =
 module Code_security_configuration_target_type =
   Schemas_code_security.Code_security_configuration_target_type
 
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Simple_repository = Schemas_7841dec4.Simple_repository
 module Simple_user = Schemas_9dead1de.Simple_user
 
 (** The enablement status of GitHub Advanced Security features. [enabled] will enable both Code Security and Secret Protection features.
 
 {b Warning:} [code_security] and [secret_protection] are deprecated values for this field. Prefer the individual [code_security] and [secret_protection] fields to set the status of these features. *)
-module Create_configuration_for_enterprise_body_advanced_security : sig
+module Create_configuration_body_advanced_security : sig
   type t =
     | Enabled
     | Disabled
@@ -160,7 +160,7 @@ module Create_configuration_for_enterprise_body_advanced_security : sig
 end
 
 (** The enablement status of GitHub Code Security features. *)
-module Create_configuration_for_enterprise_body_code_security : sig
+module Create_configuration_body_code_security : sig
   type t =
     | Enabled
     | Disabled
@@ -178,7 +178,7 @@ module Create_configuration_for_enterprise_body_code_security : sig
 end
 
 (** The enablement status of Dependency Graph *)
-module Create_configuration_for_enterprise_body_dependency_graph : sig
+module Create_configuration_body_dependency_graph : sig
   type t =
     | Enabled
     | Disabled
@@ -196,8 +196,7 @@ module Create_configuration_for_enterprise_body_dependency_graph : sig
 end
 
 (** The enablement status of Automatic dependency submission *)
-module
-  Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action : sig
+module Create_configuration_body_dependency_graph_autosubmit_action : sig
   type t =
     | Enabled
     | Disabled
@@ -215,8 +214,7 @@ module
 end
 
 (** Feature options for Automatic dependency submission *)
-module
-  Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action_options : sig
+module Create_configuration_body_dependency_graph_autosubmit_action_options : sig
   type t = {
     labeled_runners : bool option;
         (** Whether to use runners labeled with 'dependency-submission' or standard GitHub runners. *)
@@ -230,7 +228,7 @@ module
 end
 
 (** The enablement status of Dependabot alerts *)
-module Create_configuration_for_enterprise_body_dependabot_alerts : sig
+module Create_configuration_body_dependabot_alerts : sig
   type t =
     | Enabled
     | Disabled
@@ -266,7 +264,7 @@ module Create_configuration_for_enterprise_body_dependabot_reachability : sig
 end
 
 (** The enablement status of Dependabot security updates *)
-module Create_configuration_for_enterprise_body_dependabot_security_updates : sig
+module Create_configuration_body_dependabot_security_updates : sig
   type t =
     | Enabled
     | Disabled
@@ -284,7 +282,7 @@ module Create_configuration_for_enterprise_body_dependabot_security_updates : si
 end
 
 (** The enablement status of code scanning default setup *)
-module Create_configuration_for_enterprise_body_code_scanning_default_setup : sig
+module Create_configuration_body_code_scanning_default_setup : sig
   type t =
     | Enabled
     | Disabled
@@ -302,8 +300,7 @@ module Create_configuration_for_enterprise_body_code_scanning_default_setup : si
 end
 
 (** The enablement status of code scanning delegated alert dismissal *)
-module
-  Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal : sig
+module Update_configuration_body_code_scanning_delegated_alert_dismissal : sig
   type t =
     | Enabled
     | Disabled
@@ -321,7 +318,7 @@ module
 end
 
 (** The enablement status of GitHub Secret Protection features. *)
-module Create_configuration_for_enterprise_body_secret_protection : sig
+module Create_configuration_body_secret_protection : sig
   type t =
     | Enabled
     | Disabled
@@ -339,7 +336,7 @@ module Create_configuration_for_enterprise_body_secret_protection : sig
 end
 
 (** The enablement status of secret scanning *)
-module Create_configuration_for_enterprise_body_secret_scanning : sig
+module Create_configuration_body_secret_scanning : sig
   type t =
     | Enabled
     | Disabled
@@ -357,7 +354,7 @@ module Create_configuration_for_enterprise_body_secret_scanning : sig
 end
 
 (** The enablement status of secret scanning push protection *)
-module Create_configuration_for_enterprise_body_secret_scanning_push_protection : sig
+module Create_configuration_body_secret_scanning_push_protection : sig
   type t =
     | Enabled
     | Disabled
@@ -375,7 +372,7 @@ module Create_configuration_for_enterprise_body_secret_scanning_push_protection 
 end
 
 (** The enablement status of secret scanning validity checks *)
-module Create_configuration_for_enterprise_body_secret_scanning_validity_checks : sig
+module Create_configuration_body_secret_scanning_validity_checks : sig
   type t =
     | Enabled
     | Disabled
@@ -393,8 +390,7 @@ module Create_configuration_for_enterprise_body_secret_scanning_validity_checks 
 end
 
 (** The enablement status of secret scanning non provider patterns *)
-module
-  Create_configuration_for_enterprise_body_secret_scanning_non_provider_patterns : sig
+module Create_configuration_body_secret_scanning_non_provider_patterns : sig
   type t =
     | Enabled
     | Disabled
@@ -412,7 +408,7 @@ module
 end
 
 (** The enablement status of Copilot secret scanning *)
-module Create_configuration_for_enterprise_body_secret_scanning_generic_secrets : sig
+module Create_configuration_body_secret_scanning_generic_secrets : sig
   type t =
     | Enabled
     | Disabled
@@ -430,8 +426,7 @@ module Create_configuration_for_enterprise_body_secret_scanning_generic_secrets 
 end
 
 (** The enablement status of generic secrets push protection *)
-module
-  Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection : sig
+module Create_configuration_body_secret_scanning_generic_secrets_push_protection : sig
   type t =
     | Enabled
     | Disabled
@@ -450,7 +445,7 @@ end
 
 (** The enablement status of secret scanning delegated alert dismissal *)
 module
-  Create_configuration_for_enterprise_body_secret_scanning_delegated_alert_dismissal : sig
+  Update_enterprise_configuration_body_secret_scanning_delegated_alert_dismissal : sig
   type t =
     | Enabled
     | Disabled
@@ -468,8 +463,7 @@ module
 end
 
 (** The enablement status of secret scanning extended metadata *)
-module
-  Create_configuration_for_enterprise_body_secret_scanning_extended_metadata : sig
+module Update_enterprise_configuration_body_secret_scanning_extended_metadata : sig
   type t =
     | Enabled
     | Disabled
@@ -487,7 +481,7 @@ module
 end
 
 (** The enablement status of private vulnerability reporting *)
-module Create_configuration_for_enterprise_body_private_vulnerability_reporting : sig
+module Create_configuration_body_private_vulnerability_reporting : sig
   type t =
     | Enabled
     | Disabled
@@ -529,96 +523,76 @@ module Create_configuration_for_enterprise_body : sig
         (** The name of the code security configuration. Must be unique within the enterprise. *)
     description : string option;
         (** A description of the code security configuration *)
-    advanced_security :
-      Create_configuration_for_enterprise_body_advanced_security.t option;
+    advanced_security : Create_configuration_body_advanced_security.t option;
         (** The enablement status of GitHub Advanced Security features. [enabled] will enable both Code Security and Secret Protection features.
 
 {b Warning:} [code_security] and [secret_protection] are deprecated values for this field. Prefer the individual [code_security] and [secret_protection] fields to set the status of these features. *)
-    code_security :
-      Create_configuration_for_enterprise_body_code_security.t option;
+    code_security : Create_configuration_body_code_security.t option;
         (** The enablement status of GitHub Code Security features. *)
-    dependency_graph :
-      Create_configuration_for_enterprise_body_dependency_graph.t option;
+    dependency_graph : Create_configuration_body_dependency_graph.t option;
         (** The enablement status of Dependency Graph *)
     dependency_graph_autosubmit_action :
-      Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action
-      .t
-      option;
+      Create_configuration_body_dependency_graph_autosubmit_action.t option;
         (** The enablement status of Automatic dependency submission *)
     dependency_graph_autosubmit_action_options :
-      Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action_options
-      .t
+      Create_configuration_body_dependency_graph_autosubmit_action_options.t
       option;
         (** Feature options for Automatic dependency submission *)
-    dependabot_alerts :
-      Create_configuration_for_enterprise_body_dependabot_alerts.t option;
+    dependabot_alerts : Create_configuration_body_dependabot_alerts.t option;
         (** The enablement status of Dependabot alerts *)
     dependabot_reachability :
       Create_configuration_for_enterprise_body_dependabot_reachability.t option;
         (** The enablement status of reachability analysis for Dependabot. Only available for enterprises with access to reachability analysis. Requires Dependabot alerts to be enabled when set to [enabled]. Must be [disabled] when Dependabot alerts is [disabled]. [not_set] leaves existing repository settings unchanged. *)
     dependabot_security_updates :
-      Create_configuration_for_enterprise_body_dependabot_security_updates.t
-      option;
+      Create_configuration_body_dependabot_security_updates.t option;
         (** The enablement status of Dependabot security updates *)
     code_scanning_options : Code_scanning_options.t option option;
         (** Security Configuration feature options for code scanning
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with code_scanning_options = Some None }]. *)
     code_scanning_default_setup :
-      Create_configuration_for_enterprise_body_code_scanning_default_setup.t
-      option;
+      Create_configuration_body_code_scanning_default_setup.t option;
         (** The enablement status of code scanning default setup *)
     code_scanning_default_setup_options :
       Code_scanning_default_setup_options.t option option;
         (** Feature options for code scanning default setup
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with code_scanning_default_setup_options = Some None }]. *)
     code_scanning_delegated_alert_dismissal :
-      Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal
-      .t
-      option;
+      Update_configuration_body_code_scanning_delegated_alert_dismissal.t option;
         (** The enablement status of code scanning delegated alert dismissal *)
-    secret_protection :
-      Create_configuration_for_enterprise_body_secret_protection.t option;
+    secret_protection : Create_configuration_body_secret_protection.t option;
         (** The enablement status of GitHub Secret Protection features. *)
-    secret_scanning :
-      Create_configuration_for_enterprise_body_secret_scanning.t option;
+    secret_scanning : Create_configuration_body_secret_scanning.t option;
         (** The enablement status of secret scanning *)
     secret_scanning_push_protection :
-      Create_configuration_for_enterprise_body_secret_scanning_push_protection.t
-      option;
+      Create_configuration_body_secret_scanning_push_protection.t option;
         (** The enablement status of secret scanning push protection *)
     secret_scanning_validity_checks :
-      Create_configuration_for_enterprise_body_secret_scanning_validity_checks.t
-      option;
+      Create_configuration_body_secret_scanning_validity_checks.t option;
         (** The enablement status of secret scanning validity checks *)
     secret_scanning_non_provider_patterns :
-      Create_configuration_for_enterprise_body_secret_scanning_non_provider_patterns
-      .t
-      option;
+      Create_configuration_body_secret_scanning_non_provider_patterns.t option;
         (** The enablement status of secret scanning non provider patterns *)
     secret_scanning_generic_secrets :
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets.t
-      option;
+      Create_configuration_body_secret_scanning_generic_secrets.t option;
         (** The enablement status of Copilot secret scanning *)
     secret_scanning_generic_secrets_push_protection :
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection
+      Create_configuration_body_secret_scanning_generic_secrets_push_protection
       .t
       option;
         (** The enablement status of generic secrets push protection *)
     secret_scanning_delegated_alert_dismissal :
-      Create_configuration_for_enterprise_body_secret_scanning_delegated_alert_dismissal
+      Update_enterprise_configuration_body_secret_scanning_delegated_alert_dismissal
       .t
       option;
         (** The enablement status of secret scanning delegated alert dismissal *)
     secret_scanning_extended_metadata :
-      Create_configuration_for_enterprise_body_secret_scanning_extended_metadata
-      .t
+      Update_enterprise_configuration_body_secret_scanning_extended_metadata.t
       option;
         (** The enablement status of secret scanning extended metadata *)
     private_vulnerability_reporting :
-      Create_configuration_for_enterprise_body_private_vulnerability_reporting.t
-      option;
+      Create_configuration_body_private_vulnerability_reporting.t option;
         (** The enablement status of private vulnerability reporting *)
     enforcement : Create_configuration_for_enterprise_body_enforcement.t option;
         (** The enforcement status for a security configuration *)
@@ -630,54 +604,44 @@ module Create_configuration_for_enterprise_body : sig
   val make :
     name:string ->
     ?description:string ->
-    ?advanced_security:
-      Create_configuration_for_enterprise_body_advanced_security.t ->
-    ?code_security:Create_configuration_for_enterprise_body_code_security.t ->
-    ?dependency_graph:
-      Create_configuration_for_enterprise_body_dependency_graph.t ->
+    ?advanced_security:Create_configuration_body_advanced_security.t ->
+    ?code_security:Create_configuration_body_code_security.t ->
+    ?dependency_graph:Create_configuration_body_dependency_graph.t ->
     ?dependency_graph_autosubmit_action:
-      Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action
-      .t ->
+      Create_configuration_body_dependency_graph_autosubmit_action.t ->
     ?dependency_graph_autosubmit_action_options:
-      Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action_options
-      .t ->
-    ?dependabot_alerts:
-      Create_configuration_for_enterprise_body_dependabot_alerts.t ->
+      Create_configuration_body_dependency_graph_autosubmit_action_options.t ->
+    ?dependabot_alerts:Create_configuration_body_dependabot_alerts.t ->
     ?dependabot_reachability:
       Create_configuration_for_enterprise_body_dependabot_reachability.t ->
     ?dependabot_security_updates:
-      Create_configuration_for_enterprise_body_dependabot_security_updates.t ->
-    ?code_scanning_options:Code_scanning_options.t option ->
+      Create_configuration_body_dependabot_security_updates.t ->
+    ?code_scanning_options:Code_scanning_options.t ->
     ?code_scanning_default_setup:
-      Create_configuration_for_enterprise_body_code_scanning_default_setup.t ->
-    ?code_scanning_default_setup_options:
-      Code_scanning_default_setup_options.t option ->
+      Create_configuration_body_code_scanning_default_setup.t ->
+    ?code_scanning_default_setup_options:Code_scanning_default_setup_options.t ->
     ?code_scanning_delegated_alert_dismissal:
-      Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal
-      .t ->
-    ?secret_protection:
-      Create_configuration_for_enterprise_body_secret_protection.t ->
-    ?secret_scanning:Create_configuration_for_enterprise_body_secret_scanning.t ->
+      Update_configuration_body_code_scanning_delegated_alert_dismissal.t ->
+    ?secret_protection:Create_configuration_body_secret_protection.t ->
+    ?secret_scanning:Create_configuration_body_secret_scanning.t ->
     ?secret_scanning_push_protection:
-      Create_configuration_for_enterprise_body_secret_scanning_push_protection.t ->
+      Create_configuration_body_secret_scanning_push_protection.t ->
     ?secret_scanning_validity_checks:
-      Create_configuration_for_enterprise_body_secret_scanning_validity_checks.t ->
+      Create_configuration_body_secret_scanning_validity_checks.t ->
     ?secret_scanning_non_provider_patterns:
-      Create_configuration_for_enterprise_body_secret_scanning_non_provider_patterns
-      .t ->
+      Create_configuration_body_secret_scanning_non_provider_patterns.t ->
     ?secret_scanning_generic_secrets:
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets.t ->
+      Create_configuration_body_secret_scanning_generic_secrets.t ->
     ?secret_scanning_generic_secrets_push_protection:
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection
+      Create_configuration_body_secret_scanning_generic_secrets_push_protection
       .t ->
     ?secret_scanning_delegated_alert_dismissal:
-      Create_configuration_for_enterprise_body_secret_scanning_delegated_alert_dismissal
+      Update_enterprise_configuration_body_secret_scanning_delegated_alert_dismissal
       .t ->
     ?secret_scanning_extended_metadata:
-      Create_configuration_for_enterprise_body_secret_scanning_extended_metadata
-      .t ->
+      Update_enterprise_configuration_body_secret_scanning_extended_metadata.t ->
     ?private_vulnerability_reporting:
-      Create_configuration_for_enterprise_body_private_vulnerability_reporting.t ->
+      Create_configuration_body_private_vulnerability_reporting.t ->
     ?enforcement:Create_configuration_for_enterprise_body_enforcement.t ->
     unit ->
     t
@@ -727,7 +691,7 @@ end
 (** The enablement status of GitHub Advanced Security features. [enabled] will enable both Code Security and Secret Protection features.
 
 {b Warning:} [code_security] and [secret_protection] are deprecated values for this field. Prefer the individual [code_security] and [secret_protection] fields to set the status of these features. *)
-module Update_enterprise_configuration_body_advanced_security : sig
+module Update_configuration_body_advanced_security : sig
   type t =
     | Enabled
     | Disabled
@@ -746,7 +710,7 @@ module Update_enterprise_configuration_body_advanced_security : sig
 end
 
 (** The enablement status of Dependency Graph *)
-module Update_enterprise_configuration_body_dependency_graph : sig
+module Update_configuration_body_dependency_graph : sig
   type t =
     | Enabled
     | Disabled
@@ -764,7 +728,7 @@ module Update_enterprise_configuration_body_dependency_graph : sig
 end
 
 (** The enablement status of Automatic dependency submission *)
-module Update_enterprise_configuration_body_dependency_graph_autosubmit_action : sig
+module Update_configuration_body_dependency_graph_autosubmit_action : sig
   type t =
     | Enabled
     | Disabled
@@ -782,8 +746,7 @@ module Update_enterprise_configuration_body_dependency_graph_autosubmit_action :
 end
 
 (** Feature options for Automatic dependency submission *)
-module
-  Update_enterprise_configuration_body_dependency_graph_autosubmit_action_options : sig
+module Update_configuration_body_dependency_graph_autosubmit_action_options : sig
   type t = {
     labeled_runners : bool option;
         (** Whether to use runners labeled with 'dependency-submission' or standard GitHub runners. *)
@@ -797,7 +760,7 @@ module
 end
 
 (** The enablement status of Dependabot alerts *)
-module Update_enterprise_configuration_body_dependabot_alerts : sig
+module Update_configuration_body_dependabot_alerts : sig
   type t =
     | Enabled
     | Disabled
@@ -833,7 +796,7 @@ module Update_enterprise_configuration_body_dependabot_reachability : sig
 end
 
 (** The enablement status of Dependabot security updates *)
-module Update_enterprise_configuration_body_dependabot_security_updates : sig
+module Update_configuration_body_dependabot_security_updates : sig
   type t =
     | Enabled
     | Disabled
@@ -851,7 +814,7 @@ module Update_enterprise_configuration_body_dependabot_security_updates : sig
 end
 
 (** The enablement status of code scanning default setup *)
-module Update_enterprise_configuration_body_code_scanning_default_setup : sig
+module Update_configuration_body_code_scanning_default_setup : sig
   type t =
     | Enabled
     | Disabled
@@ -869,7 +832,7 @@ module Update_enterprise_configuration_body_code_scanning_default_setup : sig
 end
 
 (** The enablement status of secret scanning *)
-module Update_enterprise_configuration_body_secret_scanning : sig
+module Update_configuration_body_secret_scanning : sig
   type t =
     | Enabled
     | Disabled
@@ -887,7 +850,7 @@ module Update_enterprise_configuration_body_secret_scanning : sig
 end
 
 (** The enablement status of secret scanning push protection *)
-module Update_enterprise_configuration_body_secret_scanning_push_protection : sig
+module Update_configuration_body_secret_scanning_push_protection : sig
   type t =
     | Enabled
     | Disabled
@@ -905,7 +868,7 @@ module Update_enterprise_configuration_body_secret_scanning_push_protection : si
 end
 
 (** The enablement status of secret scanning validity checks *)
-module Update_enterprise_configuration_body_secret_scanning_validity_checks : sig
+module Update_configuration_body_secret_scanning_validity_checks : sig
   type t =
     | Enabled
     | Disabled
@@ -923,8 +886,7 @@ module Update_enterprise_configuration_body_secret_scanning_validity_checks : si
 end
 
 (** The enablement status of secret scanning non-provider patterns *)
-module
-  Update_enterprise_configuration_body_secret_scanning_non_provider_patterns : sig
+module Update_configuration_body_secret_scanning_non_provider_patterns : sig
   type t =
     | Enabled
     | Disabled
@@ -942,7 +904,7 @@ module
 end
 
 (** The enablement status of private vulnerability reporting *)
-module Update_enterprise_configuration_body_private_vulnerability_reporting : sig
+module Update_configuration_body_private_vulnerability_reporting : sig
   type t =
     | Enabled
     | Disabled
@@ -984,93 +946,76 @@ module Update_enterprise_configuration_body : sig
         (** The name of the code security configuration. Must be unique across the enterprise. *)
     description : string option;
         (** A description of the code security configuration *)
-    advanced_security :
-      Update_enterprise_configuration_body_advanced_security.t option;
+    advanced_security : Update_configuration_body_advanced_security.t option;
         (** The enablement status of GitHub Advanced Security features. [enabled] will enable both Code Security and Secret Protection features.
 
 {b Warning:} [code_security] and [secret_protection] are deprecated values for this field. Prefer the individual [code_security] and [secret_protection] fields to set the status of these features. *)
-    code_security :
-      Create_configuration_for_enterprise_body_code_security.t option;
+    code_security : Create_configuration_body_code_security.t option;
         (** The enablement status of GitHub Code Security features. *)
-    dependency_graph :
-      Update_enterprise_configuration_body_dependency_graph.t option;
+    dependency_graph : Update_configuration_body_dependency_graph.t option;
         (** The enablement status of Dependency Graph *)
     dependency_graph_autosubmit_action :
-      Update_enterprise_configuration_body_dependency_graph_autosubmit_action.t
-      option;
+      Update_configuration_body_dependency_graph_autosubmit_action.t option;
         (** The enablement status of Automatic dependency submission *)
     dependency_graph_autosubmit_action_options :
-      Update_enterprise_configuration_body_dependency_graph_autosubmit_action_options
-      .t
+      Update_configuration_body_dependency_graph_autosubmit_action_options.t
       option;
         (** Feature options for Automatic dependency submission *)
-    dependabot_alerts :
-      Update_enterprise_configuration_body_dependabot_alerts.t option;
+    dependabot_alerts : Update_configuration_body_dependabot_alerts.t option;
         (** The enablement status of Dependabot alerts *)
     dependabot_reachability :
       Update_enterprise_configuration_body_dependabot_reachability.t option;
         (** The enablement status of reachability analysis for Dependabot. Only available for enterprises with access to reachability analysis. Requires Dependabot alerts to be enabled when set to [enabled]. Must be [disabled] when Dependabot alerts is [disabled]. [not_set] leaves existing repository settings unchanged. Omit this field to preserve the configuration's current value. *)
     dependabot_security_updates :
-      Update_enterprise_configuration_body_dependabot_security_updates.t option;
+      Update_configuration_body_dependabot_security_updates.t option;
         (** The enablement status of Dependabot security updates *)
     code_scanning_default_setup :
-      Update_enterprise_configuration_body_code_scanning_default_setup.t option;
+      Update_configuration_body_code_scanning_default_setup.t option;
         (** The enablement status of code scanning default setup *)
     code_scanning_default_setup_options :
       Code_scanning_default_setup_options.t option option;
         (** Feature options for code scanning default setup
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with code_scanning_default_setup_options = Some None }]. *)
     code_scanning_options : Code_scanning_options.t option option;
         (** Security Configuration feature options for code scanning
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with code_scanning_options = Some None }]. *)
     code_scanning_delegated_alert_dismissal :
-      Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal
-      .t
-      option;
+      Update_configuration_body_code_scanning_delegated_alert_dismissal.t option;
         (** The enablement status of code scanning delegated alert dismissal *)
-    secret_protection :
-      Create_configuration_for_enterprise_body_secret_protection.t option;
+    secret_protection : Create_configuration_body_secret_protection.t option;
         (** The enablement status of GitHub Secret Protection features. *)
-    secret_scanning :
-      Update_enterprise_configuration_body_secret_scanning.t option;
+    secret_scanning : Update_configuration_body_secret_scanning.t option;
         (** The enablement status of secret scanning *)
     secret_scanning_push_protection :
-      Update_enterprise_configuration_body_secret_scanning_push_protection.t
-      option;
+      Update_configuration_body_secret_scanning_push_protection.t option;
         (** The enablement status of secret scanning push protection *)
     secret_scanning_validity_checks :
-      Update_enterprise_configuration_body_secret_scanning_validity_checks.t
-      option;
+      Update_configuration_body_secret_scanning_validity_checks.t option;
         (** The enablement status of secret scanning validity checks *)
     secret_scanning_non_provider_patterns :
-      Update_enterprise_configuration_body_secret_scanning_non_provider_patterns
-      .t
-      option;
+      Update_configuration_body_secret_scanning_non_provider_patterns.t option;
         (** The enablement status of secret scanning non-provider patterns *)
     secret_scanning_generic_secrets :
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets.t
-      option;
+      Create_configuration_body_secret_scanning_generic_secrets.t option;
         (** The enablement status of Copilot secret scanning *)
     secret_scanning_generic_secrets_push_protection :
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection
+      Create_configuration_body_secret_scanning_generic_secrets_push_protection
       .t
       option;
         (** The enablement status of generic secrets push protection *)
     secret_scanning_delegated_alert_dismissal :
-      Create_configuration_for_enterprise_body_secret_scanning_delegated_alert_dismissal
+      Update_enterprise_configuration_body_secret_scanning_delegated_alert_dismissal
       .t
       option;
         (** The enablement status of secret scanning delegated alert dismissal *)
     secret_scanning_extended_metadata :
-      Create_configuration_for_enterprise_body_secret_scanning_extended_metadata
-      .t
+      Update_enterprise_configuration_body_secret_scanning_extended_metadata.t
       option;
         (** The enablement status of secret scanning extended metadata *)
     private_vulnerability_reporting :
-      Update_enterprise_configuration_body_private_vulnerability_reporting.t
-      option;
+      Update_configuration_body_private_vulnerability_reporting.t option;
         (** The enablement status of private vulnerability reporting *)
     enforcement : Update_enterprise_configuration_body_enforcement.t option;
         (** The enforcement status for a security configuration *)
@@ -1082,50 +1027,44 @@ module Update_enterprise_configuration_body : sig
   val make :
     ?name:string ->
     ?description:string ->
-    ?advanced_security:Update_enterprise_configuration_body_advanced_security.t ->
-    ?code_security:Create_configuration_for_enterprise_body_code_security.t ->
-    ?dependency_graph:Update_enterprise_configuration_body_dependency_graph.t ->
+    ?advanced_security:Update_configuration_body_advanced_security.t ->
+    ?code_security:Create_configuration_body_code_security.t ->
+    ?dependency_graph:Update_configuration_body_dependency_graph.t ->
     ?dependency_graph_autosubmit_action:
-      Update_enterprise_configuration_body_dependency_graph_autosubmit_action.t ->
+      Update_configuration_body_dependency_graph_autosubmit_action.t ->
     ?dependency_graph_autosubmit_action_options:
-      Update_enterprise_configuration_body_dependency_graph_autosubmit_action_options
-      .t ->
-    ?dependabot_alerts:Update_enterprise_configuration_body_dependabot_alerts.t ->
+      Update_configuration_body_dependency_graph_autosubmit_action_options.t ->
+    ?dependabot_alerts:Update_configuration_body_dependabot_alerts.t ->
     ?dependabot_reachability:
       Update_enterprise_configuration_body_dependabot_reachability.t ->
     ?dependabot_security_updates:
-      Update_enterprise_configuration_body_dependabot_security_updates.t ->
+      Update_configuration_body_dependabot_security_updates.t ->
     ?code_scanning_default_setup:
-      Update_enterprise_configuration_body_code_scanning_default_setup.t ->
-    ?code_scanning_default_setup_options:
-      Code_scanning_default_setup_options.t option ->
-    ?code_scanning_options:Code_scanning_options.t option ->
+      Update_configuration_body_code_scanning_default_setup.t ->
+    ?code_scanning_default_setup_options:Code_scanning_default_setup_options.t ->
+    ?code_scanning_options:Code_scanning_options.t ->
     ?code_scanning_delegated_alert_dismissal:
-      Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal
-      .t ->
-    ?secret_protection:
-      Create_configuration_for_enterprise_body_secret_protection.t ->
-    ?secret_scanning:Update_enterprise_configuration_body_secret_scanning.t ->
+      Update_configuration_body_code_scanning_delegated_alert_dismissal.t ->
+    ?secret_protection:Create_configuration_body_secret_protection.t ->
+    ?secret_scanning:Update_configuration_body_secret_scanning.t ->
     ?secret_scanning_push_protection:
-      Update_enterprise_configuration_body_secret_scanning_push_protection.t ->
+      Update_configuration_body_secret_scanning_push_protection.t ->
     ?secret_scanning_validity_checks:
-      Update_enterprise_configuration_body_secret_scanning_validity_checks.t ->
+      Update_configuration_body_secret_scanning_validity_checks.t ->
     ?secret_scanning_non_provider_patterns:
-      Update_enterprise_configuration_body_secret_scanning_non_provider_patterns
-      .t ->
+      Update_configuration_body_secret_scanning_non_provider_patterns.t ->
     ?secret_scanning_generic_secrets:
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets.t ->
+      Create_configuration_body_secret_scanning_generic_secrets.t ->
     ?secret_scanning_generic_secrets_push_protection:
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection
+      Create_configuration_body_secret_scanning_generic_secrets_push_protection
       .t ->
     ?secret_scanning_delegated_alert_dismissal:
-      Create_configuration_for_enterprise_body_secret_scanning_delegated_alert_dismissal
+      Update_enterprise_configuration_body_secret_scanning_delegated_alert_dismissal
       .t ->
     ?secret_scanning_extended_metadata:
-      Create_configuration_for_enterprise_body_secret_scanning_extended_metadata
-      .t ->
+      Update_enterprise_configuration_body_secret_scanning_extended_metadata.t ->
     ?private_vulnerability_reporting:
-      Update_enterprise_configuration_body_private_vulnerability_reporting.t ->
+      Update_configuration_body_private_vulnerability_reporting.t ->
     ?enforcement:Update_enterprise_configuration_body_enforcement.t ->
     unit ->
     t
@@ -1489,36 +1428,28 @@ module Create_configuration_body : sig
         (** The name of the code security configuration. Must be unique within the organization. *)
     description : string option;
         (** A description of the code security configuration *)
-    advanced_security :
-      Create_configuration_for_enterprise_body_advanced_security.t option;
+    advanced_security : Create_configuration_body_advanced_security.t option;
         (** The enablement status of GitHub Advanced Security features. [enabled] will enable both Code Security and Secret Protection features.
 
 {b Warning:} [code_security] and [secret_protection] are deprecated values for this field. Prefer the individual [code_security] and [secret_protection] fields to set the status of these features. *)
-    code_security :
-      Create_configuration_for_enterprise_body_code_security.t option;
+    code_security : Create_configuration_body_code_security.t option;
         (** The enablement status of GitHub Code Security features. *)
-    dependency_graph :
-      Create_configuration_for_enterprise_body_dependency_graph.t option;
+    dependency_graph : Create_configuration_body_dependency_graph.t option;
         (** The enablement status of Dependency Graph *)
     dependency_graph_autosubmit_action :
-      Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action
-      .t
-      option;
+      Create_configuration_body_dependency_graph_autosubmit_action.t option;
         (** The enablement status of Automatic dependency submission *)
     dependency_graph_autosubmit_action_options :
-      Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action_options
-      .t
+      Create_configuration_body_dependency_graph_autosubmit_action_options.t
       option;
         (** Feature options for Automatic dependency submission *)
-    dependabot_alerts :
-      Create_configuration_for_enterprise_body_dependabot_alerts.t option;
+    dependabot_alerts : Create_configuration_body_dependabot_alerts.t option;
         (** The enablement status of Dependabot alerts *)
     dependabot_reachability :
       Create_configuration_body_dependabot_reachability.t option;
         (** The enablement status of reachability analysis for Dependabot. Only available for organizations with access to reachability analysis. Requires Dependabot alerts to be enabled when set to [enabled]. Must be [disabled] when Dependabot alerts is [disabled]. [not_set] leaves existing repository settings unchanged. *)
     dependabot_security_updates :
-      Create_configuration_for_enterprise_body_dependabot_security_updates.t
-      option;
+      Create_configuration_body_dependabot_security_updates.t option;
         (** The enablement status of Dependabot security updates *)
     dependabot_delegated_alert_dismissal :
       Create_configuration_body_dependabot_delegated_alert_dismissal.t option;
@@ -1526,28 +1457,24 @@ module Create_configuration_body : sig
     code_scanning_options : Code_scanning_options.t option option;
         (** Security Configuration feature options for code scanning
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with code_scanning_options = Some None }]. *)
     code_scanning_default_setup :
-      Create_configuration_for_enterprise_body_code_scanning_default_setup.t
-      option;
+      Create_configuration_body_code_scanning_default_setup.t option;
         (** The enablement status of code scanning default setup *)
     code_scanning_default_setup_options :
       Code_scanning_default_setup_options.t option option;
         (** Feature options for code scanning default setup
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with code_scanning_default_setup_options = Some None }]. *)
     code_scanning_delegated_alert_dismissal :
       Create_configuration_body_code_scanning_delegated_alert_dismissal.t option;
         (** The enablement status of code scanning delegated alert dismissal *)
-    secret_protection :
-      Create_configuration_for_enterprise_body_secret_protection.t option;
+    secret_protection : Create_configuration_body_secret_protection.t option;
         (** The enablement status of GitHub Secret Protection features. *)
-    secret_scanning :
-      Create_configuration_for_enterprise_body_secret_scanning.t option;
+    secret_scanning : Create_configuration_body_secret_scanning.t option;
         (** The enablement status of secret scanning *)
     secret_scanning_push_protection :
-      Create_configuration_for_enterprise_body_secret_scanning_push_protection.t
-      option;
+      Create_configuration_body_secret_scanning_push_protection.t option;
         (** The enablement status of secret scanning push protection *)
     secret_scanning_delegated_bypass :
       Create_configuration_body_secret_scanning_delegated_bypass.t option;
@@ -1557,20 +1484,16 @@ module Create_configuration_body : sig
       option;
         (** Feature options for secret scanning delegated bypass *)
     secret_scanning_validity_checks :
-      Create_configuration_for_enterprise_body_secret_scanning_validity_checks.t
-      option;
+      Create_configuration_body_secret_scanning_validity_checks.t option;
         (** The enablement status of secret scanning validity checks *)
     secret_scanning_non_provider_patterns :
-      Create_configuration_for_enterprise_body_secret_scanning_non_provider_patterns
-      .t
-      option;
+      Create_configuration_body_secret_scanning_non_provider_patterns.t option;
         (** The enablement status of secret scanning non provider patterns *)
     secret_scanning_generic_secrets :
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets.t
-      option;
+      Create_configuration_body_secret_scanning_generic_secrets.t option;
         (** The enablement status of Copilot secret scanning *)
     secret_scanning_generic_secrets_push_protection :
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection
+      Create_configuration_body_secret_scanning_generic_secrets_push_protection
       .t
       option;
         (** The enablement status of generic secrets push protection *)
@@ -1582,8 +1505,7 @@ module Create_configuration_body : sig
       Create_configuration_body_secret_scanning_extended_metadata.t option;
         (** The enablement status of secret scanning extended metadata *)
     private_vulnerability_reporting :
-      Create_configuration_for_enterprise_body_private_vulnerability_reporting.t
-      option;
+      Create_configuration_body_private_vulnerability_reporting.t option;
         (** The enablement status of private vulnerability reporting *)
     enforcement : Create_configuration_body_enforcement.t option;
         (** The enforcement status for a security configuration *)
@@ -1595,56 +1517,48 @@ module Create_configuration_body : sig
   val make :
     name:string ->
     ?description:string ->
-    ?advanced_security:
-      Create_configuration_for_enterprise_body_advanced_security.t ->
-    ?code_security:Create_configuration_for_enterprise_body_code_security.t ->
-    ?dependency_graph:
-      Create_configuration_for_enterprise_body_dependency_graph.t ->
+    ?advanced_security:Create_configuration_body_advanced_security.t ->
+    ?code_security:Create_configuration_body_code_security.t ->
+    ?dependency_graph:Create_configuration_body_dependency_graph.t ->
     ?dependency_graph_autosubmit_action:
-      Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action
-      .t ->
+      Create_configuration_body_dependency_graph_autosubmit_action.t ->
     ?dependency_graph_autosubmit_action_options:
-      Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action_options
-      .t ->
-    ?dependabot_alerts:
-      Create_configuration_for_enterprise_body_dependabot_alerts.t ->
+      Create_configuration_body_dependency_graph_autosubmit_action_options.t ->
+    ?dependabot_alerts:Create_configuration_body_dependabot_alerts.t ->
     ?dependabot_reachability:Create_configuration_body_dependabot_reachability.t ->
     ?dependabot_security_updates:
-      Create_configuration_for_enterprise_body_dependabot_security_updates.t ->
+      Create_configuration_body_dependabot_security_updates.t ->
     ?dependabot_delegated_alert_dismissal:
       Create_configuration_body_dependabot_delegated_alert_dismissal.t ->
-    ?code_scanning_options:Code_scanning_options.t option ->
+    ?code_scanning_options:Code_scanning_options.t ->
     ?code_scanning_default_setup:
-      Create_configuration_for_enterprise_body_code_scanning_default_setup.t ->
-    ?code_scanning_default_setup_options:
-      Code_scanning_default_setup_options.t option ->
+      Create_configuration_body_code_scanning_default_setup.t ->
+    ?code_scanning_default_setup_options:Code_scanning_default_setup_options.t ->
     ?code_scanning_delegated_alert_dismissal:
       Create_configuration_body_code_scanning_delegated_alert_dismissal.t ->
-    ?secret_protection:
-      Create_configuration_for_enterprise_body_secret_protection.t ->
-    ?secret_scanning:Create_configuration_for_enterprise_body_secret_scanning.t ->
+    ?secret_protection:Create_configuration_body_secret_protection.t ->
+    ?secret_scanning:Create_configuration_body_secret_scanning.t ->
     ?secret_scanning_push_protection:
-      Create_configuration_for_enterprise_body_secret_scanning_push_protection.t ->
+      Create_configuration_body_secret_scanning_push_protection.t ->
     ?secret_scanning_delegated_bypass:
       Create_configuration_body_secret_scanning_delegated_bypass.t ->
     ?secret_scanning_delegated_bypass_options:
       Create_configuration_body_secret_scanning_delegated_bypass_options.t ->
     ?secret_scanning_validity_checks:
-      Create_configuration_for_enterprise_body_secret_scanning_validity_checks.t ->
+      Create_configuration_body_secret_scanning_validity_checks.t ->
     ?secret_scanning_non_provider_patterns:
-      Create_configuration_for_enterprise_body_secret_scanning_non_provider_patterns
-      .t ->
+      Create_configuration_body_secret_scanning_non_provider_patterns.t ->
     ?secret_scanning_generic_secrets:
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets.t ->
+      Create_configuration_body_secret_scanning_generic_secrets.t ->
     ?secret_scanning_generic_secrets_push_protection:
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection
+      Create_configuration_body_secret_scanning_generic_secrets_push_protection
       .t ->
     ?secret_scanning_delegated_alert_dismissal:
       Create_configuration_body_secret_scanning_delegated_alert_dismissal.t ->
     ?secret_scanning_extended_metadata:
       Create_configuration_body_secret_scanning_extended_metadata.t ->
     ?private_vulnerability_reporting:
-      Create_configuration_for_enterprise_body_private_vulnerability_reporting.t ->
+      Create_configuration_body_private_vulnerability_reporting.t ->
     ?enforcement:Create_configuration_body_enforcement.t ->
     unit ->
     t
@@ -1779,64 +1693,53 @@ module Update_configuration_body : sig
         (** The name of the code security configuration. Must be unique within the organization. *)
     description : string option;
         (** A description of the code security configuration *)
-    advanced_security :
-      Update_enterprise_configuration_body_advanced_security.t option;
+    advanced_security : Update_configuration_body_advanced_security.t option;
         (** The enablement status of GitHub Advanced Security features. [enabled] will enable both Code Security and Secret Protection features.
 
 {b Warning:} [code_security] and [secret_protection] are deprecated values for this field. Prefer the individual [code_security] and [secret_protection] fields to set the status of these features. *)
-    code_security :
-      Create_configuration_for_enterprise_body_code_security.t option;
+    code_security : Create_configuration_body_code_security.t option;
         (** The enablement status of GitHub Code Security features. *)
-    dependency_graph :
-      Update_enterprise_configuration_body_dependency_graph.t option;
+    dependency_graph : Update_configuration_body_dependency_graph.t option;
         (** The enablement status of Dependency Graph *)
     dependency_graph_autosubmit_action :
-      Update_enterprise_configuration_body_dependency_graph_autosubmit_action.t
-      option;
+      Update_configuration_body_dependency_graph_autosubmit_action.t option;
         (** The enablement status of Automatic dependency submission *)
     dependency_graph_autosubmit_action_options :
-      Update_enterprise_configuration_body_dependency_graph_autosubmit_action_options
-      .t
+      Update_configuration_body_dependency_graph_autosubmit_action_options.t
       option;
         (** Feature options for Automatic dependency submission *)
-    dependabot_alerts :
-      Update_enterprise_configuration_body_dependabot_alerts.t option;
+    dependabot_alerts : Update_configuration_body_dependabot_alerts.t option;
         (** The enablement status of Dependabot alerts *)
     dependabot_reachability :
       Update_configuration_body_dependabot_reachability.t option;
         (** The enablement status of reachability analysis for Dependabot. Only available for organizations with access to reachability analysis. Requires Dependabot alerts to be enabled when set to [enabled]. Must be [disabled] when Dependabot alerts is [disabled]. [not_set] leaves existing repository settings unchanged. Omit this field to preserve the configuration's current value. *)
     dependabot_security_updates :
-      Update_enterprise_configuration_body_dependabot_security_updates.t option;
+      Update_configuration_body_dependabot_security_updates.t option;
         (** The enablement status of Dependabot security updates *)
     dependabot_delegated_alert_dismissal :
       Update_configuration_body_dependabot_delegated_alert_dismissal.t option;
         (** The enablement status of Dependabot delegated alert dismissal. Requires Dependabot alerts to be enabled. *)
     code_scanning_default_setup :
-      Update_enterprise_configuration_body_code_scanning_default_setup.t option;
+      Update_configuration_body_code_scanning_default_setup.t option;
         (** The enablement status of code scanning default setup *)
     code_scanning_default_setup_options :
       Code_scanning_default_setup_options.t option option;
         (** Feature options for code scanning default setup
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with code_scanning_default_setup_options = Some None }]. *)
     code_scanning_options : Code_scanning_options.t option option;
         (** Security Configuration feature options for code scanning
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with code_scanning_options = Some None }]. *)
     code_scanning_delegated_alert_dismissal :
-      Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal
-      .t
-      option;
+      Update_configuration_body_code_scanning_delegated_alert_dismissal.t option;
         (** The enablement status of code scanning delegated alert dismissal *)
-    secret_protection :
-      Create_configuration_for_enterprise_body_secret_protection.t option;
+    secret_protection : Create_configuration_body_secret_protection.t option;
         (** The enablement status of GitHub Secret Protection features. *)
-    secret_scanning :
-      Update_enterprise_configuration_body_secret_scanning.t option;
+    secret_scanning : Update_configuration_body_secret_scanning.t option;
         (** The enablement status of secret scanning *)
     secret_scanning_push_protection :
-      Update_enterprise_configuration_body_secret_scanning_push_protection.t
-      option;
+      Update_configuration_body_secret_scanning_push_protection.t option;
         (** The enablement status of secret scanning push protection *)
     secret_scanning_delegated_bypass :
       Update_configuration_body_secret_scanning_delegated_bypass.t option;
@@ -1846,13 +1749,10 @@ module Update_configuration_body : sig
       option;
         (** Feature options for secret scanning delegated bypass *)
     secret_scanning_validity_checks :
-      Update_enterprise_configuration_body_secret_scanning_validity_checks.t
-      option;
+      Update_configuration_body_secret_scanning_validity_checks.t option;
         (** The enablement status of secret scanning validity checks *)
     secret_scanning_non_provider_patterns :
-      Update_enterprise_configuration_body_secret_scanning_non_provider_patterns
-      .t
-      option;
+      Update_configuration_body_secret_scanning_non_provider_patterns.t option;
         (** The enablement status of secret scanning non-provider patterns *)
     secret_scanning_generic_secrets :
       Update_configuration_body_secret_scanning_generic_secrets.t option;
@@ -1870,8 +1770,7 @@ module Update_configuration_body : sig
       Create_configuration_body_secret_scanning_extended_metadata.t option;
         (** The enablement status of secret scanning extended metadata *)
     private_vulnerability_reporting :
-      Update_enterprise_configuration_body_private_vulnerability_reporting.t
-      option;
+      Update_configuration_body_private_vulnerability_reporting.t option;
         (** The enablement status of private vulnerability reporting *)
     enforcement : Update_configuration_body_enforcement.t option;
         (** The enforcement status for a security configuration *)
@@ -1883,42 +1782,37 @@ module Update_configuration_body : sig
   val make :
     ?name:string ->
     ?description:string ->
-    ?advanced_security:Update_enterprise_configuration_body_advanced_security.t ->
-    ?code_security:Create_configuration_for_enterprise_body_code_security.t ->
-    ?dependency_graph:Update_enterprise_configuration_body_dependency_graph.t ->
+    ?advanced_security:Update_configuration_body_advanced_security.t ->
+    ?code_security:Create_configuration_body_code_security.t ->
+    ?dependency_graph:Update_configuration_body_dependency_graph.t ->
     ?dependency_graph_autosubmit_action:
-      Update_enterprise_configuration_body_dependency_graph_autosubmit_action.t ->
+      Update_configuration_body_dependency_graph_autosubmit_action.t ->
     ?dependency_graph_autosubmit_action_options:
-      Update_enterprise_configuration_body_dependency_graph_autosubmit_action_options
-      .t ->
-    ?dependabot_alerts:Update_enterprise_configuration_body_dependabot_alerts.t ->
+      Update_configuration_body_dependency_graph_autosubmit_action_options.t ->
+    ?dependabot_alerts:Update_configuration_body_dependabot_alerts.t ->
     ?dependabot_reachability:Update_configuration_body_dependabot_reachability.t ->
     ?dependabot_security_updates:
-      Update_enterprise_configuration_body_dependabot_security_updates.t ->
+      Update_configuration_body_dependabot_security_updates.t ->
     ?dependabot_delegated_alert_dismissal:
       Update_configuration_body_dependabot_delegated_alert_dismissal.t ->
     ?code_scanning_default_setup:
-      Update_enterprise_configuration_body_code_scanning_default_setup.t ->
-    ?code_scanning_default_setup_options:
-      Code_scanning_default_setup_options.t option ->
-    ?code_scanning_options:Code_scanning_options.t option ->
+      Update_configuration_body_code_scanning_default_setup.t ->
+    ?code_scanning_default_setup_options:Code_scanning_default_setup_options.t ->
+    ?code_scanning_options:Code_scanning_options.t ->
     ?code_scanning_delegated_alert_dismissal:
-      Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal
-      .t ->
-    ?secret_protection:
-      Create_configuration_for_enterprise_body_secret_protection.t ->
-    ?secret_scanning:Update_enterprise_configuration_body_secret_scanning.t ->
+      Update_configuration_body_code_scanning_delegated_alert_dismissal.t ->
+    ?secret_protection:Create_configuration_body_secret_protection.t ->
+    ?secret_scanning:Update_configuration_body_secret_scanning.t ->
     ?secret_scanning_push_protection:
-      Update_enterprise_configuration_body_secret_scanning_push_protection.t ->
+      Update_configuration_body_secret_scanning_push_protection.t ->
     ?secret_scanning_delegated_bypass:
       Update_configuration_body_secret_scanning_delegated_bypass.t ->
     ?secret_scanning_delegated_bypass_options:
       Create_configuration_body_secret_scanning_delegated_bypass_options.t ->
     ?secret_scanning_validity_checks:
-      Update_enterprise_configuration_body_secret_scanning_validity_checks.t ->
+      Update_configuration_body_secret_scanning_validity_checks.t ->
     ?secret_scanning_non_provider_patterns:
-      Update_enterprise_configuration_body_secret_scanning_non_provider_patterns
-      .t ->
+      Update_configuration_body_secret_scanning_non_provider_patterns.t ->
     ?secret_scanning_generic_secrets:
       Update_configuration_body_secret_scanning_generic_secrets.t ->
     ?secret_scanning_generic_secrets_push_protection:
@@ -1929,7 +1823,7 @@ module Update_configuration_body : sig
     ?secret_scanning_extended_metadata:
       Create_configuration_body_secret_scanning_extended_metadata.t ->
     ?private_vulnerability_reporting:
-      Update_enterprise_configuration_body_private_vulnerability_reporting.t ->
+      Update_configuration_body_private_vulnerability_reporting.t ->
     ?enforcement:Update_configuration_body_enforcement.t ->
     unit ->
     t

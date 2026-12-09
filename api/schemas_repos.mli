@@ -1070,8 +1070,8 @@ end
 
 (** Type of the [required_linear_history] member of {!Github_api.Branch_protection.t}.
 
-@canonical Github_api.Branch_protection_required_linear_history *)
-module Branch_protection_required_linear_history : sig
+@canonical Github_api.Branch_protection_allow_deletions *)
+module Branch_protection_allow_deletions : sig
   type t = { enabled : bool option }
 
   val jsont : t Jsont.t
@@ -1083,8 +1083,8 @@ end
 
 (** Type of the [required_signatures] member of {!Github_api.Branch_protection.t}.
 
-@canonical Github_api.Branch_protection_required_signatures *)
-module Branch_protection_required_signatures : sig
+@canonical Github_api.Protected_branch_required_signatures *)
+module Protected_branch_required_signatures : sig
   type t = {
     url : string;
         (** Example: [https://api.github.com/repos/octocat/Hello-World/branches/master/protection/required_signatures]. *)
@@ -1140,17 +1140,16 @@ module Branch_protection : sig
         (** Protected Branch Pull Request Review *)
     restrictions : Branch_restriction_policy.t option;
         (** Branch Restriction Policy *)
-    required_linear_history :
-      Branch_protection_required_linear_history.t option;
-    allow_force_pushes : Branch_protection_required_linear_history.t option;
-    allow_deletions : Branch_protection_required_linear_history.t option;
-    block_creations : Branch_protection_required_linear_history.t option;
+    required_linear_history : Branch_protection_allow_deletions.t option;
+    allow_force_pushes : Branch_protection_allow_deletions.t option;
+    allow_deletions : Branch_protection_allow_deletions.t option;
+    block_creations : Branch_protection_allow_deletions.t option;
     required_conversation_resolution :
-      Branch_protection_required_linear_history.t option;
+      Branch_protection_allow_deletions.t option;
     name : string option;  (** Example: ["branch/with/protection"]. *)
     protection_url : string option;
         (** Example: ["https://api.github.com/repos/owner-79e94e2d36b3fd06a32bb213/AAA_Public_Repo/branches/branch/with/protection/protection"]. *)
-    required_signatures : Branch_protection_required_signatures.t option;
+    required_signatures : Protected_branch_required_signatures.t option;
     lock_branch : Branch_protection_lock_branch.t option;
         (** Whether to set the branch as read-only. If this is true, users will not be able to push to the branch. *)
     allow_fork_syncing : Branch_protection_allow_fork_syncing.t option;
@@ -1167,15 +1166,14 @@ module Branch_protection : sig
     ?enforce_admins:Protected_branch_admin_enforced.t ->
     ?required_pull_request_reviews:Protected_branch_pull_request_review.t ->
     ?restrictions:Branch_restriction_policy.t ->
-    ?required_linear_history:Branch_protection_required_linear_history.t ->
-    ?allow_force_pushes:Branch_protection_required_linear_history.t ->
-    ?allow_deletions:Branch_protection_required_linear_history.t ->
-    ?block_creations:Branch_protection_required_linear_history.t ->
-    ?required_conversation_resolution:
-      Branch_protection_required_linear_history.t ->
+    ?required_linear_history:Branch_protection_allow_deletions.t ->
+    ?allow_force_pushes:Branch_protection_allow_deletions.t ->
+    ?allow_deletions:Branch_protection_allow_deletions.t ->
+    ?block_creations:Branch_protection_allow_deletions.t ->
+    ?required_conversation_resolution:Branch_protection_allow_deletions.t ->
     ?name:string ->
     ?protection_url:string ->
-    ?required_signatures:Branch_protection_required_signatures.t ->
+    ?required_signatures:Protected_branch_required_signatures.t ->
     ?lock_branch:Branch_protection_lock_branch.t ->
     ?allow_fork_syncing:Branch_protection_allow_fork_syncing.t ->
     unit ->
@@ -1189,7 +1187,7 @@ end
 module Short_branch : sig
   type t = {
     name : string;
-    commit : Schemas_f51078a5.Short_branch_commit.t;
+    commit : Schemas_f51078a5.Tag_commit.t;
     protected : bool;
     protection : Branch_protection.t option;  (** Branch Protection *)
     protection_url : string option;
@@ -1200,7 +1198,7 @@ module Short_branch : sig
 
   val make :
     name:string ->
-    commit:Schemas_f51078a5.Short_branch_commit.t ->
+    commit:Schemas_f51078a5.Tag_commit.t ->
     protected:bool ->
     ?protection:Branch_protection.t ->
     ?protection_url:string ->
@@ -1403,8 +1401,8 @@ end
 
 (** Type of the [required_linear_history] member of {!Github_api.Protected_branch.t}.
 
-@canonical Github_api.Protected_branch_required_linear_history *)
-module Protected_branch_required_linear_history : sig
+@canonical Github_api.Protected_branch_allow_deletions *)
+module Protected_branch_allow_deletions : sig
   type t = { enabled : bool }
 
   val jsont : t Jsont.t
@@ -1463,16 +1461,16 @@ module Protected_branch : sig
         (** Status Check Policy *)
     required_pull_request_reviews :
       Protected_branch_required_pull_request_reviews.t option;
-    required_signatures : Branch_protection_required_signatures.t option;
+    required_signatures : Protected_branch_required_signatures.t option;
     enforce_admins : Protected_branch_enforce_admins.t option;
-    required_linear_history : Protected_branch_required_linear_history.t option;
-    allow_force_pushes : Protected_branch_required_linear_history.t option;
-    allow_deletions : Protected_branch_required_linear_history.t option;
+    required_linear_history : Protected_branch_allow_deletions.t option;
+    allow_force_pushes : Protected_branch_allow_deletions.t option;
+    allow_deletions : Protected_branch_allow_deletions.t option;
     restrictions : Branch_restriction_policy.t option;
         (** Branch Restriction Policy *)
     required_conversation_resolution :
       Protected_branch_required_conversation_resolution.t option;
-    block_creations : Protected_branch_required_linear_history.t option;
+    block_creations : Protected_branch_allow_deletions.t option;
     lock_branch : Protected_branch_lock_branch.t option;
         (** Whether to set the branch as read-only. If this is true, users will not be able to push to the branch. *)
     allow_fork_syncing : Protected_branch_allow_fork_syncing.t option;
@@ -1487,15 +1485,15 @@ module Protected_branch : sig
     ?required_status_checks:Status_check_policy.t ->
     ?required_pull_request_reviews:
       Protected_branch_required_pull_request_reviews.t ->
-    ?required_signatures:Branch_protection_required_signatures.t ->
+    ?required_signatures:Protected_branch_required_signatures.t ->
     ?enforce_admins:Protected_branch_enforce_admins.t ->
-    ?required_linear_history:Protected_branch_required_linear_history.t ->
-    ?allow_force_pushes:Protected_branch_required_linear_history.t ->
-    ?allow_deletions:Protected_branch_required_linear_history.t ->
+    ?required_linear_history:Protected_branch_allow_deletions.t ->
+    ?allow_force_pushes:Protected_branch_allow_deletions.t ->
+    ?allow_deletions:Protected_branch_allow_deletions.t ->
     ?restrictions:Branch_restriction_policy.t ->
     ?required_conversation_resolution:
       Protected_branch_required_conversation_resolution.t ->
-    ?block_creations:Protected_branch_required_linear_history.t ->
+    ?block_creations:Protected_branch_allow_deletions.t ->
     ?lock_branch:Protected_branch_lock_branch.t ->
     ?allow_fork_syncing:Protected_branch_allow_fork_syncing.t ->
     unit ->
@@ -2040,7 +2038,7 @@ module Content_tree_entries_item : sig
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+    links : Schemas_84ed8e39.Content_file_links.t;
   }
 
   val jsont : t Jsont.t
@@ -2056,7 +2054,7 @@ module Content_tree_entries_item : sig
     ?git_url:string ->
     ?html_url:string ->
     ?download_url:string ->
-    links:Schemas_84ed8e39.Content_tree_entries_item_links.t ->
+    links:Schemas_84ed8e39.Content_file_links.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2079,7 +2077,7 @@ module Content_tree : sig
     download_url : string option;
     entries : Content_tree_entries_item.t list option;
     encoding : string option;
-    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+    links : Schemas_84ed8e39.Content_file_links.t;
   }
 
   val jsont : t Jsont.t
@@ -2098,7 +2096,7 @@ module Content_tree : sig
     ?download_url:string ->
     ?entries:Content_tree_entries_item.t list ->
     ?encoding:string ->
-    links:Schemas_84ed8e39.Content_tree_entries_item_links.t ->
+    links:Schemas_84ed8e39.Content_file_links.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2109,7 +2107,7 @@ end
 @canonical Github_api.Content_file *)
 module Content_file : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["file"]: [make] sets it. *)
     encoding : string;
     size : int64;
     name : string;
@@ -2120,7 +2118,7 @@ module Content_file : sig
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+    links : Schemas_84ed8e39.Content_file_links.t;
     target : string option;  (** Example: ["actual/actual.md"]. *)
     submodule_git_url : string option;
         (** Example: ["git://example.com/defunkt/dotjs.git"]. *)
@@ -2130,7 +2128,6 @@ module Content_file : sig
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     encoding:string ->
     size:int64 ->
     name:string ->
@@ -2141,7 +2138,7 @@ module Content_file : sig
     ?git_url:string ->
     ?html_url:string ->
     ?download_url:string ->
-    links:Schemas_84ed8e39.Content_tree_entries_item_links.t ->
+    links:Schemas_84ed8e39.Content_file_links.t ->
     ?target:string ->
     ?submodule_git_url:string ->
     unit ->
@@ -2154,7 +2151,7 @@ end
 @canonical Github_api.Content_symlink *)
 module Content_symlink : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["symlink"]: [make] sets it. *)
     target : string;
     size : int64;
     name : string;
@@ -2164,14 +2161,13 @@ module Content_symlink : sig
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+    links : Schemas_84ed8e39.Content_file_links.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     target:string ->
     size:int64 ->
     name:string ->
@@ -2181,7 +2177,7 @@ module Content_symlink : sig
     ?git_url:string ->
     ?html_url:string ->
     ?download_url:string ->
-    links:Schemas_84ed8e39.Content_tree_entries_item_links.t ->
+    links:Schemas_84ed8e39.Content_file_links.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2192,7 +2188,7 @@ end
 @canonical Github_api.Content_submodule *)
 module Content_submodule : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["submodule"]: [make] sets it. *)
     submodule_git_url : string;
     size : int64;
     name : string;
@@ -2202,14 +2198,13 @@ module Content_submodule : sig
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+    links : Schemas_84ed8e39.Content_file_links.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    type_:string ->
     submodule_git_url:string ->
     size:int64 ->
     name:string ->
@@ -2219,7 +2214,7 @@ module Content_submodule : sig
     ?git_url:string ->
     ?html_url:string ->
     ?download_url:string ->
-    links:Schemas_84ed8e39.Content_tree_entries_item_links.t ->
+    links:Schemas_84ed8e39.Content_file_links.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2480,7 +2475,9 @@ Example: [success]. *)
     description : string;
         (** A short description of the status.
 
-Example: [Deployment finished successfully.]. *)
+Example: [Deployment finished successfully.].
+
+Default: [""]. *)
     environment : string option;
         (** The environment of the deployment that the status is for.
 
@@ -2488,7 +2485,9 @@ Example: [production]. *)
     target_url : string;
         (** Closing down notice: the URL to associate with this status.
 
-Example: [https://example.com/deployment/42/output]. *)
+Example: [https://example.com/deployment/42/output].
+
+Default: [""]. *)
     created_at : Ptime.t option;  (** Example: [2012-07-20T01:19:13Z]. *)
     updated_at : Ptime.t option;  (** Example: [2012-07-20T01:19:13Z]. *)
     deployment_url : string;
@@ -2516,9 +2515,9 @@ Example: [https://example.com/deployment/42/output]. *)
     node_id:string ->
     state:Deployment_status_state.t ->
     ?creator:Schemas_9dead1de.Simple_user.t ->
-    description:string ->
+    ?description:string ->
     ?environment:string ->
-    target_url:string ->
+    ?target_url:string ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
     deployment_url:string ->

@@ -365,11 +365,11 @@ struct
     reviewer_id : int64;
     reviewer_type :
       Schemas_f13e2d82
-      .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+      .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
       .t;
     mode :
       Schemas_f13e2d82
-      .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
+      .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
       .t
       option;
     security_configuration_id : int64 option;
@@ -386,12 +386,12 @@ struct
          ~enc:(fun (r : t) -> r.reviewer_id)
     |> Jsont.Object.mem "reviewer_type"
          Schemas_f13e2d82
-         .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+         .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
          .jsont ~enc:(fun (r : t) -> r.reviewer_type)
     |> Jsont.Object.mem "mode"
          (Jsont.option
             Schemas_f13e2d82
-            .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
+            .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mode)
@@ -947,7 +947,8 @@ module Code_scanning_options = struct
          ~enc:(fun (r : t) -> r.allow_advanced)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allow_advanced () = { allow_advanced }
+  let make ?allow_advanced () =
+    { allow_advanced = Stdlib.Option.map Stdlib.Option.some allow_advanced }
 end
 
 module Code_scanning_default_setup_options_runner_type = struct
@@ -988,7 +989,11 @@ module Code_scanning_default_setup_options = struct
          ~enc:(fun (r : t) -> r.runner_label)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?runner_type ?runner_label () = { runner_type; runner_label }
+  let make ?runner_type ?runner_label () =
+    {
+      runner_type;
+      runner_label = Stdlib.Option.map Stdlib.Option.some runner_label;
+    }
 end
 
 module Code_security_configuration_repositories_status = struct

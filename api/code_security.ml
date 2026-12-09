@@ -95,16 +95,6 @@ module
   Schemas_code_security
   .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item
 
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Code_security_configuration_secret_scanning_extended_metadata =
   Schemas_code_security
   .Code_security_configuration_secret_scanning_extended_metadata
@@ -133,10 +123,20 @@ module Code_security_configuration_secret_scanning_validity_checks =
 module Code_security_configuration_target_type =
   Schemas_code_security.Code_security_configuration_target_type
 
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Simple_repository = Schemas_7841dec4.Simple_repository
 module Simple_user = Schemas_9dead1de.Simple_user
 
-module Create_configuration_for_enterprise_body_advanced_security = struct
+module Create_configuration_body_advanced_security = struct
   type t =
     | Enabled
     | Disabled
@@ -159,11 +159,11 @@ module Create_configuration_for_enterprise_body_advanced_security = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_configuration_for_enterprise_body_advanced_security"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_configuration_body_advanced_security" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Create_configuration_for_enterprise_body_code_security = struct
+module Create_configuration_body_code_security = struct
   type t = Enabled | Disabled | Not_set | Other of string
 
   let of_string = function
@@ -179,11 +179,11 @@ module Create_configuration_for_enterprise_body_code_security = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_configuration_for_enterprise_body_code_security"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_configuration_body_code_security" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Create_configuration_for_enterprise_body_dependency_graph = struct
+module Create_configuration_body_dependency_graph = struct
   type t = Enabled | Disabled | Not_set | Other of string
 
   let of_string = function
@@ -199,13 +199,11 @@ module Create_configuration_for_enterprise_body_dependency_graph = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_configuration_for_enterprise_body_dependency_graph"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_configuration_body_dependency_graph" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module
-  Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action =
-struct
+module Create_configuration_body_dependency_graph_autosubmit_action = struct
   type t = Enabled | Disabled | Not_set | Other of string
 
   let of_string = function
@@ -222,20 +220,18 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:
-        "Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action"
+      ~kind:"Create_configuration_body_dependency_graph_autosubmit_action"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module
-  Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action_options =
+module Create_configuration_body_dependency_graph_autosubmit_action_options =
 struct
   type t = { labeled_runners : bool option }
 
   let jsont =
     Jsont.Object.map
       ~kind:
-        "Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action_options"
+        "Create_configuration_body_dependency_graph_autosubmit_action_options"
       (fun labeled_runners -> { labeled_runners })
     |> Jsont.Object.mem "labeled_runners" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -245,7 +241,7 @@ struct
   let make ?labeled_runners () = { labeled_runners }
 end
 
-module Create_configuration_for_enterprise_body_dependabot_alerts = struct
+module Create_configuration_body_dependabot_alerts = struct
   type t = Enabled | Disabled | Not_set | Other of string
 
   let of_string = function
@@ -261,8 +257,8 @@ module Create_configuration_for_enterprise_body_dependabot_alerts = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_configuration_for_enterprise_body_dependabot_alerts"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_configuration_body_dependabot_alerts" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Create_configuration_for_enterprise_body_dependabot_reachability = struct
@@ -286,8 +282,7 @@ module Create_configuration_for_enterprise_body_dependabot_reachability = struct
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Create_configuration_for_enterprise_body_dependabot_security_updates =
-struct
+module Create_configuration_body_dependabot_security_updates = struct
   type t = Enabled | Disabled | Not_set | Other of string
 
   let of_string = function
@@ -303,13 +298,174 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_configuration_for_enterprise_body_dependabot_security_updates"
+    Jsont.map ~kind:"Create_configuration_body_dependabot_security_updates"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Create_configuration_for_enterprise_body_code_scanning_default_setup =
+module Create_configuration_body_code_scanning_default_setup = struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_configuration_body_code_scanning_default_setup"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Update_configuration_body_code_scanning_delegated_alert_dismissal =
+struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:"Update_configuration_body_code_scanning_delegated_alert_dismissal"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_configuration_body_secret_protection = struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_configuration_body_secret_protection" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Create_configuration_body_secret_scanning = struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_configuration_body_secret_scanning" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Create_configuration_body_secret_scanning_push_protection = struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_configuration_body_secret_scanning_push_protection"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_configuration_body_secret_scanning_validity_checks = struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_configuration_body_secret_scanning_validity_checks"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_configuration_body_secret_scanning_non_provider_patterns = struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:"Create_configuration_body_secret_scanning_non_provider_patterns"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_configuration_body_secret_scanning_generic_secrets = struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_configuration_body_secret_scanning_generic_secrets"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_configuration_body_secret_scanning_generic_secrets_push_protection =
 struct
   type t = Enabled | Disabled | Not_set | Other of string
 
@@ -328,12 +484,12 @@ struct
   let jsont =
     Jsont.map
       ~kind:
-        "Create_configuration_for_enterprise_body_code_scanning_default_setup"
+        "Create_configuration_body_secret_scanning_generic_secrets_push_protection"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module
-  Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal =
+  Update_enterprise_configuration_body_secret_scanning_delegated_alert_dismissal =
 struct
   type t = Enabled | Disabled | Not_set | Other of string
 
@@ -352,51 +508,11 @@ struct
   let jsont =
     Jsont.map
       ~kind:
-        "Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal"
+        "Update_enterprise_configuration_body_secret_scanning_delegated_alert_dismissal"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Create_configuration_for_enterprise_body_secret_protection = struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Create_configuration_for_enterprise_body_secret_protection"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Create_configuration_for_enterprise_body_secret_scanning = struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Create_configuration_for_enterprise_body_secret_scanning"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Create_configuration_for_enterprise_body_secret_scanning_push_protection =
+module Update_enterprise_configuration_body_secret_scanning_extended_metadata =
 struct
   type t = Enabled | Disabled | Not_set | Other of string
 
@@ -415,12 +531,11 @@ struct
   let jsont =
     Jsont.map
       ~kind:
-        "Create_configuration_for_enterprise_body_secret_scanning_push_protection"
+        "Update_enterprise_configuration_body_secret_scanning_extended_metadata"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Create_configuration_for_enterprise_body_secret_scanning_validity_checks =
-struct
+module Create_configuration_body_private_vulnerability_reporting = struct
   type t = Enabled | Disabled | Not_set | Other of string
 
   let of_string = function
@@ -436,151 +551,7 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Create_configuration_for_enterprise_body_secret_scanning_validity_checks"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module
-  Create_configuration_for_enterprise_body_secret_scanning_non_provider_patterns =
-struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Create_configuration_for_enterprise_body_secret_scanning_non_provider_patterns"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Create_configuration_for_enterprise_body_secret_scanning_generic_secrets =
-struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Create_configuration_for_enterprise_body_secret_scanning_generic_secrets"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module
-  Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection =
-struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module
-  Create_configuration_for_enterprise_body_secret_scanning_delegated_alert_dismissal =
-struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Create_configuration_for_enterprise_body_secret_scanning_delegated_alert_dismissal"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module
-  Create_configuration_for_enterprise_body_secret_scanning_extended_metadata =
-struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Create_configuration_for_enterprise_body_secret_scanning_extended_metadata"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Create_configuration_for_enterprise_body_private_vulnerability_reporting =
-struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Create_configuration_for_enterprise_body_private_vulnerability_reporting"
+    Jsont.map ~kind:"Create_configuration_body_private_vulnerability_reporting"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
@@ -608,69 +579,49 @@ module Create_configuration_for_enterprise_body = struct
   type t = {
     name : string;
     description : string option;
-    advanced_security :
-      Create_configuration_for_enterprise_body_advanced_security.t option;
-    code_security :
-      Create_configuration_for_enterprise_body_code_security.t option;
-    dependency_graph :
-      Create_configuration_for_enterprise_body_dependency_graph.t option;
+    advanced_security : Create_configuration_body_advanced_security.t option;
+    code_security : Create_configuration_body_code_security.t option;
+    dependency_graph : Create_configuration_body_dependency_graph.t option;
     dependency_graph_autosubmit_action :
-      Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action
-      .t
-      option;
+      Create_configuration_body_dependency_graph_autosubmit_action.t option;
     dependency_graph_autosubmit_action_options :
-      Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action_options
-      .t
+      Create_configuration_body_dependency_graph_autosubmit_action_options.t
       option;
-    dependabot_alerts :
-      Create_configuration_for_enterprise_body_dependabot_alerts.t option;
+    dependabot_alerts : Create_configuration_body_dependabot_alerts.t option;
     dependabot_reachability :
       Create_configuration_for_enterprise_body_dependabot_reachability.t option;
     dependabot_security_updates :
-      Create_configuration_for_enterprise_body_dependabot_security_updates.t
-      option;
+      Create_configuration_body_dependabot_security_updates.t option;
     code_scanning_options : Code_scanning_options.t option option;
     code_scanning_default_setup :
-      Create_configuration_for_enterprise_body_code_scanning_default_setup.t
-      option;
+      Create_configuration_body_code_scanning_default_setup.t option;
     code_scanning_default_setup_options :
       Code_scanning_default_setup_options.t option option;
     code_scanning_delegated_alert_dismissal :
-      Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal
-      .t
-      option;
-    secret_protection :
-      Create_configuration_for_enterprise_body_secret_protection.t option;
-    secret_scanning :
-      Create_configuration_for_enterprise_body_secret_scanning.t option;
+      Update_configuration_body_code_scanning_delegated_alert_dismissal.t option;
+    secret_protection : Create_configuration_body_secret_protection.t option;
+    secret_scanning : Create_configuration_body_secret_scanning.t option;
     secret_scanning_push_protection :
-      Create_configuration_for_enterprise_body_secret_scanning_push_protection.t
-      option;
+      Create_configuration_body_secret_scanning_push_protection.t option;
     secret_scanning_validity_checks :
-      Create_configuration_for_enterprise_body_secret_scanning_validity_checks.t
-      option;
+      Create_configuration_body_secret_scanning_validity_checks.t option;
     secret_scanning_non_provider_patterns :
-      Create_configuration_for_enterprise_body_secret_scanning_non_provider_patterns
-      .t
-      option;
+      Create_configuration_body_secret_scanning_non_provider_patterns.t option;
     secret_scanning_generic_secrets :
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets.t
-      option;
+      Create_configuration_body_secret_scanning_generic_secrets.t option;
     secret_scanning_generic_secrets_push_protection :
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection
+      Create_configuration_body_secret_scanning_generic_secrets_push_protection
       .t
       option;
     secret_scanning_delegated_alert_dismissal :
-      Create_configuration_for_enterprise_body_secret_scanning_delegated_alert_dismissal
+      Update_enterprise_configuration_body_secret_scanning_delegated_alert_dismissal
       .t
       option;
     secret_scanning_extended_metadata :
-      Create_configuration_for_enterprise_body_secret_scanning_extended_metadata
-      .t
+      Update_enterprise_configuration_body_secret_scanning_extended_metadata.t
       option;
     private_vulnerability_reporting :
-      Create_configuration_for_enterprise_body_private_vulnerability_reporting.t
-      option;
+      Create_configuration_body_private_vulnerability_reporting.t option;
     enforcement : Create_configuration_for_enterprise_body_enforcement.t option;
   }
 
@@ -736,35 +687,30 @@ module Create_configuration_for_enterprise_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "advanced_security"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_advanced_security.jsont)
+         (Jsont.option Create_configuration_body_advanced_security.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advanced_security)
     |> Jsont.Object.mem "code_security"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_code_security.jsont)
+         (Jsont.option Create_configuration_body_code_security.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_security)
     |> Jsont.Object.mem "dependency_graph"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_dependency_graph.jsont)
+         (Jsont.option Create_configuration_body_dependency_graph.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependency_graph)
     |> Jsont.Object.mem "dependency_graph_autosubmit_action"
          (Jsont.option
-            Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action
-            .jsont)
+            Create_configuration_body_dependency_graph_autosubmit_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependency_graph_autosubmit_action)
     |> Jsont.Object.mem "dependency_graph_autosubmit_action_options"
          (Jsont.option
-            Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action_options
+            Create_configuration_body_dependency_graph_autosubmit_action_options
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependency_graph_autosubmit_action_options)
     |> Jsont.Object.mem "dependabot_alerts"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_dependabot_alerts.jsont)
+         (Jsont.option Create_configuration_body_dependabot_alerts.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependabot_alerts)
     |> Jsont.Object.mem "dependabot_reachability"
@@ -775,8 +721,7 @@ module Create_configuration_for_enterprise_body = struct
          ~enc:(fun (r : t) -> r.dependabot_reachability)
     |> Jsont.Object.mem "dependabot_security_updates"
          (Jsont.option
-            Create_configuration_for_enterprise_body_dependabot_security_updates
-            .jsont)
+            Create_configuration_body_dependabot_security_updates.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependabot_security_updates)
     |> Jsont.Object.mem "code_scanning_options"
@@ -785,8 +730,7 @@ module Create_configuration_for_enterprise_body = struct
          ~enc:(fun (r : t) -> r.code_scanning_options)
     |> Jsont.Object.mem "code_scanning_default_setup"
          (Jsont.option
-            Create_configuration_for_enterprise_body_code_scanning_default_setup
-            .jsont)
+            Create_configuration_body_code_scanning_default_setup.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_scanning_default_setup)
     |> Jsont.Object.mem "code_scanning_default_setup_options"
@@ -795,66 +739,60 @@ module Create_configuration_for_enterprise_body = struct
          ~enc:(fun (r : t) -> r.code_scanning_default_setup_options)
     |> Jsont.Object.mem "code_scanning_delegated_alert_dismissal"
          (Jsont.option
-            Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal
+            Update_configuration_body_code_scanning_delegated_alert_dismissal
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_scanning_delegated_alert_dismissal)
     |> Jsont.Object.mem "secret_protection"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_secret_protection.jsont)
+         (Jsont.option Create_configuration_body_secret_protection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_protection)
     |> Jsont.Object.mem "secret_scanning"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning.jsont)
+         (Jsont.option Create_configuration_body_secret_scanning.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning)
     |> Jsont.Object.mem "secret_scanning_push_protection"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_push_protection
-            .jsont)
+            Create_configuration_body_secret_scanning_push_protection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_push_protection)
     |> Jsont.Object.mem "secret_scanning_validity_checks"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_validity_checks
-            .jsont)
+            Create_configuration_body_secret_scanning_validity_checks.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_validity_checks)
     |> Jsont.Object.mem "secret_scanning_non_provider_patterns"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_non_provider_patterns
+            Create_configuration_body_secret_scanning_non_provider_patterns
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_non_provider_patterns)
     |> Jsont.Object.mem "secret_scanning_generic_secrets"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_generic_secrets
-            .jsont)
+            Create_configuration_body_secret_scanning_generic_secrets.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_generic_secrets)
     |> Jsont.Object.mem "secret_scanning_generic_secrets_push_protection"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection
+            Create_configuration_body_secret_scanning_generic_secrets_push_protection
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_generic_secrets_push_protection)
     |> Jsont.Object.mem "secret_scanning_delegated_alert_dismissal"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_delegated_alert_dismissal
+            Update_enterprise_configuration_body_secret_scanning_delegated_alert_dismissal
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_delegated_alert_dismissal)
     |> Jsont.Object.mem "secret_scanning_extended_metadata"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_extended_metadata
+            Update_enterprise_configuration_body_secret_scanning_extended_metadata
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_extended_metadata)
     |> Jsont.Object.mem "private_vulnerability_reporting"
          (Jsont.option
-            Create_configuration_for_enterprise_body_private_vulnerability_reporting
-            .jsont)
+            Create_configuration_body_private_vulnerability_reporting.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_vulnerability_reporting)
     |> Jsont.Object.mem "enforcement"
@@ -889,9 +827,11 @@ module Create_configuration_for_enterprise_body = struct
       dependabot_alerts;
       dependabot_reachability;
       dependabot_security_updates;
-      code_scanning_options;
+      code_scanning_options =
+        Stdlib.Option.map Stdlib.Option.some code_scanning_options;
       code_scanning_default_setup;
-      code_scanning_default_setup_options;
+      code_scanning_default_setup_options =
+        Stdlib.Option.map Stdlib.Option.some code_scanning_default_setup_options;
       code_scanning_delegated_alert_dismissal;
       secret_protection;
       secret_scanning;
@@ -955,7 +895,7 @@ module Code_security_default_configurations_item = struct
     { default_for_new_repos; configuration }
 end
 
-module Update_enterprise_configuration_body_advanced_security = struct
+module Update_configuration_body_advanced_security = struct
   type t =
     | Enabled
     | Disabled
@@ -978,11 +918,11 @@ module Update_enterprise_configuration_body_advanced_security = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_enterprise_configuration_body_advanced_security"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Update_configuration_body_advanced_security" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Update_enterprise_configuration_body_dependency_graph = struct
+module Update_configuration_body_dependency_graph = struct
   type t = Enabled | Disabled | Not_set | Other of string
 
   let of_string = function
@@ -998,12 +938,11 @@ module Update_enterprise_configuration_body_dependency_graph = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_enterprise_configuration_body_dependency_graph"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Update_configuration_body_dependency_graph" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Update_enterprise_configuration_body_dependency_graph_autosubmit_action =
-struct
+module Update_configuration_body_dependency_graph_autosubmit_action = struct
   type t = Enabled | Disabled | Not_set | Other of string
 
   let of_string = function
@@ -1020,20 +959,18 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:
-        "Update_enterprise_configuration_body_dependency_graph_autosubmit_action"
+      ~kind:"Update_configuration_body_dependency_graph_autosubmit_action"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module
-  Update_enterprise_configuration_body_dependency_graph_autosubmit_action_options =
+module Update_configuration_body_dependency_graph_autosubmit_action_options =
 struct
   type t = { labeled_runners : bool option }
 
   let jsont =
     Jsont.Object.map
       ~kind:
-        "Update_enterprise_configuration_body_dependency_graph_autosubmit_action_options"
+        "Update_configuration_body_dependency_graph_autosubmit_action_options"
       (fun labeled_runners -> { labeled_runners })
     |> Jsont.Object.mem "labeled_runners" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1043,7 +980,7 @@ struct
   let make ?labeled_runners () = { labeled_runners }
 end
 
-module Update_enterprise_configuration_body_dependabot_alerts = struct
+module Update_configuration_body_dependabot_alerts = struct
   type t = Enabled | Disabled | Not_set | Other of string
 
   let of_string = function
@@ -1059,8 +996,8 @@ module Update_enterprise_configuration_body_dependabot_alerts = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_enterprise_configuration_body_dependabot_alerts"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Update_configuration_body_dependabot_alerts" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Update_enterprise_configuration_body_dependabot_reachability = struct
@@ -1084,7 +1021,107 @@ module Update_enterprise_configuration_body_dependabot_reachability = struct
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Update_enterprise_configuration_body_dependabot_security_updates = struct
+module Update_configuration_body_dependabot_security_updates = struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Update_configuration_body_dependabot_security_updates"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Update_configuration_body_code_scanning_default_setup = struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Update_configuration_body_code_scanning_default_setup"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Update_configuration_body_secret_scanning = struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Update_configuration_body_secret_scanning" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Update_configuration_body_secret_scanning_push_protection = struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Update_configuration_body_secret_scanning_push_protection"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Update_configuration_body_secret_scanning_validity_checks = struct
+  type t = Enabled | Disabled | Not_set | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | "not_set" -> Not_set
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Not_set -> "not_set"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Update_configuration_body_secret_scanning_validity_checks"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Update_configuration_body_secret_scanning_non_provider_patterns = struct
   type t = Enabled | Disabled | Not_set | Other of string
 
   let of_string = function
@@ -1101,11 +1138,11 @@ module Update_enterprise_configuration_body_dependabot_security_updates = struct
 
   let jsont =
     Jsont.map
-      ~kind:"Update_enterprise_configuration_body_dependabot_security_updates"
+      ~kind:"Update_configuration_body_secret_scanning_non_provider_patterns"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Update_enterprise_configuration_body_code_scanning_default_setup = struct
+module Update_configuration_body_private_vulnerability_reporting = struct
   type t = Enabled | Disabled | Not_set | Other of string
 
   let of_string = function
@@ -1121,121 +1158,7 @@ module Update_enterprise_configuration_body_code_scanning_default_setup = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Update_enterprise_configuration_body_code_scanning_default_setup"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Update_enterprise_configuration_body_secret_scanning = struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Update_enterprise_configuration_body_secret_scanning"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Update_enterprise_configuration_body_secret_scanning_push_protection =
-struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Update_enterprise_configuration_body_secret_scanning_push_protection"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Update_enterprise_configuration_body_secret_scanning_validity_checks =
-struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Update_enterprise_configuration_body_secret_scanning_validity_checks"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module
-  Update_enterprise_configuration_body_secret_scanning_non_provider_patterns =
-struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Update_enterprise_configuration_body_secret_scanning_non_provider_patterns"
-      ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Update_enterprise_configuration_body_private_vulnerability_reporting =
-struct
-  type t = Enabled | Disabled | Not_set | Other of string
-
-  let of_string = function
-    | "enabled" -> Enabled
-    | "disabled" -> Disabled
-    | "not_set" -> Not_set
-    | s -> Other s
-
-  let to_string = function
-    | Enabled -> "enabled"
-    | Disabled -> "disabled"
-    | Not_set -> "not_set"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map
-      ~kind:
-        "Update_enterprise_configuration_body_private_vulnerability_reporting"
+    Jsont.map ~kind:"Update_configuration_body_private_vulnerability_reporting"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
@@ -1263,66 +1186,49 @@ module Update_enterprise_configuration_body = struct
   type t = {
     name : string option;
     description : string option;
-    advanced_security :
-      Update_enterprise_configuration_body_advanced_security.t option;
-    code_security :
-      Create_configuration_for_enterprise_body_code_security.t option;
-    dependency_graph :
-      Update_enterprise_configuration_body_dependency_graph.t option;
+    advanced_security : Update_configuration_body_advanced_security.t option;
+    code_security : Create_configuration_body_code_security.t option;
+    dependency_graph : Update_configuration_body_dependency_graph.t option;
     dependency_graph_autosubmit_action :
-      Update_enterprise_configuration_body_dependency_graph_autosubmit_action.t
-      option;
+      Update_configuration_body_dependency_graph_autosubmit_action.t option;
     dependency_graph_autosubmit_action_options :
-      Update_enterprise_configuration_body_dependency_graph_autosubmit_action_options
-      .t
+      Update_configuration_body_dependency_graph_autosubmit_action_options.t
       option;
-    dependabot_alerts :
-      Update_enterprise_configuration_body_dependabot_alerts.t option;
+    dependabot_alerts : Update_configuration_body_dependabot_alerts.t option;
     dependabot_reachability :
       Update_enterprise_configuration_body_dependabot_reachability.t option;
     dependabot_security_updates :
-      Update_enterprise_configuration_body_dependabot_security_updates.t option;
+      Update_configuration_body_dependabot_security_updates.t option;
     code_scanning_default_setup :
-      Update_enterprise_configuration_body_code_scanning_default_setup.t option;
+      Update_configuration_body_code_scanning_default_setup.t option;
     code_scanning_default_setup_options :
       Code_scanning_default_setup_options.t option option;
     code_scanning_options : Code_scanning_options.t option option;
     code_scanning_delegated_alert_dismissal :
-      Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal
-      .t
-      option;
-    secret_protection :
-      Create_configuration_for_enterprise_body_secret_protection.t option;
-    secret_scanning :
-      Update_enterprise_configuration_body_secret_scanning.t option;
+      Update_configuration_body_code_scanning_delegated_alert_dismissal.t option;
+    secret_protection : Create_configuration_body_secret_protection.t option;
+    secret_scanning : Update_configuration_body_secret_scanning.t option;
     secret_scanning_push_protection :
-      Update_enterprise_configuration_body_secret_scanning_push_protection.t
-      option;
+      Update_configuration_body_secret_scanning_push_protection.t option;
     secret_scanning_validity_checks :
-      Update_enterprise_configuration_body_secret_scanning_validity_checks.t
-      option;
+      Update_configuration_body_secret_scanning_validity_checks.t option;
     secret_scanning_non_provider_patterns :
-      Update_enterprise_configuration_body_secret_scanning_non_provider_patterns
-      .t
-      option;
+      Update_configuration_body_secret_scanning_non_provider_patterns.t option;
     secret_scanning_generic_secrets :
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets.t
-      option;
+      Create_configuration_body_secret_scanning_generic_secrets.t option;
     secret_scanning_generic_secrets_push_protection :
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection
+      Create_configuration_body_secret_scanning_generic_secrets_push_protection
       .t
       option;
     secret_scanning_delegated_alert_dismissal :
-      Create_configuration_for_enterprise_body_secret_scanning_delegated_alert_dismissal
+      Update_enterprise_configuration_body_secret_scanning_delegated_alert_dismissal
       .t
       option;
     secret_scanning_extended_metadata :
-      Create_configuration_for_enterprise_body_secret_scanning_extended_metadata
-      .t
+      Update_enterprise_configuration_body_secret_scanning_extended_metadata.t
       option;
     private_vulnerability_reporting :
-      Update_enterprise_configuration_body_private_vulnerability_reporting.t
-      option;
+      Update_configuration_body_private_vulnerability_reporting.t option;
     enforcement : Update_enterprise_configuration_body_enforcement.t option;
   }
 
@@ -1389,35 +1295,30 @@ module Update_enterprise_configuration_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "advanced_security"
-         (Jsont.option
-            Update_enterprise_configuration_body_advanced_security.jsont)
+         (Jsont.option Update_configuration_body_advanced_security.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advanced_security)
     |> Jsont.Object.mem "code_security"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_code_security.jsont)
+         (Jsont.option Create_configuration_body_code_security.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_security)
     |> Jsont.Object.mem "dependency_graph"
-         (Jsont.option
-            Update_enterprise_configuration_body_dependency_graph.jsont)
+         (Jsont.option Update_configuration_body_dependency_graph.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependency_graph)
     |> Jsont.Object.mem "dependency_graph_autosubmit_action"
          (Jsont.option
-            Update_enterprise_configuration_body_dependency_graph_autosubmit_action
-            .jsont)
+            Update_configuration_body_dependency_graph_autosubmit_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependency_graph_autosubmit_action)
     |> Jsont.Object.mem "dependency_graph_autosubmit_action_options"
          (Jsont.option
-            Update_enterprise_configuration_body_dependency_graph_autosubmit_action_options
+            Update_configuration_body_dependency_graph_autosubmit_action_options
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependency_graph_autosubmit_action_options)
     |> Jsont.Object.mem "dependabot_alerts"
-         (Jsont.option
-            Update_enterprise_configuration_body_dependabot_alerts.jsont)
+         (Jsont.option Update_configuration_body_dependabot_alerts.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependabot_alerts)
     |> Jsont.Object.mem "dependabot_reachability"
@@ -1427,14 +1328,12 @@ module Update_enterprise_configuration_body = struct
          ~enc:(fun (r : t) -> r.dependabot_reachability)
     |> Jsont.Object.mem "dependabot_security_updates"
          (Jsont.option
-            Update_enterprise_configuration_body_dependabot_security_updates
-            .jsont)
+            Update_configuration_body_dependabot_security_updates.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependabot_security_updates)
     |> Jsont.Object.mem "code_scanning_default_setup"
          (Jsont.option
-            Update_enterprise_configuration_body_code_scanning_default_setup
-            .jsont)
+            Update_configuration_body_code_scanning_default_setup.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_scanning_default_setup)
     |> Jsont.Object.mem "code_scanning_default_setup_options"
@@ -1447,66 +1346,60 @@ module Update_enterprise_configuration_body = struct
          ~enc:(fun (r : t) -> r.code_scanning_options)
     |> Jsont.Object.mem "code_scanning_delegated_alert_dismissal"
          (Jsont.option
-            Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal
+            Update_configuration_body_code_scanning_delegated_alert_dismissal
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_scanning_delegated_alert_dismissal)
     |> Jsont.Object.mem "secret_protection"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_secret_protection.jsont)
+         (Jsont.option Create_configuration_body_secret_protection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_protection)
     |> Jsont.Object.mem "secret_scanning"
-         (Jsont.option
-            Update_enterprise_configuration_body_secret_scanning.jsont)
+         (Jsont.option Update_configuration_body_secret_scanning.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning)
     |> Jsont.Object.mem "secret_scanning_push_protection"
          (Jsont.option
-            Update_enterprise_configuration_body_secret_scanning_push_protection
-            .jsont)
+            Update_configuration_body_secret_scanning_push_protection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_push_protection)
     |> Jsont.Object.mem "secret_scanning_validity_checks"
          (Jsont.option
-            Update_enterprise_configuration_body_secret_scanning_validity_checks
-            .jsont)
+            Update_configuration_body_secret_scanning_validity_checks.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_validity_checks)
     |> Jsont.Object.mem "secret_scanning_non_provider_patterns"
          (Jsont.option
-            Update_enterprise_configuration_body_secret_scanning_non_provider_patterns
+            Update_configuration_body_secret_scanning_non_provider_patterns
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_non_provider_patterns)
     |> Jsont.Object.mem "secret_scanning_generic_secrets"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_generic_secrets
-            .jsont)
+            Create_configuration_body_secret_scanning_generic_secrets.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_generic_secrets)
     |> Jsont.Object.mem "secret_scanning_generic_secrets_push_protection"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection
+            Create_configuration_body_secret_scanning_generic_secrets_push_protection
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_generic_secrets_push_protection)
     |> Jsont.Object.mem "secret_scanning_delegated_alert_dismissal"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_delegated_alert_dismissal
+            Update_enterprise_configuration_body_secret_scanning_delegated_alert_dismissal
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_delegated_alert_dismissal)
     |> Jsont.Object.mem "secret_scanning_extended_metadata"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_extended_metadata
+            Update_enterprise_configuration_body_secret_scanning_extended_metadata
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_extended_metadata)
     |> Jsont.Object.mem "private_vulnerability_reporting"
          (Jsont.option
-            Update_enterprise_configuration_body_private_vulnerability_reporting
-            .jsont)
+            Update_configuration_body_private_vulnerability_reporting.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_vulnerability_reporting)
     |> Jsont.Object.mem "enforcement"
@@ -1540,8 +1433,10 @@ module Update_enterprise_configuration_body = struct
       dependabot_reachability;
       dependabot_security_updates;
       code_scanning_default_setup;
-      code_scanning_default_setup_options;
-      code_scanning_options;
+      code_scanning_default_setup_options =
+        Stdlib.Option.map Stdlib.Option.some code_scanning_default_setup_options;
+      code_scanning_options =
+        Stdlib.Option.map Stdlib.Option.some code_scanning_options;
       code_scanning_delegated_alert_dismissal;
       secret_protection;
       secret_scanning;
@@ -1951,61 +1846,45 @@ module Create_configuration_body = struct
   type t = {
     name : string;
     description : string option;
-    advanced_security :
-      Create_configuration_for_enterprise_body_advanced_security.t option;
-    code_security :
-      Create_configuration_for_enterprise_body_code_security.t option;
-    dependency_graph :
-      Create_configuration_for_enterprise_body_dependency_graph.t option;
+    advanced_security : Create_configuration_body_advanced_security.t option;
+    code_security : Create_configuration_body_code_security.t option;
+    dependency_graph : Create_configuration_body_dependency_graph.t option;
     dependency_graph_autosubmit_action :
-      Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action
-      .t
-      option;
+      Create_configuration_body_dependency_graph_autosubmit_action.t option;
     dependency_graph_autosubmit_action_options :
-      Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action_options
-      .t
+      Create_configuration_body_dependency_graph_autosubmit_action_options.t
       option;
-    dependabot_alerts :
-      Create_configuration_for_enterprise_body_dependabot_alerts.t option;
+    dependabot_alerts : Create_configuration_body_dependabot_alerts.t option;
     dependabot_reachability :
       Create_configuration_body_dependabot_reachability.t option;
     dependabot_security_updates :
-      Create_configuration_for_enterprise_body_dependabot_security_updates.t
-      option;
+      Create_configuration_body_dependabot_security_updates.t option;
     dependabot_delegated_alert_dismissal :
       Create_configuration_body_dependabot_delegated_alert_dismissal.t option;
     code_scanning_options : Code_scanning_options.t option option;
     code_scanning_default_setup :
-      Create_configuration_for_enterprise_body_code_scanning_default_setup.t
-      option;
+      Create_configuration_body_code_scanning_default_setup.t option;
     code_scanning_default_setup_options :
       Code_scanning_default_setup_options.t option option;
     code_scanning_delegated_alert_dismissal :
       Create_configuration_body_code_scanning_delegated_alert_dismissal.t option;
-    secret_protection :
-      Create_configuration_for_enterprise_body_secret_protection.t option;
-    secret_scanning :
-      Create_configuration_for_enterprise_body_secret_scanning.t option;
+    secret_protection : Create_configuration_body_secret_protection.t option;
+    secret_scanning : Create_configuration_body_secret_scanning.t option;
     secret_scanning_push_protection :
-      Create_configuration_for_enterprise_body_secret_scanning_push_protection.t
-      option;
+      Create_configuration_body_secret_scanning_push_protection.t option;
     secret_scanning_delegated_bypass :
       Create_configuration_body_secret_scanning_delegated_bypass.t option;
     secret_scanning_delegated_bypass_options :
       Create_configuration_body_secret_scanning_delegated_bypass_options.t
       option;
     secret_scanning_validity_checks :
-      Create_configuration_for_enterprise_body_secret_scanning_validity_checks.t
-      option;
+      Create_configuration_body_secret_scanning_validity_checks.t option;
     secret_scanning_non_provider_patterns :
-      Create_configuration_for_enterprise_body_secret_scanning_non_provider_patterns
-      .t
-      option;
+      Create_configuration_body_secret_scanning_non_provider_patterns.t option;
     secret_scanning_generic_secrets :
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets.t
-      option;
+      Create_configuration_body_secret_scanning_generic_secrets.t option;
     secret_scanning_generic_secrets_push_protection :
-      Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection
+      Create_configuration_body_secret_scanning_generic_secrets_push_protection
       .t
       option;
     secret_scanning_delegated_alert_dismissal :
@@ -2014,8 +1893,7 @@ module Create_configuration_body = struct
     secret_scanning_extended_metadata :
       Create_configuration_body_secret_scanning_extended_metadata.t option;
     private_vulnerability_reporting :
-      Create_configuration_for_enterprise_body_private_vulnerability_reporting.t
-      option;
+      Create_configuration_body_private_vulnerability_reporting.t option;
     enforcement : Create_configuration_body_enforcement.t option;
   }
 
@@ -2087,35 +1965,30 @@ module Create_configuration_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "advanced_security"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_advanced_security.jsont)
+         (Jsont.option Create_configuration_body_advanced_security.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advanced_security)
     |> Jsont.Object.mem "code_security"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_code_security.jsont)
+         (Jsont.option Create_configuration_body_code_security.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_security)
     |> Jsont.Object.mem "dependency_graph"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_dependency_graph.jsont)
+         (Jsont.option Create_configuration_body_dependency_graph.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependency_graph)
     |> Jsont.Object.mem "dependency_graph_autosubmit_action"
          (Jsont.option
-            Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action
-            .jsont)
+            Create_configuration_body_dependency_graph_autosubmit_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependency_graph_autosubmit_action)
     |> Jsont.Object.mem "dependency_graph_autosubmit_action_options"
          (Jsont.option
-            Create_configuration_for_enterprise_body_dependency_graph_autosubmit_action_options
+            Create_configuration_body_dependency_graph_autosubmit_action_options
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependency_graph_autosubmit_action_options)
     |> Jsont.Object.mem "dependabot_alerts"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_dependabot_alerts.jsont)
+         (Jsont.option Create_configuration_body_dependabot_alerts.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependabot_alerts)
     |> Jsont.Object.mem "dependabot_reachability"
@@ -2124,8 +1997,7 @@ module Create_configuration_body = struct
          ~enc:(fun (r : t) -> r.dependabot_reachability)
     |> Jsont.Object.mem "dependabot_security_updates"
          (Jsont.option
-            Create_configuration_for_enterprise_body_dependabot_security_updates
-            .jsont)
+            Create_configuration_body_dependabot_security_updates.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependabot_security_updates)
     |> Jsont.Object.mem "dependabot_delegated_alert_dismissal"
@@ -2139,8 +2011,7 @@ module Create_configuration_body = struct
          ~enc:(fun (r : t) -> r.code_scanning_options)
     |> Jsont.Object.mem "code_scanning_default_setup"
          (Jsont.option
-            Create_configuration_for_enterprise_body_code_scanning_default_setup
-            .jsont)
+            Create_configuration_body_code_scanning_default_setup.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_scanning_default_setup)
     |> Jsont.Object.mem "code_scanning_default_setup_options"
@@ -2154,19 +2025,16 @@ module Create_configuration_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_scanning_delegated_alert_dismissal)
     |> Jsont.Object.mem "secret_protection"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_secret_protection.jsont)
+         (Jsont.option Create_configuration_body_secret_protection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_protection)
     |> Jsont.Object.mem "secret_scanning"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning.jsont)
+         (Jsont.option Create_configuration_body_secret_scanning.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning)
     |> Jsont.Object.mem "secret_scanning_push_protection"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_push_protection
-            .jsont)
+            Create_configuration_body_secret_scanning_push_protection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_push_protection)
     |> Jsont.Object.mem "secret_scanning_delegated_bypass"
@@ -2182,25 +2050,23 @@ module Create_configuration_body = struct
          ~enc:(fun (r : t) -> r.secret_scanning_delegated_bypass_options)
     |> Jsont.Object.mem "secret_scanning_validity_checks"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_validity_checks
-            .jsont)
+            Create_configuration_body_secret_scanning_validity_checks.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_validity_checks)
     |> Jsont.Object.mem "secret_scanning_non_provider_patterns"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_non_provider_patterns
+            Create_configuration_body_secret_scanning_non_provider_patterns
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_non_provider_patterns)
     |> Jsont.Object.mem "secret_scanning_generic_secrets"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_generic_secrets
-            .jsont)
+            Create_configuration_body_secret_scanning_generic_secrets.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_generic_secrets)
     |> Jsont.Object.mem "secret_scanning_generic_secrets_push_protection"
          (Jsont.option
-            Create_configuration_for_enterprise_body_secret_scanning_generic_secrets_push_protection
+            Create_configuration_body_secret_scanning_generic_secrets_push_protection
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_generic_secrets_push_protection)
@@ -2217,8 +2083,7 @@ module Create_configuration_body = struct
          ~enc:(fun (r : t) -> r.secret_scanning_extended_metadata)
     |> Jsont.Object.mem "private_vulnerability_reporting"
          (Jsont.option
-            Create_configuration_for_enterprise_body_private_vulnerability_reporting
-            .jsont)
+            Create_configuration_body_private_vulnerability_reporting.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_vulnerability_reporting)
     |> Jsont.Object.mem "enforcement"
@@ -2254,9 +2119,11 @@ module Create_configuration_body = struct
       dependabot_reachability;
       dependabot_security_updates;
       dependabot_delegated_alert_dismissal;
-      code_scanning_options;
+      code_scanning_options =
+        Stdlib.Option.map Stdlib.Option.some code_scanning_options;
       code_scanning_default_setup;
-      code_scanning_default_setup_options;
+      code_scanning_default_setup_options =
+        Stdlib.Option.map Stdlib.Option.some code_scanning_default_setup_options;
       code_scanning_delegated_alert_dismissal;
       secret_protection;
       secret_scanning;
@@ -2415,55 +2282,41 @@ module Update_configuration_body = struct
   type t = {
     name : string option;
     description : string option;
-    advanced_security :
-      Update_enterprise_configuration_body_advanced_security.t option;
-    code_security :
-      Create_configuration_for_enterprise_body_code_security.t option;
-    dependency_graph :
-      Update_enterprise_configuration_body_dependency_graph.t option;
+    advanced_security : Update_configuration_body_advanced_security.t option;
+    code_security : Create_configuration_body_code_security.t option;
+    dependency_graph : Update_configuration_body_dependency_graph.t option;
     dependency_graph_autosubmit_action :
-      Update_enterprise_configuration_body_dependency_graph_autosubmit_action.t
-      option;
+      Update_configuration_body_dependency_graph_autosubmit_action.t option;
     dependency_graph_autosubmit_action_options :
-      Update_enterprise_configuration_body_dependency_graph_autosubmit_action_options
-      .t
+      Update_configuration_body_dependency_graph_autosubmit_action_options.t
       option;
-    dependabot_alerts :
-      Update_enterprise_configuration_body_dependabot_alerts.t option;
+    dependabot_alerts : Update_configuration_body_dependabot_alerts.t option;
     dependabot_reachability :
       Update_configuration_body_dependabot_reachability.t option;
     dependabot_security_updates :
-      Update_enterprise_configuration_body_dependabot_security_updates.t option;
+      Update_configuration_body_dependabot_security_updates.t option;
     dependabot_delegated_alert_dismissal :
       Update_configuration_body_dependabot_delegated_alert_dismissal.t option;
     code_scanning_default_setup :
-      Update_enterprise_configuration_body_code_scanning_default_setup.t option;
+      Update_configuration_body_code_scanning_default_setup.t option;
     code_scanning_default_setup_options :
       Code_scanning_default_setup_options.t option option;
     code_scanning_options : Code_scanning_options.t option option;
     code_scanning_delegated_alert_dismissal :
-      Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal
-      .t
-      option;
-    secret_protection :
-      Create_configuration_for_enterprise_body_secret_protection.t option;
-    secret_scanning :
-      Update_enterprise_configuration_body_secret_scanning.t option;
+      Update_configuration_body_code_scanning_delegated_alert_dismissal.t option;
+    secret_protection : Create_configuration_body_secret_protection.t option;
+    secret_scanning : Update_configuration_body_secret_scanning.t option;
     secret_scanning_push_protection :
-      Update_enterprise_configuration_body_secret_scanning_push_protection.t
-      option;
+      Update_configuration_body_secret_scanning_push_protection.t option;
     secret_scanning_delegated_bypass :
       Update_configuration_body_secret_scanning_delegated_bypass.t option;
     secret_scanning_delegated_bypass_options :
       Create_configuration_body_secret_scanning_delegated_bypass_options.t
       option;
     secret_scanning_validity_checks :
-      Update_enterprise_configuration_body_secret_scanning_validity_checks.t
-      option;
+      Update_configuration_body_secret_scanning_validity_checks.t option;
     secret_scanning_non_provider_patterns :
-      Update_enterprise_configuration_body_secret_scanning_non_provider_patterns
-      .t
-      option;
+      Update_configuration_body_secret_scanning_non_provider_patterns.t option;
     secret_scanning_generic_secrets :
       Update_configuration_body_secret_scanning_generic_secrets.t option;
     secret_scanning_generic_secrets_push_protection :
@@ -2476,8 +2329,7 @@ module Update_configuration_body = struct
     secret_scanning_extended_metadata :
       Create_configuration_body_secret_scanning_extended_metadata.t option;
     private_vulnerability_reporting :
-      Update_enterprise_configuration_body_private_vulnerability_reporting.t
-      option;
+      Update_configuration_body_private_vulnerability_reporting.t option;
     enforcement : Update_configuration_body_enforcement.t option;
   }
 
@@ -2550,35 +2402,30 @@ module Update_configuration_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "advanced_security"
-         (Jsont.option
-            Update_enterprise_configuration_body_advanced_security.jsont)
+         (Jsont.option Update_configuration_body_advanced_security.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.advanced_security)
     |> Jsont.Object.mem "code_security"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_code_security.jsont)
+         (Jsont.option Create_configuration_body_code_security.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_security)
     |> Jsont.Object.mem "dependency_graph"
-         (Jsont.option
-            Update_enterprise_configuration_body_dependency_graph.jsont)
+         (Jsont.option Update_configuration_body_dependency_graph.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependency_graph)
     |> Jsont.Object.mem "dependency_graph_autosubmit_action"
          (Jsont.option
-            Update_enterprise_configuration_body_dependency_graph_autosubmit_action
-            .jsont)
+            Update_configuration_body_dependency_graph_autosubmit_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependency_graph_autosubmit_action)
     |> Jsont.Object.mem "dependency_graph_autosubmit_action_options"
          (Jsont.option
-            Update_enterprise_configuration_body_dependency_graph_autosubmit_action_options
+            Update_configuration_body_dependency_graph_autosubmit_action_options
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependency_graph_autosubmit_action_options)
     |> Jsont.Object.mem "dependabot_alerts"
-         (Jsont.option
-            Update_enterprise_configuration_body_dependabot_alerts.jsont)
+         (Jsont.option Update_configuration_body_dependabot_alerts.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependabot_alerts)
     |> Jsont.Object.mem "dependabot_reachability"
@@ -2587,8 +2434,7 @@ module Update_configuration_body = struct
          ~enc:(fun (r : t) -> r.dependabot_reachability)
     |> Jsont.Object.mem "dependabot_security_updates"
          (Jsont.option
-            Update_enterprise_configuration_body_dependabot_security_updates
-            .jsont)
+            Update_configuration_body_dependabot_security_updates.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependabot_security_updates)
     |> Jsont.Object.mem "dependabot_delegated_alert_dismissal"
@@ -2598,8 +2444,7 @@ module Update_configuration_body = struct
          ~enc:(fun (r : t) -> r.dependabot_delegated_alert_dismissal)
     |> Jsont.Object.mem "code_scanning_default_setup"
          (Jsont.option
-            Update_enterprise_configuration_body_code_scanning_default_setup
-            .jsont)
+            Update_configuration_body_code_scanning_default_setup.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_scanning_default_setup)
     |> Jsont.Object.mem "code_scanning_default_setup_options"
@@ -2612,24 +2457,21 @@ module Update_configuration_body = struct
          ~enc:(fun (r : t) -> r.code_scanning_options)
     |> Jsont.Object.mem "code_scanning_delegated_alert_dismissal"
          (Jsont.option
-            Create_configuration_for_enterprise_body_code_scanning_delegated_alert_dismissal
+            Update_configuration_body_code_scanning_delegated_alert_dismissal
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_scanning_delegated_alert_dismissal)
     |> Jsont.Object.mem "secret_protection"
-         (Jsont.option
-            Create_configuration_for_enterprise_body_secret_protection.jsont)
+         (Jsont.option Create_configuration_body_secret_protection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_protection)
     |> Jsont.Object.mem "secret_scanning"
-         (Jsont.option
-            Update_enterprise_configuration_body_secret_scanning.jsont)
+         (Jsont.option Update_configuration_body_secret_scanning.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning)
     |> Jsont.Object.mem "secret_scanning_push_protection"
          (Jsont.option
-            Update_enterprise_configuration_body_secret_scanning_push_protection
-            .jsont)
+            Update_configuration_body_secret_scanning_push_protection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_push_protection)
     |> Jsont.Object.mem "secret_scanning_delegated_bypass"
@@ -2645,13 +2487,12 @@ module Update_configuration_body = struct
          ~enc:(fun (r : t) -> r.secret_scanning_delegated_bypass_options)
     |> Jsont.Object.mem "secret_scanning_validity_checks"
          (Jsont.option
-            Update_enterprise_configuration_body_secret_scanning_validity_checks
-            .jsont)
+            Update_configuration_body_secret_scanning_validity_checks.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_validity_checks)
     |> Jsont.Object.mem "secret_scanning_non_provider_patterns"
          (Jsont.option
-            Update_enterprise_configuration_body_secret_scanning_non_provider_patterns
+            Update_configuration_body_secret_scanning_non_provider_patterns
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_non_provider_patterns)
@@ -2679,8 +2520,7 @@ module Update_configuration_body = struct
          ~enc:(fun (r : t) -> r.secret_scanning_extended_metadata)
     |> Jsont.Object.mem "private_vulnerability_reporting"
          (Jsont.option
-            Update_enterprise_configuration_body_private_vulnerability_reporting
-            .jsont)
+            Update_configuration_body_private_vulnerability_reporting.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.private_vulnerability_reporting)
     |> Jsont.Object.mem "enforcement"
@@ -2717,8 +2557,10 @@ module Update_configuration_body = struct
       dependabot_security_updates;
       dependabot_delegated_alert_dismissal;
       code_scanning_default_setup;
-      code_scanning_default_setup_options;
-      code_scanning_options;
+      code_scanning_default_setup_options =
+        Stdlib.Option.map Stdlib.Option.some code_scanning_default_setup_options;
+      code_scanning_options =
+        Stdlib.Option.map Stdlib.Option.some code_scanning_options;
       code_scanning_delegated_alert_dismissal;
       secret_protection;
       secret_scanning;

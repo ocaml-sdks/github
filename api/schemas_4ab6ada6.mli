@@ -2,10 +2,10 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
-(** Type of the [type] member of {!Github_api.Discussion_answer_chosen_by.t}.
+(** Type of the [type] member of {!Github_api.Webhooks_release_author.t}.
 
-@canonical Github_api.Discussion_answer_chosen_by_type *)
-module Discussion_answer_chosen_by_type : sig
+@canonical Github_api.Webhooks_user_type *)
+module Webhooks_user_type : sig
   type t =
     | Bot
     | User
@@ -24,8 +24,8 @@ end
 
 (** Type of the [answer_chosen_by] member of {!Github_api.Discussion.t}.
 
-@canonical Github_api.Discussion_answer_chosen_by *)
-module Discussion_answer_chosen_by : sig
+@canonical Github_api.Webhooks_release_author *)
+module Webhooks_release_author : sig
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -46,7 +46,7 @@ module Discussion_answer_chosen_by : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Discussion_answer_chosen_by_type.t option;
+    type_ : Webhooks_user_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -74,7 +74,7 @@ module Discussion_answer_chosen_by : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Discussion_answer_chosen_by_type.t ->
+    ?type_:Webhooks_user_type.t ->
     ?url:string ->
     ?user_view_type:string ->
     unit ->
@@ -246,7 +246,7 @@ module Discussion_user : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Discussion_answer_chosen_by_type.t option;
+    type_ : Webhooks_user_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -274,7 +274,7 @@ module Discussion_user : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Discussion_answer_chosen_by_type.t ->
+    ?type_:Webhooks_user_type.t ->
     ?url:string ->
     ?user_view_type:string ->
     unit ->
@@ -289,7 +289,7 @@ module Discussion : sig
   type t = {
     active_lock_reason : string option;
     answer_chosen_at : string option;
-    answer_chosen_by : Discussion_answer_chosen_by.t option;
+    answer_chosen_by : Webhooks_release_author.t option;
     answer_html_url : string option;
     author_association : Discussion_author_association.t option;
         (** How the author is associated with the repository. *)
@@ -323,7 +323,7 @@ Example: [resolved]. *)
   val make :
     ?active_lock_reason:string ->
     ?answer_chosen_at:string ->
-    ?answer_chosen_by:Discussion_answer_chosen_by.t ->
+    ?answer_chosen_by:Webhooks_release_author.t ->
     ?answer_html_url:string ->
     ?author_association:Discussion_author_association.t ->
     body:string ->
@@ -349,10 +349,10 @@ Example: [resolved]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [html] member of {!Github_api.Pull_request_review_comment_event_comment_links.t}.
+(** Type of the [html] member of {!Github_api.Webhooks_review_comment_links.t}.
 
-@canonical Github_api.Pull_request_review_comment_event_comment_links_html *)
-module Pull_request_review_comment_event_comment_links_html : sig
+@canonical Github_api.Webhooks_review_comment_links_html *)
+module Webhooks_review_comment_links_html : sig
   type t = { href : string }
 
   val jsont : t Jsont.t
@@ -364,21 +364,21 @@ end
 
 (** Type of the [_links] member of {!Github_api.Pull_request_review_comment_event_comment.t}.
 
-@canonical Github_api.Pull_request_review_comment_event_comment_links *)
-module Pull_request_review_comment_event_comment_links : sig
+@canonical Github_api.Webhooks_review_comment_links *)
+module Webhooks_review_comment_links : sig
   type t = {
-    html : Pull_request_review_comment_event_comment_links_html.t;
-    pull_request : Pull_request_review_comment_event_comment_links_html.t;
-    self : Pull_request_review_comment_event_comment_links_html.t;
+    html : Webhooks_review_comment_links_html.t;
+    pull_request : Webhooks_review_comment_links_html.t;
+    self : Webhooks_review_comment_links_html.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    html:Pull_request_review_comment_event_comment_links_html.t ->
-    pull_request:Pull_request_review_comment_event_comment_links_html.t ->
-    self:Pull_request_review_comment_event_comment_links_html.t ->
+    html:Webhooks_review_comment_links_html.t ->
+    pull_request:Webhooks_review_comment_links_html.t ->
+    self:Webhooks_review_comment_links_html.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

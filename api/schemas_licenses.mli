@@ -61,7 +61,7 @@ module License_content : sig
     type_ : string;
     content : string;
     encoding : string;
-    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+    links : Schemas_84ed8e39.Content_file_links.t;
     license : Schemas_2ed823b1.License_simple.t option;  (** License Simple *)
   }
 
@@ -80,7 +80,7 @@ module License_content : sig
     type_:string ->
     content:string ->
     encoding:string ->
-    links:Schemas_84ed8e39.Content_tree_entries_item_links.t ->
+    links:Schemas_84ed8e39.Content_file_links.t ->
     ?license:Schemas_2ed823b1.License_simple.t ->
     unit ->
     t

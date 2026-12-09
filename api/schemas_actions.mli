@@ -888,12 +888,12 @@ end
 
 (** Parameters for a repository ID condition
 
-@canonical Github_api.Actions_policy_org_conditions_with_repository_id *)
-module Actions_policy_org_conditions_with_repository_id : sig
+@canonical Github_api.Actions_policy_conditions_with_repository_id *)
+module Actions_policy_conditions_with_repository_id : sig
   type t = {
     repository_id :
       Schemas_a74f0318
-      .Actions_policy_org_conditions_with_repository_id_repository_id
+      .Actions_policy_conditions_with_repository_id_repository_id
       .t;
     workflow_path :
       Actions_policy_workflow_path_condition_workflow_path.t option;
@@ -905,7 +905,7 @@ module Actions_policy_org_conditions_with_repository_id : sig
   val make :
     repository_id:
       Schemas_a74f0318
-      .Actions_policy_org_conditions_with_repository_id_repository_id
+      .Actions_policy_conditions_with_repository_id_repository_id
       .t ->
     ?workflow_path:Actions_policy_workflow_path_condition_workflow_path.t ->
     unit ->
@@ -947,7 +947,7 @@ module Actions_policy_org_conditions : sig
   type t =
     | With_repository_name of
         Actions_policy_org_conditions_with_repository_name.t
-    | With_repository_id of Actions_policy_org_conditions_with_repository_id.t
+    | With_repository_id of Actions_policy_conditions_with_repository_id.t
     | With_repository_property of
         Actions_policy_org_conditions_with_repository_property.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
@@ -1447,7 +1447,7 @@ module Actions_policy_conditions : sig
         (** Parameters for an Actions policy workflow path condition. Omitting [workflow_path] when creating a policy targets all workflows without storing an explicit condition. Omitting it when updating a policy preserves the existing workflow targeting. For new or changed workflow conditions, the API requires at least one included or excluded pattern. This is validated server-side rather than by this schema, which can also describe existing stored conditions. *)
     | With_repository_name_and_workflow_path of
         Actions_policy_org_conditions_with_repository_name.t
-    | With_repository_id of Actions_policy_org_conditions_with_repository_id.t
+    | With_repository_id of Actions_policy_conditions_with_repository_id.t
     | With_repository_property_and_workflow_path of
         Actions_policy_org_conditions_with_repository_property.t
     | Organization_name_and_repository_name of
@@ -1528,7 +1528,10 @@ module Actions_policy : sig
   type t = {
     id : int64;  (** The ID of the policy *)
     name : string;  (** The name of the policy *)
-    target : string;  (** The target of the policy *)
+    target : string;
+        (** The target of the policy
+
+Always ["actions"]: [make] sets it. *)
     source_type : Actions_policy_source_type.t;
         (** The type of the source of the policy *)
     source : string;  (** The name of the source *)
@@ -1550,7 +1553,6 @@ module Actions_policy : sig
   val make :
     id:int64 ->
     name:string ->
-    target:string ->
     source_type:Actions_policy_source_type.t ->
     source:string ->
     enforcement:Schemas_a74f0318.Repository_rule_enforcement.t ->
@@ -2714,10 +2716,10 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [job_runs] member of {!Github_api.Workflow_run_usage_billable_ubuntu.t}.
+(** Type of the [job_runs] member of {!Github_api.Workflow_run_usage_billable_macos.t}.
 
-@canonical Github_api.Workflow_run_usage_billable_ubuntu_job_runs_item *)
-module Workflow_run_usage_billable_ubuntu_job_runs_item : sig
+@canonical Github_api.Workflow_run_usage_billable_macos_job_runs_item *)
+module Workflow_run_usage_billable_macos_job_runs_item : sig
   type t = { job_id : int64; duration_ms : int64 }
 
   val jsont : t Jsont.t
@@ -2729,12 +2731,12 @@ end
 
 (** Type of the [UBUNTU] member of {!Github_api.Workflow_run_usage_billable.t}.
 
-@canonical Github_api.Workflow_run_usage_billable_ubuntu *)
-module Workflow_run_usage_billable_ubuntu : sig
+@canonical Github_api.Workflow_run_usage_billable_macos *)
+module Workflow_run_usage_billable_macos : sig
   type t = {
     total_ms : int64;
     jobs : int;
-    job_runs : Workflow_run_usage_billable_ubuntu_job_runs_item.t list option;
+    job_runs : Workflow_run_usage_billable_macos_job_runs_item.t list option;
   }
 
   val jsont : t Jsont.t
@@ -2743,7 +2745,7 @@ module Workflow_run_usage_billable_ubuntu : sig
   val make :
     total_ms:int64 ->
     jobs:int ->
-    ?job_runs:Workflow_run_usage_billable_ubuntu_job_runs_item.t list ->
+    ?job_runs:Workflow_run_usage_billable_macos_job_runs_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2754,18 +2756,18 @@ end
 @canonical Github_api.Workflow_run_usage_billable *)
 module Workflow_run_usage_billable : sig
   type t = {
-    ubuntu : Workflow_run_usage_billable_ubuntu.t option;
-    macos : Workflow_run_usage_billable_ubuntu.t option;
-    windows : Workflow_run_usage_billable_ubuntu.t option;
+    ubuntu : Workflow_run_usage_billable_macos.t option;
+    macos : Workflow_run_usage_billable_macos.t option;
+    windows : Workflow_run_usage_billable_macos.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?ubuntu:Workflow_run_usage_billable_ubuntu.t ->
-    ?macos:Workflow_run_usage_billable_ubuntu.t ->
-    ?windows:Workflow_run_usage_billable_ubuntu.t ->
+    ?ubuntu:Workflow_run_usage_billable_macos.t ->
+    ?macos:Workflow_run_usage_billable_macos.t ->
+    ?windows:Workflow_run_usage_billable_macos.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

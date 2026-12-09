@@ -318,7 +318,7 @@ module Copilot_space_collaborator_Team : sig
     node_id : string;
     name : string;
     slug : string;
-    type_ : string;
+    type_ : string;  (** Always ["Team"]: [make] sets it. *)
     description : string option;
     privacy : string option;
     notification_setting : string option;
@@ -338,7 +338,6 @@ module Copilot_space_collaborator_Team : sig
     node_id:string ->
     name:string ->
     slug:string ->
-    type_:string ->
     ?description:string ->
     ?privacy:string ->
     ?notification_setting:string ->

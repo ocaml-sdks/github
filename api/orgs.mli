@@ -151,29 +151,18 @@ module Artifact_deployment_record_runtime_risks_item =
   Schemas_orgs.Artifact_deployment_record_runtime_risks_item
 
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Custom_property = Schemas_7330a49a.Custom_property
 
 module Custom_property_batch_item_payload =
   Schemas_orgs.Custom_property_batch_item_payload
 
-module Custom_property_batch_item_payload_default_value =
-  Schemas_orgs.Custom_property_batch_item_payload_default_value
-
 module Custom_property_default_value =
   Schemas_7330a49a.Custom_property_default_value
 
 module Custom_property_set_payload = Schemas_orgs.Custom_property_set_payload
+
+module Custom_property_set_payload_default_value =
+  Schemas_orgs.Custom_property_set_payload_default_value
 
 module Custom_property_source_type =
   Schemas_7330a49a.Custom_property_source_type
@@ -241,15 +230,6 @@ module Org_repo_custom_property_values =
 module Organization_create_issue_field =
   Schemas_orgs.Organization_create_issue_field
 
-module Organization_create_issue_field_data_type =
-  Schemas_48cbc486.Organization_create_issue_field_data_type
-
-module Organization_create_issue_field_options_item =
-  Schemas_48cbc486.Organization_create_issue_field_options_item
-
-module Organization_create_issue_field_options_item_color =
-  Schemas_48cbc486.Organization_create_issue_field_options_item_color
-
 module Organization_create_issue_field_visibility =
   Schemas_orgs.Organization_create_issue_field_visibility
 
@@ -266,15 +246,14 @@ module Organization_invitation = Schemas_0c32f198.Organization_invitation
 module Organization_programmatic_access_grant =
   Schemas_orgs.Organization_programmatic_access_grant
 
+module Organization_programmatic_access_grant_permissions =
+  Schemas_orgs.Organization_programmatic_access_grant_permissions
+
+module Organization_programmatic_access_grant_repository_selection =
+  Schemas_orgs.Organization_programmatic_access_grant_repository_selection
+
 module Organization_programmatic_access_grant_request =
   Schemas_orgs.Organization_programmatic_access_grant_request
-
-module Organization_programmatic_access_grant_request_permissions =
-  Schemas_orgs.Organization_programmatic_access_grant_request_permissions
-
-module Organization_programmatic_access_grant_request_repository_selection =
-  Schemas_orgs
-  .Organization_programmatic_access_grant_request_repository_selection
 
 module Organization_role = Schemas_orgs.Organization_role
 module Organization_role_base_role = Schemas_orgs.Organization_role_base_role
@@ -283,9 +262,6 @@ module Organization_simple = Schemas_958624df.Organization_simple
 
 module Organization_update_issue_field =
   Schemas_orgs.Organization_update_issue_field
-
-module Organization_update_issue_field_options_item =
-  Schemas_48cbc486.Organization_update_issue_field_options_item
 
 module Organization_update_issue_field_visibility =
   Schemas_orgs.Organization_update_issue_field_visibility
@@ -301,11 +277,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -322,6 +298,16 @@ module
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Simple_user = Schemas_9dead1de.Simple_user
 module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
@@ -332,11 +318,24 @@ module Team_role_assignment_assignment =
   Schemas_orgs.Team_role_assignment_assignment
 
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
+
+module User_create_issue_field_data_type =
+  Schemas_48cbc486.User_create_issue_field_data_type
+
+module User_create_issue_field_options_item =
+  Schemas_48cbc486.User_create_issue_field_options_item
+
+module User_create_issue_field_options_item_color =
+  Schemas_48cbc486.User_create_issue_field_options_item_color
+
 module User_role_assignment = Schemas_orgs.User_role_assignment
 
 module User_role_assignment_assignment =
   Schemas_orgs.User_role_assignment_assignment
+
+module User_update_issue_field_options_item =
+  Schemas_48cbc486.User_update_issue_field_options_item
 
 module Webhook_config = Schemas_066cbf59.Webhook_config
 
@@ -1618,7 +1617,7 @@ module Api_insights_subject_stats_item : sig
 end
 
 (** Type of the [sort] parameter of {!val-api_insights_get_subject_stats} and {!val-api_insights_get_user_stats}. *)
-module Api_insights_get_subject_stats_sort_item : sig
+module Api_insights_get_user_stats_sort_item : sig
   type t =
     | Last_rate_limited_timestamp
     | Last_request_timestamp
@@ -1925,7 +1924,7 @@ module Review_pat_grant_requests_in_bulk_body : sig
     reason : string option option;
         (** Reason for approving or denying the requests. Max 1024 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with reason = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1934,7 +1933,7 @@ module Review_pat_grant_requests_in_bulk_body : sig
   val make :
     ?pat_request_ids:int64 list ->
     action:Review_pat_grant_requests_in_bulk_body_action.t ->
-    ?reason:string option ->
+    ?reason:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1965,17 +1964,14 @@ module Review_pat_grant_request_body : sig
     reason : string option option;
         (** Reason for approving or denying the request. Max 1024 characters.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with reason = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    action:Review_pat_grant_request_body_action.t ->
-    ?reason:string option ->
-    unit ->
-    t
+    action:Review_pat_grant_request_body_action.t -> ?reason:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1983,7 +1979,9 @@ end
 module Update_pat_accesses_body : sig
   type t = {
     action : string;
-        (** Action to apply to the fine-grained personal access token. *)
+        (** Action to apply to the fine-grained personal access token.
+
+Always ["revoke"]: [make] sets it. *)
     pat_ids : int64 list;
         (** The IDs of the fine-grained personal access tokens. *)
   }
@@ -1991,7 +1989,7 @@ module Update_pat_accesses_body : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : action:string -> pat_ids:int64 list -> unit -> t
+  val make : pat_ids:int64 list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1999,13 +1997,15 @@ end
 module Update_pat_access_body : sig
   type t = {
     action : string;
-        (** Action to apply to the fine-grained personal access token. *)
+        (** Action to apply to the fine-grained personal access token.
+
+Always ["revoke"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : action:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2261,13 +2261,15 @@ end
 module Update_membership_for_authenticated_user_body : sig
   type t = {
     state : string;
-        (** The state that the membership should be in. Only ["active"] will be accepted. *)
+        (** The state that the membership should be in. Only ["active"] will be accepted.
+
+Always ["active"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : state:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2904,7 +2906,7 @@ val api_insights_get_subject_stats :
   ?page:int ->
   ?per_page:int ->
   ?direction:Direction.t ->
-  ?sort:Api_insights_get_subject_stats_sort_item.t list ->
+  ?sort:Api_insights_get_user_stats_sort_item.t list ->
   ?subject_name_substring:string ->
   unit ->
   Api_insights_subject_stats_item.t list Openapi_runtime.op
@@ -3087,7 +3089,7 @@ val api_insights_get_user_stats :
   ?page:int ->
   ?per_page:int ->
   ?direction:Direction.t ->
-  ?sort:Api_insights_get_subject_stats_sort_item.t list ->
+  ?sort:Api_insights_get_user_stats_sort_item.t list ->
   ?actor_name_substring:string ->
   unit ->
   Api_insights_user_stats_item.t list Openapi_runtime.op

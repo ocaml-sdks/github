@@ -4,8 +4,8 @@
 
 (** Type of the [_links] member of {!Github_api.Content_tree_entries_item.t}.
 
-@canonical Github_api.Content_tree_entries_item_links *)
-module Content_tree_entries_item_links : sig
+@canonical Github_api.Content_file_links *)
+module Content_file_links : sig
   type t = { git : string option; html : string option; self : string }
 
   val jsont : t Jsont.t

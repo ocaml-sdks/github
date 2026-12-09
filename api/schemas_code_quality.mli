@@ -351,7 +351,7 @@ module Code_quality_setup_update : sig
 
 Example: [code-scanning].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with runner_label = Some None }]. *)
     languages : Code_quality_setup_update_languages_item.t list option;
         (** Languages to be analyzed. *)
     ai_findings_option : Code_quality_setup_update_ai_findings_option.t option;
@@ -364,7 +364,7 @@ Example: [code-scanning].
   val make :
     ?state:Code_quality_setup_update_state.t ->
     ?runner_type:Schemas_caa1d171.Code_quality_setup_update_runner_type.t ->
-    ?runner_label:string option ->
+    ?runner_label:string ->
     ?languages:Code_quality_setup_update_languages_item.t list ->
     ?ai_findings_option:Code_quality_setup_update_ai_findings_option.t ->
     unit ->

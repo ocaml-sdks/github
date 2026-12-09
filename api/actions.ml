@@ -128,19 +128,18 @@ module Actions_policy_conditions_organization_property_and_repository_property =
   Schemas_actions
   .Actions_policy_conditions_organization_property_and_repository_property
 
+module Actions_policy_conditions_with_repository_id =
+  Schemas_actions.Actions_policy_conditions_with_repository_id
+
+module Actions_policy_conditions_with_repository_id_repository_id =
+  Schemas_a74f0318.Actions_policy_conditions_with_repository_id_repository_id
+
 module Actions_policy_links = Schemas_actions.Actions_policy_links
 module Actions_policy_links_html = Schemas_actions.Actions_policy_links_html
 module Actions_policy_links_self = Schemas_actions.Actions_policy_links_self
 
 module Actions_policy_org_conditions =
   Schemas_actions.Actions_policy_org_conditions
-
-module Actions_policy_org_conditions_with_repository_id =
-  Schemas_actions.Actions_policy_org_conditions_with_repository_id
-
-module Actions_policy_org_conditions_with_repository_id_repository_id =
-  Schemas_a74f0318
-  .Actions_policy_org_conditions_with_repository_id_repository_id
 
 module Actions_policy_org_conditions_with_repository_name =
   Schemas_actions.Actions_policy_org_conditions_with_repository_name
@@ -213,17 +212,6 @@ module Artifact = Schemas_actions.Artifact
 module Artifact_workflow_run = Schemas_actions.Artifact_workflow_run
 module Authentication_token = Schemas_actions.Authentication_token
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Concurrency_group = Schemas_actions.Concurrency_group
 
 module Concurrency_group_group_members_item =
@@ -297,10 +285,10 @@ module Pending_deployment_reviewers_item_reviewer =
 
 module Public_ip = Schemas_actions.Public_ip
 module Pull_request_minimal = Schemas_a1779a0a.Pull_request_minimal
-module Pull_request_minimal_head = Schemas_2fbbbe91.Pull_request_minimal_head
+module Pull_request_minimal_base = Schemas_2fbbbe91.Pull_request_minimal_base
 
-module Pull_request_minimal_head_repo =
-  Schemas_2fbbbe91.Pull_request_minimal_head_repo
+module Pull_request_minimal_base_repo =
+  Schemas_2fbbbe91.Pull_request_minimal_base_repo
 
 module Referenced_workflow = Schemas_actions.Referenced_workflow
 module Repository = Schemas_9dfdcbde.Repository
@@ -353,11 +341,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -373,6 +361,16 @@ module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module Selected_actions = Schemas_actions.Selected_actions
 
@@ -390,25 +388,25 @@ module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 module Workflow = Schemas_actions_2.Workflow
 module Workflow_dispatch_response = Schemas_actions_2.Workflow_dispatch_response
 module Workflow_run = Schemas_actions.Workflow_run
 module Workflow_run_usage = Schemas_actions_2.Workflow_run_usage
 module Workflow_run_usage_billable = Schemas_actions.Workflow_run_usage_billable
 
-module Workflow_run_usage_billable_ubuntu =
-  Schemas_actions.Workflow_run_usage_billable_ubuntu
+module Workflow_run_usage_billable_macos =
+  Schemas_actions.Workflow_run_usage_billable_macos
 
-module Workflow_run_usage_billable_ubuntu_job_runs_item =
-  Schemas_actions.Workflow_run_usage_billable_ubuntu_job_runs_item
+module Workflow_run_usage_billable_macos_job_runs_item =
+  Schemas_actions.Workflow_run_usage_billable_macos_job_runs_item
 
 module Workflow_state = Schemas_actions_2.Workflow_state
 module Workflow_usage = Schemas_actions_2.Workflow_usage
 module Workflow_usage_billable = Schemas_actions_2.Workflow_usage_billable
 
-module Workflow_usage_billable_ubuntu =
-  Schemas_actions_2.Workflow_usage_billable_ubuntu
+module Workflow_usage_billable_macos =
+  Schemas_actions_2.Workflow_usage_billable_macos
 
 module Create_hosted_runner_for_org_body_image_source = struct
   type t = Github | Partner | Custom | Other of string
@@ -452,7 +450,8 @@ module Create_hosted_runner_for_org_body_image = struct
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?id ?source ?version () = { id; source; version }
+  let make ?id ?source ?version () =
+    { id; source; version = Stdlib.Option.map Stdlib.Option.some version }
 end
 
 module Create_hosted_runner_for_org_body = struct
@@ -721,7 +720,7 @@ module Update_hosted_runner_for_org_body = struct
       size;
       image_source;
       image_id;
-      image_version;
+      image_version = Stdlib.Option.map Stdlib.Option.some image_version;
       image_gen;
     }
 end
@@ -1146,7 +1145,8 @@ module Update_self_hosted_runner_group_for_org_body = struct
       allows_public_repositories;
       restricted_to_workflows;
       selected_workflows;
-      network_configuration_id;
+      network_configuration_id =
+        Stdlib.Option.map Stdlib.Option.some network_configuration_id;
     }
 end
 

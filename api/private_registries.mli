@@ -104,7 +104,7 @@ module Create_org_private_registry_body : sig
     username : string option option;
         (** The username to use when authenticating with the private registry. This field should be omitted if the private registry does not require a username for authentication.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with username = Some None }]. *)
     replaces_base : bool option;
         (** Whether this private registry should replace the base registry (e.g., npmjs.org for npm, rubygems.org for rubygems). When set to [true], Dependabot will only use this registry and will not fall back to the public registry. When set to [false] (default), Dependabot will use this registry for scoped packages but may fall back to the public registry for other packages. *)
     encrypted_value : string option;
@@ -155,7 +155,7 @@ module Create_org_private_registry_body : sig
   val make :
     registry_type:Create_org_private_registry_body_registry_type.t ->
     url:string ->
-    ?username:string option ->
+    ?username:string ->
     ?replaces_base:bool ->
     ?encrypted_value:string ->
     ?key_id:string ->
@@ -234,7 +234,7 @@ module Update_org_private_registry_body : sig
     username : string option option;
         (** The username to use when authenticating with the private registry. This field should be omitted if the private registry does not require a username for authentication.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with username = Some None }]. *)
     replaces_base : bool option;
         (** Whether this private registry should replace the base registry (e.g., npmjs.org for npm, rubygems.org for rubygems). When set to [true], Dependabot will only use this registry and will not fall back to the public registry. When set to [false] (default), Dependabot will use this registry for scoped packages but may fall back to the public registry for other packages. *)
     encrypted_value : string option;
@@ -285,7 +285,7 @@ module Update_org_private_registry_body : sig
   val make :
     ?registry_type:Create_org_private_registry_body_registry_type.t ->
     ?url:string ->
-    ?username:string option ->
+    ?username:string ->
     ?replaces_base:bool ->
     ?encrypted_value:string ->
     ?key_id:string ->

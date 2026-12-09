@@ -56,8 +56,8 @@ end
 
 (** Type of the [head] member of {!Github_api.Pull_request.t}.
 
-@canonical Github_api.Pull_request_head *)
-module Pull_request_head : sig
+@canonical Github_api.Pull_request_base *)
+module Pull_request_base : sig
   type t = {
     label : string;
     ref : string;
@@ -133,9 +133,9 @@ Example: [Amazing new feature]. *)
     assignees : Schemas_9dead1de.Simple_user.t list option;
     requested_reviewers : Schemas_9dead1de.Simple_user.t list option;
     requested_teams : Schemas_29f80392.Team_simple.t list option;
-    head : Pull_request_head.t;
-    base : Pull_request_head.t;
-    links : Schemas_c6322d4f.Pull_request_simple_links.t;
+    head : Pull_request_base.t;
+    base : Pull_request_base.t;
+    links : Schemas_c6322d4f.Pull_request_links.t;
     author_association : Schemas_bb59995c.Author_association.t;
         (** How the author is associated with the repository.
 
@@ -197,9 +197,9 @@ Example: [true]. *)
     ?assignees:Schemas_9dead1de.Simple_user.t list ->
     ?requested_reviewers:Schemas_9dead1de.Simple_user.t list ->
     ?requested_teams:Schemas_29f80392.Team_simple.t list ->
-    head:Pull_request_head.t ->
-    base:Pull_request_head.t ->
-    links:Schemas_c6322d4f.Pull_request_simple_links.t ->
+    head:Pull_request_base.t ->
+    base:Pull_request_base.t ->
+    links:Schemas_c6322d4f.Pull_request_links.t ->
     author_association:Schemas_bb59995c.Author_association.t ->
     ?auto_merge:Schemas_c6322d4f.Auto_merge.t ->
     ?stack:Schemas_c6322d4f.Pull_request_stack.t ->
@@ -223,8 +223,8 @@ end
 
 (** Type of the [state] member of {!Github_api.Pull_request_stack_minimal_pull_requests_item.t}.
 
-@canonical Github_api.Pull_request_stack_minimal_pull_requests_item_state *)
-module Pull_request_stack_minimal_pull_requests_item_state : sig
+@canonical Github_api.Pull_request_stack_pull_request_state *)
+module Pull_request_stack_pull_request_state : sig
   type t =
     | Open
     | Closed

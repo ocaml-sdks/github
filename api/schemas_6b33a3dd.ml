@@ -2,24 +2,24 @@
 
 [@@@warning "-30"]
 
-module Pull_request_review_comment_start_side = struct
+module Review_comment_start_side = struct
   type t = LEFT | RIGHT | Other of string
 
   let of_string = function "LEFT" -> LEFT | "RIGHT" -> RIGHT | s -> Other s
   let to_string = function LEFT -> "LEFT" | RIGHT -> "RIGHT" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pull_request_review_comment_start_side" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Review_comment_start_side" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module Pull_request_review_comment_subject_type = struct
+module Review_comment_subject_type = struct
   type t = Line | File | Other of string
 
   let of_string = function "line" -> Line | "file" -> File | s -> Other s
   let to_string = function Line -> "line" | File -> "file" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pull_request_review_comment_subject_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Review_comment_subject_type" ~dec:of_string ~enc:to_string
+      Jsont.string
 end

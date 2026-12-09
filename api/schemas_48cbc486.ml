@@ -84,7 +84,7 @@ module Issue_field_options_item = struct
     { id; name; description; color; priority; created_at; updated_at }
 end
 
-module Organization_create_issue_field_data_type = struct
+module User_create_issue_field_data_type = struct
   type t =
     | Text
     | Date
@@ -110,11 +110,11 @@ module Organization_create_issue_field_data_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Organization_create_issue_field_data_type" ~dec:of_string
+    Jsont.map ~kind:"User_create_issue_field_data_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Organization_create_issue_field_options_item_color = struct
+module User_create_issue_field_options_item_color = struct
   type t =
     | Gray
     | Blue
@@ -149,20 +149,20 @@ module Organization_create_issue_field_options_item_color = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Organization_create_issue_field_options_item_color"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"User_create_issue_field_options_item_color" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Organization_create_issue_field_options_item = struct
+module User_create_issue_field_options_item = struct
   type t = {
     name : string;
     description : string option option;
-    color : Organization_create_issue_field_options_item_color.t;
+    color : User_create_issue_field_options_item_color.t;
     priority : int;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Organization_create_issue_field_options_item"
+    Jsont.Object.map ~kind:"User_create_issue_field_options_item"
       (fun name description color priority ->
         { name; description; color; priority })
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
@@ -170,28 +170,32 @@ module Organization_create_issue_field_options_item = struct
     |> Jsont.Object.mem "description" (Openapi_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "color"
-         Organization_create_issue_field_options_item_color.jsont
+    |> Jsont.Object.mem "color" User_create_issue_field_options_item_color.jsont
          ~enc:(fun (r : t) -> r.color)
     |> Jsont.Object.mem "priority" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~name ?description ~color ~priority () =
-    { name; description; color; priority }
+    {
+      name;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      color;
+      priority;
+    }
 end
 
-module Organization_update_issue_field_options_item = struct
+module User_update_issue_field_options_item = struct
   type t = {
     id : int64 option;
     name : string;
     description : string option option;
-    color : Organization_create_issue_field_options_item_color.t;
+    color : User_create_issue_field_options_item_color.t;
     priority : int;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Organization_update_issue_field_options_item"
+    Jsont.Object.map ~kind:"User_update_issue_field_options_item"
       (fun id name description color priority ->
         { id; name; description; color; priority })
     |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
@@ -202,15 +206,20 @@ module Organization_update_issue_field_options_item = struct
     |> Jsont.Object.mem "description" (Openapi_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "color"
-         Organization_create_issue_field_options_item_color.jsont
+    |> Jsont.Object.mem "color" User_create_issue_field_options_item_color.jsont
          ~enc:(fun (r : t) -> r.color)
     |> Jsont.Object.mem "priority" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?id ~name ?description ~color ~priority () =
-    { id; name; description; color; priority }
+    {
+      id;
+      name;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      color;
+      priority;
+    }
 end
 
 module Issue_type_request_color = struct
@@ -278,5 +287,10 @@ module Issue_type_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~name ~is_enabled ?description ?color () =
-    { name; is_enabled; description; color }
+    {
+      name;
+      is_enabled;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      color = Stdlib.Option.map Stdlib.Option.some color;
+    }
 end

@@ -83,14 +83,14 @@ module Code_scanning_alert_location =
 
 module Code_scanning_alert_rule = Schemas_code_scanning.Code_scanning_alert_rule
 
+module Code_scanning_alert_rule_security_severity_level =
+  Schemas_code_scanning.Code_scanning_alert_rule_security_severity_level
+
+module Code_scanning_alert_rule_severity =
+  Schemas_c773c5f9.Code_scanning_alert_rule_severity
+
 module Code_scanning_alert_rule_summary =
   Schemas_code_scanning.Code_scanning_alert_rule_summary
-
-module Code_scanning_alert_rule_summary_security_severity_level =
-  Schemas_code_scanning.Code_scanning_alert_rule_summary_security_severity_level
-
-module Code_scanning_alert_rule_summary_severity =
-  Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity
 
 module Code_scanning_alert_set_state =
   Schemas_code_scanning.Code_scanning_alert_set_state
@@ -203,13 +203,13 @@ module License_simple = Schemas_2ed823b1.License_simple
 module Link = Schemas_c6322d4f.Link
 module Milestone = Schemas_f2679e2f.Milestone
 module Milestone_state = Schemas_f2679e2f.Milestone_state
+module Pull_request_links = Schemas_c6322d4f.Pull_request_links
 module Pull_request_simple = Schemas_bc93caff.Pull_request_simple
-module Pull_request_simple_head = Schemas_bc93caff.Pull_request_simple_head
+module Pull_request_simple_base = Schemas_bc93caff.Pull_request_simple_base
 
 module Pull_request_simple_labels_item =
   Schemas_bc93caff.Pull_request_simple_labels_item
 
-module Pull_request_simple_links = Schemas_c6322d4f.Pull_request_simple_links
 module Pull_request_stack = Schemas_c6322d4f.Pull_request_stack
 module Pull_request_stack_base = Schemas_c6322d4f.Pull_request_stack_base
 module Pull_requests_on_alerts = Schemas_code_scanning.Pull_requests_on_alerts
@@ -245,7 +245,7 @@ module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 
 module Direction = struct
   type t = Asc | Desc | Other of string
@@ -315,7 +315,13 @@ module Update_alert_body = struct
 
   let make ?state ?dismissed_reason ?dismissed_comment ?create_request
       ?assignees () =
-    { state; dismissed_reason; dismissed_comment; create_request; assignees }
+    {
+      state;
+      dismissed_reason = Stdlib.Option.map Stdlib.Option.some dismissed_reason;
+      dismissed_comment = Stdlib.Option.map Stdlib.Option.some dismissed_comment;
+      create_request;
+      assignees;
+    }
 end
 
 module Create_variant_analysis_body = struct

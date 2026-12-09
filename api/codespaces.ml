@@ -4,17 +4,6 @@
 
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 module Code_of_conduct_simple = Schemas_e5b0c282.Code_of_conduct_simple
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Codespace = Schemas_codespaces.Codespace
 module Codespace_export_details = Schemas_codespaces.Codespace_export_details
 module Codespace_git_status = Schemas_codespaces.Codespace_git_status
@@ -34,14 +23,14 @@ module Codespace_with_full_repository =
 
 module Codespaces_org_secret = Schemas_codespaces.Codespaces_org_secret
 
-module Codespaces_org_secret_visibility =
-  Schemas_codespaces.Codespaces_org_secret_visibility
-
 module Codespaces_permissions_check_for_devcontainer =
   Schemas_codespaces.Codespaces_permissions_check_for_devcontainer
 
 module Codespaces_public_key = Schemas_codespaces.Codespaces_public_key
 module Codespaces_secret = Schemas_codespaces.Codespaces_secret
+
+module Codespaces_secret_visibility =
+  Schemas_codespaces.Codespaces_secret_visibility
 
 module Codespaces_user_public_key =
   Schemas_codespaces.Codespaces_user_public_key
@@ -103,11 +92,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -123,6 +112,16 @@ module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module Simple_user = Schemas_9dead1de.Simple_user
 
@@ -311,7 +310,7 @@ module Get_codespaces_for_user_in_org_response = List_in_organization_response
 module List_in_repository_for_authenticated_user_response =
   List_in_organization_response
 
-module Create_with_repo_for_authenticated_user_body_geo = struct
+module Create_with_pr_for_authenticated_user_body_geo = struct
   type t = Europe_west | Southeast_asia | Us_east | Us_west | Other of string
 
   let of_string = function
@@ -329,7 +328,7 @@ module Create_with_repo_for_authenticated_user_body_geo = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_with_repo_for_authenticated_user_body_geo"
+    Jsont.map ~kind:"Create_with_pr_for_authenticated_user_body_geo"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
@@ -337,7 +336,7 @@ module Create_with_repo_for_authenticated_user_body = struct
   type t = {
     ref : string option;
     location : string option;
-    geo : Create_with_repo_for_authenticated_user_body_geo.t option;
+    geo : Create_with_pr_for_authenticated_user_body_geo.t option;
     client_ip : string option;
     machine : string option;
     devcontainer_path : string option;
@@ -383,7 +382,7 @@ module Create_with_repo_for_authenticated_user_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.mem "geo"
-         (Jsont.option Create_with_repo_for_authenticated_user_body_geo.jsont)
+         (Jsont.option Create_with_pr_for_authenticated_user_body_geo.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.geo)
     |> Jsont.Object.mem "client_ip" (Jsont.option Jsont.string)
@@ -559,7 +558,7 @@ end
 module Create_with_pr_for_authenticated_user_body = struct
   type t = {
     location : string option;
-    geo : Create_with_repo_for_authenticated_user_body_geo.t option;
+    geo : Create_with_pr_for_authenticated_user_body_geo.t option;
     client_ip : string option;
     machine : string option;
     devcontainer_path : string option;
@@ -600,7 +599,7 @@ module Create_with_pr_for_authenticated_user_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.mem "geo"
-         (Jsont.option Create_with_repo_for_authenticated_user_body_geo.jsont)
+         (Jsont.option Create_with_pr_for_authenticated_user_body_geo.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.geo)
     |> Jsont.Object.mem "client_ip" (Jsont.option Jsont.string)
@@ -654,7 +653,7 @@ module Create_for_authenticated_user_body_with_repository_id = struct
     repository_id : int64;
     ref : string option;
     location : string option;
-    geo : Create_with_repo_for_authenticated_user_body_geo.t option;
+    geo : Create_with_pr_for_authenticated_user_body_geo.t option;
     client_ip : string option;
     machine : string option;
     devcontainer_path : string option;
@@ -706,7 +705,7 @@ module Create_for_authenticated_user_body_with_repository_id = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.mem "geo"
-         (Jsont.option Create_with_repo_for_authenticated_user_body_geo.jsont)
+         (Jsont.option Create_with_pr_for_authenticated_user_body_geo.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.geo)
     |> Jsont.Object.mem "client_ip" (Jsont.option Jsont.string)
@@ -781,7 +780,7 @@ module Create_for_authenticated_user_body_with_pull_request = struct
     pull_request :
       Create_for_authenticated_user_body_with_pull_request_pull_request.t;
     location : string option;
-    geo : Create_with_repo_for_authenticated_user_body_geo.t option;
+    geo : Create_with_pr_for_authenticated_user_body_geo.t option;
     machine : string option;
     devcontainer_path : string option;
     working_directory : string option;
@@ -816,7 +815,7 @@ module Create_for_authenticated_user_body_with_pull_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.mem "geo"
-         (Jsont.option Create_with_repo_for_authenticated_user_body_geo.jsont)
+         (Jsont.option Create_with_pr_for_authenticated_user_body_geo.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.geo)
     |> Jsont.Object.mem "machine" (Jsont.option Jsont.string)

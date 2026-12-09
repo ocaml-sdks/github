@@ -139,7 +139,7 @@ module List_automations_item_triggers_interval = struct
     }
 end
 
-module List_automations_item_triggers_issue_opened_write_scope = struct
+module List_automations_item_triggers_issue_closed_write_scope = struct
   type t = Trigger | Repository | Other of string
 
   let of_string = function
@@ -153,20 +153,20 @@ module List_automations_item_triggers_issue_opened_write_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_automations_item_triggers_issue_opened_write_scope"
+    Jsont.map ~kind:"List_automations_item_triggers_issue_closed_write_scope"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_automations_item_triggers_issue_opened = struct
+module List_automations_item_triggers_issue_closed = struct
   type t = {
     query : string option;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_issue_opened"
+    Jsont.Object.map ~kind:"List_automations_item_triggers_issue_closed"
       (fun query write_scope allow_copilot_triggers ->
         { query; write_scope; allow_copilot_triggers })
     |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
@@ -174,7 +174,7 @@ module List_automations_item_triggers_issue_opened = struct
          ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -191,7 +191,7 @@ module List_automations_item_triggers_issue_labeled = struct
     query : string option;
     labels : string list option;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
@@ -208,7 +208,7 @@ module List_automations_item_triggers_issue_labeled = struct
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -226,7 +226,7 @@ module List_automations_item_triggers_workflow_run = struct
     conclusions : string list;
     query : string option;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
@@ -247,7 +247,7 @@ module List_automations_item_triggers_workflow_run = struct
          ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -260,17 +260,17 @@ module List_automations_item_triggers_workflow_run = struct
     { workflows; conclusions; query; write_scope; allow_copilot_triggers }
 end
 
-module List_automations_item_triggers_pull_request_opened = struct
+module List_automations_item_triggers_pull_request_closed = struct
   type t = {
     query : string option;
     paths : string list option;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_pull_request_opened"
+    Jsont.Object.map ~kind:"List_automations_item_triggers_pull_request_closed"
       (fun query paths write_scope allow_copilot_triggers ->
         { query; paths; write_scope; allow_copilot_triggers })
     |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
@@ -282,7 +282,7 @@ module List_automations_item_triggers_pull_request_opened = struct
          ~enc:(fun (r : t) -> r.paths)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -299,7 +299,7 @@ module List_automations_item_triggers_issue_comment = struct
     query : string option;
     body_substring : string option;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
@@ -315,7 +315,7 @@ module List_automations_item_triggers_issue_comment = struct
          ~enc:(fun (r : t) -> r.body_substring)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -357,7 +357,7 @@ module List_automations_item_triggers_pull_request_comment = struct
     paths : string list option;
     body_substring : string option;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
@@ -398,7 +398,7 @@ module List_automations_item_triggers_pull_request_comment = struct
          ~enc:(fun (r : t) -> r.body_substring)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -423,7 +423,7 @@ module List_automations_item_triggers_discussion_opened = struct
     categories : string list option;
     body_substring : string option;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
@@ -440,7 +440,7 @@ module List_automations_item_triggers_discussion_opened = struct
          ~enc:(fun (r : t) -> r.body_substring)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -482,7 +482,7 @@ module List_automations_item_triggers_discussion_comment = struct
     categories : string list option;
     body_substring : string option;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
@@ -518,7 +518,7 @@ module List_automations_item_triggers_discussion_comment = struct
          ~enc:(fun (r : t) -> r.body_substring)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -542,7 +542,7 @@ module List_automations_item_triggers_issue_assigned = struct
     query : string option;
     assignees : string list option;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
@@ -559,7 +559,7 @@ module List_automations_item_triggers_issue_assigned = struct
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -577,7 +577,7 @@ module List_automations_item_triggers_pull_request_assigned = struct
     paths : string list option;
     assignees : string list option;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
@@ -599,7 +599,7 @@ module List_automations_item_triggers_pull_request_assigned = struct
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -617,7 +617,7 @@ module List_automations_item_triggers_pull_request_labeled = struct
     paths : string list option;
     labels : string list option;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
@@ -638,7 +638,7 @@ module List_automations_item_triggers_pull_request_labeled = struct
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -681,7 +681,7 @@ module List_automations_item_triggers_pull_request_review_submitted = struct
       List_automations_item_triggers_pull_request_review_submitted_states_item.t
       list;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
@@ -706,7 +706,7 @@ module List_automations_item_triggers_pull_request_review_submitted = struct
          ~enc:(fun (r : t) -> r.states)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -722,7 +722,7 @@ module List_automations_item_triggers_automation_completed = struct
   type t = {
     automation_ids : string list;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
@@ -736,7 +736,7 @@ module List_automations_item_triggers_automation_completed = struct
          ~enc:(fun (r : t) -> r.automation_ids)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -776,7 +776,7 @@ module List_automations_item_triggers_automation_failed = struct
       List_automations_item_triggers_automation_failed_reasons_item.t list
       option;
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
@@ -797,7 +797,7 @@ module List_automations_item_triggers_automation_failed = struct
          ~enc:(fun (r : t) -> r.reasons)
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -809,20 +809,20 @@ module List_automations_item_triggers_automation_failed = struct
     { automation_ids; reasons; write_scope; allow_copilot_triggers }
 end
 
-module List_automations_item_triggers_code_scanning_alert = struct
+module List_automations_item_triggers_dependabot_alert = struct
   type t = {
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
     allow_copilot_triggers : bool option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_code_scanning_alert"
+    Jsont.Object.map ~kind:"List_automations_item_triggers_dependabot_alert"
       (fun write_scope allow_copilot_triggers ->
         { write_scope; allow_copilot_triggers })
     |> Jsont.Object.mem "write_scope"
          (Jsont.option
-            List_automations_item_triggers_issue_opened_write_scope.jsont)
+            List_automations_item_triggers_issue_closed_write_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.write_scope)
     |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
@@ -837,15 +837,15 @@ end
 module List_automations_item_triggers = struct
   type t = {
     interval : List_automations_item_triggers_interval.t option;
-    issue_opened : List_automations_item_triggers_issue_opened.t option;
+    issue_opened : List_automations_item_triggers_issue_closed.t option;
     issue_labeled : List_automations_item_triggers_issue_labeled.t option;
     workflow_run : List_automations_item_triggers_workflow_run.t option;
     pull_request_opened :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_synchronize :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_merged :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     issue_comment : List_automations_item_triggers_issue_comment.t option;
     pull_request_comment :
       List_automations_item_triggers_pull_request_comment.t option;
@@ -858,41 +858,40 @@ module List_automations_item_triggers = struct
     issue_assigned : List_automations_item_triggers_issue_assigned.t option;
     pull_request_assigned :
       List_automations_item_triggers_pull_request_assigned.t option;
-    sub_issue_added : List_automations_item_triggers_issue_opened.t option;
+    sub_issue_added : List_automations_item_triggers_issue_closed.t option;
     pull_request_ready_for_review :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_labeled :
       List_automations_item_triggers_pull_request_labeled.t option;
     pull_request_merge_conflict :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_review_submitted :
       List_automations_item_triggers_pull_request_review_submitted.t option;
     pull_request_review_requested :
-      List_automations_item_triggers_pull_request_opened.t option;
-    issue_closed : List_automations_item_triggers_issue_opened.t option;
-    issue_reopened : List_automations_item_triggers_issue_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
+    issue_closed : List_automations_item_triggers_issue_closed.t option;
+    issue_reopened : List_automations_item_triggers_issue_closed.t option;
     pull_request_closed :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_reopened :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_converted_to_draft :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_review_dismissed :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_review_thread_resolved :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_review_thread_unresolved :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     automation_completed :
       List_automations_item_triggers_automation_completed.t option;
     automation_failed :
       List_automations_item_triggers_automation_failed.t option;
     code_scanning_alert :
-      List_automations_item_triggers_code_scanning_alert.t option;
+      List_automations_item_triggers_dependabot_alert.t option;
     secret_scanning_alert :
-      List_automations_item_triggers_code_scanning_alert.t option;
-    dependabot_alert :
-      List_automations_item_triggers_code_scanning_alert.t option;
+      List_automations_item_triggers_dependabot_alert.t option;
+    dependabot_alert : List_automations_item_triggers_dependabot_alert.t option;
   }
 
   let jsont =
@@ -972,7 +971,7 @@ module List_automations_item_triggers = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.interval)
     |> Jsont.Object.mem "issue_opened"
-         (Jsont.option List_automations_item_triggers_issue_opened.jsont)
+         (Jsont.option List_automations_item_triggers_issue_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issue_opened)
     |> Jsont.Object.mem "issue_labeled"
@@ -984,15 +983,15 @@ module List_automations_item_triggers = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.workflow_run)
     |> Jsont.Object.mem "pull_request_opened"
-         (Jsont.option List_automations_item_triggers_pull_request_opened.jsont)
+         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_opened)
     |> Jsont.Object.mem "pull_request_synchronize"
-         (Jsont.option List_automations_item_triggers_pull_request_opened.jsont)
+         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_synchronize)
     |> Jsont.Object.mem "pull_request_merged"
-         (Jsont.option List_automations_item_triggers_pull_request_opened.jsont)
+         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_merged)
     |> Jsont.Object.mem "issue_comment"
@@ -1025,11 +1024,11 @@ module List_automations_item_triggers = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_assigned)
     |> Jsont.Object.mem "sub_issue_added"
-         (Jsont.option List_automations_item_triggers_issue_opened.jsont)
+         (Jsont.option List_automations_item_triggers_issue_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sub_issue_added)
     |> Jsont.Object.mem "pull_request_ready_for_review"
-         (Jsont.option List_automations_item_triggers_pull_request_opened.jsont)
+         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_ready_for_review)
     |> Jsont.Object.mem "pull_request_labeled"
@@ -1037,7 +1036,7 @@ module List_automations_item_triggers = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_labeled)
     |> Jsont.Object.mem "pull_request_merge_conflict"
-         (Jsont.option List_automations_item_triggers_pull_request_opened.jsont)
+         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_merge_conflict)
     |> Jsont.Object.mem "pull_request_review_submitted"
@@ -1046,39 +1045,39 @@ module List_automations_item_triggers = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_review_submitted)
     |> Jsont.Object.mem "pull_request_review_requested"
-         (Jsont.option List_automations_item_triggers_pull_request_opened.jsont)
+         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_review_requested)
     |> Jsont.Object.mem "issue_closed"
-         (Jsont.option List_automations_item_triggers_issue_opened.jsont)
+         (Jsont.option List_automations_item_triggers_issue_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issue_closed)
     |> Jsont.Object.mem "issue_reopened"
-         (Jsont.option List_automations_item_triggers_issue_opened.jsont)
+         (Jsont.option List_automations_item_triggers_issue_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issue_reopened)
     |> Jsont.Object.mem "pull_request_closed"
-         (Jsont.option List_automations_item_triggers_pull_request_opened.jsont)
+         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_closed)
     |> Jsont.Object.mem "pull_request_reopened"
-         (Jsont.option List_automations_item_triggers_pull_request_opened.jsont)
+         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_reopened)
     |> Jsont.Object.mem "pull_request_converted_to_draft"
-         (Jsont.option List_automations_item_triggers_pull_request_opened.jsont)
+         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_converted_to_draft)
     |> Jsont.Object.mem "pull_request_review_dismissed"
-         (Jsont.option List_automations_item_triggers_pull_request_opened.jsont)
+         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_review_dismissed)
     |> Jsont.Object.mem "pull_request_review_thread_resolved"
-         (Jsont.option List_automations_item_triggers_pull_request_opened.jsont)
+         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_review_thread_resolved)
     |> Jsont.Object.mem "pull_request_review_thread_unresolved"
-         (Jsont.option List_automations_item_triggers_pull_request_opened.jsont)
+         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request_review_thread_unresolved)
     |> Jsont.Object.mem "automation_completed"
@@ -1090,15 +1089,15 @@ module List_automations_item_triggers = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.automation_failed)
     |> Jsont.Object.mem "code_scanning_alert"
-         (Jsont.option List_automations_item_triggers_code_scanning_alert.jsont)
+         (Jsont.option List_automations_item_triggers_dependabot_alert.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_scanning_alert)
     |> Jsont.Object.mem "secret_scanning_alert"
-         (Jsont.option List_automations_item_triggers_code_scanning_alert.jsont)
+         (Jsont.option List_automations_item_triggers_dependabot_alert.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_alert)
     |> Jsont.Object.mem "dependabot_alert"
-         (Jsont.option List_automations_item_triggers_code_scanning_alert.jsont)
+         (Jsont.option List_automations_item_triggers_dependabot_alert.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dependabot_alert)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1967,7 +1966,7 @@ struct
          ~enc:(fun (r : t) -> r.min_length)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ?enum ?min_length () = { type_; enum; min_length }
+  let make ?enum ?min_length () = { type_ = "string"; enum; min_length }
 end
 
 module
@@ -2788,7 +2787,7 @@ module List_repo_automation_tasks_item_artifacts_item = struct
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~provider ~type_ ~data () = { provider; type_; data }
+  let make ~type_ ~data () = { provider = "github"; type_; data }
 end
 
 module List_repo_automation_tasks_item_custom_agent = struct
@@ -2996,7 +2995,7 @@ module Create_repo_automation_task_body = struct
          ~enc:(fun (r : t) -> r.context)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~event ?context () = { event; context }
+  let make ?context () = { event = "manual"; context }
 end
 
 module Create_repo_automation_task_response = struct
@@ -3014,7 +3013,8 @@ module Create_repo_automation_task_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~task_id ~automation_id ~event () = { task_id; automation_id; event }
+  let make ~task_id ~automation_id () =
+    { task_id; automation_id; event = "manual" }
 end
 
 let list_automations ?page ?per_page ?type_ () =

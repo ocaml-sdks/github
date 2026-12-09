@@ -13,7 +13,7 @@ module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 
 module List_org_campaigns_direction = struct
   type t = Asc | Desc | Other of string
@@ -138,8 +138,9 @@ module Create_campaign_body = struct
       managers;
       team_managers;
       ends_at;
-      contact_link;
-      code_scanning_alerts;
+      contact_link = Stdlib.Option.map Stdlib.Option.some contact_link;
+      code_scanning_alerts =
+        Stdlib.Option.map Stdlib.Option.some code_scanning_alerts;
       generate_issues;
     }
 end
@@ -195,7 +196,15 @@ module Update_campaign_body = struct
 
   let make ?name ?description ?managers ?team_managers ?ends_at ?contact_link
       ?state () =
-    { name; description; managers; team_managers; ends_at; contact_link; state }
+    {
+      name;
+      description;
+      managers;
+      team_managers;
+      ends_at;
+      contact_link = Stdlib.Option.map Stdlib.Option.some contact_link;
+      state;
+    }
 end
 
 let list_org_campaigns ~org ?page ?per_page ?direction ?state ?sort () =

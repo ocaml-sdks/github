@@ -698,15 +698,15 @@ module Copilot_space_collaborator_Team = struct
          ~enc:(fun (r : t) -> r.parent)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~node_id ~name ~slug ~type_ ?description ?privacy
-      ?notification_setting ?url ?html_url ?members_url ?repositories_url
-      ?organization_id ?parent () =
+  let make ~id ~node_id ~name ~slug ?description ?privacy ?notification_setting
+      ?url ?html_url ?members_url ?repositories_url ?organization_id ?parent ()
+      =
     {
       id;
       node_id;
       name;
       slug;
-      type_;
+      type_ = "Team";
       description;
       privacy;
       notification_setting;

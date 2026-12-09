@@ -1938,12 +1938,12 @@ module Protected_branch_required_status_check = struct
     { url; enforcement_level; contexts; checks; contexts_url; strict }
 end
 
-module Branch_protection_required_linear_history = struct
+module Branch_protection_allow_deletions = struct
   type t = { enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Branch_protection_required_linear_history"
-      (fun enabled -> { enabled })
+    Jsont.Object.map ~kind:"Branch_protection_allow_deletions" (fun enabled ->
+        { enabled })
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
@@ -1952,11 +1952,11 @@ module Branch_protection_required_linear_history = struct
   let make ?enabled () = { enabled }
 end
 
-module Branch_protection_required_signatures = struct
+module Protected_branch_required_signatures = struct
   type t = { url : string; enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Branch_protection_required_signatures"
+    Jsont.Object.map ~kind:"Protected_branch_required_signatures"
       (fun url enabled -> { url; enabled })
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
@@ -2004,16 +2004,15 @@ module Branch_protection = struct
     required_pull_request_reviews :
       Protected_branch_pull_request_review.t option;
     restrictions : Branch_restriction_policy.t option;
-    required_linear_history :
-      Branch_protection_required_linear_history.t option;
-    allow_force_pushes : Branch_protection_required_linear_history.t option;
-    allow_deletions : Branch_protection_required_linear_history.t option;
-    block_creations : Branch_protection_required_linear_history.t option;
+    required_linear_history : Branch_protection_allow_deletions.t option;
+    allow_force_pushes : Branch_protection_allow_deletions.t option;
+    allow_deletions : Branch_protection_allow_deletions.t option;
+    block_creations : Branch_protection_allow_deletions.t option;
     required_conversation_resolution :
-      Branch_protection_required_linear_history.t option;
+      Branch_protection_allow_deletions.t option;
     name : string option;
     protection_url : string option;
-    required_signatures : Branch_protection_required_signatures.t option;
+    required_signatures : Protected_branch_required_signatures.t option;
     lock_branch : Branch_protection_lock_branch.t option;
     allow_fork_syncing : Branch_protection_allow_fork_syncing.t option;
   }
@@ -2079,23 +2078,23 @@ module Branch_protection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.restrictions)
     |> Jsont.Object.mem "required_linear_history"
-         (Jsont.option Branch_protection_required_linear_history.jsont)
+         (Jsont.option Branch_protection_allow_deletions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.required_linear_history)
     |> Jsont.Object.mem "allow_force_pushes"
-         (Jsont.option Branch_protection_required_linear_history.jsont)
+         (Jsont.option Branch_protection_allow_deletions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_force_pushes)
     |> Jsont.Object.mem "allow_deletions"
-         (Jsont.option Branch_protection_required_linear_history.jsont)
+         (Jsont.option Branch_protection_allow_deletions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_deletions)
     |> Jsont.Object.mem "block_creations"
-         (Jsont.option Branch_protection_required_linear_history.jsont)
+         (Jsont.option Branch_protection_allow_deletions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.block_creations)
     |> Jsont.Object.mem "required_conversation_resolution"
-         (Jsont.option Branch_protection_required_linear_history.jsont)
+         (Jsont.option Branch_protection_allow_deletions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.required_conversation_resolution)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -2105,7 +2104,7 @@ module Branch_protection = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.protection_url)
     |> Jsont.Object.mem "required_signatures"
-         (Jsont.option Branch_protection_required_signatures.jsont)
+         (Jsont.option Protected_branch_required_signatures.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.required_signatures)
     |> Jsont.Object.mem "lock_branch"
@@ -2146,7 +2145,7 @@ end
 module Short_branch = struct
   type t = {
     name : string;
-    commit : Schemas_f51078a5.Short_branch_commit.t;
+    commit : Schemas_f51078a5.Tag_commit.t;
     protected : bool;
     protection : Branch_protection.t option;
     protection_url : string option;
@@ -2158,7 +2157,7 @@ module Short_branch = struct
         { name; commit; protected; protection; protection_url })
     |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "commit" Schemas_f51078a5.Short_branch_commit.jsont
+    |> Jsont.Object.mem "commit" Schemas_f51078a5.Tag_commit.jsont
          ~enc:(fun (r : t) -> r.commit)
     |> Jsont.Object.mem "protected" (Openapi_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.protected)
@@ -2478,12 +2477,12 @@ module Protected_branch_enforce_admins = struct
   let make ~url ~enabled () = { url; enabled }
 end
 
-module Protected_branch_required_linear_history = struct
+module Protected_branch_allow_deletions = struct
   type t = { enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Protected_branch_required_linear_history"
-      (fun enabled -> { enabled })
+    Jsont.Object.map ~kind:"Protected_branch_allow_deletions" (fun enabled ->
+        { enabled })
     |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2539,15 +2538,15 @@ module Protected_branch = struct
     required_status_checks : Status_check_policy.t option;
     required_pull_request_reviews :
       Protected_branch_required_pull_request_reviews.t option;
-    required_signatures : Branch_protection_required_signatures.t option;
+    required_signatures : Protected_branch_required_signatures.t option;
     enforce_admins : Protected_branch_enforce_admins.t option;
-    required_linear_history : Protected_branch_required_linear_history.t option;
-    allow_force_pushes : Protected_branch_required_linear_history.t option;
-    allow_deletions : Protected_branch_required_linear_history.t option;
+    required_linear_history : Protected_branch_allow_deletions.t option;
+    allow_force_pushes : Protected_branch_allow_deletions.t option;
+    allow_deletions : Protected_branch_allow_deletions.t option;
     restrictions : Branch_restriction_policy.t option;
     required_conversation_resolution :
       Protected_branch_required_conversation_resolution.t option;
-    block_creations : Protected_branch_required_linear_history.t option;
+    block_creations : Protected_branch_allow_deletions.t option;
     lock_branch : Protected_branch_lock_branch.t option;
     allow_fork_syncing : Protected_branch_allow_fork_syncing.t option;
   }
@@ -2595,7 +2594,7 @@ module Protected_branch = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.required_pull_request_reviews)
     |> Jsont.Object.mem "required_signatures"
-         (Jsont.option Branch_protection_required_signatures.jsont)
+         (Jsont.option Protected_branch_required_signatures.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.required_signatures)
     |> Jsont.Object.mem "enforce_admins"
@@ -2603,15 +2602,15 @@ module Protected_branch = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enforce_admins)
     |> Jsont.Object.mem "required_linear_history"
-         (Jsont.option Protected_branch_required_linear_history.jsont)
+         (Jsont.option Protected_branch_allow_deletions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.required_linear_history)
     |> Jsont.Object.mem "allow_force_pushes"
-         (Jsont.option Protected_branch_required_linear_history.jsont)
+         (Jsont.option Protected_branch_allow_deletions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_force_pushes)
     |> Jsont.Object.mem "allow_deletions"
-         (Jsont.option Protected_branch_required_linear_history.jsont)
+         (Jsont.option Protected_branch_allow_deletions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_deletions)
     |> Jsont.Object.mem "restrictions"
@@ -2623,7 +2622,7 @@ module Protected_branch = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.required_conversation_resolution)
     |> Jsont.Object.mem "block_creations"
-         (Jsont.option Protected_branch_required_linear_history.jsont)
+         (Jsont.option Protected_branch_allow_deletions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.block_creations)
     |> Jsont.Object.mem "lock_branch"
@@ -3565,7 +3564,7 @@ module Content_tree_entries_item = struct
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+    links : Schemas_84ed8e39.Content_file_links.t;
   }
 
   let jsont =
@@ -3602,8 +3601,7 @@ module Content_tree_entries_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
     |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.download_url)
-    |> Jsont.Object.mem "_links"
-         Schemas_84ed8e39.Content_tree_entries_item_links.jsont
+    |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
          ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -3637,7 +3635,7 @@ module Content_tree = struct
     download_url : string option;
     entries : Content_tree_entries_item.t list option;
     encoding : string option;
-    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+    links : Schemas_84ed8e39.Content_file_links.t;
   }
 
   let jsont =
@@ -3701,8 +3699,7 @@ module Content_tree = struct
     |> Jsont.Object.mem "encoding" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.encoding)
-    |> Jsont.Object.mem "_links"
-         Schemas_84ed8e39.Content_tree_entries_item_links.jsont
+    |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
          ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -3738,7 +3735,7 @@ module Content_file = struct
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+    links : Schemas_84ed8e39.Content_file_links.t;
     target : string option;
     submodule_git_url : string option;
   }
@@ -3800,8 +3797,7 @@ module Content_file = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
     |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.download_url)
-    |> Jsont.Object.mem "_links"
-         Schemas_84ed8e39.Content_tree_entries_item_links.jsont
+    |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
          ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.mem "target" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -3811,10 +3807,10 @@ module Content_file = struct
          ~enc:(fun (r : t) -> r.submodule_git_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~encoding ~size ~name ~path ~content ~sha ~url ?git_url
-      ?html_url ?download_url ~links ?target ?submodule_git_url () =
+  let make ~encoding ~size ~name ~path ~content ~sha ~url ?git_url ?html_url
+      ?download_url ~links ?target ?submodule_git_url () =
     {
-      type_;
+      type_ = "file";
       encoding;
       size;
       name;
@@ -3843,7 +3839,7 @@ module Content_symlink = struct
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+    links : Schemas_84ed8e39.Content_file_links.t;
   }
 
   let jsont =
@@ -3895,15 +3891,14 @@ module Content_symlink = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
     |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.download_url)
-    |> Jsont.Object.mem "_links"
-         Schemas_84ed8e39.Content_tree_entries_item_links.jsont
+    |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
          ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~target ~size ~name ~path ~sha ~url ?git_url ?html_url
-      ?download_url ~links () =
+  let make ~target ~size ~name ~path ~sha ~url ?git_url ?html_url ?download_url
+      ~links () =
     {
-      type_;
+      type_ = "symlink";
       target;
       size;
       name;
@@ -3929,7 +3924,7 @@ module Content_submodule = struct
     git_url : string option;
     html_url : string option;
     download_url : string option;
-    links : Schemas_84ed8e39.Content_tree_entries_item_links.t;
+    links : Schemas_84ed8e39.Content_file_links.t;
   }
 
   let jsont =
@@ -3982,15 +3977,14 @@ module Content_submodule = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
     |> Jsont.Object.mem "download_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.download_url)
-    |> Jsont.Object.mem "_links"
-         Schemas_84ed8e39.Content_tree_entries_item_links.jsont
+    |> Jsont.Object.mem "_links" Schemas_84ed8e39.Content_file_links.jsont
          ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ ~submodule_git_url ~size ~name ~path ~sha ~url ?git_url
-      ?html_url ?download_url ~links () =
+  let make ~submodule_git_url ~size ~name ~path ~sha ~url ?git_url ?html_url
+      ?download_url ~links () =
     {
-      type_;
+      type_ = "submodule";
       submodule_git_url;
       size;
       name;
@@ -4589,8 +4583,8 @@ module Deployment_status = struct
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~url ~id ~node_id ~state ?creator ~description ?environment
-      ~target_url ?created_at ?updated_at ~deployment_url ~repository_url
+  let make ~url ~id ~node_id ~state ?creator ?(description = "") ?environment
+      ?(target_url = "") ?created_at ?updated_at ~deployment_url ~repository_url
       ?environment_url ?log_url ?performed_via_github_app () =
     {
       url;

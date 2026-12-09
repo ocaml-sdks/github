@@ -4,16 +4,6 @@
 
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Fork_event_forkee_pull_request_creation_policy =
   Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
 
@@ -32,11 +22,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -52,6 +42,16 @@ module
   Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item =
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
 
 module Simple_user = Schemas_9dead1de.Simple_user
 module Team = Schemas_29f80392.Team
@@ -71,7 +71,7 @@ module Team_organization = Schemas_teams.Team_organization
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_repository = Schemas_teams.Team_repository
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 
 module List_team_type = struct
   type t = All | Enterprise | Organization | Other of string
@@ -327,8 +327,8 @@ module Update_in_org_body = struct
       privacy;
       notification_setting;
       permission;
-      parent_team_id;
-      parent_team_slug;
+      parent_team_id = Stdlib.Option.map Stdlib.Option.some parent_team_id;
+      parent_team_slug = Stdlib.Option.map Stdlib.Option.some parent_team_slug;
     }
 end
 
@@ -483,8 +483,8 @@ module Update_legacy_body = struct
       privacy;
       notification_setting;
       permission;
-      parent_team_id;
-      parent_team_slug;
+      parent_team_id = Stdlib.Option.map Stdlib.Option.some parent_team_id;
+      parent_team_slug = Stdlib.Option.map Stdlib.Option.some parent_team_slug;
     }
 end
 

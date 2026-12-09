@@ -185,7 +185,7 @@ module Commit_search_result_item_commit = struct
     committer : Schemas_945e40c2.Git_user.t option;
     comment_count : int;
     message : string;
-    tree : Schemas_f51078a5.Short_branch_commit.t;
+    tree : Schemas_f51078a5.Tag_commit.t;
     url : string;
     verification : Schemas_53ececbf.Verification.t option;
   }
@@ -203,7 +203,7 @@ module Commit_search_result_item_commit = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.comment_count)
     |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "tree" Schemas_f51078a5.Short_branch_commit.jsont
+    |> Jsont.Object.mem "tree" Schemas_f51078a5.Tag_commit.jsont
          ~enc:(fun (r : t) -> r.tree)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
@@ -1455,7 +1455,7 @@ module Repo_search_result_item = struct
     }
 end
 
-module Topic_search_result_item_related_item_topic_relation = struct
+module Topic_search_result_item_aliases_item_topic_relation = struct
   type t = {
     id : int64 option;
     name : string option;
@@ -1465,7 +1465,7 @@ module Topic_search_result_item_related_item_topic_relation = struct
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Topic_search_result_item_related_item_topic_relation"
+      ~kind:"Topic_search_result_item_aliases_item_topic_relation"
       (fun id name topic_id relation_type ->
         { id; name; topic_id; relation_type })
     |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
@@ -1486,18 +1486,18 @@ module Topic_search_result_item_related_item_topic_relation = struct
     { id; name; topic_id; relation_type }
 end
 
-module Topic_search_result_item_related_item = struct
+module Topic_search_result_item_aliases_item = struct
   type t = {
     topic_relation :
-      Topic_search_result_item_related_item_topic_relation.t option;
+      Topic_search_result_item_aliases_item_topic_relation.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Topic_search_result_item_related_item"
+    Jsont.Object.map ~kind:"Topic_search_result_item_aliases_item"
       (fun topic_relation -> { topic_relation })
     |> Jsont.Object.mem "topic_relation"
          (Jsont.option
-            Topic_search_result_item_related_item_topic_relation.jsont)
+            Topic_search_result_item_aliases_item_topic_relation.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.topic_relation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1521,8 +1521,8 @@ module Topic_search_result_item = struct
     repository_count : int option;
     logo_url : string option;
     text_matches : Search_result_text_matches_item.t list option;
-    related : Topic_search_result_item_related_item.t list option;
-    aliases : Topic_search_result_item_related_item.t list option;
+    related : Topic_search_result_item_aliases_item.t list option;
+    aliases : Topic_search_result_item_aliases_item.t list option;
   }
 
   let jsont =
@@ -1601,11 +1601,11 @@ module Topic_search_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.text_matches)
     |> Jsont.Object.mem "related"
-         (Jsont.option (Jsont.list Topic_search_result_item_related_item.jsont))
+         (Jsont.option (Jsont.list Topic_search_result_item_aliases_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.related)
     |> Jsont.Object.mem "aliases"
-         (Jsont.option (Jsont.list Topic_search_result_item_related_item.jsont))
+         (Jsont.option (Jsont.list Topic_search_result_item_aliases_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.aliases)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

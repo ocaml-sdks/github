@@ -221,8 +221,8 @@ end
 
 (** The security severity of the alert.
 
-@canonical Github_api.Code_scanning_alert_rule_summary_security_severity_level *)
-module Code_scanning_alert_rule_summary_security_severity_level : sig
+@canonical Github_api.Code_scanning_alert_rule_security_severity_level *)
+module Code_scanning_alert_rule_security_severity_level : sig
   type t =
     | Low
     | Medium
@@ -248,11 +248,10 @@ module Code_scanning_alert_rule_summary : sig
     id : string option;
         (** A unique identifier for the rule used to detect the alert. *)
     name : string option;  (** The name of the rule used to detect the alert. *)
-    severity :
-      Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t option;
+    severity : Schemas_c773c5f9.Code_scanning_alert_rule_severity.t option;
         (** The severity of the alert. *)
     security_severity_level :
-      Code_scanning_alert_rule_summary_security_severity_level.t option;
+      Code_scanning_alert_rule_security_severity_level.t option;
         (** The security severity of the alert. *)
     description : string option;
         (** A short description of the rule used to detect the alert. *)
@@ -271,9 +270,8 @@ module Code_scanning_alert_rule_summary : sig
   val make :
     ?id:string ->
     ?name:string ->
-    ?severity:Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t ->
-    ?security_severity_level:
-      Code_scanning_alert_rule_summary_security_severity_level.t ->
+    ?severity:Schemas_c773c5f9.Code_scanning_alert_rule_severity.t ->
+    ?security_severity_level:Code_scanning_alert_rule_security_severity_level.t ->
     ?description:string ->
     ?full_description:string ->
     ?tags:string list ->
@@ -752,11 +750,10 @@ module Code_scanning_alert_rule : sig
     id : string option;
         (** A unique identifier for the rule used to detect the alert. *)
     name : string option;  (** The name of the rule used to detect the alert. *)
-    severity :
-      Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t option;
+    severity : Schemas_c773c5f9.Code_scanning_alert_rule_severity.t option;
         (** The severity of the alert. *)
     security_severity_level :
-      Code_scanning_alert_rule_summary_security_severity_level.t option;
+      Code_scanning_alert_rule_security_severity_level.t option;
         (** The security severity of the alert. *)
     description : string option;
         (** A short description of the rule used to detect the alert. *)
@@ -775,9 +772,8 @@ module Code_scanning_alert_rule : sig
   val make :
     ?id:string ->
     ?name:string ->
-    ?severity:Schemas_c773c5f9.Code_scanning_alert_rule_summary_severity.t ->
-    ?security_severity_level:
-      Code_scanning_alert_rule_summary_security_severity_level.t ->
+    ?severity:Schemas_c773c5f9.Code_scanning_alert_rule_severity.t ->
+    ?security_severity_level:Code_scanning_alert_rule_security_severity_level.t ->
     ?description:string ->
     ?full_description:string ->
     ?tags:string list ->
@@ -1600,7 +1596,7 @@ module Code_scanning_default_setup_update : sig
 
 Example: [code-scanning].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with runner_label = Some None }]. *)
     query_suite : Code_scanning_default_setup_query_suite.t option;
         (** CodeQL query suite to be used. *)
     threat_model : Code_scanning_default_setup_threat_model.t option;
@@ -1615,7 +1611,7 @@ Example: [code-scanning].
   val make :
     ?state:Code_scanning_default_setup_update_state.t ->
     ?runner_type:Schemas_caa1d171.Code_quality_setup_update_runner_type.t ->
-    ?runner_label:string option ->
+    ?runner_label:string ->
     ?query_suite:Code_scanning_default_setup_query_suite.t ->
     ?threat_model:Code_scanning_default_setup_threat_model.t ->
     ?languages:Code_scanning_default_setup_languages_item.t list ->

@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Get_agent_merge_enrollment_response_allowed_actions_item = struct
+module Put_agent_merge_enrollment_body_allowed_actions_item = struct
   type t = Fix_ci | Resolve_merge_conflicts | Other of string
 
   let of_string = function
@@ -16,7 +16,7 @@ module Get_agent_merge_enrollment_response_allowed_actions_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_agent_merge_enrollment_response_allowed_actions_item"
+    Jsont.map ~kind:"Put_agent_merge_enrollment_body_allowed_actions_item"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
@@ -36,7 +36,7 @@ end
 module Get_agent_merge_enrollment_response = struct
   type t = {
     allowed_actions :
-      Get_agent_merge_enrollment_response_allowed_actions_item.t list;
+      Put_agent_merge_enrollment_body_allowed_actions_item.t list;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
     user : Get_agent_merge_enrollment_response_user.t;
@@ -49,7 +49,7 @@ module Get_agent_merge_enrollment_response = struct
     |> Jsont.Object.mem "allowed_actions"
          (Openapi_runtime.lenient []
             (Jsont.list
-               Get_agent_merge_enrollment_response_allowed_actions_item.jsont))
+               Put_agent_merge_enrollment_body_allowed_actions_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.allowed_actions)
     |> Jsont.Object.mem "created_at"
@@ -71,7 +71,7 @@ end
 module Put_agent_merge_enrollment_body = struct
   type t = {
     allowed_actions :
-      Get_agent_merge_enrollment_response_allowed_actions_item.t list;
+      Put_agent_merge_enrollment_body_allowed_actions_item.t list;
   }
 
   let jsont =
@@ -80,7 +80,7 @@ module Put_agent_merge_enrollment_body = struct
     |> Jsont.Object.mem "allowed_actions"
          (Openapi_runtime.lenient []
             (Jsont.list
-               Get_agent_merge_enrollment_response_allowed_actions_item.jsont))
+               Put_agent_merge_enrollment_body_allowed_actions_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.allowed_actions)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

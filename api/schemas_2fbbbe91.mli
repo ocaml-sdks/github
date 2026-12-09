@@ -2,10 +2,10 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
-(** Type of the [repo] member of {!Github_api.Pull_request_minimal_head.t}.
+(** Type of the [repo] member of {!Github_api.Pull_request_minimal_base.t}.
 
-@canonical Github_api.Pull_request_minimal_head_repo *)
-module Pull_request_minimal_head_repo : sig
+@canonical Github_api.Pull_request_minimal_base_repo *)
+module Pull_request_minimal_base_repo : sig
   type t = { id : int64; url : string; name : string }
 
   val jsont : t Jsont.t
@@ -17,12 +17,12 @@ end
 
 (** Type of the [head] member of {!Github_api.Pull_request_minimal.t}.
 
-@canonical Github_api.Pull_request_minimal_head *)
-module Pull_request_minimal_head : sig
+@canonical Github_api.Pull_request_minimal_base *)
+module Pull_request_minimal_base : sig
   type t = {
     ref : string;
     sha : string;
-    repo : Pull_request_minimal_head_repo.t;
+    repo : Pull_request_minimal_base_repo.t;
   }
 
   val jsont : t Jsont.t
@@ -31,7 +31,7 @@ module Pull_request_minimal_head : sig
   val make :
     ref:string ->
     sha:string ->
-    repo:Pull_request_minimal_head_repo.t ->
+    repo:Pull_request_minimal_base_repo.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

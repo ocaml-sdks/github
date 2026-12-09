@@ -7,17 +7,6 @@
 module Author_association = Schemas_bb59995c.Author_association
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 module Code_search_result_item = Schemas_search.Code_search_result_item
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Commit_search_result_item = Schemas_search.Commit_search_result_item
 
 module Commit_search_result_item_commit =
@@ -113,11 +102,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -134,16 +123,26 @@ module
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
-module Short_branch_commit = Schemas_f51078a5.Short_branch_commit
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Simple_user = Schemas_9dead1de.Simple_user
 module Sub_issues_summary = Schemas_602fe12b.Sub_issues_summary
+module Tag_commit = Schemas_f51078a5.Tag_commit
 module Topic_search_result_item = Schemas_search.Topic_search_result_item
 
-module Topic_search_result_item_related_item =
-  Schemas_search.Topic_search_result_item_related_item
+module Topic_search_result_item_aliases_item =
+  Schemas_search.Topic_search_result_item_aliases_item
 
-module Topic_search_result_item_related_item_topic_relation =
-  Schemas_search.Topic_search_result_item_related_item_topic_relation
+module Topic_search_result_item_aliases_item_topic_relation =
+  Schemas_search.Topic_search_result_item_aliases_item_topic_relation
 
 module User_search_result_item = Schemas_search.User_search_result_item
 module Verification = Schemas_53ececbf.Verification

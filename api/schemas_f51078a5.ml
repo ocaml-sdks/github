@@ -2,11 +2,11 @@
 
 [@@@warning "-30"]
 
-module Short_branch_commit = struct
+module Tag_commit = struct
   type t = { sha : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Short_branch_commit" (fun sha url -> { sha; url })
+    Jsont.Object.map ~kind:"Tag_commit" (fun sha url -> { sha; url })
     |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)

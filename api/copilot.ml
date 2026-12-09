@@ -4,16 +4,6 @@
 
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
 
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Copilot_organization_details =
   Schemas_copilot.Copilot_organization_details
 
@@ -121,11 +111,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -142,12 +132,22 @@ module
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Simple_user = Schemas_9dead1de.Simple_user
 module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 
 module Set_enterprise_code_review_policy_body_policy_state = struct
   type t =
@@ -491,8 +491,8 @@ module Set_organization_code_review_runner_body = struct
       ?allow_repository_customization () =
     {
       runner_type;
-      runner_labels;
-      runner_group_name;
+      runner_labels = Stdlib.Option.map Stdlib.Option.some runner_labels;
+      runner_group_name = Stdlib.Option.map Stdlib.Option.some runner_group_name;
       allow_repository_customization;
     }
 end
@@ -512,7 +512,7 @@ module Update_organization_code_review_settings_body = struct
 end
 
 module
-  Get_copilot_coding_agent_permissions_organization_response_enabled_repositories =
+  Set_copilot_coding_agent_permissions_organization_body_enabled_repositories =
 struct
   type t = All | Selected | None | Other of string
 
@@ -531,14 +531,14 @@ struct
   let jsont =
     Jsont.map
       ~kind:
-        "Get_copilot_coding_agent_permissions_organization_response_enabled_repositories"
+        "Set_copilot_coding_agent_permissions_organization_body_enabled_repositories"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Get_copilot_coding_agent_permissions_organization_response = struct
   type t = {
     enabled_repositories :
-      Get_copilot_coding_agent_permissions_organization_response_enabled_repositories
+      Set_copilot_coding_agent_permissions_organization_body_enabled_repositories
       .t;
     selected_repositories_url : string option;
   }
@@ -549,7 +549,7 @@ module Get_copilot_coding_agent_permissions_organization_response = struct
       (fun enabled_repositories selected_repositories_url ->
         { enabled_repositories; selected_repositories_url })
     |> Jsont.Object.mem "enabled_repositories"
-         Get_copilot_coding_agent_permissions_organization_response_enabled_repositories
+         Set_copilot_coding_agent_permissions_organization_body_enabled_repositories
          .jsont ~enc:(fun (r : t) -> r.enabled_repositories)
     |> Jsont.Object.mem "selected_repositories_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -563,7 +563,7 @@ end
 module Set_copilot_coding_agent_permissions_organization_body = struct
   type t = {
     enabled_repositories :
-      Get_copilot_coding_agent_permissions_organization_response_enabled_repositories
+      Set_copilot_coding_agent_permissions_organization_body_enabled_repositories
       .t;
   }
 
@@ -572,7 +572,7 @@ module Set_copilot_coding_agent_permissions_organization_body = struct
       ~kind:"Set_copilot_coding_agent_permissions_organization_body"
       (fun enabled_repositories -> { enabled_repositories })
     |> Jsont.Object.mem "enabled_repositories"
-         Get_copilot_coding_agent_permissions_organization_response_enabled_repositories
+         Set_copilot_coding_agent_permissions_organization_body_enabled_repositories
          .jsont ~enc:(fun (r : t) -> r.enabled_repositories)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

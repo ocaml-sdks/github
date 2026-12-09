@@ -149,29 +149,18 @@ module Artifact_deployment_record_runtime_risks_item =
   Schemas_orgs.Artifact_deployment_record_runtime_risks_item
 
 module Code_of_conduct = Schemas_3461482c.Code_of_conduct
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_mode
-
-module
-  Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
-  Schemas_f13e2d82
-  .Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-
 module Custom_property = Schemas_7330a49a.Custom_property
 
 module Custom_property_batch_item_payload =
   Schemas_orgs.Custom_property_batch_item_payload
 
-module Custom_property_batch_item_payload_default_value =
-  Schemas_orgs.Custom_property_batch_item_payload_default_value
-
 module Custom_property_default_value =
   Schemas_7330a49a.Custom_property_default_value
 
 module Custom_property_set_payload = Schemas_orgs.Custom_property_set_payload
+
+module Custom_property_set_payload_default_value =
+  Schemas_orgs.Custom_property_set_payload_default_value
 
 module Custom_property_source_type =
   Schemas_7330a49a.Custom_property_source_type
@@ -239,15 +228,6 @@ module Org_repo_custom_property_values =
 module Organization_create_issue_field =
   Schemas_orgs.Organization_create_issue_field
 
-module Organization_create_issue_field_data_type =
-  Schemas_48cbc486.Organization_create_issue_field_data_type
-
-module Organization_create_issue_field_options_item =
-  Schemas_48cbc486.Organization_create_issue_field_options_item
-
-module Organization_create_issue_field_options_item_color =
-  Schemas_48cbc486.Organization_create_issue_field_options_item_color
-
 module Organization_create_issue_field_visibility =
   Schemas_orgs.Organization_create_issue_field_visibility
 
@@ -264,15 +244,14 @@ module Organization_invitation = Schemas_0c32f198.Organization_invitation
 module Organization_programmatic_access_grant =
   Schemas_orgs.Organization_programmatic_access_grant
 
+module Organization_programmatic_access_grant_permissions =
+  Schemas_orgs.Organization_programmatic_access_grant_permissions
+
+module Organization_programmatic_access_grant_repository_selection =
+  Schemas_orgs.Organization_programmatic_access_grant_repository_selection
+
 module Organization_programmatic_access_grant_request =
   Schemas_orgs.Organization_programmatic_access_grant_request
-
-module Organization_programmatic_access_grant_request_permissions =
-  Schemas_orgs.Organization_programmatic_access_grant_request_permissions
-
-module Organization_programmatic_access_grant_request_repository_selection =
-  Schemas_orgs
-  .Organization_programmatic_access_grant_request_repository_selection
 
 module Organization_role = Schemas_orgs.Organization_role
 module Organization_role_base_role = Schemas_orgs.Organization_role_base_role
@@ -281,9 +260,6 @@ module Organization_simple = Schemas_958624df.Organization_simple
 
 module Organization_update_issue_field =
   Schemas_orgs.Organization_update_issue_field
-
-module Organization_update_issue_field_options_item =
-  Schemas_48cbc486.Organization_update_issue_field_options_item
 
 module Organization_update_issue_field_visibility =
   Schemas_orgs.Organization_update_issue_field_visibility
@@ -299,11 +275,11 @@ module Security_and_analysis = Schemas_4fdb5627.Security_and_analysis
 module Security_and_analysis_advanced_security =
   Schemas_4fdb5627.Security_and_analysis_advanced_security
 
-module Security_and_analysis_advanced_security_status =
-  Schemas_4fdb5627.Security_and_analysis_advanced_security_status
-
 module Security_and_analysis_code_security =
   Schemas_4fdb5627.Security_and_analysis_code_security
+
+module Security_and_analysis_code_security_status =
+  Schemas_4fdb5627.Security_and_analysis_code_security_status
 
 module Security_and_analysis_dependabot_security_updates =
   Schemas_4fdb5627.Security_and_analysis_dependabot_security_updates
@@ -320,6 +296,16 @@ module
   Schemas_4fdb5627
   .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item
 
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+
+module
+  Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type =
+  Schemas_f13e2d82
+  .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+
 module Simple_user = Schemas_9dead1de.Simple_user
 module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
@@ -330,11 +316,24 @@ module Team_role_assignment_assignment =
   Schemas_orgs.Team_role_assignment_assignment
 
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
+
+module User_create_issue_field_data_type =
+  Schemas_48cbc486.User_create_issue_field_data_type
+
+module User_create_issue_field_options_item =
+  Schemas_48cbc486.User_create_issue_field_options_item
+
+module User_create_issue_field_options_item_color =
+  Schemas_48cbc486.User_create_issue_field_options_item_color
+
 module User_role_assignment = Schemas_orgs.User_role_assignment
 
 module User_role_assignment_assignment =
   Schemas_orgs.User_role_assignment_assignment
+
+module User_update_issue_field_options_item =
+  Schemas_48cbc486.User_update_issue_field_options_item
 
 module Webhook_config = Schemas_066cbf59.Webhook_config
 
@@ -2304,7 +2303,7 @@ module Api_insights_subject_stats_item = struct
     }
 end
 
-module Api_insights_get_subject_stats_sort_item = struct
+module Api_insights_get_user_stats_sort_item = struct
   type t =
     | Last_rate_limited_timestamp
     | Last_request_timestamp
@@ -2330,7 +2329,7 @@ module Api_insights_get_subject_stats_sort_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Api_insights_get_subject_stats_sort_item" ~dec:of_string
+    Jsont.map ~kind:"Api_insights_get_user_stats_sort_item" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -2704,7 +2703,11 @@ module Review_pat_grant_requests_in_bulk_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?pat_request_ids ~action ?reason () =
-    { pat_request_ids; action; reason }
+    {
+      pat_request_ids;
+      action;
+      reason = Stdlib.Option.map Stdlib.Option.some reason;
+    }
 end
 
 module Review_pat_grant_request_body_action = struct
@@ -2741,7 +2744,8 @@ module Review_pat_grant_request_body = struct
          ~enc:(fun (r : t) -> r.reason)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?reason () = { action; reason }
+  let make ~action ?reason () =
+    { action; reason = Stdlib.Option.map Stdlib.Option.some reason }
 end
 
 module Update_pat_accesses_body = struct
@@ -2758,7 +2762,7 @@ module Update_pat_accesses_body = struct
          ~enc:(fun (r : t) -> r.pat_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ~pat_ids () = { action; pat_ids }
+  let make ~pat_ids () = { action = "revoke"; pat_ids }
 end
 
 module Update_pat_access_body = struct
@@ -2770,7 +2774,7 @@ module Update_pat_access_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action () = { action }
+  let make () = { action = "revoke" }
 end
 
 module External_properties_for_repos_register_organization_app_installation_body =
@@ -3088,7 +3092,7 @@ module Update_membership_for_authenticated_user_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~state () = { state }
+  let make () = { state = "active" }
 end
 
 let list ?since ?per_page () =
@@ -3626,7 +3630,7 @@ let api_insights_get_subject_stats ~org ~min_timestamp ?max_timestamp ?page
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt_list "sort"
-             Api_insights_get_subject_stats_sort_item.to_string sort;
+             Api_insights_get_user_stats_sort_item.to_string sort;
            Openapi_runtime.Query.opt "subject_name_substring" Stdlib.Fun.id
              subject_name_substring;
          ])
@@ -3778,7 +3782,7 @@ let api_insights_get_user_stats ~org ~user_id ~min_timestamp ?max_timestamp
            Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt_list "sort"
-             Api_insights_get_subject_stats_sort_item.to_string sort;
+             Api_insights_get_user_stats_sort_item.to_string sort;
            Openapi_runtime.Query.opt "actor_name_substring" Stdlib.Fun.id
              actor_name_substring;
          ])

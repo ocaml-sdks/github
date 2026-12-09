@@ -5,7 +5,7 @@
 (** @canonical Github_api.Webhook_dependabot_alert_reintroduced *)
 module Webhook_dependabot_alert_reintroduced : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["reintroduced"]: [make] sets it. *)
     alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
     installation : Schemas_webhooks.Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
@@ -22,7 +22,6 @@ module Webhook_dependabot_alert_reintroduced : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Schemas_cfc8bf20.Dependabot_alert.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -37,7 +36,7 @@ end
 (** @canonical Github_api.Webhook_dependabot_alert_reopened *)
 module Webhook_dependabot_alert_reopened : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["reopened"]: [make] sets it. *)
     alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
     installation : Schemas_webhooks.Simple_installation.t option;
         (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
@@ -54,7 +53,6 @@ module Webhook_dependabot_alert_reopened : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Schemas_cfc8bf20.Dependabot_alert.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -81,14 +79,10 @@ module Dependabot_alert_withdrawn_webhook_dependency : sig
 An empty string can indicate an unconstrained dependency. The stored value is limited to 64 bytes; longer requirements may have been truncated and may no longer form a complete, valid version constraint.
 
 When multiple vulnerable versions of a dependency correspond to the same alert, this field contains one recorded version or constraint and may not represent all vulnerable versions. *)
-    scope :
-      Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency_scope.t
-      option;
+    scope : Schemas_cfc8bf20.Dependabot_alert_dependency_scope.t option;
         (** The execution scope of the vulnerable dependency. *)
     relationship :
-      Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency_relationship
-      .t
-      option;
+      Schemas_cfc8bf20.Dependabot_alert_dependency_relationship.t option;
         (** The vulnerable dependency's relationship to your project.
 
 {b Note:} We are rolling out support for dependency relationship across ecosystems. This value will be "unknown" for all dependencies in unsupported ecosystems. *)
@@ -101,10 +95,8 @@ When multiple vulnerable versions of a dependency correspond to the same alert, 
     package:Schemas_cfc8bf20.Dependabot_alert_package.t ->
     ?manifest_path:string ->
     ?version_requirement:string ->
-    ?scope:Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency_scope.t ->
-    ?relationship:
-      Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency_relationship
-      .t ->
+    ?scope:Schemas_cfc8bf20.Dependabot_alert_dependency_scope.t ->
+    ?relationship:Schemas_cfc8bf20.Dependabot_alert_dependency_relationship.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -171,7 +163,7 @@ end
 (** @canonical Github_api.Webhook_dependabot_alert_withdrawn *)
 module Webhook_dependabot_alert_withdrawn : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["withdrawn"]: [make] sets it. *)
     alert : Dependabot_alert_withdrawn_webhook.t;
         (** Identifiers for a withdrawn Dependabot alert, captured before deletion so that consumers can reconcile external records. This is not a full alert representation. *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -189,7 +181,6 @@ module Webhook_dependabot_alert_withdrawn : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     alert:Dependabot_alert_withdrawn_webhook.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -240,7 +231,7 @@ end
 (** @canonical Github_api.Webhook_deploy_key_created *)
 module Webhook_deploy_key_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -258,7 +249,6 @@ module Webhook_deploy_key_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     key:Webhooks_deploy_key.t ->
@@ -273,7 +263,7 @@ end
 (** @canonical Github_api.Webhook_deploy_key_deleted *)
 module Webhook_deploy_key_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_webhooks.Simple_installation.t option;
@@ -291,7 +281,6 @@ module Webhook_deploy_key_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
     key:Webhooks_deploy_key.t ->
@@ -386,178 +375,143 @@ end
 
 (** The set of permissions for the GitHub app
 
-@canonical Github_api.Webhook_deployment_created_deployment_performed_via_github_app_permissions *)
-module
-  Webhook_deployment_created_deployment_performed_via_github_app_permissions : sig
+@canonical Github_api.Webhook_issues_locked_issue_performed_via_github_app_permissions *)
+module Webhook_issues_locked_issue_performed_via_github_app_permissions : sig
   type t = {
     actions :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     administration :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     checks :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     content_references :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     contents :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     deployments :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     discussions :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     emails :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     environments :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     issues :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     keys :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     members :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     metadata :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_administration :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_hooks :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_packages :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_plan :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_projects :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_secrets :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_self_hosted_runners :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_user_blocking :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     packages :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     pages :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     pull_requests :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     repository_hooks :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     repository_projects :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     secret_scanning_alerts :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     secrets :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     security_events :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     security_scanning_alert :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     single_file :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     statuses :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     vulnerability_alerts :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     workflows :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
   }
@@ -567,140 +521,106 @@ module
 
   val make :
     ?actions:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?administration:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?checks:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?content_references:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?contents:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?deployments:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?discussions:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?emails:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?environments:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?issues:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?keys:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?members:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?metadata:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_administration:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_hooks:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_packages:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_plan:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_projects:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_secrets:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_self_hosted_runners:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?organization_user_blocking:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?packages:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?pages:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?pull_requests:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?repository_hooks:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?repository_projects:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?secret_scanning_alerts:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?secrets:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?security_events:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?security_scanning_alert:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?single_file:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?statuses:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?vulnerability_alerts:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     ?workflows:
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t ->
     unit ->
     t
@@ -725,11 +645,9 @@ module Webhook_deployment_created_deployment_performed_via_github_app : sig
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions :
-      Webhook_deployment_created_deployment_performed_via_github_app_permissions
-      .t
-      option;
+      Webhook_issues_locked_issue_performed_via_github_app_permissions.t option;
         (** The set of permissions for the GitHub app *)
     slug : string option;  (** The slug name of the GitHub app *)
     updated_at : Ptime.t option;
@@ -750,10 +668,9 @@ module Webhook_deployment_created_deployment_performed_via_github_app : sig
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:
-      Webhook_deployment_created_deployment_performed_via_github_app_permissions
-      .t ->
+      Webhook_issues_locked_issue_performed_via_github_app_permissions.t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
     unit ->
@@ -767,7 +684,7 @@ end
 module Webhook_deployment_created_deployment : sig
   type t = {
     created_at : string;
-    creator : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    creator : Schemas_4ab6ada6.Webhooks_release_author.t option;
     description : string option;
     environment : string;
     id : int64;
@@ -793,7 +710,7 @@ module Webhook_deployment_created_deployment : sig
 
   val make :
     created_at:string ->
-    ?creator:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?creator:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?description:string ->
     environment:string ->
     id:int64 ->
@@ -876,10 +793,10 @@ module Webhook_deployment_created_workflow_run_conclusion : sig
   (** JSON codec. *)
 end
 
-(** Type of the [owner] member of {!Github_api.Webhook_deployment_created_workflow_run_head_repository.t}.
+(** Type of the [owner] member of {!Github_api.Webhook_deployment_created_workflow_run_repository.t}.
 
-@canonical Github_api.Webhook_deployment_created_workflow_run_head_repository_owner *)
-module Webhook_deployment_created_workflow_run_head_repository_owner : sig
+@canonical Github_api.Webhook_deployment_created_workflow_run_repository_owner *)
+module Webhook_deployment_created_workflow_run_repository_owner : sig
   type t = {
     avatar_url : string option;
     events_url : string option;
@@ -930,8 +847,8 @@ end
 
 (** Type of the [head_repository] member of {!Github_api.Webhook_deployment_created_workflow_run.t}.
 
-@canonical Github_api.Webhook_deployment_created_workflow_run_head_repository *)
-module Webhook_deployment_created_workflow_run_head_repository : sig
+@canonical Github_api.Webhook_deployment_created_workflow_run_repository *)
+module Webhook_deployment_created_workflow_run_repository : sig
   type t = {
     archive_url : string option;
     assignees_url : string option;
@@ -967,8 +884,7 @@ module Webhook_deployment_created_workflow_run_head_repository : sig
     name : string option;
     node_id : string option;
     notifications_url : string option;
-    owner :
-      Webhook_deployment_created_workflow_run_head_repository_owner.t option;
+    owner : Webhook_deployment_created_workflow_run_repository_owner.t option;
     private_ : bool option;
     pulls_url : string option;
     releases_url : string option;
@@ -1020,7 +936,7 @@ module Webhook_deployment_created_workflow_run_head_repository : sig
     ?name:string ->
     ?node_id:string ->
     ?notifications_url:string ->
-    ?owner:Webhook_deployment_created_workflow_run_head_repository_owner.t ->
+    ?owner:Webhook_deployment_created_workflow_run_repository_owner.t ->
     ?private_:bool ->
     ?pulls_url:string ->
     ?releases_url:string ->
@@ -1078,7 +994,7 @@ end
 @canonical Github_api.Webhook_deployment_created_workflow_run *)
 module Webhook_deployment_created_workflow_run : sig
   type t = {
-    actor : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    actor : Schemas_4ab6ada6.Webhooks_release_author.t option;
     artifacts_url : string option;
     cancel_url : string option;
     check_suite_id : int64;
@@ -1091,7 +1007,7 @@ module Webhook_deployment_created_workflow_run : sig
     head_branch : string;
     head_commit : Jsont.json option;
     head_repository :
-      Webhook_deployment_created_workflow_run_head_repository.t option;
+      Webhook_deployment_created_workflow_run_repository.t option;
     head_sha : string;
     html_url : string;
     id : int64;
@@ -1103,20 +1019,19 @@ module Webhook_deployment_created_workflow_run : sig
     previous_attempt_url : Jsont.json option;
     pull_requests :
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item
+      .Webhook_deployment_created_workflow_run_pull_requests_item
       .t
       list;
     referenced_workflows :
       Webhook_deployment_created_workflow_run_referenced_workflows_item.t list
       option;
-    repository :
-      Webhook_deployment_created_workflow_run_head_repository.t option;
+    repository : Webhook_deployment_created_workflow_run_repository.t option;
     rerun_url : string option;
     run_attempt : int;
     run_number : int;
     run_started_at : Ptime.t option;
     status : Webhook_deployment_created_workflow_run_status.t;
-    triggering_actor : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    triggering_actor : Schemas_4ab6ada6.Webhooks_release_author.t option;
     updated_at : Ptime.t option;
     url : string;
     workflow_id : int64;
@@ -1127,7 +1042,7 @@ module Webhook_deployment_created_workflow_run : sig
   (** JSON codec. *)
 
   val make :
-    ?actor:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?actor:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?artifacts_url:string ->
     ?cancel_url:string ->
     check_suite_id:int64 ->
@@ -1139,7 +1054,7 @@ module Webhook_deployment_created_workflow_run : sig
     event:string ->
     head_branch:string ->
     ?head_commit:Jsont.json ->
-    ?head_repository:Webhook_deployment_created_workflow_run_head_repository.t ->
+    ?head_repository:Webhook_deployment_created_workflow_run_repository.t ->
     head_sha:string ->
     html_url:string ->
     id:int64 ->
@@ -1151,18 +1066,18 @@ module Webhook_deployment_created_workflow_run : sig
     ?previous_attempt_url:Jsont.json ->
     pull_requests:
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item
+      .Webhook_deployment_created_workflow_run_pull_requests_item
       .t
       list ->
     ?referenced_workflows:
       Webhook_deployment_created_workflow_run_referenced_workflows_item.t list ->
-    ?repository:Webhook_deployment_created_workflow_run_head_repository.t ->
+    ?repository:Webhook_deployment_created_workflow_run_repository.t ->
     ?rerun_url:string ->
     run_attempt:int ->
     run_number:int ->
     ?run_started_at:Ptime.t ->
     status:Webhook_deployment_created_workflow_run_status.t ->
-    ?triggering_actor:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?triggering_actor:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?updated_at:Ptime.t ->
     url:string ->
     workflow_id:int64 ->
@@ -1175,7 +1090,7 @@ end
 (** @canonical Github_api.Webhook_deployment_created *)
 module Webhook_deployment_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     deployment : Webhook_deployment_created_deployment.t;
         (** The {{:https://docs.github.com/rest/deployments/deployments#list-deployments} deployment}. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -1195,7 +1110,6 @@ module Webhook_deployment_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     deployment:Webhook_deployment_created_deployment.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -1334,7 +1248,7 @@ module Webhooks_reviewers_item_reviewer : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t option;
+    type_ : Schemas_4ab6ada6.Webhooks_user_type.t option;
     url : string option;
   }
 
@@ -1361,7 +1275,7 @@ module Webhooks_reviewers_item_reviewer : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t ->
+    ?type_:Schemas_4ab6ada6.Webhooks_user_type.t ->
     ?url:string ->
     unit ->
     t
@@ -1449,10 +1363,10 @@ module Webhook_deployment_review_approved_workflow_job_runs_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [owner] member of {!Github_api.Webhook_deployment_review_approved_workflow_run_head_repository.t}.
+(** Type of the [owner] member of {!Github_api.Webhook_deployment_review_approved_workflow_run_repository.t}.
 
-@canonical Github_api.Webhook_deployment_review_approved_workflow_run_head_repository_owner *)
-module Webhook_deployment_review_approved_workflow_run_head_repository_owner : sig
+@canonical Github_api.Webhooks_sponsorship_maintainer *)
+module Webhooks_sponsorship_maintainer : sig
   type t = {
     avatar_url : string option;
     events_url : string option;
@@ -1505,8 +1419,8 @@ end
 
 (** Type of the [head_repository] member of {!Github_api.Webhook_deployment_review_approved_workflow_run.t}.
 
-@canonical Github_api.Webhook_deployment_review_approved_workflow_run_head_repository *)
-module Webhook_deployment_review_approved_workflow_run_head_repository : sig
+@canonical Github_api.Webhook_deployment_review_approved_workflow_run_repository *)
+module Webhook_deployment_review_approved_workflow_run_repository : sig
   type t = {
     archive_url : string option;
     assignees_url : string option;
@@ -1542,9 +1456,7 @@ module Webhook_deployment_review_approved_workflow_run_head_repository : sig
     name : string option;
     node_id : string option;
     notifications_url : string option;
-    owner :
-      Webhook_deployment_review_approved_workflow_run_head_repository_owner.t
-      option;
+    owner : Webhooks_sponsorship_maintainer.t option;
     private_ : bool option;
     pulls_url : string option;
     releases_url : string option;
@@ -1596,8 +1508,7 @@ module Webhook_deployment_review_approved_workflow_run_head_repository : sig
     ?name:string ->
     ?node_id:string ->
     ?notifications_url:string ->
-    ?owner:
-      Webhook_deployment_review_approved_workflow_run_head_repository_owner.t ->
+    ?owner:Webhooks_sponsorship_maintainer.t ->
     ?private_:bool ->
     ?pulls_url:string ->
     ?releases_url:string ->
@@ -1619,7 +1530,7 @@ end
 @canonical Github_api.Webhook_deployment_review_approved_workflow_run *)
 module Webhook_deployment_review_approved_workflow_run : sig
   type t = {
-    actor : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    actor : Schemas_4ab6ada6.Webhooks_release_author.t option;
     artifacts_url : string option;
     cancel_url : string option;
     check_suite_id : int64;
@@ -1632,7 +1543,7 @@ module Webhook_deployment_review_approved_workflow_run : sig
     head_branch : string;
     head_commit : Jsont.json option;
     head_repository :
-      Webhook_deployment_review_approved_workflow_run_head_repository.t option;
+      Webhook_deployment_review_approved_workflow_run_repository.t option;
     head_sha : string;
     html_url : string;
     id : int64;
@@ -1644,20 +1555,20 @@ module Webhook_deployment_review_approved_workflow_run : sig
     previous_attempt_url : string option;
     pull_requests :
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item
+      .Webhook_deployment_created_workflow_run_pull_requests_item
       .t
       list;
     referenced_workflows :
       Webhook_deployment_created_workflow_run_referenced_workflows_item.t list
       option;
     repository :
-      Webhook_deployment_review_approved_workflow_run_head_repository.t option;
+      Webhook_deployment_review_approved_workflow_run_repository.t option;
     rerun_url : string option;
     run_attempt : int;
     run_number : int;
     run_started_at : Ptime.t option;
     status : Webhook_deployment_created_workflow_run_status.t;
-    triggering_actor : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    triggering_actor : Schemas_4ab6ada6.Webhooks_release_author.t option;
     updated_at : Ptime.t option;
     url : string;
     workflow_id : int64;
@@ -1668,7 +1579,7 @@ module Webhook_deployment_review_approved_workflow_run : sig
   (** JSON codec. *)
 
   val make :
-    ?actor:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?actor:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?artifacts_url:string ->
     ?cancel_url:string ->
     check_suite_id:int64 ->
@@ -1681,7 +1592,7 @@ module Webhook_deployment_review_approved_workflow_run : sig
     head_branch:string ->
     ?head_commit:Jsont.json ->
     ?head_repository:
-      Webhook_deployment_review_approved_workflow_run_head_repository.t ->
+      Webhook_deployment_review_approved_workflow_run_repository.t ->
     head_sha:string ->
     html_url:string ->
     id:int64 ->
@@ -1693,19 +1604,18 @@ module Webhook_deployment_review_approved_workflow_run : sig
     ?previous_attempt_url:string ->
     pull_requests:
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item
+      .Webhook_deployment_created_workflow_run_pull_requests_item
       .t
       list ->
     ?referenced_workflows:
       Webhook_deployment_created_workflow_run_referenced_workflows_item.t list ->
-    ?repository:
-      Webhook_deployment_review_approved_workflow_run_head_repository.t ->
+    ?repository:Webhook_deployment_review_approved_workflow_run_repository.t ->
     ?rerun_url:string ->
     run_attempt:int ->
     run_number:int ->
     ?run_started_at:Ptime.t ->
     status:Webhook_deployment_created_workflow_run_status.t ->
-    ?triggering_actor:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?triggering_actor:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?updated_at:Ptime.t ->
     url:string ->
     workflow_id:int64 ->
@@ -1718,7 +1628,7 @@ end
 (** @canonical Github_api.Webhook_deployment_review_approved *)
 module Webhook_deployment_review_approved : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["approved"]: [make] sets it. *)
     approver : Webhooks_approver.t option;
     comment : string option;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -1742,7 +1652,6 @@ module Webhook_deployment_review_approved : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?approver:Webhooks_approver.t ->
     ?comment:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
@@ -1820,7 +1729,7 @@ end
 @canonical Github_api.Webhook_deployment_review_rejected_workflow_run *)
 module Webhook_deployment_review_rejected_workflow_run : sig
   type t = {
-    actor : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    actor : Schemas_4ab6ada6.Webhooks_release_author.t option;
     artifacts_url : string option;
     cancel_url : string option;
     check_suite_id : int64;
@@ -1832,7 +1741,7 @@ module Webhook_deployment_review_rejected_workflow_run : sig
     head_branch : string;
     head_commit : Jsont.json option;
     head_repository :
-      Webhook_deployment_review_approved_workflow_run_head_repository.t option;
+      Webhook_deployment_review_approved_workflow_run_repository.t option;
     head_sha : string;
     html_url : string;
     id : int64;
@@ -1844,20 +1753,20 @@ module Webhook_deployment_review_rejected_workflow_run : sig
     previous_attempt_url : string option;
     pull_requests :
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item
+      .Webhook_deployment_created_workflow_run_pull_requests_item
       .t
       list;
     referenced_workflows :
       Webhook_deployment_created_workflow_run_referenced_workflows_item.t list
       option;
     repository :
-      Webhook_deployment_review_approved_workflow_run_head_repository.t option;
+      Webhook_deployment_review_approved_workflow_run_repository.t option;
     rerun_url : string option;
     run_attempt : int;
     run_number : int;
     run_started_at : Ptime.t option;
     status : Webhook_deployment_review_rejected_workflow_run_status.t;
-    triggering_actor : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    triggering_actor : Schemas_4ab6ada6.Webhooks_release_author.t option;
     updated_at : Ptime.t option;
     url : string;
     workflow_id : int64;
@@ -1869,7 +1778,7 @@ module Webhook_deployment_review_rejected_workflow_run : sig
   (** JSON codec. *)
 
   val make :
-    ?actor:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?actor:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?artifacts_url:string ->
     ?cancel_url:string ->
     check_suite_id:int64 ->
@@ -1881,7 +1790,7 @@ module Webhook_deployment_review_rejected_workflow_run : sig
     head_branch:string ->
     ?head_commit:Jsont.json ->
     ?head_repository:
-      Webhook_deployment_review_approved_workflow_run_head_repository.t ->
+      Webhook_deployment_review_approved_workflow_run_repository.t ->
     head_sha:string ->
     html_url:string ->
     id:int64 ->
@@ -1893,19 +1802,18 @@ module Webhook_deployment_review_rejected_workflow_run : sig
     ?previous_attempt_url:string ->
     pull_requests:
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item
+      .Webhook_deployment_created_workflow_run_pull_requests_item
       .t
       list ->
     ?referenced_workflows:
       Webhook_deployment_created_workflow_run_referenced_workflows_item.t list ->
-    ?repository:
-      Webhook_deployment_review_approved_workflow_run_head_repository.t ->
+    ?repository:Webhook_deployment_review_approved_workflow_run_repository.t ->
     ?rerun_url:string ->
     run_attempt:int ->
     run_number:int ->
     ?run_started_at:Ptime.t ->
     status:Webhook_deployment_review_rejected_workflow_run_status.t ->
-    ?triggering_actor:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?triggering_actor:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?updated_at:Ptime.t ->
     url:string ->
     workflow_id:int64 ->
@@ -1919,7 +1827,7 @@ end
 (** @canonical Github_api.Webhook_deployment_review_rejected *)
 module Webhook_deployment_review_rejected : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["rejected"]: [make] sets it. *)
     approver : Webhooks_approver.t option;
     comment : string option;
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -1943,7 +1851,6 @@ module Webhook_deployment_review_rejected : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?approver:Webhooks_approver.t ->
     ?comment:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
@@ -1986,7 +1893,7 @@ module Webhooks_user : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t option;
+    type_ : Schemas_4ab6ada6.Webhooks_user_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -2014,7 +1921,7 @@ module Webhooks_user : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t ->
+    ?type_:Schemas_4ab6ada6.Webhooks_user_type.t ->
     ?url:string ->
     ?user_view_type:string ->
     unit ->
@@ -2046,7 +1953,7 @@ module Webhook_deployment_review_requested_reviewers_item_reviewer : sig
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t option;
+    type_ : Schemas_4ab6ada6.Webhooks_user_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -2074,7 +1981,7 @@ module Webhook_deployment_review_requested_reviewers_item_reviewer : sig
     ?site_admin:bool ->
     ?starred_url:string ->
     ?subscriptions_url:string ->
-    ?type_:Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t ->
+    ?type_:Schemas_4ab6ada6.Webhooks_user_type.t ->
     ?url:string ->
     ?user_view_type:string ->
     unit ->
@@ -2159,7 +2066,7 @@ end
 @canonical Github_api.Webhook_deployment_review_requested_workflow_run *)
 module Webhook_deployment_review_requested_workflow_run : sig
   type t = {
-    actor : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    actor : Schemas_4ab6ada6.Webhooks_release_author.t option;
     artifacts_url : string option;
     cancel_url : string option;
     check_suite_id : int64;
@@ -2171,7 +2078,7 @@ module Webhook_deployment_review_requested_workflow_run : sig
     head_branch : string;
     head_commit : Jsont.json option;
     head_repository :
-      Webhook_deployment_review_approved_workflow_run_head_repository.t option;
+      Webhook_deployment_review_approved_workflow_run_repository.t option;
     head_sha : string;
     html_url : string;
     id : int64;
@@ -2183,20 +2090,20 @@ module Webhook_deployment_review_requested_workflow_run : sig
     previous_attempt_url : string option;
     pull_requests :
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item
+      .Webhook_deployment_created_workflow_run_pull_requests_item
       .t
       list;
     referenced_workflows :
       Webhook_deployment_created_workflow_run_referenced_workflows_item.t list
       option;
     repository :
-      Webhook_deployment_review_approved_workflow_run_head_repository.t option;
+      Webhook_deployment_review_approved_workflow_run_repository.t option;
     rerun_url : string option;
     run_attempt : int;
     run_number : int;
     run_started_at : Ptime.t option;
     status : Webhook_deployment_created_workflow_run_status.t;
-    triggering_actor : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    triggering_actor : Schemas_4ab6ada6.Webhooks_release_author.t option;
     updated_at : Ptime.t option;
     url : string;
     workflow_id : int64;
@@ -2208,7 +2115,7 @@ module Webhook_deployment_review_requested_workflow_run : sig
   (** JSON codec. *)
 
   val make :
-    ?actor:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?actor:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?artifacts_url:string ->
     ?cancel_url:string ->
     check_suite_id:int64 ->
@@ -2220,7 +2127,7 @@ module Webhook_deployment_review_requested_workflow_run : sig
     head_branch:string ->
     ?head_commit:Jsont.json ->
     ?head_repository:
-      Webhook_deployment_review_approved_workflow_run_head_repository.t ->
+      Webhook_deployment_review_approved_workflow_run_repository.t ->
     head_sha:string ->
     html_url:string ->
     id:int64 ->
@@ -2232,19 +2139,18 @@ module Webhook_deployment_review_requested_workflow_run : sig
     ?previous_attempt_url:string ->
     pull_requests:
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item
+      .Webhook_deployment_created_workflow_run_pull_requests_item
       .t
       list ->
     ?referenced_workflows:
       Webhook_deployment_created_workflow_run_referenced_workflows_item.t list ->
-    ?repository:
-      Webhook_deployment_review_approved_workflow_run_head_repository.t ->
+    ?repository:Webhook_deployment_review_approved_workflow_run_repository.t ->
     ?rerun_url:string ->
     run_attempt:int ->
     run_number:int ->
     ?run_started_at:Ptime.t ->
     status:Webhook_deployment_created_workflow_run_status.t ->
-    ?triggering_actor:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?triggering_actor:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?updated_at:Ptime.t ->
     url:string ->
     workflow_id:int64 ->
@@ -2258,7 +2164,7 @@ end
 (** @canonical Github_api.Webhook_deployment_review_requested *)
 module Webhook_deployment_review_requested : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["requested"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     environment : string;
@@ -2280,7 +2186,6 @@ module Webhook_deployment_review_requested : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     environment:string ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -2486,11 +2391,9 @@ module Webhook_deployment_status_created_deployment_performed_via_github_app : s
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions :
-      Webhook_deployment_created_deployment_performed_via_github_app_permissions
-      .t
-      option;
+      Webhook_issues_locked_issue_performed_via_github_app_permissions.t option;
         (** The set of permissions for the GitHub app *)
     slug : string option;  (** The slug name of the GitHub app *)
     updated_at : Ptime.t option;
@@ -2511,10 +2414,9 @@ module Webhook_deployment_status_created_deployment_performed_via_github_app : s
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:
-      Webhook_deployment_created_deployment_performed_via_github_app_permissions
-      .t ->
+      Webhook_issues_locked_issue_performed_via_github_app_permissions.t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
     unit ->
@@ -2528,7 +2430,7 @@ end
 module Webhook_deployment_status_created_deployment : sig
   type t = {
     created_at : string;
-    creator : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    creator : Schemas_4ab6ada6.Webhooks_release_author.t option;
     description : string option;
     environment : string;
     id : int64;
@@ -2555,7 +2457,7 @@ module Webhook_deployment_status_created_deployment : sig
 
   val make :
     created_at:string ->
-    ?creator:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?creator:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?description:string ->
     environment:string ->
     id:int64 ->
@@ -2665,11 +2567,9 @@ module
     id : int64 option;  (** Unique identifier of the GitHub app *)
     name : string;  (** The name of the GitHub app *)
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions :
-      Webhook_deployment_created_deployment_performed_via_github_app_permissions
-      .t
-      option;
+      Webhook_issues_locked_issue_performed_via_github_app_permissions.t option;
         (** The set of permissions for the GitHub app *)
     slug : string option;  (** The slug name of the GitHub app *)
     updated_at : Ptime.t option;
@@ -2690,10 +2590,9 @@ module
     ?id:int64 ->
     name:string ->
     node_id:string ->
-    ?owner:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?owner:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?permissions:
-      Webhook_deployment_created_deployment_performed_via_github_app_permissions
-      .t ->
+      Webhook_issues_locked_issue_performed_via_github_app_permissions.t ->
     ?slug:string ->
     ?updated_at:Ptime.t ->
     unit ->
@@ -2707,7 +2606,7 @@ end
 module Webhook_deployment_status_created_deployment_status : sig
   type t = {
     created_at : string;
-    creator : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    creator : Schemas_4ab6ada6.Webhooks_release_author.t option;
     deployment_url : string;
     description : string;
         (** The optional human-readable description added to the status. *)
@@ -2734,7 +2633,7 @@ module Webhook_deployment_status_created_deployment_status : sig
 
   val make :
     created_at:string ->
-    ?creator:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?creator:Schemas_4ab6ada6.Webhooks_release_author.t ->
     deployment_url:string ->
     description:string ->
     environment:string ->
@@ -2785,7 +2684,7 @@ end
 @canonical Github_api.Webhook_deployment_status_created_workflow_run *)
 module Webhook_deployment_status_created_workflow_run : sig
   type t = {
-    actor : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    actor : Schemas_4ab6ada6.Webhooks_release_author.t option;
     artifacts_url : string option;
     cancel_url : string option;
     check_suite_id : int64;
@@ -2799,7 +2698,7 @@ module Webhook_deployment_status_created_workflow_run : sig
     head_branch : string;
     head_commit : Jsont.json option;
     head_repository :
-      Webhook_deployment_created_workflow_run_head_repository.t option;
+      Webhook_deployment_created_workflow_run_repository.t option;
     head_sha : string;
     html_url : string;
     id : int64;
@@ -2811,20 +2710,19 @@ module Webhook_deployment_status_created_workflow_run : sig
     previous_attempt_url : Jsont.json option;
     pull_requests :
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item
+      .Webhook_deployment_created_workflow_run_pull_requests_item
       .t
       list;
     referenced_workflows :
       Webhook_deployment_created_workflow_run_referenced_workflows_item.t list
       option;
-    repository :
-      Webhook_deployment_created_workflow_run_head_repository.t option;
+    repository : Webhook_deployment_created_workflow_run_repository.t option;
     rerun_url : string option;
     run_attempt : int;
     run_number : int;
     run_started_at : Ptime.t option;
     status : Webhook_deployment_created_workflow_run_status.t;
-    triggering_actor : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    triggering_actor : Schemas_4ab6ada6.Webhooks_release_author.t option;
     updated_at : Ptime.t option;
     url : string;
     workflow_id : int64;
@@ -2835,7 +2733,7 @@ module Webhook_deployment_status_created_workflow_run : sig
   (** JSON codec. *)
 
   val make :
-    ?actor:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?actor:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?artifacts_url:string ->
     ?cancel_url:string ->
     check_suite_id:int64 ->
@@ -2847,7 +2745,7 @@ module Webhook_deployment_status_created_workflow_run : sig
     event:string ->
     head_branch:string ->
     ?head_commit:Jsont.json ->
-    ?head_repository:Webhook_deployment_created_workflow_run_head_repository.t ->
+    ?head_repository:Webhook_deployment_created_workflow_run_repository.t ->
     head_sha:string ->
     html_url:string ->
     id:int64 ->
@@ -2859,18 +2757,18 @@ module Webhook_deployment_status_created_workflow_run : sig
     ?previous_attempt_url:Jsont.json ->
     pull_requests:
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_pull_requests_item
+      .Webhook_deployment_created_workflow_run_pull_requests_item
       .t
       list ->
     ?referenced_workflows:
       Webhook_deployment_created_workflow_run_referenced_workflows_item.t list ->
-    ?repository:Webhook_deployment_created_workflow_run_head_repository.t ->
+    ?repository:Webhook_deployment_created_workflow_run_repository.t ->
     ?rerun_url:string ->
     run_attempt:int ->
     run_number:int ->
     ?run_started_at:Ptime.t ->
     status:Webhook_deployment_created_workflow_run_status.t ->
-    ?triggering_actor:Schemas_4ab6ada6.Discussion_answer_chosen_by.t ->
+    ?triggering_actor:Schemas_4ab6ada6.Webhooks_release_author.t ->
     ?updated_at:Ptime.t ->
     url:string ->
     workflow_id:int64 ->
@@ -2883,7 +2781,7 @@ end
 (** @canonical Github_api.Webhook_deployment_status_created *)
 module Webhook_deployment_status_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     check_run : Webhook_deployment_status_created_check_run.t option;
     deployment : Webhook_deployment_status_created_deployment.t;
         (** The {{:https://docs.github.com/rest/deployments/deployments#list-deployments} deployment}. *)
@@ -2906,7 +2804,6 @@ module Webhook_deployment_status_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?check_run:Webhook_deployment_status_created_check_run.t ->
     deployment:Webhook_deployment_status_created_deployment.t ->
     deployment_status:Webhook_deployment_status_created_deployment_status.t ->
@@ -2968,7 +2865,7 @@ end
 (** @canonical Github_api.Webhook_discussion_answered *)
 module Webhook_discussion_answered : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["answered"]: [make] sets it. *)
     answer : Webhooks_answer.t;
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
@@ -2987,7 +2884,6 @@ module Webhook_discussion_answered : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     answer:Webhooks_answer.t ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
@@ -3030,7 +2926,7 @@ end
 (** @canonical Github_api.Webhook_discussion_category_changed *)
 module Webhook_discussion_category_changed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["category_changed"]: [make] sets it. *)
     changes : Webhook_discussion_category_changed_changes.t;
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
@@ -3049,7 +2945,6 @@ module Webhook_discussion_category_changed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Webhook_discussion_category_changed_changes.t ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
@@ -3065,7 +2960,7 @@ end
 (** @canonical Github_api.Webhook_discussion_closed *)
 module Webhook_discussion_closed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["closed"]: [make] sets it. *)
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3083,7 +2978,6 @@ module Webhook_discussion_closed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3141,7 +3035,7 @@ end
 (** @canonical Github_api.Webhook_discussion_comment_created *)
 module Webhook_discussion_comment_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     comment : Webhooks_comment.t;
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
@@ -3160,7 +3054,6 @@ module Webhook_discussion_comment_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     comment:Webhooks_comment.t ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
@@ -3176,7 +3069,7 @@ end
 (** @canonical Github_api.Webhook_discussion_comment_deleted *)
 module Webhook_discussion_comment_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     comment : Webhooks_comment.t;
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
@@ -3195,7 +3088,6 @@ module Webhook_discussion_comment_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     comment:Webhooks_comment.t ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
@@ -3210,8 +3102,8 @@ end
 
 (** Type of the [body] member of {!Github_api.Webhook_discussion_comment_edited_changes.t}.
 
-@canonical Github_api.Webhook_discussion_comment_edited_changes_body *)
-module Webhook_discussion_comment_edited_changes_body : sig
+@canonical Github_api.Webhook_discussion_edited_changes_body *)
+module Webhook_discussion_edited_changes_body : sig
   type t = { from : string }
 
   val jsont : t Jsont.t
@@ -3225,19 +3117,19 @@ end
 
 @canonical Github_api.Webhook_discussion_comment_edited_changes *)
 module Webhook_discussion_comment_edited_changes : sig
-  type t = { body : Webhook_discussion_comment_edited_changes_body.t }
+  type t = { body : Webhook_discussion_edited_changes_body.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : body:Webhook_discussion_comment_edited_changes_body.t -> unit -> t
+  val make : body:Webhook_discussion_edited_changes_body.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** @canonical Github_api.Webhook_discussion_comment_edited *)
 module Webhook_discussion_comment_edited : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["edited"]: [make] sets it. *)
     changes : Webhook_discussion_comment_edited_changes.t;
     comment : Webhooks_comment.t;
     discussion : Schemas_4ab6ada6.Discussion.t;
@@ -3257,7 +3149,6 @@ module Webhook_discussion_comment_edited : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Webhook_discussion_comment_edited_changes.t ->
     comment:Webhooks_comment.t ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
@@ -3274,7 +3165,7 @@ end
 (** @canonical Github_api.Webhook_discussion_created *)
 module Webhook_discussion_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3292,7 +3183,6 @@ module Webhook_discussion_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3307,7 +3197,7 @@ end
 (** @canonical Github_api.Webhook_discussion_deleted *)
 module Webhook_discussion_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3325,7 +3215,6 @@ module Webhook_discussion_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3342,16 +3231,16 @@ end
 @canonical Github_api.Webhook_discussion_edited_changes *)
 module Webhook_discussion_edited_changes : sig
   type t = {
-    body : Webhook_discussion_comment_edited_changes_body.t option;
-    title : Webhook_discussion_comment_edited_changes_body.t option;
+    body : Webhook_discussion_edited_changes_body.t option;
+    title : Webhook_discussion_edited_changes_body.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?body:Webhook_discussion_comment_edited_changes_body.t ->
-    ?title:Webhook_discussion_comment_edited_changes_body.t ->
+    ?body:Webhook_discussion_edited_changes_body.t ->
+    ?title:Webhook_discussion_edited_changes_body.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -3360,7 +3249,7 @@ end
 (** @canonical Github_api.Webhook_discussion_edited *)
 module Webhook_discussion_edited : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["edited"]: [make] sets it. *)
     changes : Webhook_discussion_edited_changes.t option;
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
@@ -3379,7 +3268,6 @@ module Webhook_discussion_edited : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?changes:Webhook_discussion_edited_changes.t ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
@@ -3432,7 +3320,7 @@ end
 (** @canonical Github_api.Webhook_discussion_labeled *)
 module Webhook_discussion_labeled : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["labeled"]: [make] sets it. *)
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3451,7 +3339,6 @@ module Webhook_discussion_labeled : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3467,7 +3354,7 @@ end
 (** @canonical Github_api.Webhook_discussion_locked *)
 module Webhook_discussion_locked : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["locked"]: [make] sets it. *)
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3485,7 +3372,6 @@ module Webhook_discussion_locked : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3500,7 +3386,7 @@ end
 (** @canonical Github_api.Webhook_discussion_pinned *)
 module Webhook_discussion_pinned : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["pinned"]: [make] sets it. *)
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3518,7 +3404,6 @@ module Webhook_discussion_pinned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3533,7 +3418,7 @@ end
 (** @canonical Github_api.Webhook_discussion_reopened *)
 module Webhook_discussion_reopened : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["reopened"]: [make] sets it. *)
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3551,7 +3436,6 @@ module Webhook_discussion_reopened : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3588,7 +3472,7 @@ end
 (** @canonical Github_api.Webhook_discussion_transferred *)
 module Webhook_discussion_transferred : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["transferred"]: [make] sets it. *)
     changes : Webhook_discussion_transferred_changes.t;
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
@@ -3607,7 +3491,6 @@ module Webhook_discussion_transferred : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     changes:Webhook_discussion_transferred_changes.t ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
@@ -3623,7 +3506,7 @@ end
 (** @canonical Github_api.Webhook_discussion_unanswered *)
 module Webhook_discussion_unanswered : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["unanswered"]: [make] sets it. *)
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
     old_answer : Webhooks_answer.t;
@@ -3638,7 +3521,6 @@ module Webhook_discussion_unanswered : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     old_answer:Webhooks_answer.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -3652,7 +3534,7 @@ end
 (** @canonical Github_api.Webhook_discussion_unlabeled *)
 module Webhook_discussion_unlabeled : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["unlabeled"]: [make] sets it. *)
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3671,7 +3553,6 @@ module Webhook_discussion_unlabeled : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3687,7 +3568,7 @@ end
 (** @canonical Github_api.Webhook_discussion_unlocked *)
 module Webhook_discussion_unlocked : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["unlocked"]: [make] sets it. *)
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3705,7 +3586,6 @@ module Webhook_discussion_unlocked : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -3720,7 +3600,7 @@ end
 (** @canonical Github_api.Webhook_discussion_unpinned *)
 module Webhook_discussion_unpinned : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["unpinned"]: [make] sets it. *)
     discussion : Schemas_4ab6ada6.Discussion.t;
         (** A Discussion in a repository. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
@@ -3738,7 +3618,6 @@ module Webhook_discussion_unpinned : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     discussion:Schemas_4ab6ada6.Discussion.t ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     ?installation:Schemas_webhooks.Simple_installation.t ->
@@ -4074,14 +3953,14 @@ end
 (** @canonical Github_api.Webhook_github_app_authorization_revoked *)
 module Webhook_github_app_authorization_revoked : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["revoked"]: [make] sets it. *)
     sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : action:string -> sender:Schemas_9dead1de.Simple_user.t -> unit -> t
+  val make : sender:Schemas_9dead1de.Simple_user.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -4193,7 +4072,7 @@ end
 (** @canonical Github_api.Webhook_installation_created *)
 module Webhook_installation_created : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["created"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_a1d62ef6.Installation.t;  (** Installation *)
@@ -4211,7 +4090,6 @@ module Webhook_installation_created : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     installation:Schemas_a1d62ef6.Installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -4227,7 +4105,7 @@ end
 (** @canonical Github_api.Webhook_installation_deleted *)
 module Webhook_installation_deleted : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_a1d62ef6.Installation.t;  (** Installation *)
@@ -4245,7 +4123,6 @@ module Webhook_installation_deleted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     installation:Schemas_a1d62ef6.Installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -4262,6 +4139,7 @@ end
 module Webhook_installation_new_permissions_accepted : sig
   type t = {
     action : string;
+        (** Always ["new_permissions_accepted"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_a1d62ef6.Installation.t;  (** Installation *)
@@ -4279,7 +4157,6 @@ module Webhook_installation_new_permissions_accepted : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     installation:Schemas_a1d62ef6.Installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -4340,7 +4217,7 @@ end
 (** @canonical Github_api.Webhook_installation_repositories_added *)
 module Webhook_installation_repositories_added : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["added"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_a1d62ef6.Installation.t;  (** Installation *)
@@ -4363,7 +4240,6 @@ module Webhook_installation_repositories_added : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     installation:Schemas_a1d62ef6.Installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -4382,7 +4258,7 @@ end
 (** @canonical Github_api.Webhook_installation_repositories_removed *)
 module Webhook_installation_repositories_removed : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["removed"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_a1d62ef6.Installation.t;  (** Installation *)
@@ -4404,7 +4280,6 @@ module Webhook_installation_repositories_removed : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     installation:Schemas_a1d62ef6.Installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
@@ -4422,7 +4297,7 @@ end
 (** @canonical Github_api.Webhook_installation_suspend *)
 module Webhook_installation_suspend : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["suspend"]: [make] sets it. *)
     enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
         (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
     installation : Schemas_a1d62ef6.Installation.t;  (** Installation *)
@@ -4440,7 +4315,6 @@ module Webhook_installation_suspend : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
     installation:Schemas_a1d62ef6.Installation.t ->
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->

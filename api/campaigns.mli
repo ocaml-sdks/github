@@ -15,7 +15,7 @@ module Team = Schemas_29f80392.Team
 module Team_access_source = Schemas_29f80392.Team_access_source
 module Team_permissions = Schemas_29f80392.Team_permissions
 module Team_simple = Schemas_29f80392.Team_simple
-module Team_simple_type = Schemas_29f80392.Team_simple_type
+module Team_type = Schemas_29f80392.Team_type
 
 (** Type of the [direction] parameter of {!val-list_org_campaigns}. *)
 module List_org_campaigns_direction : sig
@@ -81,12 +81,12 @@ module Create_campaign_body : sig
     contact_link : string option option;
         (** The contact link of the campaign. Must be a URI.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with contact_link = Some None }]. *)
     code_scanning_alerts :
       Create_campaign_body_code_scanning_alerts_item.t list option option;
         (** The code scanning alerts to include in this campaign
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with code_scanning_alerts = Some None }]. *)
     generate_issues : bool option;
         (** If true, will automatically generate issues for the campaign. The default is false. *)
   }
@@ -100,9 +100,8 @@ module Create_campaign_body : sig
     ?managers:string list ->
     ?team_managers:string list ->
     ?ends_at:Ptime.t ->
-    ?contact_link:string option ->
-    ?code_scanning_alerts:
-      Create_campaign_body_code_scanning_alerts_item.t list option ->
+    ?contact_link:string ->
+    ?code_scanning_alerts:Create_campaign_body_code_scanning_alerts_item.t list ->
     ?generate_issues:bool ->
     unit ->
     t
@@ -123,7 +122,7 @@ module Update_campaign_body : sig
     contact_link : string option option;
         (** The contact link of the campaign. Must be a URI.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with contact_link = Some None }]. *)
     state : Campaign_state.t option;
         (** Indicates whether a campaign is open or closed *)
   }
@@ -137,7 +136,7 @@ module Update_campaign_body : sig
     ?managers:string list ->
     ?team_managers:string list ->
     ?ends_at:Ptime.t ->
-    ?contact_link:string option ->
+    ?contact_link:string ->
     ?state:Campaign_state.t ->
     unit ->
     t

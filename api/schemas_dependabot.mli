@@ -8,9 +8,9 @@
 module Dependabot_alert_with_repository : sig
   type t = {
     number : int;  (** The security alert number. *)
-    state : Schemas_cfc8bf20.Dependabot_alert_with_repository_state.t;
+    state : Schemas_cfc8bf20.Dependabot_alert_state.t;
         (** The state of the Dependabot alert. *)
-    dependency : Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency.t;
+    dependency : Schemas_cfc8bf20.Dependabot_alert_dependency.t;
         (** Details for the vulnerable dependency. *)
     security_advisory : Schemas_cfc8bf20.Dependabot_alert_security_advisory.t;
         (** Details for the GitHub Security Advisory. *)
@@ -27,8 +27,7 @@ module Dependabot_alert_with_repository : sig
         (** The time that the alert was dismissed in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     dismissed_by : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
     dismissed_reason :
-      Schemas_cfc8bf20.Dependabot_alert_with_repository_dismissed_reason.t
-      option;
+      Schemas_cfc8bf20.Dependabot_alert_dismissed_reason.t option;
         (** The reason that the alert was dismissed. *)
     dismissed_comment : string option;
         (** An optional comment associated with the alert's dismissal. *)
@@ -41,8 +40,7 @@ module Dependabot_alert_with_repository : sig
         (** Information about an active dismissal request for this Dependabot alert. *)
     assignees : Schemas_9dead1de.Simple_user.t list option;
         (** The users assigned to this alert. *)
-    reachability :
-      Schemas_cfc8bf20.Dependabot_alert_with_repository_reachability.t option;
+    reachability : Schemas_cfc8bf20.Dependabot_alert_reachability.t option;
         (** The reachability result for the vulnerability that triggered the alert, indicating whether a vulnerable function is reachable from the repository's own code. *)
     repository : Schemas_7841dec4.Simple_repository.t;
         (** A GitHub repository. *)
@@ -53,8 +51,8 @@ module Dependabot_alert_with_repository : sig
 
   val make :
     ?number:int ->
-    state:Schemas_cfc8bf20.Dependabot_alert_with_repository_state.t ->
-    dependency:Schemas_cfc8bf20.Dependabot_alert_with_repository_dependency.t ->
+    state:Schemas_cfc8bf20.Dependabot_alert_state.t ->
+    dependency:Schemas_cfc8bf20.Dependabot_alert_dependency.t ->
     security_advisory:Schemas_cfc8bf20.Dependabot_alert_security_advisory.t ->
     security_vulnerability:
       Schemas_cfc8bf20.Dependabot_alert_security_vulnerability.t ->
@@ -64,16 +62,14 @@ module Dependabot_alert_with_repository : sig
     ?updated_at:Ptime.t ->
     ?dismissed_at:Ptime.t ->
     ?dismissed_by:Schemas_9dead1de.Simple_user.t ->
-    ?dismissed_reason:
-      Schemas_cfc8bf20.Dependabot_alert_with_repository_dismissed_reason.t ->
+    ?dismissed_reason:Schemas_cfc8bf20.Dependabot_alert_dismissed_reason.t ->
     ?dismissed_comment:string ->
     ?fixed_at:Ptime.t ->
     ?auto_dismissed_at:Ptime.t ->
     ?dismissal_request:
       Schemas_cfc8bf20.Dependabot_alert_dismissal_request_simple.t ->
     ?assignees:Schemas_9dead1de.Simple_user.t list ->
-    ?reachability:
-      Schemas_cfc8bf20.Dependabot_alert_with_repository_reachability.t ->
+    ?reachability:Schemas_cfc8bf20.Dependabot_alert_reachability.t ->
     repository:Schemas_7841dec4.Simple_repository.t ->
     unit ->
     t
@@ -249,7 +245,7 @@ module Dependabot_runner_settings_update : sig
     runner_group : string option option;
         (** Optional for [labeled]. Omitted, [null] or blank means no group. Not allowed for [standard].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with runner_group = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -258,7 +254,7 @@ module Dependabot_runner_settings_update : sig
   val make :
     runner_type:Dependabot_runner_settings_update_runner_type.t ->
     ?runner_labels:string list ->
-    ?runner_group:string option ->
+    ?runner_group:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -108,7 +108,7 @@ Example: [0]. *)
 end
 
 (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
-module List_automations_item_triggers_issue_opened_write_scope : sig
+module List_automations_item_triggers_issue_closed_write_scope : sig
   type t =
     | Trigger
     | Repository
@@ -125,11 +125,11 @@ module List_automations_item_triggers_issue_opened_write_scope : sig
 end
 
 (** Type of the [issue_opened] member of {!List_automations_item_triggers.t}. *)
-module List_automations_item_triggers_issue_opened : sig
+module List_automations_item_triggers_issue_closed : sig
   type t = {
     query : string option;  (** A GitHub issue or pull request search query. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -140,7 +140,7 @@ module List_automations_item_triggers_issue_opened : sig
 
   val make :
     ?query:string ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -154,7 +154,7 @@ module List_automations_item_triggers_issue_labeled : sig
     labels : string list option;
         (** Label names matched case-insensitively against the label added by the event. Omit or use an empty array to match every added label. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -166,7 +166,7 @@ module List_automations_item_triggers_issue_labeled : sig
   val make :
     ?query:string ->
     ?labels:string list ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -182,7 +182,7 @@ module List_automations_item_triggers_workflow_run : sig
         (** Workflow conclusions to match. The current trigger supports failure. *)
     query : string option;  (** A GitHub issue or pull request search query. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -195,7 +195,7 @@ module List_automations_item_triggers_workflow_run : sig
     workflows:string list ->
     conclusions:string list ->
     ?query:string ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -203,12 +203,12 @@ module List_automations_item_triggers_workflow_run : sig
 end
 
 (** Type of the [pull_request_opened] member of {!List_automations_item_triggers.t}. *)
-module List_automations_item_triggers_pull_request_opened : sig
+module List_automations_item_triggers_pull_request_closed : sig
   type t = {
     query : string option;  (** A GitHub issue or pull request search query. *)
     paths : string list option;  (** Gitignore-style changed-file path globs. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -220,7 +220,7 @@ module List_automations_item_triggers_pull_request_opened : sig
   val make :
     ?query:string ->
     ?paths:string list ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -234,7 +234,7 @@ module List_automations_item_triggers_issue_comment : sig
     body_substring : string option;
         (** A case-insensitive substring matched against the event body. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -246,7 +246,7 @@ module List_automations_item_triggers_issue_comment : sig
   val make :
     ?query:string ->
     ?body_substring:string ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -282,7 +282,7 @@ module List_automations_item_triggers_pull_request_comment : sig
     body_substring : string option;
         (** A case-insensitive substring matched against the event body. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -298,7 +298,7 @@ module List_automations_item_triggers_pull_request_comment : sig
     ?query:string ->
     ?paths:string list ->
     ?body_substring:string ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -313,7 +313,7 @@ module List_automations_item_triggers_discussion_opened : sig
     body_substring : string option;
         (** A case-insensitive substring matched against the event body. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -325,7 +325,7 @@ module List_automations_item_triggers_discussion_opened : sig
   val make :
     ?categories:string list ->
     ?body_substring:string ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -362,7 +362,7 @@ module List_automations_item_triggers_discussion_comment : sig
     body_substring : string option;
         (** A case-insensitive substring matched against the event body. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -377,7 +377,7 @@ module List_automations_item_triggers_discussion_comment : sig
       list ->
     ?categories:string list ->
     ?body_substring:string ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -391,7 +391,7 @@ module List_automations_item_triggers_issue_assigned : sig
     assignees : string list option;
         (** Affected assignee logins matched case-insensitively. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -403,7 +403,7 @@ module List_automations_item_triggers_issue_assigned : sig
   val make :
     ?query:string ->
     ?assignees:string list ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -418,7 +418,7 @@ module List_automations_item_triggers_pull_request_assigned : sig
     assignees : string list option;
         (** Affected assignee logins matched case-insensitively. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -431,7 +431,7 @@ module List_automations_item_triggers_pull_request_assigned : sig
     ?query:string ->
     ?paths:string list ->
     ?assignees:string list ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -446,7 +446,7 @@ module List_automations_item_triggers_pull_request_labeled : sig
     labels : string list option;
         (** Label names matched case-insensitively against the label added by the event. Omit or use an empty array to match every added label. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -459,7 +459,7 @@ module List_automations_item_triggers_pull_request_labeled : sig
     ?query:string ->
     ?paths:string list ->
     ?labels:string list ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -494,7 +494,7 @@ module List_automations_item_triggers_pull_request_review_submitted : sig
       list;
         (** Submitted review states to match. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -509,7 +509,7 @@ module List_automations_item_triggers_pull_request_review_submitted : sig
     states:
       List_automations_item_triggers_pull_request_review_submitted_states_item.t
       list ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -522,7 +522,7 @@ module List_automations_item_triggers_automation_completed : sig
     automation_ids : string list;
         (** Upstream Automation IDs in the same repository. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -533,7 +533,7 @@ module List_automations_item_triggers_automation_completed : sig
 
   val make :
     automation_ids:string list ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -568,7 +568,7 @@ module List_automations_item_triggers_automation_failed : sig
       option;
         (** Failure reasons to match. Omit to match only reported failures. *)
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -581,7 +581,7 @@ module List_automations_item_triggers_automation_failed : sig
     automation_ids:string list ->
     ?reasons:
       List_automations_item_triggers_automation_failed_reasons_item.t list ->
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -589,10 +589,10 @@ module List_automations_item_triggers_automation_failed : sig
 end
 
 (** Runs on the default branch when a security alert of this kind is created in the repository. These are system events without an issue, pull request, or human actor, and cannot be run manually. *)
-module List_automations_item_triggers_code_scanning_alert : sig
+module List_automations_item_triggers_dependabot_alert : sig
   type t = {
     write_scope :
-      List_automations_item_triggers_issue_opened_write_scope.t option;
+      List_automations_item_triggers_issue_closed_write_scope.t option;
         (** Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default [trigger]). Organization or repository policy may restrict the effective scope to [trigger]. Explicitly setting [repository] on create or edit returns 422 when policy validation is enabled and that policy applies. *)
     allow_copilot_triggers : bool option;
         (** When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422. *)
@@ -602,7 +602,7 @@ module List_automations_item_triggers_code_scanning_alert : sig
   (** JSON codec. *)
 
   val make :
-    ?write_scope:List_automations_item_triggers_issue_opened_write_scope.t ->
+    ?write_scope:List_automations_item_triggers_issue_closed_write_scope.t ->
     ?allow_copilot_triggers:bool ->
     unit ->
     t
@@ -613,15 +613,15 @@ end
 module List_automations_item_triggers : sig
   type t = {
     interval : List_automations_item_triggers_interval.t option;
-    issue_opened : List_automations_item_triggers_issue_opened.t option;
+    issue_opened : List_automations_item_triggers_issue_closed.t option;
     issue_labeled : List_automations_item_triggers_issue_labeled.t option;
     workflow_run : List_automations_item_triggers_workflow_run.t option;
     pull_request_opened :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_synchronize :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_merged :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     issue_comment : List_automations_item_triggers_issue_comment.t option;
     pull_request_comment :
       List_automations_item_triggers_pull_request_comment.t option;
@@ -634,43 +634,42 @@ module List_automations_item_triggers : sig
     issue_assigned : List_automations_item_triggers_issue_assigned.t option;
     pull_request_assigned :
       List_automations_item_triggers_pull_request_assigned.t option;
-    sub_issue_added : List_automations_item_triggers_issue_opened.t option;
+    sub_issue_added : List_automations_item_triggers_issue_closed.t option;
     pull_request_ready_for_review :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_labeled :
       List_automations_item_triggers_pull_request_labeled.t option;
     pull_request_merge_conflict :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_review_submitted :
       List_automations_item_triggers_pull_request_review_submitted.t option;
     pull_request_review_requested :
-      List_automations_item_triggers_pull_request_opened.t option;
-    issue_closed : List_automations_item_triggers_issue_opened.t option;
-    issue_reopened : List_automations_item_triggers_issue_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
+    issue_closed : List_automations_item_triggers_issue_closed.t option;
+    issue_reopened : List_automations_item_triggers_issue_closed.t option;
     pull_request_closed :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_reopened :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_converted_to_draft :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_review_dismissed :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_review_thread_resolved :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     pull_request_review_thread_unresolved :
-      List_automations_item_triggers_pull_request_opened.t option;
+      List_automations_item_triggers_pull_request_closed.t option;
     automation_completed :
       List_automations_item_triggers_automation_completed.t option;
     automation_failed :
       List_automations_item_triggers_automation_failed.t option;
     code_scanning_alert :
-      List_automations_item_triggers_code_scanning_alert.t option;
+      List_automations_item_triggers_dependabot_alert.t option;
         (** Runs on the default branch when a security alert of this kind is created in the repository. These are system events without an issue, pull request, or human actor, and cannot be run manually. *)
     secret_scanning_alert :
-      List_automations_item_triggers_code_scanning_alert.t option;
+      List_automations_item_triggers_dependabot_alert.t option;
         (** Runs on the default branch when a security alert of this kind is created in the repository. These are system events without an issue, pull request, or human actor, and cannot be run manually. *)
-    dependabot_alert :
-      List_automations_item_triggers_code_scanning_alert.t option;
+    dependabot_alert : List_automations_item_triggers_dependabot_alert.t option;
         (** Runs on the default branch when a security alert of this kind is created in the repository. These are system events without an issue, pull request, or human actor, and cannot be run manually. *)
   }
 
@@ -679,13 +678,13 @@ module List_automations_item_triggers : sig
 
   val make :
     ?interval:List_automations_item_triggers_interval.t ->
-    ?issue_opened:List_automations_item_triggers_issue_opened.t ->
+    ?issue_opened:List_automations_item_triggers_issue_closed.t ->
     ?issue_labeled:List_automations_item_triggers_issue_labeled.t ->
     ?workflow_run:List_automations_item_triggers_workflow_run.t ->
-    ?pull_request_opened:List_automations_item_triggers_pull_request_opened.t ->
+    ?pull_request_opened:List_automations_item_triggers_pull_request_closed.t ->
     ?pull_request_synchronize:
-      List_automations_item_triggers_pull_request_opened.t ->
-    ?pull_request_merged:List_automations_item_triggers_pull_request_opened.t ->
+      List_automations_item_triggers_pull_request_closed.t ->
+    ?pull_request_merged:List_automations_item_triggers_pull_request_closed.t ->
     ?issue_comment:List_automations_item_triggers_issue_comment.t ->
     ?pull_request_comment:List_automations_item_triggers_pull_request_comment.t ->
     ?discussion_opened:List_automations_item_triggers_discussion_opened.t ->
@@ -694,33 +693,33 @@ module List_automations_item_triggers : sig
     ?issue_assigned:List_automations_item_triggers_issue_assigned.t ->
     ?pull_request_assigned:
       List_automations_item_triggers_pull_request_assigned.t ->
-    ?sub_issue_added:List_automations_item_triggers_issue_opened.t ->
+    ?sub_issue_added:List_automations_item_triggers_issue_closed.t ->
     ?pull_request_ready_for_review:
-      List_automations_item_triggers_pull_request_opened.t ->
+      List_automations_item_triggers_pull_request_closed.t ->
     ?pull_request_labeled:List_automations_item_triggers_pull_request_labeled.t ->
     ?pull_request_merge_conflict:
-      List_automations_item_triggers_pull_request_opened.t ->
+      List_automations_item_triggers_pull_request_closed.t ->
     ?pull_request_review_submitted:
       List_automations_item_triggers_pull_request_review_submitted.t ->
     ?pull_request_review_requested:
-      List_automations_item_triggers_pull_request_opened.t ->
-    ?issue_closed:List_automations_item_triggers_issue_opened.t ->
-    ?issue_reopened:List_automations_item_triggers_issue_opened.t ->
-    ?pull_request_closed:List_automations_item_triggers_pull_request_opened.t ->
-    ?pull_request_reopened:List_automations_item_triggers_pull_request_opened.t ->
+      List_automations_item_triggers_pull_request_closed.t ->
+    ?issue_closed:List_automations_item_triggers_issue_closed.t ->
+    ?issue_reopened:List_automations_item_triggers_issue_closed.t ->
+    ?pull_request_closed:List_automations_item_triggers_pull_request_closed.t ->
+    ?pull_request_reopened:List_automations_item_triggers_pull_request_closed.t ->
     ?pull_request_converted_to_draft:
-      List_automations_item_triggers_pull_request_opened.t ->
+      List_automations_item_triggers_pull_request_closed.t ->
     ?pull_request_review_dismissed:
-      List_automations_item_triggers_pull_request_opened.t ->
+      List_automations_item_triggers_pull_request_closed.t ->
     ?pull_request_review_thread_resolved:
-      List_automations_item_triggers_pull_request_opened.t ->
+      List_automations_item_triggers_pull_request_closed.t ->
     ?pull_request_review_thread_unresolved:
-      List_automations_item_triggers_pull_request_opened.t ->
+      List_automations_item_triggers_pull_request_closed.t ->
     ?automation_completed:List_automations_item_triggers_automation_completed.t ->
     ?automation_failed:List_automations_item_triggers_automation_failed.t ->
-    ?code_scanning_alert:List_automations_item_triggers_code_scanning_alert.t ->
-    ?secret_scanning_alert:List_automations_item_triggers_code_scanning_alert.t ->
-    ?dependabot_alert:List_automations_item_triggers_code_scanning_alert.t ->
+    ?code_scanning_alert:List_automations_item_triggers_dependabot_alert.t ->
+    ?secret_scanning_alert:List_automations_item_triggers_dependabot_alert.t ->
+    ?dependabot_alert:List_automations_item_triggers_dependabot_alert.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1206,7 +1205,7 @@ end
 module
   List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items : sig
   type t = {
-    type_ : string;
+    type_ : string;  (** Always ["string"]: [make] sets it. *)
     enum : string list option;  (** The allowed string item values. *)
     min_length : int option;  (** The minimum accepted string item length. *)
   }
@@ -1214,7 +1213,7 @@ module
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> ?enum:string list -> ?min_length:int -> unit -> t
+  val make : ?enum:string list -> ?min_length:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1716,7 +1715,10 @@ end
 (** A resource generated by the task *)
 module List_repo_automation_tasks_item_artifacts_item : sig
   type t = {
-    provider : string;  (** Provider namespace *)
+    provider : string;
+        (** Provider namespace
+
+Always ["github"]: [make] sets it. *)
     type_ : List_repo_automation_tasks_item_artifacts_item_type.t;
         (** Type of artifact. Available Values: [pull], [branch]. *)
     data : List_repo_automation_tasks_item_artifacts_item_data.t;
@@ -1727,7 +1729,6 @@ module List_repo_automation_tasks_item_artifacts_item : sig
   (** JSON codec. *)
 
   val make :
-    provider:string ->
     type_:List_repo_automation_tasks_item_artifacts_item_type.t ->
     data:List_repo_automation_tasks_item_artifacts_item_data.t ->
     unit ->
@@ -1847,7 +1848,10 @@ end
 (** Request body for requesting an automation run. *)
 module Create_repo_automation_task_body : sig
   type t = {
-    event : string;  (** The event to trigger. Only [manual] is supported. *)
+    event : string;
+        (** The event to trigger. Only [manual] is supported.
+
+Always ["manual"]: [make] sets it. *)
     context : string option;
         (** Additional context for this automation run, up to 10,000 characters. Supported only when [event] is [manual]. The context supplements the automation's configured instructions. *)
   }
@@ -1855,7 +1859,7 @@ module Create_repo_automation_task_body : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : event:string -> ?context:string -> unit -> t
+  val make : ?context:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1866,13 +1870,15 @@ module Create_repo_automation_task_response : sig
         (** The preallocated ID of the accepted run. The task may not yet be readable, and downstream skips or failures can prevent its creation. *)
     automation_id : string;  (** The ID of the automation that was triggered. *)
     event : string;
-        (** The trigger event name, always "manual" for public API runs. *)
+        (** The trigger event name, always "manual" for public API runs.
+
+Always ["manual"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : task_id:string -> automation_id:string -> event:string -> unit -> t
+  val make : task_id:string -> automation_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

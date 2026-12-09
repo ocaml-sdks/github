@@ -80,7 +80,11 @@ module Repository_ruleset_bypass_actor = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?actor_id ~actor_type ?bypass_mode () =
-    { actor_id; actor_type; bypass_mode }
+    {
+      actor_id = Stdlib.Option.map Stdlib.Option.some actor_id;
+      actor_type;
+      bypass_mode;
+    }
 end
 
 module Repository_ruleset_conditions_ref_name = struct
@@ -147,7 +151,7 @@ module Org_ruleset_conditions_repository_id_and_ref_name = struct
     ref_name : Repository_ruleset_conditions_ref_name.t option;
     repository_id :
       Schemas_a74f0318
-      .Actions_policy_org_conditions_with_repository_id_repository_id
+      .Actions_policy_conditions_with_repository_id_repository_id
       .t;
   }
 
@@ -160,7 +164,7 @@ module Org_ruleset_conditions_repository_id_and_ref_name = struct
          ~enc:(fun (r : t) -> r.ref_name)
     |> Jsont.Object.mem "repository_id"
          Schemas_a74f0318
-         .Actions_policy_org_conditions_with_repository_id_repository_id
+         .Actions_policy_conditions_with_repository_id_repository_id
          .jsont ~enc:(fun (r : t) -> r.repository_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -474,7 +478,7 @@ module Repository_rule_params_reviewer = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ~type_ () = { id; type_ }
+  let make ~id () = { id; type_ = "Team" }
 end
 
 module Repository_rule_params_required_reviewer_configuration = struct
@@ -691,7 +695,7 @@ module Repository_rule_required_status_checks = struct
   let make ?parameters () = { parameters }
 end
 
-module Repository_rule_commit_message_pattern_parameters_operator = struct
+module Repository_rule_tag_name_pattern_parameters_operator = struct
   type t = Starts_with | Ends_with | Contains | Regex | Other of string
 
   let of_string = function
@@ -709,20 +713,20 @@ module Repository_rule_commit_message_pattern_parameters_operator = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Repository_rule_commit_message_pattern_parameters_operator"
+    Jsont.map ~kind:"Repository_rule_tag_name_pattern_parameters_operator"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Repository_rule_commit_message_pattern_parameters = struct
+module Repository_rule_tag_name_pattern_parameters = struct
   type t = {
     name : string option;
     negate : bool option;
-    operator : Repository_rule_commit_message_pattern_parameters_operator.t;
+    operator : Repository_rule_tag_name_pattern_parameters_operator.t;
     pattern : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Repository_rule_commit_message_pattern_parameters"
+    Jsont.Object.map ~kind:"Repository_rule_tag_name_pattern_parameters"
       (fun name negate operator pattern -> { name; negate; operator; pattern })
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -731,7 +735,7 @@ module Repository_rule_commit_message_pattern_parameters = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.negate)
     |> Jsont.Object.mem "operator"
-         Repository_rule_commit_message_pattern_parameters_operator.jsont
+         Repository_rule_tag_name_pattern_parameters_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.mem "pattern" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
@@ -742,15 +746,13 @@ module Repository_rule_commit_message_pattern_parameters = struct
 end
 
 module Repository_rule_commit_message_pattern = struct
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
+  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Repository_rule_commit_message_pattern"
       (fun parameters -> { parameters })
     |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_commit_message_pattern_parameters.jsont)
+         (Jsont.option Repository_rule_tag_name_pattern_parameters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parameters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -759,15 +761,13 @@ module Repository_rule_commit_message_pattern = struct
 end
 
 module Repository_rule_commit_author_email_pattern = struct
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
+  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Repository_rule_commit_author_email_pattern"
       (fun parameters -> { parameters })
     |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_commit_message_pattern_parameters.jsont)
+         (Jsont.option Repository_rule_tag_name_pattern_parameters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parameters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -776,15 +776,13 @@ module Repository_rule_commit_author_email_pattern = struct
 end
 
 module Repository_rule_committer_email_pattern = struct
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
+  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Repository_rule_committer_email_pattern"
       (fun parameters -> { parameters })
     |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_commit_message_pattern_parameters.jsont)
+         (Jsont.option Repository_rule_tag_name_pattern_parameters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parameters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -793,15 +791,13 @@ module Repository_rule_committer_email_pattern = struct
 end
 
 module Repository_rule_branch_name_pattern = struct
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
+  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Repository_rule_branch_name_pattern"
       (fun parameters -> { parameters })
     |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_commit_message_pattern_parameters.jsont)
+         (Jsont.option Repository_rule_tag_name_pattern_parameters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parameters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -810,15 +806,13 @@ module Repository_rule_branch_name_pattern = struct
 end
 
 module Repository_rule_tag_name_pattern = struct
-  type t = {
-    parameters : Repository_rule_commit_message_pattern_parameters.t option;
-  }
+  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Repository_rule_tag_name_pattern" (fun parameters ->
         { parameters })
     |> Jsont.Object.mem "parameters"
-         (Jsont.option Repository_rule_commit_message_pattern_parameters.jsont)
+         (Jsont.option Repository_rule_tag_name_pattern_parameters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.parameters)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -5,9 +5,6 @@
 module Organization_secret_scanning_alert =
   Schemas_secret_scanning.Organization_secret_scanning_alert
 
-module Organization_secret_scanning_alert_validity =
-  Schemas_96276ea3.Organization_secret_scanning_alert_validity
-
 module Secret_scanning_alert = Schemas_secret_scanning.Secret_scanning_alert
 
 module Secret_scanning_alert_metadata_item =
@@ -19,11 +16,17 @@ module Secret_scanning_alert_resolution =
 module Secret_scanning_alert_state =
   Schemas_secret_scanning.Secret_scanning_alert_state
 
+module Secret_scanning_alert_validity =
+  Schemas_96276ea3.Secret_scanning_alert_validity
+
 module Secret_scanning_alert_with_metadata =
   Schemas_secret_scanning.Secret_scanning_alert_with_metadata
 
 module Secret_scanning_custom_pattern =
   Schemas_secret_scanning.Secret_scanning_custom_pattern
+
+module Secret_scanning_custom_pattern_state =
+  Schemas_secret_scanning.Secret_scanning_custom_pattern_state
 
 module Secret_scanning_custom_pattern_to_create =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_to_create
@@ -36,9 +39,6 @@ module Secret_scanning_custom_pattern_to_update =
 
 module Secret_scanning_custom_pattern_with_dry_run =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_with_dry_run
-
-module Secret_scanning_custom_pattern_with_dry_run_state =
-  Schemas_secret_scanning.Secret_scanning_custom_pattern_with_dry_run_state
 
 module Secret_scanning_first_detected_location =
   Schemas_secret_scanning.Secret_scanning_first_detected_location
@@ -405,7 +405,12 @@ module Update_org_pattern_configs_body_custom_pattern_settings_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?token_type ?custom_pattern_version ?push_protection_setting () =
-    { token_type; custom_pattern_version; push_protection_setting }
+    {
+      token_type;
+      custom_pattern_version =
+        Stdlib.Option.map Stdlib.Option.some custom_pattern_version;
+      push_protection_setting;
+    }
 end
 
 module Update_org_pattern_configs_body = struct
@@ -453,7 +458,8 @@ module Update_org_pattern_configs_body = struct
   let make ?pattern_config_version ?provider_pattern_settings
       ?custom_pattern_settings () =
     {
-      pattern_config_version;
+      pattern_config_version =
+        Stdlib.Option.map Stdlib.Option.some pattern_config_version;
       provider_pattern_settings;
       custom_pattern_settings;
     }
@@ -525,7 +531,14 @@ module Update_alert_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?state ?resolution ?resolution_comment ?assignee ?validity () =
-    { state; resolution; resolution_comment; assignee; validity }
+    {
+      state;
+      resolution = Stdlib.Option.map Stdlib.Option.some resolution;
+      resolution_comment =
+        Stdlib.Option.map Stdlib.Option.some resolution_comment;
+      assignee = Stdlib.Option.map Stdlib.Option.some assignee;
+      validity = Stdlib.Option.map Stdlib.Option.some validity;
+    }
 end
 
 module Bulk_create_repo_custom_patterns_body =

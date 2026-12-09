@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Code_scanning_alert_rule_summary_severity = struct
+module Code_scanning_alert_rule_severity = struct
   type t = None | Note | Warning | Error | Other of string
 
   let of_string = function
@@ -20,7 +20,7 @@ module Code_scanning_alert_rule_summary_severity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_scanning_alert_rule_summary_severity" ~dec:of_string
+    Jsont.map ~kind:"Code_scanning_alert_rule_severity" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 

@@ -283,10 +283,8 @@ end
 
 module Webhook_installation_target_renamed_changes = struct
   type t = {
-    login :
-      Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body.t option;
-    slug :
-      Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body.t option;
+    login : Schemas_webhooks_2.Webhook_discussion_edited_changes_body.t option;
+    slug : Schemas_webhooks_2.Webhook_discussion_edited_changes_body.t option;
   }
 
   let jsont =
@@ -294,14 +292,12 @@ module Webhook_installation_target_renamed_changes = struct
       (fun login slug -> { login; slug })
     |> Jsont.Object.mem "login"
          (Jsont.option
-            Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body
-            .jsont)
+            Schemas_webhooks_2.Webhook_discussion_edited_changes_body.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.login)
     |> Jsont.Object.mem "slug"
          (Jsont.option
-            Schemas_webhooks_2.Webhook_discussion_comment_edited_changes_body
-            .jsont)
+            Schemas_webhooks_2.Webhook_discussion_edited_changes_body.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.slug)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -377,11 +373,11 @@ module Webhook_installation_target_renamed = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.target_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~account ~action ~changes ?enterprise ~installation ?organization
-      ?repository ?sender ~target_type () =
+  let make ~account ~changes ?enterprise ~installation ?organization ?repository
+      ?sender ~target_type () =
     {
       account;
-      action;
+      action = "renamed";
       changes;
       enterprise;
       installation;
@@ -454,10 +450,10 @@ module Webhook_installation_unsuspend = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?enterprise ~installation ?organization ?repositories
-      ?repository ?requester ~sender () =
+  let make ?enterprise ~installation ?organization ?repositories ?repository
+      ?requester ~sender () =
     {
-      action;
+      action = "unsuspend";
       enterprise;
       installation;
       organization;
@@ -583,7 +579,7 @@ module Webhook_issue_comment_created_comment = struct
     }
 end
 
-module Webhook_issue_comment_created_issue_assignee_type = struct
+module Webhooks_user_mannequin_type = struct
   type t = Bot | User | Organization | Mannequin | Other of string
 
   let of_string = function
@@ -601,11 +597,11 @@ module Webhook_issue_comment_created_issue_assignee_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_issue_comment_created_issue_assignee_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Webhooks_user_mannequin_type" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module Webhook_issue_comment_created_issue_assignee = struct
+module Webhooks_issue_assignee = struct
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -626,13 +622,13 @@ module Webhook_issue_comment_created_issue_assignee = struct
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Webhook_issue_comment_created_issue_assignee_type.t option;
+    type_ : Webhooks_user_mannequin_type.t option;
     url : string option;
     user_view_type : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issue_comment_created_issue_assignee"
+    Jsont.Object.map ~kind:"Webhooks_issue_assignee"
       (fun
         avatar_url
         deleted
@@ -736,8 +732,7 @@ module Webhook_issue_comment_created_issue_assignee = struct
     |> Jsont.Object.mem "subscriptions_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee_type.jsont)
+    |> Jsont.Object.mem "type" (Jsont.option Webhooks_user_mannequin_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -778,7 +773,7 @@ module Webhook_issue_comment_created_issue_assignee = struct
     }
 end
 
-module Webhook_issue_comment_created_issue_labels_item = struct
+module Webhooks_pull_request_5_labels_item = struct
   type t = {
     color : string;
     default : bool;
@@ -790,7 +785,7 @@ module Webhook_issue_comment_created_issue_labels_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issue_comment_created_issue_labels_item"
+    Jsont.Object.map ~kind:"Webhooks_pull_request_5_labels_item"
       (fun color default description id name node_id url ->
         { color; default; description; id; name; node_id; url })
     |> Jsont.Object.mem "color" (Openapi_runtime.lenient "" Jsont.string)
@@ -813,7 +808,7 @@ module Webhook_issue_comment_created_issue_labels_item = struct
     { color; default; description; id; name; node_id; url }
 end
 
-module Webhook_issue_comment_created_issue_pull_request = struct
+module Webhooks_issue_pull_request = struct
   type t = {
     diff_url : string option;
     html_url : string option;
@@ -823,7 +818,7 @@ module Webhook_issue_comment_created_issue_pull_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issue_comment_created_issue_pull_request"
+    Jsont.Object.map ~kind:"Webhooks_issue_pull_request"
       (fun diff_url html_url merged_at patch_url url ->
         { diff_url; html_url; merged_at; patch_url; url })
     |> Jsont.Object.mem "diff_url" (Jsont.option Jsont.string)
@@ -848,7 +843,7 @@ module Webhook_issue_comment_created_issue_pull_request = struct
     { diff_url; html_url; merged_at; patch_url; url }
 end
 
-module Webhook_issue_comment_created_issue_reactions = struct
+module Webhook_issues_closed_issue_reactions = struct
   type t = {
     v1 : int;
     v1_2 : int;
@@ -863,7 +858,7 @@ module Webhook_issue_comment_created_issue_reactions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issue_comment_created_issue_reactions"
+    Jsont.Object.map ~kind:"Webhook_issues_closed_issue_reactions"
       (fun v1 v1_2 confused eyes heart hooray laugh rocket total_count url ->
         {
           v1;
@@ -904,18 +899,18 @@ module Webhook_issue_comment_created_issue_reactions = struct
     { v1; v1_2; confused; eyes; heart; hooray; laugh; rocket; total_count; url }
 end
 
-module Webhook_issue_comment_created_issue_state = struct
+module Webhooks_issue_state = struct
   type t = Open | Closed | Other of string
 
   let of_string = function "open" -> Open | "closed" -> Closed | s -> Other s
   let to_string = function Open -> "open" | Closed -> "closed" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_issue_comment_created_issue_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Webhooks_issue_state" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module Webhook_issue_comment_created_issue_user = struct
+module Webhook_issue_comment_edited_issue_user = struct
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -942,7 +937,7 @@ module Webhook_issue_comment_created_issue_user = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issue_comment_created_issue_user"
+    Jsont.Object.map ~kind:"Webhook_issue_comment_edited_issue_user"
       (fun
         avatar_url
         deleted
@@ -1090,7 +1085,7 @@ end
 module Webhook_issue_comment_created_issue = struct
   type t = {
     active_lock_reason : string option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Webhooks_issue_assignee.t option;
     assignees : Jsont.json option list;
     author_association : string;
     body : string option;
@@ -1102,27 +1097,27 @@ module Webhook_issue_comment_created_issue = struct
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Webhooks_pull_request_5_labels_item.t list;
     labels_url : string;
     locked : bool;
     milestone : Jsont.json option;
     node_id : string;
     number : int;
     performed_via_github_app : Jsont.json option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issue_comment_created_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhook_issues_closed_issue_reactions.t;
     repository_url : string;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
     issue_dependencies_summary :
       Schemas_602fe12b.Issue_dependencies_summary.t option;
-    state : Webhook_issue_comment_created_issue_state.t;
+    state : Webhooks_issue_state.t;
     state_reason : string option;
     timeline_url : string option;
     title : string;
     type_ : Schemas_6ee156b4.Issue_type.t option;
     updated_at : string;
     url : string;
-    user : Webhook_issue_comment_created_issue_user.t;
+    user : Webhook_issue_comment_edited_issue_user.t;
   }
 
   let jsont =
@@ -1200,8 +1195,7 @@ module Webhook_issue_comment_created_issue = struct
     |> Jsont.Object.mem "active_lock_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee.jsont)
+    |> Jsont.Object.mem "assignee" (Jsont.option Webhooks_issue_assignee.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.assignee)
     |> Jsont.Object.mem "assignees"
          (Openapi_runtime.lenient [] (Jsont.list (Jsont.option Jsont.json)))
@@ -1231,7 +1225,7 @@ module Webhook_issue_comment_created_issue = struct
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "labels"
          (Openapi_runtime.lenient []
-            (Jsont.list Webhook_issue_comment_created_issue_labels_item.jsont))
+            (Jsont.list Webhooks_pull_request_5_labels_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
@@ -1248,11 +1242,10 @@ module Webhook_issue_comment_created_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions"
-         Webhook_issue_comment_created_issue_reactions.jsont
+    |> Jsont.Object.mem "reactions" Webhook_issues_closed_issue_reactions.jsont
          ~enc:(fun (r : t) -> r.reactions)
     |> Jsont.Object.mem "repository_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -1265,8 +1258,8 @@ module Webhook_issue_comment_created_issue = struct
          (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issue_dependencies_summary)
-    |> Jsont.Object.mem "state" Webhook_issue_comment_created_issue_state.jsont
-         ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "state" Webhooks_issue_state.jsont ~enc:(fun (r : t) ->
+        r.state)
     |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state_reason)
@@ -1282,7 +1275,7 @@ module Webhook_issue_comment_created_issue = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user" Webhook_issue_comment_created_issue_user.jsont
+    |> Jsont.Object.mem "user" Webhook_issue_comment_edited_issue_user.jsont
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -1387,10 +1380,10 @@ module Webhook_issue_comment_created = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ~comment ?enterprise ?installation ~issue ?organization
-      ~repository ~sender () =
+  let make ~comment ?enterprise ?installation ~issue ?organization ~repository
+      ~sender () =
     {
-      action;
+      action = "created";
       comment;
       enterprise;
       installation;
@@ -1401,7 +1394,7 @@ module Webhook_issue_comment_created = struct
     }
 end
 
-module Webhooks_issue_comment_user = struct
+module Webhooks_issue_user = struct
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -1422,13 +1415,13 @@ module Webhooks_issue_comment_user = struct
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Webhook_issue_comment_created_issue_assignee_type.t option;
+    type_ : Webhooks_user_mannequin_type.t option;
     url : string option;
     user_view_type : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_issue_comment_user"
+    Jsont.Object.map ~kind:"Webhooks_issue_user"
       (fun
         avatar_url
         deleted
@@ -1532,8 +1525,7 @@ module Webhooks_issue_comment_user = struct
     |> Jsont.Object.mem "subscriptions_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee_type.jsont)
+    |> Jsont.Object.mem "type" (Jsont.option Webhooks_user_mannequin_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -1587,7 +1579,7 @@ module Webhooks_issue_comment = struct
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     updated_at : Ptime.t option;
     url : string;
-    user : Webhooks_issue_comment_user.t option;
+    user : Webhooks_issue_user.t option;
     pin : Schemas_602fe12b.Pinned_issue_comment.t option;
     minimized : Schemas_602fe12b.Issue_comment_minimized.t option;
   }
@@ -1655,7 +1647,7 @@ module Webhooks_issue_comment = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user" (Jsont.option Webhooks_issue_comment_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Webhooks_issue_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.mem "pin"
          (Jsont.option Schemas_602fe12b.Pinned_issue_comment.jsont)
@@ -1688,7 +1680,7 @@ module Webhooks_issue_comment = struct
     }
 end
 
-module Webhook_issue_comment_deleted_issue_user = struct
+module Webhook_issues_closed_issue_user = struct
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -1715,7 +1707,7 @@ module Webhook_issue_comment_deleted_issue_user = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issue_comment_deleted_issue_user"
+    Jsont.Object.map ~kind:"Webhook_issues_closed_issue_user"
       (fun
         avatar_url
         deleted
@@ -1863,7 +1855,7 @@ end
 module Webhook_issue_comment_deleted_issue = struct
   type t = {
     active_lock_reason : string option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Webhooks_issue_assignee.t option;
     assignees : Jsont.json option list;
     author_association : string;
     body : string option;
@@ -1875,27 +1867,27 @@ module Webhook_issue_comment_deleted_issue = struct
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Webhooks_pull_request_5_labels_item.t list;
     labels_url : string;
     locked : bool;
     milestone : Jsont.json option;
     node_id : string;
     number : int;
     performed_via_github_app : Jsont.json option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issue_comment_created_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhook_issues_closed_issue_reactions.t;
     repository_url : string;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
     issue_dependencies_summary :
       Schemas_602fe12b.Issue_dependencies_summary.t option;
-    state : Webhook_issue_comment_created_issue_state.t;
+    state : Webhooks_issue_state.t;
     state_reason : string option;
     timeline_url : string option;
     title : string;
     type_ : Schemas_6ee156b4.Issue_type.t option;
     updated_at : string;
     url : string;
-    user : Webhook_issue_comment_deleted_issue_user.t;
+    user : Webhook_issues_closed_issue_user.t;
   }
 
   let jsont =
@@ -1973,8 +1965,7 @@ module Webhook_issue_comment_deleted_issue = struct
     |> Jsont.Object.mem "active_lock_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee.jsont)
+    |> Jsont.Object.mem "assignee" (Jsont.option Webhooks_issue_assignee.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.assignee)
     |> Jsont.Object.mem "assignees"
          (Openapi_runtime.lenient [] (Jsont.list (Jsont.option Jsont.json)))
@@ -2004,7 +1995,7 @@ module Webhook_issue_comment_deleted_issue = struct
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "labels"
          (Openapi_runtime.lenient []
-            (Jsont.list Webhook_issue_comment_created_issue_labels_item.jsont))
+            (Jsont.list Webhooks_pull_request_5_labels_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
@@ -2021,11 +2012,10 @@ module Webhook_issue_comment_deleted_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions"
-         Webhook_issue_comment_created_issue_reactions.jsont
+    |> Jsont.Object.mem "reactions" Webhook_issues_closed_issue_reactions.jsont
          ~enc:(fun (r : t) -> r.reactions)
     |> Jsont.Object.mem "repository_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -2038,8 +2028,8 @@ module Webhook_issue_comment_deleted_issue = struct
          (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issue_dependencies_summary)
-    |> Jsont.Object.mem "state" Webhook_issue_comment_created_issue_state.jsont
-         ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "state" Webhooks_issue_state.jsont ~enc:(fun (r : t) ->
+        r.state)
     |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state_reason)
@@ -2055,7 +2045,7 @@ module Webhook_issue_comment_deleted_issue = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user" Webhook_issue_comment_deleted_issue_user.jsont
+    |> Jsont.Object.mem "user" Webhook_issues_closed_issue_user.jsont
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -2160,10 +2150,10 @@ module Webhook_issue_comment_deleted = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ~comment ?enterprise ?installation ~issue ?organization
-      ~repository ~sender () =
+  let make ~comment ?enterprise ?installation ~issue ?organization ~repository
+      ~sender () =
     {
-      action;
+      action = "deleted";
       comment;
       enterprise;
       installation;
@@ -2202,7 +2192,7 @@ end
 module Webhook_issue_comment_edited_issue = struct
   type t = {
     active_lock_reason : string option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Webhooks_issue_assignee.t option;
     assignees : Jsont.json option list;
     author_association : string;
     body : string option;
@@ -2214,27 +2204,27 @@ module Webhook_issue_comment_edited_issue = struct
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Webhooks_pull_request_5_labels_item.t list;
     labels_url : string;
     locked : bool;
     milestone : Jsont.json option;
     node_id : string;
     number : int;
     performed_via_github_app : Jsont.json option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issue_comment_created_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhook_issues_closed_issue_reactions.t;
     repository_url : string;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
     issue_dependencies_summary :
       Schemas_602fe12b.Issue_dependencies_summary.t option;
-    state : Webhook_issue_comment_created_issue_state.t;
+    state : Webhooks_issue_state.t;
     state_reason : string option;
     timeline_url : string option;
     title : string;
     type_ : Schemas_6ee156b4.Issue_type.t option;
     updated_at : string;
     url : string;
-    user : Webhook_issue_comment_created_issue_user.t;
+    user : Webhook_issue_comment_edited_issue_user.t;
   }
 
   let jsont =
@@ -2312,8 +2302,7 @@ module Webhook_issue_comment_edited_issue = struct
     |> Jsont.Object.mem "active_lock_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee.jsont)
+    |> Jsont.Object.mem "assignee" (Jsont.option Webhooks_issue_assignee.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.assignee)
     |> Jsont.Object.mem "assignees"
          (Openapi_runtime.lenient [] (Jsont.list (Jsont.option Jsont.json)))
@@ -2343,7 +2332,7 @@ module Webhook_issue_comment_edited_issue = struct
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "labels"
          (Openapi_runtime.lenient []
-            (Jsont.list Webhook_issue_comment_created_issue_labels_item.jsont))
+            (Jsont.list Webhooks_pull_request_5_labels_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
@@ -2360,11 +2349,10 @@ module Webhook_issue_comment_edited_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions"
-         Webhook_issue_comment_created_issue_reactions.jsont
+    |> Jsont.Object.mem "reactions" Webhook_issues_closed_issue_reactions.jsont
          ~enc:(fun (r : t) -> r.reactions)
     |> Jsont.Object.mem "repository_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -2377,8 +2365,8 @@ module Webhook_issue_comment_edited_issue = struct
          (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issue_dependencies_summary)
-    |> Jsont.Object.mem "state" Webhook_issue_comment_created_issue_state.jsont
-         ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "state" Webhooks_issue_state.jsont ~enc:(fun (r : t) ->
+        r.state)
     |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state_reason)
@@ -2394,7 +2382,7 @@ module Webhook_issue_comment_edited_issue = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user" Webhook_issue_comment_created_issue_user.jsont
+    |> Jsont.Object.mem "user" Webhook_issue_comment_edited_issue_user.jsont
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -2504,10 +2492,10 @@ module Webhook_issue_comment_edited = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ~changes ~comment ?enterprise ?installation ~issue
-      ?organization ~repository ~sender () =
+  let make ~changes ~comment ?enterprise ?installation ~issue ?organization
+      ~repository ~sender () =
     {
-      action;
+      action = "edited";
       changes;
       comment;
       enterprise;
@@ -2522,7 +2510,7 @@ end
 module Webhook_issue_comment_pinned_issue = struct
   type t = {
     active_lock_reason : string option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
+    assignee : Webhooks_issue_assignee.t option;
     assignees : Jsont.json option list;
     author_association : string;
     body : string option;
@@ -2534,27 +2522,27 @@ module Webhook_issue_comment_pinned_issue = struct
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issue_comment_created_issue_labels_item.t list;
+    labels : Webhooks_pull_request_5_labels_item.t list;
     labels_url : string;
     locked : bool;
     milestone : Jsont.json option;
     node_id : string;
     number : int;
     performed_via_github_app : Jsont.json option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issue_comment_created_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhook_issues_closed_issue_reactions.t;
     repository_url : string;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
     issue_dependencies_summary :
       Schemas_602fe12b.Issue_dependencies_summary.t option;
-    state : Webhook_issue_comment_created_issue_state.t;
+    state : Webhooks_issue_state.t;
     state_reason : string option;
     timeline_url : string option;
     title : string;
     type_ : Schemas_6ee156b4.Issue_type.t option;
     updated_at : string;
     url : string;
-    user : Webhook_issue_comment_deleted_issue_user.t;
+    user : Webhook_issues_closed_issue_user.t;
   }
 
   let jsont =
@@ -2632,8 +2620,7 @@ module Webhook_issue_comment_pinned_issue = struct
     |> Jsont.Object.mem "active_lock_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee.jsont)
+    |> Jsont.Object.mem "assignee" (Jsont.option Webhooks_issue_assignee.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.assignee)
     |> Jsont.Object.mem "assignees"
          (Openapi_runtime.lenient [] (Jsont.list (Jsont.option Jsont.json)))
@@ -2663,7 +2650,7 @@ module Webhook_issue_comment_pinned_issue = struct
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "labels"
          (Openapi_runtime.lenient []
-            (Jsont.list Webhook_issue_comment_created_issue_labels_item.jsont))
+            (Jsont.list Webhooks_pull_request_5_labels_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
@@ -2680,11 +2667,10 @@ module Webhook_issue_comment_pinned_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions"
-         Webhook_issue_comment_created_issue_reactions.jsont
+    |> Jsont.Object.mem "reactions" Webhook_issues_closed_issue_reactions.jsont
          ~enc:(fun (r : t) -> r.reactions)
     |> Jsont.Object.mem "repository_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -2697,8 +2683,8 @@ module Webhook_issue_comment_pinned_issue = struct
          (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issue_dependencies_summary)
-    |> Jsont.Object.mem "state" Webhook_issue_comment_created_issue_state.jsont
-         ~enc:(fun (r : t) -> r.state)
+    |> Jsont.Object.mem "state" Webhooks_issue_state.jsont ~enc:(fun (r : t) ->
+        r.state)
     |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state_reason)
@@ -2714,7 +2700,7 @@ module Webhook_issue_comment_pinned_issue = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user" Webhook_issue_comment_deleted_issue_user.jsont
+    |> Jsont.Object.mem "user" Webhook_issues_closed_issue_user.jsont
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -2819,10 +2805,10 @@ module Webhook_issue_comment_pinned = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ~comment ?enterprise ?installation ~issue ?organization
-      ~repository ~sender () =
+  let make ~comment ?enterprise ?installation ~issue ?organization ~repository
+      ~sender () =
     {
-      action;
+      action = "pinned";
       comment;
       enterprise;
       installation;
@@ -2891,10 +2877,10 @@ module Webhook_issue_comment_unpinned = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ~comment ?enterprise ?installation ~issue ?organization
-      ~repository ~sender () =
+  let make ~comment ?enterprise ?installation ~issue ?organization ~repository
+      ~sender () =
     {
-      action;
+      action = "unpinned";
       comment;
       enterprise;
       installation;
@@ -2978,11 +2964,10 @@ module Webhook_issue_dependencies_blocked_by_added = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?blocked_issue_id ?blocked_issue ?blocking_issue_id
-      ?blocking_issue ?blocking_issue_repo ?installation ~organization
-      ~repository ~sender () =
+  let make ?blocked_issue_id ?blocked_issue ?blocking_issue_id ?blocking_issue
+      ?blocking_issue_repo ?installation ~organization ~repository ~sender () =
     {
-      action;
+      action = "blocked_by_added";
       blocked_issue_id;
       blocked_issue;
       blocking_issue_id;
@@ -3068,11 +3053,10 @@ module Webhook_issue_dependencies_blocked_by_removed = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?blocked_issue_id ?blocked_issue ?blocking_issue_id
-      ?blocking_issue ?blocking_issue_repo ?installation ~organization
-      ~repository ~sender () =
+  let make ?blocked_issue_id ?blocked_issue ?blocking_issue_id ?blocking_issue
+      ?blocking_issue_repo ?installation ~organization ~repository ~sender () =
     {
-      action;
+      action = "blocked_by_removed";
       blocked_issue_id;
       blocked_issue;
       blocking_issue_id;
@@ -3158,11 +3142,11 @@ module Webhook_issue_dependencies_blocking_added = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?blocked_issue_id ?blocked_issue ?blocked_issue_repo
+  let make ?blocked_issue_id ?blocked_issue ?blocked_issue_repo
       ?blocking_issue_id ?blocking_issue ?installation ~organization ~repository
       ~sender () =
     {
-      action;
+      action = "blocking_added";
       blocked_issue_id;
       blocked_issue;
       blocked_issue_repo;
@@ -3248,11 +3232,11 @@ module Webhook_issue_dependencies_blocking_removed = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?blocked_issue_id ?blocked_issue ?blocked_issue_repo
+  let make ?blocked_issue_id ?blocked_issue ?blocked_issue_repo
       ?blocking_issue_id ?blocking_issue ?installation ~organization ~repository
       ~sender () =
     {
-      action;
+      action = "blocking_removed";
       blocked_issue_id;
       blocked_issue;
       blocked_issue_repo;
@@ -3330,10 +3314,10 @@ module Webhook_issue_relates_to_added = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?issue_id ?issue ?related_issue_id ?related_issue
-      ?installation ~organization ~repository ~sender () =
+  let make ?issue_id ?issue ?related_issue_id ?related_issue ?installation
+      ~organization ~repository ~sender () =
     {
-      action;
+      action = "relates_to_added";
       issue_id;
       issue;
       related_issue_id;
@@ -3410,10 +3394,10 @@ module Webhook_issue_relates_to_removed = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?issue_id ?issue ?related_issue_id ?related_issue
-      ?installation ~organization ~repository ~sender () =
+  let make ?issue_id ?issue ?related_issue_id ?related_issue ?installation
+      ~organization ~repository ~sender () =
     {
-      action;
+      action = "relates_to_removed";
       issue_id;
       issue;
       related_issue_id;
@@ -3447,15 +3431,15 @@ module Webhooks_issue_active_lock_reason = struct
       ~enc:to_string Jsont.string
 end
 
-module Webhooks_issue_milestone_state = struct
+module Webhooks_milestone_state = struct
   type t = Open | Closed | Other of string
 
   let of_string = function "open" -> Open | "closed" -> Closed | s -> Other s
   let to_string = function Open -> "open" | Closed -> "closed" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhooks_issue_milestone_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Webhooks_milestone_state" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Webhooks_issue_milestone = struct
@@ -3463,7 +3447,7 @@ module Webhooks_issue_milestone = struct
     closed_at : Ptime.t option;
     closed_issues : int;
     created_at : Ptime.t option;
-    creator : Webhook_issue_comment_created_issue_assignee.t option;
+    creator : Webhooks_issue_assignee.t option;
     description : string option;
     due_on : Ptime.t option;
     html_url : string;
@@ -3472,7 +3456,7 @@ module Webhooks_issue_milestone = struct
     node_id : string;
     number : int;
     open_issues : int;
-    state : Webhooks_issue_milestone_state.t;
+    state : Webhooks_milestone_state.t;
     title : string;
     updated_at : Ptime.t option;
     url : string;
@@ -3526,8 +3510,7 @@ module Webhooks_issue_milestone = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "creator"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee.jsont)
+    |> Jsont.Object.mem "creator" (Jsont.option Webhooks_issue_assignee.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
@@ -3547,7 +3530,7 @@ module Webhooks_issue_milestone = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
     |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "state" Webhooks_issue_milestone_state.jsont
+    |> Jsont.Object.mem "state" Webhooks_milestone_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
@@ -3741,173 +3724,140 @@ end
 module Webhooks_issue_performed_via_github_app_permissions = struct
   type t = {
     actions :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     administration :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     checks :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     content_references :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     contents :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     deployments :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     discussions :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     emails :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     environments :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     issues :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     keys :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     members :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     metadata :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_administration :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_hooks :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_packages :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_plan :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_projects :
       Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+      .Webhooks_issue_performed_via_github_app_permissions_organization_projects
       .t
       option;
     organization_secrets :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_self_hosted_runners :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     organization_user_blocking :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     packages :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     pages :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     pull_requests :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     repository_hooks :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     repository_projects :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     secret_scanning_alerts :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     secrets :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     security_events :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     security_scanning_alert :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     single_file :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     statuses :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     vulnerability_alerts :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
     workflows :
-      Schemas_webhooks
-      .Webhook_check_suite_completed_check_suite_app_permissions_actions
+      Schemas_webhooks.Webhooks_issue_performed_via_github_app_permissions_keys
       .t
       option;
   }
@@ -3989,238 +3939,238 @@ module Webhooks_issue_performed_via_github_app_permissions = struct
     |> Jsont.Object.mem "actions"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.actions)
     |> Jsont.Object.mem "administration"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.administration)
     |> Jsont.Object.mem "checks"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.checks)
     |> Jsont.Object.mem "content_references"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content_references)
     |> Jsont.Object.mem "contents"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.contents)
     |> Jsont.Object.mem "deployments"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.deployments)
     |> Jsont.Object.mem "discussions"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.discussions)
     |> Jsont.Object.mem "emails"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.emails)
     |> Jsont.Object.mem "environments"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.environments)
     |> Jsont.Object.mem "issues"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issues)
     |> Jsont.Object.mem "keys"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keys)
     |> Jsont.Object.mem "members"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.members)
     |> Jsont.Object.mem "metadata"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "organization_administration"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.organization_administration)
     |> Jsont.Object.mem "organization_hooks"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.organization_hooks)
     |> Jsont.Object.mem "organization_packages"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.organization_packages)
     |> Jsont.Object.mem "organization_plan"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.organization_plan)
     |> Jsont.Object.mem "organization_projects"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_organization_projects
+            .Webhooks_issue_performed_via_github_app_permissions_organization_projects
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.organization_projects)
     |> Jsont.Object.mem "organization_secrets"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.organization_secrets)
     |> Jsont.Object.mem "organization_self_hosted_runners"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.organization_self_hosted_runners)
     |> Jsont.Object.mem "organization_user_blocking"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.organization_user_blocking)
     |> Jsont.Object.mem "packages"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.packages)
     |> Jsont.Object.mem "pages"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pages)
     |> Jsont.Object.mem "pull_requests"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_requests)
     |> Jsont.Object.mem "repository_hooks"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repository_hooks)
     |> Jsont.Object.mem "repository_projects"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.repository_projects)
     |> Jsont.Object.mem "secret_scanning_alerts"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secret_scanning_alerts)
     |> Jsont.Object.mem "secrets"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secrets)
     |> Jsont.Object.mem "security_events"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.security_events)
     |> Jsont.Object.mem "security_scanning_alert"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.security_scanning_alert)
     |> Jsont.Object.mem "single_file"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.single_file)
     |> Jsont.Object.mem "statuses"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.statuses)
     |> Jsont.Object.mem "vulnerability_alerts"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.vulnerability_alerts)
     |> Jsont.Object.mem "workflows"
          (Jsont.option
             Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions_actions
+            .Webhooks_issue_performed_via_github_app_permissions_keys
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.workflows)
@@ -4283,7 +4233,7 @@ module Webhooks_issue_performed_via_github_app = struct
     id : int64 option;
     name : string;
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Webhooks_issue_performed_via_github_app_permissions.t option;
     slug : string option;
     updated_at : Ptime.t option;
@@ -4342,7 +4292,7 @@ module Webhooks_issue_performed_via_github_app = struct
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
     |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by.jsont)
+         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "permissions"
          (Jsont.option Webhooks_issue_performed_via_github_app_permissions.jsont)
@@ -4395,8 +4345,8 @@ end
 module Webhooks_issue = struct
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
-    assignees : Webhook_issue_comment_created_issue_assignee.t option list;
+    assignee : Webhooks_issue_assignee.t option;
+    assignees : Webhooks_issue_assignee.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
     body : string option;
     closed_at : Ptime.t option;
@@ -4414,7 +4364,7 @@ module Webhooks_issue = struct
     node_id : string;
     number : int;
     performed_via_github_app : Webhooks_issue_performed_via_github_app.t option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
+    pull_request : Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
@@ -4423,14 +4373,14 @@ module Webhooks_issue = struct
       Schemas_602fe12b.Issue_dependencies_summary.t option;
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
     state_reason : string option;
     timeline_url : string option;
     title : string;
     type_ : Schemas_6ee156b4.Issue_type.t option;
     updated_at : Ptime.t option;
     url : string;
-    user : Webhooks_issue_comment_user.t option;
+    user : Webhooks_issue_user.t option;
   }
 
   let jsont =
@@ -4515,14 +4465,12 @@ module Webhooks_issue = struct
          (Jsont.option Webhooks_issue_active_lock_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee.jsont)
+    |> Jsont.Object.mem "assignee" (Jsont.option Webhooks_issue_assignee.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignee)
     |> Jsont.Object.mem "assignees"
          (Openapi_runtime.lenient []
-            (Jsont.list
-               (Jsont.option Webhook_issue_comment_created_issue_assignee.jsont)))
+            (Jsont.list (Jsont.option Webhooks_issue_assignee.jsont)))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "author_association"
@@ -4572,7 +4520,7 @@ module Webhooks_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
     |> Jsont.Object.mem "reactions" Schemas_4ab6ada6.Discussion_reactions.jsont
@@ -4599,8 +4547,7 @@ module Webhooks_issue = struct
     |> Jsont.Object.mem "status" (Jsont.option Webhooks_issue_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Webhook_issue_comment_created_issue_state.jsont)
+    |> Jsont.Object.mem "state" (Jsont.option Webhooks_issue_state.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
@@ -4620,7 +4567,7 @@ module Webhooks_issue = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user" (Jsont.option Webhooks_issue_comment_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Webhooks_issue_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -4731,10 +4678,10 @@ module Webhook_issues_assigned = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?assignee ?enterprise ?installation ~issue ?organization
-      ~repository ~sender () =
+  let make ?assignee ?enterprise ?installation ~issue ?organization ~repository
+      ~sender () =
     {
-      action;
+      action = "assigned";
       assignee;
       enterprise;
       installation;
@@ -4778,8 +4725,8 @@ module Webhook_issues_closed_issue = struct
     node_id : string;
     number : int;
     performed_via_github_app : Jsont.json option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issue_comment_created_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhook_issues_closed_issue_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
@@ -4794,7 +4741,7 @@ module Webhook_issues_closed_issue = struct
     type_ : Schemas_6ee156b4.Issue_type.t option;
     updated_at : string;
     url : string;
-    user : Webhook_issue_comment_deleted_issue_user.t;
+    user : Webhook_issues_closed_issue_user.t;
   }
 
   let jsont =
@@ -4927,11 +4874,10 @@ module Webhook_issues_closed_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions"
-         Webhook_issue_comment_created_issue_reactions.jsont
+    |> Jsont.Object.mem "reactions" Webhook_issues_closed_issue_reactions.jsont
          ~enc:(fun (r : t) -> r.reactions)
     |> Jsont.Object.mem "repository_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -4972,7 +4918,7 @@ module Webhook_issues_closed_issue = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user" Webhook_issue_comment_deleted_issue_user.jsont
+    |> Jsont.Object.mem "user" Webhook_issues_closed_issue_user.jsont
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -5069,10 +5015,10 @@ module Webhook_issues_closed = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?enterprise ?installation ~issue ?organization ~repository
-      ~sender () =
+  let make ?enterprise ?installation ~issue ?organization ~repository ~sender ()
+      =
     {
-      action;
+      action = "closed";
       enterprise;
       installation;
       issue;
@@ -5082,12 +5028,12 @@ module Webhook_issues_closed = struct
     }
 end
 
-module Webhook_issues_deleted_issue_milestone = struct
+module Webhooks_issue_2_milestone = struct
   type t = {
     closed_at : Ptime.t option;
     closed_issues : int;
     created_at : Ptime.t option;
-    creator : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    creator : Schemas_4ab6ada6.Webhooks_release_author.t option;
     description : string option;
     due_on : Ptime.t option;
     html_url : string;
@@ -5096,14 +5042,14 @@ module Webhook_issues_deleted_issue_milestone = struct
     node_id : string;
     number : int;
     open_issues : int;
-    state : Webhooks_issue_milestone_state.t;
+    state : Webhooks_milestone_state.t;
     title : string;
     updated_at : Ptime.t option;
     url : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_deleted_issue_milestone"
+    Jsont.Object.map ~kind:"Webhooks_issue_2_milestone"
       (fun
         closed_at
         closed_issues
@@ -5151,7 +5097,7 @@ module Webhook_issues_deleted_issue_milestone = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "creator"
-         (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by.jsont)
+         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
@@ -5171,7 +5117,7 @@ module Webhook_issues_deleted_issue_milestone = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
     |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "state" Webhooks_issue_milestone_state.jsont
+    |> Jsont.Object.mem "state" Webhooks_milestone_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
@@ -5373,10 +5319,10 @@ module Webhook_issues_deleted_issue_performed_via_github_app = struct
     id : int64 option;
     name : string;
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions :
       Schemas_webhooks_2
-      .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+      .Webhook_issues_locked_issue_performed_via_github_app_permissions
       .t
       option;
     slug : string option;
@@ -5438,12 +5384,12 @@ module Webhook_issues_deleted_issue_performed_via_github_app = struct
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
     |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by.jsont)
+         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "permissions"
          (Jsont.option
             Schemas_webhooks_2
-            .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+            .Webhook_issues_locked_issue_performed_via_github_app_permissions
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
@@ -5477,8 +5423,8 @@ end
 module Webhook_issues_deleted_issue = struct
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
-    assignees : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
+    assignees : Schemas_4ab6ada6.Webhooks_release_author.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
     body : string option;
     closed_at : Ptime.t option;
@@ -5489,15 +5435,15 @@ module Webhook_issues_deleted_issue = struct
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issue_comment_created_issue_labels_item.t list option;
+    labels : Webhooks_pull_request_5_labels_item.t list option;
     labels_url : string;
     locked : bool option;
-    milestone : Webhook_issues_deleted_issue_milestone.t option;
+    milestone : Webhooks_issue_2_milestone.t option;
     node_id : string;
     number : int;
     performed_via_github_app :
       Webhook_issues_deleted_issue_performed_via_github_app.t option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
+    pull_request : Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
@@ -5506,7 +5452,7 @@ module Webhook_issues_deleted_issue = struct
       Schemas_602fe12b.Issue_dependencies_summary.t option;
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
     state_reason : string option;
     timeline_url : string option;
     title : string;
@@ -5599,13 +5545,13 @@ module Webhook_issues_deleted_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.active_lock_reason)
     |> Jsont.Object.mem "assignee"
-         (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by.jsont)
+         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignee)
     |> Jsont.Object.mem "assignees"
          (Openapi_runtime.lenient []
             (Jsont.list
-               (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by.jsont)))
+               (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "author_association"
@@ -5635,8 +5581,7 @@ module Webhook_issues_deleted_issue = struct
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "labels"
-         (Jsont.option
-            (Jsont.list Webhook_issue_comment_created_issue_labels_item.jsont))
+         (Jsont.option (Jsont.list Webhooks_pull_request_5_labels_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
@@ -5645,7 +5590,7 @@ module Webhook_issues_deleted_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.locked)
     |> Jsont.Object.mem "milestone"
-         (Jsont.option Webhook_issues_deleted_issue_milestone.jsont)
+         (Jsont.option Webhooks_issue_2_milestone.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
@@ -5657,7 +5602,7 @@ module Webhook_issues_deleted_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
     |> Jsont.Object.mem "reactions" Schemas_4ab6ada6.Discussion_reactions.jsont
@@ -5684,8 +5629,7 @@ module Webhook_issues_deleted_issue = struct
     |> Jsont.Object.mem "status" (Jsont.option Webhooks_issue_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Webhook_issue_comment_created_issue_state.jsont)
+    |> Jsont.Object.mem "state" (Jsont.option Webhooks_issue_state.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
@@ -5803,10 +5747,10 @@ module Webhook_issues_deleted = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?enterprise ?installation ~issue ?organization ~repository
-      ~sender () =
+  let make ?enterprise ?installation ~issue ?organization ~repository ~sender ()
+      =
     {
-      action;
+      action = "deleted";
       enterprise;
       installation;
       issue;
@@ -5837,7 +5781,7 @@ module Webhook_issues_demilestoned_issue_assignee = struct
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Webhook_issue_comment_created_issue_assignee_type.t option;
+    type_ : Webhooks_user_mannequin_type.t option;
     url : string option;
   }
 
@@ -5944,8 +5888,7 @@ module Webhook_issues_demilestoned_issue_assignee = struct
     |> Jsont.Object.mem "subscriptions_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee_type.jsont)
+    |> Jsont.Object.mem "type" (Jsont.option Webhooks_user_mannequin_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -5982,7 +5925,7 @@ module Webhook_issues_demilestoned_issue_assignee = struct
     }
 end
 
-module Webhook_issues_demilestoned_issue_labels_item = struct
+module Webhook_issues_locked_issue_labels_item = struct
   type t = {
     color : string;
     default : bool;
@@ -5994,7 +5937,7 @@ module Webhook_issues_demilestoned_issue_labels_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_demilestoned_issue_labels_item"
+    Jsont.Object.map ~kind:"Webhook_issues_locked_issue_labels_item"
       (fun color default description id name node_id url ->
         { color; default; description; id; name; node_id; url })
     |> Jsont.Object.mem "color" (Openapi_runtime.lenient "" Jsont.string)
@@ -6017,7 +5960,7 @@ module Webhook_issues_demilestoned_issue_labels_item = struct
     { color; default; description; id; name; node_id; url }
 end
 
-module Webhook_issues_demilestoned_issue_milestone_creator = struct
+module Webhook_issues_reopened_issue_milestone_creator = struct
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -6038,13 +5981,13 @@ module Webhook_issues_demilestoned_issue_milestone_creator = struct
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Webhook_issue_comment_created_issue_assignee_type.t option;
+    type_ : Webhooks_user_mannequin_type.t option;
     url : string option;
     user_view_type : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_demilestoned_issue_milestone_creator"
+    Jsont.Object.map ~kind:"Webhook_issues_reopened_issue_milestone_creator"
       (fun
         avatar_url
         deleted
@@ -6148,8 +6091,7 @@ module Webhook_issues_demilestoned_issue_milestone_creator = struct
     |> Jsont.Object.mem "subscriptions_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee_type.jsont)
+    |> Jsont.Object.mem "type" (Jsont.option Webhooks_user_mannequin_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -6190,12 +6132,12 @@ module Webhook_issues_demilestoned_issue_milestone_creator = struct
     }
 end
 
-module Webhook_issues_demilestoned_issue_milestone = struct
+module Webhook_issues_reopened_issue_milestone = struct
   type t = {
     closed_at : Ptime.t option;
     closed_issues : int;
     created_at : Ptime.t option;
-    creator : Webhook_issues_demilestoned_issue_milestone_creator.t option;
+    creator : Webhook_issues_reopened_issue_milestone_creator.t option;
     description : string option;
     due_on : Ptime.t option;
     html_url : string;
@@ -6204,14 +6146,14 @@ module Webhook_issues_demilestoned_issue_milestone = struct
     node_id : string;
     number : int;
     open_issues : int;
-    state : Webhooks_issue_milestone_state.t;
+    state : Webhooks_milestone_state.t;
     title : string;
     updated_at : Ptime.t option;
     url : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_demilestoned_issue_milestone"
+    Jsont.Object.map ~kind:"Webhook_issues_reopened_issue_milestone"
       (fun
         closed_at
         closed_issues
@@ -6259,7 +6201,7 @@ module Webhook_issues_demilestoned_issue_milestone = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "creator"
-         (Jsont.option Webhook_issues_demilestoned_issue_milestone_creator.jsont)
+         (Jsont.option Webhook_issues_reopened_issue_milestone_creator.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
@@ -6279,7 +6221,7 @@ module Webhook_issues_demilestoned_issue_milestone = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
     |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "state" Webhooks_issue_milestone_state.jsont
+    |> Jsont.Object.mem "state" Webhooks_milestone_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
@@ -6314,7 +6256,7 @@ module Webhook_issues_demilestoned_issue_milestone = struct
     }
 end
 
-module Webhook_issues_demilestoned_issue_performed_via_github_app_events_item =
+module Webhook_issues_unlocked_issue_performed_via_github_app_events_item =
 struct
   type t =
     | Branch_protection_rule
@@ -6462,12 +6404,11 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:
-        "Webhook_issues_demilestoned_issue_performed_via_github_app_events_item"
+      ~kind:"Webhook_issues_unlocked_issue_performed_via_github_app_events_item"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Webhook_issues_demilestoned_issue_performed_via_github_app_owner = struct
+module Webhooks_release_1_author = struct
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -6488,14 +6429,13 @@ module Webhook_issues_demilestoned_issue_performed_via_github_app_owner = struct
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t option;
+    type_ : Schemas_4ab6ada6.Webhooks_user_type.t option;
     url : string option;
     user_view_type : string option;
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Webhook_issues_demilestoned_issue_performed_via_github_app_owner"
+    Jsont.Object.map ~kind:"Webhooks_release_1_author"
       (fun
         avatar_url
         deleted
@@ -6600,7 +6540,7 @@ module Webhook_issues_demilestoned_issue_performed_via_github_app_owner = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions_url)
     |> Jsont.Object.mem "type"
-         (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by_type.jsont)
+         (Jsont.option Schemas_4ab6ada6.Webhooks_user_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -6646,16 +6586,14 @@ module Webhook_issues_demilestoned_issue_performed_via_github_app = struct
     created_at : Ptime.t option;
     description : string option;
     events :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_events_item.t
-      list
+      Webhook_issues_unlocked_issue_performed_via_github_app_events_item.t list
       option;
     external_url : string option;
     html_url : string;
     id : int64 option;
     name : string;
     node_id : string;
-    owner :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option;
+    owner : Webhooks_release_1_author.t option;
     permissions : Webhooks_issue_performed_via_github_app_permissions.t option;
     slug : string option;
     updated_at : Ptime.t option;
@@ -6701,7 +6639,7 @@ module Webhook_issues_demilestoned_issue_performed_via_github_app = struct
     |> Jsont.Object.mem "events"
          (Jsont.option
             (Jsont.list
-               Webhook_issues_demilestoned_issue_performed_via_github_app_events_item
+               Webhook_issues_unlocked_issue_performed_via_github_app_events_item
                .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.events)
@@ -6715,10 +6653,8 @@ module Webhook_issues_demilestoned_issue_performed_via_github_app = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "owner"
-         (Jsont.option
-            Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
+    |> Jsont.Object.mem "owner" (Jsont.option Webhooks_release_1_author.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "permissions"
          (Jsont.option Webhooks_issue_performed_via_github_app_permissions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -6750,7 +6686,7 @@ module Webhook_issues_demilestoned_issue_performed_via_github_app = struct
     }
 end
 
-module Webhook_issues_demilestoned_issue_reactions = struct
+module Webhooks_release_1_reactions = struct
   type t = {
     v1 : int;
     v1_2 : int;
@@ -6765,7 +6701,7 @@ module Webhook_issues_demilestoned_issue_reactions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_demilestoned_issue_reactions"
+    Jsont.Object.map ~kind:"Webhooks_release_1_reactions"
       (fun v1 v1_2 confused eyes heart hooray laugh rocket total_count url ->
         {
           v1;
@@ -6806,7 +6742,7 @@ module Webhook_issues_demilestoned_issue_reactions = struct
     { v1; v1_2; confused; eyes; heart; hooray; laugh; rocket; total_count; url }
 end
 
-module Webhook_issues_demilestoned_issue_user = struct
+module Webhook_issues_reopened_issue_user = struct
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -6827,13 +6763,13 @@ module Webhook_issues_demilestoned_issue_user = struct
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Webhook_issue_comment_created_issue_assignee_type.t option;
+    type_ : Webhooks_user_mannequin_type.t option;
     url : string option;
     user_view_type : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_demilestoned_issue_user"
+    Jsont.Object.map ~kind:"Webhook_issues_reopened_issue_user"
       (fun
         avatar_url
         deleted
@@ -6937,8 +6873,7 @@ module Webhook_issues_demilestoned_issue_user = struct
     |> Jsont.Object.mem "subscriptions_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee_type.jsont)
+    |> Jsont.Object.mem "type" (Jsont.option Webhooks_user_mannequin_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -6994,16 +6929,16 @@ module Webhook_issues_demilestoned_issue = struct
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issues_demilestoned_issue_labels_item.t option list option;
+    labels : Webhook_issues_locked_issue_labels_item.t option list option;
     labels_url : string;
     locked : bool option;
-    milestone : Webhook_issues_demilestoned_issue_milestone.t option;
+    milestone : Webhook_issues_reopened_issue_milestone.t option;
     node_id : string;
     number : int;
     performed_via_github_app :
       Webhook_issues_demilestoned_issue_performed_via_github_app.t option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issues_demilestoned_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhooks_release_1_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
@@ -7011,14 +6946,14 @@ module Webhook_issues_demilestoned_issue = struct
       Schemas_602fe12b.Issue_dependencies_summary.t option;
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
     state_reason : string option;
     timeline_url : string option;
     title : string;
     type_ : Schemas_6ee156b4.Issue_type.t option;
     updated_at : Ptime.t option;
     url : string;
-    user : Webhook_issues_demilestoned_issue_user.t option;
+    user : Webhook_issues_reopened_issue_user.t option;
   }
 
   let jsont =
@@ -7142,7 +7077,7 @@ module Webhook_issues_demilestoned_issue = struct
     |> Jsont.Object.mem "labels"
          (Jsont.option
             (Jsont.list
-               (Jsont.option Webhook_issues_demilestoned_issue_labels_item.jsont)))
+               (Jsont.option Webhook_issues_locked_issue_labels_item.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
@@ -7151,7 +7086,7 @@ module Webhook_issues_demilestoned_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.locked)
     |> Jsont.Object.mem "milestone"
-         (Jsont.option Webhook_issues_demilestoned_issue_milestone.jsont)
+         (Jsont.option Webhook_issues_reopened_issue_milestone.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
@@ -7163,12 +7098,11 @@ module Webhook_issues_demilestoned_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions"
-         Webhook_issues_demilestoned_issue_reactions.jsont ~enc:(fun (r : t) ->
-           r.reactions)
+    |> Jsont.Object.mem "reactions" Webhooks_release_1_reactions.jsont
+         ~enc:(fun (r : t) -> r.reactions)
     |> Jsont.Object.mem "repository_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.repository_url)
@@ -7191,8 +7125,7 @@ module Webhook_issues_demilestoned_issue = struct
     |> Jsont.Object.mem "status" (Jsont.option Webhooks_issue_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Webhook_issue_comment_created_issue_state.jsont)
+    |> Jsont.Object.mem "state" (Jsont.option Webhooks_issue_state.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
@@ -7213,7 +7146,7 @@ module Webhook_issues_demilestoned_issue = struct
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "user"
-         (Jsont.option Webhook_issues_demilestoned_issue_user.jsont)
+         (Jsont.option Webhook_issues_reopened_issue_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -7269,7 +7202,7 @@ module Webhooks_milestone = struct
     closed_at : Ptime.t option;
     closed_issues : int;
     created_at : Ptime.t option;
-    creator : Webhook_issue_comment_created_issue_assignee.t option;
+    creator : Webhooks_issue_assignee.t option;
     description : string option;
     due_on : Ptime.t option;
     html_url : string;
@@ -7278,7 +7211,7 @@ module Webhooks_milestone = struct
     node_id : string;
     number : int;
     open_issues : int;
-    state : Webhooks_issue_milestone_state.t;
+    state : Webhooks_milestone_state.t;
     title : string;
     updated_at : Ptime.t option;
     url : string;
@@ -7332,8 +7265,7 @@ module Webhooks_milestone = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "creator"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee.jsont)
+    |> Jsont.Object.mem "creator" (Jsont.option Webhooks_issue_assignee.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
@@ -7353,7 +7285,7 @@ module Webhooks_milestone = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
     |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "state" Webhooks_issue_milestone_state.jsont
+    |> Jsont.Object.mem "state" Webhooks_milestone_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
@@ -7447,10 +7379,10 @@ module Webhook_issues_demilestoned = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?enterprise ?installation ~issue ?milestone ?organization
-      ~repository ~sender () =
+  let make ?enterprise ?installation ~issue ?milestone ?organization ~repository
+      ~sender () =
     {
-      action;
+      action = "demilestoned";
       enterprise;
       installation;
       issue;
@@ -7495,7 +7427,7 @@ module Webhook_issues_edited_changes = struct
   let make ?body ?title () = { body; title }
 end
 
-module Webhook_issues_edited_issue_assignees_item = struct
+module Webhooks_pull_request_5_assignees_item = struct
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -7516,12 +7448,12 @@ module Webhook_issues_edited_issue_assignees_item = struct
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Webhook_issue_comment_created_issue_assignee_type.t option;
+    type_ : Webhooks_user_mannequin_type.t option;
     url : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_edited_issue_assignees_item"
+    Jsont.Object.map ~kind:"Webhooks_pull_request_5_assignees_item"
       (fun
         avatar_url
         deleted
@@ -7623,8 +7555,7 @@ module Webhook_issues_edited_issue_assignees_item = struct
     |> Jsont.Object.mem "subscriptions_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee_type.jsont)
+    |> Jsont.Object.mem "type" (Jsont.option Webhooks_user_mannequin_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -7833,7 +7764,7 @@ module Webhook_issues_edited_issue_performed_via_github_app = struct
     id : int64 option;
     name : string;
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Webhooks_issue_performed_via_github_app_permissions.t option;
     slug : string option;
     updated_at : Ptime.t option;
@@ -7894,7 +7825,7 @@ module Webhook_issues_edited_issue_performed_via_github_app = struct
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
     |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by.jsont)
+         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "permissions"
          (Jsont.option Webhooks_issue_performed_via_github_app_permissions.jsont)
@@ -7930,8 +7861,8 @@ end
 module Webhook_issues_edited_issue = struct
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
-    assignees : Webhook_issues_edited_issue_assignees_item.t option list;
+    assignee : Webhooks_issue_assignee.t option;
+    assignees : Webhooks_pull_request_5_assignees_item.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
     body : string option;
     closed_at : Ptime.t option;
@@ -7950,7 +7881,7 @@ module Webhook_issues_edited_issue = struct
     number : int;
     performed_via_github_app :
       Webhook_issues_edited_issue_performed_via_github_app.t option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
+    pull_request : Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
@@ -7959,14 +7890,14 @@ module Webhook_issues_edited_issue = struct
       Schemas_602fe12b.Issue_dependencies_summary.t option;
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
     state_reason : string option;
     timeline_url : string option;
     type_ : Schemas_6ee156b4.Issue_type.t option;
     title : string;
     updated_at : Ptime.t option;
     url : string;
-    user : Webhooks_issue_comment_user.t option;
+    user : Webhooks_issue_user.t option;
   }
 
   let jsont =
@@ -8051,14 +7982,13 @@ module Webhook_issues_edited_issue = struct
          (Jsont.option Webhooks_issue_active_lock_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee.jsont)
+    |> Jsont.Object.mem "assignee" (Jsont.option Webhooks_issue_assignee.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignee)
     |> Jsont.Object.mem "assignees"
          (Openapi_runtime.lenient []
             (Jsont.list
-               (Jsont.option Webhook_issues_edited_issue_assignees_item.jsont)))
+               (Jsont.option Webhooks_pull_request_5_assignees_item.jsont)))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "author_association"
@@ -8109,7 +8039,7 @@ module Webhook_issues_edited_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
     |> Jsont.Object.mem "reactions" Schemas_4ab6ada6.Discussion_reactions.jsont
@@ -8136,8 +8066,7 @@ module Webhook_issues_edited_issue = struct
     |> Jsont.Object.mem "status" (Jsont.option Webhooks_issue_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Webhook_issue_comment_created_issue_state.jsont)
+    |> Jsont.Object.mem "state" (Jsont.option Webhooks_issue_state.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
@@ -8157,7 +8086,7 @@ module Webhook_issues_edited_issue = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user" (Jsont.option Webhooks_issue_comment_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Webhooks_issue_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -8273,10 +8202,10 @@ module Webhook_issues_edited = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ~changes ?enterprise ?installation ~issue ?label
-      ?organization ~repository ~sender () =
+  let make ~changes ?enterprise ?installation ~issue ?label ?organization
+      ~repository ~sender () =
     {
-      action;
+      action = "edited";
       changes;
       enterprise;
       installation;
@@ -8661,10 +8590,10 @@ module Webhook_issues_field_added = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?enterprise ?installation ~issue ~issue_field
-      ?issue_field_value ?changes ?organization ~repository ~sender () =
+  let make ?enterprise ?installation ~issue ~issue_field ?issue_field_value
+      ?changes ?organization ~repository ~sender () =
     {
-      action;
+      action = "field_added";
       enterprise;
       installation;
       issue;
@@ -8809,10 +8738,10 @@ module Webhook_issues_field_removed = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?enterprise ?installation ~issue ~issue_field
-      ?issue_field_value ?organization ~repository ~sender () =
+  let make ?enterprise ?installation ~issue ~issue_field ?issue_field_value
+      ?organization ~repository ~sender () =
     {
-      action;
+      action = "field_removed";
       enterprise;
       installation;
       issue;
@@ -9060,7 +8989,7 @@ module Webhook_issues_labeled_issue_performed_via_github_app = struct
     id : int64 option;
     name : string;
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions : Webhooks_issue_performed_via_github_app_permissions.t option;
     slug : string option;
     updated_at : Ptime.t option;
@@ -9121,7 +9050,7 @@ module Webhook_issues_labeled_issue_performed_via_github_app = struct
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
     |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by.jsont)
+         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "permissions"
          (Jsont.option Webhooks_issue_performed_via_github_app_permissions.jsont)
@@ -9157,8 +9086,8 @@ end
 module Webhook_issues_labeled_issue = struct
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee : Webhook_issue_comment_created_issue_assignee.t option;
-    assignees : Webhook_issues_edited_issue_assignees_item.t option list;
+    assignee : Webhooks_issue_assignee.t option;
+    assignees : Webhooks_pull_request_5_assignees_item.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
     body : string option;
     closed_at : Ptime.t option;
@@ -9177,7 +9106,7 @@ module Webhook_issues_labeled_issue = struct
     number : int;
     performed_via_github_app :
       Webhook_issues_labeled_issue_performed_via_github_app.t option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
+    pull_request : Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
@@ -9186,14 +9115,14 @@ module Webhook_issues_labeled_issue = struct
       Schemas_602fe12b.Issue_dependencies_summary.t option;
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
     state_reason : string option;
     timeline_url : string option;
     type_ : Schemas_6ee156b4.Issue_type.t option;
     title : string;
     updated_at : Ptime.t option;
     url : string;
-    user : Webhooks_issue_comment_user.t option;
+    user : Webhooks_issue_user.t option;
   }
 
   let jsont =
@@ -9278,14 +9207,13 @@ module Webhook_issues_labeled_issue = struct
          (Jsont.option Webhooks_issue_active_lock_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Webhook_issue_comment_created_issue_assignee.jsont)
+    |> Jsont.Object.mem "assignee" (Jsont.option Webhooks_issue_assignee.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignee)
     |> Jsont.Object.mem "assignees"
          (Openapi_runtime.lenient []
             (Jsont.list
-               (Jsont.option Webhook_issues_edited_issue_assignees_item.jsont)))
+               (Jsont.option Webhooks_pull_request_5_assignees_item.jsont)))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "author_association"
@@ -9337,7 +9265,7 @@ module Webhook_issues_labeled_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
     |> Jsont.Object.mem "reactions" Schemas_4ab6ada6.Discussion_reactions.jsont
@@ -9364,8 +9292,7 @@ module Webhook_issues_labeled_issue = struct
     |> Jsont.Object.mem "status" (Jsont.option Webhooks_issue_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Webhook_issue_comment_created_issue_state.jsont)
+    |> Jsont.Object.mem "state" (Jsont.option Webhooks_issue_state.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
@@ -9385,7 +9312,7 @@ module Webhook_issues_labeled_issue = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user" (Jsont.option Webhooks_issue_comment_user.jsont)
+    |> Jsont.Object.mem "user" (Jsont.option Webhooks_issue_user.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -9496,10 +9423,10 @@ module Webhook_issues_labeled = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?enterprise ?installation ~issue ?label ?organization
-      ~repository ~sender () =
+  let make ?enterprise ?installation ~issue ?label ?organization ~repository
+      ~sender () =
     {
-      action;
+      action = "labeled";
       enterprise;
       installation;
       issue;
@@ -9515,8 +9442,7 @@ module Webhook_issues_locked_issue_milestone = struct
     closed_at : Ptime.t option;
     closed_issues : int;
     created_at : Ptime.t option;
-    creator :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option;
+    creator : Webhooks_release_1_author.t option;
     description : string option;
     due_on : Ptime.t option;
     html_url : string;
@@ -9525,7 +9451,7 @@ module Webhook_issues_locked_issue_milestone = struct
     node_id : string;
     number : int;
     open_issues : int;
-    state : Webhooks_issue_milestone_state.t;
+    state : Webhooks_milestone_state.t;
     title : string;
     updated_at : Ptime.t option;
     url : string;
@@ -9579,11 +9505,8 @@ module Webhook_issues_locked_issue_milestone = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "creator"
-         (Jsont.option
-            Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.creator)
+    |> Jsont.Object.mem "creator" (Jsont.option Webhooks_release_1_author.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "due_on"
@@ -9602,7 +9525,7 @@ module Webhook_issues_locked_issue_milestone = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
     |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "state" Webhooks_issue_milestone_state.jsont
+    |> Jsont.Object.mem "state" Webhooks_milestone_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
@@ -9806,11 +9729,10 @@ module Webhook_issues_locked_issue_performed_via_github_app = struct
     id : int64 option;
     name : string;
     node_id : string;
-    owner :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option;
+    owner : Webhooks_release_1_author.t option;
     permissions :
       Schemas_webhooks_2
-      .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+      .Webhook_issues_locked_issue_performed_via_github_app_permissions
       .t
       option;
     slug : string option;
@@ -9871,14 +9793,12 @@ module Webhook_issues_locked_issue_performed_via_github_app = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "owner"
-         (Jsont.option
-            Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
+    |> Jsont.Object.mem "owner" (Jsont.option Webhooks_release_1_author.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "permissions"
          (Jsont.option
             Schemas_webhooks_2
-            .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+            .Webhook_issues_locked_issue_performed_via_github_app_permissions
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
@@ -9930,7 +9850,7 @@ module Webhook_issues_locked_issue_user = struct
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t option;
+    type_ : Schemas_4ab6ada6.Webhooks_user_type.t option;
     url : string option;
     user_view_type : string option;
   }
@@ -10041,7 +9961,7 @@ module Webhook_issues_locked_issue_user = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions_url)
     |> Jsont.Object.mem "type"
-         (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by_type.jsont)
+         (Jsont.option Schemas_4ab6ada6.Webhooks_user_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -10085,11 +10005,8 @@ end
 module Webhook_issues_locked_issue = struct
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option;
-    assignees :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option
-      list;
+    assignee : Webhooks_release_1_author.t option;
+    assignees : Webhooks_release_1_author.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
     body : string option;
     closed_at : Ptime.t option;
@@ -10100,7 +10017,7 @@ module Webhook_issues_locked_issue = struct
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issues_demilestoned_issue_labels_item.t option list option;
+    labels : Webhook_issues_locked_issue_labels_item.t option list option;
     labels_url : string;
     locked : bool;
     milestone : Webhook_issues_locked_issue_milestone.t option;
@@ -10108,8 +10025,8 @@ module Webhook_issues_locked_issue = struct
     number : int;
     performed_via_github_app :
       Webhook_issues_locked_issue_performed_via_github_app.t option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issues_demilestoned_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhooks_release_1_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
@@ -10117,7 +10034,7 @@ module Webhook_issues_locked_issue = struct
       Schemas_602fe12b.Issue_dependencies_summary.t option;
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
     state_reason : string option;
     timeline_url : string option;
     type_ : Schemas_6ee156b4.Issue_type.t option;
@@ -10210,17 +10127,12 @@ module Webhook_issues_locked_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.active_lock_reason)
     |> Jsont.Object.mem "assignee"
-         (Jsont.option
-            Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-            .jsont)
+         (Jsont.option Webhooks_release_1_author.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignee)
     |> Jsont.Object.mem "assignees"
          (Openapi_runtime.lenient []
-            (Jsont.list
-               (Jsont.option
-                  Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-                  .jsont)))
+            (Jsont.list (Jsont.option Webhooks_release_1_author.jsont)))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "author_association"
@@ -10252,7 +10164,7 @@ module Webhook_issues_locked_issue = struct
     |> Jsont.Object.mem "labels"
          (Jsont.option
             (Jsont.list
-               (Jsont.option Webhook_issues_demilestoned_issue_labels_item.jsont)))
+               (Jsont.option Webhook_issues_locked_issue_labels_item.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
@@ -10272,12 +10184,11 @@ module Webhook_issues_locked_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions"
-         Webhook_issues_demilestoned_issue_reactions.jsont ~enc:(fun (r : t) ->
-           r.reactions)
+    |> Jsont.Object.mem "reactions" Webhooks_release_1_reactions.jsont
+         ~enc:(fun (r : t) -> r.reactions)
     |> Jsont.Object.mem "repository_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.repository_url)
@@ -10300,8 +10211,7 @@ module Webhook_issues_locked_issue = struct
     |> Jsont.Object.mem "status" (Jsont.option Webhooks_issue_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Webhook_issue_comment_created_issue_state.jsont)
+    |> Jsont.Object.mem "state" (Jsont.option Webhooks_issue_state.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
@@ -10419,10 +10329,10 @@ module Webhook_issues_locked = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?enterprise ?installation ~issue ?organization ~repository
-      ~sender () =
+  let make ?enterprise ?installation ~issue ?organization ~repository ~sender ()
+      =
     {
-      action;
+      action = "locked";
       enterprise;
       installation;
       issue;
@@ -10432,7 +10342,7 @@ module Webhook_issues_locked = struct
     }
 end
 
-module Webhook_issues_milestoned_issue_assignee = struct
+module Webhooks_alert_dismisser = struct
   type t = {
     avatar_url : string option;
     deleted : bool option;
@@ -10453,12 +10363,12 @@ module Webhook_issues_milestoned_issue_assignee = struct
     site_admin : bool option;
     starred_url : string option;
     subscriptions_url : string option;
-    type_ : Schemas_4ab6ada6.Discussion_answer_chosen_by_type.t option;
+    type_ : Schemas_4ab6ada6.Webhooks_user_type.t option;
     url : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_milestoned_issue_assignee"
+    Jsont.Object.map ~kind:"Webhooks_alert_dismisser"
       (fun
         avatar_url
         deleted
@@ -10561,7 +10471,7 @@ module Webhook_issues_milestoned_issue_assignee = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.subscriptions_url)
     |> Jsont.Object.mem "type"
-         (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by_type.jsont)
+         (Jsont.option Schemas_4ab6ada6.Webhooks_user_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -10610,8 +10520,7 @@ module Webhook_issues_milestoned_issue_performed_via_github_app = struct
     id : int64 option;
     name : string;
     node_id : string;
-    owner :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_owner.t option;
+    owner : Webhooks_release_1_author.t option;
     permissions : Webhooks_issue_performed_via_github_app_permissions.t option;
     slug : string option;
     updated_at : Ptime.t option;
@@ -10671,10 +10580,8 @@ module Webhook_issues_milestoned_issue_performed_via_github_app = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "owner"
-         (Jsont.option
-            Webhook_issues_demilestoned_issue_performed_via_github_app_owner
-            .jsont) ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
+    |> Jsont.Object.mem "owner" (Jsont.option Webhooks_release_1_author.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "permissions"
          (Jsont.option Webhooks_issue_performed_via_github_app_permissions.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -10709,8 +10616,8 @@ end
 module Webhook_issues_milestoned_issue = struct
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee : Webhook_issues_milestoned_issue_assignee.t option;
-    assignees : Webhook_issues_milestoned_issue_assignee.t option list;
+    assignee : Webhooks_alert_dismisser.t option;
+    assignees : Webhooks_alert_dismisser.t option list;
     author_association : Schemas_4ab6ada6.Discussion_author_association.t;
     body : string option;
     closed_at : Ptime.t option;
@@ -10721,16 +10628,16 @@ module Webhook_issues_milestoned_issue = struct
     events_url : string;
     html_url : string;
     id : int64;
-    labels : Webhook_issues_demilestoned_issue_labels_item.t option list option;
+    labels : Webhook_issues_locked_issue_labels_item.t option list option;
     labels_url : string;
     locked : bool option;
-    milestone : Webhook_issues_demilestoned_issue_milestone.t option;
+    milestone : Webhook_issues_reopened_issue_milestone.t option;
     node_id : string;
     number : int;
     performed_via_github_app :
       Webhook_issues_milestoned_issue_performed_via_github_app.t option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
-    reactions : Webhook_issues_demilestoned_issue_reactions.t;
+    pull_request : Webhooks_issue_pull_request.t option;
+    reactions : Webhooks_release_1_reactions.t;
     repository_url : string;
     pinned_comment : Schemas_602fe12b.Issue_comment.t option;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
@@ -10738,7 +10645,7 @@ module Webhook_issues_milestoned_issue = struct
       Schemas_602fe12b.Issue_dependencies_summary.t option;
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
     state_reason : string option;
     timeline_url : string option;
     title : string;
@@ -10830,14 +10737,12 @@ module Webhook_issues_milestoned_issue = struct
          (Jsont.option Webhooks_issue_active_lock_reason.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Webhook_issues_milestoned_issue_assignee.jsont)
+    |> Jsont.Object.mem "assignee" (Jsont.option Webhooks_alert_dismisser.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignee)
     |> Jsont.Object.mem "assignees"
          (Openapi_runtime.lenient []
-            (Jsont.list
-               (Jsont.option Webhook_issues_milestoned_issue_assignee.jsont)))
+            (Jsont.list (Jsont.option Webhooks_alert_dismisser.jsont)))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "author_association"
@@ -10869,7 +10774,7 @@ module Webhook_issues_milestoned_issue = struct
     |> Jsont.Object.mem "labels"
          (Jsont.option
             (Jsont.list
-               (Jsont.option Webhook_issues_demilestoned_issue_labels_item.jsont)))
+               (Jsont.option Webhook_issues_locked_issue_labels_item.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
@@ -10878,7 +10783,7 @@ module Webhook_issues_milestoned_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.locked)
     |> Jsont.Object.mem "milestone"
-         (Jsont.option Webhook_issues_demilestoned_issue_milestone.jsont)
+         (Jsont.option Webhook_issues_reopened_issue_milestone.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
@@ -10890,12 +10795,11 @@ module Webhook_issues_milestoned_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions"
-         Webhook_issues_demilestoned_issue_reactions.jsont ~enc:(fun (r : t) ->
-           r.reactions)
+    |> Jsont.Object.mem "reactions" Webhooks_release_1_reactions.jsont
+         ~enc:(fun (r : t) -> r.reactions)
     |> Jsont.Object.mem "repository_url"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.repository_url)
@@ -10918,8 +10822,7 @@ module Webhook_issues_milestoned_issue = struct
     |> Jsont.Object.mem "status" (Jsont.option Webhooks_issue_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Webhook_issue_comment_created_issue_state.jsont)
+    |> Jsont.Object.mem "state" (Jsont.option Webhooks_issue_state.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
@@ -11049,10 +10952,10 @@ module Webhook_issues_milestoned = struct
          ~enc:(fun (r : t) -> r.sender)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?enterprise ?installation ~issue ~milestone ?organization
-      ~repository ~sender () =
+  let make ?enterprise ?installation ~issue ~milestone ?organization ~repository
+      ~sender () =
     {
-      action;
+      action = "milestoned";
       enterprise;
       installation;
       issue;
@@ -11063,23 +10966,22 @@ module Webhook_issues_milestoned = struct
     }
 end
 
-module Webhook_issues_opened_changes_old_issue_performed_via_github_app = struct
+module Webhooks_issue_2_performed_via_github_app = struct
   type t = {
     created_at : Ptime.t option;
     description : string option;
     events :
-      Webhook_issues_demilestoned_issue_performed_via_github_app_events_item.t
-      list
+      Webhook_issues_unlocked_issue_performed_via_github_app_events_item.t list
       option;
     external_url : string option;
     html_url : string;
     id : int64 option;
     name : string;
     node_id : string;
-    owner : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
+    owner : Schemas_4ab6ada6.Webhooks_release_author.t option;
     permissions :
       Schemas_webhooks_2
-      .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+      .Webhook_issues_locked_issue_performed_via_github_app_permissions
       .t
       option;
     slug : string option;
@@ -11087,8 +10989,7 @@ module Webhook_issues_opened_changes_old_issue_performed_via_github_app = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Webhook_issues_opened_changes_old_issue_performed_via_github_app"
+    Jsont.Object.map ~kind:"Webhooks_issue_2_performed_via_github_app"
       (fun
         created_at
         description
@@ -11126,7 +11027,7 @@ module Webhook_issues_opened_changes_old_issue_performed_via_github_app = struct
     |> Jsont.Object.mem "events"
          (Jsont.option
             (Jsont.list
-               Webhook_issues_demilestoned_issue_performed_via_github_app_events_item
+               Webhook_issues_unlocked_issue_performed_via_github_app_events_item
                .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.events)
@@ -11141,12 +11042,12 @@ module Webhook_issues_opened_changes_old_issue_performed_via_github_app = struct
     |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
     |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by.jsont)
+         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
     |> Jsont.Object.mem "permissions"
          (Jsont.option
             Schemas_webhooks_2
-            .Webhook_deployment_created_deployment_performed_via_github_app_permissions
+            .Webhook_issues_locked_issue_performed_via_github_app_permissions
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
@@ -11180,9 +11081,8 @@ end
 module Webhook_issues_opened_changes_old_issue = struct
   type t = {
     active_lock_reason : Webhooks_issue_active_lock_reason.t option;
-    assignee : Schemas_4ab6ada6.Discussion_answer_chosen_by.t option;
-    assignees :
-      Schemas_4ab6ada6.Discussion_answer_chosen_by.t option list option;
+    assignee : Schemas_4ab6ada6.Webhooks_release_author.t option;
+    assignees : Schemas_4ab6ada6.Webhooks_release_author.t option list option;
     author_association :
       Schemas_4ab6ada6.Discussion_author_association.t option;
     body : string option;
@@ -11194,15 +11094,15 @@ module Webhook_issues_opened_changes_old_issue = struct
     events_url : string option;
     html_url : string option;
     id : int64;
-    labels : Webhook_issue_comment_created_issue_labels_item.t list option;
+    labels : Webhooks_pull_request_5_labels_item.t list option;
     labels_url : string option;
     locked : bool option;
-    milestone : Webhook_issues_deleted_issue_milestone.t option;
+    milestone : Webhooks_issue_2_milestone.t option;
     node_id : string option;
     number : int;
     performed_via_github_app :
-      Webhook_issues_opened_changes_old_issue_performed_via_github_app.t option;
-    pull_request : Webhook_issue_comment_created_issue_pull_request.t option;
+      Webhooks_issue_2_performed_via_github_app.t option;
+    pull_request : Webhooks_issue_pull_request.t option;
     reactions : Schemas_4ab6ada6.Discussion_reactions.t option;
     repository_url : string option;
     sub_issues_summary : Schemas_602fe12b.Sub_issues_summary.t option;
@@ -11210,7 +11110,7 @@ module Webhook_issues_opened_changes_old_issue = struct
       Schemas_602fe12b.Issue_dependencies_summary.t option;
     issue_field_values : Schemas_602fe12b.Issue_field_value.t list option;
     status : Webhooks_issue_status.t option;
-    state : Webhook_issue_comment_created_issue_state.t option;
+    state : Webhooks_issue_state.t option;
     state_reason : string option;
     timeline_url : string option;
     title : string option;
@@ -11304,13 +11204,13 @@ module Webhook_issues_opened_changes_old_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.active_lock_reason)
     |> Jsont.Object.mem "assignee"
-         (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by.jsont)
+         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignee)
     |> Jsont.Object.mem "assignees"
          (Jsont.option
             (Jsont.list
-               (Jsont.option Schemas_4ab6ada6.Discussion_answer_chosen_by.jsont)))
+               (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.assignees)
     |> Jsont.Object.mem "author_association"
@@ -11346,8 +11246,7 @@ module Webhook_issues_opened_changes_old_issue = struct
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "labels"
-         (Jsont.option
-            (Jsont.list Webhook_issue_comment_created_issue_labels_item.jsont))
+         (Jsont.option (Jsont.list Webhooks_pull_request_5_labels_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.labels)
     |> Jsont.Object.mem "labels_url" (Jsont.option Jsont.string)
@@ -11357,7 +11256,7 @@ module Webhook_issues_opened_changes_old_issue = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.locked)
     |> Jsont.Object.mem "milestone"
-         (Jsont.option Webhook_issues_deleted_issue_milestone.jsont)
+         (Jsont.option Webhooks_issue_2_milestone.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.milestone)
     |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
@@ -11366,13 +11265,11 @@ module Webhook_issues_opened_changes_old_issue = struct
     |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
     |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option
-            Webhook_issues_opened_changes_old_issue_performed_via_github_app
-            .jsont)
+         (Jsont.option Webhooks_issue_2_performed_via_github_app.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.performed_via_github_app)
     |> Jsont.Object.mem "pull_request"
-         (Jsont.option Webhook_issue_comment_created_issue_pull_request.jsont)
+         (Jsont.option Webhooks_issue_pull_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pull_request)
     |> Jsont.Object.mem "reactions"
@@ -11397,8 +11294,7 @@ module Webhook_issues_opened_changes_old_issue = struct
     |> Jsont.Object.mem "status" (Jsont.option Webhooks_issue_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Webhook_issue_comment_created_issue_state.jsont)
+    |> Jsont.Object.mem "state" (Jsont.option Webhooks_issue_state.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
@@ -11477,7 +11373,7 @@ module Webhook_issues_opened_changes_old_issue = struct
     }
 end
 
-module Webhook_issues_opened_changes_old_repository_created_at = struct
+module Webhooks_pull_request_5_base_repo_created_at = struct
   type t = Int of int64 | Date_time of Ptime.t | Other of Jsont.json
 
   let jsont =
@@ -11497,6 +11393,6 @@ module Webhook_issues_opened_changes_old_repository_created_at = struct
           Openapi_runtime.Untagged.encode Openapi_runtime.date_time x
       | Other j -> j
     in
-    Jsont.map ~kind:"Webhook_issues_opened_changes_old_repository_created_at"
-      ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Webhooks_pull_request_5_base_repo_created_at" ~dec ~enc
+      Jsont.json
 end

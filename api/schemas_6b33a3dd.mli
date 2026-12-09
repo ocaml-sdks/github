@@ -4,8 +4,8 @@
 
 (** The side of the first line of the range for a multi-line comment.
 
-@canonical Github_api.Pull_request_review_comment_start_side *)
-module Pull_request_review_comment_start_side : sig
+@canonical Github_api.Review_comment_start_side *)
+module Review_comment_start_side : sig
   type t =
     | LEFT
     | RIGHT
@@ -23,8 +23,8 @@ end
 
 (** The level at which the comment is targeted, can be a diff line or a file.
 
-@canonical Github_api.Pull_request_review_comment_subject_type *)
-module Pull_request_review_comment_subject_type : sig
+@canonical Github_api.Review_comment_subject_type *)
+module Review_comment_subject_type : sig
   type t =
     | Line
     | File

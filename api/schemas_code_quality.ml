@@ -430,7 +430,13 @@ module Code_quality_setup_update = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?state ?runner_type ?runner_label ?languages ?ai_findings_option () =
-    { state; runner_type; runner_label; languages; ai_findings_option }
+    {
+      state;
+      runner_type;
+      runner_label = Stdlib.Option.map Stdlib.Option.some runner_label;
+      languages;
+      ai_findings_option;
+    }
 end
 
 module Code_quality_setup_update_response = struct
