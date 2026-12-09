@@ -1,10 +1,10 @@
 module Event = Event
 
-let signature ~secret body = "sha256=" ^ Digestif.SHA256.(to_hex (hmac_string ~key:secret body))
+let signature ~secret body = "sha256=" ^ Openapi_runtime.Sha256.(to_hex (hmac ~key:secret body))
 
-(* GitHub writes the digest in lower case; Eqaf compares in a time that
-   does not depend on where the strings differ. *)
-let verify ~secret ~signature:s body = Eqaf.equal (signature ~secret body) (String.lowercase_ascii s)
+(* GitHub writes the digest in lower case; Sha256.equal compares in a time
+   that does not depend on where the strings differ. *)
+let verify ~secret ~signature:s body = Openapi_runtime.Sha256.equal (signature ~secret body) (String.lowercase_ascii s)
 
 (* A form's value: '+' is a space, %XX a byte. *)
 let unescape s =
