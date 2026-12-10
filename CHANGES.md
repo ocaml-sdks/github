@@ -24,7 +24,8 @@ First release.
   issue's `number` is an `int` in both. Each connection field that
   takes `first` and `after` has a variant, such as
   `Repository.issues_paged`, whose pages carry the query of the next
-  one, which the runners' `Graphql.drain` runs.
+  one, which the runners' `Graphql.drain` runs, and `Graphql.drain_all`
+  for many connections at once, their next pages in one request.
 - `github-api-lwt`, `github-api-eio`, `github-api-async`: the runners,
   which send REST operations and GraphQL queries with GitHub's base URL,
   API version, retry rules (rate limits, including GraphQL's) and pacing

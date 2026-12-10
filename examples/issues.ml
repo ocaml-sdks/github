@@ -18,9 +18,12 @@ let query ~owner ~name =
        (let+ number = Issue.number and+ title = Issue.title and+ labels = Issue.labels_paged ~first:10 Label.name in
         (number, title, labels)))
 
-(* drain runs the next queries until the last page. The next pages of an
-   issue's labels, for an issue that has more than 10, come from a query of
-   their own, which asks for that issue's labels alone. *)
+(* drain gets all the pages of the issues, one after the other.
+
+   Most issues have fewer than 10 labels, so their first page holds them
+   all. For the others, drain_all gets the rest of their labels: it asks
+   for the next page of up to ten issues in a single request, rather than
+   one request per issue. *)
 let all client ~owner ~name =
   let* r = Gh.Graphql.query client (query ~owner ~name) in
   match r with
@@ -31,13 +34,13 @@ let all client ~owner ~name =
       match issues with
       | Error f -> Lwt.return (Error f)
       | Ok issues ->
-          let rec labels acc = function
-            | [] -> Lwt.return (Ok (List.rev acc))
-            | (number, title, page) :: rest -> (
-                let* l = Gh.Graphql.drain client page in
-                match l with Error f -> Lwt.return (Error f) | Ok l -> labels ((number, title, l) :: acc) rest)
-          in
-          labels [] issues)
+          let+ labels = Gh.Graphql.drain_all client (List.map (fun (_, _, page) -> page) issues) in
+          List.fold_right2
+            (fun (number, title, _) l acc ->
+              match (l, acc) with
+              | Ok l, Ok acc -> Ok ((number, title, l) :: acc)
+              | Error f, _ | _, Error f -> Error f)
+            issues labels (Ok []))
 
 let main owner name =
   let client = Gh.Client.from_env () in
