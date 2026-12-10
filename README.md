@@ -2,7 +2,7 @@
 
 This repository lets you use GitHub's APIs from OCaml:
 
-- **The REST API**, all 1,297 operations, in 46 modules such as
+- **The REST API**, every operation, in modules such as
   `Github_api.Repos` and `Github_api.Issues`, generated from GitHub's
   [OpenAPI description](https://github.com/github/rest-api-description)
   with its documentation.

@@ -3,7 +3,7 @@
 Receive GitHub's webhooks. {!Github_webhooks.verify} checks that a
 delivery comes from GitHub, by the signature of its body with the
 webhook's secret, and {!Github_webhooks.decode} reads its event: a case
-of {!Github_webhooks.Event.t} for each of GitHub's 76 events, and for an
+of {!Github_webhooks.Event.t} for each of GitHub's events, and for an
 event with actions, such as [issues], a case for each action, with its
 payload. The payloads' types are those of
 {{:https://ocaml-sdks.github.io/github/github-api/index.html}github-api},
