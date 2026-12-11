@@ -28,6 +28,9 @@ First release.
   for many connections at once, their next pages in one request. The
   objects that `node` finds have a `lookup` by their IDs, such as
   `Issue.lookup`, which the runners' `Graphql.lookup` sends in chunks.
+  The runners' `Graphql.fetch` runs queries that depend on each other's
+  results in rounds, with the lookups of a round in one `nodes` field
+  for each selection.
   Interfaces and unions have type conditions on their object types and
   on the other interfaces that these implement, such as
   `Node.on_closable`.

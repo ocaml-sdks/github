@@ -22,7 +22,7 @@ permissions:
 # The same commits as in ci.yml.
 env:
   OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#1742357f396c17ebd30d2b51146b6c9796d8a6d2
-  GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#0d0a9f078c533d55d8713f3aaceaf957c16dcc67
+  GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#39bac85af72b1bb05aea863c152ae9f3aaed6d03
 
 jobs:
   update:
