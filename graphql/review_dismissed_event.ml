@@ -58,3 +58,8 @@ let review (sel : ('a, Types.pull_request_review) Selection.t) :
 (** The HTTP URL for this review dismissed event. *)
 let url : (Types.uri, t) Selection.t =
   Field.scalar "url" "URI" Field.(non_null named) Uri.jsont
+
+(** [lookup sel ids] is [sel] on the objects of type [ReviewDismissedEvent] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"ReviewDismissedEvent" sel ids

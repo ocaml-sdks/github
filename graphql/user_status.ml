@@ -48,3 +48,8 @@ let updated_at : (Ptime.t, t) Selection.t =
 (** The user who has this status. *)
 let user (sel : ('a, Types.user) Selection.t) : ('a, t) Selection.t =
   Field.obj "user" "User" Field.(non_null named) sel
+
+(** [lookup sel ids] is [sel] on the objects of type [UserStatus] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"UserStatus" sel ids

@@ -53,3 +53,8 @@ let timestamp : (Ptime.t option, t) Selection.t =
 (** Was this sponsorship made alongside other sponsorships at the same time from the same sponsor? *)
 let via_bulk_sponsorship : (bool, t) Selection.t =
   Field.scalar "viaBulkSponsorship" "Boolean" Field.(non_null named) Jsont.bool
+
+(** [lookup sel ids] is [sel] on the objects of type [SponsorsActivity] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"SponsorsActivity" sel ids

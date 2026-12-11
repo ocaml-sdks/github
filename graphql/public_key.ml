@@ -33,3 +33,8 @@ let key : (string, t) Selection.t =
 (** Identifies the date and time when the key was updated. Keys created before March 5th, 2014 may have inaccurate values. Values will be null for keys not owned by the user. *)
 let updated_at : (Ptime.t option, t) Selection.t =
   Field.scalar "updatedAt" "DateTime" Field.named Scalar.date_time
+
+(** [lookup sel ids] is [sel] on the objects of type [PublicKey] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"PublicKey" sel ids

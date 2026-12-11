@@ -50,3 +50,8 @@ let contexts_paged ?after ?first
   Page.field ~typename:"StatusCheckRollup"
     (fun after -> contexts ?after ?first (Connection.page sel))
     after
+
+(** [lookup sel ids] is [sel] on the objects of type [StatusCheckRollup] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"StatusCheckRollup" sel ids

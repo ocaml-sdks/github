@@ -188,3 +188,8 @@ let pull_requests_paged ?states ?labels ?head_ref_name ?base_ref_name ?order_by
       pull_requests ?states ?labels ?head_ref_name ?base_ref_name ?order_by
         ?after ?first (Connection.page sel))
     after
+
+(** [lookup sel ids] is [sel] on the objects of type [Milestone] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"Milestone" sel ids

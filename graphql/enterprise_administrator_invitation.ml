@@ -36,3 +36,8 @@ let role : (Types.enterprise_administrator_role, t) Selection.t =
   Field.scalar "role" "EnterpriseAdministratorRole"
     Field.(non_null named)
     Enterprise_administrator_role.jsont
+
+(** [lookup sel ids] is [sel] on the objects of type [EnterpriseAdministratorInvitation] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"EnterpriseAdministratorInvitation" sel ids

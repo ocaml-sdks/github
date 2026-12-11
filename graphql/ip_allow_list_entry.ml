@@ -34,3 +34,8 @@ let owner (sel : ('a, Types.ip_allow_list_owner) Selection.t) :
 (** Identifies the date and time when the object was last updated. *)
 let updated_at : (Ptime.t, t) Selection.t =
   Field.scalar "updatedAt" "DateTime" Field.(non_null named) Scalar.date_time
+
+(** [lookup sel ids] is [sel] on the objects of type [IpAllowListEntry] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"IpAllowListEntry" sel ids

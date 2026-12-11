@@ -47,3 +47,8 @@ let url : (Types.uri, t) Selection.t =
 (** Checks if the target will be closed when the source is merged. *)
 let will_close_target : (bool, t) Selection.t =
   Field.scalar "willCloseTarget" "Boolean" Field.(non_null named) Jsont.bool
+
+(** [lookup sel ids] is [sel] on the objects of type [CrossReferencedEvent] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"CrossReferencedEvent" sel ids

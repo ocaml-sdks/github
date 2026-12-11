@@ -173,3 +173,8 @@ let steps_paged ?after ?first ?number (sel : ('a, Types.check_step) Selection.t)
     (fun after ->
       Connection.or_empty (steps ?after ?first ?number (Connection.page sel)))
     after
+
+(** [lookup sel ids] is [sel] on the objects of type [CheckRun] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"CheckRun" sel ids

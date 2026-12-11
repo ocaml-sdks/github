@@ -82,3 +82,8 @@ let tier (sel : ('a, Types.sponsors_tier) Selection.t) :
 (** Identifies the date and time when the current tier was chosen for this sponsorship. *)
 let tier_selected_at : (Ptime.t option, t) Selection.t =
   Field.scalar "tierSelectedAt" "DateTime" Field.named Scalar.date_time
+
+(** [lookup sel ids] is [sel] on the objects of type [Sponsorship] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"Sponsorship" sel ids

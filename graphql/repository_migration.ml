@@ -52,3 +52,8 @@ let state : (Types.migration_state, t) Selection.t =
 (** The number of warnings encountered for this migration. To review the warnings, check the {{:https://docs.github.com/migrations/using-github-enterprise-importer/completing-your-migration-with-github-enterprise-importer/accessing-your-migration-logs-for-github-enterprise-importer} Migration Log}. *)
 let warnings_count : (int, t) Selection.t =
   Field.scalar "warningsCount" "Int" Field.(non_null named) Scalar.small_int
+
+(** [lookup sel ids] is [sel] on the objects of type [RepositoryMigration] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"RepositoryMigration" sel ids

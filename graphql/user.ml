@@ -2011,3 +2011,8 @@ let watching_paged ?privacy ?visibility ?order_by ?affiliations
       watching ?privacy ?visibility ?order_by ?affiliations ?owner_affiliations
         ?is_locked ?has_issues_enabled ?after ?first (Connection.page sel))
     after
+
+(** [lookup sel ids] is [sel] on the objects of type [User] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"User" sel ids

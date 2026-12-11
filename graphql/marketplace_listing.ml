@@ -260,3 +260,8 @@ let viewer_is_listing_admin : (bool, t) Selection.t =
   Field.scalar "viewerIsListingAdmin" "Boolean"
     Field.(non_null named)
     Jsont.bool
+
+(** [lookup sel ids] is [sel] on the objects of type [MarketplaceListing] whose IDs are [ids], through the root field [nodes], with a result for each ID, in order: [Ok None] for an ID that [nodes] gives [null] for without an error. It is graphql-select's [Lookup.nodes]. *)
+let lookup (sel : ('a, t) Selection.t) (ids : t Id.t list) :
+    (('a option, Error.t) result list, Types.query) Selection.t =
+  Lookup.nodes ~typename:"MarketplaceListing" sel ids
