@@ -38,7 +38,11 @@ end
 module Oauth = O.Make (Gh.Runner) (Lock)
 
 let client_id = env "APP_CLIENT_ID"
-let client_secret = match Sys.getenv_opt "APP_CLIENT_SECRET" with Some "" | None -> None | s -> s
+
+let client_secret =
+  match Sys.getenv_opt "APP_CLIENT_SECRET" with
+  | Some "" | None -> None
+  | s -> s
 
 (* The client for GitHub's OAuth endpoints: no credentials, no base URL. *)
 let http = Gh.Client.make (Openapi_runner.Headers [])
@@ -54,13 +58,20 @@ let sign_in () =
       Oauth.poll ~sleep:Lwt_unix.sleep http app d
 
 let login (r : A.Users.Get_authenticated_response.t) =
-  match r with Private_user u -> u.login | Public_user u -> u.login | Other _ -> "?"
+  match r with
+  | Private_user u -> u.login
+  | Public_user u -> u.login
+  | Other _ -> "?"
 
 let pp_oauth = O.pp_error
 
 (* /user with the token's headers. *)
 let whoami name (t : O.token) =
-  rest (Gh.Client.make (Openapi_runner.Headers (O.headers t))) name (A.Users.get_authenticated ()) login
+  rest
+    (Gh.Client.make (Openapi_runner.Headers (O.headers t)))
+    name
+    (A.Users.get_authenticated ())
+    login
 
 let expect_refused name f =
   let* r = f () in
@@ -70,7 +81,10 @@ let expect_refused name f =
   | Ok _ -> Lwt.return (fail name Format.pp_print_string "accepted")
 
 let times (t : O.token) =
-  let at = function Some t -> Openapi_runtime.date_time_to_string t | None -> "never" in
+  let at = function
+    | Some t -> Openapi_runtime.date_time_to_string t
+    | None -> "never"
+  in
   Printf.sprintf "expires %s, refresh token %s (expires %s)" (at t.expires_at)
     (if t.refresh_token = None then "none" else "given")
     (at t.refresh_token_expires_at)
@@ -93,11 +107,18 @@ let refresh (t : O.token) =
   | Error e -> Lwt.return (fail "refresh, without the client secret" pp_oauth e)
   | Ok n ->
       ok "refresh, without the client secret" (times n);
-      if n.refresh_token = t.refresh_token then fail "a new refresh token" Format.pp_print_string "the same one";
+      if n.refresh_token = t.refresh_token then
+        fail "a new refresh token" Format.pp_print_string "the same one";
       let* _ = whoami "users.get_authenticated (refreshed token)" n in
-      let* r = Gh.Runner.run (Gh.Client.make (Openapi_runner.Headers (O.headers t))) (A.Users.get_authenticated ()) in
+      let* r =
+        Gh.Runner.run
+          (Gh.Client.make (Openapi_runner.Headers (O.headers t)))
+          (A.Users.get_authenticated ())
+      in
       (match r with
-      | Error e -> ok "the old access token" (Format.asprintf "rejected: %a" Openapi_runner.pp_error e)
+      | Error e ->
+          ok "the old access token"
+            (Format.asprintf "rejected: %a" Openapi_runner.pp_error e)
       | Ok _ -> fail "the old access token" Format.pp_print_string "still works");
       (* The provider, with the new token taken for expired. *)
       let saved = ref 0 in
@@ -107,20 +128,37 @@ let refresh (t : O.token) =
       in
       let refreshes = ref 0 in
       let log = function
-        | Openapi_runner.Log.Request { url; attempt = 1; _ } when String.ends_with ~suffix:"/access_token" url ->
+        | Openapi_runner.Log.Request { url; attempt = 1; _ }
+          when String.ends_with ~suffix:"/access_token" url ->
             incr refreshes
         | _ -> ()
       in
       let expired = { n with expires_at = Some (Ptime.v (0, 0L)) } in
-      let credentials = Oauth.credentials ~on_refresh (Gh.Client.make ~log (Openapi_runner.Headers [])) app expired in
+      let credentials =
+        Oauth.credentials ~on_refresh
+          (Gh.Client.make ~log (Openapi_runner.Headers []))
+          app expired
+      in
       let user = Gh.Client.make ~credentials (Openapi_runner.Headers []) in
-      let* _ = rest user "users.get_authenticated (provider, token due)" (A.Users.get_authenticated ()) login in
-      let* _ = rest user "users.get_authenticated (provider, again)" (A.Users.get_authenticated ()) login in
-      if !refreshes = 1 && !saved = 1 then ok "provider" "one refresh, one token saved"
-      else fail "provider" Format.pp_print_string (Printf.sprintf "%d refreshes, %d tokens saved" !refreshes !saved);
+      let* _ =
+        rest user "users.get_authenticated (provider, token due)"
+          (A.Users.get_authenticated ())
+          login
+      in
+      let* _ =
+        rest user "users.get_authenticated (provider, again)"
+          (A.Users.get_authenticated ())
+          login
+      in
+      if !refreshes = 1 && !saved = 1 then
+        ok "provider" "one refresh, one token saved"
+      else
+        fail "provider" Format.pp_print_string
+          (Printf.sprintf "%d refreshes, %d tokens saved" !refreshes !saved);
       (* Last: GitHub may revoke the tokens that came from a refresh token
          used twice. *)
-      expect_refused "the old refresh token" (fun () -> Oauth.refresh http app t)
+      expect_refused "the old refresh token" (fun () ->
+          Oauth.refresh http app t)
 
 let web secret =
   let app = Github_oauth.client ~client_secret:secret client_id in
@@ -129,7 +167,11 @@ let web secret =
     | Ok () -> print_endline "Your browser shows GitHub's authorization page."
     | Error _ -> Printf.printf "Open in your browser:\n%s\n%!" url
   in
-  let* r = Lwt_preemptive.detach (fun () -> Openapi_oauth2_loopback.authorize ~path:"/callback" ~show app) () in
+  let* r =
+    Lwt_preemptive.detach
+      (fun () -> Openapi_oauth2_loopback.authorize ~path:"/callback" ~show app)
+      ()
+  in
   match r with
   | Error e -> Lwt.return (fail "web flow: the redirect" pp_oauth e)
   | Ok (session, code) -> (
@@ -140,7 +182,10 @@ let web secret =
       | Ok t ->
           ok "web flow: the exchange" (times t);
           let* _ = whoami "users.get_authenticated (web token)" t in
-          let* () = expect_refused "the code a second time" (fun () -> Oauth.exchange http session code) in
+          let* () =
+            expect_refused "the code a second time" (fun () ->
+                Oauth.exchange http session code)
+          in
           Lwt.return_unit)
 
 (* openapi-oauth2 sends the client secret with the device code request
@@ -150,7 +195,10 @@ let device_with_secret secret =
   let app = Github_oauth.client ~client_secret:secret client_id in
   let* d = Oauth.device http app in
   match d with
-  | Ok d -> Lwt.return (ok "device flow with the client secret" ("a code, " ^ O.user_code d ^ ", not to be entered"))
+  | Ok d ->
+      Lwt.return
+        (ok "device flow with the client secret"
+           ("a code, " ^ O.user_code d ^ ", not to be entered"))
   | Error e -> Lwt.return (fail "device flow with the client secret" pp_oauth e)
 
 let only_web = Sys.getenv_opt "ONLY" = Some "web"
@@ -163,7 +211,8 @@ let main () =
       match t with
       | Some t when t.refresh_token <> None -> refresh t
       | Some _ ->
-          print_endline "(no refresh token: the app's user tokens do not expire)";
+          print_endline
+            "(no refresh token: the app's user tokens do not expire)";
           Lwt.return_unit
       | None -> Lwt.return_unit
   in

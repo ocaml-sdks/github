@@ -27,7 +27,20 @@ let int64_name n =
   || String.ends_with ~suffix:"_id" n
   || contains "_ids"
   || List.mem n
-       [ "since"; "in_reply_to"; "resolved_by"; "runners"; "reset"; "week"; "w"; "value"; "maximum"; "minimum"; "size"; "disk_usage" ]
+       [
+         "since";
+         "in_reply_to";
+         "resolved_by";
+         "runners";
+         "reset";
+         "week";
+         "w";
+         "value";
+         "maximum";
+         "minimum";
+         "size";
+         "disk_usage";
+       ]
   || String.ends_with ~suffix:"_at" n
   || String.ends_with ~suffix:"_ms" n
   || String.ends_with ~suffix:"bytes" n
@@ -47,13 +60,23 @@ let profile =
     (* GitHub's rules (its 403 rate limits, at least a minute after a
        secondary limit without Retry-After), and GraphQL's rate limits too
        (a 200 with errors): the same client sends GraphQL queries. *)
-    retry_rules = Some "{ Retry.github_rules with classify = Retry.graphql_rate_limits Retry.github_rules.classify }";
+    retry_rules =
+      Some
+        "{ Retry.github_rules with classify = Retry.graphql_rate_limits \
+         Retry.github_rules.classify }";
     (* A few requests at once, mutations one at a time and a second
        apart, as GitHub asks. *)
-    pacing = Some "Pacing.make ~max_concurrent:4 ~max_concurrent_mutations:1 ~mutation_interval:1. ()";
+    pacing =
+      Some
+        "Pacing.make ~max_concurrent:4 ~max_concurrent_mutations:1 \
+         ~mutation_interval:1. ()";
     (* As GitHub recommends: its media type and the API version.
        Credentials and an operation's headers win. *)
-    client_headers = [ ("accept", "application/vnd.github+json"); ("x-github-api-version", version) ];
+    client_headers =
+      [
+        ("accept", "application/vnd.github+json");
+        ("x-github-api-version", version);
+      ];
   }
 
 let rec mkdir_p d =
@@ -68,25 +91,36 @@ let () =
       let webhooks = Webhooks.of_spec spec in
       let r =
         Library.generate ~public_name:"github-api"
-          ~extra:[ ("webhooks", List.map (fun (w : Webhooks.t) -> w.schema) webhooks) ]
+          ~extra:
+            [
+              ("webhooks", List.map (fun (w : Webhooks.t) -> w.schema) webhooks);
+            ]
           ~profile ~spec ~library:"github_api" ()
       in
       mkdir_p outdir;
       List.iter
-        (fun (f, s) -> Out_channel.with_open_bin (Filename.concat outdir f) (fun oc -> output_string oc s))
+        (fun (f, s) ->
+          Out_channel.with_open_bin (Filename.concat outdir f) (fun oc ->
+              output_string oc s))
         r.files;
       List.iter
         (fun (f, (s : Normalise.skipped)) ->
-          Printf.printf "  skipped %s.%s (%s %s): %s\n" f s.sk_fn s.sk_meth s.sk_path s.reason)
+          Printf.printf "  skipped %s.%s (%s %s): %s\n" f s.sk_fn s.sk_meth
+            s.sk_path s.reason)
         r.skipped;
-      Printf.printf "%d groups, %d operations (%d skipped), %d schemas in %d units\n" r.groups r.operations
-        (List.length r.skipped) r.schemas r.units;
+      Printf.printf
+        "%d groups, %d operations (%d skipped), %d schemas in %d units\n"
+        r.groups r.operations (List.length r.skipped) r.schemas r.units;
       let mli, ml = Webhooks.generate ~module_of:r.schema_module webhooks in
       mkdir_p webhooks_dir;
-      Out_channel.with_open_bin (Filename.concat webhooks_dir "event.mli") (fun oc -> output_string oc mli);
-      Out_channel.with_open_bin (Filename.concat webhooks_dir "event.ml") (fun oc -> output_string oc ml);
+      Out_channel.with_open_bin (Filename.concat webhooks_dir "event.mli")
+        (fun oc -> output_string oc mli);
+      Out_channel.with_open_bin (Filename.concat webhooks_dir "event.ml")
+        (fun oc -> output_string oc ml);
       Printf.printf "%d webhooks, %d events\n" (List.length webhooks)
-        (List.length (List.sort_uniq compare (List.map (fun (w : Webhooks.t) -> w.event) webhooks)));
+        (List.length
+           (List.sort_uniq compare
+              (List.map (fun (w : Webhooks.t) -> w.event) webhooks)));
       if r.skipped <> [] then exit 1
   | _ ->
       prerr_endline "usage: github-gen SPEC OVERRIDES OUTDIR WEBHOOKS_DIR";

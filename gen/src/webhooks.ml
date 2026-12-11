@@ -5,8 +5,10 @@
 type t = {
   key : string;  (** the webhook's name in the description: [issues-opened] *)
   event : string;  (** [issues] *)
-  action : string option;  (** [Some "opened"]; [None] for an event without actions *)
-  schema : string;  (** the payload's component schema: [webhook-issues-opened] *)
+  action : string option;
+      (** [Some "opened"]; [None] for an event without actions *)
+  schema : string;
+      (** the payload's component schema: [webhook-issues-opened] *)
   summary : string option;  (** the description, one sentence, of the action *)
 }
 
@@ -17,31 +19,49 @@ let string = function Some (`String s) -> Some s | _ -> None
 let component spec ref_ =
   let prefix = "#/components/schemas/" in
   if String.starts_with ~prefix ref_ then
-    let c = String.sub ref_ (String.length prefix) (String.length ref_ - String.length prefix) in
+    let c =
+      String.sub ref_ (String.length prefix)
+        (String.length ref_ - String.length prefix)
+    in
     Some spec |? "components" |? "schemas" |? c |> Option.map (fun s -> (c, s))
   else None
 
-let rec resolve spec s = match string (Some s |? "$ref") with Some r -> Option.map snd (component spec r) |> Option.fold ~none:s ~some:(resolve spec) | None -> s
+let rec resolve spec s =
+  match string (Some s |? "$ref") with
+  | Some r ->
+      Option.map snd (component spec r)
+      |> Option.fold ~none:s ~some:(resolve spec)
+  | None -> s
 
 (* The payload's action: the single value of its [action] property, in the
    schema or in each of its [oneOf] alternatives. *)
 let action spec schema =
   let of_object s =
-    match Some (resolve spec s) |? "properties" |? "action" |? "enum" with Some (`List [ `String a ]) -> Some a | _ -> None
+    match Some (resolve spec s) |? "properties" |? "action" |? "enum" with
+    | Some (`List [ `String a ]) -> Some a
+    | _ -> None
   in
   match Some schema |? "oneOf" with
   | Some (`List (first :: rest)) -> (
-      match of_object first with Some a when List.for_all (fun s -> of_object s = Some a) rest -> Some a | _ -> None)
+      match of_object first with
+      | Some a when List.for_all (fun s -> of_object s = Some a) rest -> Some a
+      | _ -> None)
   | _ -> of_object schema
 
 let fail fmt = Printf.ksprintf failwith fmt
 
 let of_spec spec =
-  let hooks = match Some spec |? "webhooks" with Some (`Assoc l) -> l | _ -> [] in
+  let hooks =
+    match Some spec |? "webhooks" with Some (`Assoc l) -> l | _ -> []
+  in
   let l =
     List.map
       (fun (key, item) ->
-        let op = match Some item |? "post" with Some op -> op | None -> fail "webhook %s: no post" key in
+        let op =
+          match Some item |? "post" with
+          | Some op -> op
+          | None -> fail "webhook %s: no post" key
+        in
         (* The event is the subcategory, with underscores: GitHub's
            [discussion] and [projects_v2] events, whose X-GitHub-Event
            examples say [discussions] and [project-v2], and
@@ -53,11 +73,24 @@ let of_spec spec =
           | None -> fail "webhook %s: no subcategory" key
         in
         let schema, s =
-          match string (Some op |? "requestBody" |? "content" |? "application/json" |? "schema" |? "$ref") with
-          | Some r -> ( match component spec r with Some x -> x | None -> fail "webhook %s: no schema %s" key r)
+          match
+            string
+              (Some op |? "requestBody" |? "content" |? "application/json"
+             |? "schema" |? "$ref")
+          with
+          | Some r -> (
+              match component spec r with
+              | Some x -> x
+              | None -> fail "webhook %s: no schema %s" key r)
           | None -> fail "webhook %s: no JSON payload" key
         in
-        { key; event; action = action spec s; schema; summary = string (Some op |? "description") })
+        {
+          key;
+          event;
+          action = action spec s;
+          schema;
+          summary = string (Some op |? "description");
+        })
       hooks
   in
   (* An event has actions, or is one payload; each (event, action) is
@@ -67,7 +100,10 @@ let of_spec spec =
     | w :: rest ->
         List.iter
           (fun w' ->
-            if w'.event = w.event && (w'.action = w.action || w'.action = None || w.action = None) then
+            if
+              w'.event = w.event
+              && (w'.action = w.action || w'.action = None || w.action = None)
+            then
               fail "webhooks %s and %s: the same event %s" w.key w'.key w.event)
           rest;
         check rest
@@ -93,16 +129,25 @@ let doc s =
 
 let generate ~module_of (hooks : t list) =
   let events =
-    List.fold_left (fun acc w -> if List.mem w.event acc then acc else w.event :: acc) [] hooks
+    List.fold_left
+      (fun acc w -> if List.mem w.event acc then acc else w.event :: acc)
+      [] hooks
     |> List.rev |> List.sort compare
   in
   let hooks_of e = List.filter (fun w -> w.event = e) hooks in
   let payload w =
-    match module_of w.schema with Some m -> "Github_api." ^ m | None -> failwith ("no module for " ^ w.schema)
+    match module_of w.schema with
+    | Some m -> "Github_api." ^ m
+    | None -> failwith ("no module for " ^ w.schema)
   in
   let mli = Buffer.create 65536 and ml = Buffer.create 65536 in
-  let both s = Buffer.add_string mli s; Buffer.add_string ml s in
-  both "(* Generated by github-gen from GitHub's OpenAPI description: do not edit. *)\n\n";
+  let both s =
+    Buffer.add_string mli s;
+    Buffer.add_string ml s
+  in
+  both
+    "(* Generated by github-gen from GitHub's OpenAPI description: do not \
+     edit. *)\n\n";
   Buffer.add_string mli
     "(** The events that GitHub sends to webhooks: one case per event, with\n\
     \    its payload, or for an event with actions, a variant of its actions\n\
@@ -113,17 +158,23 @@ let generate ~module_of (hooks : t list) =
       match hooks_of e with
       | [ { action = None; _ } ] -> ()
       | ws ->
-          Printf.bprintf mli "(** The actions of the [%s] event. *)\nmodule %s : sig\n  type t =\n" e (capitalize e);
+          Printf.bprintf mli
+            "(** The actions of the [%s] event. *)\n\
+             module %s : sig\n\
+            \  type t =\n"
+            e (capitalize e);
           Printf.bprintf ml "module %s = struct\n  type t =\n" (capitalize e);
           List.iter
             (fun w ->
               let a = Option.get w.action in
-              Printf.bprintf mli "    | %s of %s.t\n    %s\n" (capitalize a) (payload w) (doc w.summary);
+              Printf.bprintf mli "    | %s of %s.t\n    %s\n" (capitalize a)
+                (payload w) (doc w.summary);
               Printf.bprintf ml "    | %s of %s.t\n" (capitalize a) (payload w))
             ws;
           Buffer.add_string mli
             "    | Other of Jsont.json\n\
-            \        (** An action that these bindings do not know, with its payload. *)\n\
+            \        (** An action that these bindings do not know, with its \
+             payload. *)\n\
              end\n\n";
           Buffer.add_string ml "    | Other of Jsont.json\nend\n\n")
     events;
@@ -133,18 +184,22 @@ let generate ~module_of (hooks : t list) =
     (fun e ->
       match hooks_of e with
       | [ ({ action = None; _ } as w) ] ->
-          Printf.bprintf mli "  | %s of %s.t\n  %s\n" (capitalize e) (payload w) (doc w.summary);
+          Printf.bprintf mli "  | %s of %s.t\n  %s\n" (capitalize e) (payload w)
+            (doc w.summary);
           Printf.bprintf ml "  | %s of %s.t\n" (capitalize e) (payload w)
       | _ ->
-          Printf.bprintf mli "  | %s of %s.t  (** The [%s] event. *)\n" (capitalize e) (capitalize e) e;
+          Printf.bprintf mli "  | %s of %s.t  (** The [%s] event. *)\n"
+            (capitalize e) (capitalize e) e;
           Printf.bprintf ml "  | %s of %s.t\n" (capitalize e) (capitalize e))
     events;
   Buffer.add_string mli
     "  | Other of string * Jsont.json\n\
-    \      (** An event that these bindings do not know: its name and its payload. *)\n\n";
+    \      (** An event that these bindings do not know: its name and its \
+     payload. *)\n\n";
   Buffer.add_string ml
     "  | Other of string * Jsont.json\n\n\
-     type error = Not_json of string | Invalid of { json : Jsont.json; message : string }\n\n\
+     type error = Not_json of string | Invalid of { json : Jsont.json; message \
+     : string }\n\n\
      let error_message = function\n\
     \  | Not_json m -> \"the payload is not JSON: \" ^ m\n\
     \  | Invalid { message; _ } -> message\n\n";
@@ -156,10 +211,10 @@ let generate ~module_of (hooks : t list) =
     \      (** The payload is JSON, but not of the shape that GitHub's\n\
     \          description gives for its event and action, as when GitHub has\n\
     \          changed it or left out a member said to be always there: the\n\
-    \          payload, to read it another way, and why it does not decode. *)\n\
-\n\
+    \          payload, to read it another way, and why it does not decode. *)\n\n\
      val error_message : error -> string\n\
-     (** [error_message e] says why the payload does not decode, in one line. *)\n\n\
+     (** [error_message e] says why the payload does not decode, in one line. \
+     *)\n\n\
      val decode : event:string -> string -> (t, error) result\n\
      (** [decode ~event payload] is the event [event], the value of the\n\
     \    [X-GitHub-Event] header, with its JSON payload. An event or an\n\
@@ -176,13 +231,16 @@ let generate ~module_of (hooks : t list) =
     "let action_of json =\n\
     \  match json with\n\
     \  | Jsont.Object (mems, _) -> (\n\
-    \      match Jsont.Json.find_mem \"action\" mems with Some (_, Jsont.String (a, _)) -> Some a | _ -> None)\n\
+    \      match Jsont.Json.find_mem \"action\" mems with Some (_, \
+     Jsont.String (a, _)) -> Some a | _ -> None)\n\
     \  | _ -> None\n\n\
      (* The payload's action, without decoding the rest. *)\n\
      let action_jsont =\n\
-    \  Jsont.Object.(map (fun a -> a) |> opt_mem \"action\" Jsont.json ~enc:Fun.id |> skip_unknown |> finish)\n\n\
+    \  Jsont.Object.(map (fun a -> a) |> opt_mem \"action\" Jsont.json \
+     ~enc:Fun.id |> skip_unknown |> finish)\n\n\
      let action_of_text body =\n\
-    \  match Openapi_runtime.decode_json action_jsont body with Ok (Some (Jsont.String (a, _))) -> Some a | _ -> None\n\n\
+    \  match Openapi_runtime.decode_json action_jsont body with Ok (Some \
+     (Jsont.String (a, _))) -> Some a | _ -> None\n\n\
      (* A payload that does not decode keeps its JSON, if it is JSON. *)\n\
      let payload codec body f =\n\
     \  match Openapi_runtime.decode_json codec body with\n\
@@ -198,30 +256,42 @@ let generate ~module_of (hooks : t list) =
     (fun e ->
       match hooks_of e with
       | [ ({ action = None; _ } as w) ] ->
-          Printf.bprintf ml "  | %S, _ -> payload %s.jsont body (fun p -> %s p)\n" e (payload w) (capitalize e)
+          Printf.bprintf ml
+            "  | %S, _ -> payload %s.jsont body (fun p -> %s p)\n" e (payload w)
+            (capitalize e)
       | ws ->
           List.iter
             (fun w ->
               let a = Option.get w.action in
-              Printf.bprintf ml "  | %S, Some %S -> payload %s.jsont body (fun p -> %s (%s.%s p))\n" e a (payload w)
-                (capitalize e) (capitalize e) (capitalize a))
+              Printf.bprintf ml
+                "  | %S, Some %S -> payload %s.jsont body (fun p -> %s (%s.%s \
+                 p))\n"
+                e a (payload w) (capitalize e) (capitalize e) (capitalize a))
             ws;
-          Printf.bprintf ml "  | %S, _ -> other body (fun j -> %s (%s.Other j))\n" e (capitalize e) (capitalize e))
+          Printf.bprintf ml
+            "  | %S, _ -> other body (fun j -> %s (%s.Other j))\n" e
+            (capitalize e) (capitalize e))
     events;
-  Buffer.add_string ml "  | _ -> other body (fun j -> Other (event, j))\n\nlet event = function\n";
-  List.iter (fun e -> Printf.bprintf ml "  | %s _ -> %S\n" (capitalize e) e) events;
+  Buffer.add_string ml
+    "  | _ -> other body (fun j -> Other (event, j))\n\nlet event = function\n";
+  List.iter
+    (fun e -> Printf.bprintf ml "  | %s _ -> %S\n" (capitalize e) e)
+    events;
   Buffer.add_string ml "  | Other (e, _) -> e\n\nlet action = function\n";
   List.iter
     (fun e ->
       match hooks_of e with
-      | [ { action = None; _ } ] -> Printf.bprintf ml "  | %s _ -> None\n" (capitalize e)
+      | [ { action = None; _ } ] ->
+          Printf.bprintf ml "  | %s _ -> None\n" (capitalize e)
       | ws ->
           List.iter
             (fun w ->
               let a = Option.get w.action in
-              Printf.bprintf ml "  | %s (%s.%s _) -> Some %S\n" (capitalize e) (capitalize e) (capitalize a) a)
+              Printf.bprintf ml "  | %s (%s.%s _) -> Some %S\n" (capitalize e)
+                (capitalize e) (capitalize a) a)
             ws;
-          Printf.bprintf ml "  | %s (%s.Other j) -> action_of j\n" (capitalize e) (capitalize e))
+          Printf.bprintf ml "  | %s (%s.Other j) -> action_of j\n"
+            (capitalize e) (capitalize e))
     events;
   Buffer.add_string ml "  | Other (_, j) -> action_of j\n";
   (Buffer.contents mli, Buffer.contents ml)

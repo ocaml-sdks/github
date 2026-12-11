@@ -44,7 +44,11 @@ val signature : secret:string -> string -> string
 
 (** {1 Payloads} *)
 
-val decode : event:string -> ?content_type:string -> string -> (Event.t, Event.error) result
+val decode :
+  event:string ->
+  ?content_type:string ->
+  string ->
+  (Event.t, Event.error) result
 (** [decode ~event body] is the event [event], the value of the
     [X-GitHub-Event] header, with its payload [body]. A webhook set to send
     [application/x-www-form-urlencoded] sends the payload as the form's

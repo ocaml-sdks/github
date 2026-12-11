@@ -45,7 +45,8 @@
     limited to what the user can do. An OAuth app asks for scopes, such
     as [["repo"]]. *)
 
-val client : ?host:string -> ?client_secret:string -> string -> Openapi_oauth2.client
+val client :
+  ?host:string -> ?client_secret:string -> string -> Openapi_oauth2.client
 (** [client client_id] is the app whose client ID is [client_id], such as
     a GitHub App's [Iv23li...] (not its app ID). [host] is [github.com] by
     default, or a GitHub Enterprise Server's host. *)

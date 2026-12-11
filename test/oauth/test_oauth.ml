@@ -20,9 +20,16 @@ module Runner = struct
   let answers = ref []
 
   let run () op =
-    let base_url = Option.get (Openapi_runtime.request_base_url ~default:(Some "https://api.github.com") op) in
-    let r = Openapi_runner.to_http ~base_url ~auth:(Openapi_runner.Headers []) op in
-    Printf.printf "  > %s %s (Accept: %s)\n" r.meth r.url (List.assoc "Accept" r.headers);
+    let base_url =
+      Option.get
+        (Openapi_runtime.request_base_url
+           ~default:(Some "https://api.github.com") op)
+    in
+    let r =
+      Openapi_runner.to_http ~base_url ~auth:(Openapi_runner.Headers []) op
+    in
+    Printf.printf "  > %s %s (Accept: %s)\n" r.meth r.url
+      (List.assoc "Accept" r.headers);
     match !answers with
     | a :: rest ->
         answers := rest;
@@ -59,9 +66,14 @@ let flows name app =
     incr counter;
     String.make n (Char.chr (64 + !counter))
   in
-  let url = O.url (O.start ~random ~redirect_uri:"http://127.0.0.1:4321/callback" app) in
-  Printf.printf "  authorization page: %s\n" (List.hd (String.split_on_char '?' url))
+  let url =
+    O.url (O.start ~random ~redirect_uri:"http://127.0.0.1:4321/callback" app)
+  in
+  Printf.printf "  authorization page: %s\n"
+    (List.hd (String.split_on_char '?' url))
 
 let () =
   flows "github.com" (Github_oauth.client "Iv23liCLIENT");
-  flows "GitHub Enterprise Server" (Github_oauth.client ~host:"github.example.com" ~client_secret:"SECRET" "Iv23liCLIENT")
+  flows "GitHub Enterprise Server"
+    (Github_oauth.client ~host:"github.example.com" ~client_secret:"SECRET"
+       "Iv23liCLIENT")

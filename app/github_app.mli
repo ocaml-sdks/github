@@ -58,7 +58,9 @@ module type LOCK = sig
   val with_lock : t -> (unit -> 'a io) -> 'a io
 end
 
-module Make (R : Openapi_runner.RUNNER) (_ : LOCK with type 'a io := 'a R.Io.t) : sig
+module Make
+    (R : Openapi_runner.RUNNER)
+    (_ : LOCK with type 'a io := 'a R.Io.t) : sig
   val run_as_app :
     ?now:(unit -> Ptime.t) ->
     R.client ->
@@ -72,7 +74,8 @@ module Make (R : Openapi_runner.RUNNER) (_ : LOCK with type 'a io := 'a R.Io.t) 
       from a credentials provider, whose headers would replace the JWT:
       use a client without one. *)
 
-  type credentials = ?rejected:(string * string) list -> unit -> (string * string) list R.Io.t
+  type credentials =
+    ?rejected:(string * string) list -> unit -> (string * string) list R.Io.t
   (** The runner's credentials provider. *)
 
   val installation :

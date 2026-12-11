@@ -15,7 +15,9 @@ let query ~owner ~name =
   let open Graphql_select.Selection in
   Query.repository ~owner ~name
     (Repository.issues_paged ~first:50 ~states:[ `OPEN ]
-       (let+ number = Issue.number and+ title = Issue.title and+ labels = Issue.labels_paged ~first:10 Label.name in
+       (let+ number = Issue.number
+        and+ title = Issue.title
+        and+ labels = Issue.labels_paged ~first:10 Label.name in
         (number, title, labels)))
 
 (* drain gets all the pages of the issues, one after the other.
@@ -34,7 +36,10 @@ let all client ~owner ~name =
       match issues with
       | Error f -> Lwt.return (Error f)
       | Ok issues ->
-          let+ labels = Gh.Graphql.drain_all client (List.map (fun (_, _, page) -> page) issues) in
+          let+ labels =
+            Gh.Graphql.drain_all client
+              (List.map (fun (_, _, page) -> page) issues)
+          in
           List.fold_right2
             (fun (number, title, _) l acc ->
               match (l, acc) with
@@ -49,7 +54,8 @@ let main owner name =
   | Ok issues ->
       List.iter
         (fun (n, title, labels) ->
-          Printf.printf "#%d %s%s\n" n title (if labels = [] then "" else " [" ^ String.concat ", " labels ^ "]"))
+          Printf.printf "#%d %s%s\n" n title
+            (if labels = [] then "" else " [" ^ String.concat ", " labels ^ "]"))
         issues
   | Error f -> Format.eprintf "%a@." Graphql_select_openapi.pp_failure f
 

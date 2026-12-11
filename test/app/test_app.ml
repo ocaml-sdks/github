@@ -32,7 +32,8 @@ let verify token =
   | [ header; payload; signature ] ->
       Mirage_crypto_pk.Rsa.PKCS1.verify
         ~hashp:(function `SHA256 -> true | _ -> false)
-        ~key:(Mirage_crypto_pk.Rsa.pub_of_priv rsa) ~signature:(b64url_decode signature)
+        ~key:(Mirage_crypto_pk.Rsa.pub_of_priv rsa)
+        ~signature:(b64url_decode signature)
         (`Message (header ^ "." ^ payload))
   | _ -> false
 
@@ -40,13 +41,17 @@ let keys () =
   print_endline "== Keys";
   (* The same key in PKCS#8. *)
   let pkcs8 = X509.Private_key.encode_pem (`RSA rsa) in
-  Printf.printf "PKCS#8 header: %s\n" (List.hd (String.split_on_char '\n' pkcs8));
+  Printf.printf "PKCS#8 header: %s\n"
+    (List.hd (String.split_on_char '\n' pkcs8));
   (* RS256 signatures are deterministic: the same key signs the same JWT. *)
   let jwt k = Github_app.jwt ~now:(time t0) ~app:"app" k in
   (match Github_app.key_of_pem pkcs8 with
   | Ok k -> Printf.printf "PKCS#8: same key: %b\n" (jwt k = jwt key)
   | Error (`Msg m) -> Printf.printf "PKCS#8: %s\n" m);
-  let ed25519 = X509.Private_key.encode_pem (X509.Private_key.generate ~seed:"test" `ED25519) in
+  let ed25519 =
+    X509.Private_key.encode_pem
+      (X509.Private_key.generate ~seed:"test" `ED25519)
+  in
   (match Github_app.key_of_pem ed25519 with
   | Ok _ -> print_endline "Ed25519: accepted"
   | Error (`Msg m) -> Printf.printf "Ed25519: %s\n" m);
@@ -59,18 +64,26 @@ let jwt () =
   let token = Github_app.jwt ~now:(time t0) ~app:"Iv23li\"x" key in
   match String.split_on_char '.' token with
   | [ header; payload; signature ] ->
-      Printf.printf "header: %s\npayload: %s\nsignature: %d bytes\nverifies: %b\n" (b64url_decode header)
-        (b64url_decode payload)
+      Printf.printf
+        "header: %s\npayload: %s\nsignature: %d bytes\nverifies: %b\n"
+        (b64url_decode header) (b64url_decode payload)
         (String.length (b64url_decode signature))
         (verify token);
       Printf.printf "no padding or URL-unsafe characters: %b\n"
         (String.for_all (fun c -> c <> '=' && c <> '+' && c <> '/') token);
       (* The payload of another app, with the same signature. *)
       let forged =
-        String.concat "." [ header; Base64.encode_string ~pad:false ~alphabet:Base64.uri_safe_alphabet {|{"iss":"other"}|}; signature ]
+        String.concat "."
+          [
+            header;
+            Base64.encode_string ~pad:false ~alphabet:Base64.uri_safe_alphabet
+              {|{"iss":"other"}|};
+            signature;
+          ]
       in
       Printf.printf "forged payload verifies: %b\n" (verify forged);
-      Printf.printf "same JWT for the same time: %b\n" (token = Github_app.jwt ~now:(time t0) ~app:"Iv23li\"x" key)
+      Printf.printf "same JWT for the same time: %b\n"
+        (token = Github_app.jwt ~now:(time t0) ~app:"Iv23li\"x" key)
   | _ -> print_endline "not three parts"
 
 (* A runner whose requests go to [respond], which answers with a status
@@ -86,10 +99,15 @@ module Fake = struct
     let catch = Lwt.catch
   end
 
-  type client = { respond : Openapi_runner.http_request -> (int * string) Lwt.t }
+  type client = {
+    respond : Openapi_runner.http_request -> (int * string) Lwt.t;
+  }
 
   let run c op =
-    let request = Openapi_runner.to_http ~base_url:"https://api.github.com" ~auth:(Openapi_runner.Headers []) op in
+    let request =
+      Openapi_runner.to_http ~base_url:"https://api.github.com"
+        ~auth:(Openapi_runner.Headers []) op
+    in
     let+ status, body = c.respond request in
     Openapi_runner.of_http op ~status body
 end
@@ -126,22 +144,31 @@ let respond (r : Openapi_runner.http_request) =
   let auth = List.assoc_opt "Authorization" r.headers in
   let jwt_ok =
     match auth with
-    | Some a when String.starts_with ~prefix:"Bearer " a -> verify (String.sub a 7 (String.length a - 7))
+    | Some a when String.starts_with ~prefix:"Bearer " a ->
+        verify (String.sub a 7 (String.length a - 7))
     | _ -> false
   in
-  Printf.printf "  -> %s %s, signed JWT: %b, body: %s\n" r.meth r.url jwt_ok (Option.value r.body ~default:"");
+  Printf.printf "  -> %s %s, signed JWT: %b, body: %s\n" r.meth r.url jwt_ok
+    (Option.value r.body ~default:"");
   let* () = match !gate with Some p -> p | None -> Lwt.return_unit in
-  if !status <> 201 then Lwt.return (!status, {|{"message":"A JSON web token could not be decoded"}|})
+  if !status <> 201 then
+    Lwt.return (!status, {|{"message":"A JSON web token could not be decoded"}|})
   else (
     incr issued;
     Lwt.return
-      (201, Printf.sprintf {|{"token":"ghs_%d","expires_at":"%s"}|} !issued (iso (!now +. 3600.))))
+      ( 201,
+        Printf.sprintf {|{"token":"ghs_%d","expires_at":"%s"}|} !issued
+          (iso (!now +. 3600.)) ))
 
 let client = { Fake.respond }
 
 let provider =
-  App.installation ~now:(fun () -> time !now) client ~app:"Iv23li" key ~installation_id:42L
-    ~body:(Github_api.Apps.Create_installation_access_token_body.make ~repositories:[ "hello" ] ())
+  App.installation
+    ~now:(fun () -> time !now)
+    client ~app:"Iv23li" key ~installation_id:42L
+    ~body:
+      (Github_api.Apps.Create_installation_access_token_body.make
+         ~repositories:[ "hello" ] ())
 
 let show ?rejected label =
   Printf.printf "%s\n" label;
@@ -150,7 +177,8 @@ let show ?rejected label =
       let+ headers = provider ?rejected () in
       List.iter (fun (k, v) -> Printf.printf "  %s: %s\n" k v) headers)
     (function
-      | Openapi_runner.Error e -> Lwt.return (Format.printf "  failed: %a@." Openapi_runner.pp_error e)
+      | Openapi_runner.Error e ->
+          Lwt.return (Format.printf "  failed: %a@." Openapi_runner.pp_error e)
       | e -> Lwt.fail e)
 
 let tokens () =
@@ -162,19 +190,36 @@ let tokens () =
   let* () = show "5 minutes and 1 second before it expires: the same token" in
   now := t0 +. 3301.;
   let* () = show "4 minutes and 59 seconds before: a new one" in
-  let* () = show ~rejected:[ ("Authorization", "Bearer ghs_2") ] "GitHub rejects it: a new one" in
-  let* () = show ~rejected:[ ("authorization", "Bearer ghs_2") ] "Another request that GitHub rejected it for: the new one" in
+  let* () =
+    show
+      ~rejected:[ ("Authorization", "Bearer ghs_2") ]
+      "GitHub rejects it: a new one"
+  in
+  let* () =
+    show
+      ~rejected:[ ("authorization", "Bearer ghs_2") ]
+      "Another request that GitHub rejected it for: the new one"
+  in
   (* Three requests at once, once the token is due. *)
   now := !now +. 3400.;
   let wait, go = Lwt.wait () in
   gate := Some wait;
   print_endline "Three requests at once, when the token is due: one renewal";
-  let all = Lwt_list.map_p (fun i -> let+ h = provider () in (i, h)) [ 1; 2; 3 ] in
+  let all =
+    Lwt_list.map_p
+      (fun i ->
+        let+ h = provider () in
+        (i, h))
+      [ 1; 2; 3 ]
+  in
   let* () = Lwt.pause () in
   Lwt.wakeup go ();
   gate := None;
   let* results = all in
-  List.iter (fun (i, h) -> Printf.printf "  request %d: %s\n" i (List.assoc "Authorization" h)) results;
+  List.iter
+    (fun (i, h) ->
+      Printf.printf "  request %d: %s\n" i (List.assoc "Authorization" h))
+    results;
   now := !now +. 3400.;
   status := 401;
   let* () = show "GitHub refuses the JWT: the provider fails" in

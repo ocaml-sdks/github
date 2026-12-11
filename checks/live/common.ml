@@ -27,11 +27,14 @@ let host url =
   match String.index_opt url '/' with
   | Some i when i + 1 < String.length url && url.[i + 1] = '/' -> (
       let rest = String.sub url (i + 2) (String.length url - i - 2) in
-      match String.index_opt rest '/' with Some j -> String.sub rest 0 j | None -> rest)
+      match String.index_opt rest '/' with
+      | Some j -> String.sub rest 0 j
+      | None -> rest)
   | _ -> url
 
 let log = function
-  | Openapi_runner.Log.Redirect { status; location; _ } -> Printf.printf "      (redirect %d to %s)\n%!" status (host location)
+  | Openapi_runner.Log.Redirect { status; location; _ } ->
+      Printf.printf "      (redirect %d to %s)\n%!" status (host location)
   | _ -> ()
 
 let rest client name op show =

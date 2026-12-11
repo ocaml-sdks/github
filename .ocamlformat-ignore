@@ -1,0 +1,5 @@
+# Generated code, formatted by gen/ as it is written.
+api/**
+graphql/**
+webhooks/event.ml
+webhooks/event.mli
