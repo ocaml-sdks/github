@@ -65,3 +65,50 @@ let on_team_remove_repository_audit_entry
   Field.on "TeamRemoveRepositoryAuditEntry"
     [ "TeamRemoveRepositoryAuditEntry" ]
     sel
+
+(** [on_audit_entry sel] is [sel] on the objects that implement [AuditEntry], and [None] on the others. *)
+let on_audit_entry (sel : ('a, Types.audit_entry) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "AuditEntry"
+    [
+      "TeamAddMemberAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamChangeParentTeamAuditEntry";
+      "TeamRemoveMemberAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+    ]
+    sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node"
+    [
+      "TeamAddMemberAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamChangeParentTeamAuditEntry";
+      "TeamRemoveMemberAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+    ]
+    sel
+
+(** [on_organization_audit_entry_data sel] is [sel] on the objects that implement [OrganizationAuditEntryData], and [None] on the others. *)
+let on_organization_audit_entry_data
+    (sel : ('a, Types.organization_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "OrganizationAuditEntryData"
+    [
+      "TeamAddMemberAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamChangeParentTeamAuditEntry";
+      "TeamRemoveMemberAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+    ]
+    sel
+
+(** [on_repository_audit_entry_data sel] is [sel] on the objects that implement [RepositoryAuditEntryData], and [None] on the others. *)
+let on_repository_audit_entry_data
+    (sel : ('a, Types.repository_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RepositoryAuditEntryData"
+    [ "TeamAddRepositoryAuditEntry"; "TeamRemoveRepositoryAuditEntry" ]
+    sel

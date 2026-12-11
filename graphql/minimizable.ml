@@ -52,3 +52,107 @@ let on_pull_request_review_comment
     (sel : ('a, Types.pull_request_review_comment) Selection.t) :
     ('a option, t) Selection.t =
   Field.on "PullRequestReviewComment" [ "PullRequestReviewComment" ] sel
+
+(** [on_comment sel] is [sel] on the objects that implement [Comment], and [None] on the others. *)
+let on_comment (sel : ('a, Types.comment) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Comment"
+    [
+      "CommitComment";
+      "DiscussionComment";
+      "GistComment";
+      "IssueComment";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_deletable sel] is [sel] on the objects that implement [Deletable], and [None] on the others. *)
+let on_deletable (sel : ('a, Types.deletable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Deletable"
+    [
+      "CommitComment";
+      "DiscussionComment";
+      "GistComment";
+      "IssueComment";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node"
+    [
+      "CommitComment";
+      "DiscussionComment";
+      "GistComment";
+      "IssueComment";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_pinnable sel] is [sel] on the objects that implement [Pinnable], and [None] on the others. *)
+let on_pinnable (sel : ('a, Types.pinnable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Pinnable" [ "IssueComment" ] sel
+
+(** [on_reactable sel] is [sel] on the objects that implement [Reactable], and [None] on the others. *)
+let on_reactable (sel : ('a, Types.reactable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Reactable"
+    [
+      "CommitComment";
+      "DiscussionComment";
+      "IssueComment";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_repository_node sel] is [sel] on the objects that implement [RepositoryNode], and [None] on the others. *)
+let on_repository_node (sel : ('a, Types.repository_node) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RepositoryNode"
+    [
+      "CommitComment";
+      "IssueComment";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_updatable sel] is [sel] on the objects that implement [Updatable], and [None] on the others. *)
+let on_updatable (sel : ('a, Types.updatable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Updatable"
+    [
+      "CommitComment";
+      "DiscussionComment";
+      "GistComment";
+      "IssueComment";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_updatable_comment sel] is [sel] on the objects that implement [UpdatableComment], and [None] on the others. *)
+let on_updatable_comment (sel : ('a, Types.updatable_comment) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "UpdatableComment"
+    [
+      "CommitComment";
+      "DiscussionComment";
+      "GistComment";
+      "IssueComment";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_votable sel] is [sel] on the objects that implement [Votable], and [None] on the others. *)
+let on_votable (sel : ('a, Types.votable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Votable" [ "DiscussionComment" ] sel

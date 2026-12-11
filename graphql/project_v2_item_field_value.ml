@@ -100,6 +100,34 @@ let on_project_v2_item_issue_field_value
     ('a option, t) Selection.t =
   Field.on "ProjectV2ItemIssueFieldValue" [ "ProjectV2ItemIssueFieldValue" ] sel
 
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node"
+    [
+      "ProjectV2ItemFieldDateValue";
+      "ProjectV2ItemFieldIterationValue";
+      "ProjectV2ItemFieldMultiSelectValue";
+      "ProjectV2ItemFieldNumberValue";
+      "ProjectV2ItemFieldSingleSelectValue";
+      "ProjectV2ItemFieldTextValue";
+    ]
+    sel
+
+(** [on_project_v2_item_field_value_common sel] is [sel] on the objects that implement [ProjectV2ItemFieldValueCommon], and [None] on the others. *)
+let on_project_v2_item_field_value_common
+    (sel : ('a, Types.project_v2_item_field_value_common) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "ProjectV2ItemFieldValueCommon"
+    [
+      "ProjectV2ItemFieldDateValue";
+      "ProjectV2ItemFieldIterationValue";
+      "ProjectV2ItemFieldMultiSelectValue";
+      "ProjectV2ItemFieldNumberValue";
+      "ProjectV2ItemFieldSingleSelectValue";
+      "ProjectV2ItemFieldTextValue";
+    ]
+    sel
+
 (** [cases ~other ()] gives, for each object, the value of the case of its type, or [other] of its [__typename] for the types without a case, such as those added to the union since. *)
 let cases
     ?(project_v2_item_field_date_value :

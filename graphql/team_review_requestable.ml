@@ -26,3 +26,17 @@ let on_enterprise_team (sel : ('a, Types.enterprise_team) Selection.t) :
 (** [on_team sel] is [sel] on the objects of type [Team], and [None] on the others. *)
 let on_team (sel : ('a, Types.team) Selection.t) : ('a option, t) Selection.t =
   Field.on "Team" [ "Team" ] sel
+
+(** [on_member_statusable sel] is [sel] on the objects that implement [MemberStatusable], and [None] on the others. *)
+let on_member_statusable (sel : ('a, Types.member_statusable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "MemberStatusable" [ "Team" ] sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node" [ "EnterpriseTeam"; "Team" ] sel
+
+(** [on_subscribable sel] is [sel] on the objects that implement [Subscribable], and [None] on the others. *)
+let on_subscribable (sel : ('a, Types.subscribable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Subscribable" [ "Team" ] sel

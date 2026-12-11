@@ -33,6 +33,31 @@ let on_issue_field_text (sel : ('a, Types.issue_field_text) Selection.t) :
     ('a option, t) Selection.t =
   Field.on "IssueFieldText" [ "IssueFieldText" ] sel
 
+(** [on_issue_field_common sel] is [sel] on the objects that implement [IssueFieldCommon], and [None] on the others. *)
+let on_issue_field_common (sel : ('a, Types.issue_field_common) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "IssueFieldCommon"
+    [
+      "IssueFieldDate";
+      "IssueFieldMultiSelect";
+      "IssueFieldNumber";
+      "IssueFieldSingleSelect";
+      "IssueFieldText";
+    ]
+    sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node"
+    [
+      "IssueFieldDate";
+      "IssueFieldMultiSelect";
+      "IssueFieldNumber";
+      "IssueFieldSingleSelect";
+      "IssueFieldText";
+    ]
+    sel
+
 (** [cases ~other ()] gives, for each object, the value of the case of its type, or [other] of its [__typename] for the types without a case, such as those added to the union since. *)
 let cases ?(issue_field_date : ('a, Types.issue_field_date) Selection.t option)
     ?(issue_field_multi_select :

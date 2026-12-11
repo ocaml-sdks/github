@@ -31,3 +31,42 @@ let viewer_can_unpin : (bool, t) Selection.t =
 let on_issue_comment (sel : ('a, Types.issue_comment) Selection.t) :
     ('a option, t) Selection.t =
   Field.on "IssueComment" [ "IssueComment" ] sel
+
+(** [on_comment sel] is [sel] on the objects that implement [Comment], and [None] on the others. *)
+let on_comment (sel : ('a, Types.comment) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Comment" [ "IssueComment" ] sel
+
+(** [on_deletable sel] is [sel] on the objects that implement [Deletable], and [None] on the others. *)
+let on_deletable (sel : ('a, Types.deletable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Deletable" [ "IssueComment" ] sel
+
+(** [on_minimizable sel] is [sel] on the objects that implement [Minimizable], and [None] on the others. *)
+let on_minimizable (sel : ('a, Types.minimizable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Minimizable" [ "IssueComment" ] sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node" [ "IssueComment" ] sel
+
+(** [on_reactable sel] is [sel] on the objects that implement [Reactable], and [None] on the others. *)
+let on_reactable (sel : ('a, Types.reactable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Reactable" [ "IssueComment" ] sel
+
+(** [on_repository_node sel] is [sel] on the objects that implement [RepositoryNode], and [None] on the others. *)
+let on_repository_node (sel : ('a, Types.repository_node) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RepositoryNode" [ "IssueComment" ] sel
+
+(** [on_updatable sel] is [sel] on the objects that implement [Updatable], and [None] on the others. *)
+let on_updatable (sel : ('a, Types.updatable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Updatable" [ "IssueComment" ] sel
+
+(** [on_updatable_comment sel] is [sel] on the objects that implement [UpdatableComment], and [None] on the others. *)
+let on_updatable_comment (sel : ('a, Types.updatable_comment) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "UpdatableComment" [ "IssueComment" ] sel

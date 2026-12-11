@@ -57,3 +57,7 @@ let warnings_count : (int, t) Selection.t =
 let on_repository_migration (sel : ('a, Types.repository_migration) Selection.t)
     : ('a option, t) Selection.t =
   Field.on "RepositoryMigration" [ "RepositoryMigration" ] sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node" [ "RepositoryMigration" ] sel

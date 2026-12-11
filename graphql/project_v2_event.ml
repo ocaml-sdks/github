@@ -40,3 +40,14 @@ let on_removed_from_project_v2_event
     (sel : ('a, Types.removed_from_project_v2_event) Selection.t) :
     ('a option, t) Selection.t =
   Field.on "RemovedFromProjectV2Event" [ "RemovedFromProjectV2Event" ] sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node"
+    [
+      "AddedToProjectV2Event";
+      "ConvertedFromDraftEvent";
+      "ProjectV2ItemStatusChangedEvent";
+      "RemovedFromProjectV2Event";
+    ]
+    sel

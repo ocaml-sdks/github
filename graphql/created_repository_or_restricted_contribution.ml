@@ -20,6 +20,13 @@ let on_restricted_contribution
     ('a option, t) Selection.t =
   Field.on "RestrictedContribution" [ "RestrictedContribution" ] sel
 
+(** [on_contribution sel] is [sel] on the objects that implement [Contribution], and [None] on the others. *)
+let on_contribution (sel : ('a, Types.contribution) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Contribution"
+    [ "CreatedRepositoryContribution"; "RestrictedContribution" ]
+    sel
+
 (** [cases ~other ()] gives, for each object, the value of the case of its type, or [other] of its [__typename] for the types without a case, such as those added to the union since. *)
 let cases
     ?(created_repository_contribution :

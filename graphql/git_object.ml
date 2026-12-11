@@ -47,3 +47,18 @@ let on_tag (sel : ('a, Types.tag) Selection.t) : ('a option, t) Selection.t =
 (** [on_tree sel] is [sel] on the objects of type [Tree], and [None] on the others. *)
 let on_tree (sel : ('a, Types.tree) Selection.t) : ('a option, t) Selection.t =
   Field.on "Tree" [ "Tree" ] sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node" [ "Blob"; "Commit"; "Tag"; "Tree" ] sel
+
+(** [on_subscribable sel] is [sel] on the objects that implement [Subscribable], and [None] on the others. *)
+let on_subscribable (sel : ('a, Types.subscribable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Subscribable" [ "Commit" ] sel
+
+(** [on_uniform_resource_locatable sel] is [sel] on the objects that implement [UniformResourceLocatable], and [None] on the others. *)
+let on_uniform_resource_locatable
+    (sel : ('a, Types.uniform_resource_locatable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "UniformResourceLocatable" [ "Commit" ] sel

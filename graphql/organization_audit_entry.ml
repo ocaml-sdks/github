@@ -475,6 +475,296 @@ let on_team_remove_repository_audit_entry
     [ "TeamRemoveRepositoryAuditEntry" ]
     sel
 
+(** [on_audit_entry sel] is [sel] on the objects that implement [AuditEntry], and [None] on the others. *)
+let on_audit_entry (sel : ('a, Types.audit_entry) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "AuditEntry"
+    [
+      "MembersCanDeleteReposClearAuditEntry";
+      "MembersCanDeleteReposDisableAuditEntry";
+      "MembersCanDeleteReposEnableAuditEntry";
+      "OauthApplicationCreateAuditEntry";
+      "OrgAddBillingManagerAuditEntry";
+      "OrgAddMemberAuditEntry";
+      "OrgBlockUserAuditEntry";
+      "OrgConfigDisableCollaboratorsOnlyAuditEntry";
+      "OrgConfigEnableCollaboratorsOnlyAuditEntry";
+      "OrgCreateAuditEntry";
+      "OrgDisableOauthAppRestrictionsAuditEntry";
+      "OrgDisableSamlAuditEntry";
+      "OrgDisableTwoFactorRequirementAuditEntry";
+      "OrgEnableOauthAppRestrictionsAuditEntry";
+      "OrgEnableSamlAuditEntry";
+      "OrgEnableTwoFactorRequirementAuditEntry";
+      "OrgInviteMemberAuditEntry";
+      "OrgInviteToBusinessAuditEntry";
+      "OrgOauthAppAccessApprovedAuditEntry";
+      "OrgOauthAppAccessBlockedAuditEntry";
+      "OrgOauthAppAccessDeniedAuditEntry";
+      "OrgOauthAppAccessRequestedAuditEntry";
+      "OrgOauthAppAccessUnblockedAuditEntry";
+      "OrgRemoveBillingManagerAuditEntry";
+      "OrgRemoveMemberAuditEntry";
+      "OrgRemoveOutsideCollaboratorAuditEntry";
+      "OrgRestoreMemberAuditEntry";
+      "OrgUnblockUserAuditEntry";
+      "OrgUpdateDefaultRepositoryPermissionAuditEntry";
+      "OrgUpdateMemberAuditEntry";
+      "OrgUpdateMemberRepositoryCreationPermissionAuditEntry";
+      "OrgUpdateMemberRepositoryInvitationPermissionAuditEntry";
+      "PrivateRepositoryForkingDisableAuditEntry";
+      "PrivateRepositoryForkingEnableAuditEntry";
+      "RepoAccessAuditEntry";
+      "RepoAddMemberAuditEntry";
+      "RepoAddTopicAuditEntry";
+      "RepoArchivedAuditEntry";
+      "RepoChangeMergeSettingAuditEntry";
+      "RepoConfigDisableAnonymousGitAccessAuditEntry";
+      "RepoConfigDisableCollaboratorsOnlyAuditEntry";
+      "RepoConfigDisableContributorsOnlyAuditEntry";
+      "RepoConfigDisableSockpuppetDisallowedAuditEntry";
+      "RepoConfigEnableAnonymousGitAccessAuditEntry";
+      "RepoConfigEnableCollaboratorsOnlyAuditEntry";
+      "RepoConfigEnableContributorsOnlyAuditEntry";
+      "RepoConfigEnableSockpuppetDisallowedAuditEntry";
+      "RepoConfigLockAnonymousGitAccessAuditEntry";
+      "RepoConfigUnlockAnonymousGitAccessAuditEntry";
+      "RepoCreateAuditEntry";
+      "RepoDestroyAuditEntry";
+      "RepoRemoveMemberAuditEntry";
+      "RepoRemoveTopicAuditEntry";
+      "RepositoryVisibilityChangeDisableAuditEntry";
+      "RepositoryVisibilityChangeEnableAuditEntry";
+      "TeamAddMemberAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamChangeParentTeamAuditEntry";
+      "TeamRemoveMemberAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+    ]
+    sel
+
+(** [on_enterprise_audit_entry_data sel] is [sel] on the objects that implement [EnterpriseAuditEntryData], and [None] on the others. *)
+let on_enterprise_audit_entry_data
+    (sel : ('a, Types.enterprise_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "EnterpriseAuditEntryData"
+    [
+      "MembersCanDeleteReposClearAuditEntry";
+      "MembersCanDeleteReposDisableAuditEntry";
+      "MembersCanDeleteReposEnableAuditEntry";
+      "OrgInviteToBusinessAuditEntry";
+      "PrivateRepositoryForkingDisableAuditEntry";
+      "PrivateRepositoryForkingEnableAuditEntry";
+      "RepositoryVisibilityChangeDisableAuditEntry";
+      "RepositoryVisibilityChangeEnableAuditEntry";
+    ]
+    sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node"
+    [
+      "MembersCanDeleteReposClearAuditEntry";
+      "MembersCanDeleteReposDisableAuditEntry";
+      "MembersCanDeleteReposEnableAuditEntry";
+      "OauthApplicationCreateAuditEntry";
+      "OrgAddBillingManagerAuditEntry";
+      "OrgAddMemberAuditEntry";
+      "OrgBlockUserAuditEntry";
+      "OrgConfigDisableCollaboratorsOnlyAuditEntry";
+      "OrgConfigEnableCollaboratorsOnlyAuditEntry";
+      "OrgCreateAuditEntry";
+      "OrgDisableOauthAppRestrictionsAuditEntry";
+      "OrgDisableSamlAuditEntry";
+      "OrgDisableTwoFactorRequirementAuditEntry";
+      "OrgEnableOauthAppRestrictionsAuditEntry";
+      "OrgEnableSamlAuditEntry";
+      "OrgEnableTwoFactorRequirementAuditEntry";
+      "OrgInviteMemberAuditEntry";
+      "OrgInviteToBusinessAuditEntry";
+      "OrgOauthAppAccessApprovedAuditEntry";
+      "OrgOauthAppAccessBlockedAuditEntry";
+      "OrgOauthAppAccessDeniedAuditEntry";
+      "OrgOauthAppAccessRequestedAuditEntry";
+      "OrgOauthAppAccessUnblockedAuditEntry";
+      "OrgRemoveBillingManagerAuditEntry";
+      "OrgRemoveMemberAuditEntry";
+      "OrgRemoveOutsideCollaboratorAuditEntry";
+      "OrgRestoreMemberAuditEntry";
+      "OrgUnblockUserAuditEntry";
+      "OrgUpdateDefaultRepositoryPermissionAuditEntry";
+      "OrgUpdateMemberAuditEntry";
+      "OrgUpdateMemberRepositoryCreationPermissionAuditEntry";
+      "OrgUpdateMemberRepositoryInvitationPermissionAuditEntry";
+      "PrivateRepositoryForkingDisableAuditEntry";
+      "PrivateRepositoryForkingEnableAuditEntry";
+      "RepoAccessAuditEntry";
+      "RepoAddMemberAuditEntry";
+      "RepoAddTopicAuditEntry";
+      "RepoArchivedAuditEntry";
+      "RepoChangeMergeSettingAuditEntry";
+      "RepoConfigDisableAnonymousGitAccessAuditEntry";
+      "RepoConfigDisableCollaboratorsOnlyAuditEntry";
+      "RepoConfigDisableContributorsOnlyAuditEntry";
+      "RepoConfigDisableSockpuppetDisallowedAuditEntry";
+      "RepoConfigEnableAnonymousGitAccessAuditEntry";
+      "RepoConfigEnableCollaboratorsOnlyAuditEntry";
+      "RepoConfigEnableContributorsOnlyAuditEntry";
+      "RepoConfigEnableSockpuppetDisallowedAuditEntry";
+      "RepoConfigLockAnonymousGitAccessAuditEntry";
+      "RepoConfigUnlockAnonymousGitAccessAuditEntry";
+      "RepoCreateAuditEntry";
+      "RepoDestroyAuditEntry";
+      "RepoRemoveMemberAuditEntry";
+      "RepoRemoveTopicAuditEntry";
+      "RepositoryVisibilityChangeDisableAuditEntry";
+      "RepositoryVisibilityChangeEnableAuditEntry";
+      "TeamAddMemberAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamChangeParentTeamAuditEntry";
+      "TeamRemoveMemberAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+    ]
+    sel
+
+(** [on_oauth_application_audit_entry_data sel] is [sel] on the objects that implement [OauthApplicationAuditEntryData], and [None] on the others. *)
+let on_oauth_application_audit_entry_data
+    (sel : ('a, Types.oauth_application_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "OauthApplicationAuditEntryData"
+    [
+      "OauthApplicationCreateAuditEntry";
+      "OrgOauthAppAccessApprovedAuditEntry";
+      "OrgOauthAppAccessBlockedAuditEntry";
+      "OrgOauthAppAccessDeniedAuditEntry";
+      "OrgOauthAppAccessRequestedAuditEntry";
+      "OrgOauthAppAccessUnblockedAuditEntry";
+    ]
+    sel
+
+(** [on_organization_audit_entry_data sel] is [sel] on the objects that implement [OrganizationAuditEntryData], and [None] on the others. *)
+let on_organization_audit_entry_data
+    (sel : ('a, Types.organization_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "OrganizationAuditEntryData"
+    [
+      "MembersCanDeleteReposClearAuditEntry";
+      "MembersCanDeleteReposDisableAuditEntry";
+      "MembersCanDeleteReposEnableAuditEntry";
+      "OauthApplicationCreateAuditEntry";
+      "OrgAddBillingManagerAuditEntry";
+      "OrgAddMemberAuditEntry";
+      "OrgBlockUserAuditEntry";
+      "OrgConfigDisableCollaboratorsOnlyAuditEntry";
+      "OrgConfigEnableCollaboratorsOnlyAuditEntry";
+      "OrgCreateAuditEntry";
+      "OrgDisableOauthAppRestrictionsAuditEntry";
+      "OrgDisableSamlAuditEntry";
+      "OrgDisableTwoFactorRequirementAuditEntry";
+      "OrgEnableOauthAppRestrictionsAuditEntry";
+      "OrgEnableSamlAuditEntry";
+      "OrgEnableTwoFactorRequirementAuditEntry";
+      "OrgInviteMemberAuditEntry";
+      "OrgInviteToBusinessAuditEntry";
+      "OrgOauthAppAccessApprovedAuditEntry";
+      "OrgOauthAppAccessBlockedAuditEntry";
+      "OrgOauthAppAccessDeniedAuditEntry";
+      "OrgOauthAppAccessRequestedAuditEntry";
+      "OrgOauthAppAccessUnblockedAuditEntry";
+      "OrgRemoveBillingManagerAuditEntry";
+      "OrgRemoveMemberAuditEntry";
+      "OrgRemoveOutsideCollaboratorAuditEntry";
+      "OrgRestoreMemberAuditEntry";
+      "OrgUnblockUserAuditEntry";
+      "OrgUpdateDefaultRepositoryPermissionAuditEntry";
+      "OrgUpdateMemberAuditEntry";
+      "OrgUpdateMemberRepositoryCreationPermissionAuditEntry";
+      "OrgUpdateMemberRepositoryInvitationPermissionAuditEntry";
+      "PrivateRepositoryForkingDisableAuditEntry";
+      "PrivateRepositoryForkingEnableAuditEntry";
+      "RepoAccessAuditEntry";
+      "RepoAddMemberAuditEntry";
+      "RepoAddTopicAuditEntry";
+      "RepoArchivedAuditEntry";
+      "RepoChangeMergeSettingAuditEntry";
+      "RepoConfigDisableAnonymousGitAccessAuditEntry";
+      "RepoConfigDisableCollaboratorsOnlyAuditEntry";
+      "RepoConfigDisableContributorsOnlyAuditEntry";
+      "RepoConfigDisableSockpuppetDisallowedAuditEntry";
+      "RepoConfigEnableAnonymousGitAccessAuditEntry";
+      "RepoConfigEnableCollaboratorsOnlyAuditEntry";
+      "RepoConfigEnableContributorsOnlyAuditEntry";
+      "RepoConfigEnableSockpuppetDisallowedAuditEntry";
+      "RepoConfigLockAnonymousGitAccessAuditEntry";
+      "RepoConfigUnlockAnonymousGitAccessAuditEntry";
+      "RepoCreateAuditEntry";
+      "RepoDestroyAuditEntry";
+      "RepoRemoveMemberAuditEntry";
+      "RepoRemoveTopicAuditEntry";
+      "RepositoryVisibilityChangeDisableAuditEntry";
+      "RepositoryVisibilityChangeEnableAuditEntry";
+      "TeamAddMemberAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamChangeParentTeamAuditEntry";
+      "TeamRemoveMemberAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+    ]
+    sel
+
+(** [on_repository_audit_entry_data sel] is [sel] on the objects that implement [RepositoryAuditEntryData], and [None] on the others. *)
+let on_repository_audit_entry_data
+    (sel : ('a, Types.repository_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RepositoryAuditEntryData"
+    [
+      "PrivateRepositoryForkingDisableAuditEntry";
+      "PrivateRepositoryForkingEnableAuditEntry";
+      "RepoAccessAuditEntry";
+      "RepoAddMemberAuditEntry";
+      "RepoAddTopicAuditEntry";
+      "RepoArchivedAuditEntry";
+      "RepoChangeMergeSettingAuditEntry";
+      "RepoConfigDisableAnonymousGitAccessAuditEntry";
+      "RepoConfigDisableCollaboratorsOnlyAuditEntry";
+      "RepoConfigDisableContributorsOnlyAuditEntry";
+      "RepoConfigDisableSockpuppetDisallowedAuditEntry";
+      "RepoConfigEnableAnonymousGitAccessAuditEntry";
+      "RepoConfigEnableCollaboratorsOnlyAuditEntry";
+      "RepoConfigEnableContributorsOnlyAuditEntry";
+      "RepoConfigEnableSockpuppetDisallowedAuditEntry";
+      "RepoConfigLockAnonymousGitAccessAuditEntry";
+      "RepoConfigUnlockAnonymousGitAccessAuditEntry";
+      "RepoCreateAuditEntry";
+      "RepoDestroyAuditEntry";
+      "RepoRemoveMemberAuditEntry";
+      "RepoRemoveTopicAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+    ]
+    sel
+
+(** [on_team_audit_entry_data sel] is [sel] on the objects that implement [TeamAuditEntryData], and [None] on the others. *)
+let on_team_audit_entry_data
+    (sel : ('a, Types.team_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "TeamAuditEntryData"
+    [
+      "TeamAddMemberAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamChangeParentTeamAuditEntry";
+      "TeamRemoveMemberAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+    ]
+    sel
+
+(** [on_topic_audit_entry_data sel] is [sel] on the objects that implement [TopicAuditEntryData], and [None] on the others. *)
+let on_topic_audit_entry_data
+    (sel : ('a, Types.topic_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "TopicAuditEntryData"
+    [ "RepoAddTopicAuditEntry"; "RepoRemoveTopicAuditEntry" ]
+    sel
+
 (** [cases ~other ()] gives, for each object, the value of the case of its type, or [other] of its [__typename] for the types without a case, such as those added to the union since. *)
 let cases
     ?(members_can_delete_repos_clear_audit_entry :

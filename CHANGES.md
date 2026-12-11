@@ -28,6 +28,9 @@ First release.
   for many connections at once, their next pages in one request. The
   objects that `node` finds have a `lookup` by their IDs, such as
   `Issue.lookup`, which the runners' `Graphql.lookup` sends in chunks.
+  Interfaces and unions have type conditions on their object types and
+  on the other interfaces that these implement, such as
+  `Node.on_closable`.
 - `github-api-lwt`, `github-api-eio`, `github-api-async`: the runners,
   which send REST operations and GraphQL queries with GitHub's base URL,
   API version, retry rules (rate limits, including GraphQL's) and pacing

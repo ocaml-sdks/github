@@ -36,6 +36,30 @@ let on_org_restore_member_membership_team_audit_entry_data
     [ "OrgRestoreMemberMembershipTeamAuditEntryData" ]
     sel
 
+(** [on_organization_audit_entry_data sel] is [sel] on the objects that implement [OrganizationAuditEntryData], and [None] on the others. *)
+let on_organization_audit_entry_data
+    (sel : ('a, Types.organization_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "OrganizationAuditEntryData"
+    [ "OrgRestoreMemberMembershipOrganizationAuditEntryData" ]
+    sel
+
+(** [on_repository_audit_entry_data sel] is [sel] on the objects that implement [RepositoryAuditEntryData], and [None] on the others. *)
+let on_repository_audit_entry_data
+    (sel : ('a, Types.repository_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RepositoryAuditEntryData"
+    [ "OrgRestoreMemberMembershipRepositoryAuditEntryData" ]
+    sel
+
+(** [on_team_audit_entry_data sel] is [sel] on the objects that implement [TeamAuditEntryData], and [None] on the others. *)
+let on_team_audit_entry_data
+    (sel : ('a, Types.team_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "TeamAuditEntryData"
+    [ "OrgRestoreMemberMembershipTeamAuditEntryData" ]
+    sel
+
 (** [cases ~other ()] gives, for each object, the value of the case of its type, or [other] of its [__typename] for the types without a case, such as those added to the union since. *)
 let cases
     ?(org_restore_member_membership_organization_audit_entry_data :

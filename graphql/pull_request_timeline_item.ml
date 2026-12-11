@@ -186,6 +186,129 @@ let on_user_blocked_event (sel : ('a, Types.user_blocked_event) Selection.t) :
     ('a option, t) Selection.t =
   Field.on "UserBlockedEvent" [ "UserBlockedEvent" ] sel
 
+(** [on_comment sel] is [sel] on the objects that implement [Comment], and [None] on the others. *)
+let on_comment (sel : ('a, Types.comment) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Comment"
+    [ "IssueComment"; "PullRequestReview"; "PullRequestReviewComment" ]
+    sel
+
+(** [on_deletable sel] is [sel] on the objects that implement [Deletable], and [None] on the others. *)
+let on_deletable (sel : ('a, Types.deletable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Deletable"
+    [ "IssueComment"; "PullRequestReview"; "PullRequestReviewComment" ]
+    sel
+
+(** [on_git_object sel] is [sel] on the objects that implement [GitObject], and [None] on the others. *)
+let on_git_object (sel : ('a, Types.git_object) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "GitObject" [ "Commit" ] sel
+
+(** [on_minimizable sel] is [sel] on the objects that implement [Minimizable], and [None] on the others. *)
+let on_minimizable (sel : ('a, Types.minimizable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Minimizable"
+    [ "IssueComment"; "PullRequestReview"; "PullRequestReviewComment" ]
+    sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node"
+    [
+      "AssignedEvent";
+      "BaseRefDeletedEvent";
+      "BaseRefForcePushedEvent";
+      "ClosedEvent";
+      "Commit";
+      "CommitCommentThread";
+      "CrossReferencedEvent";
+      "DemilestonedEvent";
+      "DeployedEvent";
+      "DeploymentEnvironmentChangedEvent";
+      "HeadRefDeletedEvent";
+      "HeadRefForcePushedEvent";
+      "HeadRefRestoredEvent";
+      "IssueComment";
+      "LabeledEvent";
+      "LockedEvent";
+      "MergedEvent";
+      "MilestonedEvent";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+      "PullRequestReviewThread";
+      "ReferencedEvent";
+      "RenamedTitleEvent";
+      "ReopenedEvent";
+      "ReviewDismissedEvent";
+      "ReviewRequestRemovedEvent";
+      "ReviewRequestedEvent";
+      "SubscribedEvent";
+      "UnassignedEvent";
+      "UnlabeledEvent";
+      "UnlockedEvent";
+      "UnsubscribedEvent";
+      "UserBlockedEvent";
+    ]
+    sel
+
+(** [on_pinnable sel] is [sel] on the objects that implement [Pinnable], and [None] on the others. *)
+let on_pinnable (sel : ('a, Types.pinnable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Pinnable" [ "IssueComment" ] sel
+
+(** [on_reactable sel] is [sel] on the objects that implement [Reactable], and [None] on the others. *)
+let on_reactable (sel : ('a, Types.reactable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Reactable"
+    [ "IssueComment"; "PullRequestReview"; "PullRequestReviewComment" ]
+    sel
+
+(** [on_repository_node sel] is [sel] on the objects that implement [RepositoryNode], and [None] on the others. *)
+let on_repository_node (sel : ('a, Types.repository_node) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RepositoryNode"
+    [
+      "CommitCommentThread";
+      "IssueComment";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_subscribable sel] is [sel] on the objects that implement [Subscribable], and [None] on the others. *)
+let on_subscribable (sel : ('a, Types.subscribable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Subscribable" [ "Commit" ] sel
+
+(** [on_uniform_resource_locatable sel] is [sel] on the objects that implement [UniformResourceLocatable], and [None] on the others. *)
+let on_uniform_resource_locatable
+    (sel : ('a, Types.uniform_resource_locatable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "UniformResourceLocatable"
+    [
+      "ClosedEvent";
+      "Commit";
+      "CrossReferencedEvent";
+      "MergedEvent";
+      "ReviewDismissedEvent";
+    ]
+    sel
+
+(** [on_updatable sel] is [sel] on the objects that implement [Updatable], and [None] on the others. *)
+let on_updatable (sel : ('a, Types.updatable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Updatable"
+    [ "IssueComment"; "PullRequestReview"; "PullRequestReviewComment" ]
+    sel
+
+(** [on_updatable_comment sel] is [sel] on the objects that implement [UpdatableComment], and [None] on the others. *)
+let on_updatable_comment (sel : ('a, Types.updatable_comment) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "UpdatableComment"
+    [ "IssueComment"; "PullRequestReview"; "PullRequestReviewComment" ]
+    sel
+
 (** [cases ~other ()] gives, for each object, the value of the case of its type, or [other] of its [__typename] for the types without a case, such as those added to the union since. *)
 let cases ?(assigned_event : ('a, Types.assigned_event) Selection.t option)
     ?(base_ref_deleted_event :

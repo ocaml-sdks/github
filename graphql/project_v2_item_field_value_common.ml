@@ -78,3 +78,16 @@ let on_project_v2_item_field_text_value
     (sel : ('a, Types.project_v2_item_field_text_value) Selection.t) :
     ('a option, t) Selection.t =
   Field.on "ProjectV2ItemFieldTextValue" [ "ProjectV2ItemFieldTextValue" ] sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node"
+    [
+      "ProjectV2ItemFieldDateValue";
+      "ProjectV2ItemFieldIterationValue";
+      "ProjectV2ItemFieldMultiSelectValue";
+      "ProjectV2ItemFieldNumberValue";
+      "ProjectV2ItemFieldSingleSelectValue";
+      "ProjectV2ItemFieldTextValue";
+    ]
+    sel

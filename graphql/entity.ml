@@ -1731,6 +1731,886 @@ let on_workflow_run_file (sel : ('a, Types.workflow_run_file) Selection.t) :
     ('a option, t) Selection.t =
   Field.on "WorkflowRunFile" [ "WorkflowRunFile" ] sel
 
+(** [on_actor sel] is [sel] on the objects that implement [Actor], and [None] on the others. *)
+let on_actor (sel : ('a, Types.actor) Selection.t) : ('a option, t) Selection.t
+    =
+  Field.on "Actor"
+    [ "Bot"; "EnterpriseUserAccount"; "Mannequin"; "Organization"; "User" ]
+    sel
+
+(** [on_agentic sel] is [sel] on the objects that implement [Agentic], and [None] on the others. *)
+let on_agentic (sel : ('a, Types.agentic) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Agentic" [ "User" ] sel
+
+(** [on_assignable sel] is [sel] on the objects that implement [Assignable], and [None] on the others. *)
+let on_assignable (sel : ('a, Types.assignable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Assignable" [ "Issue"; "PullRequest" ] sel
+
+(** [on_audit_entry sel] is [sel] on the objects that implement [AuditEntry], and [None] on the others. *)
+let on_audit_entry (sel : ('a, Types.audit_entry) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "AuditEntry"
+    [
+      "MembersCanDeleteReposClearAuditEntry";
+      "MembersCanDeleteReposDisableAuditEntry";
+      "MembersCanDeleteReposEnableAuditEntry";
+      "OauthApplicationCreateAuditEntry";
+      "OrgAddBillingManagerAuditEntry";
+      "OrgAddMemberAuditEntry";
+      "OrgBlockUserAuditEntry";
+      "OrgConfigDisableCollaboratorsOnlyAuditEntry";
+      "OrgConfigEnableCollaboratorsOnlyAuditEntry";
+      "OrgCreateAuditEntry";
+      "OrgDisableOauthAppRestrictionsAuditEntry";
+      "OrgDisableSamlAuditEntry";
+      "OrgDisableTwoFactorRequirementAuditEntry";
+      "OrgEnableOauthAppRestrictionsAuditEntry";
+      "OrgEnableSamlAuditEntry";
+      "OrgEnableTwoFactorRequirementAuditEntry";
+      "OrgInviteMemberAuditEntry";
+      "OrgInviteToBusinessAuditEntry";
+      "OrgOauthAppAccessApprovedAuditEntry";
+      "OrgOauthAppAccessBlockedAuditEntry";
+      "OrgOauthAppAccessDeniedAuditEntry";
+      "OrgOauthAppAccessRequestedAuditEntry";
+      "OrgOauthAppAccessUnblockedAuditEntry";
+      "OrgRemoveBillingManagerAuditEntry";
+      "OrgRemoveMemberAuditEntry";
+      "OrgRemoveOutsideCollaboratorAuditEntry";
+      "OrgRestoreMemberAuditEntry";
+      "OrgUnblockUserAuditEntry";
+      "OrgUpdateDefaultRepositoryPermissionAuditEntry";
+      "OrgUpdateMemberAuditEntry";
+      "OrgUpdateMemberRepositoryCreationPermissionAuditEntry";
+      "OrgUpdateMemberRepositoryInvitationPermissionAuditEntry";
+      "PrivateRepositoryForkingDisableAuditEntry";
+      "PrivateRepositoryForkingEnableAuditEntry";
+      "RepoAccessAuditEntry";
+      "RepoAddMemberAuditEntry";
+      "RepoAddTopicAuditEntry";
+      "RepoArchivedAuditEntry";
+      "RepoChangeMergeSettingAuditEntry";
+      "RepoConfigDisableAnonymousGitAccessAuditEntry";
+      "RepoConfigDisableCollaboratorsOnlyAuditEntry";
+      "RepoConfigDisableContributorsOnlyAuditEntry";
+      "RepoConfigDisableSockpuppetDisallowedAuditEntry";
+      "RepoConfigEnableAnonymousGitAccessAuditEntry";
+      "RepoConfigEnableCollaboratorsOnlyAuditEntry";
+      "RepoConfigEnableContributorsOnlyAuditEntry";
+      "RepoConfigEnableSockpuppetDisallowedAuditEntry";
+      "RepoConfigLockAnonymousGitAccessAuditEntry";
+      "RepoConfigUnlockAnonymousGitAccessAuditEntry";
+      "RepoCreateAuditEntry";
+      "RepoDestroyAuditEntry";
+      "RepoRemoveMemberAuditEntry";
+      "RepoRemoveTopicAuditEntry";
+      "RepositoryVisibilityChangeDisableAuditEntry";
+      "RepositoryVisibilityChangeEnableAuditEntry";
+      "TeamAddMemberAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamChangeParentTeamAuditEntry";
+      "TeamRemoveMemberAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+    ]
+    sel
+
+(** [on_closable sel] is [sel] on the objects that implement [Closable], and [None] on the others. *)
+let on_closable (sel : ('a, Types.closable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Closable"
+    [
+      "Discussion"; "Issue"; "Milestone"; "Project"; "ProjectV2"; "PullRequest";
+    ]
+    sel
+
+(** [on_comment sel] is [sel] on the objects that implement [Comment], and [None] on the others. *)
+let on_comment (sel : ('a, Types.comment) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Comment"
+    [
+      "CommitComment";
+      "Discussion";
+      "DiscussionComment";
+      "GistComment";
+      "Issue";
+      "IssueComment";
+      "PullRequest";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_deletable sel] is [sel] on the objects that implement [Deletable], and [None] on the others. *)
+let on_deletable (sel : ('a, Types.deletable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Deletable"
+    [
+      "CommitComment";
+      "Discussion";
+      "DiscussionComment";
+      "GistComment";
+      "Issue";
+      "IssueComment";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_enterprise_audit_entry_data sel] is [sel] on the objects that implement [EnterpriseAuditEntryData], and [None] on the others. *)
+let on_enterprise_audit_entry_data
+    (sel : ('a, Types.enterprise_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "EnterpriseAuditEntryData"
+    [
+      "MembersCanDeleteReposClearAuditEntry";
+      "MembersCanDeleteReposDisableAuditEntry";
+      "MembersCanDeleteReposEnableAuditEntry";
+      "OrgInviteToBusinessAuditEntry";
+      "PrivateRepositoryForkingDisableAuditEntry";
+      "PrivateRepositoryForkingEnableAuditEntry";
+      "RepositoryVisibilityChangeDisableAuditEntry";
+      "RepositoryVisibilityChangeEnableAuditEntry";
+    ]
+    sel
+
+(** [on_git_object sel] is [sel] on the objects that implement [GitObject], and [None] on the others. *)
+let on_git_object (sel : ('a, Types.git_object) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "GitObject" [ "Blob"; "Commit"; "Tree" ] sel
+
+(** [on_issue_field_common sel] is [sel] on the objects that implement [IssueFieldCommon], and [None] on the others. *)
+let on_issue_field_common (sel : ('a, Types.issue_field_common) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "IssueFieldCommon"
+    [
+      "IssueFieldDate";
+      "IssueFieldMultiSelect";
+      "IssueFieldNumber";
+      "IssueFieldSingleSelect";
+      "IssueFieldText";
+    ]
+    sel
+
+(** [on_issue_field_value_common sel] is [sel] on the objects that implement [IssueFieldValueCommon], and [None] on the others. *)
+let on_issue_field_value_common
+    (sel : ('a, Types.issue_field_value_common) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "IssueFieldValueCommon"
+    [
+      "IssueFieldDateValue";
+      "IssueFieldMultiSelectValue";
+      "IssueFieldNumberValue";
+      "IssueFieldSingleSelectValue";
+      "IssueFieldTextValue";
+    ]
+    sel
+
+(** [on_labelable sel] is [sel] on the objects that implement [Labelable], and [None] on the others. *)
+let on_labelable (sel : ('a, Types.labelable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Labelable" [ "Discussion"; "Issue"; "PullRequest" ] sel
+
+(** [on_lockable sel] is [sel] on the objects that implement [Lockable], and [None] on the others. *)
+let on_lockable (sel : ('a, Types.lockable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Lockable" [ "Discussion"; "Issue"; "PullRequest" ] sel
+
+(** [on_member_statusable sel] is [sel] on the objects that implement [MemberStatusable], and [None] on the others. *)
+let on_member_statusable (sel : ('a, Types.member_statusable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "MemberStatusable" [ "Organization"; "Team" ] sel
+
+(** [on_migration sel] is [sel] on the objects that implement [Migration], and [None] on the others. *)
+let on_migration (sel : ('a, Types.migration) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Migration" [ "RepositoryMigration" ] sel
+
+(** [on_minimizable sel] is [sel] on the objects that implement [Minimizable], and [None] on the others. *)
+let on_minimizable (sel : ('a, Types.minimizable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Minimizable"
+    [
+      "CommitComment";
+      "DiscussionComment";
+      "GistComment";
+      "IssueComment";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node"
+    [
+      "AddedToMergeQueueEvent";
+      "AddedToProjectEvent";
+      "AddedToProjectV2Event";
+      "AddedToStackEvent";
+      "App";
+      "AssignedEvent";
+      "AutoMergeDisabledEvent";
+      "AutoMergeEnabledEvent";
+      "AutoRebaseEnabledEvent";
+      "AutoSquashEnabledEvent";
+      "AutomaticBaseChangeFailedEvent";
+      "AutomaticBaseChangeSucceededEvent";
+      "BaseRefChangedEvent";
+      "BaseRefDeletedEvent";
+      "BaseRefForcePushedEvent";
+      "Blob";
+      "BlockedByAddedEvent";
+      "BlockedByRemovedEvent";
+      "BlockingAddedEvent";
+      "BlockingRemovedEvent";
+      "Bot";
+      "BranchProtectionRule";
+      "BypassForcePushAllowance";
+      "BypassPullRequestAllowance";
+      "CWE";
+      "CheckRun";
+      "CheckSuite";
+      "ClosedEvent";
+      "CodeOfConduct";
+      "CommentDeletedEvent";
+      "Commit";
+      "CommitComment";
+      "CommitCommentThread";
+      "Comparison";
+      "ConnectedEvent";
+      "ConvertToDraftEvent";
+      "ConvertedFromDraftEvent";
+      "ConvertedNoteToIssueEvent";
+      "ConvertedToDiscussionEvent";
+      "CrossReferencedEvent";
+      "DemilestonedEvent";
+      "DependencyGraphManifest";
+      "DeployKey";
+      "DeployedEvent";
+      "Deployment";
+      "DeploymentEnvironmentChangedEvent";
+      "DeploymentReview";
+      "DeploymentStatus";
+      "DisconnectedEvent";
+      "Discussion";
+      "DiscussionCategory";
+      "DiscussionComment";
+      "DiscussionPoll";
+      "DiscussionPollOption";
+      "DraftIssue";
+      "Enterprise";
+      "EnterpriseAdministratorInvitation";
+      "EnterpriseIdentityProvider";
+      "EnterpriseMemberInvitation";
+      "EnterpriseRepositoryInfo";
+      "EnterpriseServerInstallation";
+      "EnterpriseServerUserAccount";
+      "EnterpriseServerUserAccountEmail";
+      "EnterpriseServerUserAccountsUpload";
+      "EnterpriseTeam";
+      "EnterpriseUserAccount";
+      "Environment";
+      "ExternalIdentity";
+      "Gist";
+      "GistComment";
+      "HeadRefDeletedEvent";
+      "HeadRefForcePushedEvent";
+      "HeadRefRestoredEvent";
+      "IpAllowListEntry";
+      "Issue";
+      "IssueComment";
+      "IssueCommentPinnedEvent";
+      "IssueCommentUnpinnedEvent";
+      "IssueFieldAddedEvent";
+      "IssueFieldChangedEvent";
+      "IssueFieldDate";
+      "IssueFieldDateValue";
+      "IssueFieldMultiSelect";
+      "IssueFieldMultiSelectValue";
+      "IssueFieldNumber";
+      "IssueFieldNumberValue";
+      "IssueFieldRemovedEvent";
+      "IssueFieldSingleSelect";
+      "IssueFieldSingleSelectOption";
+      "IssueFieldSingleSelectValue";
+      "IssueFieldText";
+      "IssueFieldTextValue";
+      "IssueType";
+      "IssueTypeAddedEvent";
+      "IssueTypeChangedEvent";
+      "IssueTypeRemovedEvent";
+      "Label";
+      "LabeledEvent";
+      "Language";
+      "License";
+      "LinkedBranch";
+      "LockedEvent";
+      "Mannequin";
+      "MarkedAsDuplicateEvent";
+      "MarketplaceCategory";
+      "MarketplaceListing";
+      "MemberFeatureRequestNotification";
+      "MembersCanDeleteReposClearAuditEntry";
+      "MembersCanDeleteReposDisableAuditEntry";
+      "MembersCanDeleteReposEnableAuditEntry";
+      "MentionedEvent";
+      "MergeQueue";
+      "MergeQueueEntry";
+      "MergedEvent";
+      "MigrationSource";
+      "Milestone";
+      "MilestonedEvent";
+      "MovedColumnsInProjectEvent";
+      "OIDCProvider";
+      "OauthApplicationCreateAuditEntry";
+      "OrgAddBillingManagerAuditEntry";
+      "OrgAddMemberAuditEntry";
+      "OrgBlockUserAuditEntry";
+      "OrgConfigDisableCollaboratorsOnlyAuditEntry";
+      "OrgConfigEnableCollaboratorsOnlyAuditEntry";
+      "OrgCreateAuditEntry";
+      "OrgDisableOauthAppRestrictionsAuditEntry";
+      "OrgDisableSamlAuditEntry";
+      "OrgDisableTwoFactorRequirementAuditEntry";
+      "OrgEnableOauthAppRestrictionsAuditEntry";
+      "OrgEnableSamlAuditEntry";
+      "OrgEnableTwoFactorRequirementAuditEntry";
+      "OrgInviteMemberAuditEntry";
+      "OrgInviteToBusinessAuditEntry";
+      "OrgOauthAppAccessApprovedAuditEntry";
+      "OrgOauthAppAccessBlockedAuditEntry";
+      "OrgOauthAppAccessDeniedAuditEntry";
+      "OrgOauthAppAccessRequestedAuditEntry";
+      "OrgOauthAppAccessUnblockedAuditEntry";
+      "OrgRemoveBillingManagerAuditEntry";
+      "OrgRemoveMemberAuditEntry";
+      "OrgRemoveOutsideCollaboratorAuditEntry";
+      "OrgRestoreMemberAuditEntry";
+      "OrgUnblockUserAuditEntry";
+      "OrgUpdateDefaultRepositoryPermissionAuditEntry";
+      "OrgUpdateMemberAuditEntry";
+      "OrgUpdateMemberRepositoryCreationPermissionAuditEntry";
+      "OrgUpdateMemberRepositoryInvitationPermissionAuditEntry";
+      "Organization";
+      "OrganizationIdentityProvider";
+      "OrganizationInvitation";
+      "Package";
+      "PackageFile";
+      "PackageTag";
+      "PackageVersion";
+      "ParentIssueAddedEvent";
+      "ParentIssueRemovedEvent";
+      "PendingAssigneeSuggestion";
+      "PendingCloseSuggestion";
+      "PendingFieldSuggestion";
+      "PendingLabelSuggestion";
+      "PendingTypeSuggestion";
+      "PinnedDiscussion";
+      "PinnedEnvironment";
+      "PinnedEvent";
+      "PinnedIssue";
+      "PinnedIssueComment";
+      "PlanningStatus";
+      "PrivateRepositoryForkingDisableAuditEntry";
+      "PrivateRepositoryForkingEnableAuditEntry";
+      "Project";
+      "ProjectCard";
+      "ProjectColumn";
+      "ProjectV2";
+      "ProjectV2Field";
+      "ProjectV2Item";
+      "ProjectV2ItemFieldDateValue";
+      "ProjectV2ItemFieldIterationValue";
+      "ProjectV2ItemFieldMultiSelectValue";
+      "ProjectV2ItemFieldNumberValue";
+      "ProjectV2ItemFieldSingleSelectValue";
+      "ProjectV2ItemFieldTextValue";
+      "ProjectV2ItemStatusChangedEvent";
+      "ProjectV2IterationField";
+      "ProjectV2MultiSelectField";
+      "ProjectV2SingleSelectField";
+      "ProjectV2StatusUpdate";
+      "ProjectV2View";
+      "ProjectV2Workflow";
+      "PublicKey";
+      "PullRequest";
+      "PullRequestCommit";
+      "PullRequestCommitCommentThread";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+      "PullRequestReviewThread";
+      "PullRequestStack";
+      "PullRequestStackEntry";
+      "PullRequestThread";
+      "Push";
+      "PushAllowance";
+      "Query";
+      "Reaction";
+      "ReadyForReviewEvent";
+      "Ref";
+      "ReferencedEvent";
+      "Release";
+      "ReleaseAsset";
+      "RemovedFromMergeQueueEvent";
+      "RemovedFromProjectEvent";
+      "RemovedFromProjectV2Event";
+      "RemovedFromStackEvent";
+      "RenamedTitleEvent";
+      "ReopenedEvent";
+      "RepoAccessAuditEntry";
+      "RepoAddMemberAuditEntry";
+      "RepoAddTopicAuditEntry";
+      "RepoArchivedAuditEntry";
+      "RepoChangeMergeSettingAuditEntry";
+      "RepoConfigDisableAnonymousGitAccessAuditEntry";
+      "RepoConfigDisableCollaboratorsOnlyAuditEntry";
+      "RepoConfigDisableContributorsOnlyAuditEntry";
+      "RepoConfigDisableSockpuppetDisallowedAuditEntry";
+      "RepoConfigEnableAnonymousGitAccessAuditEntry";
+      "RepoConfigEnableCollaboratorsOnlyAuditEntry";
+      "RepoConfigEnableContributorsOnlyAuditEntry";
+      "RepoConfigEnableSockpuppetDisallowedAuditEntry";
+      "RepoConfigLockAnonymousGitAccessAuditEntry";
+      "RepoConfigUnlockAnonymousGitAccessAuditEntry";
+      "RepoCreateAuditEntry";
+      "RepoDestroyAuditEntry";
+      "RepoRemoveMemberAuditEntry";
+      "RepoRemoveTopicAuditEntry";
+      "Repository";
+      "RepositoryCustomProperty";
+      "RepositoryInvitation";
+      "RepositoryMigration";
+      "RepositoryRule";
+      "RepositoryRuleset";
+      "RepositoryRulesetBypassActor";
+      "RepositoryTopic";
+      "RepositoryVisibilityChangeDisableAuditEntry";
+      "RepositoryVisibilityChangeEnableAuditEntry";
+      "RepositoryVulnerabilityAlert";
+      "ReviewDismissalAllowance";
+      "ReviewDismissedEvent";
+      "ReviewRequest";
+      "ReviewRequestRemovedEvent";
+      "ReviewRequestedEvent";
+      "SavedReply";
+      "SecurityAdvisory";
+      "SponsorsActivity";
+      "SponsorsListing";
+      "SponsorsListingFeaturedItem";
+      "SponsorsTier";
+      "Sponsorship";
+      "SponsorshipNewsletter";
+      "Status";
+      "StatusCheckRollup";
+      "StatusContext";
+      "SubIssueAddedEvent";
+      "SubIssueRemovedEvent";
+      "SubscribedEvent";
+      "Team";
+      "TeamAddMemberAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamChangeParentTeamAuditEntry";
+      "TeamRemoveMemberAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+      "Topic";
+      "TransferredEvent";
+      "Tree";
+      "UnassignedEvent";
+      "UnlabeledEvent";
+      "UnlockedEvent";
+      "UnmarkedAsDuplicateEvent";
+      "UnpinnedEvent";
+      "UnsubscribedEvent";
+      "User";
+      "UserBlockedEvent";
+      "UserContentEdit";
+      "UserList";
+      "UserNamespaceRepository";
+      "UserStatus";
+      "VerifiableDomain";
+      "Workflow";
+      "WorkflowRun";
+      "WorkflowRunFile";
+    ]
+    sel
+
+(** [on_oauth_application_audit_entry_data sel] is [sel] on the objects that implement [OauthApplicationAuditEntryData], and [None] on the others. *)
+let on_oauth_application_audit_entry_data
+    (sel : ('a, Types.oauth_application_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "OauthApplicationAuditEntryData"
+    [
+      "OauthApplicationCreateAuditEntry";
+      "OrgOauthAppAccessApprovedAuditEntry";
+      "OrgOauthAppAccessBlockedAuditEntry";
+      "OrgOauthAppAccessDeniedAuditEntry";
+      "OrgOauthAppAccessRequestedAuditEntry";
+      "OrgOauthAppAccessUnblockedAuditEntry";
+    ]
+    sel
+
+(** [on_organization_audit_entry_data sel] is [sel] on the objects that implement [OrganizationAuditEntryData], and [None] on the others. *)
+let on_organization_audit_entry_data
+    (sel : ('a, Types.organization_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "OrganizationAuditEntryData"
+    [
+      "MembersCanDeleteReposClearAuditEntry";
+      "MembersCanDeleteReposDisableAuditEntry";
+      "MembersCanDeleteReposEnableAuditEntry";
+      "OauthApplicationCreateAuditEntry";
+      "OrgAddBillingManagerAuditEntry";
+      "OrgAddMemberAuditEntry";
+      "OrgBlockUserAuditEntry";
+      "OrgConfigDisableCollaboratorsOnlyAuditEntry";
+      "OrgConfigEnableCollaboratorsOnlyAuditEntry";
+      "OrgCreateAuditEntry";
+      "OrgDisableOauthAppRestrictionsAuditEntry";
+      "OrgDisableSamlAuditEntry";
+      "OrgDisableTwoFactorRequirementAuditEntry";
+      "OrgEnableOauthAppRestrictionsAuditEntry";
+      "OrgEnableSamlAuditEntry";
+      "OrgEnableTwoFactorRequirementAuditEntry";
+      "OrgInviteMemberAuditEntry";
+      "OrgInviteToBusinessAuditEntry";
+      "OrgOauthAppAccessApprovedAuditEntry";
+      "OrgOauthAppAccessBlockedAuditEntry";
+      "OrgOauthAppAccessDeniedAuditEntry";
+      "OrgOauthAppAccessRequestedAuditEntry";
+      "OrgOauthAppAccessUnblockedAuditEntry";
+      "OrgRemoveBillingManagerAuditEntry";
+      "OrgRemoveMemberAuditEntry";
+      "OrgRemoveOutsideCollaboratorAuditEntry";
+      "OrgRestoreMemberAuditEntry";
+      "OrgUnblockUserAuditEntry";
+      "OrgUpdateDefaultRepositoryPermissionAuditEntry";
+      "OrgUpdateMemberAuditEntry";
+      "OrgUpdateMemberRepositoryCreationPermissionAuditEntry";
+      "OrgUpdateMemberRepositoryInvitationPermissionAuditEntry";
+      "PrivateRepositoryForkingDisableAuditEntry";
+      "PrivateRepositoryForkingEnableAuditEntry";
+      "RepoAccessAuditEntry";
+      "RepoAddMemberAuditEntry";
+      "RepoAddTopicAuditEntry";
+      "RepoArchivedAuditEntry";
+      "RepoChangeMergeSettingAuditEntry";
+      "RepoConfigDisableAnonymousGitAccessAuditEntry";
+      "RepoConfigDisableCollaboratorsOnlyAuditEntry";
+      "RepoConfigDisableContributorsOnlyAuditEntry";
+      "RepoConfigDisableSockpuppetDisallowedAuditEntry";
+      "RepoConfigEnableAnonymousGitAccessAuditEntry";
+      "RepoConfigEnableCollaboratorsOnlyAuditEntry";
+      "RepoConfigEnableContributorsOnlyAuditEntry";
+      "RepoConfigEnableSockpuppetDisallowedAuditEntry";
+      "RepoConfigLockAnonymousGitAccessAuditEntry";
+      "RepoConfigUnlockAnonymousGitAccessAuditEntry";
+      "RepoCreateAuditEntry";
+      "RepoDestroyAuditEntry";
+      "RepoRemoveMemberAuditEntry";
+      "RepoRemoveTopicAuditEntry";
+      "RepositoryVisibilityChangeDisableAuditEntry";
+      "RepositoryVisibilityChangeEnableAuditEntry";
+      "TeamAddMemberAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamChangeParentTeamAuditEntry";
+      "TeamRemoveMemberAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+    ]
+    sel
+
+(** [on_package_owner sel] is [sel] on the objects that implement [PackageOwner], and [None] on the others. *)
+let on_package_owner (sel : ('a, Types.package_owner) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "PackageOwner" [ "Organization"; "Repository"; "User" ] sel
+
+(** [on_pinnable sel] is [sel] on the objects that implement [Pinnable], and [None] on the others. *)
+let on_pinnable (sel : ('a, Types.pinnable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Pinnable" [ "IssueComment" ] sel
+
+(** [on_profile_owner sel] is [sel] on the objects that implement [ProfileOwner], and [None] on the others. *)
+let on_profile_owner (sel : ('a, Types.profile_owner) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "ProfileOwner" [ "Organization"; "User" ] sel
+
+(** [on_project_owner sel] is [sel] on the objects that implement [ProjectOwner], and [None] on the others. *)
+let on_project_owner (sel : ('a, Types.project_owner) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "ProjectOwner" [ "Organization"; "Repository"; "User" ] sel
+
+(** [on_project_v2_event sel] is [sel] on the objects that implement [ProjectV2Event], and [None] on the others. *)
+let on_project_v2_event (sel : ('a, Types.project_v2_event) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "ProjectV2Event"
+    [
+      "AddedToProjectV2Event";
+      "ConvertedFromDraftEvent";
+      "ProjectV2ItemStatusChangedEvent";
+      "RemovedFromProjectV2Event";
+    ]
+    sel
+
+(** [on_project_v2_field_common sel] is [sel] on the objects that implement [ProjectV2FieldCommon], and [None] on the others. *)
+let on_project_v2_field_common
+    (sel : ('a, Types.project_v2_field_common) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "ProjectV2FieldCommon"
+    [
+      "ProjectV2Field";
+      "ProjectV2IterationField";
+      "ProjectV2MultiSelectField";
+      "ProjectV2SingleSelectField";
+    ]
+    sel
+
+(** [on_project_v2_item_field_value_common sel] is [sel] on the objects that implement [ProjectV2ItemFieldValueCommon], and [None] on the others. *)
+let on_project_v2_item_field_value_common
+    (sel : ('a, Types.project_v2_item_field_value_common) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "ProjectV2ItemFieldValueCommon"
+    [
+      "ProjectV2ItemFieldDateValue";
+      "ProjectV2ItemFieldIterationValue";
+      "ProjectV2ItemFieldMultiSelectValue";
+      "ProjectV2ItemFieldNumberValue";
+      "ProjectV2ItemFieldSingleSelectValue";
+      "ProjectV2ItemFieldTextValue";
+    ]
+    sel
+
+(** [on_project_v2_owner sel] is [sel] on the objects that implement [ProjectV2Owner], and [None] on the others. *)
+let on_project_v2_owner (sel : ('a, Types.project_v2_owner) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "ProjectV2Owner"
+    [ "Issue"; "Organization"; "PullRequest"; "User" ]
+    sel
+
+(** [on_project_v2_recent sel] is [sel] on the objects that implement [ProjectV2Recent], and [None] on the others. *)
+let on_project_v2_recent (sel : ('a, Types.project_v2_recent) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "ProjectV2Recent" [ "Organization"; "Repository"; "User" ] sel
+
+(** [on_reactable sel] is [sel] on the objects that implement [Reactable], and [None] on the others. *)
+let on_reactable (sel : ('a, Types.reactable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Reactable"
+    [
+      "CommitComment";
+      "Discussion";
+      "DiscussionComment";
+      "Issue";
+      "IssueComment";
+      "PullRequest";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+      "Release";
+    ]
+    sel
+
+(** [on_repository_audit_entry_data sel] is [sel] on the objects that implement [RepositoryAuditEntryData], and [None] on the others. *)
+let on_repository_audit_entry_data
+    (sel : ('a, Types.repository_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RepositoryAuditEntryData"
+    [
+      "PrivateRepositoryForkingDisableAuditEntry";
+      "PrivateRepositoryForkingEnableAuditEntry";
+      "RepoAccessAuditEntry";
+      "RepoAddMemberAuditEntry";
+      "RepoAddTopicAuditEntry";
+      "RepoArchivedAuditEntry";
+      "RepoChangeMergeSettingAuditEntry";
+      "RepoConfigDisableAnonymousGitAccessAuditEntry";
+      "RepoConfigDisableCollaboratorsOnlyAuditEntry";
+      "RepoConfigDisableContributorsOnlyAuditEntry";
+      "RepoConfigDisableSockpuppetDisallowedAuditEntry";
+      "RepoConfigEnableAnonymousGitAccessAuditEntry";
+      "RepoConfigEnableCollaboratorsOnlyAuditEntry";
+      "RepoConfigEnableContributorsOnlyAuditEntry";
+      "RepoConfigEnableSockpuppetDisallowedAuditEntry";
+      "RepoConfigLockAnonymousGitAccessAuditEntry";
+      "RepoConfigUnlockAnonymousGitAccessAuditEntry";
+      "RepoCreateAuditEntry";
+      "RepoDestroyAuditEntry";
+      "RepoRemoveMemberAuditEntry";
+      "RepoRemoveTopicAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+    ]
+    sel
+
+(** [on_repository_discussion_author sel] is [sel] on the objects that implement [RepositoryDiscussionAuthor], and [None] on the others. *)
+let on_repository_discussion_author
+    (sel : ('a, Types.repository_discussion_author) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RepositoryDiscussionAuthor" [ "Organization"; "User" ] sel
+
+(** [on_repository_discussion_comment_author sel] is [sel] on the objects that implement [RepositoryDiscussionCommentAuthor], and [None] on the others. *)
+let on_repository_discussion_comment_author
+    (sel : ('a, Types.repository_discussion_comment_author) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RepositoryDiscussionCommentAuthor" [ "Organization"; "User" ] sel
+
+(** [on_repository_info sel] is [sel] on the objects that implement [RepositoryInfo], and [None] on the others. *)
+let on_repository_info (sel : ('a, Types.repository_info) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RepositoryInfo" [ "Repository" ] sel
+
+(** [on_repository_node sel] is [sel] on the objects that implement [RepositoryNode], and [None] on the others. *)
+let on_repository_node (sel : ('a, Types.repository_node) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RepositoryNode"
+    [
+      "CommitComment";
+      "CommitCommentThread";
+      "Discussion";
+      "DiscussionCategory";
+      "Issue";
+      "IssueComment";
+      "PinnedDiscussion";
+      "PullRequest";
+      "PullRequestCommitCommentThread";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+      "RepositoryVulnerabilityAlert";
+    ]
+    sel
+
+(** [on_repository_owner sel] is [sel] on the objects that implement [RepositoryOwner], and [None] on the others. *)
+let on_repository_owner (sel : ('a, Types.repository_owner) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RepositoryOwner" [ "Organization"; "User" ] sel
+
+(** [on_requirable_by_pull_request sel] is [sel] on the objects that implement [RequirableByPullRequest], and [None] on the others. *)
+let on_requirable_by_pull_request
+    (sel : ('a, Types.requirable_by_pull_request) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "RequirableByPullRequest" [ "CheckRun"; "StatusContext" ] sel
+
+(** [on_sponsorable sel] is [sel] on the objects that implement [Sponsorable], and [None] on the others. *)
+let on_sponsorable (sel : ('a, Types.sponsorable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Sponsorable" [ "Organization"; "User" ] sel
+
+(** [on_starrable sel] is [sel] on the objects that implement [Starrable], and [None] on the others. *)
+let on_starrable (sel : ('a, Types.starrable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Starrable" [ "Gist"; "Repository"; "Topic" ] sel
+
+(** [on_subscribable sel] is [sel] on the objects that implement [Subscribable], and [None] on the others. *)
+let on_subscribable (sel : ('a, Types.subscribable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Subscribable"
+    [ "Commit"; "Discussion"; "Issue"; "PullRequest"; "Repository"; "Team" ]
+    sel
+
+(** [on_subscribable_thread sel] is [sel] on the objects that implement [SubscribableThread], and [None] on the others. *)
+let on_subscribable_thread (sel : ('a, Types.subscribable_thread) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "SubscribableThread" [ "Issue" ] sel
+
+(** [on_team_audit_entry_data sel] is [sel] on the objects that implement [TeamAuditEntryData], and [None] on the others. *)
+let on_team_audit_entry_data
+    (sel : ('a, Types.team_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "TeamAuditEntryData"
+    [
+      "TeamAddMemberAuditEntry";
+      "TeamAddRepositoryAuditEntry";
+      "TeamChangeParentTeamAuditEntry";
+      "TeamRemoveMemberAuditEntry";
+      "TeamRemoveRepositoryAuditEntry";
+    ]
+    sel
+
+(** [on_team_review_requestable sel] is [sel] on the objects that implement [TeamReviewRequestable], and [None] on the others. *)
+let on_team_review_requestable
+    (sel : ('a, Types.team_review_requestable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "TeamReviewRequestable" [ "EnterpriseTeam"; "Team" ] sel
+
+(** [on_topic_audit_entry_data sel] is [sel] on the objects that implement [TopicAuditEntryData], and [None] on the others. *)
+let on_topic_audit_entry_data
+    (sel : ('a, Types.topic_audit_entry_data) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "TopicAuditEntryData"
+    [ "RepoAddTopicAuditEntry"; "RepoRemoveTopicAuditEntry" ]
+    sel
+
+(** [on_uniform_resource_locatable sel] is [sel] on the objects that implement [UniformResourceLocatable], and [None] on the others. *)
+let on_uniform_resource_locatable
+    (sel : ('a, Types.uniform_resource_locatable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "UniformResourceLocatable"
+    [
+      "Bot";
+      "CheckRun";
+      "ClosedEvent";
+      "Commit";
+      "ConvertToDraftEvent";
+      "CrossReferencedEvent";
+      "Gist";
+      "Issue";
+      "Mannequin";
+      "MergedEvent";
+      "Milestone";
+      "Organization";
+      "PullRequest";
+      "PullRequestCommit";
+      "ReadyForReviewEvent";
+      "Release";
+      "Repository";
+      "RepositoryTopic";
+      "ReviewDismissedEvent";
+      "User";
+      "Workflow";
+      "WorkflowRun";
+      "WorkflowRunFile";
+    ]
+    sel
+
+(** [on_updatable sel] is [sel] on the objects that implement [Updatable], and [None] on the others. *)
+let on_updatable (sel : ('a, Types.updatable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Updatable"
+    [
+      "CommitComment";
+      "Discussion";
+      "DiscussionComment";
+      "GistComment";
+      "Issue";
+      "IssueComment";
+      "Project";
+      "ProjectV2";
+      "PullRequest";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_updatable_comment sel] is [sel] on the objects that implement [UpdatableComment], and [None] on the others. *)
+let on_updatable_comment (sel : ('a, Types.updatable_comment) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "UpdatableComment"
+    [
+      "CommitComment";
+      "DiscussionComment";
+      "GistComment";
+      "Issue";
+      "IssueComment";
+      "PullRequest";
+      "PullRequestReview";
+      "PullRequestReviewComment";
+    ]
+    sel
+
+(** [on_votable sel] is [sel] on the objects that implement [Votable], and [None] on the others. *)
+let on_votable (sel : ('a, Types.votable) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "Votable" [ "Discussion"; "DiscussionComment" ] sel
+
 (** [cases ~other ()] gives, for each object, the value of the case of its type, or [other] of its [__typename] for the types without a case, such as those added to the union since. *)
 let cases
     ?(added_to_merge_queue_event :

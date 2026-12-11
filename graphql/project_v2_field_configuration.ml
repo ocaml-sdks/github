@@ -29,6 +29,30 @@ let on_project_v2_single_select_field
     ('a option, t) Selection.t =
   Field.on "ProjectV2SingleSelectField" [ "ProjectV2SingleSelectField" ] sel
 
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node"
+    [
+      "ProjectV2Field";
+      "ProjectV2IterationField";
+      "ProjectV2MultiSelectField";
+      "ProjectV2SingleSelectField";
+    ]
+    sel
+
+(** [on_project_v2_field_common sel] is [sel] on the objects that implement [ProjectV2FieldCommon], and [None] on the others. *)
+let on_project_v2_field_common
+    (sel : ('a, Types.project_v2_field_common) Selection.t) :
+    ('a option, t) Selection.t =
+  Field.on "ProjectV2FieldCommon"
+    [
+      "ProjectV2Field";
+      "ProjectV2IterationField";
+      "ProjectV2MultiSelectField";
+      "ProjectV2SingleSelectField";
+    ]
+    sel
+
 (** [cases ~other ()] gives, for each object, the value of the case of its type, or [other] of its [__typename] for the types without a case, such as those added to the union since. *)
 let cases ?(project_v2_field : ('a, Types.project_v2_field) Selection.t option)
     ?(project_v2_iteration_field :

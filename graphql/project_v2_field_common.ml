@@ -62,3 +62,14 @@ let on_project_v2_single_select_field
     (sel : ('a, Types.project_v2_single_select_field) Selection.t) :
     ('a option, t) Selection.t =
   Field.on "ProjectV2SingleSelectField" [ "ProjectV2SingleSelectField" ] sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node"
+    [
+      "ProjectV2Field";
+      "ProjectV2IterationField";
+      "ProjectV2MultiSelectField";
+      "ProjectV2SingleSelectField";
+    ]
+    sel

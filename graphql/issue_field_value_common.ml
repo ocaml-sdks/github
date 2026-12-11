@@ -40,3 +40,15 @@ let on_issue_field_text_value
     (sel : ('a, Types.issue_field_text_value) Selection.t) :
     ('a option, t) Selection.t =
   Field.on "IssueFieldTextValue" [ "IssueFieldTextValue" ] sel
+
+(** [on_node sel] is [sel] on the objects that implement [Node], and [None] on the others. *)
+let on_node (sel : ('a, Types.node) Selection.t) : ('a option, t) Selection.t =
+  Field.on "Node"
+    [
+      "IssueFieldDateValue";
+      "IssueFieldMultiSelectValue";
+      "IssueFieldNumberValue";
+      "IssueFieldSingleSelectValue";
+      "IssueFieldTextValue";
+    ]
+    sel
