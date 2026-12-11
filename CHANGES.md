@@ -30,7 +30,8 @@ First release.
   `Issue.lookup`, which the runners' `Graphql.lookup` sends in chunks.
   The runners' `Graphql.fetch` runs queries that depend on each other's
   results in rounds, with the lookups of a round in one `nodes` field
-  for each selection.
+  for each selection. These put no more nodes in a request than
+  GitHub's limit of 500,000 allows, by `Graphql_select.Cost.github`.
   Interfaces and unions have type conditions on their object types and
   on the other interfaces that these implement, such as
   `Node.on_closable`.

@@ -12,7 +12,7 @@ on:
 # this build.
 env:
   OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#1742357f396c17ebd30d2b51146b6c9796d8a6d2
-  GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#39bac85af72b1bb05aea863c152ae9f3aaed6d03
+  GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#54019b079863a81f0bb06afe3d91e51858be924d
   PACKAGES: ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam ./github-api-eio.opam ./github-api-async.opam ./github-app.opam ./github-webhooks.opam
 
 jobs:

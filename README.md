@@ -149,7 +149,11 @@ too. GitHub's GraphQL API needs a token, even for public data.
 with their labels, page after page: `Repository.issues_paged` and
 `Issue.labels_paged` give pages that carry the query of the next one,
 and `Github_lwt.Graphql.drain` runs those queries. `Graphql.drain_all`
-gets the next pages of the labels of many issues in one request.
+gets the next pages of the labels of many issues in one request, and
+puts no more queries in a request than GitHub's limit of 500,000 nodes
+allows, as `Graphql_select.Cost.github` counts them. A lower limit,
+`~cost:(Graphql_select.Cost.github ~max:50_000 ())`, makes smaller
+requests.
 
 ### Errors
 
