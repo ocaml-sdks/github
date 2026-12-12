@@ -40,13 +40,14 @@ First release.
   API version, retry rules (rate limits, including GraphQL's) and pacing
   (four requests at once, one mutation a second). A client without a
   token reads public data.
-- `github-app`: GitHub Apps. `Github_app.jwt` signs the app's JSON Web
-  Token with its private key (PKCS#1 or PKCS#8), with openapi-gen's
-  `openapi-jwt`, whose key type `Github_app.key` is. `Github_app.Make`
-  gives, for any of the three runners, a credentials provider of
-  installation tokens: it keeps a token until five minutes before it
-  expires, gets a new one when GitHub rejects it, and one at a time.
-  Native only.
+- `github-app`: GitHub Apps. `Github_app.jwt` writes the app's JSON Web
+  Token, signed with its private key by a function: openapi-gen's
+  `openapi-jwt` natively, `openapi-jwt-webcrypto` in JavaScript and
+  WebAssembly, or a key service. `Github_app.Make` gives, for any of
+  the three runners, a credentials provider of installation tokens: it
+  keeps a token until five minutes before it expires, gets a new one
+  when GitHub rejects it, and one at a time. Its signer may be waited
+  for, as WebCrypto's must.
 - `github-app.oauth`: user access tokens, which act for a person.
   `Github_oauth.client` gives GitHub's endpoints, on github.com or a
   GitHub Enterprise Server, to openapi-gen's `openapi-oauth2`, which
@@ -61,4 +62,5 @@ First release.
   variant of GitHub's 76 events, each with its payload or a variant of
   its actions, JSON or form-encoded. Unknown events and actions are
   `Other`, with their JSON, and a payload that does not decode keeps
-  its JSON in the error.
+  its JSON in the error. Pure OCaml: it works in JavaScript and
+  WebAssembly too.

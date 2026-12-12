@@ -1,8 +1,39 @@
 ; Webhooks without network: GitHub's signature test vector, and the
 ; examples of GitHub's description (JSON and form-encoded) decoded into
-; their events.
-(test
+; their events. Natively, and under node with js_of_ocaml and
+; wasm_of_ocaml when they are installed, with the same expected output.
+(executable
  (name test_webhooks)
+ (modes exe js wasm)
+ (libraries github_api github_webhooks jsont jsont.bytesrw))
+
+(rule
+ (alias runtest)
  (package github-webhooks)
  (deps ../../gen/spec/api.github.com.json)
- (libraries github_api github_webhooks jsont jsont.bytesrw))
+ (action
+  (progn
+   (with-stdout-to test_webhooks.exe.output (run %{exe:test_webhooks.exe}))
+   (diff test_webhooks.expected test_webhooks.exe.output))))
+
+(rule
+ (alias runtest)
+ (package github-webhooks)
+ (enabled_if (and %{bin-available:node} %{bin-available:js_of_ocaml}))
+ (deps ../../gen/spec/api.github.com.json)
+ (action
+  (progn
+   (with-stdout-to test_webhooks.js.output
+    (run node %{dep:test_webhooks.bc.js}))
+   (diff test_webhooks.expected test_webhooks.js.output))))
+
+(rule
+ (alias runtest)
+ (package github-webhooks)
+ (enabled_if (and %{bin-available:node} %{bin-available:wasm_of_ocaml}))
+ (deps ../../gen/spec/api.github.com.json test_webhooks.bc.wasm.assets)
+ (action
+  (progn
+   (with-stdout-to test_webhooks.wasm.output
+    (run node %{dep:test_webhooks.bc.wasm.js}))
+   (diff test_webhooks.expected test_webhooks.wasm.output))))

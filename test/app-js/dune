@@ -1,0 +1,34 @@
+; github-app in JavaScript and WebAssembly, under node: the installation
+; tokens' provider, with WebCrypto's signer (openapi-jwt-webcrypto), the
+; same key and JWT as test/app, and a github-api-lwt client with
+; openapi-lwt-js. Run when node, js_of_ocaml (or wasm_of_ocaml) and
+; openapi-jwt-webcrypto are installed: the js job of the CI.
+(executable
+ (name test_app_js)
+ (modes js wasm)
+ (optional)
+ (libraries github_app github_api openapi-runtime openapi-runtime.runner
+  openapi-jwt-webcrypto github_lwt openapi-lwt-js jsont ptime lwt))
+
+(rule
+ (alias runtest)
+ (package github-app)
+ (enabled_if (and %{bin-available:node} %{bin-available:js_of_ocaml}
+  %{lib-available:openapi-jwt-webcrypto} %{lib-available:openapi-lwt-js}))
+ (deps ../app/app-key.pem)
+ (action
+  (progn
+   (with-stdout-to test_app_js.js.output (run node %{dep:test_app_js.bc.js}))
+   (diff test_app_js.expected test_app_js.js.output))))
+
+(rule
+ (alias runtest)
+ (package github-app)
+ (enabled_if (and %{bin-available:node} %{bin-available:wasm_of_ocaml}
+  %{lib-available:openapi-jwt-webcrypto} %{lib-available:openapi-lwt-js}))
+ (deps ../app/app-key.pem test_app_js.bc.wasm.assets)
+ (action
+  (progn
+   (with-stdout-to test_app_js.wasm.output
+    (run node %{dep:test_app_js.bc.wasm.js}))
+   (diff test_app_js.expected test_app_js.wasm.output))))

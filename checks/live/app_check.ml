@@ -31,11 +31,12 @@ let tokens_log = function
   | _ -> ()
 
 let main () =
-  match Github_app.key_of_pem pem with
-  | Error (`Msg m) ->
-      Lwt.return (fail "Github_app.key_of_pem" Format.pp_print_string m)
+  match Openapi_jwt.key_of_pem pem with
+  | Error m ->
+      Lwt.return (fail "Openapi_jwt.key_of_pem" Format.pp_print_string m)
   | Ok key -> (
-      ok "Github_app.key_of_pem" "read";
+      ok "Openapi_jwt.key_of_pem" "read";
+      let sign data = Lwt.return (Openapi_jwt.signer key data) in
       let tokens = Gh.Client.make ~log:tokens_log (Openapi_runner.Headers []) in
       let as_app name op show =
         Lwt.map
@@ -46,7 +47,7 @@ let main () =
             | Error e ->
                 fail name Openapi_runner.pp_error e;
                 None)
-          (App.run_as_app tokens ~app key op)
+          (App.run_as_app tokens ~app sign op)
       in
       let* _ =
         as_app "apps.get_authenticated (JWT)" (A.Apps.get_authenticated ())
@@ -62,7 +63,7 @@ let main () =
       | None -> Lwt.return_unit
       | Some i ->
           let credentials =
-            App.installation tokens ~app key ~installation_id:i.id
+            App.installation tokens ~app sign ~installation_id:i.id
           in
           let client =
             Gh.Client.make ~credentials (Openapi_runner.Headers [])

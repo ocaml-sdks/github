@@ -1,27 +1,20 @@
-type key = Openapi_jwt.key
-
-let key_of_pem pem =
-  match Openapi_jwt.key_of_pem pem with
-  | Ok k -> Ok k
-  | Error m -> Error (`Msg ("Github_app.key_of_pem: " ^ m))
-
-let jwt ?now ~app key =
+let claims ?now ~app () =
   let now = match now with Some t -> t | None -> Ptime_clock.now () in
   let t = Float.trunc (Ptime.to_float_s now) in
   let n name v = Jsont.Json.mem (Jsont.Json.name name) (Jsont.Json.number v) in
   (* Issued a minute ago, against clock drift; GitHub refuses an expiry
      more than ten minutes ahead. *)
-  match
-    Openapi_oauth2.Jwt.encode (Openapi_jwt.signer key)
-      (Jsont.Json.object'
-         [
-           n "iat" (t -. 60.);
-           n "exp" (t +. 540.);
-           Jsont.Json.mem (Jsont.Json.name "iss") (Jsont.Json.string app);
-         ])
-  with
-  | Ok jwt -> jwt
-  | Error m -> invalid_arg ("Github_app.jwt: " ^ m)
+  Jsont.Json.object'
+    [
+      n "iat" (t -. 60.);
+      n "exp" (t +. 540.);
+      Jsont.Json.mem (Jsont.Json.name "iss") (Jsont.Json.string app);
+    ]
+
+let jwt ?now ~app signer =
+  Result.map_error
+    (fun m -> "Github_app.jwt: " ^ m)
+    (Openapi_oauth2.Jwt.encode signer (claims ?now ~app ()))
 
 module type LOCK = sig
   type 'a io
@@ -41,17 +34,33 @@ module Make (R : Openapi_runner.RUNNER) (L : LOCK with type 'a io := 'a R.Io.t) 
 struct
   let ( let* ) = R.Io.bind
 
-  let run_as_app ?(now = Ptime_clock.now) client ~app key op =
-    R.run client
-      (Openapi_runtime.add_headers
-         [ ("Authorization", "Bearer " ^ jwt ~now:(now ()) ~app key) ]
-         op)
+  type signer = string -> (string, string) result R.Io.t
+
+  let jwt ?(now = Ptime_clock.now) ~app (signer : signer) =
+    match Openapi_oauth2.Jwt.input (claims ~now:(now ()) ~app ()) with
+    | Error m -> R.Io.return (Error ("Github_app.jwt: " ^ m))
+    | Ok input ->
+        R.Io.map
+          (function
+            | Ok signature -> Ok (Openapi_oauth2.Jwt.signed input ~signature)
+            | Error m -> Error ("Github_app.jwt: " ^ m))
+          (signer input)
+
+  let run_as_app ?now client ~app signer op =
+    let* jwt = jwt ?now ~app signer in
+    match jwt with
+    | Error m -> R.Io.return (Error (Openapi_runner.Runtime m))
+    | Ok jwt ->
+        R.run client
+          (Openapi_runtime.add_headers
+             [ ("Authorization", "Bearer " ^ jwt) ]
+             op)
 
   type credentials =
     ?rejected:(string * string) list -> unit -> (string * string) list R.Io.t
 
   let installation ?(now = Ptime_clock.now) ?(margin = 300.) ?body client ~app
-      key ~installation_id : credentials =
+      signer ~installation_id : credentials =
     let body =
       match body with
       | Some b -> b
@@ -70,7 +79,7 @@ struct
     in
     let renew () =
       let* r =
-        run_as_app ~now client ~app key
+        run_as_app ~now client ~app signer
           (Github_api.Apps.create_installation_access_token ~installation_id
              ~body ())
       in

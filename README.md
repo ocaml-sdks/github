@@ -209,7 +209,7 @@ expires or when GitHub rejects it.
 
 This function makes a client that acts as the app on a repository where
 it is installed. `app` is the app's client ID, and `pem` its private
-key:
+key, which signs the JWTs, here with `openapi-jwt`:
 
 ```ocaml
 module Lock = struct
@@ -224,13 +224,14 @@ module App = Github_app.Make (Github_lwt.Runner) (Lock)
 
 let app_client ~app ~pem ~owner ~repo =
   let open Lwt.Syntax in
-  let key = match Github_app.key_of_pem pem with Ok k -> k | Error (`Msg m) -> failwith m in
+  let key = match Openapi_jwt.key_of_pem pem with Ok k -> k | Error m -> failwith m in
+  let sign data = Lwt.return (Openapi_jwt.signer key data) in
   let tokens = Github_lwt.Client.make (Openapi_runner.Headers []) in
-  let* r = App.run_as_app tokens ~app key (Github_api.Apps.get_repo_installation ~owner ~repo ()) in
+  let* r = App.run_as_app tokens ~app sign (Github_api.Apps.get_repo_installation ~owner ~repo ()) in
   match r with
   | Error e -> Lwt.fail (Openapi_runner.Error e)
   | Ok (i : Github_api.Installation.t) ->
-      let credentials = App.installation tokens ~app key ~installation_id:i.id in
+      let credentials = App.installation tokens ~app sign ~installation_id:i.id in
       Lwt.return (Github_lwt.Client.make ~credentials (Openapi_runner.Headers []))
 ```
 
@@ -258,7 +259,24 @@ module Eio_app =
 
 and with Async, a sequencer, `Async.Throttle.Sequencer.create
 ~continue_on_error:true ()`, with `Async.Throttle.enqueue`.
-`github-app` works natively, not in JavaScript.
+
+`openapi-jwt` signs natively. In JavaScript and WebAssembly, with
+`github-api-lwt` and its `fetch` backend, `openapi-jwt-webcrypto` signs
+with the standard WebCrypto API instead (the tests run it under
+Node.js). It reads the same keys and gives the same signatures, but
+WebCrypto works asynchronously, so even reading the key gives a promise:
+
+```ocaml
+let webcrypto_signer pem =
+  let open Lwt.Syntax in
+  let+ key = Openapi_jwt_webcrypto.key_of_pem pem in
+  match key with
+  | Ok key -> Openapi_jwt_webcrypto.signer key
+  | Error m -> failwith m
+```
+
+The signer is a function, so it can also call a key service that holds
+the key, and the program never sees it.
 
 ## Acting for a user
 

@@ -4,5 +4,5 @@
  (name test_app)
  (package github-app)
  (deps app-key.pem)
- (libraries github_app github_api openapi-runtime openapi-runtime.runner mirage-crypto-pk x509
+ (libraries github_app github_api openapi-runtime openapi-runtime.runner openapi-jwt mirage-crypto-pk x509
   base64 ptime lwt lwt.unix))

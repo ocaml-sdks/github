@@ -1,8 +1,9 @@
 ; GitHub Apps: JWTs signed with the app's private key, and installation
-; tokens as a credentials provider for any runner. Native only, as
-; openapi-jwt, which signs the JWTs.
+; tokens as a credentials provider for any runner. The JWTs are signed
+; by a function given, openapi-jwt's natively, openapi-jwt-webcrypto's in
+; JavaScript: no C here.
 (library
  (name github_app)
  (public_name github-app)
- (libraries github_api openapi-runtime openapi-runtime.runner openapi-oauth2 openapi-jwt jsont ptime
+ (libraries github_api openapi-runtime openapi-runtime.runner openapi-oauth2 jsont ptime
   ptime.clock.os))

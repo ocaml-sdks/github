@@ -5,10 +5,25 @@ open Lwt.Syntax
 
 let read file = In_channel.with_open_bin file In_channel.input_all
 
+(* The native signer of github_app.mli, word for word. *)
+let signer pem =
+  Result.map
+    (fun key data -> Lwt.return (Openapi_jwt.signer key data))
+    (Openapi_jwt.key_of_pem pem)
+
 let key =
-  match Github_app.key_of_pem (read "app-key.pem") with
+  match Openapi_jwt.key_of_pem (read "app-key.pem") with
   | Ok k -> k
-  | Error (`Msg m) -> failwith m
+  | Error m -> failwith m
+
+let get = function Ok v -> v | Error m -> failwith m
+
+(* The signer of the provider below, which fails when asked. *)
+let signing_fails = ref false
+
+let sign data =
+  if !signing_fails then Lwt.return (Error "the key service is down")
+  else get (signer (read "app-key.pem")) data
 
 let time s = Option.get (Ptime.of_float_s s)
 
@@ -21,7 +36,7 @@ let b64url_decode s =
   | Error (`Msg m) -> failwith m
 
 (* The key as mirage-crypto's, for its public key and for PKCS#8:
-   Github_app.key is abstract. *)
+   Openapi_jwt.key is abstract. *)
 let rsa =
   match X509.Private_key.decode_pem (read "app-key.pem") with
   | Ok (`RSA k) -> k
@@ -44,24 +59,29 @@ let keys () =
   Printf.printf "PKCS#8 header: %s\n"
     (List.hd (String.split_on_char '\n' pkcs8));
   (* RS256 signatures are deterministic: the same key signs the same JWT. *)
-  let jwt k = Github_app.jwt ~now:(time t0) ~app:"app" k in
-  (match Github_app.key_of_pem pkcs8 with
+  let jwt k = Github_app.jwt ~now:(time t0) ~app:"app" (Openapi_jwt.signer k) in
+  (match Openapi_jwt.key_of_pem pkcs8 with
   | Ok k -> Printf.printf "PKCS#8: same key: %b\n" (jwt k = jwt key)
-  | Error (`Msg m) -> Printf.printf "PKCS#8: %s\n" m);
+  | Error m -> Printf.printf "PKCS#8: %s\n" m);
   let ed25519 =
     X509.Private_key.encode_pem
       (X509.Private_key.generate ~seed:"test" `ED25519)
   in
-  (match Github_app.key_of_pem ed25519 with
+  (match signer ed25519 with
   | Ok _ -> print_endline "Ed25519: accepted"
-  | Error (`Msg m) -> Printf.printf "Ed25519: %s\n" m);
-  match Github_app.key_of_pem "not a key" with
+  | Error m -> Printf.printf "Ed25519: %s\n" m);
+  match signer "not a key" with
   | Ok _ -> print_endline "Garbage: accepted"
-  | Error (`Msg _) -> print_endline "Garbage: refused"
+  | Error _ -> print_endline "Garbage: refused"
 
 let jwt () =
   print_endline "== JWT";
-  let token = Github_app.jwt ~now:(time t0) ~app:"Iv23li\"x" key in
+  let token =
+    get
+      (Github_app.jwt ~now:(time t0) ~app:"Iv23li\"x" (Openapi_jwt.signer key))
+  in
+  (* The same as test/app-js's, which WebCrypto signs. *)
+  Printf.printf "JWT: %s\n" token;
   match String.split_on_char '.' token with
   | [ header; payload; signature ] ->
       Printf.printf
@@ -83,7 +103,9 @@ let jwt () =
       in
       Printf.printf "forged payload verifies: %b\n" (verify forged);
       Printf.printf "same JWT for the same time: %b\n"
-        (token = Github_app.jwt ~now:(time t0) ~app:"Iv23li\"x" key)
+        (Ok token
+        = Github_app.jwt ~now:(time t0) ~app:"Iv23li\"x"
+            (Openapi_jwt.signer key))
   | _ -> print_endline "not three parts"
 
 (* A runner whose requests go to [respond], which answers with a status
@@ -165,7 +187,7 @@ let client = { Fake.respond }
 let provider =
   App.installation
     ~now:(fun () -> time !now)
-    client ~app:"Iv23li" key ~installation_id:42L
+    client ~app:"Iv23li" sign ~installation_id:42L
     ~body:
       (Github_api.Apps.Create_installation_access_token_body.make
          ~repositories:[ "hello" ] ())
@@ -224,9 +246,35 @@ let tokens () =
   status := 401;
   let* () = show "GitHub refuses the JWT: the provider fails" in
   status := 201;
+  let* () = show "The next request tries again" in
+  now := !now +. 3400.;
+  signing_fails := true;
+  let* () = show "The signer fails: the provider fails" in
+  signing_fails := false;
   show "The next request tries again"
+
+(* Make's JWT, with a signer to wait for: the same as Github_app.jwt's;
+   and run_as_app, whose signer fails. *)
+let app () =
+  print_endline "== As the app";
+  let* j = App.jwt ~now:(fun () -> time t0) ~app:"Iv23li" sign in
+  Printf.printf "Make's JWT is Github_app.jwt's: %b\n"
+    (j = Github_app.jwt ~now:(time t0) ~app:"Iv23li" (Openapi_jwt.signer key));
+  signing_fails := true;
+  let+ r =
+    App.run_as_app client ~app:"Iv23li" sign
+      (Github_api.Apps.get_authenticated ())
+  in
+  signing_fails := false;
+  match r with
+  | Ok _ -> print_endline "run_as_app with a failing signer: ok?!"
+  | Error e ->
+      Format.printf "run_as_app with a failing signer: %a@."
+        Openapi_runner.pp_error e
 
 let () =
   keys ();
   jwt ();
-  Lwt_main.run (tokens ())
+  Lwt_main.run
+    (let* () = tokens () in
+     app ())

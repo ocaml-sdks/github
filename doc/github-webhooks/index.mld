@@ -10,5 +10,6 @@ payload. The payloads' types are those of
 generated from GitHub's OpenAPI description, such as
 [Github_api.Webhook_issues_opened]. The
 {{:https://github.com/ocaml-sdks/github#webhooks}README} has an example.
+It is pure OCaml, and works in JavaScript and WebAssembly too.
 
 {!modules: Github_webhooks Github_webhooks.Event}

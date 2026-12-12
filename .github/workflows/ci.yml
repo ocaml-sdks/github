@@ -11,7 +11,7 @@ on:
 # bumped with the code that needs it, so that their pushes do not break
 # this build.
 env:
-  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#744eb17a5e7fc8cc7d6b5f509bc5fda7377f5e1c
+  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#ff07654192e581d9cddaa9a493daebae74f5ff93
   GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#8ed50f567d26ba2ae7aad60d970b42d72a059a41
   PACKAGES: ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam ./github-api-eio.opam ./github-api-async.opam ./github-app.opam ./github-webhooks.opam
 
@@ -29,8 +29,9 @@ jobs:
       - run: opam install --deps-only --with-test $PACKAGES
       # Not dependencies of a package: gen/gen-api.sh needs the generators and
       # ocamlformat; the examples link the curl backend and the OAuth
-      # listener, and need mdx.
-      - run: opam install openapi-gen graphql-gen ocamlformat.0.30.0 openapi-lwt-curl openapi-oauth2-loopback mdx
+      # listener, and need mdx; the README's WebCrypto signer is
+      # type-checked too.
+      - run: opam install openapi-gen graphql-gen ocamlformat.0.30.0 openapi-lwt-curl openapi-oauth2-loopback openapi-jwt-webcrypto mdx
       # The opam files (generated from dune-project) as opam-repository
       # checks them.
       - run: opam lint *.opam
@@ -64,6 +65,34 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: site
+
+  js:
+    # github-app and github-webhooks in JavaScript and WebAssembly, under
+    # node: the installation tokens' provider with WebCrypto's signer, and
+    # the webhooks' test, with the same output as natively.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.4"
+      - run: opam pin add -n "$OPENAPI_GEN"
+      - run: opam pin add -n "$GRAPHQL_GEN"
+      - run: opam install --deps-only --with-test ./github-api.opam ./github-api-lwt.opam ./github-app.opam ./github-webhooks.opam
+      - run: opam install js_of_ocaml-compiler openapi-jwt-webcrypto openapi-lwt-js
+      # Binaryen: wasm_of_ocaml needs version 119 or later, and Ubuntu 24.04
+      # has 108. The release goes first in PATH, before the one that
+      # conf-binaryen installs with apt.
+      - run: |
+          v=version_134.a
+          f=binaryen-$v-x86_64-linux.tar.gz
+          curl -fsSL -o "$RUNNER_TEMP/$f" "https://github.com/WebAssembly/binaryen/releases/download/$v/$f"
+          echo "1d36402f83ccef82f7d53ed5cc4a1f55b73b4e9e141e469397cdcdc33d46f6dd  $RUNNER_TEMP/$f" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/binaryen-$v/bin" >> "$GITHUB_PATH"
+      - run: opam install wasm_of_ocaml-compiler
+      # With js_of_ocaml and wasm_of_ocaml.
+      - run: opam exec -- dune build @test/app-js/runtest @test/webhooks/runtest
 
   ocaml-4_14:
     # The packages that allow OCaml 4.14.
@@ -118,7 +147,7 @@ jobs:
   # every job has passed on main.
   pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [native, ocaml-4_14, opam-install, lower-bounds]
+    needs: [native, js, ocaml-4_14, opam-install, lower-bounds]
     runs-on: ubuntu-24.04
     permissions:
       pages: write
