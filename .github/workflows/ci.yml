@@ -11,8 +11,8 @@ on:
 # bumped with the code that needs it, so that their pushes do not break
 # this build.
 env:
-  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#1742357f396c17ebd30d2b51146b6c9796d8a6d2
-  GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#54019b079863a81f0bb06afe3d91e51858be924d
+  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#744eb17a5e7fc8cc7d6b5f509bc5fda7377f5e1c
+  GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#8ed50f567d26ba2ae7aad60d970b42d72a059a41
   PACKAGES: ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam ./github-api-eio.opam ./github-api-async.opam ./github-app.opam ./github-webhooks.opam
 
 jobs:
