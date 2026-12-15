@@ -8,6 +8,8 @@ type t = Types.update_user_lists_for_item_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~item_id ~list_ids () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [item_id]: The item to add to the list}
@@ -22,8 +24,8 @@ let make ?client_mutation_id ~item_id ~list_ids ?suggested_list_ids () : t =
       Input.opt "suggestedListIds" (Jsont.list Id.jsont) suggested_list_ids;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_suggested_list_ids t] is [t] with [suggestedListIds] set to [null]. *)
+(** [clear_suggested_list_ids t] is [t] with the field [suggestedListIds] set to [null], whatever [make] gave it. This is not the same as leaving [~suggested_list_ids] out of [make]: see {!make}. *)
 let clear_suggested_list_ids (t : t) : t = Input.clear "suggestedListIds" t

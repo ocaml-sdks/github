@@ -8,6 +8,8 @@ type t = Types.bulk_sponsorship
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~amount () |> clear_sponsorable_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [sponsorable_id]: The ID of the user or organization who is receiving the sponsorship. Required if sponsorableLogin is not given.}
  {- [sponsorable_login]: The username of the user or organization who is receiving the sponsorship. Required if sponsorableId is not given.}
@@ -20,8 +22,8 @@ let make ?sponsorable_id ?sponsorable_login ~amount () : t =
       Input.field "amount" Scalar.small_int amount;
     ]
 
-(** [clear_sponsorable_id t] is [t] with [sponsorableId] set to [null]. *)
+(** [clear_sponsorable_id t] is [t] with the field [sponsorableId] set to [null], whatever [make] gave it. This is not the same as leaving [~sponsorable_id] out of [make]: see {!make}. *)
 let clear_sponsorable_id (t : t) : t = Input.clear "sponsorableId" t
 
-(** [clear_sponsorable_login t] is [t] with [sponsorableLogin] set to [null]. *)
+(** [clear_sponsorable_login t] is [t] with the field [sponsorableLogin] set to [null], whatever [make] gave it. This is not the same as leaving [~sponsorable_login] out of [make]: see {!make}. *)
 let clear_sponsorable_login (t : t) : t = Input.clear "sponsorableLogin" t

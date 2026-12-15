@@ -8,6 +8,8 @@ type t = Types.update_pull_request_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~pull_request_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [pull_request_id]: The Node ID of the pull request.}
@@ -38,33 +40,33 @@ let make ?client_mutation_id ~pull_request_id ?base_ref_name ?title ?body ?state
       Input.opt "projectIds" (Jsont.list Id.jsont) project_ids;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_base_ref_name t] is [t] with [baseRefName] set to [null]. *)
+(** [clear_base_ref_name t] is [t] with the field [baseRefName] set to [null], whatever [make] gave it. This is not the same as leaving [~base_ref_name] out of [make]: see {!make}. *)
 let clear_base_ref_name (t : t) : t = Input.clear "baseRefName" t
 
-(** [clear_title t] is [t] with [title] set to [null]. *)
+(** [clear_title t] is [t] with the field [title] set to [null], whatever [make] gave it. This is not the same as leaving [~title] out of [make]: see {!make}. *)
 let clear_title (t : t) : t = Input.clear "title" t
 
-(** [clear_body t] is [t] with [body] set to [null]. *)
+(** [clear_body t] is [t] with the field [body] set to [null], whatever [make] gave it. This is not the same as leaving [~body] out of [make]: see {!make}. *)
 let clear_body (t : t) : t = Input.clear "body" t
 
-(** [clear_state t] is [t] with [state] set to [null]. *)
+(** [clear_state t] is [t] with the field [state] set to [null], whatever [make] gave it. This is not the same as leaving [~state] out of [make]: see {!make}. *)
 let clear_state (t : t) : t = Input.clear "state" t
 
-(** [clear_maintainer_can_modify t] is [t] with [maintainerCanModify] set to [null]. *)
+(** [clear_maintainer_can_modify t] is [t] with the field [maintainerCanModify] set to [null], whatever [make] gave it. This is not the same as leaving [~maintainer_can_modify] out of [make]: see {!make}. *)
 let clear_maintainer_can_modify (t : t) : t =
   Input.clear "maintainerCanModify" t
 
-(** [clear_assignee_ids t] is [t] with [assigneeIds] set to [null]. *)
+(** [clear_assignee_ids t] is [t] with the field [assigneeIds] set to [null], whatever [make] gave it. This is not the same as leaving [~assignee_ids] out of [make]: see {!make}. *)
 let clear_assignee_ids (t : t) : t = Input.clear "assigneeIds" t
 
-(** [clear_milestone_id t] is [t] with [milestoneId] set to [null]. *)
+(** [clear_milestone_id t] is [t] with the field [milestoneId] set to [null], whatever [make] gave it. This is not the same as leaving [~milestone_id] out of [make]: see {!make}. *)
 let clear_milestone_id (t : t) : t = Input.clear "milestoneId" t
 
-(** [clear_label_ids t] is [t] with [labelIds] set to [null]. *)
+(** [clear_label_ids t] is [t] with the field [labelIds] set to [null], whatever [make] gave it. This is not the same as leaving [~label_ids] out of [make]: see {!make}. *)
 let clear_label_ids (t : t) : t = Input.clear "labelIds" t
 
-(** [clear_project_ids t] is [t] with [projectIds] set to [null]. *)
+(** [clear_project_ids t] is [t] with the field [projectIds] set to [null], whatever [make] gave it. This is not the same as leaving [~project_ids] out of [make]: see {!make}. *)
 let clear_project_ids (t : t) : t = Input.clear "projectIds" t

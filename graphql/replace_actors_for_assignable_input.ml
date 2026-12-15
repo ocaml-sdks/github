@@ -8,6 +8,8 @@ type t = Types.replace_actors_for_assignable_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~assignable_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [assignable_id]: The id of the assignable object to replace the assignees for.}
@@ -29,17 +31,17 @@ let make ?client_mutation_id ~assignable_id ?actor_ids ?actor_logins ?assignees
         (agent_assignment : Types.agent_assignment_input option);
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_actor_ids t] is [t] with [actorIds] set to [null]. *)
+(** [clear_actor_ids t] is [t] with the field [actorIds] set to [null], whatever [make] gave it. This is not the same as leaving [~actor_ids] out of [make]: see {!make}. *)
 let clear_actor_ids (t : t) : t = Input.clear "actorIds" t
 
-(** [clear_actor_logins t] is [t] with [actorLogins] set to [null]. *)
+(** [clear_actor_logins t] is [t] with the field [actorLogins] set to [null], whatever [make] gave it. This is not the same as leaving [~actor_logins] out of [make]: see {!make}. *)
 let clear_actor_logins (t : t) : t = Input.clear "actorLogins" t
 
-(** [clear_assignees t] is [t] with [assignees] set to [null]. *)
+(** [clear_assignees t] is [t] with the field [assignees] set to [null], whatever [make] gave it. This is not the same as leaving [~assignees] out of [make]: see {!make}. *)
 let clear_assignees (t : t) : t = Input.clear "assignees" t
 
-(** [clear_agent_assignment t] is [t] with [agentAssignment] set to [null]. *)
+(** [clear_agent_assignment t] is [t] with the field [agentAssignment] set to [null], whatever [make] gave it. This is not the same as leaving [~agent_assignment] out of [make]: see {!make}. *)
 let clear_agent_assignment (t : t) : t = Input.clear "agentAssignment" t

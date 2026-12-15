@@ -8,6 +8,8 @@ type t = Types.set_enterprise_identity_provider_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~enterprise_id ~sso_url ~idp_certificate ~signature_method ~digest_method () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [enterprise_id]: The ID of the enterprise on which to set an identity provider.}
@@ -30,8 +32,8 @@ let make ?client_mutation_id ~enterprise_id ~sso_url ?issuer ~idp_certificate
       Input.field "digestMethod" Saml_digest_algorithm.jsont digest_method;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_issuer t] is [t] with [issuer] set to [null]. *)
+(** [clear_issuer t] is [t] with the field [issuer] set to [null], whatever [make] gave it. This is not the same as leaving [~issuer] out of [make]: see {!make}. *)
 let clear_issuer (t : t) : t = Input.clear "issuer" t

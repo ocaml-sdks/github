@@ -8,6 +8,8 @@ type t = Types.create_deployment_status_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~deployment_id ~state () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [deployment_id]: The node ID of the deployment.}
@@ -31,20 +33,20 @@ let make ?client_mutation_id ~deployment_id ~state ?description ?environment
       Input.opt "logUrl" Jsont.string log_url;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_description t] is [t] with [description] set to [null]. *)
+(** [clear_description t] is [t] with the field [description] set to [null], whatever [make] gave it. This is not the same as leaving [~description] out of [make]: see {!make}. *)
 let clear_description (t : t) : t = Input.clear "description" t
 
-(** [clear_environment t] is [t] with [environment] set to [null]. *)
+(** [clear_environment t] is [t] with the field [environment] set to [null], whatever [make] gave it. This is not the same as leaving [~environment] out of [make]: see {!make}. *)
 let clear_environment (t : t) : t = Input.clear "environment" t
 
-(** [clear_environment_url t] is [t] with [environmentUrl] set to [null]. *)
+(** [clear_environment_url t] is [t] with the field [environmentUrl] set to [null], whatever [make] gave it. This is not the same as leaving [~environment_url] out of [make]: see {!make}. *)
 let clear_environment_url (t : t) : t = Input.clear "environmentUrl" t
 
-(** [clear_auto_inactive t] is [t] with [autoInactive] set to [null]. *)
+(** [clear_auto_inactive t] is [t] with the field [autoInactive] set to [null], whatever [make] gave it. This is not the same as leaving [~auto_inactive] out of [make]: see {!make}. *)
 let clear_auto_inactive (t : t) : t = Input.clear "autoInactive" t
 
-(** [clear_log_url t] is [t] with [logUrl] set to [null]. *)
+(** [clear_log_url t] is [t] with the field [logUrl] set to [null], whatever [make] gave it. This is not the same as leaving [~log_url] out of [make]: see {!make}. *)
 let clear_log_url (t : t) : t = Input.clear "logUrl" t

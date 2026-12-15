@@ -8,6 +8,8 @@ type t = Types.create_sponsors_listing_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [sponsorable_login]: The username of the organization to create a GitHub Sponsors profile for, if desired. Defaults to creating a GitHub Sponsors profile for the authenticated user if omitted.}
@@ -35,29 +37,29 @@ let make ?client_mutation_id ?sponsorable_login ?fiscal_host_login
       Input.opt "fullDescription" Jsont.string full_description;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_sponsorable_login t] is [t] with [sponsorableLogin] set to [null]. *)
+(** [clear_sponsorable_login t] is [t] with the field [sponsorableLogin] set to [null], whatever [make] gave it. This is not the same as leaving [~sponsorable_login] out of [make]: see {!make}. *)
 let clear_sponsorable_login (t : t) : t = Input.clear "sponsorableLogin" t
 
-(** [clear_fiscal_host_login t] is [t] with [fiscalHostLogin] set to [null]. *)
+(** [clear_fiscal_host_login t] is [t] with the field [fiscalHostLogin] set to [null], whatever [make] gave it. This is not the same as leaving [~fiscal_host_login] out of [make]: see {!make}. *)
 let clear_fiscal_host_login (t : t) : t = Input.clear "fiscalHostLogin" t
 
-(** [clear_fiscally_hosted_project_profile_url t] is [t] with [fiscallyHostedProjectProfileUrl] set to [null]. *)
+(** [clear_fiscally_hosted_project_profile_url t] is [t] with the field [fiscallyHostedProjectProfileUrl] set to [null], whatever [make] gave it. This is not the same as leaving [~fiscally_hosted_project_profile_url] out of [make]: see {!make}. *)
 let clear_fiscally_hosted_project_profile_url (t : t) : t =
   Input.clear "fiscallyHostedProjectProfileUrl" t
 
-(** [clear_billing_country_or_region_code t] is [t] with [billingCountryOrRegionCode] set to [null]. *)
+(** [clear_billing_country_or_region_code t] is [t] with the field [billingCountryOrRegionCode] set to [null], whatever [make] gave it. This is not the same as leaving [~billing_country_or_region_code] out of [make]: see {!make}. *)
 let clear_billing_country_or_region_code (t : t) : t =
   Input.clear "billingCountryOrRegionCode" t
 
-(** [clear_residence_country_or_region_code t] is [t] with [residenceCountryOrRegionCode] set to [null]. *)
+(** [clear_residence_country_or_region_code t] is [t] with the field [residenceCountryOrRegionCode] set to [null], whatever [make] gave it. This is not the same as leaving [~residence_country_or_region_code] out of [make]: see {!make}. *)
 let clear_residence_country_or_region_code (t : t) : t =
   Input.clear "residenceCountryOrRegionCode" t
 
-(** [clear_contact_email t] is [t] with [contactEmail] set to [null]. *)
+(** [clear_contact_email t] is [t] with the field [contactEmail] set to [null], whatever [make] gave it. This is not the same as leaving [~contact_email] out of [make]: see {!make}. *)
 let clear_contact_email (t : t) : t = Input.clear "contactEmail" t
 
-(** [clear_full_description t] is [t] with [fullDescription] set to [null]. *)
+(** [clear_full_description t] is [t] with the field [fullDescription] set to [null], whatever [make] gave it. This is not the same as leaving [~full_description] out of [make]: see {!make}. *)
 let clear_full_description (t : t) : t = Input.clear "fullDescription" t

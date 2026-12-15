@@ -8,6 +8,8 @@ type t = Types.change_user_status_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [emoji]: The emoji to represent your status. Can either be a native Unicode emoji or an emoji name with colons, e.g., :grinning:.}
@@ -27,20 +29,20 @@ let make ?client_mutation_id ?emoji ?message ?organization_id
       Input.opt "expiresAt" Scalar.date_time expires_at;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_emoji t] is [t] with [emoji] set to [null]. *)
+(** [clear_emoji t] is [t] with the field [emoji] set to [null], whatever [make] gave it. This is not the same as leaving [~emoji] out of [make]: see {!make}. *)
 let clear_emoji (t : t) : t = Input.clear "emoji" t
 
-(** [clear_message t] is [t] with [message] set to [null]. *)
+(** [clear_message t] is [t] with the field [message] set to [null], whatever [make] gave it. This is not the same as leaving [~message] out of [make]: see {!make}. *)
 let clear_message (t : t) : t = Input.clear "message" t
 
-(** [clear_organization_id t] is [t] with [organizationId] set to [null]. *)
+(** [clear_organization_id t] is [t] with the field [organizationId] set to [null], whatever [make] gave it. This is not the same as leaving [~organization_id] out of [make]: see {!make}. *)
 let clear_organization_id (t : t) : t = Input.clear "organizationId" t
 
-(** [clear_limited_availability t] is [t] with [limitedAvailability] set to [null]. *)
+(** [clear_limited_availability t] is [t] with the field [limitedAvailability] set to [null], whatever [make] gave it. This is not the same as leaving [~limited_availability] out of [make]: see {!make}. *)
 let clear_limited_availability (t : t) : t = Input.clear "limitedAvailability" t
 
-(** [clear_expires_at t] is [t] with [expiresAt] set to [null]. *)
+(** [clear_expires_at t] is [t] with the field [expiresAt] set to [null], whatever [make] gave it. This is not the same as leaving [~expires_at] out of [make]: see {!make}. *)
 let clear_expires_at (t : t) : t = Input.clear "expiresAt" t

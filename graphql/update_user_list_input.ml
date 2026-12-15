@@ -8,6 +8,8 @@ type t = Types.update_user_list_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~list_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [list_id]: The ID of the list to update.}
@@ -24,14 +26,14 @@ let make ?client_mutation_id ~list_id ?name ?description ?is_private () : t =
       Input.opt "isPrivate" Jsont.bool is_private;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_name t] is [t] with [name] set to [null]. *)
+(** [clear_name t] is [t] with the field [name] set to [null], whatever [make] gave it. This is not the same as leaving [~name] out of [make]: see {!make}. *)
 let clear_name (t : t) : t = Input.clear "name" t
 
-(** [clear_description t] is [t] with [description] set to [null]. *)
+(** [clear_description t] is [t] with the field [description] set to [null], whatever [make] gave it. This is not the same as leaving [~description] out of [make]: see {!make}. *)
 let clear_description (t : t) : t = Input.clear "description" t
 
-(** [clear_is_private t] is [t] with [isPrivate] set to [null]. *)
+(** [clear_is_private t] is [t] with the field [isPrivate] set to [null], whatever [make] gave it. This is not the same as leaving [~is_private] out of [make]: see {!make}. *)
 let clear_is_private (t : t) : t = Input.clear "isPrivate" t

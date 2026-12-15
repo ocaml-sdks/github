@@ -99,6 +99,8 @@ type t = Types.file_changes
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make () |> clear_deletions]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [deletions]: Files to delete.}
  {- [additions]: File to add or change.}} *)
@@ -111,8 +113,8 @@ let make ?deletions ?additions () : t =
         (additions : Types.file_addition list option);
     ]
 
-(** [clear_deletions t] is [t] with [deletions] set to [null]. *)
+(** [clear_deletions t] is [t] with the field [deletions] set to [null], whatever [make] gave it. This is not the same as leaving [~deletions] out of [make]: see {!make}. *)
 let clear_deletions (t : t) : t = Input.clear "deletions" t
 
-(** [clear_additions t] is [t] with [additions] set to [null]. *)
+(** [clear_additions t] is [t] with the field [additions] set to [null], whatever [make] gave it. This is not the same as leaving [~additions] out of [make]: see {!make}. *)
 let clear_additions (t : t) : t = Input.clear "additions" t

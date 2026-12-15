@@ -8,6 +8,8 @@ type t = Types.update_enterprise_profile_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~enterprise_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [enterprise_id]: The Enterprise ID to update.}
@@ -29,21 +31,21 @@ let make ?client_mutation_id ~enterprise_id ?name ?description ?website_url
       Input.opt "securityContactEmail" Jsont.string security_contact_email;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_name t] is [t] with [name] set to [null]. *)
+(** [clear_name t] is [t] with the field [name] set to [null], whatever [make] gave it. This is not the same as leaving [~name] out of [make]: see {!make}. *)
 let clear_name (t : t) : t = Input.clear "name" t
 
-(** [clear_description t] is [t] with [description] set to [null]. *)
+(** [clear_description t] is [t] with the field [description] set to [null], whatever [make] gave it. This is not the same as leaving [~description] out of [make]: see {!make}. *)
 let clear_description (t : t) : t = Input.clear "description" t
 
-(** [clear_website_url t] is [t] with [websiteUrl] set to [null]. *)
+(** [clear_website_url t] is [t] with the field [websiteUrl] set to [null], whatever [make] gave it. This is not the same as leaving [~website_url] out of [make]: see {!make}. *)
 let clear_website_url (t : t) : t = Input.clear "websiteUrl" t
 
-(** [clear_location t] is [t] with [location] set to [null]. *)
+(** [clear_location t] is [t] with the field [location] set to [null], whatever [make] gave it. This is not the same as leaving [~location] out of [make]: see {!make}. *)
 let clear_location (t : t) : t = Input.clear "location" t
 
-(** [clear_security_contact_email t] is [t] with [securityContactEmail] set to [null]. *)
+(** [clear_security_contact_email t] is [t] with the field [securityContactEmail] set to [null], whatever [make] gave it. This is not the same as leaving [~security_contact_email] out of [make]: see {!make}. *)
 let clear_security_contact_email (t : t) : t =
   Input.clear "securityContactEmail" t

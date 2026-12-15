@@ -8,6 +8,8 @@ type t = Types.add_labels_to_labelable_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~labelable_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [labelable_id]: The id of the labelable object to add labels to.}
@@ -23,11 +25,11 @@ let make ?client_mutation_id ~labelable_id ?label_ids ?labels () : t =
         (labels : Types.label_update_input list option);
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_label_ids t] is [t] with [labelIds] set to [null]. *)
+(** [clear_label_ids t] is [t] with the field [labelIds] set to [null], whatever [make] gave it. This is not the same as leaving [~label_ids] out of [make]: see {!make}. *)
 let clear_label_ids (t : t) : t = Input.clear "labelIds" t
 
-(** [clear_labels t] is [t] with [labels] set to [null]. *)
+(** [clear_labels t] is [t] with the field [labels] set to [null], whatever [make] gave it. This is not the same as leaving [~labels] out of [make]: see {!make}. *)
 let clear_labels (t : t) : t = Input.clear "labels" t

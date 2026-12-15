@@ -8,6 +8,8 @@ type t = Types.create_sponsorships_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~sponsor_login ~sponsorships () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [sponsor_login]: The username of the user or organization who is acting as the sponsor, paying for the sponsorships.}
@@ -28,14 +30,14 @@ let make ?client_mutation_id ~sponsor_login
       Input.opt "recurring" Jsont.bool recurring;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_receive_emails t] is [t] with [receiveEmails] set to [null]. *)
+(** [clear_receive_emails t] is [t] with the field [receiveEmails] set to [null], whatever [make] gave it. This is not the same as leaving [~receive_emails] out of [make]: see {!make}. *)
 let clear_receive_emails (t : t) : t = Input.clear "receiveEmails" t
 
-(** [clear_privacy_level t] is [t] with [privacyLevel] set to [null]. *)
+(** [clear_privacy_level t] is [t] with the field [privacyLevel] set to [null], whatever [make] gave it. This is not the same as leaving [~privacy_level] out of [make]: see {!make}. *)
 let clear_privacy_level (t : t) : t = Input.clear "privacyLevel" t
 
-(** [clear_recurring t] is [t] with [recurring] set to [null]. *)
+(** [clear_recurring t] is [t] with the field [recurring] set to [null], whatever [make] gave it. This is not the same as leaving [~recurring] out of [make]: see {!make}. *)
 let clear_recurring (t : t) : t = Input.clear "recurring" t

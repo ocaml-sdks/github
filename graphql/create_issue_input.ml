@@ -8,6 +8,8 @@ type t = Types.create_issue_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~repository_id ~title () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [repository_id]: The Node ID of the repository.}
@@ -49,41 +51,41 @@ let make ?client_mutation_id ~repository_id ~title ?body ?assignee_ids
         (agent_assignment : Types.agent_assignment_input option);
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_body t] is [t] with [body] set to [null]. *)
+(** [clear_body t] is [t] with the field [body] set to [null], whatever [make] gave it. This is not the same as leaving [~body] out of [make]: see {!make}. *)
 let clear_body (t : t) : t = Input.clear "body" t
 
-(** [clear_assignee_ids t] is [t] with [assigneeIds] set to [null]. *)
+(** [clear_assignee_ids t] is [t] with the field [assigneeIds] set to [null], whatever [make] gave it. This is not the same as leaving [~assignee_ids] out of [make]: see {!make}. *)
 let clear_assignee_ids (t : t) : t = Input.clear "assigneeIds" t
 
-(** [clear_milestone_id t] is [t] with [milestoneId] set to [null]. *)
+(** [clear_milestone_id t] is [t] with the field [milestoneId] set to [null], whatever [make] gave it. This is not the same as leaving [~milestone_id] out of [make]: see {!make}. *)
 let clear_milestone_id (t : t) : t = Input.clear "milestoneId" t
 
-(** [clear_label_ids t] is [t] with [labelIds] set to [null]. *)
+(** [clear_label_ids t] is [t] with the field [labelIds] set to [null], whatever [make] gave it. This is not the same as leaving [~label_ids] out of [make]: see {!make}. *)
 let clear_label_ids (t : t) : t = Input.clear "labelIds" t
 
-(** [clear_project_ids t] is [t] with [projectIds] set to [null]. *)
+(** [clear_project_ids t] is [t] with the field [projectIds] set to [null], whatever [make] gave it. This is not the same as leaving [~project_ids] out of [make]: see {!make}. *)
 let clear_project_ids (t : t) : t = Input.clear "projectIds" t
 
-(** [clear_project_v2_ids t] is [t] with [projectV2Ids] set to [null]. *)
+(** [clear_project_v2_ids t] is [t] with the field [projectV2Ids] set to [null], whatever [make] gave it. This is not the same as leaving [~project_v2_ids] out of [make]: see {!make}. *)
 let clear_project_v2_ids (t : t) : t = Input.clear "projectV2Ids" t
 
-(** [clear_issue_template t] is [t] with [issueTemplate] set to [null]. *)
+(** [clear_issue_template t] is [t] with the field [issueTemplate] set to [null], whatever [make] gave it. This is not the same as leaving [~issue_template] out of [make]: see {!make}. *)
 let clear_issue_template (t : t) : t = Input.clear "issueTemplate" t
 
-(** [clear_issue_type_id t] is [t] with [issueTypeId] set to [null]. *)
+(** [clear_issue_type_id t] is [t] with the field [issueTypeId] set to [null], whatever [make] gave it. This is not the same as leaving [~issue_type_id] out of [make]: see {!make}. *)
 let clear_issue_type_id (t : t) : t = Input.clear "issueTypeId" t
 
-(** [clear_parent_issue_id t] is [t] with [parentIssueId] set to [null]. *)
+(** [clear_parent_issue_id t] is [t] with the field [parentIssueId] set to [null], whatever [make] gave it. This is not the same as leaving [~parent_issue_id] out of [make]: see {!make}. *)
 let clear_parent_issue_id (t : t) : t = Input.clear "parentIssueId" t
 
-(** [clear_issue_fields t] is [t] with [issueFields] set to [null]. *)
+(** [clear_issue_fields t] is [t] with the field [issueFields] set to [null], whatever [make] gave it. This is not the same as leaving [~issue_fields] out of [make]: see {!make}. *)
 let clear_issue_fields (t : t) : t = Input.clear "issueFields" t
 
-(** [clear_status_id t] is [t] with [statusId] set to [null]. *)
+(** [clear_status_id t] is [t] with the field [statusId] set to [null], whatever [make] gave it. This is not the same as leaving [~status_id] out of [make]: see {!make}. *)
 let clear_status_id (t : t) : t = Input.clear "statusId" t
 
-(** [clear_agent_assignment t] is [t] with [agentAssignment] set to [null]. *)
+(** [clear_agent_assignment t] is [t] with the field [agentAssignment] set to [null], whatever [make] gave it. This is not the same as leaving [~agent_assignment] out of [make]: see {!make}. *)
 let clear_agent_assignment (t : t) : t = Input.clear "agentAssignment" t

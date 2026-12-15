@@ -8,6 +8,8 @@ type t = Types.create_check_run_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~repository_id ~name ~head_sha () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [repository_id]: The node ID of the repository.}
@@ -41,29 +43,29 @@ let make ?client_mutation_id ~repository_id ~name ~head_sha ?details_url
         (actions : Types.check_run_action list option);
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_details_url t] is [t] with [detailsUrl] set to [null]. *)
+(** [clear_details_url t] is [t] with the field [detailsUrl] set to [null], whatever [make] gave it. This is not the same as leaving [~details_url] out of [make]: see {!make}. *)
 let clear_details_url (t : t) : t = Input.clear "detailsUrl" t
 
-(** [clear_external_id t] is [t] with [externalId] set to [null]. *)
+(** [clear_external_id t] is [t] with the field [externalId] set to [null], whatever [make] gave it. This is not the same as leaving [~external_id] out of [make]: see {!make}. *)
 let clear_external_id (t : t) : t = Input.clear "externalId" t
 
-(** [clear_status t] is [t] with [status] set to [null]. *)
+(** [clear_status t] is [t] with the field [status] set to [null], whatever [make] gave it. This is not the same as leaving [~status] out of [make]: see {!make}. *)
 let clear_status (t : t) : t = Input.clear "status" t
 
-(** [clear_started_at t] is [t] with [startedAt] set to [null]. *)
+(** [clear_started_at t] is [t] with the field [startedAt] set to [null], whatever [make] gave it. This is not the same as leaving [~started_at] out of [make]: see {!make}. *)
 let clear_started_at (t : t) : t = Input.clear "startedAt" t
 
-(** [clear_conclusion t] is [t] with [conclusion] set to [null]. *)
+(** [clear_conclusion t] is [t] with the field [conclusion] set to [null], whatever [make] gave it. This is not the same as leaving [~conclusion] out of [make]: see {!make}. *)
 let clear_conclusion (t : t) : t = Input.clear "conclusion" t
 
-(** [clear_completed_at t] is [t] with [completedAt] set to [null]. *)
+(** [clear_completed_at t] is [t] with the field [completedAt] set to [null], whatever [make] gave it. This is not the same as leaving [~completed_at] out of [make]: see {!make}. *)
 let clear_completed_at (t : t) : t = Input.clear "completedAt" t
 
-(** [clear_output t] is [t] with [output] set to [null]. *)
+(** [clear_output t] is [t] with the field [output] set to [null], whatever [make] gave it. This is not the same as leaving [~output] out of [make]: see {!make}. *)
 let clear_output (t : t) : t = Input.clear "output" t
 
-(** [clear_actions t] is [t] with [actions] set to [null]. *)
+(** [clear_actions t] is [t] with the field [actions] set to [null], whatever [make] gave it. This is not the same as leaving [~actions] out of [make]: see {!make}. *)
 let clear_actions (t : t) : t = Input.clear "actions" t

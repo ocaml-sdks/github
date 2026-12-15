@@ -8,6 +8,8 @@ type t = Types.repository_rule_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~type_ () |> clear_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [id]: Optional ID of this rule when updating}
  {- [type_]: The type of rule to create.}
@@ -21,8 +23,8 @@ let make ?id ~type_ ?parameters () : t =
         (parameters : Types.rule_parameters_input option);
     ]
 
-(** [clear_id t] is [t] with [id] set to [null]. *)
+(** [clear_id t] is [t] with the field [id] set to [null], whatever [make] gave it. This is not the same as leaving [~id] out of [make]: see {!make}. *)
 let clear_id (t : t) : t = Input.clear "id" t
 
-(** [clear_parameters t] is [t] with [parameters] set to [null]. *)
+(** [clear_parameters t] is [t] with the field [parameters] set to [null], whatever [make] gave it. This is not the same as leaving [~parameters] out of [make]: see {!make}. *)
 let clear_parameters (t : t) : t = Input.clear "parameters" t

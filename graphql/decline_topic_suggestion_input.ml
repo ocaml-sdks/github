@@ -8,6 +8,8 @@ type t = Types.decline_topic_suggestion_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [repository_id]: The Node ID of the repository.
@@ -28,14 +30,14 @@ let make ?client_mutation_id ?repository_id ?name ?reason () : t =
       Input.opt "reason" Topic_suggestion_decline_reason.jsont reason;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_repository_id t] is [t] with [repositoryId] set to [null]. *)
+(** [clear_repository_id t] is [t] with the field [repositoryId] set to [null], whatever [make] gave it. This is not the same as leaving [~repository_id] out of [make]: see {!make}. *)
 let clear_repository_id (t : t) : t = Input.clear "repositoryId" t
 
-(** [clear_name t] is [t] with [name] set to [null]. *)
+(** [clear_name t] is [t] with the field [name] set to [null], whatever [make] gave it. This is not the same as leaving [~name] out of [make]: see {!make}. *)
 let clear_name (t : t) : t = Input.clear "name" t
 
-(** [clear_reason t] is [t] with [reason] set to [null]. *)
+(** [clear_reason t] is [t] with the field [reason] set to [null], whatever [make] gave it. This is not the same as leaving [~reason] out of [make]: see {!make}. *)
 let clear_reason (t : t) : t = Input.clear "reason" t

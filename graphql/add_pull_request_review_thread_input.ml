@@ -8,6 +8,8 @@ type t = Types.add_pull_request_review_thread_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~body () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [path]: Path to the file being commented on.}
@@ -37,30 +39,30 @@ let make ?client_mutation_id ?path ~body ?pull_request_id
         subject_type;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_path t] is [t] with [path] set to [null]. *)
+(** [clear_path t] is [t] with the field [path] set to [null], whatever [make] gave it. This is not the same as leaving [~path] out of [make]: see {!make}. *)
 let clear_path (t : t) : t = Input.clear "path" t
 
-(** [clear_pull_request_id t] is [t] with [pullRequestId] set to [null]. *)
+(** [clear_pull_request_id t] is [t] with the field [pullRequestId] set to [null], whatever [make] gave it. This is not the same as leaving [~pull_request_id] out of [make]: see {!make}. *)
 let clear_pull_request_id (t : t) : t = Input.clear "pullRequestId" t
 
-(** [clear_pull_request_review_id t] is [t] with [pullRequestReviewId] set to [null]. *)
+(** [clear_pull_request_review_id t] is [t] with the field [pullRequestReviewId] set to [null], whatever [make] gave it. This is not the same as leaving [~pull_request_review_id] out of [make]: see {!make}. *)
 let clear_pull_request_review_id (t : t) : t =
   Input.clear "pullRequestReviewId" t
 
-(** [clear_line t] is [t] with [line] set to [null]. *)
+(** [clear_line t] is [t] with the field [line] set to [null], whatever [make] gave it. This is not the same as leaving [~line] out of [make]: see {!make}. *)
 let clear_line (t : t) : t = Input.clear "line" t
 
-(** [clear_side t] is [t] with [side] set to [null]. *)
+(** [clear_side t] is [t] with the field [side] set to [null], whatever [make] gave it. This is not the same as leaving [~side] out of [make]: see {!make}. *)
 let clear_side (t : t) : t = Input.clear "side" t
 
-(** [clear_start_line t] is [t] with [startLine] set to [null]. *)
+(** [clear_start_line t] is [t] with the field [startLine] set to [null], whatever [make] gave it. This is not the same as leaving [~start_line] out of [make]: see {!make}. *)
 let clear_start_line (t : t) : t = Input.clear "startLine" t
 
-(** [clear_start_side t] is [t] with [startSide] set to [null]. *)
+(** [clear_start_side t] is [t] with the field [startSide] set to [null], whatever [make] gave it. This is not the same as leaving [~start_side] out of [make]: see {!make}. *)
 let clear_start_side (t : t) : t = Input.clear "startSide" t
 
-(** [clear_subject_type t] is [t] with [subjectType] set to [null]. *)
+(** [clear_subject_type t] is [t] with the field [subjectType] set to [null], whatever [make] gave it. This is not the same as leaving [~subject_type] out of [make]: see {!make}. *)
 let clear_subject_type (t : t) : t = Input.clear "subjectType" t

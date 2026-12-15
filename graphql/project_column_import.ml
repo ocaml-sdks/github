@@ -8,6 +8,8 @@ type t = Types.project_column_import
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~column_name ~position () |> clear_issues]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [column_name]: The name of the column.}
  {- [position]: The position of the column, starting from 0.}
@@ -21,5 +23,5 @@ let make ~column_name ~position ?issues () : t =
         (issues : Types.project_card_import list option);
     ]
 
-(** [clear_issues t] is [t] with [issues] set to [null]. *)
+(** [clear_issues t] is [t] with the field [issues] set to [null], whatever [make] gave it. This is not the same as leaving [~issues] out of [make]: see {!make}. *)
 let clear_issues (t : t) : t = Input.clear "issues" t

@@ -8,6 +8,8 @@ type t = Types.update_branch_protection_rule_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~branch_protection_rule_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [branch_protection_rule_id]: The global relay id of the branch protection rule to be updated.}
@@ -95,104 +97,104 @@ let make ?client_mutation_id ~branch_protection_rule_id ?pattern
       Input.opt "lockAllowsFetchAndMerge" Jsont.bool lock_allows_fetch_and_merge;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_pattern t] is [t] with [pattern] set to [null]. *)
+(** [clear_pattern t] is [t] with the field [pattern] set to [null], whatever [make] gave it. This is not the same as leaving [~pattern] out of [make]: see {!make}. *)
 let clear_pattern (t : t) : t = Input.clear "pattern" t
 
-(** [clear_requires_approving_reviews t] is [t] with [requiresApprovingReviews] set to [null]. *)
+(** [clear_requires_approving_reviews t] is [t] with the field [requiresApprovingReviews] set to [null], whatever [make] gave it. This is not the same as leaving [~requires_approving_reviews] out of [make]: see {!make}. *)
 let clear_requires_approving_reviews (t : t) : t =
   Input.clear "requiresApprovingReviews" t
 
-(** [clear_required_approving_review_count t] is [t] with [requiredApprovingReviewCount] set to [null]. *)
+(** [clear_required_approving_review_count t] is [t] with the field [requiredApprovingReviewCount] set to [null], whatever [make] gave it. This is not the same as leaving [~required_approving_review_count] out of [make]: see {!make}. *)
 let clear_required_approving_review_count (t : t) : t =
   Input.clear "requiredApprovingReviewCount" t
 
-(** [clear_requires_commit_signatures t] is [t] with [requiresCommitSignatures] set to [null]. *)
+(** [clear_requires_commit_signatures t] is [t] with the field [requiresCommitSignatures] set to [null], whatever [make] gave it. This is not the same as leaving [~requires_commit_signatures] out of [make]: see {!make}. *)
 let clear_requires_commit_signatures (t : t) : t =
   Input.clear "requiresCommitSignatures" t
 
-(** [clear_requires_linear_history t] is [t] with [requiresLinearHistory] set to [null]. *)
+(** [clear_requires_linear_history t] is [t] with the field [requiresLinearHistory] set to [null], whatever [make] gave it. This is not the same as leaving [~requires_linear_history] out of [make]: see {!make}. *)
 let clear_requires_linear_history (t : t) : t =
   Input.clear "requiresLinearHistory" t
 
-(** [clear_blocks_creations t] is [t] with [blocksCreations] set to [null]. *)
+(** [clear_blocks_creations t] is [t] with the field [blocksCreations] set to [null], whatever [make] gave it. This is not the same as leaving [~blocks_creations] out of [make]: see {!make}. *)
 let clear_blocks_creations (t : t) : t = Input.clear "blocksCreations" t
 
-(** [clear_allows_force_pushes t] is [t] with [allowsForcePushes] set to [null]. *)
+(** [clear_allows_force_pushes t] is [t] with the field [allowsForcePushes] set to [null], whatever [make] gave it. This is not the same as leaving [~allows_force_pushes] out of [make]: see {!make}. *)
 let clear_allows_force_pushes (t : t) : t = Input.clear "allowsForcePushes" t
 
-(** [clear_allows_deletions t] is [t] with [allowsDeletions] set to [null]. *)
+(** [clear_allows_deletions t] is [t] with the field [allowsDeletions] set to [null], whatever [make] gave it. This is not the same as leaving [~allows_deletions] out of [make]: see {!make}. *)
 let clear_allows_deletions (t : t) : t = Input.clear "allowsDeletions" t
 
-(** [clear_is_admin_enforced t] is [t] with [isAdminEnforced] set to [null]. *)
+(** [clear_is_admin_enforced t] is [t] with the field [isAdminEnforced] set to [null], whatever [make] gave it. This is not the same as leaving [~is_admin_enforced] out of [make]: see {!make}. *)
 let clear_is_admin_enforced (t : t) : t = Input.clear "isAdminEnforced" t
 
-(** [clear_requires_status_checks t] is [t] with [requiresStatusChecks] set to [null]. *)
+(** [clear_requires_status_checks t] is [t] with the field [requiresStatusChecks] set to [null], whatever [make] gave it. This is not the same as leaving [~requires_status_checks] out of [make]: see {!make}. *)
 let clear_requires_status_checks (t : t) : t =
   Input.clear "requiresStatusChecks" t
 
-(** [clear_requires_strict_status_checks t] is [t] with [requiresStrictStatusChecks] set to [null]. *)
+(** [clear_requires_strict_status_checks t] is [t] with the field [requiresStrictStatusChecks] set to [null], whatever [make] gave it. This is not the same as leaving [~requires_strict_status_checks] out of [make]: see {!make}. *)
 let clear_requires_strict_status_checks (t : t) : t =
   Input.clear "requiresStrictStatusChecks" t
 
-(** [clear_requires_code_owner_reviews t] is [t] with [requiresCodeOwnerReviews] set to [null]. *)
+(** [clear_requires_code_owner_reviews t] is [t] with the field [requiresCodeOwnerReviews] set to [null], whatever [make] gave it. This is not the same as leaving [~requires_code_owner_reviews] out of [make]: see {!make}. *)
 let clear_requires_code_owner_reviews (t : t) : t =
   Input.clear "requiresCodeOwnerReviews" t
 
-(** [clear_dismisses_stale_reviews t] is [t] with [dismissesStaleReviews] set to [null]. *)
+(** [clear_dismisses_stale_reviews t] is [t] with the field [dismissesStaleReviews] set to [null], whatever [make] gave it. This is not the same as leaving [~dismisses_stale_reviews] out of [make]: see {!make}. *)
 let clear_dismisses_stale_reviews (t : t) : t =
   Input.clear "dismissesStaleReviews" t
 
-(** [clear_restricts_review_dismissals t] is [t] with [restrictsReviewDismissals] set to [null]. *)
+(** [clear_restricts_review_dismissals t] is [t] with the field [restrictsReviewDismissals] set to [null], whatever [make] gave it. This is not the same as leaving [~restricts_review_dismissals] out of [make]: see {!make}. *)
 let clear_restricts_review_dismissals (t : t) : t =
   Input.clear "restrictsReviewDismissals" t
 
-(** [clear_review_dismissal_actor_ids t] is [t] with [reviewDismissalActorIds] set to [null]. *)
+(** [clear_review_dismissal_actor_ids t] is [t] with the field [reviewDismissalActorIds] set to [null], whatever [make] gave it. This is not the same as leaving [~review_dismissal_actor_ids] out of [make]: see {!make}. *)
 let clear_review_dismissal_actor_ids (t : t) : t =
   Input.clear "reviewDismissalActorIds" t
 
-(** [clear_bypass_pull_request_actor_ids t] is [t] with [bypassPullRequestActorIds] set to [null]. *)
+(** [clear_bypass_pull_request_actor_ids t] is [t] with the field [bypassPullRequestActorIds] set to [null], whatever [make] gave it. This is not the same as leaving [~bypass_pull_request_actor_ids] out of [make]: see {!make}. *)
 let clear_bypass_pull_request_actor_ids (t : t) : t =
   Input.clear "bypassPullRequestActorIds" t
 
-(** [clear_bypass_force_push_actor_ids t] is [t] with [bypassForcePushActorIds] set to [null]. *)
+(** [clear_bypass_force_push_actor_ids t] is [t] with the field [bypassForcePushActorIds] set to [null], whatever [make] gave it. This is not the same as leaving [~bypass_force_push_actor_ids] out of [make]: see {!make}. *)
 let clear_bypass_force_push_actor_ids (t : t) : t =
   Input.clear "bypassForcePushActorIds" t
 
-(** [clear_restricts_pushes t] is [t] with [restrictsPushes] set to [null]. *)
+(** [clear_restricts_pushes t] is [t] with the field [restrictsPushes] set to [null], whatever [make] gave it. This is not the same as leaving [~restricts_pushes] out of [make]: see {!make}. *)
 let clear_restricts_pushes (t : t) : t = Input.clear "restrictsPushes" t
 
-(** [clear_push_actor_ids t] is [t] with [pushActorIds] set to [null]. *)
+(** [clear_push_actor_ids t] is [t] with the field [pushActorIds] set to [null], whatever [make] gave it. This is not the same as leaving [~push_actor_ids] out of [make]: see {!make}. *)
 let clear_push_actor_ids (t : t) : t = Input.clear "pushActorIds" t
 
-(** [clear_required_status_check_contexts t] is [t] with [requiredStatusCheckContexts] set to [null]. *)
+(** [clear_required_status_check_contexts t] is [t] with the field [requiredStatusCheckContexts] set to [null], whatever [make] gave it. This is not the same as leaving [~required_status_check_contexts] out of [make]: see {!make}. *)
 let clear_required_status_check_contexts (t : t) : t =
   Input.clear "requiredStatusCheckContexts" t
 
-(** [clear_required_status_checks t] is [t] with [requiredStatusChecks] set to [null]. *)
+(** [clear_required_status_checks t] is [t] with the field [requiredStatusChecks] set to [null], whatever [make] gave it. This is not the same as leaving [~required_status_checks] out of [make]: see {!make}. *)
 let clear_required_status_checks (t : t) : t =
   Input.clear "requiredStatusChecks" t
 
-(** [clear_requires_deployments t] is [t] with [requiresDeployments] set to [null]. *)
+(** [clear_requires_deployments t] is [t] with the field [requiresDeployments] set to [null], whatever [make] gave it. This is not the same as leaving [~requires_deployments] out of [make]: see {!make}. *)
 let clear_requires_deployments (t : t) : t = Input.clear "requiresDeployments" t
 
-(** [clear_required_deployment_environments t] is [t] with [requiredDeploymentEnvironments] set to [null]. *)
+(** [clear_required_deployment_environments t] is [t] with the field [requiredDeploymentEnvironments] set to [null], whatever [make] gave it. This is not the same as leaving [~required_deployment_environments] out of [make]: see {!make}. *)
 let clear_required_deployment_environments (t : t) : t =
   Input.clear "requiredDeploymentEnvironments" t
 
-(** [clear_requires_conversation_resolution t] is [t] with [requiresConversationResolution] set to [null]. *)
+(** [clear_requires_conversation_resolution t] is [t] with the field [requiresConversationResolution] set to [null], whatever [make] gave it. This is not the same as leaving [~requires_conversation_resolution] out of [make]: see {!make}. *)
 let clear_requires_conversation_resolution (t : t) : t =
   Input.clear "requiresConversationResolution" t
 
-(** [clear_require_last_push_approval t] is [t] with [requireLastPushApproval] set to [null]. *)
+(** [clear_require_last_push_approval t] is [t] with the field [requireLastPushApproval] set to [null], whatever [make] gave it. This is not the same as leaving [~require_last_push_approval] out of [make]: see {!make}. *)
 let clear_require_last_push_approval (t : t) : t =
   Input.clear "requireLastPushApproval" t
 
-(** [clear_lock_branch t] is [t] with [lockBranch] set to [null]. *)
+(** [clear_lock_branch t] is [t] with the field [lockBranch] set to [null], whatever [make] gave it. This is not the same as leaving [~lock_branch] out of [make]: see {!make}. *)
 let clear_lock_branch (t : t) : t = Input.clear "lockBranch" t
 
-(** [clear_lock_allows_fetch_and_merge t] is [t] with [lockAllowsFetchAndMerge] set to [null]. *)
+(** [clear_lock_allows_fetch_and_merge t] is [t] with the field [lockAllowsFetchAndMerge] set to [null], whatever [make] gave it. This is not the same as leaving [~lock_allows_fetch_and_merge] out of [make]: see {!make}. *)
 let clear_lock_allows_fetch_and_merge (t : t) : t =
   Input.clear "lockAllowsFetchAndMerge" t

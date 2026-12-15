@@ -8,6 +8,8 @@ type t = Types.check_run_output
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~title ~summary () |> clear_text]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [title]: A title to provide for this check run.}
  {- [summary]: The summary of the check run (supports Commonmark).}
@@ -26,11 +28,11 @@ let make ~title ~summary ?text ?annotations ?images () : t =
         (images : Types.check_run_output_image list option);
     ]
 
-(** [clear_text t] is [t] with [text] set to [null]. *)
+(** [clear_text t] is [t] with the field [text] set to [null], whatever [make] gave it. This is not the same as leaving [~text] out of [make]: see {!make}. *)
 let clear_text (t : t) : t = Input.clear "text" t
 
-(** [clear_annotations t] is [t] with [annotations] set to [null]. *)
+(** [clear_annotations t] is [t] with the field [annotations] set to [null], whatever [make] gave it. This is not the same as leaving [~annotations] out of [make]: see {!make}. *)
 let clear_annotations (t : t) : t = Input.clear "annotations" t
 
-(** [clear_images t] is [t] with [images] set to [null]. *)
+(** [clear_images t] is [t] with the field [images] set to [null], whatever [make] gave it. This is not the same as leaving [~images] out of [make]: see {!make}. *)
 let clear_images (t : t) : t = Input.clear "images" t

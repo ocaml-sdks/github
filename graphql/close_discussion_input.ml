@@ -8,6 +8,8 @@ type t = Types.close_discussion_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~discussion_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [discussion_id]: ID of the discussion to be closed.}
@@ -20,8 +22,8 @@ let make ?client_mutation_id ~discussion_id ?reason () : t =
       Input.opt "reason" Discussion_close_reason.jsont reason;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_reason t] is [t] with [reason] set to [null]. *)
+(** [clear_reason t] is [t] with the field [reason] set to [null], whatever [make] gave it. This is not the same as leaving [~reason] out of [make]: see {!make}. *)
 let clear_reason (t : t) : t = Input.clear "reason" t

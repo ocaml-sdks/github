@@ -8,6 +8,8 @@ type t = Types.check_run_filter
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make () |> clear_check_type]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [check_type]: Filters the check runs by this type.}
  {- [app_id]: Filters the check runs created by this application ID.}
@@ -28,20 +30,20 @@ let make ?check_type ?app_id ?check_name ?status ?statuses ?conclusions () : t =
         conclusions;
     ]
 
-(** [clear_check_type t] is [t] with [checkType] set to [null]. *)
+(** [clear_check_type t] is [t] with the field [checkType] set to [null], whatever [make] gave it. This is not the same as leaving [~check_type] out of [make]: see {!make}. *)
 let clear_check_type (t : t) : t = Input.clear "checkType" t
 
-(** [clear_app_id t] is [t] with [appId] set to [null]. *)
+(** [clear_app_id t] is [t] with the field [appId] set to [null], whatever [make] gave it. This is not the same as leaving [~app_id] out of [make]: see {!make}. *)
 let clear_app_id (t : t) : t = Input.clear "appId" t
 
-(** [clear_check_name t] is [t] with [checkName] set to [null]. *)
+(** [clear_check_name t] is [t] with the field [checkName] set to [null], whatever [make] gave it. This is not the same as leaving [~check_name] out of [make]: see {!make}. *)
 let clear_check_name (t : t) : t = Input.clear "checkName" t
 
-(** [clear_status t] is [t] with [status] set to [null]. *)
+(** [clear_status t] is [t] with the field [status] set to [null], whatever [make] gave it. This is not the same as leaving [~status] out of [make]: see {!make}. *)
 let clear_status (t : t) : t = Input.clear "status" t
 
-(** [clear_statuses t] is [t] with [statuses] set to [null]. *)
+(** [clear_statuses t] is [t] with the field [statuses] set to [null], whatever [make] gave it. This is not the same as leaving [~statuses] out of [make]: see {!make}. *)
 let clear_statuses (t : t) : t = Input.clear "statuses" t
 
-(** [clear_conclusions t] is [t] with [conclusions] set to [null]. *)
+(** [clear_conclusions t] is [t] with the field [conclusions] set to [null], whatever [make] gave it. This is not the same as leaving [~conclusions] out of [make]: see {!make}. *)
 let clear_conclusions (t : t) : t = Input.clear "conclusions" t

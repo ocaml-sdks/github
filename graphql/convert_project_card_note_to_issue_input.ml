@@ -8,6 +8,8 @@ type t = Types.convert_project_card_note_to_issue_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~project_card_id ~repository_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [project_card_id]: The ProjectCard ID to convert.}
@@ -25,11 +27,11 @@ let make ?client_mutation_id ~project_card_id ~repository_id ?title ?body () : t
       Input.opt "body" Jsont.string body;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_title t] is [t] with [title] set to [null]. *)
+(** [clear_title t] is [t] with the field [title] set to [null], whatever [make] gave it. This is not the same as leaving [~title] out of [make]: see {!make}. *)
 let clear_title (t : t) : t = Input.clear "title" t
 
-(** [clear_body t] is [t] with [body] set to [null]. *)
+(** [clear_body t] is [t] with the field [body] set to [null], whatever [make] gave it. This is not the same as leaving [~body] out of [make]: see {!make}. *)
 let clear_body (t : t) : t = Input.clear "body" t

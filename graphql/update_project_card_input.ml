@@ -8,6 +8,8 @@ type t = Types.update_project_card_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~project_card_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [project_card_id]: The ProjectCard ID to update.}
@@ -22,11 +24,11 @@ let make ?client_mutation_id ~project_card_id ?is_archived ?note () : t =
       Input.opt "note" Jsont.string note;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_is_archived t] is [t] with [isArchived] set to [null]. *)
+(** [clear_is_archived t] is [t] with the field [isArchived] set to [null], whatever [make] gave it. This is not the same as leaving [~is_archived] out of [make]: see {!make}. *)
 let clear_is_archived (t : t) : t = Input.clear "isArchived" t
 
-(** [clear_note t] is [t] with [note] set to [null]. *)
+(** [clear_note t] is [t] with the field [note] set to [null], whatever [make] gave it. This is not the same as leaving [~note] out of [make]: see {!make}. *)
 let clear_note (t : t) : t = Input.clear "note" t

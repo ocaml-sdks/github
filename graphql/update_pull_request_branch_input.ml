@@ -8,6 +8,8 @@ type t = Types.update_pull_request_branch_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~pull_request_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [pull_request_id]: The Node ID of the pull request.}
@@ -24,11 +26,11 @@ let make ?client_mutation_id ~pull_request_id ?expected_head_oid ?update_method
         update_method;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_expected_head_oid t] is [t] with [expectedHeadOid] set to [null]. *)
+(** [clear_expected_head_oid t] is [t] with the field [expectedHeadOid] set to [null], whatever [make] gave it. This is not the same as leaving [~expected_head_oid] out of [make]: see {!make}. *)
 let clear_expected_head_oid (t : t) : t = Input.clear "expectedHeadOid" t
 
-(** [clear_update_method t] is [t] with [updateMethod] set to [null]. *)
+(** [clear_update_method t] is [t] with the field [updateMethod] set to [null], whatever [make] gave it. This is not the same as leaving [~update_method] out of [make]: see {!make}. *)
 let clear_update_method (t : t) : t = Input.clear "updateMethod" t

@@ -8,6 +8,8 @@ type t = Types.update_repository_ruleset_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~repository_ruleset_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [repository_ruleset_id]: The global relay id of the repository ruleset to be updated.}
@@ -35,23 +37,23 @@ let make ?client_mutation_id ~repository_ruleset_id ?name ?target ?rules
           : Types.repository_ruleset_bypass_actor_input list option);
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_name t] is [t] with [name] set to [null]. *)
+(** [clear_name t] is [t] with the field [name] set to [null], whatever [make] gave it. This is not the same as leaving [~name] out of [make]: see {!make}. *)
 let clear_name (t : t) : t = Input.clear "name" t
 
-(** [clear_target t] is [t] with [target] set to [null]. *)
+(** [clear_target t] is [t] with the field [target] set to [null], whatever [make] gave it. This is not the same as leaving [~target] out of [make]: see {!make}. *)
 let clear_target (t : t) : t = Input.clear "target" t
 
-(** [clear_rules t] is [t] with [rules] set to [null]. *)
+(** [clear_rules t] is [t] with the field [rules] set to [null], whatever [make] gave it. This is not the same as leaving [~rules] out of [make]: see {!make}. *)
 let clear_rules (t : t) : t = Input.clear "rules" t
 
-(** [clear_conditions t] is [t] with [conditions] set to [null]. *)
+(** [clear_conditions t] is [t] with the field [conditions] set to [null], whatever [make] gave it. This is not the same as leaving [~conditions] out of [make]: see {!make}. *)
 let clear_conditions (t : t) : t = Input.clear "conditions" t
 
-(** [clear_enforcement t] is [t] with [enforcement] set to [null]. *)
+(** [clear_enforcement t] is [t] with the field [enforcement] set to [null], whatever [make] gave it. This is not the same as leaving [~enforcement] out of [make]: see {!make}. *)
 let clear_enforcement (t : t) : t = Input.clear "enforcement" t
 
-(** [clear_bypass_actors t] is [t] with [bypassActors] set to [null]. *)
+(** [clear_bypass_actors t] is [t] with the field [bypassActors] set to [null], whatever [make] gave it. This is not the same as leaving [~bypass_actors] out of [make]: see {!make}. *)
 let clear_bypass_actors (t : t) : t = Input.clear "bypassActors" t

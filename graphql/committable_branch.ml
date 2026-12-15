@@ -29,6 +29,8 @@ type t = Types.committable_branch
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make () |> clear_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [id]: The Node ID of the Ref to be updated.}
  {- [repository_name_with_owner]: The nameWithOwner of the repository to commit to.}
@@ -42,12 +44,12 @@ let make ?id ?repository_name_with_owner ?branch_name () : t =
       Input.opt "branchName" Jsont.string branch_name;
     ]
 
-(** [clear_id t] is [t] with [id] set to [null]. *)
+(** [clear_id t] is [t] with the field [id] set to [null], whatever [make] gave it. This is not the same as leaving [~id] out of [make]: see {!make}. *)
 let clear_id (t : t) : t = Input.clear "id" t
 
-(** [clear_repository_name_with_owner t] is [t] with [repositoryNameWithOwner] set to [null]. *)
+(** [clear_repository_name_with_owner t] is [t] with the field [repositoryNameWithOwner] set to [null], whatever [make] gave it. This is not the same as leaving [~repository_name_with_owner] out of [make]: see {!make}. *)
 let clear_repository_name_with_owner (t : t) : t =
   Input.clear "repositoryNameWithOwner" t
 
-(** [clear_branch_name t] is [t] with [branchName] set to [null]. *)
+(** [clear_branch_name t] is [t] with the field [branchName] set to [null], whatever [make] gave it. This is not the same as leaving [~branch_name] out of [make]: see {!make}. *)
 let clear_branch_name (t : t) : t = Input.clear "branchName" t

@@ -8,6 +8,8 @@ type t = Types.lock_lockable_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~lockable_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [lockable_id]: ID of the item to be locked.}
@@ -20,8 +22,8 @@ let make ?client_mutation_id ~lockable_id ?lock_reason () : t =
       Input.opt "lockReason" Lock_reason.jsont lock_reason;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_lock_reason t] is [t] with [lockReason] set to [null]. *)
+(** [clear_lock_reason t] is [t] with the field [lockReason] set to [null], whatever [make] gave it. This is not the same as leaving [~lock_reason] out of [make]: see {!make}. *)
 let clear_lock_reason (t : t) : t = Input.clear "lockReason" t

@@ -8,6 +8,8 @@ type t = Types.update_repository_custom_property_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~repository_custom_property_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [description]: The updated description of the custom property.}
@@ -36,27 +38,27 @@ let make ?client_mutation_id ?description ?allowed_values ?required
       Input.opt "requireExplicitValues" Jsont.bool require_explicit_values;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_description t] is [t] with [description] set to [null]. *)
+(** [clear_description t] is [t] with the field [description] set to [null], whatever [make] gave it. This is not the same as leaving [~description] out of [make]: see {!make}. *)
 let clear_description (t : t) : t = Input.clear "description" t
 
-(** [clear_allowed_values t] is [t] with [allowedValues] set to [null]. *)
+(** [clear_allowed_values t] is [t] with the field [allowedValues] set to [null], whatever [make] gave it. This is not the same as leaving [~allowed_values] out of [make]: see {!make}. *)
 let clear_allowed_values (t : t) : t = Input.clear "allowedValues" t
 
-(** [clear_required t] is [t] with [required] set to [null]. *)
+(** [clear_required t] is [t] with the field [required] set to [null], whatever [make] gave it. This is not the same as leaving [~required] out of [make]: see {!make}. *)
 let clear_required (t : t) : t = Input.clear "required" t
 
-(** [clear_default_value t] is [t] with [defaultValue] set to [null]. *)
+(** [clear_default_value t] is [t] with the field [defaultValue] set to [null], whatever [make] gave it. This is not the same as leaving [~default_value] out of [make]: see {!make}. *)
 let clear_default_value (t : t) : t = Input.clear "defaultValue" t
 
-(** [clear_regex t] is [t] with [regex] set to [null]. *)
+(** [clear_regex t] is [t] with the field [regex] set to [null], whatever [make] gave it. This is not the same as leaving [~regex] out of [make]: see {!make}. *)
 let clear_regex (t : t) : t = Input.clear "regex" t
 
-(** [clear_values_editable_by t] is [t] with [valuesEditableBy] set to [null]. *)
+(** [clear_values_editable_by t] is [t] with the field [valuesEditableBy] set to [null], whatever [make] gave it. This is not the same as leaving [~values_editable_by] out of [make]: see {!make}. *)
 let clear_values_editable_by (t : t) : t = Input.clear "valuesEditableBy" t
 
-(** [clear_require_explicit_values t] is [t] with [requireExplicitValues] set to [null]. *)
+(** [clear_require_explicit_values t] is [t] with the field [requireExplicitValues] set to [null], whatever [make] gave it. This is not the same as leaving [~require_explicit_values] out of [make]: see {!make}. *)
 let clear_require_explicit_values (t : t) : t =
   Input.clear "requireExplicitValues" t

@@ -8,6 +8,8 @@ type t = Types.create_migration_source_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~name ~type_ ~owner_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [name]: The migration source name.}
@@ -29,14 +31,14 @@ let make ?client_mutation_id ~name ?url ?access_token ~type_ ~owner_id
       Input.opt "githubPat" Jsont.string github_pat;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_url t] is [t] with [url] set to [null]. *)
+(** [clear_url t] is [t] with the field [url] set to [null], whatever [make] gave it. This is not the same as leaving [~url] out of [make]: see {!make}. *)
 let clear_url (t : t) : t = Input.clear "url" t
 
-(** [clear_access_token t] is [t] with [accessToken] set to [null]. *)
+(** [clear_access_token t] is [t] with the field [accessToken] set to [null], whatever [make] gave it. This is not the same as leaving [~access_token] out of [make]: see {!make}. *)
 let clear_access_token (t : t) : t = Input.clear "accessToken" t
 
-(** [clear_github_pat t] is [t] with [githubPat] set to [null]. *)
+(** [clear_github_pat t] is [t] with the field [githubPat] set to [null], whatever [make] gave it. This is not the same as leaving [~github_pat] out of [make]: see {!make}. *)
 let clear_github_pat (t : t) : t = Input.clear "githubPat" t

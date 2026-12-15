@@ -8,6 +8,8 @@ type t = Types.workflow_file_reference_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~path ~repository_id () |> clear_ref]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [path]: The path to the workflow file}
  {- [ref]: The ref (branch or tag) of the workflow file to use}
@@ -22,8 +24,8 @@ let make ~path ?ref ~repository_id ?sha () : t =
       Input.opt "sha" Jsont.string sha;
     ]
 
-(** [clear_ref t] is [t] with [ref] set to [null]. *)
+(** [clear_ref t] is [t] with the field [ref] set to [null], whatever [make] gave it. This is not the same as leaving [~ref] out of [make]: see {!make}. *)
 let clear_ref (t : t) : t = Input.clear "ref" t
 
-(** [clear_sha t] is [t] with [sha] set to [null]. *)
+(** [clear_sha t] is [t] with the field [sha] set to [null], whatever [make] gave it. This is not the same as leaving [~sha] out of [make]: see {!make}. *)
 let clear_sha (t : t) : t = Input.clear "sha" t

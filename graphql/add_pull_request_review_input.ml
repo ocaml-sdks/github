@@ -8,6 +8,8 @@ type t = Types.add_pull_request_review_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~pull_request_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [pull_request_id]: The Node ID of the pull request to modify.}
@@ -33,20 +35,20 @@ let make ?client_mutation_id ~pull_request_id ?commit_oid ?body ?event ?comments
         (threads : Types.draft_pull_request_review_thread list option);
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_commit_oid t] is [t] with [commitOID] set to [null]. *)
+(** [clear_commit_oid t] is [t] with the field [commitOID] set to [null], whatever [make] gave it. This is not the same as leaving [~commit_oid] out of [make]: see {!make}. *)
 let clear_commit_oid (t : t) : t = Input.clear "commitOID" t
 
-(** [clear_body t] is [t] with [body] set to [null]. *)
+(** [clear_body t] is [t] with the field [body] set to [null], whatever [make] gave it. This is not the same as leaving [~body] out of [make]: see {!make}. *)
 let clear_body (t : t) : t = Input.clear "body" t
 
-(** [clear_event t] is [t] with [event] set to [null]. *)
+(** [clear_event t] is [t] with the field [event] set to [null], whatever [make] gave it. This is not the same as leaving [~event] out of [make]: see {!make}. *)
 let clear_event (t : t) : t = Input.clear "event" t
 
-(** [clear_comments t] is [t] with [comments] set to [null]. *)
+(** [clear_comments t] is [t] with the field [comments] set to [null], whatever [make] gave it. This is not the same as leaving [~comments] out of [make]: see {!make}. *)
 let clear_comments (t : t) : t = Input.clear "comments" t
 
-(** [clear_threads t] is [t] with [threads] set to [null]. *)
+(** [clear_threads t] is [t] with the field [threads] set to [null], whatever [make] gave it. This is not the same as leaving [~threads] out of [make]: see {!make}. *)
 let clear_threads (t : t) : t = Input.clear "threads" t

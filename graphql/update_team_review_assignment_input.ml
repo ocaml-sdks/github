@@ -8,6 +8,8 @@ type t = Types.update_team_review_assignment_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~id ~enabled () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [id]: The Node ID of the team to update review assignments of}
@@ -38,29 +40,29 @@ let make ?client_mutation_id ~id ~enabled ?algorithm ?team_member_count
         excluded_team_member_ids;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_algorithm t] is [t] with [algorithm] set to [null]. *)
+(** [clear_algorithm t] is [t] with the field [algorithm] set to [null], whatever [make] gave it. This is not the same as leaving [~algorithm] out of [make]: see {!make}. *)
 let clear_algorithm (t : t) : t = Input.clear "algorithm" t
 
-(** [clear_team_member_count t] is [t] with [teamMemberCount] set to [null]. *)
+(** [clear_team_member_count t] is [t] with the field [teamMemberCount] set to [null], whatever [make] gave it. This is not the same as leaving [~team_member_count] out of [make]: see {!make}. *)
 let clear_team_member_count (t : t) : t = Input.clear "teamMemberCount" t
 
-(** [clear_notify_team t] is [t] with [notifyTeam] set to [null]. *)
+(** [clear_notify_team t] is [t] with the field [notifyTeam] set to [null], whatever [make] gave it. This is not the same as leaving [~notify_team] out of [make]: see {!make}. *)
 let clear_notify_team (t : t) : t = Input.clear "notifyTeam" t
 
-(** [clear_remove_team_request t] is [t] with [removeTeamRequest] set to [null]. *)
+(** [clear_remove_team_request t] is [t] with the field [removeTeamRequest] set to [null], whatever [make] gave it. This is not the same as leaving [~remove_team_request] out of [make]: see {!make}. *)
 let clear_remove_team_request (t : t) : t = Input.clear "removeTeamRequest" t
 
-(** [clear_include_child_team_members t] is [t] with [includeChildTeamMembers] set to [null]. *)
+(** [clear_include_child_team_members t] is [t] with the field [includeChildTeamMembers] set to [null], whatever [make] gave it. This is not the same as leaving [~include_child_team_members] out of [make]: see {!make}. *)
 let clear_include_child_team_members (t : t) : t =
   Input.clear "includeChildTeamMembers" t
 
-(** [clear_count_members_already_requested t] is [t] with [countMembersAlreadyRequested] set to [null]. *)
+(** [clear_count_members_already_requested t] is [t] with the field [countMembersAlreadyRequested] set to [null], whatever [make] gave it. This is not the same as leaving [~count_members_already_requested] out of [make]: see {!make}. *)
 let clear_count_members_already_requested (t : t) : t =
   Input.clear "countMembersAlreadyRequested" t
 
-(** [clear_excluded_team_member_ids t] is [t] with [excludedTeamMemberIds] set to [null]. *)
+(** [clear_excluded_team_member_ids t] is [t] with the field [excludedTeamMemberIds] set to [null], whatever [make] gave it. This is not the same as leaving [~excluded_team_member_ids] out of [make]: see {!make}. *)
 let clear_excluded_team_member_ids (t : t) : t =
   Input.clear "excludedTeamMemberIds" t

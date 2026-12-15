@@ -8,6 +8,8 @@ type t = Types.update_project_v2_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~project_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [project_id]: The ID of the Project to update.}
@@ -29,20 +31,20 @@ let make ?client_mutation_id ~project_id ?title ?short_description ?readme
       Input.opt "public" Jsont.bool public;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_title t] is [t] with [title] set to [null]. *)
+(** [clear_title t] is [t] with the field [title] set to [null], whatever [make] gave it. This is not the same as leaving [~title] out of [make]: see {!make}. *)
 let clear_title (t : t) : t = Input.clear "title" t
 
-(** [clear_short_description t] is [t] with [shortDescription] set to [null]. *)
+(** [clear_short_description t] is [t] with the field [shortDescription] set to [null], whatever [make] gave it. This is not the same as leaving [~short_description] out of [make]: see {!make}. *)
 let clear_short_description (t : t) : t = Input.clear "shortDescription" t
 
-(** [clear_readme t] is [t] with [readme] set to [null]. *)
+(** [clear_readme t] is [t] with the field [readme] set to [null], whatever [make] gave it. This is not the same as leaving [~readme] out of [make]: see {!make}. *)
 let clear_readme (t : t) : t = Input.clear "readme" t
 
-(** [clear_closed t] is [t] with [closed] set to [null]. *)
+(** [clear_closed t] is [t] with the field [closed] set to [null], whatever [make] gave it. This is not the same as leaving [~closed] out of [make]: see {!make}. *)
 let clear_closed (t : t) : t = Input.clear "closed" t
 
-(** [clear_public t] is [t] with [public] set to [null]. *)
+(** [clear_public t] is [t] with the field [public] set to [null], whatever [make] gave it. This is not the same as leaving [~public] out of [make]: see {!make}. *)
 let clear_public (t : t) : t = Input.clear "public" t

@@ -8,6 +8,8 @@ type t = Types.merge_branch_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~repository_id ~base ~head () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [repository_id]: The Node ID of the Repository containing the base branch that will be modified.}
@@ -27,11 +29,11 @@ let make ?client_mutation_id ~repository_id ~base ~head ?commit_message
       Input.opt "authorEmail" Jsont.string author_email;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_commit_message t] is [t] with [commitMessage] set to [null]. *)
+(** [clear_commit_message t] is [t] with the field [commitMessage] set to [null], whatever [make] gave it. This is not the same as leaving [~commit_message] out of [make]: see {!make}. *)
 let clear_commit_message (t : t) : t = Input.clear "commitMessage" t
 
-(** [clear_author_email t] is [t] with [authorEmail] set to [null]. *)
+(** [clear_author_email t] is [t] with the field [authorEmail] set to [null], whatever [make] gave it. This is not the same as leaving [~author_email] out of [make]: see {!make}. *)
 let clear_author_email (t : t) : t = Input.clear "authorEmail" t

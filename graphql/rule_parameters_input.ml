@@ -8,6 +8,8 @@ type t = Types.rule_parameters_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make () |> clear_update]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [update]: Parameters used for the [update] rule type}
  {- [merge_queue]: Parameters used for the [merge_queue] rule type}
@@ -86,65 +88,65 @@ let make ?update ?merge_queue ?required_deployments ?pull_request
         (max_file_size : Types.max_file_size_parameters_input option);
     ]
 
-(** [clear_update t] is [t] with [update] set to [null]. *)
+(** [clear_update t] is [t] with the field [update] set to [null], whatever [make] gave it. This is not the same as leaving [~update] out of [make]: see {!make}. *)
 let clear_update (t : t) : t = Input.clear "update" t
 
-(** [clear_merge_queue t] is [t] with [mergeQueue] set to [null]. *)
+(** [clear_merge_queue t] is [t] with the field [mergeQueue] set to [null], whatever [make] gave it. This is not the same as leaving [~merge_queue] out of [make]: see {!make}. *)
 let clear_merge_queue (t : t) : t = Input.clear "mergeQueue" t
 
-(** [clear_required_deployments t] is [t] with [requiredDeployments] set to [null]. *)
+(** [clear_required_deployments t] is [t] with the field [requiredDeployments] set to [null], whatever [make] gave it. This is not the same as leaving [~required_deployments] out of [make]: see {!make}. *)
 let clear_required_deployments (t : t) : t = Input.clear "requiredDeployments" t
 
-(** [clear_pull_request t] is [t] with [pullRequest] set to [null]. *)
+(** [clear_pull_request t] is [t] with the field [pullRequest] set to [null], whatever [make] gave it. This is not the same as leaving [~pull_request] out of [make]: see {!make}. *)
 let clear_pull_request (t : t) : t = Input.clear "pullRequest" t
 
-(** [clear_required_status_checks t] is [t] with [requiredStatusChecks] set to [null]. *)
+(** [clear_required_status_checks t] is [t] with the field [requiredStatusChecks] set to [null], whatever [make] gave it. This is not the same as leaving [~required_status_checks] out of [make]: see {!make}. *)
 let clear_required_status_checks (t : t) : t =
   Input.clear "requiredStatusChecks" t
 
-(** [clear_commit_message_pattern t] is [t] with [commitMessagePattern] set to [null]. *)
+(** [clear_commit_message_pattern t] is [t] with the field [commitMessagePattern] set to [null], whatever [make] gave it. This is not the same as leaving [~commit_message_pattern] out of [make]: see {!make}. *)
 let clear_commit_message_pattern (t : t) : t =
   Input.clear "commitMessagePattern" t
 
-(** [clear_commit_author_email_pattern t] is [t] with [commitAuthorEmailPattern] set to [null]. *)
+(** [clear_commit_author_email_pattern t] is [t] with the field [commitAuthorEmailPattern] set to [null], whatever [make] gave it. This is not the same as leaving [~commit_author_email_pattern] out of [make]: see {!make}. *)
 let clear_commit_author_email_pattern (t : t) : t =
   Input.clear "commitAuthorEmailPattern" t
 
-(** [clear_committer_email_pattern t] is [t] with [committerEmailPattern] set to [null]. *)
+(** [clear_committer_email_pattern t] is [t] with the field [committerEmailPattern] set to [null], whatever [make] gave it. This is not the same as leaving [~committer_email_pattern] out of [make]: see {!make}. *)
 let clear_committer_email_pattern (t : t) : t =
   Input.clear "committerEmailPattern" t
 
-(** [clear_branch_name_pattern t] is [t] with [branchNamePattern] set to [null]. *)
+(** [clear_branch_name_pattern t] is [t] with the field [branchNamePattern] set to [null], whatever [make] gave it. This is not the same as leaving [~branch_name_pattern] out of [make]: see {!make}. *)
 let clear_branch_name_pattern (t : t) : t = Input.clear "branchNamePattern" t
 
-(** [clear_tag_name_pattern t] is [t] with [tagNamePattern] set to [null]. *)
+(** [clear_tag_name_pattern t] is [t] with the field [tagNamePattern] set to [null], whatever [make] gave it. This is not the same as leaving [~tag_name_pattern] out of [make]: see {!make}. *)
 let clear_tag_name_pattern (t : t) : t = Input.clear "tagNamePattern" t
 
-(** [clear_workflows t] is [t] with [workflows] set to [null]. *)
+(** [clear_workflows t] is [t] with the field [workflows] set to [null], whatever [make] gave it. This is not the same as leaving [~workflows] out of [make]: see {!make}. *)
 let clear_workflows (t : t) : t = Input.clear "workflows" t
 
-(** [clear_code_scanning t] is [t] with [codeScanning] set to [null]. *)
+(** [clear_code_scanning t] is [t] with the field [codeScanning] set to [null], whatever [make] gave it. This is not the same as leaving [~code_scanning] out of [make]: see {!make}. *)
 let clear_code_scanning (t : t) : t = Input.clear "codeScanning" t
 
-(** [clear_code_quality t] is [t] with [codeQuality] set to [null]. *)
+(** [clear_code_quality t] is [t] with the field [codeQuality] set to [null], whatever [make] gave it. This is not the same as leaving [~code_quality] out of [make]: see {!make}. *)
 let clear_code_quality (t : t) : t = Input.clear "codeQuality" t
 
-(** [clear_code_coverage t] is [t] with [codeCoverage] set to [null]. *)
+(** [clear_code_coverage t] is [t] with the field [codeCoverage] set to [null], whatever [make] gave it. This is not the same as leaving [~code_coverage] out of [make]: see {!make}. *)
 let clear_code_coverage (t : t) : t = Input.clear "codeCoverage" t
 
-(** [clear_copilot_code_review t] is [t] with [copilotCodeReview] set to [null]. *)
+(** [clear_copilot_code_review t] is [t] with the field [copilotCodeReview] set to [null], whatever [make] gave it. This is not the same as leaving [~copilot_code_review] out of [make]: see {!make}. *)
 let clear_copilot_code_review (t : t) : t = Input.clear "copilotCodeReview" t
 
-(** [clear_file_path_restriction t] is [t] with [filePathRestriction] set to [null]. *)
+(** [clear_file_path_restriction t] is [t] with the field [filePathRestriction] set to [null], whatever [make] gave it. This is not the same as leaving [~file_path_restriction] out of [make]: see {!make}. *)
 let clear_file_path_restriction (t : t) : t =
   Input.clear "filePathRestriction" t
 
-(** [clear_max_file_path_length t] is [t] with [maxFilePathLength] set to [null]. *)
+(** [clear_max_file_path_length t] is [t] with the field [maxFilePathLength] set to [null], whatever [make] gave it. This is not the same as leaving [~max_file_path_length] out of [make]: see {!make}. *)
 let clear_max_file_path_length (t : t) : t = Input.clear "maxFilePathLength" t
 
-(** [clear_file_extension_restriction t] is [t] with [fileExtensionRestriction] set to [null]. *)
+(** [clear_file_extension_restriction t] is [t] with the field [fileExtensionRestriction] set to [null], whatever [make] gave it. This is not the same as leaving [~file_extension_restriction] out of [make]: see {!make}. *)
 let clear_file_extension_restriction (t : t) : t =
   Input.clear "fileExtensionRestriction" t
 
-(** [clear_max_file_size t] is [t] with [maxFileSize] set to [null]. *)
+(** [clear_max_file_size t] is [t] with the field [maxFileSize] set to [null], whatever [make] gave it. This is not the same as leaving [~max_file_size] out of [make]: see {!make}. *)
 let clear_max_file_size (t : t) : t = Input.clear "maxFileSize" t

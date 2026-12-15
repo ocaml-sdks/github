@@ -8,6 +8,8 @@ type t = Types.close_issue_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~issue_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [issue_id]: ID of the issue to be closed.}
@@ -29,20 +31,20 @@ let make ?client_mutation_id ~issue_id ?state_reason ?duplicate_issue_id
       Input.opt "confidence" Issue_event_confidence_level.jsont confidence;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_state_reason t] is [t] with [stateReason] set to [null]. *)
+(** [clear_state_reason t] is [t] with the field [stateReason] set to [null], whatever [make] gave it. This is not the same as leaving [~state_reason] out of [make]: see {!make}. *)
 let clear_state_reason (t : t) : t = Input.clear "stateReason" t
 
-(** [clear_duplicate_issue_id t] is [t] with [duplicateIssueId] set to [null]. *)
+(** [clear_duplicate_issue_id t] is [t] with the field [duplicateIssueId] set to [null], whatever [make] gave it. This is not the same as leaving [~duplicate_issue_id] out of [make]: see {!make}. *)
 let clear_duplicate_issue_id (t : t) : t = Input.clear "duplicateIssueId" t
 
-(** [clear_rationale t] is [t] with [rationale] set to [null]. *)
+(** [clear_rationale t] is [t] with the field [rationale] set to [null], whatever [make] gave it. This is not the same as leaving [~rationale] out of [make]: see {!make}. *)
 let clear_rationale (t : t) : t = Input.clear "rationale" t
 
-(** [clear_is_suggestion t] is [t] with [isSuggestion] set to [null]. *)
+(** [clear_is_suggestion t] is [t] with the field [isSuggestion] set to [null], whatever [make] gave it. This is not the same as leaving [~is_suggestion] out of [make]: see {!make}. *)
 let clear_is_suggestion (t : t) : t = Input.clear "isSuggestion" t
 
-(** [clear_confidence t] is [t] with [confidence] set to [null]. *)
+(** [clear_confidence t] is [t] with the field [confidence] set to [null], whatever [make] gave it. This is not the same as leaving [~confidence] out of [make]: see {!make}. *)
 let clear_confidence (t : t) : t = Input.clear "confidence" t

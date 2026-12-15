@@ -8,6 +8,8 @@ type t = Types.start_repository_migration_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~source_id ~owner_id ~source_repository_url ~repository_name () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [source_id]: The ID of the migration source.}
@@ -43,30 +45,30 @@ let make ?client_mutation_id ~source_id ~owner_id ~source_repository_url
       Input.opt "lockSource" Jsont.bool lock_source;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_continue_on_error t] is [t] with [continueOnError] set to [null]. *)
+(** [clear_continue_on_error t] is [t] with the field [continueOnError] set to [null], whatever [make] gave it. This is not the same as leaving [~continue_on_error] out of [make]: see {!make}. *)
 let clear_continue_on_error (t : t) : t = Input.clear "continueOnError" t
 
-(** [clear_git_archive_url t] is [t] with [gitArchiveUrl] set to [null]. *)
+(** [clear_git_archive_url t] is [t] with the field [gitArchiveUrl] set to [null], whatever [make] gave it. This is not the same as leaving [~git_archive_url] out of [make]: see {!make}. *)
 let clear_git_archive_url (t : t) : t = Input.clear "gitArchiveUrl" t
 
-(** [clear_metadata_archive_url t] is [t] with [metadataArchiveUrl] set to [null]. *)
+(** [clear_metadata_archive_url t] is [t] with the field [metadataArchiveUrl] set to [null], whatever [make] gave it. This is not the same as leaving [~metadata_archive_url] out of [make]: see {!make}. *)
 let clear_metadata_archive_url (t : t) : t = Input.clear "metadataArchiveUrl" t
 
-(** [clear_access_token t] is [t] with [accessToken] set to [null]. *)
+(** [clear_access_token t] is [t] with the field [accessToken] set to [null], whatever [make] gave it. This is not the same as leaving [~access_token] out of [make]: see {!make}. *)
 let clear_access_token (t : t) : t = Input.clear "accessToken" t
 
-(** [clear_github_pat t] is [t] with [githubPat] set to [null]. *)
+(** [clear_github_pat t] is [t] with the field [githubPat] set to [null], whatever [make] gave it. This is not the same as leaving [~github_pat] out of [make]: see {!make}. *)
 let clear_github_pat (t : t) : t = Input.clear "githubPat" t
 
-(** [clear_skip_releases t] is [t] with [skipReleases] set to [null]. *)
+(** [clear_skip_releases t] is [t] with the field [skipReleases] set to [null], whatever [make] gave it. This is not the same as leaving [~skip_releases] out of [make]: see {!make}. *)
 let clear_skip_releases (t : t) : t = Input.clear "skipReleases" t
 
-(** [clear_target_repo_visibility t] is [t] with [targetRepoVisibility] set to [null]. *)
+(** [clear_target_repo_visibility t] is [t] with the field [targetRepoVisibility] set to [null], whatever [make] gave it. This is not the same as leaving [~target_repo_visibility] out of [make]: see {!make}. *)
 let clear_target_repo_visibility (t : t) : t =
   Input.clear "targetRepoVisibility" t
 
-(** [clear_lock_source t] is [t] with [lockSource] set to [null]. *)
+(** [clear_lock_source t] is [t] with the field [lockSource] set to [null], whatever [make] gave it. This is not the same as leaving [~lock_source] out of [make]: see {!make}. *)
 let clear_lock_source (t : t) : t = Input.clear "lockSource" t

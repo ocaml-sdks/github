@@ -8,6 +8,8 @@ type t = Types.invite_enterprise_admin_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~enterprise_id () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [enterprise_id]: The ID of the enterprise to which you want to invite an administrator.}
@@ -24,14 +26,14 @@ let make ?client_mutation_id ~enterprise_id ?invitee ?email ?role () : t =
       Input.opt "role" Enterprise_administrator_role.jsont role;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_invitee t] is [t] with [invitee] set to [null]. *)
+(** [clear_invitee t] is [t] with the field [invitee] set to [null], whatever [make] gave it. This is not the same as leaving [~invitee] out of [make]: see {!make}. *)
 let clear_invitee (t : t) : t = Input.clear "invitee" t
 
-(** [clear_email t] is [t] with [email] set to [null]. *)
+(** [clear_email t] is [t] with the field [email] set to [null], whatever [make] gave it. This is not the same as leaving [~email] out of [make]: see {!make}. *)
 let clear_email (t : t) : t = Input.clear "email" t
 
-(** [clear_role t] is [t] with [role] set to [null]. *)
+(** [clear_role t] is [t] with the field [role] set to [null], whatever [make] gave it. This is not the same as leaving [~role] out of [make]: see {!make}. *)
 let clear_role (t : t) : t = Input.clear "role" t

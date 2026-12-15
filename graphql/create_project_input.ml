@@ -8,6 +8,8 @@ type t = Types.create_project_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~owner_id ~name () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [owner_id]: The owner ID to create the project under.}
@@ -27,14 +29,14 @@ let make ?client_mutation_id ~owner_id ~name ?body ?template ?repository_ids ()
       Input.opt "repositoryIds" (Jsont.list Id.jsont) repository_ids;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
 
-(** [clear_body t] is [t] with [body] set to [null]. *)
+(** [clear_body t] is [t] with the field [body] set to [null], whatever [make] gave it. This is not the same as leaving [~body] out of [make]: see {!make}. *)
 let clear_body (t : t) : t = Input.clear "body" t
 
-(** [clear_template t] is [t] with [template] set to [null]. *)
+(** [clear_template t] is [t] with the field [template] set to [null], whatever [make] gave it. This is not the same as leaving [~template] out of [make]: see {!make}. *)
 let clear_template (t : t) : t = Input.clear "template" t
 
-(** [clear_repository_ids t] is [t] with [repositoryIds] set to [null]. *)
+(** [clear_repository_ids t] is [t] with the field [repositoryIds] set to [null], whatever [make] gave it. This is not the same as leaving [~repository_ids] out of [make]: see {!make}. *)
 let clear_repository_ids (t : t) : t = Input.clear "repositoryIds" t

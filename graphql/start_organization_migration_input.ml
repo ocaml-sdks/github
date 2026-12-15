@@ -8,6 +8,8 @@ type t = Types.start_organization_migration_input
 
 (** [make ()] is the input object with the fields given.
 
+A field whose argument is not given is left out of the object. To send it as [null] instead, pass the object to the field's [clear_] function: [make ~source_org_url ~target_org_name ~target_enterprise_id ~source_access_token () |> clear_client_mutation_id]. The two differ: a mutation that updates an object often keeps a value whose field is left out, and erases one whose field is [null].
+
 {ul
  {- [client_mutation_id]: A unique identifier for the client performing the mutation.}
  {- [source_org_url]: The URL of the organization to migrate.}
@@ -25,5 +27,5 @@ let make ?client_mutation_id ~source_org_url ~target_org_name
       Input.field "sourceAccessToken" Jsont.string source_access_token;
     ]
 
-(** [clear_client_mutation_id t] is [t] with [clientMutationId] set to [null]. *)
+(** [clear_client_mutation_id t] is [t] with the field [clientMutationId] set to [null], whatever [make] gave it. This is not the same as leaving [~client_mutation_id] out of [make]: see {!make}. *)
 let clear_client_mutation_id (t : t) : t = Input.clear "clientMutationId" t
