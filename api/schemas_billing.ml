@@ -228,6 +228,19 @@ module Budget_budget_scope = struct
       Jsont.string
 end
 
+module Budget_budget_thresholds_value = struct
+  type t = { user_count : int }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Budget_budget_thresholds_value" (fun user_count ->
+        { user_count })
+    |> Jsont.Object.mem "userCount" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.user_count)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~user_count () = { user_count }
+end
+
 module Budget_budget_alerting = struct
   type t = { will_alert : bool; alert_recipients : string list }
 
@@ -255,6 +268,8 @@ module Budget = struct
     budget_entity_name : string option;
     user : string option;
     consumed_amount : float option;
+    budget_thresholds :
+      Budget_budget_thresholds_value.t Openapi_runtime.String_map.t option;
     budget_product_sku : string;
     budget_alerting : Budget_budget_alerting.t;
     expires_at : Ptime.date option;
@@ -271,6 +286,7 @@ module Budget = struct
         budget_entity_name
         user
         consumed_amount
+        budget_thresholds
         budget_product_sku
         budget_alerting
         expires_at
@@ -284,6 +300,7 @@ module Budget = struct
           budget_entity_name;
           user;
           consumed_amount;
+          budget_thresholds;
           budget_product_sku;
           budget_alerting;
           expires_at;
@@ -308,6 +325,11 @@ module Budget = struct
     |> Jsont.Object.mem "consumed_amount" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.consumed_amount)
+    |> Jsont.Object.mem "budget_thresholds"
+         (Jsont.option
+            (Jsont.Object.as_string_map Budget_budget_thresholds_value.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.budget_thresholds)
     |> Jsont.Object.mem "budget_product_sku"
          (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.budget_product_sku)
@@ -320,8 +342,8 @@ module Budget = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~id ~budget_type ~budget_amount ~prevent_further_usage ~budget_scope
-      ?budget_entity_name ?user ?consumed_amount ~budget_product_sku
-      ~budget_alerting ?expires_at () =
+      ?budget_entity_name ?user ?consumed_amount ?budget_thresholds
+      ~budget_product_sku ~budget_alerting ?expires_at () =
     {
       id;
       budget_type;
@@ -331,6 +353,7 @@ module Budget = struct
       budget_entity_name;
       user;
       consumed_amount;
+      budget_thresholds;
       budget_product_sku;
       budget_alerting;
       expires_at;
@@ -591,6 +614,8 @@ module Get_budget = struct
     budget_type : string;
     budget_alerting : Get_budget_budget_alerting.t;
     consumed_amount : float option;
+    budget_thresholds : string list Openapi_runtime.String_map.t option;
+    has_next_page : bool option;
   }
 
   let jsont =
@@ -606,6 +631,8 @@ module Get_budget = struct
         budget_type
         budget_alerting
         consumed_amount
+        budget_thresholds
+        has_next_page
       ->
         {
           id;
@@ -618,6 +645,8 @@ module Get_budget = struct
           budget_type;
           budget_alerting;
           consumed_amount;
+          budget_thresholds;
+          has_next_page;
         })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
@@ -644,11 +673,18 @@ module Get_budget = struct
     |> Jsont.Object.mem "consumed_amount" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.consumed_amount)
+    |> Jsont.Object.mem "budget_thresholds"
+         (Jsont.option (Jsont.Object.as_string_map (Jsont.list Jsont.string)))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.budget_thresholds)
+    |> Jsont.Object.mem "has_next_page" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.has_next_page)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~id ~budget_scope ~budget_entity_name ?user ~budget_amount
       ~prevent_further_usage ~budget_product_sku ~budget_type ~budget_alerting
-      ?consumed_amount () =
+      ?consumed_amount ?budget_thresholds ?has_next_page () =
     {
       id;
       budget_scope;
@@ -660,6 +696,8 @@ module Get_budget = struct
       budget_type;
       budget_alerting;
       consumed_amount;
+      budget_thresholds;
+      has_next_page;
     }
 end
 

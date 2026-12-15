@@ -21,6 +21,20 @@ module Link = Schemas_c6322d4f.Link
 module Milestone = Schemas_f2679e2f.Milestone
 module Milestone_state = Schemas_f2679e2f.Milestone_state
 module Pull_request = Schemas_d8b0f170.Pull_request
+module Pull_request_artifact = Schemas_pulls.Pull_request_artifact
+
+module Pull_request_artifact_creator =
+  Schemas_pulls.Pull_request_artifact_creator
+
+module Pull_request_artifact_updated_by_actor =
+  Schemas_pulls.Pull_request_artifact_updated_by_actor
+
+module Pull_request_artifact_version =
+  Schemas_pulls.Pull_request_artifact_version
+
+module Pull_request_artifact_version_actor =
+  Schemas_pulls.Pull_request_artifact_version_actor
+
 module Pull_request_base = Schemas_d8b0f170.Pull_request_base
 module Pull_request_labels_item = Schemas_d8b0f170.Pull_request_labels_item
 module Pull_request_links = Schemas_c6322d4f.Pull_request_links
@@ -341,6 +355,92 @@ module Update_body = struct
 
   let make ?title ?body ?state ?base ?maintainer_can_modify () =
     { title; body; state; base; maintainer_can_modify }
+end
+
+module Get_pull_request_artifact_response = struct
+  type t = {
+    artifact : Pull_request_artifact.t;
+    versions : Pull_request_artifact_version.t list;
+    has_next_page : bool;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Get_pull_request_artifact_response"
+      (fun artifact versions has_next_page ->
+        { artifact; versions; has_next_page })
+    |> Jsont.Object.mem "artifact" Pull_request_artifact.jsont
+         ~enc:(fun (r : t) -> r.artifact)
+    |> Jsont.Object.mem "versions"
+         (Openapi_runtime.lenient []
+            (Jsont.list Pull_request_artifact_version.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.versions)
+    |> Jsont.Object.mem "has_next_page"
+         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.has_next_page)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~artifact ~versions ~has_next_page () =
+    { artifact; versions; has_next_page }
+end
+
+module Create_or_update_pull_request_artifact_body_type = struct
+  type t = Generic | Embedded_html | Other of string
+
+  let of_string = function
+    | "generic" -> Generic
+    | "embedded_html" -> Embedded_html
+    | s -> Other s
+
+  let to_string = function
+    | Generic -> "generic"
+    | Embedded_html -> "embedded_html"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_or_update_pull_request_artifact_body_type"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_or_update_pull_request_artifact_body = struct
+  type t = {
+    type_ : Create_or_update_pull_request_artifact_body_type.t option;
+    body : string;
+    commit_oid : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_or_update_pull_request_artifact_body"
+      (fun type_ body commit_oid -> { type_; body; commit_oid })
+    |> Jsont.Object.mem "type"
+         (Jsont.option Create_or_update_pull_request_artifact_body_type.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
+    |> Jsont.Object.mem "commit_oid" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.commit_oid)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?type_ ~body ?commit_oid () = { type_; body; commit_oid }
+end
+
+module Update_pull_request_artifact_body = struct
+  type t = { body : string option; commit_oid : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Update_pull_request_artifact_body"
+      (fun body commit_oid -> { body; commit_oid })
+    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.body)
+    |> Jsont.Object.mem "commit_oid" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.commit_oid)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?body ?commit_oid () = { body; commit_oid }
 end
 
 module List_review_comments_sort = struct
@@ -1165,6 +1265,108 @@ let update ~owner ~repo ~pull_number ~body () =
          ])
     ~body:(Openapi_runtime.Json_body (Update_body.jsont, body))
     ~response:(Openapi_runtime.Json Pull_request.jsont) ()
+
+let list_pull_request_artifacts ~owner ~repo ~pull_number ?commit_oid ?page
+    ?per_page () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/pulls/";
+           Openapi_runtime.path_segment (Stdlib.string_of_int pull_number);
+           "/artifacts";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "commit_oid" Stdlib.Fun.id commit_oid;
+           Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+         ])
+    ~response:(Openapi_runtime.Json (Jsont.list Pull_request_artifact.jsont))
+    ()
+
+let get_pull_request_artifact ~owner ~repo ~pull_number ~identifier ?page
+    ?per_page () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/pulls/";
+           Openapi_runtime.path_segment (Stdlib.string_of_int pull_number);
+           "/artifacts/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id identifier);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Openapi_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Openapi_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+         ])
+    ~response:(Openapi_runtime.Json Get_pull_request_artifact_response.jsont) ()
+
+let create_or_update_pull_request_artifact ~owner ~repo ~pull_number ~identifier
+    ~body () =
+  Openapi_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/pulls/";
+           Openapi_runtime.path_segment (Stdlib.string_of_int pull_number);
+           "/artifacts/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id identifier);
+         ])
+    ~body:
+      (Openapi_runtime.Json_body
+         (Create_or_update_pull_request_artifact_body.jsont, body))
+    ~response:(Openapi_runtime.Json Pull_request_artifact.jsont) ()
+
+let update_pull_request_artifact ~owner ~repo ~pull_number ~identifier ~body ()
+    =
+  Openapi_runtime.make ~meth:`PATCH
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/pulls/";
+           Openapi_runtime.path_segment (Stdlib.string_of_int pull_number);
+           "/artifacts/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id identifier);
+         ])
+    ~body:
+      (Openapi_runtime.Json_body (Update_pull_request_artifact_body.jsont, body))
+    ~response:(Openapi_runtime.Json Pull_request_artifact.jsont) ()
+
+let delete_pull_request_artifact ~owner ~repo ~pull_number ~identifier () =
+  Openapi_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/pulls/";
+           Openapi_runtime.path_segment (Stdlib.string_of_int pull_number);
+           "/artifacts/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id identifier);
+         ])
+    ~response:Openapi_runtime.Empty ()
 
 let list_review_comments ~owner ~repo ~pull_number ?sort ?direction ?since
     ?per_page ?page () =

@@ -4904,28 +4904,62 @@ module Per = struct
   let jsont = Jsont.map ~kind:"Per" ~dec:of_string ~enc:to_string Jsont.string
 end
 
+module Transfer_body_custom_properties_value = struct
+  type t = String of string | List of string list | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Openapi_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+            (Jsont.list Jsont.string) (fun x -> List x);
+        ]
+    in
+    let enc = function
+      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+      | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Transfer_body_custom_properties_value" ~dec ~enc Jsont.json
+end
+
 module Transfer_body = struct
   type t = {
     new_owner : string;
     new_name : string option;
+    custom_properties :
+      Transfer_body_custom_properties_value.t option
+      Openapi_runtime.String_map.t
+      option;
     team_ids : int64 list option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Transfer_body" (fun new_owner new_name team_ids ->
-        { new_owner; new_name; team_ids })
+    Jsont.Object.map ~kind:"Transfer_body"
+      (fun new_owner new_name custom_properties team_ids ->
+        { new_owner; new_name; custom_properties; team_ids })
     |> Jsont.Object.mem "new_owner" (Openapi_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.new_owner)
     |> Jsont.Object.mem "new_name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.new_name)
+    |> Jsont.Object.mem "custom_properties"
+         (Jsont.option
+            (Jsont.Object.as_string_map
+               (Jsont.option Transfer_body_custom_properties_value.jsont)))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.custom_properties)
     |> Jsont.Object.mem "team_ids"
          (Jsont.option (Jsont.list Openapi_runtime.int64))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.team_ids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~new_owner ?new_name ?team_ids () = { new_owner; new_name; team_ids }
+  let make ~new_owner ?new_name ?custom_properties ?team_ids () =
+    { new_owner; new_name; custom_properties; team_ids }
 end
 
 module Create_using_template_body = struct

@@ -403,6 +403,114 @@ Example: [https://github.com/octocat/Hello-World/actions/runs/31745613608/job/94
   (** A {!type-t}, from its fields. *)
 end
 
+(** The overall status of the dry run.
+
+@canonical Github_api.Secret_scanning_custom_pattern_bulk_dry_run_status_status *)
+module Secret_scanning_custom_pattern_bulk_dry_run_status_status : sig
+  type t =
+    | Pending
+    | In_progress
+    | Completed
+    | Failed
+    | Cancelled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The status of the dry run for this pattern.
+
+@canonical Github_api.Secret_scanning_custom_pattern_dry_run_result_status *)
+module Secret_scanning_custom_pattern_dry_run_result_status : sig
+  type t =
+    | Pending
+    | In_progress
+    | Completed
+    | Failed
+    | Cancelled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The result of a dry run for a single secret scanning custom pattern.
+
+@canonical Github_api.Secret_scanning_custom_pattern_dry_run_result *)
+module Secret_scanning_custom_pattern_dry_run_result : sig
+  type t = {
+    id : int64;  (** The ID of the custom pattern. *)
+    name : string;  (** The current name of the custom pattern. *)
+    custom_pattern_version : string option;
+        (** The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update. *)
+    status : Secret_scanning_custom_pattern_dry_run_result_status.t;
+        (** The status of the dry run for this pattern. *)
+    match_count : int;  (** The number of matches found so far. *)
+    reason : string option;
+        (** Why the dry run for this pattern finished early. [result_cap_reached] means the match count reached the maximum that is recorded. [null] otherwise. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    id:int64 ->
+    name:string ->
+    ?custom_pattern_version:string ->
+    status:Secret_scanning_custom_pattern_dry_run_result_status.t ->
+    match_count:int ->
+    ?reason:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The status of a bulk dry run, including the dry run result for each custom pattern in the run.
+
+@canonical Github_api.Secret_scanning_custom_pattern_bulk_dry_run_status *)
+module Secret_scanning_custom_pattern_bulk_dry_run_status : sig
+  type t = {
+    dry_run_id : int64;  (** The ID of the dry run. *)
+    status : Secret_scanning_custom_pattern_bulk_dry_run_status_status.t;
+        (** The overall status of the dry run. *)
+    total_repos : int;
+        (** The number of repositories being scanned by the dry run. *)
+    started_at : Ptime.t option;
+        (** The date and time the dry run started in ISO 8601 format. [null] if it has not started. *)
+    finished_at : Ptime.t option;
+        (** The date and time the dry run finished in ISO 8601 format. [null] if it has not finished. *)
+    patterns : Secret_scanning_custom_pattern_dry_run_result.t list;
+        (** The results for each custom pattern in the dry run. Deleted patterns are not included. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    dry_run_id:int64 ->
+    status:Secret_scanning_custom_pattern_bulk_dry_run_status_status.t ->
+    total_repos:int ->
+    ?started_at:Ptime.t ->
+    ?finished_at:Ptime.t ->
+    patterns:Secret_scanning_custom_pattern_dry_run_result.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [metadata] member of {!Github_api.Secret_scanning_alert_with_metadata.t}.
 
 @canonical Github_api.Secret_scanning_alert_metadata_item *)

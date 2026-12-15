@@ -2,6 +2,72 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
+(** The workflow job. Many [workflow_job] keys, such as [head_sha], [conclusion], and [started_at] are the same as those in a {{:#check_run} [check_run]} object.
+
+@canonical Github_api.Webhook_workflow_job_completed_workflow_job *)
+module Webhook_workflow_job_completed_workflow_job : sig
+  type t = {
+    check_run_url : string;
+    completed_at : string;
+    conclusion :
+      Schemas_webhooks_8.Webhook_workflow_job_completed_workflow_job_conclusion
+      .t;
+    created_at : string;  (** The time that the job created. *)
+    head_sha : string;
+    html_url : string;
+    id : int64;
+    labels : string option list;
+    name : string;
+    node_id : string;
+    run_attempt : int;
+    run_id : int64;
+    run_url : string;
+    runner_group_id : float option;
+    runner_group_name : string option;
+    runner_id : float option;
+    runner_name : string option;
+    started_at : string;
+    status : string;
+    head_branch : string option;  (** The name of the current branch. *)
+    workflow_name : string option;  (** The name of the workflow. *)
+    steps : Jsont.json option list;
+    url : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    check_run_url:string ->
+    completed_at:string ->
+    conclusion:
+      Schemas_webhooks_8.Webhook_workflow_job_completed_workflow_job_conclusion
+      .t ->
+    created_at:string ->
+    head_sha:string ->
+    html_url:string ->
+    id:int64 ->
+    labels:string option list ->
+    name:string ->
+    node_id:string ->
+    run_attempt:int ->
+    run_id:int64 ->
+    run_url:string ->
+    ?runner_group_id:float ->
+    ?runner_group_name:string ->
+    ?runner_id:float ->
+    ?runner_name:string ->
+    started_at:string ->
+    status:string ->
+    ?head_branch:string ->
+    ?workflow_name:string ->
+    steps:Jsont.json option list ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** @canonical Github_api.Webhook_workflow_job_completed *)
 module Webhook_workflow_job_completed : sig
   type t = {
@@ -15,8 +81,7 @@ module Webhook_workflow_job_completed : sig
     repository : Schemas_webhooks.Repository_webhooks.t;
         (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
     sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-    workflow_job :
-      Schemas_webhooks_8.Webhook_workflow_job_completed_workflow_job.t;
+    workflow_job : Webhook_workflow_job_completed_workflow_job.t;
     deployment : Schemas_a74f0318.Deployment.t option;
         (** A request for a specific ref(branch,sha,tag) to be deployed *)
   }
@@ -30,8 +95,7 @@ module Webhook_workflow_job_completed : sig
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
     repository:Schemas_webhooks.Repository_webhooks.t ->
     sender:Schemas_9dead1de.Simple_user.t ->
-    workflow_job:
-      Schemas_webhooks_8.Webhook_workflow_job_completed_workflow_job.t ->
+    workflow_job:Webhook_workflow_job_completed_workflow_job.t ->
     ?deployment:Schemas_a74f0318.Deployment.t ->
     unit ->
     t

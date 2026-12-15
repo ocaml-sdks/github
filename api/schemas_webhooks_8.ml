@@ -2150,6 +2150,70 @@ module Webhook_secret_scanning_alert_validated = struct
     }
 end
 
+module Webhook_secret_scanning_custom_pattern_bulk_dry_run_completed = struct
+  type t = {
+    action : string;
+    dry_run :
+      Schemas_96276ea3.Secret_scanning_custom_pattern_bulk_dry_run_status.t;
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+    installation : Schemas_webhooks.Simple_installation.t option;
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+    repository : Schemas_webhooks.Repository_webhooks.t option;
+    sender : Schemas_9dead1de.Simple_user.t;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Webhook_secret_scanning_custom_pattern_bulk_dry_run_completed"
+      (fun
+        action dry_run enterprise installation organization repository sender ->
+        {
+          action;
+          dry_run;
+          enterprise;
+          installation;
+          organization;
+          repository;
+          sender;
+        })
+    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+    |> Jsont.Object.mem "dry_run"
+         Schemas_96276ea3.Secret_scanning_custom_pattern_bulk_dry_run_status
+         .jsont ~enc:(fun (r : t) -> r.dry_run)
+    |> Jsont.Object.mem "enterprise"
+         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enterprise)
+    |> Jsont.Object.mem "installation"
+         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.installation)
+    |> Jsont.Object.mem "organization"
+         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.organization)
+    |> Jsont.Object.mem "repository"
+         (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.repository)
+    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+         ~enc:(fun (r : t) -> r.sender)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dry_run ?enterprise ?installation ?organization ?repository ~sender
+      () =
+    {
+      action = "bulk_dry_run_completed";
+      dry_run;
+      enterprise;
+      installation;
+      organization;
+      repository;
+      sender;
+    }
+end
+
 module Webhook_secret_scanning_scan_completed_type = struct
   type t =
     | Backfill
@@ -6032,170 +6096,4 @@ module Webhook_workflow_job_completed_workflow_job_conclusion = struct
   let jsont =
     Jsont.map ~kind:"Webhook_workflow_job_completed_workflow_job_conclusion"
       ~dec:of_string ~enc:to_string Jsont.string
-end
-
-module Webhook_workflow_job_completed_workflow_job = struct
-  type t = {
-    check_run_url : string;
-    completed_at : string;
-    conclusion : Webhook_workflow_job_completed_workflow_job_conclusion.t;
-    created_at : string;
-    head_sha : string;
-    html_url : string;
-    id : int64;
-    labels : string option list;
-    name : string;
-    node_id : string;
-    run_attempt : int;
-    run_id : int64;
-    run_url : string;
-    runner_group_id : float option;
-    runner_group_name : string option;
-    runner_id : float option;
-    runner_name : string option;
-    started_at : string;
-    status : string;
-    head_branch : string option;
-    workflow_name : string option;
-    steps : Jsont.json option list;
-    url : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Webhook_workflow_job_completed_workflow_job"
-      (fun
-        check_run_url
-        completed_at
-        conclusion
-        created_at
-        head_sha
-        html_url
-        id
-        labels
-        name
-        node_id
-        run_attempt
-        run_id
-        run_url
-        runner_group_id
-        runner_group_name
-        runner_id
-        runner_name
-        started_at
-        status
-        head_branch
-        workflow_name
-        steps
-        url
-      ->
-        {
-          check_run_url;
-          completed_at;
-          conclusion;
-          created_at;
-          head_sha;
-          html_url;
-          id;
-          labels;
-          name;
-          node_id;
-          run_attempt;
-          run_id;
-          run_url;
-          runner_group_id;
-          runner_group_name;
-          runner_id;
-          runner_name;
-          started_at;
-          status;
-          head_branch;
-          workflow_name;
-          steps;
-          url;
-        })
-    |> Jsont.Object.mem "check_run_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.check_run_url)
-    |> Jsont.Object.mem "completed_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.completed_at)
-    |> Jsont.Object.mem "conclusion"
-         Webhook_workflow_job_completed_workflow_job_conclusion.jsont
-         ~enc:(fun (r : t) -> r.conclusion)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "head_sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.head_sha)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "labels"
-         (Openapi_runtime.lenient [] (Jsont.list (Jsont.option Jsont.string)))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "run_attempt" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.run_attempt)
-    |> Jsont.Object.mem "run_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.run_id)
-    |> Jsont.Object.mem "run_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.run_url)
-    |> Jsont.Object.mem "runner_group_id" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.runner_group_id)
-    |> Jsont.Object.mem "runner_group_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.runner_group_name)
-    |> Jsont.Object.mem "runner_id" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.runner_id)
-    |> Jsont.Object.mem "runner_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.runner_name)
-    |> Jsont.Object.mem "started_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.started_at)
-    |> Jsont.Object.mem "status" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "head_branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.head_branch)
-    |> Jsont.Object.mem "workflow_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workflow_name)
-    |> Jsont.Object.mem "steps"
-         (Openapi_runtime.lenient [] (Jsont.list (Jsont.option Jsont.json)))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.steps)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~check_run_url ~completed_at ~conclusion ~created_at ~head_sha
-      ~html_url ~id ~labels ~name ~node_id ~run_attempt ~run_id ~run_url
-      ?runner_group_id ?runner_group_name ?runner_id ?runner_name ~started_at
-      ~status ?head_branch ?workflow_name ~steps ~url () =
-    {
-      check_run_url;
-      completed_at;
-      conclusion;
-      created_at;
-      head_sha;
-      html_url;
-      id;
-      labels;
-      name;
-      node_id;
-      run_attempt;
-      run_id;
-      run_url;
-      runner_group_id;
-      runner_group_name;
-      runner_id;
-      runner_name;
-      started_at;
-      status;
-      head_branch;
-      workflow_name;
-      steps;
-      url;
-    }
 end

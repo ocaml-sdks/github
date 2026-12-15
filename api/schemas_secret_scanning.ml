@@ -577,6 +577,70 @@ module Secret_scanning_custom_pattern_state = struct
       ~enc:to_string Jsont.string
 end
 
+module Secret_scanning_custom_pattern_with_dry_run_dry_run_status = struct
+  type t =
+    | Pending
+    | In_progress
+    | Completed
+    | Failed
+    | Cancelled
+    | Other of string
+
+  let of_string = function
+    | "pending" -> Pending
+    | "in_progress" -> In_progress
+    | "completed" -> Completed
+    | "failed" -> Failed
+    | "cancelled" -> Cancelled
+    | s -> Other s
+
+  let to_string = function
+    | Pending -> "pending"
+    | In_progress -> "in_progress"
+    | Completed -> "completed"
+    | Failed -> "failed"
+    | Cancelled -> "cancelled"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Secret_scanning_custom_pattern_with_dry_run_dry_run_status"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Secret_scanning_custom_pattern_with_dry_run_dry_run = struct
+  type t = {
+    dry_run_id : int64 option;
+    status : Secret_scanning_custom_pattern_with_dry_run_dry_run_status.t;
+    match_count : int;
+    started_at : Ptime.t option;
+    finished_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Secret_scanning_custom_pattern_with_dry_run_dry_run"
+      (fun dry_run_id status match_count started_at finished_at ->
+        { dry_run_id; status; match_count; started_at; finished_at })
+    |> Jsont.Object.mem "dry_run_id" (Jsont.option Openapi_runtime.int64)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dry_run_id)
+    |> Jsont.Object.mem "status"
+         Secret_scanning_custom_pattern_with_dry_run_dry_run_status.jsont
+         ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "match_count" (Openapi_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.match_count)
+    |> Jsont.Object.mem "started_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.started_at)
+    |> Jsont.Object.mem "finished_at"
+         (Openapi_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.finished_at)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?dry_run_id ~status ~match_count ?started_at ?finished_at () =
+    { dry_run_id; status; match_count; started_at; finished_at }
+end
+
 module Secret_scanning_custom_pattern_with_dry_run = struct
   type t = {
     id : int64;
@@ -592,6 +656,7 @@ module Secret_scanning_custom_pattern_with_dry_run = struct
     custom_pattern_version : string option;
     created_at : Ptime.t option;
     updated_at : Ptime.t option;
+    dry_run : Secret_scanning_custom_pattern_with_dry_run_dry_run.t option;
   }
 
   let jsont =
@@ -610,6 +675,7 @@ module Secret_scanning_custom_pattern_with_dry_run = struct
         custom_pattern_version
         created_at
         updated_at
+        dry_run
       ->
         {
           id;
@@ -625,6 +691,7 @@ module Secret_scanning_custom_pattern_with_dry_run = struct
           custom_pattern_version;
           created_at;
           updated_at;
+          dry_run;
         })
     |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
          ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
@@ -664,11 +731,15 @@ module Secret_scanning_custom_pattern_with_dry_run = struct
          (Openapi_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "dry_run"
+         (Jsont.option Secret_scanning_custom_pattern_with_dry_run_dry_run.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dry_run)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~id ~name ~pattern ~slug ~state ~push_protection_enabled
       ?start_delimiter ?end_delimiter ?must_match ?must_not_match
-      ?custom_pattern_version ?created_at ?updated_at () =
+      ?custom_pattern_version ?created_at ?updated_at ?dry_run () =
     {
       id;
       name;
@@ -683,6 +754,7 @@ module Secret_scanning_custom_pattern_with_dry_run = struct
       custom_pattern_version;
       created_at;
       updated_at;
+      dry_run;
     }
 end
 
@@ -871,6 +943,25 @@ module Secret_scanning_custom_pattern_to_delete = struct
       custom_pattern_version =
         Stdlib.Option.map Stdlib.Option.some custom_pattern_version;
     }
+end
+
+module Secret_scanning_custom_pattern_to_dry_run = struct
+  type t = { pattern_id : int64; custom_pattern_version : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Secret_scanning_custom_pattern_to_dry_run"
+      (fun pattern_id custom_pattern_version ->
+        { pattern_id; custom_pattern_version })
+    |> Jsont.Object.mem "pattern_id"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.pattern_id)
+    |> Jsont.Object.mem "custom_pattern_version" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.custom_pattern_version)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~pattern_id ?custom_pattern_version () =
+    { pattern_id; custom_pattern_version }
 end
 
 module Secret_scanning_custom_pattern_to_update = struct
