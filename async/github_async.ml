@@ -4,18 +4,11 @@ include Openapi_async.Make (Github_api.Api)
 module Graphql = struct
   include Graphql_select_openapi.Make (Runner)
 
-  let cost = Graphql_select.Cost.github ()
+  module Client = struct
+    include Client
 
-  let drain_all client ?base_url ?path ?compact ?operation_name ?batch
-      ?(cost = cost) pages =
-    drain_all client ?base_url ?path ?compact ?operation_name ?batch ~cost pages
-
-  let lookup client ?base_url ?path ?compact ?operation_name ?batch
-      ?(cost = cost) nodes ids =
-    lookup client ?base_url ?path ?compact ?operation_name ?batch ~cost nodes
-      ids
-
-  let fetch client ?base_url ?path ?compact ?operation_name ?batch ?ids
-      ?(cost = cost) t =
-    fetch client ?base_url ?path ?compact ?operation_name ?batch ?ids ~cost t
+    let make ?path ?compact ?batch ?ids ?(cost = Graphql_select.Cost.github ())
+        ?on_budget runner =
+      make ?path ?compact ?batch ?ids ~cost ?on_budget runner
+  end
 end

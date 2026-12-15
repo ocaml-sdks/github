@@ -13,9 +13,11 @@
 include Openapi_async.S
 
 module Graphql : module type of Graphql_select_openapi.Make (Runner)
-(** GraphQL queries, sent by the same clients as REST operations. Build
-    a query with graphql-select and the modules of [github-graphql], and
-    send it with [Graphql.query client query]. Its [drain_all], [fetch]
-    and [lookup] keep each request under GitHub's limit of 500,000 nodes,
-    as [Graphql_select.Cost.github] counts them, unless given another
-    [~cost]. *)
+(** GraphQL queries, sent with the credentials, retries and pacing of a
+    REST client. Build a query with graphql-select and the modules of
+    [github-graphql], make a GraphQL client with
+    [Graphql.Client.make client], and send the query with
+    [Graphql.query graphql query]. By default, the GraphQL client's
+    [drain_all], [fetch] and [lookup] keep each request under GitHub's
+    limit of 500,000 nodes, as [Graphql_select.Cost.github] counts them;
+    [Client.make ~cost] gives another rule. *)

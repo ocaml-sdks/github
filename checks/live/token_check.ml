@@ -33,6 +33,7 @@ let () =
   | Some _ -> ()
 
 let client = Gh.Client.from_env ~cache:(Openapi_runner.Cache.lru ()) ~log ()
+let gql = Gh.Graphql.Client.make client
 
 let rest : type a. string -> a Openapi_runtime.op -> (a -> string) -> unit Lwt.t
     =
@@ -43,10 +44,10 @@ let rest : type a. string -> a Openapi_runtime.op -> (a -> string) -> unit Lwt.t
   | Error e -> fail name Openapi_runner.pp_error e
 
 let graphql name q show =
-  let+ r = Gh.Graphql.query client q in
+  let+ r = Gh.Graphql.query gql q in
   match r with
   | Ok v -> Printf.printf "ok    %s: %s\n%!" name (show v)
-  | Error e -> fail name G.pp_failure e
+  | Error e -> fail name G.Failure.pp e
 
 let main () =
   print_endline "== REST";
@@ -114,16 +115,16 @@ let main () =
     incr pages;
     Lwt.return (acc + List.length l)
   in
-  let* r = Gh.Graphql.fold_pages client (open_issues ~name:"dune") count 0 in
+  let* r = Gh.Graphql.fold_pages gql (open_issues ~name:"dune") count 0 in
   (match r with
   | Ok n ->
       Printf.printf
         "ok    fold_pages, ocaml/dune's open issues: %d in %d pages\n%!" n
         !pages
-  | Error e -> fail "fold_pages" G.pp_failure e);
+  | Error e -> fail "fold_pages" G.Failure.pp e);
   pages := 0;
   let* r =
-    Gh.Graphql.fold_pages client
+    Gh.Graphql.fold_pages gql
       (open_issues ~name:"no-such-repository-x7q")
       count 0
   in
@@ -136,13 +137,13 @@ let main () =
         n !pages
   | Error e ->
       Format.printf "note  fold_pages, a repository that does not exist: %a@."
-        G.pp_failure e);
+        G.Failure.pp e);
   print_endline "== GraphQL pages";
   (* Each issue that has more than one label gets the others with queries
      of its own, through node(id:): they must be those that a page of 100
      gives, in the same order. *)
   let* r =
-    Gh.Graphql.query client
+    Gh.Graphql.query gql
       (Query.repository ~owner:"ocaml" ~name:"dune"
          (Repository.issues_paged ~first:5 ~states:[ `OPEN ]
             (let+ number = Issue.number
@@ -153,7 +154,7 @@ let main () =
   let numbers (l : (int * _ * _) list) = List.map (fun (n, _, _) -> n) l in
   let* () =
     match r with
-    | Error e -> Lwt.return (fail "issues_paged" G.pp_failure e)
+    | Error e -> Lwt.return (fail "issues_paged" G.Failure.pp e)
     | Ok None ->
         Lwt.return (fail "issues_paged" Format.pp_print_string "no repository")
     | Ok (Some issues) -> (
@@ -162,7 +163,7 @@ let main () =
           Lwt_list.iter_s
             (fun (number, all, page) ->
               let* r =
-                Gh.Graphql.fold_next client page
+                Gh.Graphql.fold_next gql page
                   (fun acc l ->
                     incr pages;
                     Lwt.return (acc @ l))
@@ -183,7 +184,7 @@ let main () =
                   Lwt.return
                     (fail
                        (Printf.sprintf "labels_paged, issue #%d" number)
-                       G.pp_failure e))
+                       G.Failure.pp e))
             issues.items
         in
         let n = List.length issues.items in
@@ -197,11 +198,11 @@ let main () =
             Lwt.return
               (fail "issues_paged" Format.pp_print_string "no next page")
         | Some q -> (
-            let* r = Gh.Graphql.query client q in
+            let* r = Gh.Graphql.query gql q in
             Lwt.return
             @@
             match r with
-            | Error e -> fail "issues_paged, the next page" G.pp_failure e
+            | Error e -> fail "issues_paged, the next page" G.Failure.pp e
             | Ok next ->
                 let first = numbers issues.items
                 and second = numbers next.items in
@@ -222,21 +223,21 @@ let main () =
     Query.search_paged ~first:3 ~query:"repo:ocaml/dune is:issue" ~type_:`ISSUE
       (Search_result_item.on_issue Issue.number)
   in
-  let* r = Gh.Graphql.query client search in
+  let* r = Gh.Graphql.query gql search in
   let* () =
     match r with
-    | Error e -> Lwt.return (fail "search_paged" G.pp_failure e)
+    | Error e -> Lwt.return (fail "search_paged" G.Failure.pp e)
     | Ok first -> (
         match first.next with
         | None ->
             Lwt.return
               (fail "search_paged" Format.pp_print_string "no next page")
         | Some q -> (
-            let* r = Gh.Graphql.query client q in
+            let* r = Gh.Graphql.query gql q in
             Lwt.return
             @@
             match r with
-            | Error e -> fail "search_paged, the next page" G.pp_failure e
+            | Error e -> fail "search_paged, the next page" G.Failure.pp e
             | Ok second ->
                 let ids l = List.filter_map Fun.id l in
                 let a = ids first.items and b = ids second.items in

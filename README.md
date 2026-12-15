@@ -128,20 +128,21 @@ let query =
            (number, title, author))))
 
 let print_issues () =
-  let client = Github_lwt.Client.from_env () in
+  let graphql = Github_lwt.Graphql.Client.make (Github_lwt.Client.from_env ()) in
   Lwt_main.run
     (let open Lwt.Syntax in
-     let+ r = Github_lwt.Graphql.query client query in
+     let+ r = Github_lwt.Graphql.query graphql query in
      match r with
      | Ok (Some issues) ->
          List.iter
            (fun (n, title, author) -> Printf.printf "#%d %s (%s)\n" n title (Option.value author ~default:"ghost"))
            issues
      | Ok None -> print_endline "No such repository"
-     | Error e -> Format.eprintf "%a@." Graphql_select_openapi.pp_failure e)
+     | Error e -> Format.eprintf "%a@." Graphql_select_openapi.Failure.pp e)
 ```
 
-The query's type follows the schema: `repository` may be `null`, so the
+`Graphql.Client.make` makes a GraphQL client from a REST client, whose
+token, retries and pacing it uses. The query's type follows the schema: `repository` may be `null`, so the
 result is an option, and so is an issue's author, which may be a deleted
 account. The program needs `github-graphql` and `graphql-select-openapi`
 too. GitHub's GraphQL API needs a token, even for public data.
@@ -152,6 +153,7 @@ and `Github_lwt.Graphql.drain` runs those queries. `Graphql.drain_all`
 gets the next pages of the labels of many issues in one request, and
 puts no more queries in a request than GitHub's limit of 500,000 nodes
 allows, as `Graphql_select.Cost.github` counts them. A lower limit,
+given to `Graphql.Client.make` as
 `~cost:(Graphql_select.Cost.github ~max:50_000 ())`, makes smaller
 requests.
 

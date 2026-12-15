@@ -48,8 +48,8 @@ let all client ~owner ~name =
             issues labels (Ok []))
 
 let main owner name =
-  let client = Gh.Client.from_env () in
-  let+ r = all client ~owner ~name in
+  let graphql = Gh.Graphql.Client.make (Gh.Client.from_env ()) in
+  let+ r = all graphql ~owner ~name in
   match r with
   | Ok issues ->
       List.iter
@@ -57,7 +57,7 @@ let main owner name =
           Printf.printf "#%d %s%s\n" n title
             (if labels = [] then "" else " [" ^ String.concat ", " labels ^ "]"))
         issues
-  | Error f -> Format.eprintf "%a@." Graphql_select_openapi.pp_failure f
+  | Error f -> Format.eprintf "%a@." Graphql_select_openapi.Failure.pp f
 
 let () =
   match Sys.argv with
