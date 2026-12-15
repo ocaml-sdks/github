@@ -2169,6 +2169,52 @@ module List_available_repo_automation_triggers_response_item = struct
     { id; title; description; fields }
 end
 
+module Get_repo_automation_configuration_response = struct
+  type t = {
+    automations_enabled : bool;
+    can_manage_automations : bool;
+    allow_read_access_triggers : bool;
+    require_trigger_scoped_writes : bool;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Get_repo_automation_configuration_response"
+      (fun
+        automations_enabled
+        can_manage_automations
+        allow_read_access_triggers
+        require_trigger_scoped_writes
+      ->
+        {
+          automations_enabled;
+          can_manage_automations;
+          allow_read_access_triggers;
+          require_trigger_scoped_writes;
+        })
+    |> Jsont.Object.mem "automations_enabled"
+         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.automations_enabled)
+    |> Jsont.Object.mem "can_manage_automations"
+         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.can_manage_automations)
+    |> Jsont.Object.mem "allow_read_access_triggers"
+         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.allow_read_access_triggers)
+    |> Jsont.Object.mem "require_trigger_scoped_writes"
+         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.require_trigger_scoped_writes)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~automations_enabled ~can_manage_automations
+      ~allow_read_access_triggers ~require_trigger_scoped_writes () =
+    {
+      automations_enabled;
+      can_manage_automations;
+      allow_read_access_triggers;
+      require_trigger_scoped_writes;
+    }
+end
+
 module Get_repo_automation_response = Create_repo_automation_response
 
 module Edit_repo_automation_body = struct
@@ -3210,6 +3256,20 @@ let list_available_repo_automation_triggers ~owner ~repo () =
       (Openapi_runtime.Json
          (Jsont.list List_available_repo_automation_triggers_response_item.jsont))
     ()
+
+let get_repo_automation_configuration ~owner ~repo () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/agents/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/automations/configuration";
+         ])
+    ~response:
+      (Openapi_runtime.Json Get_repo_automation_configuration_response.jsont) ()
 
 let get_repo_automation ~owner ~repo ~automation_id ?is_tag_membership_included
     () =

@@ -859,6 +859,16 @@ module Secret_scanning_alert_location : sig
         (** An action that these bindings do not know, with its payload. *)
 end
 
+(** The actions of the [secret_scanning_custom_pattern] event. *)
+module Secret_scanning_custom_pattern : sig
+  type t =
+    | Bulk_dry_run_completed of
+        Github_api.Webhook_secret_scanning_custom_pattern_bulk_dry_run_completed
+        .t  (** A bulk dry run of secret scanning custom patterns completed. *)
+    | Other of Jsont.json
+        (** An action that these bindings do not know, with its payload. *)
+end
+
 (** The actions of the [secret_scanning_scan] event. *)
 module Secret_scanning_scan : sig
   type t =
@@ -1073,6 +1083,8 @@ type t =
       (** The [secret_scanning_alert] event. *)
   | Secret_scanning_alert_location of Secret_scanning_alert_location.t
       (** The [secret_scanning_alert_location] event. *)
+  | Secret_scanning_custom_pattern of Secret_scanning_custom_pattern.t
+      (** The [secret_scanning_custom_pattern] event. *)
   | Secret_scanning_scan of Secret_scanning_scan.t
       (** The [secret_scanning_scan] event. *)
   | Security_advisory of Security_advisory.t

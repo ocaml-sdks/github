@@ -225,6 +225,58 @@ module Secret_scanning_custom_pattern_state : sig
   (** JSON codec. *)
 end
 
+(** The status of the dry run.
+
+@canonical Github_api.Secret_scanning_custom_pattern_with_dry_run_dry_run_status *)
+module Secret_scanning_custom_pattern_with_dry_run_dry_run_status : sig
+  type t =
+    | Pending
+    | In_progress
+    | Completed
+    | Failed
+    | Cancelled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The most recent dry run of the custom pattern. [null] if the custom pattern has no dry run.
+
+@canonical Github_api.Secret_scanning_custom_pattern_with_dry_run_dry_run *)
+module Secret_scanning_custom_pattern_with_dry_run_dry_run : sig
+  type t = {
+    dry_run_id : int64 option;
+        (** The ID of the bulk dry run this dry run belongs to. [null] if it was not part of a bulk dry run. *)
+    status : Secret_scanning_custom_pattern_with_dry_run_dry_run_status.t;
+        (** The status of the dry run. *)
+    match_count : int;  (** The number of matches the dry run found. *)
+    started_at : Ptime.t option;
+        (** The date and time the dry run started in ISO 8601 format. [null] if it has not started. *)
+    finished_at : Ptime.t option;
+        (** The date and time the dry run finished in ISO 8601 format. [null] if it has not finished. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?dry_run_id:int64 ->
+    status:Secret_scanning_custom_pattern_with_dry_run_dry_run_status.t ->
+    match_count:int ->
+    ?started_at:Ptime.t ->
+    ?finished_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** A custom pattern for secret scanning.
 
 @canonical Github_api.Secret_scanning_custom_pattern_with_dry_run *)
@@ -253,6 +305,8 @@ module Secret_scanning_custom_pattern_with_dry_run : sig
         (** The date and time the custom pattern was created in ISO 8601 format. *)
     updated_at : Ptime.t option;
         (** The date and time the custom pattern was last updated in ISO 8601 format. *)
+    dry_run : Secret_scanning_custom_pattern_with_dry_run_dry_run.t option;
+        (** The most recent dry run of the custom pattern. [null] if the custom pattern has no dry run. *)
   }
 
   val jsont : t Jsont.t
@@ -272,6 +326,7 @@ module Secret_scanning_custom_pattern_with_dry_run : sig
     ?custom_pattern_version:string ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
+    ?dry_run:Secret_scanning_custom_pattern_with_dry_run_dry_run.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -371,6 +426,23 @@ module Secret_scanning_custom_pattern_to_delete : sig
         (** The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with custom_pattern_version = Some None }]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : pattern_id:int64 -> ?custom_pattern_version:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A custom pattern to dry run in a bulk operation.
+
+@canonical Github_api.Secret_scanning_custom_pattern_to_dry_run *)
+module Secret_scanning_custom_pattern_to_dry_run : sig
+  type t = {
+    pattern_id : int64;  (** The ID of the custom pattern to dry run. *)
+    custom_pattern_version : string option;
+        (** The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update. *)
   }
 
   val jsont : t Jsont.t

@@ -511,6 +511,14 @@ module Secret_scanning_alert_location = struct
     | Other of Jsont.json
 end
 
+module Secret_scanning_custom_pattern = struct
+  type t =
+    | Bulk_dry_run_completed of
+        Github_api.Webhook_secret_scanning_custom_pattern_bulk_dry_run_completed
+        .t
+    | Other of Jsont.json
+end
+
 module Secret_scanning_scan = struct
   type t =
     | Completed of Github_api.Webhook_secret_scanning_scan_completed.t
@@ -651,6 +659,7 @@ type t =
   | Repository_vulnerability_alert of Repository_vulnerability_alert.t
   | Secret_scanning_alert of Secret_scanning_alert.t
   | Secret_scanning_alert_location of Secret_scanning_alert_location.t
+  | Secret_scanning_custom_pattern of Secret_scanning_custom_pattern.t
   | Secret_scanning_scan of Secret_scanning_scan.t
   | Security_advisory of Security_advisory.t
   | Security_and_analysis of Github_api.Webhook_security_and_analysis.t
@@ -1569,6 +1578,16 @@ let decode ~event body =
       other body (fun j ->
           Secret_scanning_alert_location
             (Secret_scanning_alert_location.Other j))
+  | "secret_scanning_custom_pattern", Some "bulk_dry_run_completed" ->
+      payload
+        Github_api.Webhook_secret_scanning_custom_pattern_bulk_dry_run_completed
+        .jsont body (fun p ->
+          Secret_scanning_custom_pattern
+            (Secret_scanning_custom_pattern.Bulk_dry_run_completed p))
+  | "secret_scanning_custom_pattern", _ ->
+      other body (fun j ->
+          Secret_scanning_custom_pattern
+            (Secret_scanning_custom_pattern.Other j))
   | "secret_scanning_scan", Some "completed" ->
       payload Github_api.Webhook_secret_scanning_scan_completed.jsont body
         (fun p -> Secret_scanning_scan (Secret_scanning_scan.Completed p))
@@ -1745,6 +1764,7 @@ let event = function
   | Repository_vulnerability_alert _ -> "repository_vulnerability_alert"
   | Secret_scanning_alert _ -> "secret_scanning_alert"
   | Secret_scanning_alert_location _ -> "secret_scanning_alert_location"
+  | Secret_scanning_custom_pattern _ -> "secret_scanning_custom_pattern"
   | Secret_scanning_scan _ -> "secret_scanning_scan"
   | Security_advisory _ -> "security_advisory"
   | Security_and_analysis _ -> "security_and_analysis"
@@ -2113,6 +2133,11 @@ let action = function
   | Secret_scanning_alert_location (Secret_scanning_alert_location.Created _) ->
       Some "created"
   | Secret_scanning_alert_location (Secret_scanning_alert_location.Other j) ->
+      action_of j
+  | Secret_scanning_custom_pattern
+      (Secret_scanning_custom_pattern.Bulk_dry_run_completed _) ->
+      Some "bulk_dry_run_completed"
+  | Secret_scanning_custom_pattern (Secret_scanning_custom_pattern.Other j) ->
       action_of j
   | Secret_scanning_scan (Secret_scanning_scan.Completed _) -> Some "completed"
   | Secret_scanning_scan (Secret_scanning_scan.Other j) -> action_of j

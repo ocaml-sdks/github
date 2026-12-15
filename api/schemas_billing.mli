@@ -125,6 +125,22 @@ module Budget_budget_scope : sig
   (** JSON codec. *)
 end
 
+(** Type of the [budget_thresholds] member of {!Github_api.Budget.t}.
+
+@canonical Github_api.Budget_budget_thresholds_value *)
+module Budget_budget_thresholds_value : sig
+  type t = {
+    user_count : int;
+        (** The number of users who reached this consumption threshold. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : user_count:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [budget_alerting] member of {!Github_api.Budget.t}.
 
 @canonical Github_api.Budget_budget_alerting *)
@@ -171,7 +187,7 @@ Example: [true]. *)
 
 Example: [enterprise]. *)
     budget_entity_name : string option;
-        (** The name of the entity for the budget (enterprise does not require a name).
+        (** For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID. Enterprise scope does not include a name.
 
 Example: [octocat/hello-world]. *)
     user : string option;
@@ -180,6 +196,9 @@ Example: [octocat/hello-world]. *)
 Example: [octocat]. *)
     consumed_amount : float option;
         (** The amount consumed for a user-scoped budget, or for a multi-user budget when filtering by user. *)
+    budget_thresholds :
+      Budget_budget_thresholds_value.t Openapi_runtime.String_map.t option;
+        (** The number of users who reached each consumption threshold, keyed by threshold percentage. *)
     budget_product_sku : string;
         (** A single product or sku to apply the budget to. *)
     budget_alerting : Budget_budget_alerting.t;
@@ -203,6 +222,8 @@ Example: [2026-12-31]. *)
     ?budget_entity_name:string ->
     ?user:string ->
     ?consumed_amount:float ->
+    ?budget_thresholds:
+      Budget_budget_thresholds_value.t Openapi_runtime.String_map.t ->
     budget_product_sku:string ->
     budget_alerting:Budget_budget_alerting.t ->
     ?expires_at:Ptime.date ->
@@ -416,7 +437,7 @@ module Get_budget : sig
 
 Example: [enterprise]. *)
     budget_entity_name : string;
-        (** The name of the entity to apply the budget to
+        (** For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID.
 
 Example: [octocat/hello-world]. *)
     user : string option;
@@ -442,6 +463,10 @@ Example: [ProductPricing]. *)
         (** The current usage amount counted toward the budget. How usage is calculated may vary by budget type.
 
 Example: [12.5]. *)
+    budget_thresholds : string list Openapi_runtime.String_map.t option;
+        (** The logins of users who reached each consumption threshold, keyed by threshold percentage. *)
+    has_next_page : bool option;
+        (** Whether additional user states are available for the budget thresholds. *)
   }
 
   val jsont : t Jsont.t
@@ -458,6 +483,8 @@ Example: [12.5]. *)
     budget_type:string ->
     budget_alerting:Get_budget_budget_alerting.t ->
     ?consumed_amount:float ->
+    ?budget_thresholds:string list Openapi_runtime.String_map.t ->
+    ?has_next_page:bool ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

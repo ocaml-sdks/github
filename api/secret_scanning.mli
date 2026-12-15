@@ -27,6 +27,18 @@ module Secret_scanning_alert_with_metadata =
 module Secret_scanning_custom_pattern =
   Schemas_secret_scanning.Secret_scanning_custom_pattern
 
+module Secret_scanning_custom_pattern_bulk_dry_run_status =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_bulk_dry_run_status
+
+module Secret_scanning_custom_pattern_bulk_dry_run_status_status =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_bulk_dry_run_status_status
+
+module Secret_scanning_custom_pattern_dry_run_result =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_dry_run_result
+
+module Secret_scanning_custom_pattern_dry_run_result_status =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_dry_run_result_status
+
 module Secret_scanning_custom_pattern_state =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_state
 
@@ -36,11 +48,21 @@ module Secret_scanning_custom_pattern_to_create =
 module Secret_scanning_custom_pattern_to_delete =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_to_delete
 
+module Secret_scanning_custom_pattern_to_dry_run =
+  Schemas_secret_scanning.Secret_scanning_custom_pattern_to_dry_run
+
 module Secret_scanning_custom_pattern_to_update =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_to_update
 
 module Secret_scanning_custom_pattern_with_dry_run =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_with_dry_run
+
+module Secret_scanning_custom_pattern_with_dry_run_dry_run =
+  Schemas_secret_scanning.Secret_scanning_custom_pattern_with_dry_run_dry_run
+
+module Secret_scanning_custom_pattern_with_dry_run_dry_run_status =
+  Schemas_secret_scanning
+  .Secret_scanning_custom_pattern_with_dry_run_dry_run_status
 
 module Secret_scanning_first_detected_location =
   Schemas_secret_scanning.Secret_scanning_first_detected_location
@@ -213,6 +235,26 @@ module Push_protection : sig
   (** JSON codec. *)
 end
 
+(** Type of the [dry_run_status] parameter of {!val-list_org_custom_patterns} and {!val-list_repo_custom_patterns}. *)
+module Dry_run_status : sig
+  type t =
+    | Pending
+    | In_progress
+    | Completed
+    | Failed
+    | Cancelled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [sort] parameter of {!val-list_org_custom_patterns} and {!val-list_repo_custom_patterns}. *)
 module List_sort : sig
   type t =
@@ -297,6 +339,56 @@ module Bulk_delete_org_custom_patterns_body : sig
       Bulk_delete_org_custom_patterns_body_post_delete_action.t ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-bulk_dry_run_org_custom_patterns}. *)
+module Bulk_dry_run_org_custom_patterns_body : sig
+  type t = {
+    patterns : Secret_scanning_custom_pattern_to_dry_run.t list;
+        (** The list of custom patterns to dry run (maximum 100). *)
+    selected_repository_ids : int64 list option;
+        (** The IDs of the repositories to dry run the patterns against (minimum 1, maximum 10). If omitted, the dry run covers all repositories in the organization. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    patterns:Secret_scanning_custom_pattern_to_dry_run.t list ->
+    ?selected_repository_ids:int64 list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response of {!val-bulk_dry_run_org_custom_patterns}. *)
+module Bulk_dry_run_org_custom_patterns_response : sig
+  type t = {
+    dry_run_id : int64;  (** The ID of the dry run that was started. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : dry_run_id:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response of {!val-cancel_bulk_dry_run_org_custom_patterns}. *)
+module Cancel_bulk_dry_run_org_custom_patterns_response : sig
+  type t = {
+    dry_run_id : int64;  (** The ID of the dry run that is being cancelled. *)
+    status : string;
+        (** The status of the dry run. Always [cancelling].
+
+Always ["cancelling"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : dry_run_id:int64 -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -500,6 +592,39 @@ module Bulk_delete_repo_custom_patterns_body =
   Bulk_delete_org_custom_patterns_body
 (** Request body of {!val-bulk_delete_repo_custom_patterns}. *)
 
+(** Request body of {!val-bulk_dry_run_repo_custom_patterns}. *)
+module Bulk_dry_run_repo_custom_patterns_body : sig
+  type t = {
+    patterns : Secret_scanning_custom_pattern_to_dry_run.t list;
+        (** The list of custom patterns to dry run (maximum 100). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    patterns:Secret_scanning_custom_pattern_to_dry_run.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response of {!val-bulk_dry_run_repo_custom_patterns}. *)
+module Bulk_dry_run_repo_custom_patterns_response : sig
+  type t = {
+    dry_run_id : int64;
+        (** The ID of the repository dry-run scan that was started. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : dry_run_id:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Cancel_bulk_dry_run_repo_custom_patterns_response =
+  Cancel_bulk_dry_run_org_custom_patterns_response
+(** Response of {!val-cancel_bulk_dry_run_repo_custom_patterns}. *)
+
 (** Request body of {!val-create_push_protection_bypass}. *)
 module Create_push_protection_bypass_body : sig
   type t = {
@@ -604,6 +729,7 @@ val list_org_custom_patterns :
   org:string ->
   ?state:List_state.t ->
   ?push_protection:Push_protection.t ->
+  ?dry_run_status:Dry_run_status.t ->
   ?sort:List_sort.t ->
   ?direction:Direction.t ->
   ?before:string ->
@@ -624,6 +750,8 @@ Personal access tokens (classic) need the [read:org] scope to use this endpoint.
 @param state Filter custom patterns by state. When absent, returns patterns in all states.
 
 @param push_protection Filter custom patterns by whether push protection is enabled. When absent, returns patterns regardless of push protection status.
+
+@param dry_run_status Filter custom patterns by the status of their dry run. When absent, returns patterns regardless of dry run status.
 
 @param sort The property to sort the results by.
 
@@ -662,6 +790,59 @@ Personal access tokens (classic) need the [write:org] scope to use this endpoint
 {b Request:} [DELETE /orgs/{org}/secret-scanning/custom-patterns]
 
 @param org The organization name. The name is not case sensitive. *)
+
+val bulk_dry_run_org_custom_patterns :
+  org:string ->
+  body:Bulk_dry_run_org_custom_patterns_body.t ->
+  unit ->
+  Bulk_dry_run_org_custom_patterns_response.t Openapi_runtime.op
+(** Bulk dry run organization custom patterns.
+
+Starts a dry run for several unpublished secret scanning custom patterns in an organization. The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started.
+
+If [selected_repository_ids] is omitted, the dry run covers all repositories in the organization. Repositories that do not belong to the organization, or that do not have secret scanning enabled, are ignored.
+
+Personal access tokens (classic) need the [write:org] scope to use this endpoint.
+
+{b Request:} [POST /orgs/{org}/secret-scanning/custom-patterns/dry-runs]
+
+@param org The organization name. The name is not case sensitive. *)
+
+val get_bulk_dry_run_org_custom_patterns :
+  org:string ->
+  dry_run_id:int64 ->
+  unit ->
+  Secret_scanning_custom_pattern_bulk_dry_run_status.t Openapi_runtime.op
+(** Get bulk dry run status for organization custom patterns.
+
+Gets the status of a bulk dry run of secret scanning custom patterns in an organization, as well as the dry run result for each custom pattern in the run.
+
+Personal access tokens (classic) need the [read:org] scope to use this endpoint.
+
+{b Request:} [GET /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}]
+
+@param org The organization name. The name is not case sensitive.
+
+@param dry_run_id The ID of the dry run, as returned when the dry run was started. *)
+
+val cancel_bulk_dry_run_org_custom_patterns :
+  org:string ->
+  dry_run_id:int64 ->
+  unit ->
+  Cancel_bulk_dry_run_org_custom_patterns_response.t Openapi_runtime.op
+(** Cancel bulk dry run for organization custom patterns.
+
+Cancels a bulk dry run of secret scanning custom patterns in an organization. Cancellation is asynchronous: the response has a [status] of [cancelling] while the dry run is being stopped.
+
+A dry run that has already completed or been cancelled cannot be cancelled.
+
+Personal access tokens (classic) need the [write:org] scope to use this endpoint.
+
+{b Request:} [DELETE /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}]
+
+@param org The organization name. The name is not case sensitive.
+
+@param dry_run_id The ID of the dry run, as returned when the dry run was started. *)
 
 val update_org_custom_pattern :
   org:string ->
@@ -874,6 +1055,7 @@ val list_repo_custom_patterns :
   repo:string ->
   ?state:List_state.t ->
   ?push_protection:Push_protection.t ->
+  ?dry_run_status:Dry_run_status.t ->
   ?sort:List_sort.t ->
   ?direction:Direction.t ->
   ?before:string ->
@@ -898,6 +1080,8 @@ Fine-grained access tokens require the [administration:write] repository permiss
 @param state Filter custom patterns by state. When absent, returns patterns in all states.
 
 @param push_protection Filter custom patterns by whether push protection is enabled. When absent, returns patterns regardless of push protection status.
+
+@param dry_run_status Filter custom patterns by the status of their dry run. When absent, returns patterns regardless of dry run status.
 
 @param sort The property to sort the results by.
 
@@ -946,6 +1130,72 @@ Fine-grained access tokens require the [administration:write] repository permiss
 @param owner The account owner of the repository. The name is not case sensitive.
 
 @param repo The name of the repository without the [.git] extension. The name is not case sensitive. *)
+
+val bulk_dry_run_repo_custom_patterns :
+  owner:string ->
+  repo:string ->
+  body:Bulk_dry_run_repo_custom_patterns_body.t ->
+  unit ->
+  Bulk_dry_run_repo_custom_patterns_response.t Openapi_runtime.op
+(** Bulk dry run repository custom patterns.
+
+Starts a dry run for several unpublished secret scanning custom patterns in a repository. The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started.
+
+OAuth app tokens and personal access tokens (classic) need the [repo] scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the [public_repo] scope instead.
+
+Fine-grained access tokens require the [administration:write] repository permission.
+
+{b Request:} [POST /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive. *)
+
+val get_bulk_dry_run_repo_custom_patterns :
+  owner:string ->
+  repo:string ->
+  dry_run_id:int64 ->
+  unit ->
+  Secret_scanning_custom_pattern_bulk_dry_run_status.t Openapi_runtime.op
+(** Get bulk dry run status for repository custom patterns.
+
+Gets the status of a bulk dry run of secret scanning custom patterns in a repository, as well as the dry run result for each custom pattern in the run.
+
+OAuth app tokens and personal access tokens (classic) need the [repo] scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the [public_repo] scope instead.
+
+Fine-grained access tokens require the [administration:write] repository permission.
+
+{b Request:} [GET /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param dry_run_id The ID of the dry run, as returned when the dry run was started. *)
+
+val cancel_bulk_dry_run_repo_custom_patterns :
+  owner:string ->
+  repo:string ->
+  dry_run_id:int64 ->
+  unit ->
+  Cancel_bulk_dry_run_repo_custom_patterns_response.t Openapi_runtime.op
+(** Cancel bulk dry run for repository custom patterns.
+
+Cancels a bulk dry run of secret scanning custom patterns in a repository. Cancellation is asynchronous: the response has a [status] of [cancelling] while the dry run is being stopped.
+
+A dry run that has already completed or been cancelled cannot be cancelled.
+
+OAuth app tokens and personal access tokens (classic) need the [repo] scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the [public_repo] scope instead.
+
+Fine-grained access tokens require the [administration:write] repository permission.
+
+{b Request:} [DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param dry_run_id The ID of the dry run, as returned when the dry run was started. *)
 
 val update_repo_custom_pattern :
   owner:string ->

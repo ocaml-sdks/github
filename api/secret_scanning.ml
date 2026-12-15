@@ -25,6 +25,18 @@ module Secret_scanning_alert_with_metadata =
 module Secret_scanning_custom_pattern =
   Schemas_secret_scanning.Secret_scanning_custom_pattern
 
+module Secret_scanning_custom_pattern_bulk_dry_run_status =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_bulk_dry_run_status
+
+module Secret_scanning_custom_pattern_bulk_dry_run_status_status =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_bulk_dry_run_status_status
+
+module Secret_scanning_custom_pattern_dry_run_result =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_dry_run_result
+
+module Secret_scanning_custom_pattern_dry_run_result_status =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_dry_run_result_status
+
 module Secret_scanning_custom_pattern_state =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_state
 
@@ -34,11 +46,21 @@ module Secret_scanning_custom_pattern_to_create =
 module Secret_scanning_custom_pattern_to_delete =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_to_delete
 
+module Secret_scanning_custom_pattern_to_dry_run =
+  Schemas_secret_scanning.Secret_scanning_custom_pattern_to_dry_run
+
 module Secret_scanning_custom_pattern_to_update =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_to_update
 
 module Secret_scanning_custom_pattern_with_dry_run =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_with_dry_run
+
+module Secret_scanning_custom_pattern_with_dry_run_dry_run =
+  Schemas_secret_scanning.Secret_scanning_custom_pattern_with_dry_run_dry_run
+
+module Secret_scanning_custom_pattern_with_dry_run_dry_run_status =
+  Schemas_secret_scanning
+  .Secret_scanning_custom_pattern_with_dry_run_dry_run_status
 
 module Secret_scanning_first_detected_location =
   Schemas_secret_scanning.Secret_scanning_first_detected_location
@@ -206,6 +228,35 @@ module Push_protection = struct
     Jsont.map ~kind:"Push_protection" ~dec:of_string ~enc:to_string Jsont.string
 end
 
+module Dry_run_status = struct
+  type t =
+    | Pending
+    | In_progress
+    | Completed
+    | Failed
+    | Cancelled
+    | Other of string
+
+  let of_string = function
+    | "pending" -> Pending
+    | "in_progress" -> In_progress
+    | "completed" -> Completed
+    | "failed" -> Failed
+    | "cancelled" -> Cancelled
+    | s -> Other s
+
+  let to_string = function
+    | Pending -> "pending"
+    | In_progress -> "in_progress"
+    | Completed -> "completed"
+    | Failed -> "failed"
+    | Cancelled -> "cancelled"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Dry_run_status" ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module List_sort = struct
   type t = Created | Updated | Name | Other of string
 
@@ -297,6 +348,61 @@ module Bulk_delete_org_custom_patterns_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~patterns ?post_delete_action () = { patterns; post_delete_action }
+end
+
+module Bulk_dry_run_org_custom_patterns_body = struct
+  type t = {
+    patterns : Secret_scanning_custom_pattern_to_dry_run.t list;
+    selected_repository_ids : int64 list option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_dry_run_org_custom_patterns_body"
+      (fun patterns selected_repository_ids ->
+        { patterns; selected_repository_ids })
+    |> Jsont.Object.mem "patterns"
+         (Openapi_runtime.lenient []
+            (Jsont.list Secret_scanning_custom_pattern_to_dry_run.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.patterns)
+    |> Jsont.Object.mem "selected_repository_ids"
+         (Jsont.option (Jsont.list Openapi_runtime.int64))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.selected_repository_ids)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~patterns ?selected_repository_ids () =
+    { patterns; selected_repository_ids }
+end
+
+module Bulk_dry_run_org_custom_patterns_response = struct
+  type t = { dry_run_id : int64 }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_dry_run_org_custom_patterns_response"
+      (fun dry_run_id -> { dry_run_id })
+    |> Jsont.Object.mem "dry_run_id"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.dry_run_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dry_run_id () = { dry_run_id }
+end
+
+module Cancel_bulk_dry_run_org_custom_patterns_response = struct
+  type t = { dry_run_id : int64; status : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Cancel_bulk_dry_run_org_custom_patterns_response"
+      (fun dry_run_id status -> { dry_run_id; status })
+    |> Jsont.Object.mem "dry_run_id"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.dry_run_id)
+    |> Jsont.Object.mem "status" (Openapi_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dry_run_id () = { dry_run_id; status = "cancelling" }
 end
 
 module
@@ -550,6 +656,39 @@ module Bulk_create_repo_custom_patterns_response =
 module Bulk_delete_repo_custom_patterns_body =
   Bulk_delete_org_custom_patterns_body
 
+module Bulk_dry_run_repo_custom_patterns_body = struct
+  type t = { patterns : Secret_scanning_custom_pattern_to_dry_run.t list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_dry_run_repo_custom_patterns_body"
+      (fun patterns -> { patterns })
+    |> Jsont.Object.mem "patterns"
+         (Openapi_runtime.lenient []
+            (Jsont.list Secret_scanning_custom_pattern_to_dry_run.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.patterns)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~patterns () = { patterns }
+end
+
+module Bulk_dry_run_repo_custom_patterns_response = struct
+  type t = { dry_run_id : int64 }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Bulk_dry_run_repo_custom_patterns_response"
+      (fun dry_run_id -> { dry_run_id })
+    |> Jsont.Object.mem "dry_run_id"
+         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.dry_run_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~dry_run_id () = { dry_run_id }
+end
+
+module Cancel_bulk_dry_run_repo_custom_patterns_response =
+  Cancel_bulk_dry_run_org_custom_patterns_response
+
 module Create_push_protection_bypass_body = struct
   type t = {
     reason : Secret_scanning_push_protection_bypass_reason.t;
@@ -626,8 +765,8 @@ let list_alerts_for_org ~org ?state ?secret_type ?exclude_secret_types
          (Organization_secret_scanning_alert.jsont, Stdlib.Option.None))
     ()
 
-let list_org_custom_patterns ~org ?state ?push_protection ?sort ?direction
-    ?before ?after () =
+let list_org_custom_patterns ~org ?state ?push_protection ?dry_run_status ?sort
+    ?direction ?before ?after () =
   Openapi_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -642,6 +781,8 @@ let list_org_custom_patterns ~org ?state ?push_protection ?sort ?direction
            Openapi_runtime.Query.opt "state" List_state.to_string state;
            Openapi_runtime.Query.opt "push_protection" Push_protection.to_string
              push_protection;
+           Openapi_runtime.Query.opt "dry_run_status" Dry_run_status.to_string
+             dry_run_status;
            Openapi_runtime.Query.opt "sort" List_sort.to_string sort;
            Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
@@ -687,6 +828,51 @@ let bulk_delete_org_custom_patterns ~org ~body () =
       (Openapi_runtime.Json_body
          (Bulk_delete_org_custom_patterns_body.jsont, body))
     ~response:Openapi_runtime.Empty ()
+
+let bulk_dry_run_org_custom_patterns ~org ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/orgs/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id org);
+           "/secret-scanning/custom-patterns/dry-runs";
+         ])
+    ~body:
+      (Openapi_runtime.Json_body
+         (Bulk_dry_run_org_custom_patterns_body.jsont, body))
+    ~response:
+      (Openapi_runtime.Json Bulk_dry_run_org_custom_patterns_response.jsont) ()
+
+let get_bulk_dry_run_org_custom_patterns ~org ~dry_run_id () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/orgs/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id org);
+           "/secret-scanning/custom-patterns/dry-runs/";
+           Openapi_runtime.path_segment (Stdlib.Int64.to_string dry_run_id);
+         ])
+    ~response:
+      (Openapi_runtime.Json
+         Secret_scanning_custom_pattern_bulk_dry_run_status.jsont)
+    ()
+
+let cancel_bulk_dry_run_org_custom_patterns ~org ~dry_run_id () =
+  Openapi_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/orgs/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id org);
+           "/secret-scanning/custom-patterns/dry-runs/";
+           Openapi_runtime.path_segment (Stdlib.Int64.to_string dry_run_id);
+         ])
+    ~response:
+      (Openapi_runtime.Json
+         Cancel_bulk_dry_run_org_custom_patterns_response.jsont)
+    ()
 
 let update_org_custom_pattern ~org ~pattern_id ~body () =
   Openapi_runtime.make ~meth:`PATCH
@@ -846,8 +1032,8 @@ let list_locations_for_alert ~owner ~repo ~alert_number ?page ?per_page () =
          (Secret_scanning_location.jsont, Stdlib.Option.None))
     ()
 
-let list_repo_custom_patterns ~owner ~repo ?state ?push_protection ?sort
-    ?direction ?before ?after () =
+let list_repo_custom_patterns ~owner ~repo ?state ?push_protection
+    ?dry_run_status ?sort ?direction ?before ?after () =
   Openapi_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -864,6 +1050,8 @@ let list_repo_custom_patterns ~owner ~repo ?state ?push_protection ?sort
            Openapi_runtime.Query.opt "state" List_state.to_string state;
            Openapi_runtime.Query.opt "push_protection" Push_protection.to_string
              push_protection;
+           Openapi_runtime.Query.opt "dry_run_status" Dry_run_status.to_string
+             dry_run_status;
            Openapi_runtime.Query.opt "sort" List_sort.to_string sort;
            Openapi_runtime.Query.opt "direction" Direction.to_string direction;
            Openapi_runtime.Query.opt "before" Stdlib.Fun.id before;
@@ -913,6 +1101,57 @@ let bulk_delete_repo_custom_patterns ~owner ~repo ~body () =
       (Openapi_runtime.Json_body
          (Bulk_delete_repo_custom_patterns_body.jsont, body))
     ~response:Openapi_runtime.Empty ()
+
+let bulk_dry_run_repo_custom_patterns ~owner ~repo ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/secret-scanning/custom-patterns/dry-runs";
+         ])
+    ~body:
+      (Openapi_runtime.Json_body
+         (Bulk_dry_run_repo_custom_patterns_body.jsont, body))
+    ~response:
+      (Openapi_runtime.Json Bulk_dry_run_repo_custom_patterns_response.jsont) ()
+
+let get_bulk_dry_run_repo_custom_patterns ~owner ~repo ~dry_run_id () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/secret-scanning/custom-patterns/dry-runs/";
+           Openapi_runtime.path_segment (Stdlib.Int64.to_string dry_run_id);
+         ])
+    ~response:
+      (Openapi_runtime.Json
+         Secret_scanning_custom_pattern_bulk_dry_run_status.jsont)
+    ()
+
+let cancel_bulk_dry_run_repo_custom_patterns ~owner ~repo ~dry_run_id () =
+  Openapi_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/secret-scanning/custom-patterns/dry-runs/";
+           Openapi_runtime.path_segment (Stdlib.Int64.to_string dry_run_id);
+         ])
+    ~response:
+      (Openapi_runtime.Json
+         Cancel_bulk_dry_run_repo_custom_patterns_response.jsont)
+    ()
 
 let update_repo_custom_pattern ~owner ~repo ~pattern_id ~body () =
   Openapi_runtime.make ~meth:`PATCH

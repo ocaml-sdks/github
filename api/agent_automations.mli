@@ -1339,6 +1339,32 @@ module List_available_repo_automation_triggers_response_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Effective repository automation enablement, caller management permission, and policy constraints. *)
+module Get_repo_automation_configuration_response : sig
+  type t = {
+    automations_enabled : bool;
+        (** Whether repository rollout, visibility restrictions, and effective organization and repository policies permit automations, independent of the caller's write permission. *)
+    can_manage_automations : bool;
+        (** Whether automations are enabled and the authenticated caller's token has the repository permission required to manage them. Always false when automations_enabled is false. Creating or changing an automation still validates the submitted definition and current authorization. *)
+    allow_read_access_triggers : bool;
+        (** Whether repository policy permits an automation to accept events from read-access actors. Individual automations may still require write access. *)
+    require_trigger_scoped_writes : bool;
+        (** Whether effective policy and its enforcement rollout require writes to stay scoped to the triggering resource. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    automations_enabled:bool ->
+    can_manage_automations:bool ->
+    allow_read_access_triggers:bool ->
+    require_trigger_scoped_writes:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 module Get_repo_automation_response = Create_repo_automation_response
 (** Response of {!val-get_repo_automation}. *)
 
@@ -2281,6 +2307,41 @@ The fine-grained token must have the following permission set:
 {- "Agent tasks" repository permissions (read)}}
 
 {b Request:} [GET /agents/repos/{owner}/{repo}/automations/available-triggers]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository. The name is not case sensitive. *)
+
+val get_repo_automation_configuration :
+  owner:string ->
+  repo:string ->
+  unit ->
+  Get_repo_automation_configuration_response.t Openapi_runtime.op
+(** Get repository automation configuration.
+
+{b Note:} This endpoint is in public preview and is subject to change.
+
+Returns server-resolved automation enablement, management permission for the authenticated caller's token, and effective repository policy constraints. Requires repository automation read permission, but remains available when the automation rollout, public repository restrictions, or admin policy disables automations. This read does not authorize a subsequent mutation or guarantee that any particular automation can execute.
+
+To call this endpoint, OAuth app tokens and personal access tokens (classic) need the [repo] scope, or the [public_repo] scope for public repositories. Fine-grained user tokens need "Agent tasks" repository permissions (read) when the repository uses Agent tasks permission mode, or "Contents" repository permissions (read) in legacy mode. GitHub App installation access tokens are not supported.
+
+{b Fine-grained access tokens for "Get repository automation configuration"}
+
+This endpoint works with the following fine-grained token types:
+
+{ul
+{- {{:https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app} GitHub App user access tokens}}
+{- {{:https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token} Fine-grained personal access tokens}}}
+
+The required fine-grained token permission depends on the repository permission mode:
+
+{ul
+{- "Agent tasks" repository permissions (read) when Agent tasks permission mode is enabled}
+{- "Contents" repository permissions (read) in legacy mode}}
+
+GitHub App installation access tokens are not supported for this endpoint.
+
+{b Request:} [GET /agents/repos/{owner}/{repo}/automations/configuration]
 
 @param owner The account owner of the repository. The name is not case sensitive.
 

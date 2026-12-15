@@ -273,6 +273,21 @@ module Sort = struct
   let jsont = Jsont.map ~kind:"Sort" ~dec:of_string ~enc:to_string Jsont.string
 end
 
+module Create_agentic_autofix_body = struct
+  type t = { alert_numbers : int64 list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_agentic_autofix_body" (fun alert_numbers ->
+        { alert_numbers })
+    |> Jsont.Object.mem "alert_numbers"
+         (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.alert_numbers)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~alert_numbers () = { alert_numbers }
+end
+
 module Update_alert_body = struct
   type t = {
     state : Code_scanning_alert_set_state.t option;
@@ -508,6 +523,20 @@ let list_alerts_for_org ~org ?tool_name ?tool_guid ?before ?after ?page
       (Openapi_runtime.Link_page
          (Code_scanning_organization_alert_items.jsont, Stdlib.Option.None))
     ()
+
+let create_agentic_autofix ~owner ~repo ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/code-scanning/agentic-autofixes";
+         ])
+    ~body:(Openapi_runtime.Json_body (Create_agentic_autofix_body.jsont, body))
+    ~response:Openapi_runtime.Empty ()
 
 let get_ai_scan_enablement ~owner ~repo () =
   Openapi_runtime.make ~meth:`GET

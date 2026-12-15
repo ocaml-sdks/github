@@ -489,6 +489,7 @@ module Dependabot_alert_reachability_reason : sig
     | Reachable_vulnerable_function_called
     | Unreachable_vulnerable_function_not_called
     | Potentially_reachable_unresolved_dynamic_call
+    | Potentially_reachable_vulnerability_not_reviewable
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

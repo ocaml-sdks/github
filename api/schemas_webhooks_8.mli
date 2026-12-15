@@ -1114,6 +1114,40 @@ module Webhook_secret_scanning_alert_validated : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** @canonical Github_api.Webhook_secret_scanning_custom_pattern_bulk_dry_run_completed *)
+module Webhook_secret_scanning_custom_pattern_bulk_dry_run_completed : sig
+  type t = {
+    action : string;  (** Always ["bulk_dry_run_completed"]: [make] sets it. *)
+    dry_run :
+      Schemas_96276ea3.Secret_scanning_custom_pattern_bulk_dry_run_status.t;
+        (** The status of a bulk dry run, including the dry run result for each custom pattern in the run. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    repository : Schemas_webhooks.Repository_webhooks.t option;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    dry_run:
+      Schemas_96276ea3.Secret_scanning_custom_pattern_bulk_dry_run_status.t ->
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    ?repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** What type of scan was completed
 
 @canonical Github_api.Webhook_secret_scanning_scan_completed_type *)
@@ -3094,66 +3128,4 @@ module Webhook_workflow_job_completed_workflow_job_conclusion : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-end
-
-(** The workflow job. Many [workflow_job] keys, such as [head_sha], [conclusion], and [started_at] are the same as those in a {{:#check_run} [check_run]} object.
-
-@canonical Github_api.Webhook_workflow_job_completed_workflow_job *)
-module Webhook_workflow_job_completed_workflow_job : sig
-  type t = {
-    check_run_url : string;
-    completed_at : string;
-    conclusion : Webhook_workflow_job_completed_workflow_job_conclusion.t;
-    created_at : string;  (** The time that the job created. *)
-    head_sha : string;
-    html_url : string;
-    id : int64;
-    labels : string option list;
-    name : string;
-    node_id : string;
-    run_attempt : int;
-    run_id : int64;
-    run_url : string;
-    runner_group_id : float option;
-    runner_group_name : string option;
-    runner_id : float option;
-    runner_name : string option;
-    started_at : string;
-    status : string;
-    head_branch : string option;  (** The name of the current branch. *)
-    workflow_name : string option;  (** The name of the workflow. *)
-    steps : Jsont.json option list;
-    url : string;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    check_run_url:string ->
-    completed_at:string ->
-    conclusion:Webhook_workflow_job_completed_workflow_job_conclusion.t ->
-    created_at:string ->
-    head_sha:string ->
-    html_url:string ->
-    id:int64 ->
-    labels:string option list ->
-    name:string ->
-    node_id:string ->
-    run_attempt:int ->
-    run_id:int64 ->
-    run_url:string ->
-    ?runner_group_id:float ->
-    ?runner_group_name:string ->
-    ?runner_id:float ->
-    ?runner_name:string ->
-    started_at:string ->
-    status:string ->
-    ?head_branch:string ->
-    ?workflow_name:string ->
-    steps:Jsont.json option list ->
-    url:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
 end

@@ -724,6 +724,10 @@ module Billing_ai_credit_usage_report_org =
   Schemas_billing.Billing_ai_credit_usage_report_org
 
 module Budget_budget_scope = Schemas_billing.Budget_budget_scope
+
+module Budget_budget_thresholds_value =
+  Schemas_billing.Budget_budget_thresholds_value
+
 module Budget_budget_alerting = Schemas_billing.Budget_budget_alerting
 module Budget = Schemas_billing.Budget
 
@@ -1725,6 +1729,13 @@ module Organization_secret_scanning_alert =
 module Secret_scanning_custom_pattern_state =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_state
 
+module Secret_scanning_custom_pattern_with_dry_run_dry_run_status =
+  Schemas_secret_scanning
+  .Secret_scanning_custom_pattern_with_dry_run_dry_run_status
+
+module Secret_scanning_custom_pattern_with_dry_run_dry_run =
+  Schemas_secret_scanning.Secret_scanning_custom_pattern_with_dry_run_dry_run
+
 module Secret_scanning_custom_pattern_with_dry_run =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_with_dry_run
 
@@ -1736,6 +1747,21 @@ module Secret_scanning_custom_pattern =
 
 module Secret_scanning_custom_pattern_to_delete =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_to_delete
+
+module Secret_scanning_custom_pattern_to_dry_run =
+  Schemas_secret_scanning.Secret_scanning_custom_pattern_to_dry_run
+
+module Secret_scanning_custom_pattern_bulk_dry_run_status_status =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_bulk_dry_run_status_status
+
+module Secret_scanning_custom_pattern_dry_run_result_status =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_dry_run_result_status
+
+module Secret_scanning_custom_pattern_dry_run_result =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_dry_run_result
+
+module Secret_scanning_custom_pattern_bulk_dry_run_status =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_bulk_dry_run_status
 
 module Secret_scanning_custom_pattern_to_update =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_to_update
@@ -2583,6 +2609,21 @@ module Pull_request_state = Schemas_d8b0f170.Pull_request_state
 module Pull_request_labels_item = Schemas_d8b0f170.Pull_request_labels_item
 module Pull_request_base = Schemas_d8b0f170.Pull_request_base
 module Pull_request = Schemas_d8b0f170.Pull_request
+
+module Pull_request_artifact_creator =
+  Schemas_pulls.Pull_request_artifact_creator
+
+module Pull_request_artifact_updated_by_actor =
+  Schemas_pulls.Pull_request_artifact_updated_by_actor
+
+module Pull_request_artifact = Schemas_pulls.Pull_request_artifact
+
+module Pull_request_artifact_version_actor =
+  Schemas_pulls.Pull_request_artifact_version_actor
+
+module Pull_request_artifact_version =
+  Schemas_pulls.Pull_request_artifact_version
+
 module Copilot_code_review_request = Schemas_pulls.Copilot_code_review_request
 module Pull_request_merge_result = Schemas_pulls.Pull_request_merge_result
 
@@ -4999,6 +5040,10 @@ module Webhook_secret_scanning_alert_unassigned =
 module Webhook_secret_scanning_alert_validated =
   Schemas_webhooks_8.Webhook_secret_scanning_alert_validated
 
+module Webhook_secret_scanning_custom_pattern_bulk_dry_run_completed =
+  Schemas_webhooks_8
+  .Webhook_secret_scanning_custom_pattern_bulk_dry_run_completed
+
 module Webhook_secret_scanning_scan_completed_type =
   Schemas_webhooks_8.Webhook_secret_scanning_scan_completed_type
 
@@ -5169,7 +5214,7 @@ module Webhook_workflow_job_completed_workflow_job_conclusion =
   Schemas_webhooks_8.Webhook_workflow_job_completed_workflow_job_conclusion
 
 module Webhook_workflow_job_completed_workflow_job =
-  Schemas_webhooks_8.Webhook_workflow_job_completed_workflow_job
+  Schemas_webhooks_9.Webhook_workflow_job_completed_workflow_job
 
 module Webhook_workflow_job_completed =
   Schemas_webhooks_9.Webhook_workflow_job_completed
