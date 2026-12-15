@@ -64,7 +64,11 @@ libcurl.
 This client has no token. GitHub serves public data without one, 60
 requests an hour. With a token, the limit is 5,000 an hour, and private
 data and changes are allowed: `Github_lwt.Client.from_env ()` reads the
-token in `GITHUB_TOKEN`.
+token in `GITHUB_TOKEN`. Set `GITHUB_LOG=debug` to see each request on
+stderr, without the token.
+`GITHUB_LOG=trace` also prints the bodies of requests and responses, the
+first 4 KB of each. They hold whatever the API exchanges, secrets
+included, so use `trace` to debug, not in logs that others read.
 
 ### Pages
 
