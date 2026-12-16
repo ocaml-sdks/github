@@ -9,8 +9,10 @@ module Review_comment_start_side = struct
   let to_string = function LEFT -> "LEFT" | RIGHT -> "RIGHT" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Review_comment_start_side" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Review_comment_start_side" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Review_comment_subject_type = struct
@@ -20,6 +22,8 @@ module Review_comment_subject_type = struct
   let to_string = function Line -> "line" | File -> "file" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Review_comment_subject_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Review_comment_subject_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end

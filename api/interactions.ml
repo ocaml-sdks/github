@@ -28,30 +28,34 @@ module Get_restrictions_for_org_response = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "limit"; "origin"; "expires_at" ],
-                 [ "limit"; "origin"; "expires_at" ] ))
-            Interaction_limit_response.jsont
-            (fun x -> Interaction_limit_response x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            Get_restrictions_for_org_response_2.jsont (fun x ->
-              Get_restrictions_for_org_response_2 x);
-        ]
-    in
-    let enc = function
-      | Interaction_limit_response x ->
-          Openapi_runtime.Untagged.encode Interaction_limit_response.jsont x
-      | Get_restrictions_for_org_response_2 x ->
-          Openapi_runtime.Untagged.encode
-            Get_restrictions_for_org_response_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Get_restrictions_for_org_response" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "limit"; "origin"; "expires_at" ],
+                      [ "limit"; "origin"; "expires_at" ] ))
+                 Interaction_limit_response.jsont
+                 (fun x -> Interaction_limit_response x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 Get_restrictions_for_org_response_2.jsont (fun x ->
+                   Get_restrictions_for_org_response_2 x);
+             ]
+         in
+         let enc = function
+           | Interaction_limit_response x ->
+               Openapi_runtime.Untagged.encode Interaction_limit_response.jsont
+                 x
+           | Get_restrictions_for_org_response_2 x ->
+               Openapi_runtime.Untagged.encode
+                 Get_restrictions_for_org_response_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Get_restrictions_for_org_response" ~dec ~enc
+           Jsont.json))
 end
 
 module Get_pull_request_creation_cap_for_org_response = struct
@@ -62,18 +66,20 @@ module Get_pull_request_creation_cap_for_org_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_pull_request_creation_cap_for_org_response"
-      (fun enabled max_open_pull_requests include_drafts ->
-        { enabled; max_open_pull_requests; include_drafts })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "max_open_pull_requests"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.max_open_pull_requests)
-    |> Jsont.Object.mem "include_drafts"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.include_drafts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_pull_request_creation_cap_for_org_response"
+           (fun enabled max_open_pull_requests include_drafts ->
+             { enabled; max_open_pull_requests; include_drafts })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "max_open_pull_requests"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.max_open_pull_requests)
+        |> Jsont.Object.mem "include_drafts"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.include_drafts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ~max_open_pull_requests ~include_drafts () =
     { enabled; max_open_pull_requests; include_drafts }
@@ -87,18 +93,20 @@ module Update_pull_request_creation_cap_for_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_pull_request_creation_cap_for_org_body"
-      (fun enabled max_open_pull_requests include_drafts ->
-        { enabled; max_open_pull_requests; include_drafts })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "max_open_pull_requests" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_open_pull_requests)
-    |> Jsont.Object.mem "include_drafts" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_drafts)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_pull_request_creation_cap_for_org_body"
+           (fun enabled max_open_pull_requests include_drafts ->
+             { enabled; max_open_pull_requests; include_drafts })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "max_open_pull_requests" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_open_pull_requests)
+        |> Jsont.Object.mem "include_drafts" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_drafts)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ?max_open_pull_requests ?include_drafts () =
     { enabled; max_open_pull_requests; include_drafts }

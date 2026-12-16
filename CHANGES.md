@@ -62,5 +62,8 @@ First release.
   variant of GitHub's 76 events, each with its payload or a variant of
   its actions, JSON or form-encoded. Unknown events and actions are
   `Other`, with their JSON, and a payload that does not decode keeps
-  its JSON in the error. Pure OCaml: it works in JavaScript and
-  WebAssembly too.
+  its JSON in the error. `Github_webhooks.decode_only` decodes the
+  events that a program names, such as
+  `Event.Decoder.[ pull_request; push ]`, and links only their payloads'
+  codecs, which keeps a JavaScript program small. Pure OCaml: it works
+  in JavaScript and WebAssembly too.

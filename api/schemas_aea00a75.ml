@@ -6,15 +6,17 @@ module Ruleset_version_actor = struct
   type t = { id : int64 option; type_ : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ruleset_version_actor" (fun id type_ ->
-        { id; type_ })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ruleset_version_actor" (fun id type_ ->
+             { id; type_ })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?type_ () = { id; type_ }
 end
@@ -27,18 +29,21 @@ module Ruleset_version = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ruleset_version" (fun version_id actor updated_at ->
-        { version_id; actor; updated_at })
-    |> Jsont.Object.mem "version_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.version_id)
-    |> Jsont.Object.mem "actor" Ruleset_version_actor.jsont ~enc:(fun (r : t) ->
-        r.actor)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ruleset_version"
+           (fun version_id actor updated_at ->
+             { version_id; actor; updated_at })
+        |> Jsont.Object.mem "version_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.version_id)
+        |> Jsont.Object.mem "actor" Ruleset_version_actor.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~version_id ~actor ?updated_at () = { version_id; actor; updated_at }
 end
@@ -52,20 +57,22 @@ module Ruleset_version_with_state = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ruleset_version_with_state"
-      (fun version_id actor updated_at state ->
-        { version_id; actor; updated_at; state })
-    |> Jsont.Object.mem "version_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.version_id)
-    |> Jsont.Object.mem "actor" Ruleset_version_actor.jsont ~enc:(fun (r : t) ->
-        r.actor)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "state" Jsont.json ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Ruleset_version_with_state"
+           (fun version_id actor updated_at state ->
+             { version_id; actor; updated_at; state })
+        |> Jsont.Object.mem "version_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.version_id)
+        |> Jsont.Object.mem "actor" Ruleset_version_actor.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "state" Jsont.json ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~version_id ~actor ?updated_at ~state () =
     { version_id; actor; updated_at; state }

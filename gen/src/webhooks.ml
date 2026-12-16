@@ -203,7 +203,7 @@ let generate ~module_of (hooks : t list) =
      let error_message = function\n\
     \  | Not_json m -> \"the payload is not JSON: \" ^ m\n\
     \  | Invalid { message; _ } -> message\n\n";
-  Buffer.add_string mli
+  Printf.bprintf mli
     "(** Why a payload does not decode. *)\n\
      type error =\n\
     \  | Not_json of string  (** The payload is not JSON: why. *)\n\
@@ -221,11 +221,27 @@ let generate ~module_of (hooks : t list) =
     \    action that these bindings do not know is [Other]. A payload that\n\
     \    does not decode is an [Error], which keeps the payload's JSON when\n\
     \    it is JSON. *)\n\n\
+     type decoder\n\
+     (** The decoder of one event's payloads. *)\n\n\
+     (** The decoders, one per event, such as [Decoder.issues] for the\n\
+    \    [issues] event. *)\n\
+     module Decoder : sig\n\
+     %send\n\n\
+     val decode_only : decoder list -> event:string -> string -> (t, error) \
+     result\n\
+     (** [decode_only decoders ~event payload] is [decode ~event payload] for\n\
+    \    the events of [decoders]. Another event is [Other], with its\n\
+    \    payload. A program that names the events it handles this way links\n\
+    \    only the codecs of their payloads, while [decode] links them all:\n\
+    \    in JavaScript and WebAssembly, where unused code is left out, the\n\
+    \    program is smaller. *)\n\n\
      val event : t -> string\n\
      (** [event e] is the name of [e]'s event, such as [\"issues\"]. *)\n\n\
      val action : t -> string option\n\
      (** [action e] is [e]'s action, such as [Some \"opened\"], or [None] for\n\
-    \    an event without actions. *)\n";
+    \    an event without actions. *)\n"
+    (String.concat ""
+       (List.map (fun e -> Printf.sprintf "  val %s : decoder\n" e) events));
   (* The decoder. *)
   Buffer.add_string ml
     "let action_of json =\n\
@@ -250,30 +266,48 @@ let generate ~module_of (hooks : t list) =
     \      | Ok json -> Error (Invalid { json; message })\n\
     \      | Error m -> Error (Not_json m))\n\n\
      let other body f = payload Jsont.json body f\n\n\
-     let decode ~event body =\n\
-    \  match (event, action_of_text body) with\n";
+     (* An event's decoder, from the payload's action and the payload: a\n\
+    \   value whose codecs are linked only if the program uses it. *)\n\
+     type decoder = { event : string; decode : string option -> string -> (t, \
+     error) result }\n\n\
+     module Decoder = struct\n";
   List.iter
     (fun e ->
       match hooks_of e with
       | [ ({ action = None; _ } as w) ] ->
           Printf.bprintf ml
-            "  | %S, _ -> payload %s.jsont body (fun p -> %s p)\n" e (payload w)
-            (capitalize e)
+            "  let %s = { event = %S; decode = (fun _ body -> payload %s.jsont \
+             body (fun p -> %s p)) }\n\n"
+            e e (payload w) (capitalize e)
       | ws ->
+          Printf.bprintf ml
+            "  let %s =\n\
+            \    { event = %S;\n\
+            \      decode = (fun action body ->\n\
+            \        match action with\n"
+            e e;
           List.iter
             (fun w ->
               let a = Option.get w.action in
               Printf.bprintf ml
-                "  | %S, Some %S -> payload %s.jsont body (fun p -> %s (%s.%s \
-                 p))\n"
-                e a (payload w) (capitalize e) (capitalize e) (capitalize a))
+                "        | Some %S -> payload %s.jsont body (fun p -> %s \
+                 (%s.%s p))\n"
+                a (payload w) (capitalize e) (capitalize e) (capitalize a))
             ws;
           Printf.bprintf ml
-            "  | %S, _ -> other body (fun j -> %s (%s.Other j))\n" e
+            "        | _ -> other body (fun j -> %s (%s.Other j))) }\n\n"
             (capitalize e) (capitalize e))
     events;
-  Buffer.add_string ml
-    "  | _ -> other body (fun j -> Other (event, j))\n\nlet event = function\n";
+  Printf.bprintf ml
+    "end\n\n\
+     let decode_only decoders ~event body =\n\
+    \  match List.find_opt (fun (d : decoder) -> d.event = event) decoders with\n\
+    \  | Some d -> d.decode (action_of_text body) body\n\
+    \  | None -> other body (fun j -> Other (event, j))\n\n\
+     let decode ~event body =\n\
+    \  decode_only Decoder.[ %s ] ~event body\n\n\
+     let event = function\n"
+    (String.concat "; " events);
   List.iter
     (fun e -> Printf.bprintf ml "  | %s _ -> %S\n" (capitalize e) e)
     events;

@@ -195,16 +195,18 @@ module Mark_notifications_as_read_body = struct
   type t = { last_read_at : Ptime.t option; read : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mark_notifications_as_read_body"
-      (fun last_read_at read -> { last_read_at; read })
-    |> Jsont.Object.mem "last_read_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_read_at)
-    |> Jsont.Object.mem "read" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.read)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mark_notifications_as_read_body"
+           (fun last_read_at read -> { last_read_at; read })
+        |> Jsont.Object.mem "last_read_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_read_at)
+        |> Jsont.Object.mem "read" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.read)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?last_read_at ?read () = { last_read_at; read }
 end
@@ -213,12 +215,14 @@ module Mark_notifications_as_read_response = struct
   type t = { message : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mark_notifications_as_read_response" (fun message ->
-        { message })
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mark_notifications_as_read_response"
+           (fun message -> { message })
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?message () = { message }
 end
@@ -227,12 +231,14 @@ module Set_thread_subscription_body = struct
   type t = { ignored : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_thread_subscription_body" (fun ignored ->
-        { ignored })
-    |> Jsont.Object.mem "ignored" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ignored)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_thread_subscription_body" (fun ignored ->
+             { ignored })
+        |> Jsont.Object.mem "ignored" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ignored)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ignored () = { ignored }
 end
@@ -241,13 +247,15 @@ module Mark_repo_notifications_as_read_body = struct
   type t = { last_read_at : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mark_repo_notifications_as_read_body"
-      (fun last_read_at -> { last_read_at })
-    |> Jsont.Object.mem "last_read_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_read_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mark_repo_notifications_as_read_body"
+           (fun last_read_at -> { last_read_at })
+        |> Jsont.Object.mem "last_read_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_read_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?last_read_at () = { last_read_at }
 end
@@ -256,15 +264,17 @@ module Mark_repo_notifications_as_read_response = struct
   type t = { message : string option; url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mark_repo_notifications_as_read_response"
-      (fun message url -> { message; url })
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Mark_repo_notifications_as_read_response"
+           (fun message url -> { message; url })
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?message ?url () = { message; url }
 end
@@ -276,82 +286,87 @@ module List_stargazers_for_repo_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "name";
-                   "email";
-                   "login";
-                   "id";
-                   "node_id";
-                   "avatar_url";
-                   "gravatar_id";
-                   "url";
-                   "html_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "starred_url";
-                   "subscriptions_url";
-                   "organizations_url";
-                   "repos_url";
-                   "events_url";
-                   "received_events_url";
-                   "type";
-                   "site_admin";
-                   "starred_at";
-                   "user_view_type";
-                 ],
-                 [
-                   "avatar_url";
-                   "events_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "gravatar_id";
-                   "html_url";
-                   "id";
-                   "node_id";
-                   "login";
-                   "organizations_url";
-                   "received_events_url";
-                   "repos_url";
-                   "site_admin";
-                   "starred_url";
-                   "subscriptions_url";
-                   "type";
-                   "url";
-                 ] ))
-            Simple_user.jsont
-            (fun x -> Simple_user x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "starred_at"; "user" ], [ "starred_at"; "user" ]))
-            Stargazer.jsont
-            (fun x -> Stargazer x);
-        ]
-    in
-    let enc = function
-      | Simple_user x -> Openapi_runtime.Untagged.encode Simple_user.jsont x
-      | Stargazer x -> Openapi_runtime.Untagged.encode Stargazer.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_stargazers_for_repo_item" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "name";
+                        "email";
+                        "login";
+                        "id";
+                        "node_id";
+                        "avatar_url";
+                        "gravatar_id";
+                        "url";
+                        "html_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "starred_url";
+                        "subscriptions_url";
+                        "organizations_url";
+                        "repos_url";
+                        "events_url";
+                        "received_events_url";
+                        "type";
+                        "site_admin";
+                        "starred_at";
+                        "user_view_type";
+                      ],
+                      [
+                        "avatar_url";
+                        "events_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "gravatar_id";
+                        "html_url";
+                        "id";
+                        "node_id";
+                        "login";
+                        "organizations_url";
+                        "received_events_url";
+                        "repos_url";
+                        "site_admin";
+                        "starred_url";
+                        "subscriptions_url";
+                        "type";
+                        "url";
+                      ] ))
+                 Simple_user.jsont
+                 (fun x -> Simple_user x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "starred_at"; "user" ], [ "starred_at"; "user" ]))
+                 Stargazer.jsont
+                 (fun x -> Stargazer x);
+             ]
+         in
+         let enc = function
+           | Simple_user x ->
+               Openapi_runtime.Untagged.encode Simple_user.jsont x
+           | Stargazer x -> Openapi_runtime.Untagged.encode Stargazer.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_stargazers_for_repo_item" ~dec ~enc Jsont.json))
 end
 
 module Get_stargazer_count_for_repo_response = struct
   type t = { count : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_stargazer_count_for_repo_response" (fun count ->
-        { count })
-    |> Jsont.Object.mem "count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_stargazer_count_for_repo_response"
+           (fun count -> { count })
+        |> Jsont.Object.mem "count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~count () = { count }
 end
@@ -360,15 +375,17 @@ module Set_repo_subscription_body = struct
   type t = { subscribed : bool option; ignored : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_repo_subscription_body"
-      (fun subscribed ignored -> { subscribed; ignored })
-    |> Jsont.Object.mem "subscribed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subscribed)
-    |> Jsont.Object.mem "ignored" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ignored)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_repo_subscription_body"
+           (fun subscribed ignored -> { subscribed; ignored })
+        |> Jsont.Object.mem "subscribed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subscribed)
+        |> Jsont.Object.mem "ignored" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ignored)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?subscribed ?ignored () = { subscribed; ignored }
 end
@@ -386,7 +403,9 @@ module Sort = struct
     | Updated -> "updated"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"Sort" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"Sort" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Direction = struct
@@ -396,7 +415,9 @@ module Direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_repos_starred_by_user_item = struct
@@ -406,199 +427,201 @@ module List_repos_starred_by_user_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "starred_at"; "repo" ], [ "starred_at"; "repo" ]))
-            Starred_repository.jsont
-            (fun x -> Starred_repository x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "name";
-                   "full_name";
-                   "license";
-                   "forks";
-                   "permissions";
-                   "owner";
-                   "private";
-                   "html_url";
-                   "description";
-                   "fork";
-                   "url";
-                   "archive_url";
-                   "assignees_url";
-                   "blobs_url";
-                   "branches_url";
-                   "collaborators_url";
-                   "comments_url";
-                   "commits_url";
-                   "compare_url";
-                   "contents_url";
-                   "contributors_url";
-                   "deployments_url";
-                   "downloads_url";
-                   "events_url";
-                   "forks_url";
-                   "git_commits_url";
-                   "git_refs_url";
-                   "git_tags_url";
-                   "git_url";
-                   "issue_comment_url";
-                   "issue_events_url";
-                   "issues_url";
-                   "keys_url";
-                   "labels_url";
-                   "languages_url";
-                   "merges_url";
-                   "milestones_url";
-                   "notifications_url";
-                   "pulls_url";
-                   "releases_url";
-                   "ssh_url";
-                   "stargazers_url";
-                   "statuses_url";
-                   "subscribers_url";
-                   "subscription_url";
-                   "tags_url";
-                   "teams_url";
-                   "trees_url";
-                   "clone_url";
-                   "mirror_url";
-                   "hooks_url";
-                   "svn_url";
-                   "homepage";
-                   "language";
-                   "forks_count";
-                   "stargazers_count";
-                   "watchers_count";
-                   "size";
-                   "default_branch";
-                   "open_issues_count";
-                   "is_template";
-                   "topics";
-                   "has_issues";
-                   "has_projects";
-                   "has_wiki";
-                   "has_pages";
-                   "has_discussions";
-                   "has_pull_requests";
-                   "pull_request_creation_policy";
-                   "archived";
-                   "disabled";
-                   "visibility";
-                   "pushed_at";
-                   "created_at";
-                   "updated_at";
-                   "allow_rebase_merge";
-                   "temp_clone_token";
-                   "allow_squash_merge";
-                   "allow_auto_merge";
-                   "delete_branch_on_merge";
-                   "allow_update_branch";
-                   "squash_merge_commit_title";
-                   "squash_merge_commit_message";
-                   "merge_commit_title";
-                   "merge_commit_message";
-                   "allow_merge_commit";
-                   "allow_forking";
-                   "web_commit_signoff_required";
-                   "open_issues";
-                   "watchers";
-                   "starred_at";
-                   "anonymous_access_enabled";
-                   "code_search_index_status";
-                 ],
-                 [
-                   "archive_url";
-                   "assignees_url";
-                   "blobs_url";
-                   "branches_url";
-                   "collaborators_url";
-                   "comments_url";
-                   "commits_url";
-                   "compare_url";
-                   "contents_url";
-                   "contributors_url";
-                   "deployments_url";
-                   "description";
-                   "downloads_url";
-                   "events_url";
-                   "fork";
-                   "forks_url";
-                   "full_name";
-                   "git_commits_url";
-                   "git_refs_url";
-                   "git_tags_url";
-                   "hooks_url";
-                   "html_url";
-                   "id";
-                   "node_id";
-                   "issue_comment_url";
-                   "issue_events_url";
-                   "issues_url";
-                   "keys_url";
-                   "labels_url";
-                   "languages_url";
-                   "merges_url";
-                   "milestones_url";
-                   "name";
-                   "notifications_url";
-                   "owner";
-                   "private";
-                   "pulls_url";
-                   "releases_url";
-                   "stargazers_url";
-                   "statuses_url";
-                   "subscribers_url";
-                   "subscription_url";
-                   "tags_url";
-                   "teams_url";
-                   "trees_url";
-                   "url";
-                   "clone_url";
-                   "default_branch";
-                   "forks";
-                   "forks_count";
-                   "git_url";
-                   "has_issues";
-                   "has_projects";
-                   "has_wiki";
-                   "has_pages";
-                   "homepage";
-                   "language";
-                   "archived";
-                   "disabled";
-                   "mirror_url";
-                   "open_issues";
-                   "open_issues_count";
-                   "license";
-                   "pushed_at";
-                   "size";
-                   "ssh_url";
-                   "stargazers_count";
-                   "svn_url";
-                   "watchers";
-                   "watchers_count";
-                   "created_at";
-                   "updated_at";
-                 ] ))
-            Repository.jsont
-            (fun x -> Repository x);
-        ]
-    in
-    let enc = function
-      | Starred_repository x ->
-          Openapi_runtime.Untagged.encode Starred_repository.jsont x
-      | Repository x -> Openapi_runtime.Untagged.encode Repository.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_repos_starred_by_user_item" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "starred_at"; "repo" ], [ "starred_at"; "repo" ]))
+                 Starred_repository.jsont
+                 (fun x -> Starred_repository x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "name";
+                        "full_name";
+                        "license";
+                        "forks";
+                        "permissions";
+                        "owner";
+                        "private";
+                        "html_url";
+                        "description";
+                        "fork";
+                        "url";
+                        "archive_url";
+                        "assignees_url";
+                        "blobs_url";
+                        "branches_url";
+                        "collaborators_url";
+                        "comments_url";
+                        "commits_url";
+                        "compare_url";
+                        "contents_url";
+                        "contributors_url";
+                        "deployments_url";
+                        "downloads_url";
+                        "events_url";
+                        "forks_url";
+                        "git_commits_url";
+                        "git_refs_url";
+                        "git_tags_url";
+                        "git_url";
+                        "issue_comment_url";
+                        "issue_events_url";
+                        "issues_url";
+                        "keys_url";
+                        "labels_url";
+                        "languages_url";
+                        "merges_url";
+                        "milestones_url";
+                        "notifications_url";
+                        "pulls_url";
+                        "releases_url";
+                        "ssh_url";
+                        "stargazers_url";
+                        "statuses_url";
+                        "subscribers_url";
+                        "subscription_url";
+                        "tags_url";
+                        "teams_url";
+                        "trees_url";
+                        "clone_url";
+                        "mirror_url";
+                        "hooks_url";
+                        "svn_url";
+                        "homepage";
+                        "language";
+                        "forks_count";
+                        "stargazers_count";
+                        "watchers_count";
+                        "size";
+                        "default_branch";
+                        "open_issues_count";
+                        "is_template";
+                        "topics";
+                        "has_issues";
+                        "has_projects";
+                        "has_wiki";
+                        "has_pages";
+                        "has_discussions";
+                        "has_pull_requests";
+                        "pull_request_creation_policy";
+                        "archived";
+                        "disabled";
+                        "visibility";
+                        "pushed_at";
+                        "created_at";
+                        "updated_at";
+                        "allow_rebase_merge";
+                        "temp_clone_token";
+                        "allow_squash_merge";
+                        "allow_auto_merge";
+                        "delete_branch_on_merge";
+                        "allow_update_branch";
+                        "squash_merge_commit_title";
+                        "squash_merge_commit_message";
+                        "merge_commit_title";
+                        "merge_commit_message";
+                        "allow_merge_commit";
+                        "allow_forking";
+                        "web_commit_signoff_required";
+                        "open_issues";
+                        "watchers";
+                        "starred_at";
+                        "anonymous_access_enabled";
+                        "code_search_index_status";
+                      ],
+                      [
+                        "archive_url";
+                        "assignees_url";
+                        "blobs_url";
+                        "branches_url";
+                        "collaborators_url";
+                        "comments_url";
+                        "commits_url";
+                        "compare_url";
+                        "contents_url";
+                        "contributors_url";
+                        "deployments_url";
+                        "description";
+                        "downloads_url";
+                        "events_url";
+                        "fork";
+                        "forks_url";
+                        "full_name";
+                        "git_commits_url";
+                        "git_refs_url";
+                        "git_tags_url";
+                        "hooks_url";
+                        "html_url";
+                        "id";
+                        "node_id";
+                        "issue_comment_url";
+                        "issue_events_url";
+                        "issues_url";
+                        "keys_url";
+                        "labels_url";
+                        "languages_url";
+                        "merges_url";
+                        "milestones_url";
+                        "name";
+                        "notifications_url";
+                        "owner";
+                        "private";
+                        "pulls_url";
+                        "releases_url";
+                        "stargazers_url";
+                        "statuses_url";
+                        "subscribers_url";
+                        "subscription_url";
+                        "tags_url";
+                        "teams_url";
+                        "trees_url";
+                        "url";
+                        "clone_url";
+                        "default_branch";
+                        "forks";
+                        "forks_count";
+                        "git_url";
+                        "has_issues";
+                        "has_projects";
+                        "has_wiki";
+                        "has_pages";
+                        "homepage";
+                        "language";
+                        "archived";
+                        "disabled";
+                        "mirror_url";
+                        "open_issues";
+                        "open_issues_count";
+                        "license";
+                        "pushed_at";
+                        "size";
+                        "ssh_url";
+                        "stargazers_count";
+                        "svn_url";
+                        "watchers";
+                        "watchers_count";
+                        "created_at";
+                        "updated_at";
+                      ] ))
+                 Repository.jsont
+                 (fun x -> Repository x);
+             ]
+         in
+         let enc = function
+           | Starred_repository x ->
+               Openapi_runtime.Untagged.encode Starred_repository.jsont x
+           | Repository x -> Openapi_runtime.Untagged.encode Repository.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_repos_starred_by_user_item" ~dec ~enc Jsont.json))
 end
 
 let list_public_events ?per_page ?page () =

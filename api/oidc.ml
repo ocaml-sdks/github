@@ -22,17 +22,19 @@ module Update_oidc_custom_sub_template_for_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_oidc_custom_sub_template_for_org_body"
-      (fun include_claim_keys use_immutable_subject ->
-        { include_claim_keys; use_immutable_subject })
-    |> Jsont.Object.mem "include_claim_keys"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_claim_keys)
-    |> Jsont.Object.mem "use_immutable_subject" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_immutable_subject)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_oidc_custom_sub_template_for_org_body"
+           (fun include_claim_keys use_immutable_subject ->
+             { include_claim_keys; use_immutable_subject })
+        |> Jsont.Object.mem "include_claim_keys"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_claim_keys)
+        |> Jsont.Object.mem "use_immutable_subject" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_immutable_subject)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?include_claim_keys ?use_immutable_subject () =
     { include_claim_keys; use_immutable_subject }

@@ -6,17 +6,19 @@ module Git_commit_author = struct
   type t = { date : Ptime.t option; email : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Git_commit_author" (fun date email name ->
-        { date; email; name })
-    |> Jsont.Object.mem "date"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "email" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Git_commit_author" (fun date email name ->
+             { date; email; name })
+        |> Jsont.Object.mem "date"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "email" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?date ~email ~name () = { date; email; name }
 end
@@ -25,12 +27,14 @@ module Git_commit_tree = struct
   type t = { sha : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Git_commit_tree" (fun sha url -> { sha; url })
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Git_commit_tree" (fun sha url -> { sha; url })
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sha ~url () = { sha; url }
 end
@@ -39,15 +43,17 @@ module Git_commit_parents_item = struct
   type t = { sha : string; url : string; html_url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Git_commit_parents_item" (fun sha url html_url ->
-        { sha; url; html_url })
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Git_commit_parents_item"
+           (fun sha url html_url -> { sha; url; html_url })
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sha ~url ~html_url () = { sha; url; html_url }
 end
@@ -62,20 +68,23 @@ module Git_commit_verification = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Git_commit_verification"
-      (fun verified reason signature payload verified_at ->
-        { verified; reason; signature; payload; verified_at })
-    |> Jsont.Object.mem "verified" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.verified)
-    |> Jsont.Object.mem "reason" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "signature" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.signature)
-    |> Jsont.Object.mem "payload" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payload)
-    |> Jsont.Object.mem "verified_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.verified_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Git_commit_verification"
+           (fun verified reason signature payload verified_at ->
+             { verified; reason; signature; payload; verified_at })
+        |> Jsont.Object.mem "verified"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.verified)
+        |> Jsont.Object.mem "reason" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "signature" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.signature)
+        |> Jsont.Object.mem "payload" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.payload)
+        |> Jsont.Object.mem "verified_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.verified_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~verified ~reason ?signature ?payload ?verified_at () =
     { verified; reason; signature; payload; verified_at }

@@ -18,8 +18,10 @@ module Secret_scanning_alert_validity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Secret_scanning_alert_validity" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Secret_scanning_alert_validity" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Secret_scanning_location_commit = struct
@@ -37,53 +39,60 @@ module Secret_scanning_location_commit = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_commit"
-      (fun
-        path
-        start_line
-        end_line
-        start_column
-        end_column
-        blob_sha
-        blob_url
-        commit_sha
-        commit_url
-        html_url
-      ->
-        {
-          path;
-          start_line;
-          end_line;
-          start_column;
-          end_column;
-          blob_sha;
-          blob_url;
-          commit_sha;
-          commit_url;
-          html_url;
-        })
-    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "start_line" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.start_line)
-    |> Jsont.Object.mem "end_line" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.end_line)
-    |> Jsont.Object.mem "start_column" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.start_column)
-    |> Jsont.Object.mem "end_column" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.end_column)
-    |> Jsont.Object.mem "blob_sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.blob_sha)
-    |> Jsont.Object.mem "blob_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.blob_url)
-    |> Jsont.Object.mem "commit_sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_sha)
-    |> Jsont.Object.mem "commit_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_commit"
+           (fun
+             path
+             start_line
+             end_line
+             start_column
+             end_column
+             blob_sha
+             blob_url
+             commit_sha
+             commit_url
+             html_url
+           ->
+             {
+               path;
+               start_line;
+               end_line;
+               start_column;
+               end_column;
+               blob_sha;
+               blob_url;
+               commit_sha;
+               commit_url;
+               html_url;
+             })
+        |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "start_line"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.start_line)
+        |> Jsont.Object.mem "end_line" (Openapi_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.end_line)
+        |> Jsont.Object.mem "start_column"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.start_column)
+        |> Jsont.Object.mem "end_column"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.end_column)
+        |> Jsont.Object.mem "blob_sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.blob_sha)
+        |> Jsont.Object.mem "blob_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.blob_url)
+        |> Jsont.Object.mem "commit_sha"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commit_sha)
+        |> Jsont.Object.mem "commit_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~path ~start_line ~end_line ~start_column ~end_column ~blob_sha
       ~blob_url ~commit_sha ~commit_url ?html_url () =
@@ -115,48 +124,55 @@ module Secret_scanning_location_wiki_commit = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_wiki_commit"
-      (fun
-        path
-        start_line
-        end_line
-        start_column
-        end_column
-        blob_sha
-        page_url
-        commit_sha
-        commit_url
-      ->
-        {
-          path;
-          start_line;
-          end_line;
-          start_column;
-          end_column;
-          blob_sha;
-          page_url;
-          commit_sha;
-          commit_url;
-        })
-    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "start_line" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.start_line)
-    |> Jsont.Object.mem "end_line" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.end_line)
-    |> Jsont.Object.mem "start_column" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.start_column)
-    |> Jsont.Object.mem "end_column" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.end_column)
-    |> Jsont.Object.mem "blob_sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.blob_sha)
-    |> Jsont.Object.mem "page_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.page_url)
-    |> Jsont.Object.mem "commit_sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_sha)
-    |> Jsont.Object.mem "commit_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_wiki_commit"
+           (fun
+             path
+             start_line
+             end_line
+             start_column
+             end_column
+             blob_sha
+             page_url
+             commit_sha
+             commit_url
+           ->
+             {
+               path;
+               start_line;
+               end_line;
+               start_column;
+               end_column;
+               blob_sha;
+               page_url;
+               commit_sha;
+               commit_url;
+             })
+        |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "start_line"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.start_line)
+        |> Jsont.Object.mem "end_line" (Openapi_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.end_line)
+        |> Jsont.Object.mem "start_column"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.start_column)
+        |> Jsont.Object.mem "end_column"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.end_column)
+        |> Jsont.Object.mem "blob_sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.blob_sha)
+        |> Jsont.Object.mem "page_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.page_url)
+        |> Jsont.Object.mem "commit_sha"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commit_sha)
+        |> Jsont.Object.mem "commit_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~path ~start_line ~end_line ~start_column ~end_column ~blob_sha
       ~page_url ~commit_sha ~commit_url () =
@@ -177,15 +193,17 @@ module Secret_scanning_location_issue_title = struct
   type t = { issue_title_url : string; html_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_issue_title"
-      (fun issue_title_url html_url -> { issue_title_url; html_url })
-    |> Jsont.Object.mem "issue_title_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.issue_title_url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_issue_title"
+           (fun issue_title_url html_url -> { issue_title_url; html_url })
+        |> Jsont.Object.mem "issue_title_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issue_title_url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~issue_title_url ?html_url () = { issue_title_url; html_url }
 end
@@ -194,15 +212,17 @@ module Secret_scanning_location_issue_body = struct
   type t = { issue_body_url : string; html_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_issue_body"
-      (fun issue_body_url html_url -> { issue_body_url; html_url })
-    |> Jsont.Object.mem "issue_body_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.issue_body_url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_issue_body"
+           (fun issue_body_url html_url -> { issue_body_url; html_url })
+        |> Jsont.Object.mem "issue_body_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issue_body_url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~issue_body_url ?html_url () = { issue_body_url; html_url }
 end
@@ -211,15 +231,17 @@ module Secret_scanning_location_issue_comment = struct
   type t = { issue_comment_url : string; html_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_issue_comment"
-      (fun issue_comment_url html_url -> { issue_comment_url; html_url })
-    |> Jsont.Object.mem "issue_comment_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.issue_comment_url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_issue_comment"
+           (fun issue_comment_url html_url -> { issue_comment_url; html_url })
+        |> Jsont.Object.mem "issue_comment_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issue_comment_url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~issue_comment_url ?html_url () = { issue_comment_url; html_url }
 end
@@ -228,12 +250,14 @@ module Secret_scanning_location_discussion_title = struct
   type t = { discussion_title_url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_discussion_title"
-      (fun discussion_title_url -> { discussion_title_url })
-    |> Jsont.Object.mem "discussion_title_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.discussion_title_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_discussion_title"
+           (fun discussion_title_url -> { discussion_title_url })
+        |> Jsont.Object.mem "discussion_title_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.discussion_title_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~discussion_title_url () = { discussion_title_url }
 end
@@ -242,12 +266,14 @@ module Secret_scanning_location_discussion_body = struct
   type t = { discussion_body_url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_discussion_body"
-      (fun discussion_body_url -> { discussion_body_url })
-    |> Jsont.Object.mem "discussion_body_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.discussion_body_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_discussion_body"
+           (fun discussion_body_url -> { discussion_body_url })
+        |> Jsont.Object.mem "discussion_body_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.discussion_body_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~discussion_body_url () = { discussion_body_url }
 end
@@ -256,12 +282,14 @@ module Secret_scanning_location_discussion_comment = struct
   type t = { discussion_comment_url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_discussion_comment"
-      (fun discussion_comment_url -> { discussion_comment_url })
-    |> Jsont.Object.mem "discussion_comment_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.discussion_comment_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_discussion_comment"
+           (fun discussion_comment_url -> { discussion_comment_url })
+        |> Jsont.Object.mem "discussion_comment_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.discussion_comment_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~discussion_comment_url () = { discussion_comment_url }
 end
@@ -270,16 +298,18 @@ module Secret_scanning_location_pull_request_title = struct
   type t = { pull_request_title_url : string; html_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_pull_request_title"
-      (fun pull_request_title_url html_url ->
-        { pull_request_title_url; html_url })
-    |> Jsont.Object.mem "pull_request_title_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.pull_request_title_url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_pull_request_title"
+           (fun pull_request_title_url html_url ->
+             { pull_request_title_url; html_url })
+        |> Jsont.Object.mem "pull_request_title_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pull_request_title_url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~pull_request_title_url ?html_url () =
     { pull_request_title_url; html_url }
@@ -289,16 +319,18 @@ module Secret_scanning_location_pull_request_body = struct
   type t = { pull_request_body_url : string; html_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_pull_request_body"
-      (fun pull_request_body_url html_url ->
-        { pull_request_body_url; html_url })
-    |> Jsont.Object.mem "pull_request_body_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.pull_request_body_url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_pull_request_body"
+           (fun pull_request_body_url html_url ->
+             { pull_request_body_url; html_url })
+        |> Jsont.Object.mem "pull_request_body_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pull_request_body_url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~pull_request_body_url ?html_url () =
     { pull_request_body_url; html_url }
@@ -308,16 +340,18 @@ module Secret_scanning_location_pull_request_comment = struct
   type t = { pull_request_comment_url : string; html_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_pull_request_comment"
-      (fun pull_request_comment_url html_url ->
-        { pull_request_comment_url; html_url })
-    |> Jsont.Object.mem "pull_request_comment_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.pull_request_comment_url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_pull_request_comment"
+           (fun pull_request_comment_url html_url ->
+             { pull_request_comment_url; html_url })
+        |> Jsont.Object.mem "pull_request_comment_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pull_request_comment_url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~pull_request_comment_url ?html_url () =
     { pull_request_comment_url; html_url }
@@ -327,16 +361,18 @@ module Secret_scanning_location_pull_request_review = struct
   type t = { pull_request_review_url : string; html_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_pull_request_review"
-      (fun pull_request_review_url html_url ->
-        { pull_request_review_url; html_url })
-    |> Jsont.Object.mem "pull_request_review_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.pull_request_review_url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_pull_request_review"
+           (fun pull_request_review_url html_url ->
+             { pull_request_review_url; html_url })
+        |> Jsont.Object.mem "pull_request_review_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pull_request_review_url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~pull_request_review_url ?html_url () =
     { pull_request_review_url; html_url }
@@ -349,17 +385,19 @@ module Secret_scanning_location_pull_request_review_comment = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Secret_scanning_location_pull_request_review_comment"
-      (fun pull_request_review_comment_url html_url ->
-        { pull_request_review_comment_url; html_url })
-    |> Jsont.Object.mem "pull_request_review_comment_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.pull_request_review_comment_url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Secret_scanning_location_pull_request_review_comment"
+           (fun pull_request_review_comment_url html_url ->
+             { pull_request_review_comment_url; html_url })
+        |> Jsont.Object.mem "pull_request_review_comment_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pull_request_review_comment_url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~pull_request_review_comment_url ?html_url () =
     { pull_request_review_comment_url; html_url }
@@ -379,52 +417,58 @@ module Secret_scanning_location_actions_log = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location_actions_log"
-      (fun
-        path
-        start_line
-        end_line
-        start_column
-        end_column
-        commit_sha
-        workflow_run_id
-        job_id
-        html_url
-      ->
-        {
-          path;
-          start_line;
-          end_line;
-          start_column;
-          end_column;
-          commit_sha;
-          workflow_run_id;
-          job_id;
-          html_url;
-        })
-    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "start_line" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.start_line)
-    |> Jsont.Object.mem "end_line" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.end_line)
-    |> Jsont.Object.mem "start_column" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.start_column)
-    |> Jsont.Object.mem "end_column" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.end_column)
-    |> Jsont.Object.mem "commit_sha" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commit_sha)
-    |> Jsont.Object.mem "workflow_run_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_run_id)
-    |> Jsont.Object.mem "job_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_id)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location_actions_log"
+           (fun
+             path
+             start_line
+             end_line
+             start_column
+             end_column
+             commit_sha
+             workflow_run_id
+             job_id
+             html_url
+           ->
+             {
+               path;
+               start_line;
+               end_line;
+               start_column;
+               end_column;
+               commit_sha;
+               workflow_run_id;
+               job_id;
+               html_url;
+             })
+        |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "start_line"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.start_line)
+        |> Jsont.Object.mem "end_line" (Openapi_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.end_line)
+        |> Jsont.Object.mem "start_column"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.start_column)
+        |> Jsont.Object.mem "end_column"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.end_column)
+        |> Jsont.Object.mem "commit_sha" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.commit_sha)
+        |> Jsont.Object.mem "workflow_run_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_run_id)
+        |> Jsont.Object.mem "job_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_id)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~path ~start_line ~end_line ~start_column ~end_column ?commit_sha
       ?workflow_run_id ?job_id ?html_url () =
@@ -445,13 +489,15 @@ module Secret_scanning_alert_metadata_item = struct
   type t = { key : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_alert_metadata_item"
-      (fun key value -> { key; value })
-    |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "value" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_alert_metadata_item"
+           (fun key value -> { key; value })
+        |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "value" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key ~value () = { key; value }
 end
@@ -509,8 +555,10 @@ module Secret_scanning_location_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Secret_scanning_location_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Secret_scanning_location_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Secret_scanning_location_details = struct
@@ -545,193 +593,197 @@ module Secret_scanning_location_details = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "path";
-                   "start_line";
-                   "end_line";
-                   "start_column";
-                   "end_column";
-                   "blob_sha";
-                   "blob_url";
-                   "commit_sha";
-                   "commit_url";
-                   "html_url";
-                 ],
-                 [
-                   "path";
-                   "start_line";
-                   "end_line";
-                   "start_column";
-                   "end_column";
-                   "blob_sha";
-                   "blob_url";
-                   "commit_sha";
-                   "commit_url";
-                 ] ))
-            Secret_scanning_location_commit.jsont
-            (fun x -> Secret_scanning_location_commit x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "path";
-                   "start_line";
-                   "end_line";
-                   "start_column";
-                   "end_column";
-                   "blob_sha";
-                   "page_url";
-                   "commit_sha";
-                   "commit_url";
-                 ],
-                 [
-                   "path";
-                   "start_line";
-                   "end_line";
-                   "start_column";
-                   "end_column";
-                   "blob_sha";
-                   "page_url";
-                   "commit_sha";
-                   "commit_url";
-                 ] ))
-            Secret_scanning_location_wiki_commit.jsont
-            (fun x -> Secret_scanning_location_wiki_commit x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "issue_title_url"; "html_url" ], [ "issue_title_url" ]))
-            Secret_scanning_location_issue_title.jsont
-            (fun x -> Secret_scanning_location_issue_title x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "issue_body_url"; "html_url" ], [ "issue_body_url" ]))
-            Secret_scanning_location_issue_body.jsont
-            (fun x -> Secret_scanning_location_issue_body x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "issue_comment_url"; "html_url" ], [ "issue_comment_url" ]))
-            Secret_scanning_location_issue_comment.jsont
-            (fun x -> Secret_scanning_location_issue_comment x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "discussion_title_url" ], [ "discussion_title_url" ]))
-            Secret_scanning_location_discussion_title.jsont
-            (fun x -> Secret_scanning_location_discussion_title x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "discussion_body_url" ], [ "discussion_body_url" ]))
-            Secret_scanning_location_discussion_body.jsont
-            (fun x -> Secret_scanning_location_discussion_body x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "discussion_comment_url" ], [ "discussion_comment_url" ]))
-            Secret_scanning_location_discussion_comment.jsont
-            (fun x -> Secret_scanning_location_discussion_comment x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "pull_request_title_url"; "html_url" ],
-                 [ "pull_request_title_url" ] ))
-            Secret_scanning_location_pull_request_title.jsont
-            (fun x -> Secret_scanning_location_pull_request_title x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "pull_request_body_url"; "html_url" ],
-                 [ "pull_request_body_url" ] ))
-            Secret_scanning_location_pull_request_body.jsont
-            (fun x -> Secret_scanning_location_pull_request_body x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "pull_request_comment_url"; "html_url" ],
-                 [ "pull_request_comment_url" ] ))
-            Secret_scanning_location_pull_request_comment.jsont
-            (fun x -> Secret_scanning_location_pull_request_comment x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "pull_request_review_url"; "html_url" ],
-                 [ "pull_request_review_url" ] ))
-            Secret_scanning_location_pull_request_review.jsont
-            (fun x -> Secret_scanning_location_pull_request_review x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "pull_request_review_comment_url"; "html_url" ],
-                 [ "pull_request_review_comment_url" ] ))
-            Secret_scanning_location_pull_request_review_comment.jsont
-            (fun x -> Secret_scanning_location_pull_request_review_comment x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "path";
-                   "start_line";
-                   "end_line";
-                   "start_column";
-                   "end_column";
-                   "commit_sha";
-                   "workflow_run_id";
-                   "job_id";
-                   "html_url";
-                 ],
-                 [
-                   "path";
-                   "start_line";
-                   "end_line";
-                   "start_column";
-                   "end_column";
-                 ] ))
-            Secret_scanning_location_actions_log.jsont
-            (fun x -> Secret_scanning_location_actions_log x);
-        ]
-    in
-    let enc = function
-      | Secret_scanning_location_commit x ->
-          Openapi_runtime.Untagged.encode Secret_scanning_location_commit.jsont
-            x
-      | Secret_scanning_location_wiki_commit x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_wiki_commit.jsont x
-      | Secret_scanning_location_issue_title x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_issue_title.jsont x
-      | Secret_scanning_location_issue_body x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_issue_body.jsont x
-      | Secret_scanning_location_issue_comment x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_issue_comment.jsont x
-      | Secret_scanning_location_discussion_title x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_discussion_title.jsont x
-      | Secret_scanning_location_discussion_body x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_discussion_body.jsont x
-      | Secret_scanning_location_discussion_comment x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_discussion_comment.jsont x
-      | Secret_scanning_location_pull_request_title x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_pull_request_title.jsont x
-      | Secret_scanning_location_pull_request_body x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_pull_request_body.jsont x
-      | Secret_scanning_location_pull_request_comment x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_pull_request_comment.jsont x
-      | Secret_scanning_location_pull_request_review x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_pull_request_review.jsont x
-      | Secret_scanning_location_pull_request_review_comment x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_pull_request_review_comment.jsont x
-      | Secret_scanning_location_actions_log x ->
-          Openapi_runtime.Untagged.encode
-            Secret_scanning_location_actions_log.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Secret_scanning_location_details" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "path";
+                        "start_line";
+                        "end_line";
+                        "start_column";
+                        "end_column";
+                        "blob_sha";
+                        "blob_url";
+                        "commit_sha";
+                        "commit_url";
+                        "html_url";
+                      ],
+                      [
+                        "path";
+                        "start_line";
+                        "end_line";
+                        "start_column";
+                        "end_column";
+                        "blob_sha";
+                        "blob_url";
+                        "commit_sha";
+                        "commit_url";
+                      ] ))
+                 Secret_scanning_location_commit.jsont
+                 (fun x -> Secret_scanning_location_commit x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "path";
+                        "start_line";
+                        "end_line";
+                        "start_column";
+                        "end_column";
+                        "blob_sha";
+                        "page_url";
+                        "commit_sha";
+                        "commit_url";
+                      ],
+                      [
+                        "path";
+                        "start_line";
+                        "end_line";
+                        "start_column";
+                        "end_column";
+                        "blob_sha";
+                        "page_url";
+                        "commit_sha";
+                        "commit_url";
+                      ] ))
+                 Secret_scanning_location_wiki_commit.jsont
+                 (fun x -> Secret_scanning_location_wiki_commit x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "issue_title_url"; "html_url" ], [ "issue_title_url" ]))
+                 Secret_scanning_location_issue_title.jsont
+                 (fun x -> Secret_scanning_location_issue_title x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "issue_body_url"; "html_url" ], [ "issue_body_url" ]))
+                 Secret_scanning_location_issue_body.jsont
+                 (fun x -> Secret_scanning_location_issue_body x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "issue_comment_url"; "html_url" ],
+                      [ "issue_comment_url" ] ))
+                 Secret_scanning_location_issue_comment.jsont
+                 (fun x -> Secret_scanning_location_issue_comment x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "discussion_title_url" ], [ "discussion_title_url" ]))
+                 Secret_scanning_location_discussion_title.jsont
+                 (fun x -> Secret_scanning_location_discussion_title x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "discussion_body_url" ], [ "discussion_body_url" ]))
+                 Secret_scanning_location_discussion_body.jsont
+                 (fun x -> Secret_scanning_location_discussion_body x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "discussion_comment_url" ], [ "discussion_comment_url" ]))
+                 Secret_scanning_location_discussion_comment.jsont
+                 (fun x -> Secret_scanning_location_discussion_comment x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "pull_request_title_url"; "html_url" ],
+                      [ "pull_request_title_url" ] ))
+                 Secret_scanning_location_pull_request_title.jsont
+                 (fun x -> Secret_scanning_location_pull_request_title x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "pull_request_body_url"; "html_url" ],
+                      [ "pull_request_body_url" ] ))
+                 Secret_scanning_location_pull_request_body.jsont
+                 (fun x -> Secret_scanning_location_pull_request_body x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "pull_request_comment_url"; "html_url" ],
+                      [ "pull_request_comment_url" ] ))
+                 Secret_scanning_location_pull_request_comment.jsont
+                 (fun x -> Secret_scanning_location_pull_request_comment x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "pull_request_review_url"; "html_url" ],
+                      [ "pull_request_review_url" ] ))
+                 Secret_scanning_location_pull_request_review.jsont
+                 (fun x -> Secret_scanning_location_pull_request_review x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "pull_request_review_comment_url"; "html_url" ],
+                      [ "pull_request_review_comment_url" ] ))
+                 Secret_scanning_location_pull_request_review_comment.jsont
+                 (fun x ->
+                   Secret_scanning_location_pull_request_review_comment x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "path";
+                        "start_line";
+                        "end_line";
+                        "start_column";
+                        "end_column";
+                        "commit_sha";
+                        "workflow_run_id";
+                        "job_id";
+                        "html_url";
+                      ],
+                      [
+                        "path";
+                        "start_line";
+                        "end_line";
+                        "start_column";
+                        "end_column";
+                      ] ))
+                 Secret_scanning_location_actions_log.jsont
+                 (fun x -> Secret_scanning_location_actions_log x);
+             ]
+         in
+         let enc = function
+           | Secret_scanning_location_commit x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_commit.jsont x
+           | Secret_scanning_location_wiki_commit x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_wiki_commit.jsont x
+           | Secret_scanning_location_issue_title x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_issue_title.jsont x
+           | Secret_scanning_location_issue_body x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_issue_body.jsont x
+           | Secret_scanning_location_issue_comment x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_issue_comment.jsont x
+           | Secret_scanning_location_discussion_title x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_discussion_title.jsont x
+           | Secret_scanning_location_discussion_body x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_discussion_body.jsont x
+           | Secret_scanning_location_discussion_comment x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_discussion_comment.jsont x
+           | Secret_scanning_location_pull_request_title x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_pull_request_title.jsont x
+           | Secret_scanning_location_pull_request_body x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_pull_request_body.jsont x
+           | Secret_scanning_location_pull_request_comment x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_pull_request_comment.jsont x
+           | Secret_scanning_location_pull_request_review x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_pull_request_review.jsont x
+           | Secret_scanning_location_pull_request_review_comment x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_pull_request_review_comment.jsont x
+           | Secret_scanning_location_actions_log x ->
+               Openapi_runtime.Untagged.encode
+                 Secret_scanning_location_actions_log.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Secret_scanning_location_details" ~dec ~enc Jsont.json))
 end
 
 module Secret_scanning_location = struct
@@ -741,17 +793,19 @@ module Secret_scanning_location = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Secret_scanning_location" (fun type_ details ->
-        { type_; details })
-    |> Jsont.Object.mem "type"
-         (Jsont.option Secret_scanning_location_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "details"
-         (Jsont.option Secret_scanning_location_details.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_location" (fun type_ details ->
+             { type_; details })
+        |> Jsont.Object.mem "type"
+             (Jsont.option Secret_scanning_location_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "details"
+             (Jsont.option Secret_scanning_location_details.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ ?details () = { type_; details }
 end

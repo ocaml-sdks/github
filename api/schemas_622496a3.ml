@@ -16,8 +16,10 @@ module Release_asset_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Release_asset_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Release_asset_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Release_asset = struct
@@ -39,75 +41,80 @@ module Release_asset = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Release_asset"
-      (fun
-        url
-        browser_download_url
-        id
-        node_id
-        name
-        label
-        state
-        content_type
-        size
-        digest
-        download_count
-        created_at
-        updated_at
-        uploader
-      ->
-        {
-          url;
-          browser_download_url;
-          id;
-          node_id;
-          name;
-          label;
-          state;
-          content_type;
-          size;
-          digest;
-          download_count;
-          created_at;
-          updated_at;
-          uploader;
-        })
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "browser_download_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.browser_download_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "state" Release_asset_state.jsont ~enc:(fun (r : t) ->
-        r.state)
-    |> Jsont.Object.mem "content_type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "digest" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.digest)
-    |> Jsont.Object.mem "download_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.download_count)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "uploader"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.uploader)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Release_asset"
+           (fun
+             url
+             browser_download_url
+             id
+             node_id
+             name
+             label
+             state
+             content_type
+             size
+             digest
+             download_count
+             created_at
+             updated_at
+             uploader
+           ->
+             {
+               url;
+               browser_download_url;
+               id;
+               node_id;
+               name;
+               label;
+               state;
+               content_type;
+               size;
+               digest;
+               download_count;
+               created_at;
+               updated_at;
+               uploader;
+             })
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "browser_download_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.browser_download_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "label" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "state" Release_asset_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "content_type"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "size"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.mem "digest" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.digest)
+        |> Jsont.Object.mem "download_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.download_count)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "uploader"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.uploader)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ~browser_download_url ~id ~node_id ~name ?label ~state
       ~content_type ~size ?digest ~download_count ?created_at ?updated_at

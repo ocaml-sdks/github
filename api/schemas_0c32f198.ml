@@ -12,22 +12,25 @@ module Organization_full_plan = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Organization_full_plan"
-      (fun name space private_repos filled_seats seats ->
-        { name; space; private_repos; filled_seats; seats })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "space" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.space)
-    |> Jsont.Object.mem "private_repos" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.private_repos)
-    |> Jsont.Object.mem "filled_seats" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filled_seats)
-    |> Jsont.Object.mem "seats" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.seats)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Organization_full_plan"
+           (fun name space private_repos filled_seats seats ->
+             { name; space; private_repos; filled_seats; seats })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "space" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.space)
+        |> Jsont.Object.mem "private_repos"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.private_repos)
+        |> Jsont.Object.mem "filled_seats" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filled_seats)
+        |> Jsont.Object.mem "seats" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.seats)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~space ~private_repos ?filled_seats ?seats () =
     { name; space; private_repos; filled_seats; seats }
@@ -50,64 +53,68 @@ module Organization_invitation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Organization_invitation"
-      (fun
-        id
-        login
-        email
-        role
-        created_at
-        failed_at
-        failed_reason
-        inviter
-        team_count
-        node_id
-        invitation_teams_url
-        invitation_source
-      ->
-        {
-          id;
-          login;
-          email;
-          role;
-          created_at;
-          failed_at;
-          failed_reason;
-          inviter;
-          team_count;
-          node_id;
-          invitation_teams_url;
-          invitation_source;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "login" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "role" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "failed_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failed_at)
-    |> Jsont.Object.mem "failed_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failed_reason)
-    |> Jsont.Object.mem "inviter" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.inviter)
-    |> Jsont.Object.mem "team_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.team_count)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "invitation_teams_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.invitation_teams_url)
-    |> Jsont.Object.mem "invitation_source" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.invitation_source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Organization_invitation"
+           (fun
+             id
+             login
+             email
+             role
+             created_at
+             failed_at
+             failed_reason
+             inviter
+             team_count
+             node_id
+             invitation_teams_url
+             invitation_source
+           ->
+             {
+               id;
+               login;
+               email;
+               role;
+               created_at;
+               failed_at;
+               failed_reason;
+               inviter;
+               team_count;
+               node_id;
+               invitation_teams_url;
+               invitation_source;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "login" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "role" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "failed_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failed_at)
+        |> Jsont.Object.mem "failed_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failed_reason)
+        |> Jsont.Object.mem "inviter" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.inviter)
+        |> Jsont.Object.mem "team_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.team_count)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "invitation_teams_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.invitation_teams_url)
+        |> Jsont.Object.mem "invitation_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.invitation_source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?login ?email ~role ~created_at ?failed_at ?failed_reason
       ~inviter ~team_count ~node_id ~invitation_teams_url ?invitation_source ()

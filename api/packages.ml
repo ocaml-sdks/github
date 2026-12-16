@@ -92,7 +92,10 @@ module Package_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Package_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Package_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Visibility = struct
@@ -111,7 +114,9 @@ module Visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Visibility" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Visibility" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module State = struct
@@ -127,7 +132,10 @@ module State = struct
     | Deleted -> "deleted"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"State" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"State" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let list_docker_migration_conflicting_packages_for_organization ~org () =

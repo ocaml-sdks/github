@@ -87,10 +87,12 @@ module Create_body_1 = struct
   type t = { status : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_1" (fun status -> { status })
-    |> Jsont.Object.mem "status" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_1" (fun status -> { status })
+        |> Jsont.Object.mem "status" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make () = { status = "completed" }
 end
@@ -109,19 +111,23 @@ module Create_body_2_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_2_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_2_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_2 = struct
   type t = { status : Create_body_2_status.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_2" (fun status -> { status })
-    |> Jsont.Object.mem "status" (Jsont.option Create_body_2_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_2" (fun status -> { status })
+        |> Jsont.Object.mem "status" (Jsont.option Create_body_2_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?status () = { status }
 end
@@ -133,37 +139,43 @@ module Create_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "status" ], [ "status" ]))
-            Create_body_1.jsont
-            (fun x -> Create_body_1 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "status" ], []))
-            Create_body_2.jsont
-            (fun x -> Create_body_2 x);
-        ]
-    in
-    let enc = function
-      | Create_body_1 x -> Openapi_runtime.Untagged.encode Create_body_1.jsont x
-      | Create_body_2 x -> Openapi_runtime.Untagged.encode Create_body_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "status" ], [ "status" ]))
+                 Create_body_1.jsont
+                 (fun x -> Create_body_1 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "status" ], []))
+                 Create_body_2.jsont
+                 (fun x -> Create_body_2 x);
+             ]
+         in
+         let enc = function
+           | Create_body_1 x ->
+               Openapi_runtime.Untagged.encode Create_body_1.jsont x
+           | Create_body_2 x ->
+               Openapi_runtime.Untagged.encode Create_body_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_body" ~dec ~enc Jsont.json))
 end
 
 module Update_body_1 = struct
   type t = { status : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_1" (fun status -> { status })
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_1" (fun status -> { status })
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?status () = { status }
 end
@@ -175,36 +187,43 @@ module Update_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "status" ], []))
-            Update_body_1.jsont
-            (fun x -> Update_body_1 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "status" ], []))
-            Create_body_2.jsont
-            (fun x -> Create_body_2 x);
-        ]
-    in
-    let enc = function
-      | Update_body_1 x -> Openapi_runtime.Untagged.encode Update_body_1.jsont x
-      | Create_body_2 x -> Openapi_runtime.Untagged.encode Create_body_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "status" ], []))
+                 Update_body_1.jsont
+                 (fun x -> Update_body_1 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "status" ], []))
+                 Create_body_2.jsont
+                 (fun x -> Create_body_2 x);
+             ]
+         in
+         let enc = function
+           | Update_body_1 x ->
+               Openapi_runtime.Untagged.encode Update_body_1.jsont x
+           | Create_body_2 x ->
+               Openapi_runtime.Untagged.encode Create_body_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_body" ~dec ~enc Jsont.json))
 end
 
 module Create_suite_body = struct
   type t = { head_sha : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_suite_body" (fun head_sha -> { head_sha })
-    |> Jsont.Object.mem "head_sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.head_sha)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_suite_body" (fun head_sha ->
+             { head_sha })
+        |> Jsont.Object.mem "head_sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.head_sha)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~head_sha () = { head_sha }
 end
@@ -213,15 +232,17 @@ module Set_suites_preferences_body_auto_trigger_checks_item = struct
   type t = { app_id : int64; setting : bool }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Set_suites_preferences_body_auto_trigger_checks_item"
-      (fun app_id setting -> { app_id; setting })
-    |> Jsont.Object.mem "app_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.app_id)
-    |> Jsont.Object.mem "setting" (Openapi_runtime.lenient true Jsont.bool)
-         ~dec_absent:true ~enc:(fun (r : t) -> r.setting)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Set_suites_preferences_body_auto_trigger_checks_item"
+           (fun app_id setting -> { app_id; setting })
+        |> Jsont.Object.mem "app_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.app_id)
+        |> Jsont.Object.mem "setting" (Openapi_runtime.lenient true Jsont.bool)
+             ~dec_absent:true ~enc:(fun (r : t) -> r.setting)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~app_id ?(setting = true) () = { app_id; setting }
 end
@@ -233,15 +254,17 @@ module Set_suites_preferences_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_suites_preferences_body"
-      (fun auto_trigger_checks -> { auto_trigger_checks })
-    |> Jsont.Object.mem "auto_trigger_checks"
-         (Jsont.option
-            (Jsont.list
-               Set_suites_preferences_body_auto_trigger_checks_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_trigger_checks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_suites_preferences_body"
+           (fun auto_trigger_checks -> { auto_trigger_checks })
+        |> Jsont.Object.mem "auto_trigger_checks"
+             (Jsont.option
+                (Jsont.list
+                   Set_suites_preferences_body_auto_trigger_checks_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_trigger_checks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?auto_trigger_checks () = { auto_trigger_checks }
 end
@@ -262,7 +285,9 @@ module Status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Status" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Filter = struct
@@ -272,7 +297,9 @@ module Filter = struct
   let to_string = function Latest -> "latest" | All -> "all" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Filter" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Filter" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let create ~owner ~repo ~body () =

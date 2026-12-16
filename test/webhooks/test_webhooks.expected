@@ -26,3 +26,10 @@ Others:
   not JSON: Error, not JSON: Unclosed object
   a form without payload: Error, not JSON: a form without a payload field
   a form's payload: {"zen":"a b"}
+Only check_run and issues:
+  check-run-completed: check_run, completed
+  check-run-created, as a form: check_run, created
+  ping, another event: ping, no action (Other)
+  another event, not JSON: Error, not JSON: Unclosed object
+  an unknown action: issues, teleported (Other)
+  a known action, a payload that does not decode: Error, the JSON kept ({"action":"opened"}): Missing members in Webhook_issues_opened object:  issue  repository  sender

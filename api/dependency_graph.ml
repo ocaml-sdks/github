@@ -48,8 +48,10 @@ module Dependency_graph_diff_item_change_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependency_graph_diff_item_change_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dependency_graph_diff_item_change_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Dependency_graph_diff_item_vulnerabilities_item = struct
@@ -61,20 +63,24 @@ module Dependency_graph_diff_item_vulnerabilities_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependency_graph_diff_item_vulnerabilities_item"
-      (fun severity advisory_ghsa_id advisory_summary advisory_url ->
-        { severity; advisory_ghsa_id; advisory_summary; advisory_url })
-    |> Jsont.Object.mem "severity" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.severity)
-    |> Jsont.Object.mem "advisory_ghsa_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.advisory_ghsa_id)
-    |> Jsont.Object.mem "advisory_summary"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.advisory_summary)
-    |> Jsont.Object.mem "advisory_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.advisory_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Dependency_graph_diff_item_vulnerabilities_item"
+           (fun severity advisory_ghsa_id advisory_summary advisory_url ->
+             { severity; advisory_ghsa_id; advisory_summary; advisory_url })
+        |> Jsont.Object.mem "severity" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.severity)
+        |> Jsont.Object.mem "advisory_ghsa_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.advisory_ghsa_id)
+        |> Jsont.Object.mem "advisory_summary"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.advisory_summary)
+        |> Jsont.Object.mem "advisory_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.advisory_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~severity ~advisory_ghsa_id ~advisory_summary ~advisory_url () =
     { severity; advisory_ghsa_id; advisory_summary; advisory_url }
@@ -96,8 +102,10 @@ module Dependency_graph_diff_item_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependency_graph_diff_item_scope" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dependency_graph_diff_item_scope" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Dependency_graph_diff_item = struct
@@ -115,57 +123,61 @@ module Dependency_graph_diff_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependency_graph_diff_item"
-      (fun
-        change_type
-        manifest
-        ecosystem
-        name
-        version
-        package_url
-        license
-        source_repository_url
-        vulnerabilities
-        scope
-      ->
-        {
-          change_type;
-          manifest;
-          ecosystem;
-          name;
-          version;
-          package_url;
-          license;
-          source_repository_url;
-          vulnerabilities;
-          scope;
-        })
-    |> Jsont.Object.mem "change_type"
-         Dependency_graph_diff_item_change_type.jsont ~enc:(fun (r : t) ->
-           r.change_type)
-    |> Jsont.Object.mem "manifest" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.manifest)
-    |> Jsont.Object.mem "ecosystem" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ecosystem)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "package_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.package_url)
-    |> Jsont.Object.mem "license" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
-    |> Jsont.Object.mem "source_repository_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.source_repository_url)
-    |> Jsont.Object.mem "vulnerabilities"
-         (Openapi_runtime.lenient []
-            (Jsont.list Dependency_graph_diff_item_vulnerabilities_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.vulnerabilities)
-    |> Jsont.Object.mem "scope" Dependency_graph_diff_item_scope.jsont
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependency_graph_diff_item"
+           (fun
+             change_type
+             manifest
+             ecosystem
+             name
+             version
+             package_url
+             license
+             source_repository_url
+             vulnerabilities
+             scope
+           ->
+             {
+               change_type;
+               manifest;
+               ecosystem;
+               name;
+               version;
+               package_url;
+               license;
+               source_repository_url;
+               vulnerabilities;
+               scope;
+             })
+        |> Jsont.Object.mem "change_type"
+             Dependency_graph_diff_item_change_type.jsont ~enc:(fun (r : t) ->
+               r.change_type)
+        |> Jsont.Object.mem "manifest" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.manifest)
+        |> Jsont.Object.mem "ecosystem"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.ecosystem)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "package_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.package_url)
+        |> Jsont.Object.mem "license" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
+        |> Jsont.Object.mem "source_repository_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.source_repository_url)
+        |> Jsont.Object.mem "vulnerabilities"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Dependency_graph_diff_item_vulnerabilities_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.vulnerabilities)
+        |> Jsont.Object.mem "scope" Dependency_graph_diff_item_scope.jsont
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~change_type ~manifest ~ecosystem ~name ~version ?package_url
       ?license ?source_repository_url ~vulnerabilities ~scope () =
@@ -187,12 +199,14 @@ module Generate_sbom_report_response = struct
   type t = { sbom_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_sbom_report_response" (fun sbom_url ->
-        { sbom_url })
-    |> Jsont.Object.mem "sbom_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sbom_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Generate_sbom_report_response" (fun sbom_url ->
+             { sbom_url })
+        |> Jsont.Object.mem "sbom_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sbom_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?sbom_url () = { sbom_url }
 end
@@ -206,17 +220,22 @@ module Create_repository_snapshot_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_repository_snapshot_response"
-      (fun id created_at result message -> { id; created_at; result; message })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "result" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.result)
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_repository_snapshot_response"
+           (fun id created_at result message ->
+             { id; created_at; result; message })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "result" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.result)
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~created_at ~result ~message () =
     { id; created_at; result; message }

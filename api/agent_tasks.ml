@@ -6,11 +6,14 @@ module List_tasks_for_repo_item_creator = struct
   type t = { id : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_tasks_for_repo_item_creator" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_tasks_for_repo_item_creator" (fun id ->
+             { id })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -29,20 +32,25 @@ module List_tasks_for_repo_item_creator_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_tasks_for_repo_item_creator_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_tasks_for_repo_item_creator_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_tasks_for_repo_item_user_collaborators_item = struct
   type t = { id : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_tasks_for_repo_item_user_collaborators_item"
-      (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_tasks_for_repo_item_user_collaborators_item" (fun id ->
+             { id })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -51,11 +59,14 @@ module List_tasks_for_repo_item_owner = struct
   type t = { id : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_tasks_for_repo_item_owner" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_tasks_for_repo_item_owner" (fun id ->
+             { id })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -64,12 +75,14 @@ module List_tasks_for_repo_item_repository = struct
   type t = { id : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_tasks_for_repo_item_repository" (fun id ->
-        { id })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_tasks_for_repo_item_repository" (fun id ->
+             { id })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -109,8 +122,10 @@ module List_tasks_for_repo_item_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_tasks_for_repo_item_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_tasks_for_repo_item_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_tasks_for_repo_item_artifacts_item_type = struct
@@ -120,23 +135,28 @@ module List_tasks_for_repo_item_artifacts_item_type = struct
   let to_string = function Pull -> "pull" | Branch -> "branch" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_tasks_for_repo_item_artifacts_item_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_tasks_for_repo_item_artifacts_item_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_tasks_for_repo_item_artifacts_item_data_with_id = struct
   type t = { id : int64; global_id : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_tasks_for_repo_item_artifacts_item_data_with_id"
-      (fun id global_id -> { id; global_id })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "global_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.global_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_tasks_for_repo_item_artifacts_item_data_with_id"
+           (fun id global_id -> { id; global_id })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "global_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.global_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?global_id () = { id; global_id }
 end
@@ -145,14 +165,16 @@ module List_tasks_for_repo_item_artifacts_item_data_with_head_ref = struct
   type t = { head_ref : string; base_ref : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_tasks_for_repo_item_artifacts_item_data_with_head_ref"
-      (fun head_ref base_ref -> { head_ref; base_ref })
-    |> Jsont.Object.mem "head_ref" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.head_ref)
-    |> Jsont.Object.mem "base_ref" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.base_ref)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_tasks_for_repo_item_artifacts_item_data_with_head_ref"
+           (fun head_ref base_ref -> { head_ref; base_ref })
+        |> Jsont.Object.mem "head_ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.head_ref)
+        |> Jsont.Object.mem "base_ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.base_ref)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~head_ref ~base_ref () = { head_ref; base_ref }
 end
@@ -165,32 +187,37 @@ module List_tasks_for_repo_item_artifacts_item_data = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "id"; "global_id" ], [ "id" ]))
-            List_tasks_for_repo_item_artifacts_item_data_with_id.jsont
-            (fun x -> With_id x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "head_ref"; "base_ref" ], [ "head_ref"; "base_ref" ]))
-            List_tasks_for_repo_item_artifacts_item_data_with_head_ref.jsont
-            (fun x -> With_head_ref x);
-        ]
-    in
-    let enc = function
-      | With_id x ->
-          Openapi_runtime.Untagged.encode
-            List_tasks_for_repo_item_artifacts_item_data_with_id.jsont x
-      | With_head_ref x ->
-          Openapi_runtime.Untagged.encode
-            List_tasks_for_repo_item_artifacts_item_data_with_head_ref.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_tasks_for_repo_item_artifacts_item_data" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "id"; "global_id" ], [ "id" ]))
+                 List_tasks_for_repo_item_artifacts_item_data_with_id.jsont
+                 (fun x -> With_id x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "head_ref"; "base_ref" ], [ "head_ref"; "base_ref" ]))
+                 List_tasks_for_repo_item_artifacts_item_data_with_head_ref
+                 .jsont
+                 (fun x -> With_head_ref x);
+             ]
+         in
+         let enc = function
+           | With_id x ->
+               Openapi_runtime.Untagged.encode
+                 List_tasks_for_repo_item_artifacts_item_data_with_id.jsont x
+           | With_head_ref x ->
+               Openapi_runtime.Untagged.encode
+                 List_tasks_for_repo_item_artifacts_item_data_with_head_ref
+                 .jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_tasks_for_repo_item_artifacts_item_data" ~dec
+           ~enc Jsont.json))
 end
 
 module List_tasks_for_repo_item_artifacts_item = struct
@@ -201,17 +228,19 @@ module List_tasks_for_repo_item_artifacts_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_tasks_for_repo_item_artifacts_item"
-      (fun provider type_ data -> { provider; type_; data })
-    |> Jsont.Object.mem "provider" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.provider)
-    |> Jsont.Object.mem "type"
-         List_tasks_for_repo_item_artifacts_item_type.jsont ~enc:(fun (r : t) ->
-           r.type_)
-    |> Jsont.Object.mem "data"
-         List_tasks_for_repo_item_artifacts_item_data.jsont ~enc:(fun (r : t) ->
-           r.data)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_tasks_for_repo_item_artifacts_item"
+           (fun provider type_ data -> { provider; type_; data })
+        |> Jsont.Object.mem "provider" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.provider)
+        |> Jsont.Object.mem "type"
+             List_tasks_for_repo_item_artifacts_item_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "data"
+             List_tasks_for_repo_item_artifacts_item_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ ~data () = { provider = "github"; type_; data }
 end
@@ -220,12 +249,14 @@ module List_tasks_for_repo_item_custom_agent = struct
   type t = { id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_tasks_for_repo_item_custom_agent" (fun id ->
-        { id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_tasks_for_repo_item_custom_agent"
+           (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -252,102 +283,105 @@ module List_tasks_for_repo_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_tasks_for_repo_item"
-      (fun
-        id
-        url
-        html_url
-        name
-        creator
-        creator_type
-        user_collaborators
-        owner
-        repository
-        state
-        session_count
-        artifacts
-        archived_at
-        updated_at
-        created_at
-        custom_agent
-      ->
-        {
-          id;
-          url;
-          html_url;
-          name;
-          creator;
-          creator_type;
-          user_collaborators;
-          owner;
-          repository;
-          state;
-          session_count;
-          artifacts;
-          archived_at;
-          updated_at;
-          created_at;
-          custom_agent;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "creator"
-         (Jsont.option List_tasks_for_repo_item_creator.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "creator_type"
-         (Jsont.option List_tasks_for_repo_item_creator_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator_type)
-    |> Jsont.Object.mem "user_collaborators"
-         (Jsont.option
-            (Jsont.list List_tasks_for_repo_item_user_collaborators_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_collaborators)
-    |> Jsont.Object.mem "owner"
-         (Jsont.option List_tasks_for_repo_item_owner.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option List_tasks_for_repo_item_repository.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "state" List_tasks_for_repo_item_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "session_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_count)
-    |> Jsont.Object.mem "artifacts"
-         (Jsont.option
-            (Jsont.list List_tasks_for_repo_item_artifacts_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.artifacts)
-    |> Jsont.Object.mem "archived_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "custom_agent"
-         (Jsont.option List_tasks_for_repo_item_custom_agent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_agent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_tasks_for_repo_item"
+           (fun
+             id
+             url
+             html_url
+             name
+             creator
+             creator_type
+             user_collaborators
+             owner
+             repository
+             state
+             session_count
+             artifacts
+             archived_at
+             updated_at
+             created_at
+             custom_agent
+           ->
+             {
+               id;
+               url;
+               html_url;
+               name;
+               creator;
+               creator_type;
+               user_collaborators;
+               owner;
+               repository;
+               state;
+               session_count;
+               artifacts;
+               archived_at;
+               updated_at;
+               created_at;
+               custom_agent;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "creator"
+             (Jsont.option List_tasks_for_repo_item_creator.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.mem "creator_type"
+             (Jsont.option List_tasks_for_repo_item_creator_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator_type)
+        |> Jsont.Object.mem "user_collaborators"
+             (Jsont.option
+                (Jsont.list
+                   List_tasks_for_repo_item_user_collaborators_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_collaborators)
+        |> Jsont.Object.mem "owner"
+             (Jsont.option List_tasks_for_repo_item_owner.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option List_tasks_for_repo_item_repository.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "state" List_tasks_for_repo_item_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "session_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_count)
+        |> Jsont.Object.mem "artifacts"
+             (Jsont.option
+                (Jsont.list List_tasks_for_repo_item_artifacts_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.artifacts)
+        |> Jsont.Object.mem "archived_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "custom_agent"
+             (Jsont.option List_tasks_for_repo_item_custom_agent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_agent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?url ?html_url ?name ?creator ?creator_type ?user_collaborators
       ?owner ?repository ~state ?session_count ?artifacts ?archived_at
@@ -385,7 +419,9 @@ module Sort = struct
     | Created_at -> "created_at"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"Sort" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"Sort" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Direction = struct
@@ -395,7 +431,9 @@ module Direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_task_in_repo_body = struct
@@ -409,27 +447,37 @@ module Create_task_in_repo_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_task_in_repo_body"
-      (fun prompt model custom_agent create_pull_request base_ref head_ref ->
-        { prompt; model; custom_agent; create_pull_request; base_ref; head_ref })
-    |> Jsont.Object.mem "prompt" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "custom_agent" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_agent)
-    |> Jsont.Object.mem "create_pull_request" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_pull_request)
-    |> Jsont.Object.mem "base_ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_ref)
-    |> Jsont.Object.mem "head_ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.head_ref)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_task_in_repo_body"
+           (fun
+             prompt model custom_agent create_pull_request base_ref head_ref ->
+             {
+               prompt;
+               model;
+               custom_agent;
+               create_pull_request;
+               base_ref;
+               head_ref;
+             })
+        |> Jsont.Object.mem "prompt" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "custom_agent" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_agent)
+        |> Jsont.Object.mem "create_pull_request" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_pull_request)
+        |> Jsont.Object.mem "base_ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base_ref)
+        |> Jsont.Object.mem "head_ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.head_ref)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~prompt ?model ?custom_agent ?create_pull_request ?base_ref ?head_ref
       () =
@@ -442,12 +490,15 @@ module Get_task_by_repo_and_id_response_sessions_item_user = struct
   type t = { id : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_task_by_repo_and_id_response_sessions_item_user"
-      (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_task_by_repo_and_id_response_sessions_item_user"
+           (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -456,13 +507,15 @@ module Get_task_by_repo_and_id_response_sessions_item_repository = struct
   type t = { id : int64 option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Get_task_by_repo_and_id_response_sessions_item_repository"
-      (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_task_by_repo_and_id_response_sessions_item_repository"
+           (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -502,8 +555,10 @@ module Get_task_by_repo_and_id_response_sessions_item_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_task_by_repo_and_id_response_sessions_item_state"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_task_by_repo_and_id_response_sessions_item_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_task_by_repo_and_id_response_sessions_item_usage_type = struct
@@ -520,8 +575,11 @@ module Get_task_by_repo_and_id_response_sessions_item_usage_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_task_by_repo_and_id_response_sessions_item_usage_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Get_task_by_repo_and_id_response_sessions_item_usage_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_task_by_repo_and_id_response_sessions_item_usage = struct
@@ -531,15 +589,17 @@ module Get_task_by_repo_and_id_response_sessions_item_usage = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Get_task_by_repo_and_id_response_sessions_item_usage"
-      (fun type_ amount -> { type_; amount })
-    |> Jsont.Object.mem "type"
-         Get_task_by_repo_and_id_response_sessions_item_usage_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "amount" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.amount)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_task_by_repo_and_id_response_sessions_item_usage"
+           (fun type_ amount -> { type_; amount })
+        |> Jsont.Object.mem "type"
+             Get_task_by_repo_and_id_response_sessions_item_usage_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "amount" (Openapi_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.amount)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ ~amount () = { type_; amount }
 end
@@ -548,13 +608,15 @@ module Get_task_by_repo_and_id_response_sessions_item_error = struct
   type t = { message : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Get_task_by_repo_and_id_response_sessions_item_error"
-      (fun message -> { message })
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_task_by_repo_and_id_response_sessions_item_error"
+           (fun message -> { message })
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?message () = { message }
 end
@@ -581,102 +643,105 @@ module Get_task_by_repo_and_id_response_sessions_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_task_by_repo_and_id_response_sessions_item"
-      (fun
-        id
-        name
-        user
-        owner
-        repository
-        task_id
-        state
-        created_at
-        updated_at
-        completed_at
-        prompt
-        head_ref
-        base_ref
-        model
-        usage
-        error
-      ->
-        {
-          id;
-          name;
-          user;
-          owner;
-          repository;
-          task_id;
-          state;
-          created_at;
-          updated_at;
-          completed_at;
-          prompt;
-          head_ref;
-          base_ref;
-          model;
-          usage;
-          error;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "user"
-         (Jsont.option Get_task_by_repo_and_id_response_sessions_item_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "owner"
-         (Jsont.option List_tasks_for_repo_item_owner.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option
-            Get_task_by_repo_and_id_response_sessions_item_repository.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "task_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.task_id)
-    |> Jsont.Object.mem "state"
-         Get_task_by_repo_and_id_response_sessions_item_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "completed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completed_at)
-    |> Jsont.Object.mem "prompt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "head_ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.head_ref)
-    |> Jsont.Object.mem "base_ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_ref)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "usage"
-         (Jsont.option
-            Get_task_by_repo_and_id_response_sessions_item_usage.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.usage)
-    |> Jsont.Object.mem "error"
-         (Jsont.option
-            Get_task_by_repo_and_id_response_sessions_item_error.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.error)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_task_by_repo_and_id_response_sessions_item"
+           (fun
+             id
+             name
+             user
+             owner
+             repository
+             task_id
+             state
+             created_at
+             updated_at
+             completed_at
+             prompt
+             head_ref
+             base_ref
+             model
+             usage
+             error
+           ->
+             {
+               id;
+               name;
+               user;
+               owner;
+               repository;
+               task_id;
+               state;
+               created_at;
+               updated_at;
+               completed_at;
+               prompt;
+               head_ref;
+               base_ref;
+               model;
+               usage;
+               error;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "user"
+             (Jsont.option
+                Get_task_by_repo_and_id_response_sessions_item_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "owner"
+             (Jsont.option List_tasks_for_repo_item_owner.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option
+                Get_task_by_repo_and_id_response_sessions_item_repository.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "task_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.task_id)
+        |> Jsont.Object.mem "state"
+             Get_task_by_repo_and_id_response_sessions_item_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "completed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completed_at)
+        |> Jsont.Object.mem "prompt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prompt)
+        |> Jsont.Object.mem "head_ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.head_ref)
+        |> Jsont.Object.mem "base_ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base_ref)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "usage"
+             (Jsont.option
+                Get_task_by_repo_and_id_response_sessions_item_usage.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.usage)
+        |> Jsont.Object.mem "error"
+             (Jsont.option
+                Get_task_by_repo_and_id_response_sessions_item_error.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.error)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?name ?user ?owner ?repository ?task_id ~state ?created_at
       ?updated_at ?completed_at ?prompt ?head_ref ?base_ref ?model ?usage ?error
@@ -724,109 +789,112 @@ module Get_task_by_repo_and_id_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_task_by_repo_and_id_response"
-      (fun
-        id
-        url
-        html_url
-        name
-        creator
-        creator_type
-        user_collaborators
-        owner
-        repository
-        state
-        session_count
-        artifacts
-        archived_at
-        updated_at
-        created_at
-        custom_agent
-        sessions
-      ->
-        {
-          id;
-          url;
-          html_url;
-          name;
-          creator;
-          creator_type;
-          user_collaborators;
-          owner;
-          repository;
-          state;
-          session_count;
-          artifacts;
-          archived_at;
-          updated_at;
-          created_at;
-          custom_agent;
-          sessions;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "creator"
-         (Jsont.option List_tasks_for_repo_item_creator.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "creator_type"
-         (Jsont.option List_tasks_for_repo_item_creator_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator_type)
-    |> Jsont.Object.mem "user_collaborators"
-         (Jsont.option
-            (Jsont.list List_tasks_for_repo_item_user_collaborators_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_collaborators)
-    |> Jsont.Object.mem "owner"
-         (Jsont.option List_tasks_for_repo_item_owner.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option List_tasks_for_repo_item_repository.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "state" List_tasks_for_repo_item_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "session_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_count)
-    |> Jsont.Object.mem "artifacts"
-         (Jsont.option
-            (Jsont.list List_tasks_for_repo_item_artifacts_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.artifacts)
-    |> Jsont.Object.mem "archived_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "custom_agent"
-         (Jsont.option List_tasks_for_repo_item_custom_agent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_agent)
-    |> Jsont.Object.mem "sessions"
-         (Jsont.option
-            (Jsont.list Get_task_by_repo_and_id_response_sessions_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sessions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_task_by_repo_and_id_response"
+           (fun
+             id
+             url
+             html_url
+             name
+             creator
+             creator_type
+             user_collaborators
+             owner
+             repository
+             state
+             session_count
+             artifacts
+             archived_at
+             updated_at
+             created_at
+             custom_agent
+             sessions
+           ->
+             {
+               id;
+               url;
+               html_url;
+               name;
+               creator;
+               creator_type;
+               user_collaborators;
+               owner;
+               repository;
+               state;
+               session_count;
+               artifacts;
+               archived_at;
+               updated_at;
+               created_at;
+               custom_agent;
+               sessions;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "creator"
+             (Jsont.option List_tasks_for_repo_item_creator.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.mem "creator_type"
+             (Jsont.option List_tasks_for_repo_item_creator_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator_type)
+        |> Jsont.Object.mem "user_collaborators"
+             (Jsont.option
+                (Jsont.list
+                   List_tasks_for_repo_item_user_collaborators_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_collaborators)
+        |> Jsont.Object.mem "owner"
+             (Jsont.option List_tasks_for_repo_item_owner.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option List_tasks_for_repo_item_repository.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "state" List_tasks_for_repo_item_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "session_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_count)
+        |> Jsont.Object.mem "artifacts"
+             (Jsont.option
+                (Jsont.list List_tasks_for_repo_item_artifacts_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.artifacts)
+        |> Jsont.Object.mem "archived_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "custom_agent"
+             (Jsont.option List_tasks_for_repo_item_custom_agent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_agent)
+        |> Jsont.Object.mem "sessions"
+             (Jsont.option
+                (Jsont.list Get_task_by_repo_and_id_response_sessions_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sessions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?url ?html_url ?name ?creator ?creator_type ?user_collaborators
       ?owner ?repository ~state ?session_count ?artifacts ?archived_at

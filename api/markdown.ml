@@ -16,8 +16,10 @@ module Render_body_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Render_body_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Render_body_mode" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Render_body = struct
@@ -28,17 +30,19 @@ module Render_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Render_body" (fun text mode context ->
-        { text; mode; context })
-    |> Jsont.Object.mem "text" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "mode" (Jsont.option Render_body_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Render_body" (fun text mode context ->
+             { text; mode; context })
+        |> Jsont.Object.mem "text" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "mode" (Jsont.option Render_body_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~text ?mode ?context () = { text; mode; context }
 end

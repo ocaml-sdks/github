@@ -141,14 +141,16 @@ module Create_draft_item_for_org_body = struct
   type t = { title : string; body : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_draft_item_for_org_body" (fun title body ->
-        { title; body })
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_draft_item_for_org_body"
+           (fun title body -> { title; body })
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~title ?body () = { title; body }
 end
@@ -157,12 +159,14 @@ module Add_field_for_org_body_with_issue_field_id = struct
   type t = { issue_field_id : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_field_for_org_body_with_issue_field_id"
-      (fun issue_field_id -> { issue_field_id })
-    |> Jsont.Object.mem "issue_field_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.issue_field_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_field_for_org_body_with_issue_field_id"
+           (fun issue_field_id -> { issue_field_id })
+        |> Jsont.Object.mem "issue_field_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.issue_field_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~issue_field_id () = { issue_field_id }
 end
@@ -183,8 +187,11 @@ module Add_field_for_org_body_with_name_and_data_type_data_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Add_field_for_org_body_with_name_and_data_type_data_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Add_field_for_org_body_with_name_and_data_type_data_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Add_field_for_org_body_with_name_and_data_type = struct
@@ -194,14 +201,16 @@ module Add_field_for_org_body_with_name_and_data_type = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_field_for_org_body_with_name_and_data_type"
-      (fun name data_type -> { name; data_type })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "data_type"
-         Add_field_for_org_body_with_name_and_data_type_data_type.jsont
-         ~enc:(fun (r : t) -> r.data_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_field_for_org_body_with_name_and_data_type"
+           (fun name data_type -> { name; data_type })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "data_type"
+             Add_field_for_org_body_with_name_and_data_type_data_type.jsont
+             ~enc:(fun (r : t) -> r.data_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~data_type () = { name; data_type }
 end
@@ -214,19 +223,23 @@ module Add_field_for_org_body_with_single_select_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_field_for_org_body_with_single_select_options"
-      (fun name data_type single_select_options ->
-        { name; data_type; single_select_options })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "data_type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.data_type)
-    |> Jsont.Object.mem "single_select_options"
-         (Openapi_runtime.lenient []
-            (Jsont.list Projects_v2_field_single_select_option.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.single_select_options)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Add_field_for_org_body_with_single_select_options"
+           (fun name data_type single_select_options ->
+             { name; data_type; single_select_options })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "data_type"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.data_type)
+        |> Jsont.Object.mem "single_select_options"
+             (Openapi_runtime.lenient []
+                (Jsont.list Projects_v2_field_single_select_option.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.single_select_options)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~single_select_options () =
     { name; data_type = "single_select"; single_select_options }
@@ -240,17 +253,21 @@ module Add_field_for_org_body_with_iteration_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_field_for_org_body_with_iteration_configuration"
-      (fun name data_type iteration_configuration ->
-        { name; data_type; iteration_configuration })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "data_type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.data_type)
-    |> Jsont.Object.mem "iteration_configuration"
-         Projects_v2_field_iteration_configuration.jsont ~enc:(fun (r : t) ->
-           r.iteration_configuration)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Add_field_for_org_body_with_iteration_configuration"
+           (fun name data_type iteration_configuration ->
+             { name; data_type; iteration_configuration })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "data_type"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.data_type)
+        |> Jsont.Object.mem "iteration_configuration"
+             Projects_v2_field_iteration_configuration.jsont
+             ~enc:(fun (r : t) -> r.iteration_configuration)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~iteration_configuration () =
     { name; data_type = "iteration"; iteration_configuration }
@@ -268,72 +285,77 @@ module Add_field_for_org_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "issue_field_id" ], [ "issue_field_id" ]))
-            Add_field_for_org_body_with_issue_field_id.jsont
-            (fun x -> With_issue_field_id x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "name"; "data_type" ], [ "name"; "data_type" ]))
-            Add_field_for_org_body_with_name_and_data_type.jsont
-            (fun x -> With_name_and_data_type x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "name"; "data_type"; "single_select_options" ],
-                 [ "name"; "data_type"; "single_select_options" ] ))
-            Add_field_for_org_body_with_single_select_options.jsont
-            (fun x -> With_single_select_options x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "name"; "data_type"; "iteration_configuration" ],
-                 [ "name"; "data_type"; "iteration_configuration" ] ))
-            Add_field_for_org_body_with_iteration_configuration.jsont
-            (fun x -> With_iteration_configuration x);
-        ]
-    in
-    let enc = function
-      | With_issue_field_id x ->
-          Openapi_runtime.Untagged.encode
-            Add_field_for_org_body_with_issue_field_id.jsont x
-      | With_name_and_data_type x ->
-          Openapi_runtime.Untagged.encode
-            Add_field_for_org_body_with_name_and_data_type.jsont x
-      | With_single_select_options x ->
-          Openapi_runtime.Untagged.encode
-            Add_field_for_org_body_with_single_select_options.jsont x
-      | With_iteration_configuration x ->
-          Openapi_runtime.Untagged.encode
-            Add_field_for_org_body_with_iteration_configuration.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Add_field_for_org_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "issue_field_id" ], [ "issue_field_id" ]))
+                 Add_field_for_org_body_with_issue_field_id.jsont
+                 (fun x -> With_issue_field_id x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "name"; "data_type" ], [ "name"; "data_type" ]))
+                 Add_field_for_org_body_with_name_and_data_type.jsont
+                 (fun x -> With_name_and_data_type x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "name"; "data_type"; "single_select_options" ],
+                      [ "name"; "data_type"; "single_select_options" ] ))
+                 Add_field_for_org_body_with_single_select_options.jsont
+                 (fun x -> With_single_select_options x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "name"; "data_type"; "iteration_configuration" ],
+                      [ "name"; "data_type"; "iteration_configuration" ] ))
+                 Add_field_for_org_body_with_iteration_configuration.jsont
+                 (fun x -> With_iteration_configuration x);
+             ]
+         in
+         let enc = function
+           | With_issue_field_id x ->
+               Openapi_runtime.Untagged.encode
+                 Add_field_for_org_body_with_issue_field_id.jsont x
+           | With_name_and_data_type x ->
+               Openapi_runtime.Untagged.encode
+                 Add_field_for_org_body_with_name_and_data_type.jsont x
+           | With_single_select_options x ->
+               Openapi_runtime.Untagged.encode
+                 Add_field_for_org_body_with_single_select_options.jsont x
+           | With_iteration_configuration x ->
+               Openapi_runtime.Untagged.encode
+                 Add_field_for_org_body_with_iteration_configuration.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Add_field_for_org_body" ~dec ~enc Jsont.json))
 end
 
 module Get_org_item_fields = struct
   type t = String of string | List of string list | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Get_org_item_fields" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Jsont.string) (fun x -> List x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | List x ->
+               Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Get_org_item_fields" ~dec ~enc Jsont.json))
 end
 
 module Add_item_for_org_body_type = struct
@@ -350,8 +372,10 @@ module Add_item_for_org_body_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Add_item_for_org_body_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Add_item_for_org_body_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Add_item_for_org_body = struct
@@ -364,23 +388,26 @@ module Add_item_for_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_item_for_org_body"
-      (fun type_ id owner repo number -> { type_; id; owner; repo; number })
-    |> Jsont.Object.mem "type" Add_item_for_org_body_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "owner" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "repo" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repo)
-    |> Jsont.Object.mem "number" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_item_for_org_body"
+           (fun type_ id owner repo number ->
+             { type_; id; owner; repo; number })
+        |> Jsont.Object.mem "type" Add_item_for_org_body_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "owner" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "repo" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repo)
+        |> Jsont.Object.mem "number" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ ?id ?owner ?repo ?number () =
     { type_; id; owner; repo; number }
@@ -390,23 +417,25 @@ module Update_item_for_org_body_fields_item_value = struct
   type t = String of string | Number of float | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Number x -> Openapi_runtime.Untagged.encode Jsont.number x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_item_for_org_body_fields_item_value" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Number
+                 Jsont.number (fun x -> Number x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Number x -> Openapi_runtime.Untagged.encode Jsont.number x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_item_for_org_body_fields_item_value" ~dec ~enc
+           Jsont.json))
 end
 
 module Update_item_for_org_body_fields_item = struct
@@ -416,14 +445,17 @@ module Update_item_for_org_body_fields_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_item_for_org_body_fields_item"
-      (fun id value -> { id; value })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "value"
-         (Jsont.option Update_item_for_org_body_fields_item_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_item_for_org_body_fields_item"
+           (fun id value -> { id; value })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "value"
+             (Jsont.option Update_item_for_org_body_fields_item_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?value () = { id; value }
 end
@@ -432,13 +464,16 @@ module Update_item_for_org_body = struct
   type t = { fields : Update_item_for_org_body_fields_item.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_item_for_org_body" (fun fields -> { fields })
-    |> Jsont.Object.mem "fields"
-         (Openapi_runtime.lenient []
-            (Jsont.list Update_item_for_org_body_fields_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_item_for_org_body" (fun fields ->
+             { fields })
+        |> Jsont.Object.mem "fields"
+             (Openapi_runtime.lenient []
+                (Jsont.list Update_item_for_org_body_fields_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~fields () = { fields }
 end
@@ -459,31 +494,35 @@ module Create_view_for_org_body_layout = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_view_for_org_body_layout" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_view_for_org_body_layout" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_view_for_org_body_sort_by_item_item = struct
   type t = Int of int64 | String of string | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_view_for_org_body_sort_by_item_item" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+             ]
+         in
+         let enc = function
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_view_for_org_body_sort_by_item_item" ~dec ~enc
+           Jsont.json))
 end
 
 module Create_view_for_org_body = struct
@@ -498,44 +537,53 @@ module Create_view_for_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_view_for_org_body"
-      (fun
-        name layout filter visible_fields sort_by group_by vertical_group_by ->
-        {
-          name;
-          layout;
-          filter;
-          visible_fields;
-          sort_by;
-          group_by;
-          vertical_group_by;
-        })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "layout" Create_view_for_org_body_layout.jsont
-         ~enc:(fun (r : t) -> r.layout)
-    |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filter)
-    |> Jsont.Object.mem "visible_fields"
-         (Jsont.option (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visible_fields)
-    |> Jsont.Object.mem "sort_by"
-         (Jsont.option
-            (Jsont.list
-               (Jsont.list Create_view_for_org_body_sort_by_item_item.jsont)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sort_by)
-    |> Jsont.Object.mem "group_by"
-         (Jsont.option (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.group_by)
-    |> Jsont.Object.mem "vertical_group_by"
-         (Jsont.option (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vertical_group_by)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_view_for_org_body"
+           (fun
+             name
+             layout
+             filter
+             visible_fields
+             sort_by
+             group_by
+             vertical_group_by
+           ->
+             {
+               name;
+               layout;
+               filter;
+               visible_fields;
+               sort_by;
+               group_by;
+               vertical_group_by;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "layout" Create_view_for_org_body_layout.jsont
+             ~enc:(fun (r : t) -> r.layout)
+        |> Jsont.Object.mem "filter" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filter)
+        |> Jsont.Object.mem "visible_fields"
+             (Jsont.option (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visible_fields)
+        |> Jsont.Object.mem "sort_by"
+             (Jsont.option
+                (Jsont.list
+                   (Jsont.list Create_view_for_org_body_sort_by_item_item.jsont)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sort_by)
+        |> Jsont.Object.mem "group_by"
+             (Jsont.option (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.group_by)
+        |> Jsont.Object.mem "vertical_group_by"
+             (Jsont.option (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vertical_group_by)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~layout ?filter ?visible_fields ?sort_by ?group_by
       ?vertical_group_by () =
@@ -566,42 +614,44 @@ module Add_field_for_user_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "name"; "data_type" ], [ "name"; "data_type" ]))
-            Add_field_for_org_body_with_name_and_data_type.jsont
-            (fun x -> With_name_and_data_type x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "name"; "data_type"; "single_select_options" ],
-                 [ "name"; "data_type"; "single_select_options" ] ))
-            Add_field_for_org_body_with_single_select_options.jsont
-            (fun x -> With_single_select_options x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "name"; "data_type"; "iteration_configuration" ],
-                 [ "name"; "data_type"; "iteration_configuration" ] ))
-            Add_field_for_org_body_with_iteration_configuration.jsont
-            (fun x -> With_iteration_configuration x);
-        ]
-    in
-    let enc = function
-      | With_name_and_data_type x ->
-          Openapi_runtime.Untagged.encode
-            Add_field_for_org_body_with_name_and_data_type.jsont x
-      | With_single_select_options x ->
-          Openapi_runtime.Untagged.encode
-            Add_field_for_org_body_with_single_select_options.jsont x
-      | With_iteration_configuration x ->
-          Openapi_runtime.Untagged.encode
-            Add_field_for_org_body_with_iteration_configuration.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Add_field_for_user_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "name"; "data_type" ], [ "name"; "data_type" ]))
+                 Add_field_for_org_body_with_name_and_data_type.jsont
+                 (fun x -> With_name_and_data_type x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "name"; "data_type"; "single_select_options" ],
+                      [ "name"; "data_type"; "single_select_options" ] ))
+                 Add_field_for_org_body_with_single_select_options.jsont
+                 (fun x -> With_single_select_options x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "name"; "data_type"; "iteration_configuration" ],
+                      [ "name"; "data_type"; "iteration_configuration" ] ))
+                 Add_field_for_org_body_with_iteration_configuration.jsont
+                 (fun x -> With_iteration_configuration x);
+             ]
+         in
+         let enc = function
+           | With_name_and_data_type x ->
+               Openapi_runtime.Untagged.encode
+                 Add_field_for_org_body_with_name_and_data_type.jsont x
+           | With_single_select_options x ->
+               Openapi_runtime.Untagged.encode
+                 Add_field_for_org_body_with_single_select_options.jsont x
+           | With_iteration_configuration x ->
+               Openapi_runtime.Untagged.encode
+                 Add_field_for_org_body_with_iteration_configuration.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Add_field_for_user_body" ~dec ~enc Jsont.json))
 end
 
 module Add_item_for_user_body = Add_item_for_org_body

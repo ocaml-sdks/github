@@ -28,59 +28,61 @@ module Start_for_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Start_for_org_body"
-      (fun
-        repositories
-        lock_repositories
-        exclude_metadata
-        exclude_git_data
-        exclude_attachments
-        exclude_releases
-        exclude_owner_projects
-        org_metadata_only
-        exclude
-      ->
-        {
-          repositories;
-          lock_repositories;
-          exclude_metadata;
-          exclude_git_data;
-          exclude_attachments;
-          exclude_releases;
-          exclude_owner_projects;
-          org_metadata_only;
-          exclude;
-        })
-    |> Jsont.Object.mem "repositories"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.repositories)
-    |> Jsont.Object.mem "lock_repositories" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lock_repositories)
-    |> Jsont.Object.mem "exclude_metadata" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude_metadata)
-    |> Jsont.Object.mem "exclude_git_data" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude_git_data)
-    |> Jsont.Object.mem "exclude_attachments" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude_attachments)
-    |> Jsont.Object.mem "exclude_releases" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude_releases)
-    |> Jsont.Object.mem "exclude_owner_projects" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude_owner_projects)
-    |> Jsont.Object.mem "org_metadata_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.org_metadata_only)
-    |> Jsont.Object.mem "exclude"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Start_for_org_body"
+           (fun
+             repositories
+             lock_repositories
+             exclude_metadata
+             exclude_git_data
+             exclude_attachments
+             exclude_releases
+             exclude_owner_projects
+             org_metadata_only
+             exclude
+           ->
+             {
+               repositories;
+               lock_repositories;
+               exclude_metadata;
+               exclude_git_data;
+               exclude_attachments;
+               exclude_releases;
+               exclude_owner_projects;
+               org_metadata_only;
+               exclude;
+             })
+        |> Jsont.Object.mem "repositories"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.repositories)
+        |> Jsont.Object.mem "lock_repositories" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lock_repositories)
+        |> Jsont.Object.mem "exclude_metadata" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude_metadata)
+        |> Jsont.Object.mem "exclude_git_data" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude_git_data)
+        |> Jsont.Object.mem "exclude_attachments" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude_attachments)
+        |> Jsont.Object.mem "exclude_releases" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude_releases)
+        |> Jsont.Object.mem "exclude_owner_projects" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude_owner_projects)
+        |> Jsont.Object.mem "org_metadata_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.org_metadata_only)
+        |> Jsont.Object.mem "exclude"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~repositories ?lock_repositories ?exclude_metadata ?exclude_git_data
       ?exclude_attachments ?exclude_releases ?exclude_owner_projects
@@ -116,8 +118,10 @@ module Start_import_body_vcs = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Start_import_body_vcs" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Start_import_body_vcs" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Start_import_body = struct
@@ -130,24 +134,26 @@ module Start_import_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Start_import_body"
-      (fun vcs_url vcs vcs_username vcs_password tfvc_project ->
-        { vcs_url; vcs; vcs_username; vcs_password; tfvc_project })
-    |> Jsont.Object.mem "vcs_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.vcs_url)
-    |> Jsont.Object.mem "vcs" (Jsont.option Start_import_body_vcs.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vcs)
-    |> Jsont.Object.mem "vcs_username" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vcs_username)
-    |> Jsont.Object.mem "vcs_password" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vcs_password)
-    |> Jsont.Object.mem "tfvc_project" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tfvc_project)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Start_import_body"
+           (fun vcs_url vcs vcs_username vcs_password tfvc_project ->
+             { vcs_url; vcs; vcs_username; vcs_password; tfvc_project })
+        |> Jsont.Object.mem "vcs_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.vcs_url)
+        |> Jsont.Object.mem "vcs" (Jsont.option Start_import_body_vcs.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vcs)
+        |> Jsont.Object.mem "vcs_username" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vcs_username)
+        |> Jsont.Object.mem "vcs_password" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vcs_password)
+        |> Jsont.Object.mem "tfvc_project" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tfvc_project)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~vcs_url ?vcs ?vcs_username ?vcs_password ?tfvc_project () =
     { vcs_url; vcs; vcs_username; vcs_password; tfvc_project }
@@ -171,8 +177,10 @@ module Update_import_body_vcs = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_import_body_vcs" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_import_body_vcs" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Update_import_body = struct
@@ -184,22 +192,24 @@ module Update_import_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_import_body"
-      (fun vcs_username vcs_password vcs tfvc_project ->
-        { vcs_username; vcs_password; vcs; tfvc_project })
-    |> Jsont.Object.mem "vcs_username" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vcs_username)
-    |> Jsont.Object.mem "vcs_password" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vcs_password)
-    |> Jsont.Object.mem "vcs" (Jsont.option Update_import_body_vcs.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vcs)
-    |> Jsont.Object.mem "tfvc_project" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tfvc_project)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_import_body"
+           (fun vcs_username vcs_password vcs tfvc_project ->
+             { vcs_username; vcs_password; vcs; tfvc_project })
+        |> Jsont.Object.mem "vcs_username" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vcs_username)
+        |> Jsont.Object.mem "vcs_password" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vcs_password)
+        |> Jsont.Object.mem "vcs" (Jsont.option Update_import_body_vcs.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vcs)
+        |> Jsont.Object.mem "tfvc_project" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tfvc_project)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?vcs_username ?vcs_password ?vcs ?tfvc_project () =
     { vcs_username; vcs_password; vcs; tfvc_project }
@@ -209,15 +219,17 @@ module Map_commit_author_body = struct
   type t = { email : string option; name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Map_commit_author_body" (fun email name ->
-        { email; name })
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Map_commit_author_body" (fun email name ->
+             { email; name })
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?email ?name () = { email; name }
 end
@@ -236,19 +248,23 @@ module Set_lfs_preference_body_use_lfs = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Set_lfs_preference_body_use_lfs" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Set_lfs_preference_body_use_lfs" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Set_lfs_preference_body = struct
   type t = { use_lfs : Set_lfs_preference_body_use_lfs.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_lfs_preference_body" (fun use_lfs ->
-        { use_lfs })
-    |> Jsont.Object.mem "use_lfs" Set_lfs_preference_body_use_lfs.jsont
-         ~enc:(fun (r : t) -> r.use_lfs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_lfs_preference_body" (fun use_lfs ->
+             { use_lfs })
+        |> Jsont.Object.mem "use_lfs" Set_lfs_preference_body_use_lfs.jsont
+             ~enc:(fun (r : t) -> r.use_lfs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~use_lfs () = { use_lfs }
 end
@@ -267,59 +283,61 @@ module Start_for_authenticated_user_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Start_for_authenticated_user_body"
-      (fun
-        lock_repositories
-        exclude_metadata
-        exclude_git_data
-        exclude_attachments
-        exclude_releases
-        exclude_owner_projects
-        org_metadata_only
-        exclude
-        repositories
-      ->
-        {
-          lock_repositories;
-          exclude_metadata;
-          exclude_git_data;
-          exclude_attachments;
-          exclude_releases;
-          exclude_owner_projects;
-          org_metadata_only;
-          exclude;
-          repositories;
-        })
-    |> Jsont.Object.mem "lock_repositories" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lock_repositories)
-    |> Jsont.Object.mem "exclude_metadata" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude_metadata)
-    |> Jsont.Object.mem "exclude_git_data" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude_git_data)
-    |> Jsont.Object.mem "exclude_attachments" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude_attachments)
-    |> Jsont.Object.mem "exclude_releases" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude_releases)
-    |> Jsont.Object.mem "exclude_owner_projects" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude_owner_projects)
-    |> Jsont.Object.mem "org_metadata_only" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.org_metadata_only)
-    |> Jsont.Object.mem "exclude"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude)
-    |> Jsont.Object.mem "repositories"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.repositories)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Start_for_authenticated_user_body"
+           (fun
+             lock_repositories
+             exclude_metadata
+             exclude_git_data
+             exclude_attachments
+             exclude_releases
+             exclude_owner_projects
+             org_metadata_only
+             exclude
+             repositories
+           ->
+             {
+               lock_repositories;
+               exclude_metadata;
+               exclude_git_data;
+               exclude_attachments;
+               exclude_releases;
+               exclude_owner_projects;
+               org_metadata_only;
+               exclude;
+               repositories;
+             })
+        |> Jsont.Object.mem "lock_repositories" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lock_repositories)
+        |> Jsont.Object.mem "exclude_metadata" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude_metadata)
+        |> Jsont.Object.mem "exclude_git_data" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude_git_data)
+        |> Jsont.Object.mem "exclude_attachments" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude_attachments)
+        |> Jsont.Object.mem "exclude_releases" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude_releases)
+        |> Jsont.Object.mem "exclude_owner_projects" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude_owner_projects)
+        |> Jsont.Object.mem "org_metadata_only" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.org_metadata_only)
+        |> Jsont.Object.mem "exclude"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude)
+        |> Jsont.Object.mem "repositories"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.repositories)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?lock_repositories ?exclude_metadata ?exclude_git_data
       ?exclude_attachments ?exclude_releases ?exclude_owner_projects

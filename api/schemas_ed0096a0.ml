@@ -17,41 +17,44 @@ module Reaction_rollup = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Reaction_rollup"
-      (fun url total_count v1 v1_2 laugh confused heart hooray eyes rocket ->
-        {
-          url;
-          total_count;
-          v1;
-          v1_2;
-          laugh;
-          confused;
-          heart;
-          hooray;
-          eyes;
-          rocket;
-        })
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "+1" (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.v1)
-    |> Jsont.Object.mem "-1" (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.v1_2)
-    |> Jsont.Object.mem "laugh" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.laugh)
-    |> Jsont.Object.mem "confused" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.confused)
-    |> Jsont.Object.mem "heart" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.heart)
-    |> Jsont.Object.mem "hooray" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.hooray)
-    |> Jsont.Object.mem "eyes" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.eyes)
-    |> Jsont.Object.mem "rocket" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.rocket)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Reaction_rollup"
+           (fun
+             url total_count v1 v1_2 laugh confused heart hooray eyes rocket ->
+             {
+               url;
+               total_count;
+               v1;
+               v1_2;
+               laugh;
+               confused;
+               heart;
+               hooray;
+               eyes;
+               rocket;
+             })
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "+1" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.v1)
+        |> Jsont.Object.mem "-1" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.v1_2)
+        |> Jsont.Object.mem "laugh" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.laugh)
+        |> Jsont.Object.mem "confused" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.confused)
+        |> Jsont.Object.mem "heart" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.heart)
+        |> Jsont.Object.mem "hooray" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.hooray)
+        |> Jsont.Object.mem "eyes" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.eyes)
+        |> Jsont.Object.mem "rocket" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.rocket)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ~total_count ~v1 ~v1_2 ~laugh ~confused ~heart ~hooray ~eyes
       ~rocket () =

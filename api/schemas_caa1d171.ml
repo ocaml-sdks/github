@@ -16,8 +16,10 @@ module Code_quality_setup_runner_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_quality_setup_runner_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_quality_setup_runner_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Code_quality_setup_update_runner_type = struct
@@ -34,6 +36,8 @@ module Code_quality_setup_update_runner_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_quality_setup_update_runner_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_quality_setup_update_runner_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end

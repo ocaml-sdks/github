@@ -58,185 +58,189 @@ module Get_authenticated_response = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "login";
-                   "id";
-                   "user_view_type";
-                   "node_id";
-                   "avatar_url";
-                   "gravatar_id";
-                   "url";
-                   "html_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "starred_url";
-                   "subscriptions_url";
-                   "organizations_url";
-                   "repos_url";
-                   "events_url";
-                   "received_events_url";
-                   "type";
-                   "site_admin";
-                   "name";
-                   "company";
-                   "blog";
-                   "location";
-                   "email";
-                   "notification_email";
-                   "hireable";
-                   "bio";
-                   "twitter_username";
-                   "public_repos";
-                   "public_gists";
-                   "followers";
-                   "following";
-                   "created_at";
-                   "updated_at";
-                   "private_gists";
-                   "total_private_repos";
-                   "owned_private_repos";
-                   "disk_usage";
-                   "collaborators";
-                   "two_factor_authentication";
-                   "plan";
-                   "business_plus";
-                   "ldap_dn";
-                 ],
-                 [
-                   "avatar_url";
-                   "events_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "gravatar_id";
-                   "html_url";
-                   "id";
-                   "node_id";
-                   "login";
-                   "organizations_url";
-                   "received_events_url";
-                   "repos_url";
-                   "site_admin";
-                   "starred_url";
-                   "subscriptions_url";
-                   "type";
-                   "url";
-                   "bio";
-                   "blog";
-                   "company";
-                   "email";
-                   "followers";
-                   "following";
-                   "hireable";
-                   "location";
-                   "name";
-                   "public_gists";
-                   "public_repos";
-                   "created_at";
-                   "updated_at";
-                   "collaborators";
-                   "disk_usage";
-                   "owned_private_repos";
-                   "private_gists";
-                   "total_private_repos";
-                   "two_factor_authentication";
-                 ] ))
-            Private_user.jsont
-            (fun x -> Private_user x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "login";
-                   "id";
-                   "user_view_type";
-                   "node_id";
-                   "avatar_url";
-                   "gravatar_id";
-                   "url";
-                   "html_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "starred_url";
-                   "subscriptions_url";
-                   "organizations_url";
-                   "repos_url";
-                   "events_url";
-                   "received_events_url";
-                   "type";
-                   "site_admin";
-                   "name";
-                   "company";
-                   "blog";
-                   "location";
-                   "email";
-                   "notification_email";
-                   "hireable";
-                   "bio";
-                   "twitter_username";
-                   "public_repos";
-                   "public_gists";
-                   "followers";
-                   "following";
-                   "created_at";
-                   "updated_at";
-                   "plan";
-                   "private_gists";
-                   "total_private_repos";
-                   "owned_private_repos";
-                   "disk_usage";
-                   "collaborators";
-                 ],
-                 [
-                   "avatar_url";
-                   "events_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "gravatar_id";
-                   "html_url";
-                   "id";
-                   "node_id";
-                   "login";
-                   "organizations_url";
-                   "received_events_url";
-                   "repos_url";
-                   "site_admin";
-                   "starred_url";
-                   "subscriptions_url";
-                   "type";
-                   "url";
-                   "bio";
-                   "blog";
-                   "company";
-                   "email";
-                   "followers";
-                   "following";
-                   "hireable";
-                   "location";
-                   "name";
-                   "public_gists";
-                   "public_repos";
-                   "created_at";
-                   "updated_at";
-                 ] ))
-            Public_user.jsont
-            (fun x -> Public_user x);
-        ]
-    in
-    let enc = function
-      | Private_user x -> Openapi_runtime.Untagged.encode Private_user.jsont x
-      | Public_user x -> Openapi_runtime.Untagged.encode Public_user.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Get_authenticated_response" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "login";
+                        "id";
+                        "user_view_type";
+                        "node_id";
+                        "avatar_url";
+                        "gravatar_id";
+                        "url";
+                        "html_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "starred_url";
+                        "subscriptions_url";
+                        "organizations_url";
+                        "repos_url";
+                        "events_url";
+                        "received_events_url";
+                        "type";
+                        "site_admin";
+                        "name";
+                        "company";
+                        "blog";
+                        "location";
+                        "email";
+                        "notification_email";
+                        "hireable";
+                        "bio";
+                        "twitter_username";
+                        "public_repos";
+                        "public_gists";
+                        "followers";
+                        "following";
+                        "created_at";
+                        "updated_at";
+                        "private_gists";
+                        "total_private_repos";
+                        "owned_private_repos";
+                        "disk_usage";
+                        "collaborators";
+                        "two_factor_authentication";
+                        "plan";
+                        "business_plus";
+                        "ldap_dn";
+                      ],
+                      [
+                        "avatar_url";
+                        "events_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "gravatar_id";
+                        "html_url";
+                        "id";
+                        "node_id";
+                        "login";
+                        "organizations_url";
+                        "received_events_url";
+                        "repos_url";
+                        "site_admin";
+                        "starred_url";
+                        "subscriptions_url";
+                        "type";
+                        "url";
+                        "bio";
+                        "blog";
+                        "company";
+                        "email";
+                        "followers";
+                        "following";
+                        "hireable";
+                        "location";
+                        "name";
+                        "public_gists";
+                        "public_repos";
+                        "created_at";
+                        "updated_at";
+                        "collaborators";
+                        "disk_usage";
+                        "owned_private_repos";
+                        "private_gists";
+                        "total_private_repos";
+                        "two_factor_authentication";
+                      ] ))
+                 Private_user.jsont
+                 (fun x -> Private_user x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "login";
+                        "id";
+                        "user_view_type";
+                        "node_id";
+                        "avatar_url";
+                        "gravatar_id";
+                        "url";
+                        "html_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "starred_url";
+                        "subscriptions_url";
+                        "organizations_url";
+                        "repos_url";
+                        "events_url";
+                        "received_events_url";
+                        "type";
+                        "site_admin";
+                        "name";
+                        "company";
+                        "blog";
+                        "location";
+                        "email";
+                        "notification_email";
+                        "hireable";
+                        "bio";
+                        "twitter_username";
+                        "public_repos";
+                        "public_gists";
+                        "followers";
+                        "following";
+                        "created_at";
+                        "updated_at";
+                        "plan";
+                        "private_gists";
+                        "total_private_repos";
+                        "owned_private_repos";
+                        "disk_usage";
+                        "collaborators";
+                      ],
+                      [
+                        "avatar_url";
+                        "events_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "gravatar_id";
+                        "html_url";
+                        "id";
+                        "node_id";
+                        "login";
+                        "organizations_url";
+                        "received_events_url";
+                        "repos_url";
+                        "site_admin";
+                        "starred_url";
+                        "subscriptions_url";
+                        "type";
+                        "url";
+                        "bio";
+                        "blog";
+                        "company";
+                        "email";
+                        "followers";
+                        "following";
+                        "hireable";
+                        "location";
+                        "name";
+                        "public_gists";
+                        "public_repos";
+                        "created_at";
+                        "updated_at";
+                      ] ))
+                 Public_user.jsont
+                 (fun x -> Public_user x);
+             ]
+         in
+         let enc = function
+           | Private_user x ->
+               Openapi_runtime.Untagged.encode Private_user.jsont x
+           | Public_user x ->
+               Openapi_runtime.Untagged.encode Public_user.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Get_authenticated_response" ~dec ~enc Jsont.json))
 end
 
 module Update_authenticated_body = struct
@@ -252,44 +256,47 @@ module Update_authenticated_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_authenticated_body"
-      (fun name email blog twitter_username company location hireable bio ->
-        {
-          name;
-          email;
-          blog;
-          twitter_username;
-          company;
-          location;
-          hireable;
-          bio;
-        })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "blog" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blog)
-    |> Jsont.Object.mem "twitter_username"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.twitter_username)
-    |> Jsont.Object.mem "company" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.company)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "hireable" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hireable)
-    |> Jsont.Object.mem "bio" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bio)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_authenticated_body"
+           (fun
+             name email blog twitter_username company location hireable bio ->
+             {
+               name;
+               email;
+               blog;
+               twitter_username;
+               company;
+               location;
+               hireable;
+               bio;
+             })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "blog" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blog)
+        |> Jsont.Object.mem "twitter_username"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.twitter_username)
+        |> Jsont.Object.mem "company" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.company)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "hireable" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hireable)
+        |> Jsont.Object.mem "bio" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bio)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?email ?blog ?twitter_username ?company ?location ?hireable
       ?bio () =
@@ -320,10 +327,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Set_primary_email_visibility_for_authenticated_user_body_visibility"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Set_primary_email_visibility_for_authenticated_user_body_visibility"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Set_primary_email_visibility_for_authenticated_user_body = struct
@@ -333,13 +342,15 @@ module Set_primary_email_visibility_for_authenticated_user_body = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Set_primary_email_visibility_for_authenticated_user_body"
-      (fun visibility -> { visibility })
-    |> Jsont.Object.mem "visibility"
-         Set_primary_email_visibility_for_authenticated_user_body_visibility
-         .jsont ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Set_primary_email_visibility_for_authenticated_user_body"
+           (fun visibility -> { visibility })
+        |> Jsont.Object.mem "visibility"
+             Set_primary_email_visibility_for_authenticated_user_body_visibility
+             .jsont ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~visibility () = { visibility }
 end
@@ -348,13 +359,16 @@ module Add_email_for_authenticated_user_body_with_emails = struct
   type t = { emails : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_email_for_authenticated_user_body_with_emails"
-      (fun emails -> { emails })
-    |> Jsont.Object.mem "emails"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.emails)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Add_email_for_authenticated_user_body_with_emails"
+           (fun emails -> { emails })
+        |> Jsont.Object.mem "emails"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.emails)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~emails () = { emails }
 end
@@ -367,43 +381,49 @@ module Add_email_for_authenticated_user_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "emails" ], [ "emails" ]))
-            Add_email_for_authenticated_user_body_with_emails.jsont
-            (fun x -> With_emails x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | With_emails x ->
-          Openapi_runtime.Untagged.encode
-            Add_email_for_authenticated_user_body_with_emails.jsont x
-      | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Add_email_for_authenticated_user_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "emails" ], [ "emails" ]))
+                 Add_email_for_authenticated_user_body_with_emails.jsont
+                 (fun x -> With_emails x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Jsont.string) (fun x -> List x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+             ]
+         in
+         let enc = function
+           | With_emails x ->
+               Openapi_runtime.Untagged.encode
+                 Add_email_for_authenticated_user_body_with_emails.jsont x
+           | List x ->
+               Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Add_email_for_authenticated_user_body" ~dec ~enc
+           Jsont.json))
 end
 
 module Delete_email_for_authenticated_user_body_with_emails = struct
   type t = { emails : string list }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Delete_email_for_authenticated_user_body_with_emails"
-      (fun emails -> { emails })
-    |> Jsont.Object.mem "emails"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.emails)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Delete_email_for_authenticated_user_body_with_emails"
+           (fun emails -> { emails })
+        |> Jsont.Object.mem "emails"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.emails)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~emails () = { emails }
 end
@@ -416,45 +436,50 @@ module Delete_email_for_authenticated_user_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "emails" ], [ "emails" ]))
-            Delete_email_for_authenticated_user_body_with_emails.jsont
-            (fun x -> With_emails x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | With_emails x ->
-          Openapi_runtime.Untagged.encode
-            Delete_email_for_authenticated_user_body_with_emails.jsont x
-      | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Delete_email_for_authenticated_user_body" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "emails" ], [ "emails" ]))
+                 Delete_email_for_authenticated_user_body_with_emails.jsont
+                 (fun x -> With_emails x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Jsont.string) (fun x -> List x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+             ]
+         in
+         let enc = function
+           | With_emails x ->
+               Openapi_runtime.Untagged.encode
+                 Delete_email_for_authenticated_user_body_with_emails.jsont x
+           | List x ->
+               Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Delete_email_for_authenticated_user_body" ~dec ~enc
+           Jsont.json))
 end
 
 module Create_gpg_key_for_authenticated_user_body = struct
   type t = { name : string option; armored_public_key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_gpg_key_for_authenticated_user_body"
-      (fun name armored_public_key -> { name; armored_public_key })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "armored_public_key"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.armored_public_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_gpg_key_for_authenticated_user_body"
+           (fun name armored_public_key -> { name; armored_public_key })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "armored_public_key"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.armored_public_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ~armored_public_key () = { name; armored_public_key }
 end
@@ -463,14 +488,17 @@ module Create_public_ssh_key_for_authenticated_user_body = struct
   type t = { title : string option; key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_public_ssh_key_for_authenticated_user_body"
-      (fun title key -> { title; key })
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_public_ssh_key_for_authenticated_user_body"
+           (fun title key -> { title; key })
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?title ~key () = { title; key }
 end
@@ -479,13 +507,15 @@ module Add_social_account_for_authenticated_user_body = struct
   type t = { account_urls : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_social_account_for_authenticated_user_body"
-      (fun account_urls -> { account_urls })
-    |> Jsont.Object.mem "account_urls"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.account_urls)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_social_account_for_authenticated_user_body"
+           (fun account_urls -> { account_urls })
+        |> Jsont.Object.mem "account_urls"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.account_urls)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_urls () = { account_urls }
 end
@@ -494,13 +524,16 @@ module Delete_social_account_for_authenticated_user_body = struct
   type t = { account_urls : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_social_account_for_authenticated_user_body"
-      (fun account_urls -> { account_urls })
-    |> Jsont.Object.mem "account_urls"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.account_urls)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Delete_social_account_for_authenticated_user_body"
+           (fun account_urls -> { account_urls })
+        |> Jsont.Object.mem "account_urls"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.account_urls)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account_urls () = { account_urls }
 end
@@ -509,14 +542,17 @@ module Create_ssh_signing_key_for_authenticated_user_body = struct
   type t = { title : string option; key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_ssh_signing_key_for_authenticated_user_body"
-      (fun title key -> { title; key })
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_ssh_signing_key_for_authenticated_user_body"
+           (fun title key -> { title; key })
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?title ~key () = { title; key }
 end
@@ -528,17 +564,19 @@ module List_attestations_bulk_body = struct
   type t = { subject_digests : string list; predicate_type : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_attestations_bulk_body"
-      (fun subject_digests predicate_type ->
-        { subject_digests; predicate_type })
-    |> Jsont.Object.mem "subject_digests"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.subject_digests)
-    |> Jsont.Object.mem "predicate_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.predicate_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_attestations_bulk_body"
+           (fun subject_digests predicate_type ->
+             { subject_digests; predicate_type })
+        |> Jsont.Object.mem "subject_digests"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.subject_digests)
+        |> Jsont.Object.mem "predicate_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.predicate_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~subject_digests ?predicate_type () =
     { subject_digests; predicate_type }
@@ -549,17 +587,19 @@ struct
   type t = { repository_id : int64 option; bundle_url : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "List_attestations_bulk_response_attestations_subject_digests_value_item"
-      (fun repository_id bundle_url -> { repository_id; bundle_url })
-    |> Jsont.Object.mem "repository_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_id)
-    |> Jsont.Object.mem "bundle_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bundle_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_attestations_bulk_response_attestations_subject_digests_value_item"
+           (fun repository_id bundle_url -> { repository_id; bundle_url })
+        |> Jsont.Object.mem "repository_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_id)
+        |> Jsont.Object.mem "bundle_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bundle_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?repository_id ?bundle_url () = { repository_id; bundle_url }
 end
@@ -573,22 +613,24 @@ module List_attestations_bulk_response_page_info = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_attestations_bulk_response_page_info"
-      (fun has_next has_previous next previous ->
-        { has_next; has_previous; next; previous })
-    |> Jsont.Object.mem "has_next" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_next)
-    |> Jsont.Object.mem "has_previous" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_previous)
-    |> Jsont.Object.mem "next" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next)
-    |> Jsont.Object.mem "previous" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_attestations_bulk_response_page_info"
+           (fun has_next has_previous next previous ->
+             { has_next; has_previous; next; previous })
+        |> Jsont.Object.mem "has_next" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_next)
+        |> Jsont.Object.mem "has_previous" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_previous)
+        |> Jsont.Object.mem "next" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next)
+        |> Jsont.Object.mem "previous" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?has_next ?has_previous ?next ?previous () =
     { has_next; has_previous; next; previous }
@@ -606,23 +648,25 @@ module List_attestations_bulk_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_attestations_bulk_response"
-      (fun attestations_subject_digests page_info ->
-        { attestations_subject_digests; page_info })
-    |> Jsont.Object.mem "attestations_subject_digests"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               (Jsont.option
-                  (Jsont.list
-                     List_attestations_bulk_response_attestations_subject_digests_value_item
-                     .jsont))))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attestations_subject_digests)
-    |> Jsont.Object.mem "page_info"
-         (Jsont.option List_attestations_bulk_response_page_info.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.page_info)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_attestations_bulk_response"
+           (fun attestations_subject_digests page_info ->
+             { attestations_subject_digests; page_info })
+        |> Jsont.Object.mem "attestations_subject_digests"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   (Jsont.option
+                      (Jsont.list
+                         List_attestations_bulk_response_attestations_subject_digests_value_item
+                         .jsont))))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attestations_subject_digests)
+        |> Jsont.Object.mem "page_info"
+             (Jsont.option List_attestations_bulk_response_page_info.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.page_info)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attestations_subject_digests ?page_info () =
     { attestations_subject_digests; page_info }
@@ -632,13 +676,16 @@ module Delete_attestations_bulk_body_with_subject_digests = struct
   type t = { subject_digests : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_attestations_bulk_body_with_subject_digests"
-      (fun subject_digests -> { subject_digests })
-    |> Jsont.Object.mem "subject_digests"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.subject_digests)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Delete_attestations_bulk_body_with_subject_digests"
+           (fun subject_digests -> { subject_digests })
+        |> Jsont.Object.mem "subject_digests"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.subject_digests)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~subject_digests () = { subject_digests }
 end
@@ -647,13 +694,16 @@ module Delete_attestations_bulk_body_with_attestation_ids = struct
   type t = { attestation_ids : int64 list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_attestations_bulk_body_with_attestation_ids"
-      (fun attestation_ids -> { attestation_ids })
-    |> Jsont.Object.mem "attestation_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.attestation_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Delete_attestations_bulk_body_with_attestation_ids"
+           (fun attestation_ids -> { attestation_ids })
+        |> Jsont.Object.mem "attestation_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.attestation_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~attestation_ids () = { attestation_ids }
 end
@@ -667,32 +717,34 @@ module Delete_attestations_bulk_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "subject_digests" ], [ "subject_digests" ]))
-            Delete_attestations_bulk_body_with_subject_digests.jsont
-            (fun x -> With_subject_digests x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "attestation_ids" ], [ "attestation_ids" ]))
-            Delete_attestations_bulk_body_with_attestation_ids.jsont
-            (fun x -> With_attestation_ids x);
-        ]
-    in
-    let enc = function
-      | With_subject_digests x ->
-          Openapi_runtime.Untagged.encode
-            Delete_attestations_bulk_body_with_subject_digests.jsont x
-      | With_attestation_ids x ->
-          Openapi_runtime.Untagged.encode
-            Delete_attestations_bulk_body_with_attestation_ids.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Delete_attestations_bulk_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "subject_digests" ], [ "subject_digests" ]))
+                 Delete_attestations_bulk_body_with_subject_digests.jsont
+                 (fun x -> With_subject_digests x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "attestation_ids" ], [ "attestation_ids" ]))
+                 Delete_attestations_bulk_body_with_attestation_ids.jsont
+                 (fun x -> With_attestation_ids x);
+             ]
+         in
+         let enc = function
+           | With_subject_digests x ->
+               Openapi_runtime.Untagged.encode
+                 Delete_attestations_bulk_body_with_subject_digests.jsont x
+           | With_attestation_ids x ->
+               Openapi_runtime.Untagged.encode
+                 Delete_attestations_bulk_body_with_attestation_ids.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Delete_attestations_bulk_body" ~dec ~enc Jsont.json))
 end
 
 module List_attestations_response_attestations_item = struct
@@ -703,19 +755,21 @@ module List_attestations_response_attestations_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_attestations_response_attestations_item"
-      (fun repository_id bundle_url initiator ->
-        { repository_id; bundle_url; initiator })
-    |> Jsont.Object.mem "repository_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_id)
-    |> Jsont.Object.mem "bundle_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bundle_url)
-    |> Jsont.Object.mem "initiator" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.initiator)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_attestations_response_attestations_item"
+           (fun repository_id bundle_url initiator ->
+             { repository_id; bundle_url; initiator })
+        |> Jsont.Object.mem "repository_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_id)
+        |> Jsont.Object.mem "bundle_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bundle_url)
+        |> Jsont.Object.mem "initiator" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.initiator)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?repository_id ?bundle_url ?initiator () =
     { repository_id; bundle_url; initiator }
@@ -727,14 +781,16 @@ module List_attestations_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_attestations_response" (fun attestations ->
-        { attestations })
-    |> Jsont.Object.mem "attestations"
-         (Jsont.option
-            (Jsont.list List_attestations_response_attestations_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attestations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_attestations_response"
+           (fun attestations -> { attestations })
+        |> Jsont.Object.mem "attestations"
+             (Jsont.option
+                (Jsont.list List_attestations_response_attestations_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attestations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?attestations () = { attestations }
 end
@@ -746,25 +802,28 @@ module List_attestations_response_2 = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "attestations" ], []))
-            List_attestations_response.jsont
-            (fun x -> Success x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            Empty_object.jsont (fun x -> Created x);
-        ]
-    in
-    let enc = function
-      | Success x ->
-          Openapi_runtime.Untagged.encode List_attestations_response.jsont x
-      | Created x -> Openapi_runtime.Untagged.encode Empty_object.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_attestations_response_2" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "attestations" ], []))
+                 List_attestations_response.jsont
+                 (fun x -> Success x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 Empty_object.jsont (fun x -> Created x);
+             ]
+         in
+         let enc = function
+           | Success x ->
+               Openapi_runtime.Untagged.encode List_attestations_response.jsont
+                 x
+           | Created x -> Openapi_runtime.Untagged.encode Empty_object.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_attestations_response_2" ~dec ~enc Jsont.json))
 end
 
 module Get_context_for_user_subject_type = struct
@@ -785,8 +844,10 @@ module Get_context_for_user_subject_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_context_for_user_subject_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_context_for_user_subject_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 let get_authenticated () =

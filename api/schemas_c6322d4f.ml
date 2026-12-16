@@ -6,10 +6,12 @@ module Link = struct
   type t = { href : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Link" (fun href -> { href })
-    |> Jsont.Object.mem "href" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.href)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Link" (fun href -> { href })
+        |> Jsont.Object.mem "href" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.href)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~href () = { href }
 end
@@ -27,38 +29,42 @@ module Pull_request_links = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_links"
-      (fun
-        comments
-        commits
-        statuses
-        html
-        issue
-        review_comments
-        review_comment
-        self
-      ->
-        {
-          comments;
-          commits;
-          statuses;
-          html;
-          issue;
-          review_comments;
-          review_comment;
-          self;
-        })
-    |> Jsont.Object.mem "comments" Link.jsont ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "commits" Link.jsont ~enc:(fun (r : t) -> r.commits)
-    |> Jsont.Object.mem "statuses" Link.jsont ~enc:(fun (r : t) -> r.statuses)
-    |> Jsont.Object.mem "html" Link.jsont ~enc:(fun (r : t) -> r.html)
-    |> Jsont.Object.mem "issue" Link.jsont ~enc:(fun (r : t) -> r.issue)
-    |> Jsont.Object.mem "review_comments" Link.jsont ~enc:(fun (r : t) ->
-        r.review_comments)
-    |> Jsont.Object.mem "review_comment" Link.jsont ~enc:(fun (r : t) ->
-        r.review_comment)
-    |> Jsont.Object.mem "self" Link.jsont ~enc:(fun (r : t) -> r.self)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_links"
+           (fun
+             comments
+             commits
+             statuses
+             html
+             issue
+             review_comments
+             review_comment
+             self
+           ->
+             {
+               comments;
+               commits;
+               statuses;
+               html;
+               issue;
+               review_comments;
+               review_comment;
+               self;
+             })
+        |> Jsont.Object.mem "comments" Link.jsont ~enc:(fun (r : t) ->
+            r.comments)
+        |> Jsont.Object.mem "commits" Link.jsont ~enc:(fun (r : t) -> r.commits)
+        |> Jsont.Object.mem "statuses" Link.jsont ~enc:(fun (r : t) ->
+            r.statuses)
+        |> Jsont.Object.mem "html" Link.jsont ~enc:(fun (r : t) -> r.html)
+        |> Jsont.Object.mem "issue" Link.jsont ~enc:(fun (r : t) -> r.issue)
+        |> Jsont.Object.mem "review_comments" Link.jsont ~enc:(fun (r : t) ->
+            r.review_comments)
+        |> Jsont.Object.mem "review_comment" Link.jsont ~enc:(fun (r : t) ->
+            r.review_comment)
+        |> Jsont.Object.mem "self" Link.jsont ~enc:(fun (r : t) -> r.self)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~comments ~commits ~statuses ~html ~issue ~review_comments
       ~review_comment ~self () =
@@ -90,8 +96,10 @@ module Auto_merge_merge_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Auto_merge_merge_method" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Auto_merge_merge_method" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Auto_merge = struct
@@ -103,19 +111,22 @@ module Auto_merge = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Auto_merge"
-      (fun enabled_by merge_method commit_title commit_message ->
-        { enabled_by; merge_method; commit_title; commit_message })
-    |> Jsont.Object.mem "enabled_by" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.enabled_by)
-    |> Jsont.Object.mem "merge_method" Auto_merge_merge_method.jsont
-         ~enc:(fun (r : t) -> r.merge_method)
-    |> Jsont.Object.mem "commit_title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_title)
-    |> Jsont.Object.mem "commit_message"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.commit_message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Auto_merge"
+           (fun enabled_by merge_method commit_title commit_message ->
+             { enabled_by; merge_method; commit_title; commit_message })
+        |> Jsont.Object.mem "enabled_by" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.enabled_by)
+        |> Jsont.Object.mem "merge_method" Auto_merge_merge_method.jsont
+             ~enc:(fun (r : t) -> r.merge_method)
+        |> Jsont.Object.mem "commit_title"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commit_title)
+        |> Jsont.Object.mem "commit_message"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commit_message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled_by ~merge_method ~commit_title ~commit_message () =
     { enabled_by; merge_method; commit_title; commit_message }
@@ -125,13 +136,15 @@ module Pull_request_stack_base = struct
   type t = { ref : string; sha : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_stack_base" (fun ref sha ->
-        { ref; sha })
-    |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_stack_base" (fun ref sha ->
+             { ref; sha })
+        |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ref ~sha () = { ref; sha }
 end
@@ -146,23 +159,26 @@ module Pull_request_stack = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_stack"
-      (fun base size position id number -> { base; size; position; id; number })
-    |> Jsont.Object.mem "base" Pull_request_stack_base.jsont
-         ~enc:(fun (r : t) -> r.base)
-    |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "position" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "number" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_stack"
+           (fun base size position id number ->
+             { base; size; position; id; number })
+        |> Jsont.Object.mem "base" Pull_request_stack_base.jsont
+             ~enc:(fun (r : t) -> r.base)
+        |> Jsont.Object.mem "size" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.mem "position" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.position)
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "number" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~base ?size ?position ?id ?number () =
     { base; size; position; id; number }

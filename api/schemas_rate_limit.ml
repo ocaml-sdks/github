@@ -6,18 +6,20 @@ module Rate_limit = struct
   type t = { limit : int; remaining : int; reset : int64; used : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rate_limit" (fun limit remaining reset used ->
-        { limit; remaining; reset; used })
-    |> Jsont.Object.mem "limit" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
-    |> Jsont.Object.mem "remaining" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.remaining)
-    |> Jsont.Object.mem "reset"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.reset)
-    |> Jsont.Object.mem "used" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rate_limit" (fun limit remaining reset used ->
+             { limit; remaining; reset; used })
+        |> Jsont.Object.mem "limit" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
+        |> Jsont.Object.mem "remaining" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.remaining)
+        |> Jsont.Object.mem "reset"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.reset)
+        |> Jsont.Object.mem "used" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~limit ~remaining ~reset ~used () = { limit; remaining; reset; used }
 end
@@ -39,69 +41,76 @@ module Rate_limit_overview_resources = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rate_limit_overview_resources"
-      (fun
-        core
-        graphql
-        search
-        code_search
-        source_import
-        integration_manifest
-        actions_runner_registration
-        scim
-        dependency_snapshots
-        dependency_sbom
-        code_scanning_autofix
-        copilot_usage_records
-      ->
-        {
-          core;
-          graphql;
-          search;
-          code_search;
-          source_import;
-          integration_manifest;
-          actions_runner_registration;
-          scim;
-          dependency_snapshots;
-          dependency_sbom;
-          code_scanning_autofix;
-          copilot_usage_records;
-        })
-    |> Jsont.Object.mem "core" Rate_limit.jsont ~enc:(fun (r : t) -> r.core)
-    |> Jsont.Object.mem "graphql" (Jsont.option Rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.graphql)
-    |> Jsont.Object.mem "search" Rate_limit.jsont ~enc:(fun (r : t) -> r.search)
-    |> Jsont.Object.mem "code_search" (Jsont.option Rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code_search)
-    |> Jsont.Object.mem "source_import" (Jsont.option Rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_import)
-    |> Jsont.Object.mem "integration_manifest" (Jsont.option Rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.integration_manifest)
-    |> Jsont.Object.mem "actions_runner_registration"
-         (Jsont.option Rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actions_runner_registration)
-    |> Jsont.Object.mem "scim" (Jsont.option Rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scim)
-    |> Jsont.Object.mem "dependency_snapshots" (Jsont.option Rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependency_snapshots)
-    |> Jsont.Object.mem "dependency_sbom" (Jsont.option Rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependency_sbom)
-    |> Jsont.Object.mem "code_scanning_autofix" (Jsont.option Rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code_scanning_autofix)
-    |> Jsont.Object.mem "copilot_usage_records" (Jsont.option Rate_limit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copilot_usage_records)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rate_limit_overview_resources"
+           (fun
+             core
+             graphql
+             search
+             code_search
+             source_import
+             integration_manifest
+             actions_runner_registration
+             scim
+             dependency_snapshots
+             dependency_sbom
+             code_scanning_autofix
+             copilot_usage_records
+           ->
+             {
+               core;
+               graphql;
+               search;
+               code_search;
+               source_import;
+               integration_manifest;
+               actions_runner_registration;
+               scim;
+               dependency_snapshots;
+               dependency_sbom;
+               code_scanning_autofix;
+               copilot_usage_records;
+             })
+        |> Jsont.Object.mem "core" Rate_limit.jsont ~enc:(fun (r : t) -> r.core)
+        |> Jsont.Object.mem "graphql" (Jsont.option Rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.graphql)
+        |> Jsont.Object.mem "search" Rate_limit.jsont ~enc:(fun (r : t) ->
+            r.search)
+        |> Jsont.Object.mem "code_search" (Jsont.option Rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code_search)
+        |> Jsont.Object.mem "source_import" (Jsont.option Rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_import)
+        |> Jsont.Object.mem "integration_manifest"
+             (Jsont.option Rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.integration_manifest)
+        |> Jsont.Object.mem "actions_runner_registration"
+             (Jsont.option Rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actions_runner_registration)
+        |> Jsont.Object.mem "scim" (Jsont.option Rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scim)
+        |> Jsont.Object.mem "dependency_snapshots"
+             (Jsont.option Rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependency_snapshots)
+        |> Jsont.Object.mem "dependency_sbom" (Jsont.option Rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependency_sbom)
+        |> Jsont.Object.mem "code_scanning_autofix"
+             (Jsont.option Rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code_scanning_autofix)
+        |> Jsont.Object.mem "copilot_usage_records"
+             (Jsont.option Rate_limit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.copilot_usage_records)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~core ?graphql ~search ?code_search ?source_import
       ?integration_manifest ?actions_runner_registration ?scim
@@ -127,11 +136,13 @@ module Rate_limit_overview = struct
   type t = { resources : Rate_limit_overview_resources.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rate_limit_overview" (fun resources ->
-        { resources })
-    |> Jsont.Object.mem "resources" Rate_limit_overview_resources.jsont
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Rate_limit_overview" (fun resources ->
+             { resources })
+        |> Jsont.Object.mem "resources" Rate_limit_overview_resources.jsont
+             ~enc:(fun (r : t) -> r.resources)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~resources () = { resources }
 end

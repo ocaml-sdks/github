@@ -182,8 +182,10 @@ module List_global_advisories_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_global_advisories_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_global_advisories_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_global_advisories_severity = struct
@@ -206,52 +208,60 @@ module List_global_advisories_severity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_global_advisories_severity" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_global_advisories_severity" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_global_advisories_cwes = struct
   type t = String of string | List of string list | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_global_advisories_cwes" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Jsont.string) (fun x -> List x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | List x ->
+               Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_global_advisories_cwes" ~dec ~enc Jsont.json))
 end
 
 module List_global_advisories_affects = struct
   type t = String of string | List of string list | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_global_advisories_affects" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Jsont.string) (fun x -> List x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | List x ->
+               Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_global_advisories_affects" ~dec ~enc Jsont.json))
 end
 
 module Direction = struct
@@ -261,7 +271,9 @@ module Direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_global_advisories_sort = struct
@@ -287,8 +299,10 @@ module List_global_advisories_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_global_advisories_sort" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_global_advisories_sort" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_sort = struct
@@ -307,7 +321,9 @@ module List_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module State = struct
@@ -327,18 +343,23 @@ module State = struct
     | Closed -> "closed"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"State" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"State" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_repository_advisory_comment_body = struct
   type t = { body : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_repository_advisory_comment_body"
-      (fun body -> { body })
-    |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_repository_advisory_comment_body"
+           (fun body -> { body })
+        |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~body () = { body }
 end

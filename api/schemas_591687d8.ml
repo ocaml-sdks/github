@@ -9,94 +9,98 @@ module Integration_owner = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "name";
-                   "email";
-                   "login";
-                   "id";
-                   "node_id";
-                   "avatar_url";
-                   "gravatar_id";
-                   "url";
-                   "html_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "starred_url";
-                   "subscriptions_url";
-                   "organizations_url";
-                   "repos_url";
-                   "events_url";
-                   "received_events_url";
-                   "type";
-                   "site_admin";
-                   "starred_at";
-                   "user_view_type";
-                 ],
-                 [
-                   "avatar_url";
-                   "events_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "gravatar_id";
-                   "html_url";
-                   "id";
-                   "node_id";
-                   "login";
-                   "organizations_url";
-                   "received_events_url";
-                   "repos_url";
-                   "site_admin";
-                   "starred_url";
-                   "subscriptions_url";
-                   "type";
-                   "url";
-                 ] ))
-            Schemas_9dead1de.Simple_user.jsont
-            (fun x -> Simple_user x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "description";
-                   "html_url";
-                   "website_url";
-                   "id";
-                   "node_id";
-                   "name";
-                   "slug";
-                   "created_at";
-                   "updated_at";
-                   "avatar_url";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "name";
-                   "slug";
-                   "html_url";
-                   "created_at";
-                   "updated_at";
-                   "avatar_url";
-                 ] ))
-            Schemas_e4080804.Enterprise.jsont
-            (fun x -> Enterprise x);
-        ]
-    in
-    let enc = function
-      | Simple_user x ->
-          Openapi_runtime.Untagged.encode Schemas_9dead1de.Simple_user.jsont x
-      | Enterprise x ->
-          Openapi_runtime.Untagged.encode Schemas_e4080804.Enterprise.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Integration_owner" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "name";
+                        "email";
+                        "login";
+                        "id";
+                        "node_id";
+                        "avatar_url";
+                        "gravatar_id";
+                        "url";
+                        "html_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "starred_url";
+                        "subscriptions_url";
+                        "organizations_url";
+                        "repos_url";
+                        "events_url";
+                        "received_events_url";
+                        "type";
+                        "site_admin";
+                        "starred_at";
+                        "user_view_type";
+                      ],
+                      [
+                        "avatar_url";
+                        "events_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "gravatar_id";
+                        "html_url";
+                        "id";
+                        "node_id";
+                        "login";
+                        "organizations_url";
+                        "received_events_url";
+                        "repos_url";
+                        "site_admin";
+                        "starred_url";
+                        "subscriptions_url";
+                        "type";
+                        "url";
+                      ] ))
+                 Schemas_9dead1de.Simple_user.jsont
+                 (fun x -> Simple_user x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "description";
+                        "html_url";
+                        "website_url";
+                        "id";
+                        "node_id";
+                        "name";
+                        "slug";
+                        "created_at";
+                        "updated_at";
+                        "avatar_url";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "name";
+                        "slug";
+                        "html_url";
+                        "created_at";
+                        "updated_at";
+                        "avatar_url";
+                      ] ))
+                 Schemas_e4080804.Enterprise.jsont
+                 (fun x -> Enterprise x);
+             ]
+         in
+         let enc = function
+           | Simple_user x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_9dead1de.Simple_user.jsont x
+           | Enterprise x ->
+               Openapi_runtime.Untagged.encode Schemas_e4080804.Enterprise.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Integration_owner" ~dec ~enc Jsont.json))
 end
 
 module Integration_permissions = struct
@@ -109,25 +113,27 @@ module Integration_permissions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Integration_permissions"
-      (fun issues checks metadata contents deployments ->
-        { issues; checks; metadata; contents; deployments })
-    |> Jsont.Object.mem "issues" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issues)
-    |> Jsont.Object.mem "checks" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.checks)
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "contents" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.contents)
-    |> Jsont.Object.mem "deployments" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deployments)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Integration_permissions"
+           (fun issues checks metadata contents deployments ->
+             { issues; checks; metadata; contents; deployments })
+        |> Jsont.Object.mem "issues" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issues)
+        |> Jsont.Object.mem "checks" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.checks)
+        |> Jsont.Object.mem "metadata" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "contents" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.contents)
+        |> Jsont.Object.mem "deployments" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deployments)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?issues ?checks ?metadata ?contents ?deployments () =
     { issues; checks; metadata; contents; deployments }
@@ -152,77 +158,81 @@ module Integration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Integration"
-      (fun
-        id
-        slug
-        node_id
-        client_id
-        owner
-        name
-        description
-        external_url
-        html_url
-        created_at
-        updated_at
-        permissions
-        events
-        installations_count
-      ->
-        {
-          id;
-          slug;
-          node_id;
-          client_id;
-          owner;
-          name;
-          description;
-          external_url;
-          html_url;
-          created_at;
-          updated_at;
-          permissions;
-          events;
-          installations_count;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "slug" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "owner" Integration_owner.jsont ~enc:(fun (r : t) ->
-        r.owner)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "external_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.external_url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "permissions" Integration_permissions.jsont
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "events"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "installations_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installations_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Integration"
+           (fun
+             id
+             slug
+             node_id
+             client_id
+             owner
+             name
+             description
+             external_url
+             html_url
+             created_at
+             updated_at
+             permissions
+             events
+             installations_count
+           ->
+             {
+               id;
+               slug;
+               node_id;
+               client_id;
+               owner;
+               name;
+               description;
+               external_url;
+               html_url;
+               created_at;
+               updated_at;
+               permissions;
+               events;
+               installations_count;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "slug" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "owner" Integration_owner.jsont ~enc:(fun (r : t) ->
+            r.owner)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "external_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.external_url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "permissions" Integration_permissions.jsont
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "events"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "installations_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installations_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?slug ~node_id ?client_id ~owner ~name ?description ~external_url
       ~html_url ?created_at ?updated_at ~permissions ~events

@@ -37,8 +37,10 @@ module Reaction_content = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Reaction_content" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Reaction_content" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Reaction = struct
@@ -51,21 +53,26 @@ module Reaction = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Reaction" (fun id node_id user content created_at ->
-        { id; node_id; user; content; created_at })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "content" Reaction_content.jsont ~enc:(fun (r : t) ->
-        r.content)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Reaction"
+           (fun id node_id user content created_at ->
+             { id; node_id; user; content; created_at })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "user"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "content" Reaction_content.jsont
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ?user ~content ?created_at () =
     { id; node_id; user; content; created_at }

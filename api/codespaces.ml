@@ -129,15 +129,17 @@ module List_in_organization_response = struct
   type t = { total_count : int; codespaces : Codespace.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_in_organization_response"
-      (fun total_count codespaces -> { total_count; codespaces })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "codespaces"
-         (Openapi_runtime.lenient [] (Jsont.list Codespace.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.codespaces)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_in_organization_response"
+           (fun total_count codespaces -> { total_count; codespaces })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "codespaces"
+             (Openapi_runtime.lenient [] (Jsont.list Codespace.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.codespaces)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~codespaces () = { total_count; codespaces }
 end
@@ -167,8 +169,10 @@ module Set_codespaces_access_body_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Set_codespaces_access_body_visibility" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Set_codespaces_access_body_visibility" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Set_codespaces_access_body = struct
@@ -178,15 +182,19 @@ module Set_codespaces_access_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_codespaces_access_body"
-      (fun visibility selected_usernames -> { visibility; selected_usernames })
-    |> Jsont.Object.mem "visibility" Set_codespaces_access_body_visibility.jsont
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.mem "selected_usernames"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_usernames)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_codespaces_access_body"
+           (fun visibility selected_usernames ->
+             { visibility; selected_usernames })
+        |> Jsont.Object.mem "visibility"
+             Set_codespaces_access_body_visibility.jsont ~enc:(fun (r : t) ->
+               r.visibility)
+        |> Jsont.Object.mem "selected_usernames"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_usernames)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~visibility ?selected_usernames () =
     { visibility; selected_usernames }
@@ -196,13 +204,15 @@ module Set_codespaces_access_users_body = struct
   type t = { selected_usernames : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_codespaces_access_users_body"
-      (fun selected_usernames -> { selected_usernames })
-    |> Jsont.Object.mem "selected_usernames"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.selected_usernames)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_codespaces_access_users_body"
+           (fun selected_usernames -> { selected_usernames })
+        |> Jsont.Object.mem "selected_usernames"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.selected_usernames)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~selected_usernames () = { selected_usernames }
 end
@@ -211,13 +221,15 @@ module Delete_codespaces_access_users_body = struct
   type t = { selected_usernames : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_codespaces_access_users_body"
-      (fun selected_usernames -> { selected_usernames })
-    |> Jsont.Object.mem "selected_usernames"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.selected_usernames)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_codespaces_access_users_body"
+           (fun selected_usernames -> { selected_usernames })
+        |> Jsont.Object.mem "selected_usernames"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.selected_usernames)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~selected_usernames () = { selected_usernames }
 end
@@ -238,8 +250,10 @@ module Create_or_update_org_secret_body_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_or_update_org_secret_body_visibility" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_or_update_org_secret_body_visibility"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_or_update_org_secret_body = struct
@@ -251,23 +265,25 @@ module Create_or_update_org_secret_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_or_update_org_secret_body"
-      (fun encrypted_value key_id visibility selected_repository_ids ->
-        { encrypted_value; key_id; visibility; selected_repository_ids })
-    |> Jsont.Object.mem "encrypted_value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encrypted_value)
-    |> Jsont.Object.mem "key_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_id)
-    |> Jsont.Object.mem "visibility"
-         Create_or_update_org_secret_body_visibility.jsont ~enc:(fun (r : t) ->
-           r.visibility)
-    |> Jsont.Object.mem "selected_repository_ids"
-         (Jsont.option (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_repository_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_or_update_org_secret_body"
+           (fun encrypted_value key_id visibility selected_repository_ids ->
+             { encrypted_value; key_id; visibility; selected_repository_ids })
+        |> Jsont.Object.mem "encrypted_value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encrypted_value)
+        |> Jsont.Object.mem "key_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_id)
+        |> Jsont.Object.mem "visibility"
+             Create_or_update_org_secret_body_visibility.jsont
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.mem "selected_repository_ids"
+             (Jsont.option (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_repository_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?encrypted_value ?key_id ~visibility ?selected_repository_ids () =
     { encrypted_value; key_id; visibility; selected_repository_ids }
@@ -277,15 +293,17 @@ module List_selected_repos_for_org_secret_response = struct
   type t = { total_count : int; repositories : Minimal_repository.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_selected_repos_for_org_secret_response"
-      (fun total_count repositories -> { total_count; repositories })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "repositories"
-         (Openapi_runtime.lenient [] (Jsont.list Minimal_repository.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.repositories)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_selected_repos_for_org_secret_response"
+           (fun total_count repositories -> { total_count; repositories })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "repositories"
+             (Openapi_runtime.lenient [] (Jsont.list Minimal_repository.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.repositories)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~repositories () = { total_count; repositories }
 end
@@ -294,13 +312,15 @@ module Set_selected_repos_for_org_secret_body = struct
   type t = { selected_repository_ids : int64 list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_selected_repos_for_org_secret_body"
-      (fun selected_repository_ids -> { selected_repository_ids })
-    |> Jsont.Object.mem "selected_repository_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.selected_repository_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_selected_repos_for_org_secret_body"
+           (fun selected_repository_ids -> { selected_repository_ids })
+        |> Jsont.Object.mem "selected_repository_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.selected_repository_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~selected_repository_ids () = { selected_repository_ids }
 end
@@ -328,8 +348,10 @@ module Create_with_pr_for_authenticated_user_body_geo = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_with_pr_for_authenticated_user_body_geo"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_with_pr_for_authenticated_user_body_geo"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_with_repo_for_authenticated_user_body = struct
@@ -348,69 +370,71 @@ module Create_with_repo_for_authenticated_user_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_with_repo_for_authenticated_user_body"
-      (fun
-        ref
-        location
-        geo
-        client_ip
-        machine
-        devcontainer_path
-        multi_repo_permissions_opt_out
-        working_directory
-        idle_timeout_minutes
-        display_name
-        retention_period_minutes
-      ->
-        {
-          ref;
-          location;
-          geo;
-          client_ip;
-          machine;
-          devcontainer_path;
-          multi_repo_permissions_opt_out;
-          working_directory;
-          idle_timeout_minutes;
-          display_name;
-          retention_period_minutes;
-        })
-    |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "geo"
-         (Jsont.option Create_with_pr_for_authenticated_user_body_geo.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.geo)
-    |> Jsont.Object.mem "client_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_ip)
-    |> Jsont.Object.mem "machine" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.machine)
-    |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.devcontainer_path)
-    |> Jsont.Object.mem "multi_repo_permissions_opt_out"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.multi_repo_permissions_opt_out)
-    |> Jsont.Object.mem "working_directory" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.working_directory)
-    |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.idle_timeout_minutes)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_period_minutes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_with_repo_for_authenticated_user_body"
+           (fun
+             ref
+             location
+             geo
+             client_ip
+             machine
+             devcontainer_path
+             multi_repo_permissions_opt_out
+             working_directory
+             idle_timeout_minutes
+             display_name
+             retention_period_minutes
+           ->
+             {
+               ref;
+               location;
+               geo;
+               client_ip;
+               machine;
+               devcontainer_path;
+               multi_repo_permissions_opt_out;
+               working_directory;
+               idle_timeout_minutes;
+               display_name;
+               retention_period_minutes;
+             })
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "geo"
+             (Jsont.option Create_with_pr_for_authenticated_user_body_geo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.geo)
+        |> Jsont.Object.mem "client_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_ip)
+        |> Jsont.Object.mem "machine" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.machine)
+        |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.devcontainer_path)
+        |> Jsont.Object.mem "multi_repo_permissions_opt_out"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.multi_repo_permissions_opt_out)
+        |> Jsont.Object.mem "working_directory" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.working_directory)
+        |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.idle_timeout_minutes)
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_period_minutes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ref ?location ?geo ?client_ip ?machine ?devcontainer_path
       ?multi_repo_permissions_opt_out ?working_directory ?idle_timeout_minutes
@@ -436,19 +460,21 @@ struct
   type t = { path : string; name : string option; display_name : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "List_devcontainers_in_repository_for_authenticated_user_response_devcontainers_item"
-      (fun path name display_name -> { path; name; display_name })
-    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_devcontainers_in_repository_for_authenticated_user_response_devcontainers_item"
+           (fun path name display_name -> { path; name; display_name })
+        |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~path ?name ?display_name () = { path; name; display_name }
 end
@@ -463,19 +489,22 @@ module List_devcontainers_in_repository_for_authenticated_user_response = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_devcontainers_in_repository_for_authenticated_user_response"
-      (fun total_count devcontainers -> { total_count; devcontainers })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "devcontainers"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               List_devcontainers_in_repository_for_authenticated_user_response_devcontainers_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.devcontainers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_devcontainers_in_repository_for_authenticated_user_response"
+           (fun total_count devcontainers -> { total_count; devcontainers })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "devcontainers"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   List_devcontainers_in_repository_for_authenticated_user_response_devcontainers_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.devcontainers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~devcontainers () = { total_count; devcontainers }
 end
@@ -484,15 +513,17 @@ module Repo_machines_for_authenticated_user_response = struct
   type t = { total_count : int; machines : Codespace_machine.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Repo_machines_for_authenticated_user_response"
-      (fun total_count machines -> { total_count; machines })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "machines"
-         (Openapi_runtime.lenient [] (Jsont.list Codespace_machine.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.machines)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repo_machines_for_authenticated_user_response"
+           (fun total_count machines -> { total_count; machines })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "machines"
+             (Openapi_runtime.lenient [] (Jsont.list Codespace_machine.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.machines)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~machines () = { total_count; machines }
 end
@@ -501,15 +532,17 @@ module Pre_flight_with_repo_for_authenticated_user_response_defaults = struct
   type t = { location : string; devcontainer_path : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Pre_flight_with_repo_for_authenticated_user_response_defaults"
-      (fun location devcontainer_path -> { location; devcontainer_path })
-    |> Jsont.Object.mem "location" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.devcontainer_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Pre_flight_with_repo_for_authenticated_user_response_defaults"
+           (fun location devcontainer_path -> { location; devcontainer_path })
+        |> Jsont.Object.mem "location" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.devcontainer_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~location ?devcontainer_path () = { location; devcontainer_path }
 end
@@ -522,18 +555,21 @@ module Pre_flight_with_repo_for_authenticated_user_response = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Pre_flight_with_repo_for_authenticated_user_response"
-      (fun billable_owner defaults -> { billable_owner; defaults })
-    |> Jsont.Object.mem "billable_owner" (Jsont.option Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billable_owner)
-    |> Jsont.Object.mem "defaults"
-         (Jsont.option
-            Pre_flight_with_repo_for_authenticated_user_response_defaults.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.defaults)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Pre_flight_with_repo_for_authenticated_user_response"
+           (fun billable_owner defaults -> { billable_owner; defaults })
+        |> Jsont.Object.mem "billable_owner" (Jsont.option Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billable_owner)
+        |> Jsont.Object.mem "defaults"
+             (Jsont.option
+                Pre_flight_with_repo_for_authenticated_user_response_defaults
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.defaults)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?billable_owner ?defaults () = { billable_owner; defaults }
 end
@@ -542,15 +578,17 @@ module Create_or_update_repo_secret_body = struct
   type t = { encrypted_value : string option; key_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_or_update_repo_secret_body"
-      (fun encrypted_value key_id -> { encrypted_value; key_id })
-    |> Jsont.Object.mem "encrypted_value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encrypted_value)
-    |> Jsont.Object.mem "key_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_or_update_repo_secret_body"
+           (fun encrypted_value key_id -> { encrypted_value; key_id })
+        |> Jsont.Object.mem "encrypted_value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encrypted_value)
+        |> Jsont.Object.mem "key_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?encrypted_value ?key_id () = { encrypted_value; key_id }
 end
@@ -570,64 +608,66 @@ module Create_with_pr_for_authenticated_user_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_with_pr_for_authenticated_user_body"
-      (fun
-        location
-        geo
-        client_ip
-        machine
-        devcontainer_path
-        multi_repo_permissions_opt_out
-        working_directory
-        idle_timeout_minutes
-        display_name
-        retention_period_minutes
-      ->
-        {
-          location;
-          geo;
-          client_ip;
-          machine;
-          devcontainer_path;
-          multi_repo_permissions_opt_out;
-          working_directory;
-          idle_timeout_minutes;
-          display_name;
-          retention_period_minutes;
-        })
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "geo"
-         (Jsont.option Create_with_pr_for_authenticated_user_body_geo.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.geo)
-    |> Jsont.Object.mem "client_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_ip)
-    |> Jsont.Object.mem "machine" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.machine)
-    |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.devcontainer_path)
-    |> Jsont.Object.mem "multi_repo_permissions_opt_out"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.multi_repo_permissions_opt_out)
-    |> Jsont.Object.mem "working_directory" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.working_directory)
-    |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.idle_timeout_minutes)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_period_minutes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_with_pr_for_authenticated_user_body"
+           (fun
+             location
+             geo
+             client_ip
+             machine
+             devcontainer_path
+             multi_repo_permissions_opt_out
+             working_directory
+             idle_timeout_minutes
+             display_name
+             retention_period_minutes
+           ->
+             {
+               location;
+               geo;
+               client_ip;
+               machine;
+               devcontainer_path;
+               multi_repo_permissions_opt_out;
+               working_directory;
+               idle_timeout_minutes;
+               display_name;
+               retention_period_minutes;
+             })
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "geo"
+             (Jsont.option Create_with_pr_for_authenticated_user_body_geo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.geo)
+        |> Jsont.Object.mem "client_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_ip)
+        |> Jsont.Object.mem "machine" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.machine)
+        |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.devcontainer_path)
+        |> Jsont.Object.mem "multi_repo_permissions_opt_out"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.multi_repo_permissions_opt_out)
+        |> Jsont.Object.mem "working_directory" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.working_directory)
+        |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.idle_timeout_minutes)
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_period_minutes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?location ?geo ?client_ip ?machine ?devcontainer_path
       ?multi_repo_permissions_opt_out ?working_directory ?idle_timeout_minutes
@@ -665,75 +705,77 @@ module Create_for_authenticated_user_body_with_repository_id = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Create_for_authenticated_user_body_with_repository_id"
-      (fun
-        repository_id
-        ref
-        location
-        geo
-        client_ip
-        machine
-        devcontainer_path
-        multi_repo_permissions_opt_out
-        working_directory
-        idle_timeout_minutes
-        display_name
-        retention_period_minutes
-      ->
-        {
-          repository_id;
-          ref;
-          location;
-          geo;
-          client_ip;
-          machine;
-          devcontainer_path;
-          multi_repo_permissions_opt_out;
-          working_directory;
-          idle_timeout_minutes;
-          display_name;
-          retention_period_minutes;
-        })
-    |> Jsont.Object.mem "repository_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.repository_id)
-    |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "geo"
-         (Jsont.option Create_with_pr_for_authenticated_user_body_geo.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.geo)
-    |> Jsont.Object.mem "client_ip" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_ip)
-    |> Jsont.Object.mem "machine" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.machine)
-    |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.devcontainer_path)
-    |> Jsont.Object.mem "multi_repo_permissions_opt_out"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.multi_repo_permissions_opt_out)
-    |> Jsont.Object.mem "working_directory" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.working_directory)
-    |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.idle_timeout_minutes)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_period_minutes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_for_authenticated_user_body_with_repository_id"
+           (fun
+             repository_id
+             ref
+             location
+             geo
+             client_ip
+             machine
+             devcontainer_path
+             multi_repo_permissions_opt_out
+             working_directory
+             idle_timeout_minutes
+             display_name
+             retention_period_minutes
+           ->
+             {
+               repository_id;
+               ref;
+               location;
+               geo;
+               client_ip;
+               machine;
+               devcontainer_path;
+               multi_repo_permissions_opt_out;
+               working_directory;
+               idle_timeout_minutes;
+               display_name;
+               retention_period_minutes;
+             })
+        |> Jsont.Object.mem "repository_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.repository_id)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "geo"
+             (Jsont.option Create_with_pr_for_authenticated_user_body_geo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.geo)
+        |> Jsont.Object.mem "client_ip" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_ip)
+        |> Jsont.Object.mem "machine" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.machine)
+        |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.devcontainer_path)
+        |> Jsont.Object.mem "multi_repo_permissions_opt_out"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.multi_repo_permissions_opt_out)
+        |> Jsont.Object.mem "working_directory" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.working_directory)
+        |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.idle_timeout_minutes)
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_period_minutes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~repository_id ?ref ?location ?geo ?client_ip ?machine
       ?devcontainer_path ?multi_repo_permissions_opt_out ?working_directory
@@ -759,17 +801,20 @@ struct
   type t = { pull_request_number : int; repository_id : int64 }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Create_for_authenticated_user_body_with_pull_request_pull_request"
-      (fun pull_request_number repository_id ->
-        { pull_request_number; repository_id })
-    |> Jsont.Object.mem "pull_request_number"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.pull_request_number)
-    |> Jsont.Object.mem "repository_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.repository_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Create_for_authenticated_user_body_with_pull_request_pull_request"
+           (fun pull_request_number repository_id ->
+             { pull_request_number; repository_id })
+        |> Jsont.Object.mem "pull_request_number"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.pull_request_number)
+        |> Jsont.Object.mem "repository_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.repository_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~pull_request_number ~repository_id () =
     { pull_request_number; repository_id }
@@ -788,49 +833,51 @@ module Create_for_authenticated_user_body_with_pull_request = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Create_for_authenticated_user_body_with_pull_request"
-      (fun
-        pull_request
-        location
-        geo
-        machine
-        devcontainer_path
-        working_directory
-        idle_timeout_minutes
-      ->
-        {
-          pull_request;
-          location;
-          geo;
-          machine;
-          devcontainer_path;
-          working_directory;
-          idle_timeout_minutes;
-        })
-    |> Jsont.Object.mem "pull_request"
-         Create_for_authenticated_user_body_with_pull_request_pull_request.jsont
-         ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "geo"
-         (Jsont.option Create_with_pr_for_authenticated_user_body_geo.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.geo)
-    |> Jsont.Object.mem "machine" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.machine)
-    |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.devcontainer_path)
-    |> Jsont.Object.mem "working_directory" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.working_directory)
-    |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.idle_timeout_minutes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_for_authenticated_user_body_with_pull_request"
+           (fun
+             pull_request
+             location
+             geo
+             machine
+             devcontainer_path
+             working_directory
+             idle_timeout_minutes
+           ->
+             {
+               pull_request;
+               location;
+               geo;
+               machine;
+               devcontainer_path;
+               working_directory;
+               idle_timeout_minutes;
+             })
+        |> Jsont.Object.mem "pull_request"
+             Create_for_authenticated_user_body_with_pull_request_pull_request
+             .jsont ~enc:(fun (r : t) -> r.pull_request)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "geo"
+             (Jsont.option Create_with_pr_for_authenticated_user_body_geo.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.geo)
+        |> Jsont.Object.mem "machine" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.machine)
+        |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.devcontainer_path)
+        |> Jsont.Object.mem "working_directory" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.working_directory)
+        |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.idle_timeout_minutes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~pull_request ?location ?geo ?machine ?devcontainer_path
       ?working_directory ?idle_timeout_minutes () =
@@ -854,55 +901,58 @@ module Create_for_authenticated_user_body = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "repository_id";
-                   "ref";
-                   "location";
-                   "geo";
-                   "client_ip";
-                   "machine";
-                   "devcontainer_path";
-                   "multi_repo_permissions_opt_out";
-                   "working_directory";
-                   "idle_timeout_minutes";
-                   "display_name";
-                   "retention_period_minutes";
-                 ],
-                 [ "repository_id" ] ))
-            Create_for_authenticated_user_body_with_repository_id.jsont
-            (fun x -> With_repository_id x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "pull_request";
-                   "location";
-                   "geo";
-                   "machine";
-                   "devcontainer_path";
-                   "working_directory";
-                   "idle_timeout_minutes";
-                 ],
-                 [ "pull_request" ] ))
-            Create_for_authenticated_user_body_with_pull_request.jsont
-            (fun x -> With_pull_request x);
-        ]
-    in
-    let enc = function
-      | With_repository_id x ->
-          Openapi_runtime.Untagged.encode
-            Create_for_authenticated_user_body_with_repository_id.jsont x
-      | With_pull_request x ->
-          Openapi_runtime.Untagged.encode
-            Create_for_authenticated_user_body_with_pull_request.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_for_authenticated_user_body" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "repository_id";
+                        "ref";
+                        "location";
+                        "geo";
+                        "client_ip";
+                        "machine";
+                        "devcontainer_path";
+                        "multi_repo_permissions_opt_out";
+                        "working_directory";
+                        "idle_timeout_minutes";
+                        "display_name";
+                        "retention_period_minutes";
+                      ],
+                      [ "repository_id" ] ))
+                 Create_for_authenticated_user_body_with_repository_id.jsont
+                 (fun x -> With_repository_id x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "pull_request";
+                        "location";
+                        "geo";
+                        "machine";
+                        "devcontainer_path";
+                        "working_directory";
+                        "idle_timeout_minutes";
+                      ],
+                      [ "pull_request" ] ))
+                 Create_for_authenticated_user_body_with_pull_request.jsont
+                 (fun x -> With_pull_request x);
+             ]
+         in
+         let enc = function
+           | With_repository_id x ->
+               Openapi_runtime.Untagged.encode
+                 Create_for_authenticated_user_body_with_repository_id.jsont x
+           | With_pull_request x ->
+               Openapi_runtime.Untagged.encode
+                 Create_for_authenticated_user_body_with_pull_request.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_for_authenticated_user_body" ~dec ~enc
+           Jsont.json))
 end
 
 module
@@ -911,25 +961,27 @@ struct
   type t = Int of int64 | String of string | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:
-        "Create_or_update_secret_for_authenticated_user_body_selected_repository_ids_item"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+             ]
+         in
+         let enc = function
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:
+             "Create_or_update_secret_for_authenticated_user_body_selected_repository_ids_item"
+           ~dec ~enc Jsont.json))
 end
 
 module Create_or_update_secret_for_authenticated_user_body = struct
@@ -944,22 +996,25 @@ module Create_or_update_secret_for_authenticated_user_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_or_update_secret_for_authenticated_user_body"
-      (fun encrypted_value key_id selected_repository_ids ->
-        { encrypted_value; key_id; selected_repository_ids })
-    |> Jsont.Object.mem "encrypted_value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encrypted_value)
-    |> Jsont.Object.mem "key_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key_id)
-    |> Jsont.Object.mem "selected_repository_ids"
-         (Jsont.option
-            (Jsont.list
-               Create_or_update_secret_for_authenticated_user_body_selected_repository_ids_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_repository_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_or_update_secret_for_authenticated_user_body"
+           (fun encrypted_value key_id selected_repository_ids ->
+             { encrypted_value; key_id; selected_repository_ids })
+        |> Jsont.Object.mem "encrypted_value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encrypted_value)
+        |> Jsont.Object.mem "key_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key_id)
+        |> Jsont.Object.mem "selected_repository_ids"
+             (Jsont.option
+                (Jsont.list
+                   Create_or_update_secret_for_authenticated_user_body_selected_repository_ids_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_repository_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?encrypted_value ~key_id ?selected_repository_ids () =
     { encrypted_value; key_id; selected_repository_ids }
@@ -972,14 +1027,16 @@ module Set_repositories_for_secret_for_authenticated_user_body = struct
   type t = { selected_repository_ids : int64 list }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Set_repositories_for_secret_for_authenticated_user_body"
-      (fun selected_repository_ids -> { selected_repository_ids })
-    |> Jsont.Object.mem "selected_repository_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.selected_repository_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Set_repositories_for_secret_for_authenticated_user_body"
+           (fun selected_repository_ids -> { selected_repository_ids })
+        |> Jsont.Object.mem "selected_repository_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.selected_repository_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~selected_repository_ids () = { selected_repository_ids }
 end
@@ -992,20 +1049,22 @@ module Update_for_authenticated_user_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_for_authenticated_user_body"
-      (fun machine display_name recent_folders ->
-        { machine; display_name; recent_folders })
-    |> Jsont.Object.mem "machine" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.machine)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "recent_folders"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.recent_folders)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_for_authenticated_user_body"
+           (fun machine display_name recent_folders ->
+             { machine; display_name; recent_folders })
+        |> Jsont.Object.mem "machine" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.machine)
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "recent_folders"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.recent_folders)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?machine ?display_name ?recent_folders () =
     { machine; display_name; recent_folders }
@@ -1018,15 +1077,17 @@ module Publish_for_authenticated_user_body = struct
   type t = { name : string option; private_ : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Publish_for_authenticated_user_body"
-      (fun name private_ -> { name; private_ })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "private" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.private_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Publish_for_authenticated_user_body"
+           (fun name private_ -> { name; private_ })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "private" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.private_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?private_ () = { name; private_ }
 end

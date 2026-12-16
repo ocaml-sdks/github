@@ -50,13 +50,20 @@ let string_of = function
   | Jsont.String (s, _) -> s
   | _ -> failwith "not a string"
 
-let show ?content_type ~event name body =
-  match Github_webhooks.decode ~event ?content_type body with
+let show ?only ?content_type ~event name body =
+  match
+    match only with
+    | None -> Github_webhooks.decode ~event ?content_type body
+    | Some decoders ->
+        Github_webhooks.decode_only decoders ~event ?content_type body
+  with
   | Ok e ->
       Printf.printf "  %s: %s, %s%s\n" name
         (Github_webhooks.Event.event e)
         (Option.value (Github_webhooks.Event.action e) ~default:"no action")
-        (match e with Other _ | Check_run (Other _) -> " (Other)" | _ -> "")
+        (match e with
+        | Other _ | Check_run (Other _) | Issues (Other _) -> " (Other)"
+        | _ -> "")
   | Error (Not_json m) -> Printf.printf "  %s: Error, not JSON: %s\n" name m
   | Error (Invalid { json; message }) ->
       Printf.printf "  %s: Error, the JSON kept (%s): %s\n" name
@@ -127,6 +134,34 @@ let () =
   with
   | Ok p -> Printf.printf "  a form's payload: %s\n" p
   | Error e -> Printf.printf "  a form's payload: %s\n" e
+
+let () =
+  print_endline "Only check_run and issues:";
+  let example e =
+    to_string (get [ "components"; "examples"; e; "value" ] spec)
+  in
+  let only = Github_webhooks.Event.Decoder.[ check_run; issues ] in
+  show ~only ~event:"check_run" "check-run-completed"
+    (example "check-run-completed");
+  show ~only ~event:"check_run"
+    ~content_type:"application/x-www-form-urlencoded"
+    "check-run-created, as a form"
+    ("payload="
+    ^ string_of
+        (get
+           [
+             "components";
+             "examples";
+             "check-run-created-form-encoded";
+             "value";
+             "payload";
+           ]
+           spec));
+  show ~only ~event:"ping" "ping, another event" (example "ping");
+  show ~only ~event:"ping" "another event, not JSON" "{";
+  show ~only ~event:"issues" "an unknown action" {|{"action":"teleported"}|};
+  show ~only ~event:"issues" "a known action, a payload that does not decode"
+    {|{"action":"opened"}|}
 
 (* The example of Github_webhooks's documentation, compiled. *)
 let _handle ~secret ~headers body =

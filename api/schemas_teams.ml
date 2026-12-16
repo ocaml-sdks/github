@@ -16,8 +16,10 @@ module Team_full_privacy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Team_full_privacy" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Team_full_privacy" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Team_full_notification_setting = struct
@@ -34,8 +36,10 @@ module Team_full_notification_setting = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Team_full_notification_setting" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Team_full_notification_setting" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Team_organization = struct
@@ -92,254 +96,264 @@ module Team_organization = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Team_organization"
-      (fun
-        login
-        id
-        node_id
-        url
-        repos_url
-        events_url
-        hooks_url
-        issues_url
-        members_url
-        public_members_url
-        avatar_url
-        description
-        name
-        company
-        blog
-        location
-        email
-        twitter_username
-        is_verified
-        has_organization_projects
-        has_repository_projects
-        public_repos
-        public_gists
-        followers
-        following
-        html_url
-        created_at
-        type_
-        total_private_repos
-        owned_private_repos
-        private_gists
-        disk_usage
-        collaborators
-        billing_email
-        plan
-        default_repository_permission
-        members_can_create_repositories
-        two_factor_requirement_enabled
-        members_allowed_repository_creation_type
-        members_can_create_public_repositories
-        members_can_create_private_repositories
-        members_can_create_internal_repositories
-        members_can_create_pages
-        members_can_create_public_pages
-        members_can_create_private_pages
-        members_can_fork_private_repositories
-        web_commit_signoff_required
-        updated_at
-        archived_at
-      ->
-        {
-          login;
-          id;
-          node_id;
-          url;
-          repos_url;
-          events_url;
-          hooks_url;
-          issues_url;
-          members_url;
-          public_members_url;
-          avatar_url;
-          description;
-          name;
-          company;
-          blog;
-          location;
-          email;
-          twitter_username;
-          is_verified;
-          has_organization_projects;
-          has_repository_projects;
-          public_repos;
-          public_gists;
-          followers;
-          following;
-          html_url;
-          created_at;
-          type_;
-          total_private_repos;
-          owned_private_repos;
-          private_gists;
-          disk_usage;
-          collaborators;
-          billing_email;
-          plan;
-          default_repository_permission;
-          members_can_create_repositories;
-          two_factor_requirement_enabled;
-          members_allowed_repository_creation_type;
-          members_can_create_public_repositories;
-          members_can_create_private_repositories;
-          members_can_create_internal_repositories;
-          members_can_create_pages;
-          members_can_create_public_pages;
-          members_can_create_private_pages;
-          members_can_fork_private_repositories;
-          web_commit_signoff_required;
-          updated_at;
-          archived_at;
-        })
-    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "repos_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.repos_url)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "hooks_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hooks_url)
-    |> Jsont.Object.mem "issues_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.issues_url)
-    |> Jsont.Object.mem "members_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.members_url)
-    |> Jsont.Object.mem "public_members_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.public_members_url)
-    |> Jsont.Object.mem "avatar_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.avatar_url)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "company" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.company)
-    |> Jsont.Object.mem "blog" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blog)
-    |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "twitter_username" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.twitter_username)
-    |> Jsont.Object.mem "is_verified" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_verified)
-    |> Jsont.Object.mem "has_organization_projects"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_organization_projects)
-    |> Jsont.Object.mem "has_repository_projects"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_repository_projects)
-    |> Jsont.Object.mem "public_repos" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.public_repos)
-    |> Jsont.Object.mem "public_gists" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.public_gists)
-    |> Jsont.Object.mem "followers" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.followers)
-    |> Jsont.Object.mem "following" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.following)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "total_private_repos" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_private_repos)
-    |> Jsont.Object.mem "owned_private_repos" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owned_private_repos)
-    |> Jsont.Object.mem "private_gists" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.private_gists)
-    |> Jsont.Object.mem "disk_usage" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disk_usage)
-    |> Jsont.Object.mem "collaborators" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.collaborators)
-    |> Jsont.Object.mem "billing_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_email)
-    |> Jsont.Object.mem "plan"
-         (Jsont.option Schemas_0c32f198.Organization_full_plan.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.plan)
-    |> Jsont.Object.mem "default_repository_permission"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_repository_permission)
-    |> Jsont.Object.mem "members_can_create_repositories"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.members_can_create_repositories)
-    |> Jsont.Object.mem "two_factor_requirement_enabled"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.two_factor_requirement_enabled)
-    |> Jsont.Object.mem "members_allowed_repository_creation_type"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.members_allowed_repository_creation_type)
-    |> Jsont.Object.mem "members_can_create_public_repositories"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.members_can_create_public_repositories)
-    |> Jsont.Object.mem "members_can_create_private_repositories"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.members_can_create_private_repositories)
-    |> Jsont.Object.mem "members_can_create_internal_repositories"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.members_can_create_internal_repositories)
-    |> Jsont.Object.mem "members_can_create_pages" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.members_can_create_pages)
-    |> Jsont.Object.mem "members_can_create_public_pages"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.members_can_create_public_pages)
-    |> Jsont.Object.mem "members_can_create_private_pages"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.members_can_create_private_pages)
-    |> Jsont.Object.mem "members_can_fork_private_repositories"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.members_can_fork_private_repositories)
-    |> Jsont.Object.mem "web_commit_signoff_required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.web_commit_signoff_required)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "archived_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Team_organization"
+           (fun
+             login
+             id
+             node_id
+             url
+             repos_url
+             events_url
+             hooks_url
+             issues_url
+             members_url
+             public_members_url
+             avatar_url
+             description
+             name
+             company
+             blog
+             location
+             email
+             twitter_username
+             is_verified
+             has_organization_projects
+             has_repository_projects
+             public_repos
+             public_gists
+             followers
+             following
+             html_url
+             created_at
+             type_
+             total_private_repos
+             owned_private_repos
+             private_gists
+             disk_usage
+             collaborators
+             billing_email
+             plan
+             default_repository_permission
+             members_can_create_repositories
+             two_factor_requirement_enabled
+             members_allowed_repository_creation_type
+             members_can_create_public_repositories
+             members_can_create_private_repositories
+             members_can_create_internal_repositories
+             members_can_create_pages
+             members_can_create_public_pages
+             members_can_create_private_pages
+             members_can_fork_private_repositories
+             web_commit_signoff_required
+             updated_at
+             archived_at
+           ->
+             {
+               login;
+               id;
+               node_id;
+               url;
+               repos_url;
+               events_url;
+               hooks_url;
+               issues_url;
+               members_url;
+               public_members_url;
+               avatar_url;
+               description;
+               name;
+               company;
+               blog;
+               location;
+               email;
+               twitter_username;
+               is_verified;
+               has_organization_projects;
+               has_repository_projects;
+               public_repos;
+               public_gists;
+               followers;
+               following;
+               html_url;
+               created_at;
+               type_;
+               total_private_repos;
+               owned_private_repos;
+               private_gists;
+               disk_usage;
+               collaborators;
+               billing_email;
+               plan;
+               default_repository_permission;
+               members_can_create_repositories;
+               two_factor_requirement_enabled;
+               members_allowed_repository_creation_type;
+               members_can_create_public_repositories;
+               members_can_create_private_repositories;
+               members_can_create_internal_repositories;
+               members_can_create_pages;
+               members_can_create_public_pages;
+               members_can_create_private_pages;
+               members_can_fork_private_repositories;
+               web_commit_signoff_required;
+               updated_at;
+               archived_at;
+             })
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "repos_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repos_url)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "hooks_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hooks_url)
+        |> Jsont.Object.mem "issues_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issues_url)
+        |> Jsont.Object.mem "members_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.members_url)
+        |> Jsont.Object.mem "public_members_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.public_members_url)
+        |> Jsont.Object.mem "avatar_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.avatar_url)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "company" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.company)
+        |> Jsont.Object.mem "blog" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blog)
+        |> Jsont.Object.mem "location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "twitter_username" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.twitter_username)
+        |> Jsont.Object.mem "is_verified" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_verified)
+        |> Jsont.Object.mem "has_organization_projects"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_organization_projects)
+        |> Jsont.Object.mem "has_repository_projects"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_repository_projects)
+        |> Jsont.Object.mem "public_repos" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.public_repos)
+        |> Jsont.Object.mem "public_gists" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.public_gists)
+        |> Jsont.Object.mem "followers" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.followers)
+        |> Jsont.Object.mem "following" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.following)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "total_private_repos" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_private_repos)
+        |> Jsont.Object.mem "owned_private_repos" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owned_private_repos)
+        |> Jsont.Object.mem "private_gists" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.private_gists)
+        |> Jsont.Object.mem "disk_usage" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disk_usage)
+        |> Jsont.Object.mem "collaborators" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.collaborators)
+        |> Jsont.Object.mem "billing_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_email)
+        |> Jsont.Object.mem "plan"
+             (Jsont.option Schemas_0c32f198.Organization_full_plan.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.plan)
+        |> Jsont.Object.mem "default_repository_permission"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_repository_permission)
+        |> Jsont.Object.mem "members_can_create_repositories"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.members_can_create_repositories)
+        |> Jsont.Object.mem "two_factor_requirement_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.two_factor_requirement_enabled)
+        |> Jsont.Object.mem "members_allowed_repository_creation_type"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.members_allowed_repository_creation_type)
+        |> Jsont.Object.mem "members_can_create_public_repositories"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.members_can_create_public_repositories)
+        |> Jsont.Object.mem "members_can_create_private_repositories"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.members_can_create_private_repositories)
+        |> Jsont.Object.mem "members_can_create_internal_repositories"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.members_can_create_internal_repositories)
+        |> Jsont.Object.mem "members_can_create_pages" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.members_can_create_pages)
+        |> Jsont.Object.mem "members_can_create_public_pages"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.members_can_create_public_pages)
+        |> Jsont.Object.mem "members_can_create_private_pages"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.members_can_create_private_pages)
+        |> Jsont.Object.mem "members_can_fork_private_repositories"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.members_can_fork_private_repositories)
+        |> Jsont.Object.mem "web_commit_signoff_required"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.web_commit_signoff_required)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "archived_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~login ~id ~node_id ~url ~repos_url ~events_url ~hooks_url
       ~issues_url ~members_url ~public_members_url ~avatar_url ?description
@@ -436,113 +450,120 @@ module Team_full = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Team_full"
-      (fun
-        id
-        node_id
-        url
-        html_url
-        name
-        slug
-        description
-        privacy
-        notification_setting
-        permission
-        members_url
-        repositories_url
-        parent
-        members_count
-        repos_count
-        created_at
-        updated_at
-        organization
-        ldap_dn
-        type_
-        organization_id
-        enterprise_id
-      ->
-        {
-          id;
-          node_id;
-          url;
-          html_url;
-          name;
-          slug;
-          description;
-          privacy;
-          notification_setting;
-          permission;
-          members_url;
-          repositories_url;
-          parent;
-          members_count;
-          repos_count;
-          created_at;
-          updated_at;
-          organization;
-          ldap_dn;
-          type_;
-          organization_id;
-          enterprise_id;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "slug" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "privacy" (Jsont.option Team_full_privacy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.privacy)
-    |> Jsont.Object.mem "notification_setting"
-         (Jsont.option Team_full_notification_setting.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_setting)
-    |> Jsont.Object.mem "permission" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.permission)
-    |> Jsont.Object.mem "members_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.members_url)
-    |> Jsont.Object.mem "repositories_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repositories_url)
-    |> Jsont.Object.mem "parent"
-         (Jsont.option Schemas_29f80392.Team_simple.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "members_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.members_count)
-    |> Jsont.Object.mem "repos_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.repos_count)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "organization" Team_organization.jsont
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "ldap_dn" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ldap_dn)
-    |> Jsont.Object.mem "type" Schemas_29f80392.Team_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "organization_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_id)
-    |> Jsont.Object.mem "enterprise_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Team_full"
+           (fun
+             id
+             node_id
+             url
+             html_url
+             name
+             slug
+             description
+             privacy
+             notification_setting
+             permission
+             members_url
+             repositories_url
+             parent
+             members_count
+             repos_count
+             created_at
+             updated_at
+             organization
+             ldap_dn
+             type_
+             organization_id
+             enterprise_id
+           ->
+             {
+               id;
+               node_id;
+               url;
+               html_url;
+               name;
+               slug;
+               description;
+               privacy;
+               notification_setting;
+               permission;
+               members_url;
+               repositories_url;
+               parent;
+               members_count;
+               repos_count;
+               created_at;
+               updated_at;
+               organization;
+               ldap_dn;
+               type_;
+               organization_id;
+               enterprise_id;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "slug" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "privacy" (Jsont.option Team_full_privacy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.privacy)
+        |> Jsont.Object.mem "notification_setting"
+             (Jsont.option Team_full_notification_setting.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_setting)
+        |> Jsont.Object.mem "permission"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.permission)
+        |> Jsont.Object.mem "members_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.members_url)
+        |> Jsont.Object.mem "repositories_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repositories_url)
+        |> Jsont.Object.mem "parent"
+             (Jsont.option Schemas_29f80392.Team_simple.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.mem "members_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.members_count)
+        |> Jsont.Object.mem "repos_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.repos_count)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "organization" Team_organization.jsont
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "ldap_dn" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ldap_dn)
+        |> Jsont.Object.mem "type" Schemas_29f80392.Team_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "organization_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_id)
+        |> Jsont.Object.mem "enterprise_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~html_url ~name ~slug ?description ?privacy
       ?notification_setting ~permission ~members_url ~repositories_url ?parent
@@ -588,8 +609,10 @@ module Team_member_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Team_member_role" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Team_member_role" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Team_member = struct
@@ -621,119 +644,128 @@ module Team_member = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Team_member"
-      (fun
-        name
-        email
-        login
-        id
-        node_id
-        avatar_url
-        gravatar_id
-        url
-        html_url
-        followers_url
-        following_url
-        gists_url
-        starred_url
-        subscriptions_url
-        organizations_url
-        repos_url
-        events_url
-        received_events_url
-        type_
-        site_admin
-        starred_at
-        user_view_type
-        role
-        inherited
-      ->
-        {
-          name;
-          email;
-          login;
-          id;
-          node_id;
-          avatar_url;
-          gravatar_id;
-          url;
-          html_url;
-          followers_url;
-          following_url;
-          gists_url;
-          starred_url;
-          subscriptions_url;
-          organizations_url;
-          repos_url;
-          events_url;
-          received_events_url;
-          type_;
-          site_admin;
-          starred_at;
-          user_view_type;
-          role;
-          inherited;
-        })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "avatar_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.avatar_url)
-    |> Jsont.Object.mem "gravatar_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.gravatar_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "followers_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.followers_url)
-    |> Jsont.Object.mem "following_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.following_url)
-    |> Jsont.Object.mem "gists_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.gists_url)
-    |> Jsont.Object.mem "starred_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.starred_url)
-    |> Jsont.Object.mem "subscriptions_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "organizations_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organizations_url)
-    |> Jsont.Object.mem "repos_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.repos_url)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "received_events_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.received_events_url)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "site_admin" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.site_admin)
-    |> Jsont.Object.mem "starred_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starred_at)
-    |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_view_type)
-    |> Jsont.Object.mem "role" (Jsont.option Team_member_role.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.mem "inherited" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.inherited)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Team_member"
+           (fun
+             name
+             email
+             login
+             id
+             node_id
+             avatar_url
+             gravatar_id
+             url
+             html_url
+             followers_url
+             following_url
+             gists_url
+             starred_url
+             subscriptions_url
+             organizations_url
+             repos_url
+             events_url
+             received_events_url
+             type_
+             site_admin
+             starred_at
+             user_view_type
+             role
+             inherited
+           ->
+             {
+               name;
+               email;
+               login;
+               id;
+               node_id;
+               avatar_url;
+               gravatar_id;
+               url;
+               html_url;
+               followers_url;
+               following_url;
+               gists_url;
+               starred_url;
+               subscriptions_url;
+               organizations_url;
+               repos_url;
+               events_url;
+               received_events_url;
+               type_;
+               site_admin;
+               starred_at;
+               user_view_type;
+               role;
+               inherited;
+             })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "avatar_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.avatar_url)
+        |> Jsont.Object.mem "gravatar_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.gravatar_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "followers_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.followers_url)
+        |> Jsont.Object.mem "following_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.following_url)
+        |> Jsont.Object.mem "gists_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.gists_url)
+        |> Jsont.Object.mem "starred_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.starred_url)
+        |> Jsont.Object.mem "subscriptions_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscriptions_url)
+        |> Jsont.Object.mem "organizations_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organizations_url)
+        |> Jsont.Object.mem "repos_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repos_url)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "received_events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.received_events_url)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "site_admin"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.site_admin)
+        |> Jsont.Object.mem "starred_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starred_at)
+        |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_view_type)
+        |> Jsont.Object.mem "role" (Jsont.option Team_member_role.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.mem "inherited" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.inherited)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?email ~login ~id ~node_id ~avatar_url ?gravatar_id ~url
       ~html_url ~followers_url ~following_url ~gists_url ~starred_url
@@ -782,8 +814,10 @@ module Team_membership_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Team_membership_role" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Team_membership_role" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Team_membership_state = struct
@@ -800,8 +834,10 @@ module Team_membership_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Team_membership_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Team_membership_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Team_membership = struct
@@ -812,15 +848,18 @@ module Team_membership = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Team_membership" (fun url role state ->
-        { url; role; state })
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "role" Team_membership_role.jsont
-         ~dec_absent:Team_membership_role.Member ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.mem "state" Team_membership_state.jsont ~enc:(fun (r : t) ->
-        r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Team_membership" (fun url role state ->
+             { url; role; state })
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "role" Team_membership_role.jsont
+             ~dec_absent:Team_membership_role.Member ~enc:(fun (r : t) ->
+               r.role)
+        |> Jsont.Object.mem "state" Team_membership_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ?(role = Team_membership_role.Member) ~state () =
     { url; role; state }
@@ -919,407 +958,440 @@ module Team_repository = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Team_repository"
-      (fun
-        id
-        node_id
-        name
-        full_name
-        license
-        forks
-        permissions
-        role_name
-        owner
-        private_
-        html_url
-        description
-        fork
-        url
-        archive_url
-        assignees_url
-        blobs_url
-        branches_url
-        collaborators_url
-        comments_url
-        commits_url
-        compare_url
-        contents_url
-        contributors_url
-        deployments_url
-        downloads_url
-        events_url
-        forks_url
-        git_commits_url
-        git_refs_url
-        git_tags_url
-        git_url
-        issue_comment_url
-        issue_events_url
-        issues_url
-        keys_url
-        labels_url
-        languages_url
-        merges_url
-        milestones_url
-        notifications_url
-        pulls_url
-        releases_url
-        ssh_url
-        stargazers_url
-        statuses_url
-        subscribers_url
-        subscription_url
-        tags_url
-        teams_url
-        trees_url
-        clone_url
-        mirror_url
-        hooks_url
-        svn_url
-        homepage
-        language
-        forks_count
-        stargazers_count
-        watchers_count
-        size
-        default_branch
-        open_issues_count
-        is_template
-        topics
-        has_issues
-        has_projects
-        has_wiki
-        has_pages
-        archived
-        disabled
-        visibility
-        pushed_at
-        created_at
-        updated_at
-        allow_rebase_merge
-        temp_clone_token
-        allow_squash_merge
-        allow_auto_merge
-        delete_branch_on_merge
-        allow_merge_commit
-        allow_forking
-        web_commit_signoff_required
-        subscribers_count
-        network_count
-        open_issues
-        watchers
-        master_branch
-      ->
-        {
-          id;
-          node_id;
-          name;
-          full_name;
-          license;
-          forks;
-          permissions;
-          role_name;
-          owner;
-          private_;
-          html_url;
-          description;
-          fork;
-          url;
-          archive_url;
-          assignees_url;
-          blobs_url;
-          branches_url;
-          collaborators_url;
-          comments_url;
-          commits_url;
-          compare_url;
-          contents_url;
-          contributors_url;
-          deployments_url;
-          downloads_url;
-          events_url;
-          forks_url;
-          git_commits_url;
-          git_refs_url;
-          git_tags_url;
-          git_url;
-          issue_comment_url;
-          issue_events_url;
-          issues_url;
-          keys_url;
-          labels_url;
-          languages_url;
-          merges_url;
-          milestones_url;
-          notifications_url;
-          pulls_url;
-          releases_url;
-          ssh_url;
-          stargazers_url;
-          statuses_url;
-          subscribers_url;
-          subscription_url;
-          tags_url;
-          teams_url;
-          trees_url;
-          clone_url;
-          mirror_url;
-          hooks_url;
-          svn_url;
-          homepage;
-          language;
-          forks_count;
-          stargazers_count;
-          watchers_count;
-          size;
-          default_branch;
-          open_issues_count;
-          is_template;
-          topics;
-          has_issues;
-          has_projects;
-          has_wiki;
-          has_pages;
-          archived;
-          disabled;
-          visibility;
-          pushed_at;
-          created_at;
-          updated_at;
-          allow_rebase_merge;
-          temp_clone_token;
-          allow_squash_merge;
-          allow_auto_merge;
-          delete_branch_on_merge;
-          allow_merge_commit;
-          allow_forking;
-          web_commit_signoff_required;
-          subscribers_count;
-          network_count;
-          open_issues;
-          watchers;
-          master_branch;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "full_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.full_name)
-    |> Jsont.Object.mem "license"
-         (Jsont.option Schemas_2ed823b1.License_simple.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
-    |> Jsont.Object.mem "forks" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.forks)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option Schemas_a6ca531f.Repository_permissions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "role_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role_name)
-    |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "private" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.private_)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "fork" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.fork)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "archive_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.archive_url)
-    |> Jsont.Object.mem "assignees_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.assignees_url)
-    |> Jsont.Object.mem "blobs_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.blobs_url)
-    |> Jsont.Object.mem "branches_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.branches_url)
-    |> Jsont.Object.mem "collaborators_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.collaborators_url)
-    |> Jsont.Object.mem "comments_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comments_url)
-    |> Jsont.Object.mem "commits_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.commits_url)
-    |> Jsont.Object.mem "compare_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.compare_url)
-    |> Jsont.Object.mem "contents_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.contents_url)
-    |> Jsont.Object.mem "contributors_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.contributors_url)
-    |> Jsont.Object.mem "deployments_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.deployments_url)
-    |> Jsont.Object.mem "downloads_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.downloads_url)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "forks_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.forks_url)
-    |> Jsont.Object.mem "git_commits_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.git_commits_url)
-    |> Jsont.Object.mem "git_refs_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.git_refs_url)
-    |> Jsont.Object.mem "git_tags_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.git_tags_url)
-    |> Jsont.Object.mem "git_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.git_url)
-    |> Jsont.Object.mem "issue_comment_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.issue_comment_url)
-    |> Jsont.Object.mem "issue_events_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.issue_events_url)
-    |> Jsont.Object.mem "issues_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.issues_url)
-    |> Jsont.Object.mem "keys_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.keys_url)
-    |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.labels_url)
-    |> Jsont.Object.mem "languages_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.languages_url)
-    |> Jsont.Object.mem "merges_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.merges_url)
-    |> Jsont.Object.mem "milestones_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.milestones_url)
-    |> Jsont.Object.mem "notifications_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.notifications_url)
-    |> Jsont.Object.mem "pulls_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.pulls_url)
-    |> Jsont.Object.mem "releases_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.releases_url)
-    |> Jsont.Object.mem "ssh_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ssh_url)
-    |> Jsont.Object.mem "stargazers_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.stargazers_url)
-    |> Jsont.Object.mem "statuses_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.statuses_url)
-    |> Jsont.Object.mem "subscribers_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.subscribers_url)
-    |> Jsont.Object.mem "subscription_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.subscription_url)
-    |> Jsont.Object.mem "tags_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tags_url)
-    |> Jsont.Object.mem "teams_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.teams_url)
-    |> Jsont.Object.mem "trees_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.trees_url)
-    |> Jsont.Object.mem "clone_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.clone_url)
-    |> Jsont.Object.mem "mirror_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.mirror_url)
-    |> Jsont.Object.mem "hooks_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hooks_url)
-    |> Jsont.Object.mem "svn_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.svn_url)
-    |> Jsont.Object.mem "homepage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.homepage)
-    |> Jsont.Object.mem "language" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.language)
-    |> Jsont.Object.mem "forks_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.forks_count)
-    |> Jsont.Object.mem "stargazers_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.stargazers_count)
-    |> Jsont.Object.mem "watchers_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers_count)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "default_branch"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.default_branch)
-    |> Jsont.Object.mem "open_issues_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.open_issues_count)
-    |> Jsont.Object.mem "is_template" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_template)
-    |> Jsont.Object.mem "topics"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.topics)
-    |> Jsont.Object.mem "has_issues" (Openapi_runtime.lenient true Jsont.bool)
-         ~dec_absent:true ~enc:(fun (r : t) -> r.has_issues)
-    |> Jsont.Object.mem "has_projects" (Openapi_runtime.lenient true Jsont.bool)
-         ~dec_absent:true ~enc:(fun (r : t) -> r.has_projects)
-    |> Jsont.Object.mem "has_wiki" (Openapi_runtime.lenient true Jsont.bool)
-         ~dec_absent:true ~enc:(fun (r : t) -> r.has_wiki)
-    |> Jsont.Object.mem "has_pages" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_pages)
-    |> Jsont.Object.mem "archived" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.archived)
-    |> Jsont.Object.mem "disabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "visibility" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.mem "pushed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pushed_at)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "allow_rebase_merge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_rebase_merge)
-    |> Jsont.Object.mem "temp_clone_token" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.temp_clone_token)
-    |> Jsont.Object.mem "allow_squash_merge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_squash_merge)
-    |> Jsont.Object.mem "allow_auto_merge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_auto_merge)
-    |> Jsont.Object.mem "delete_branch_on_merge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_branch_on_merge)
-    |> Jsont.Object.mem "allow_merge_commit" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_merge_commit)
-    |> Jsont.Object.mem "allow_forking" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_forking)
-    |> Jsont.Object.mem "web_commit_signoff_required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.web_commit_signoff_required)
-    |> Jsont.Object.mem "subscribers_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subscribers_count)
-    |> Jsont.Object.mem "network_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_count)
-    |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "watchers" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers)
-    |> Jsont.Object.mem "master_branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.master_branch)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Team_repository"
+           (fun
+             id
+             node_id
+             name
+             full_name
+             license
+             forks
+             permissions
+             role_name
+             owner
+             private_
+             html_url
+             description
+             fork
+             url
+             archive_url
+             assignees_url
+             blobs_url
+             branches_url
+             collaborators_url
+             comments_url
+             commits_url
+             compare_url
+             contents_url
+             contributors_url
+             deployments_url
+             downloads_url
+             events_url
+             forks_url
+             git_commits_url
+             git_refs_url
+             git_tags_url
+             git_url
+             issue_comment_url
+             issue_events_url
+             issues_url
+             keys_url
+             labels_url
+             languages_url
+             merges_url
+             milestones_url
+             notifications_url
+             pulls_url
+             releases_url
+             ssh_url
+             stargazers_url
+             statuses_url
+             subscribers_url
+             subscription_url
+             tags_url
+             teams_url
+             trees_url
+             clone_url
+             mirror_url
+             hooks_url
+             svn_url
+             homepage
+             language
+             forks_count
+             stargazers_count
+             watchers_count
+             size
+             default_branch
+             open_issues_count
+             is_template
+             topics
+             has_issues
+             has_projects
+             has_wiki
+             has_pages
+             archived
+             disabled
+             visibility
+             pushed_at
+             created_at
+             updated_at
+             allow_rebase_merge
+             temp_clone_token
+             allow_squash_merge
+             allow_auto_merge
+             delete_branch_on_merge
+             allow_merge_commit
+             allow_forking
+             web_commit_signoff_required
+             subscribers_count
+             network_count
+             open_issues
+             watchers
+             master_branch
+           ->
+             {
+               id;
+               node_id;
+               name;
+               full_name;
+               license;
+               forks;
+               permissions;
+               role_name;
+               owner;
+               private_;
+               html_url;
+               description;
+               fork;
+               url;
+               archive_url;
+               assignees_url;
+               blobs_url;
+               branches_url;
+               collaborators_url;
+               comments_url;
+               commits_url;
+               compare_url;
+               contents_url;
+               contributors_url;
+               deployments_url;
+               downloads_url;
+               events_url;
+               forks_url;
+               git_commits_url;
+               git_refs_url;
+               git_tags_url;
+               git_url;
+               issue_comment_url;
+               issue_events_url;
+               issues_url;
+               keys_url;
+               labels_url;
+               languages_url;
+               merges_url;
+               milestones_url;
+               notifications_url;
+               pulls_url;
+               releases_url;
+               ssh_url;
+               stargazers_url;
+               statuses_url;
+               subscribers_url;
+               subscription_url;
+               tags_url;
+               teams_url;
+               trees_url;
+               clone_url;
+               mirror_url;
+               hooks_url;
+               svn_url;
+               homepage;
+               language;
+               forks_count;
+               stargazers_count;
+               watchers_count;
+               size;
+               default_branch;
+               open_issues_count;
+               is_template;
+               topics;
+               has_issues;
+               has_projects;
+               has_wiki;
+               has_pages;
+               archived;
+               disabled;
+               visibility;
+               pushed_at;
+               created_at;
+               updated_at;
+               allow_rebase_merge;
+               temp_clone_token;
+               allow_squash_merge;
+               allow_auto_merge;
+               delete_branch_on_merge;
+               allow_merge_commit;
+               allow_forking;
+               web_commit_signoff_required;
+               subscribers_count;
+               network_count;
+               open_issues;
+               watchers;
+               master_branch;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "full_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.full_name)
+        |> Jsont.Object.mem "license"
+             (Jsont.option Schemas_2ed823b1.License_simple.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
+        |> Jsont.Object.mem "forks" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.forks)
+        |> Jsont.Object.mem "permissions"
+             (Jsont.option Schemas_a6ca531f.Repository_permissions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "role_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role_name)
+        |> Jsont.Object.mem "owner"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "private" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.private_)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "fork" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.fork)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "archive_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.archive_url)
+        |> Jsont.Object.mem "assignees_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.assignees_url)
+        |> Jsont.Object.mem "blobs_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.blobs_url)
+        |> Jsont.Object.mem "branches_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.branches_url)
+        |> Jsont.Object.mem "collaborators_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.collaborators_url)
+        |> Jsont.Object.mem "comments_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.comments_url)
+        |> Jsont.Object.mem "commits_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commits_url)
+        |> Jsont.Object.mem "compare_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.compare_url)
+        |> Jsont.Object.mem "contents_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.contents_url)
+        |> Jsont.Object.mem "contributors_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.contributors_url)
+        |> Jsont.Object.mem "deployments_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.deployments_url)
+        |> Jsont.Object.mem "downloads_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.downloads_url)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "forks_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.forks_url)
+        |> Jsont.Object.mem "git_commits_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.git_commits_url)
+        |> Jsont.Object.mem "git_refs_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.git_refs_url)
+        |> Jsont.Object.mem "git_tags_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.git_tags_url)
+        |> Jsont.Object.mem "git_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.git_url)
+        |> Jsont.Object.mem "issue_comment_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issue_comment_url)
+        |> Jsont.Object.mem "issue_events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issue_events_url)
+        |> Jsont.Object.mem "issues_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issues_url)
+        |> Jsont.Object.mem "keys_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.keys_url)
+        |> Jsont.Object.mem "labels_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.labels_url)
+        |> Jsont.Object.mem "languages_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.languages_url)
+        |> Jsont.Object.mem "merges_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.merges_url)
+        |> Jsont.Object.mem "milestones_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.milestones_url)
+        |> Jsont.Object.mem "notifications_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.notifications_url)
+        |> Jsont.Object.mem "pulls_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pulls_url)
+        |> Jsont.Object.mem "releases_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.releases_url)
+        |> Jsont.Object.mem "ssh_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ssh_url)
+        |> Jsont.Object.mem "stargazers_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.stargazers_url)
+        |> Jsont.Object.mem "statuses_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.statuses_url)
+        |> Jsont.Object.mem "subscribers_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscribers_url)
+        |> Jsont.Object.mem "subscription_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscription_url)
+        |> Jsont.Object.mem "tags_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tags_url)
+        |> Jsont.Object.mem "teams_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.teams_url)
+        |> Jsont.Object.mem "trees_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.trees_url)
+        |> Jsont.Object.mem "clone_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.clone_url)
+        |> Jsont.Object.mem "mirror_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.mirror_url)
+        |> Jsont.Object.mem "hooks_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hooks_url)
+        |> Jsont.Object.mem "svn_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.svn_url)
+        |> Jsont.Object.mem "homepage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.homepage)
+        |> Jsont.Object.mem "language" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.language)
+        |> Jsont.Object.mem "forks_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.forks_count)
+        |> Jsont.Object.mem "stargazers_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.stargazers_count)
+        |> Jsont.Object.mem "watchers_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.watchers_count)
+        |> Jsont.Object.mem "size"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.mem "default_branch"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.default_branch)
+        |> Jsont.Object.mem "open_issues_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.open_issues_count)
+        |> Jsont.Object.mem "is_template" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_template)
+        |> Jsont.Object.mem "topics"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.topics)
+        |> Jsont.Object.mem "has_issues"
+             (Openapi_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.has_issues)
+        |> Jsont.Object.mem "has_projects"
+             (Openapi_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.has_projects)
+        |> Jsont.Object.mem "has_wiki" (Openapi_runtime.lenient true Jsont.bool)
+             ~dec_absent:true ~enc:(fun (r : t) -> r.has_wiki)
+        |> Jsont.Object.mem "has_pages"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_pages)
+        |> Jsont.Object.mem "archived"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.archived)
+        |> Jsont.Object.mem "disabled"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "visibility" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.mem "pushed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pushed_at)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "allow_rebase_merge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_rebase_merge)
+        |> Jsont.Object.mem "temp_clone_token" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.temp_clone_token)
+        |> Jsont.Object.mem "allow_squash_merge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_squash_merge)
+        |> Jsont.Object.mem "allow_auto_merge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_auto_merge)
+        |> Jsont.Object.mem "delete_branch_on_merge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delete_branch_on_merge)
+        |> Jsont.Object.mem "allow_merge_commit" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_merge_commit)
+        |> Jsont.Object.mem "allow_forking" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_forking)
+        |> Jsont.Object.mem "web_commit_signoff_required"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.web_commit_signoff_required)
+        |> Jsont.Object.mem "subscribers_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subscribers_count)
+        |> Jsont.Object.mem "network_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_count)
+        |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
+        |> Jsont.Object.mem "watchers" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers)
+        |> Jsont.Object.mem "master_branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.master_branch)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~name ~full_name ?license ~forks ?permissions ?role_name
       ?owner ?(private_ = false) ~html_url ?description ~fork ~url ~archive_url

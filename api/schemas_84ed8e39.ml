@@ -6,15 +6,17 @@ module Content_file_links = struct
   type t = { git : string option; html : string option; self : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Content_file_links" (fun git html self ->
-        { git; html; self })
-    |> Jsont.Object.mem "git" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.git)
-    |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html)
-    |> Jsont.Object.mem "self" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.self)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Content_file_links" (fun git html self ->
+             { git; html; self })
+        |> Jsont.Object.mem "git" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.git)
+        |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html)
+        |> Jsont.Object.mem "self" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.self)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?git ?html ~self () = { git; html; self }
 end

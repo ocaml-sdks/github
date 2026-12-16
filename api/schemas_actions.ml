@@ -6,12 +6,14 @@ module Actions_cache_retention_limit_for_enterprise = struct
   type t = { max_cache_retention_days : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_cache_retention_limit_for_enterprise"
-      (fun max_cache_retention_days -> { max_cache_retention_days })
-    |> Jsont.Object.mem "max_cache_retention_days" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_cache_retention_days)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_cache_retention_limit_for_enterprise"
+           (fun max_cache_retention_days -> { max_cache_retention_days })
+        |> Jsont.Object.mem "max_cache_retention_days" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_cache_retention_days)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_cache_retention_days () = { max_cache_retention_days }
 end
@@ -20,12 +22,14 @@ module Actions_cache_storage_limit_for_enterprise = struct
   type t = { max_cache_size_gb : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_cache_storage_limit_for_enterprise"
-      (fun max_cache_size_gb -> { max_cache_size_gb })
-    |> Jsont.Object.mem "max_cache_size_gb" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_cache_size_gb)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_cache_storage_limit_for_enterprise"
+           (fun max_cache_size_gb -> { max_cache_size_gb })
+        |> Jsont.Object.mem "max_cache_size_gb" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_cache_size_gb)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_cache_size_gb () = { max_cache_size_gb }
 end
@@ -34,12 +38,14 @@ module Actions_cache_retention_limit_for_organization = struct
   type t = { max_cache_retention_days : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_cache_retention_limit_for_organization"
-      (fun max_cache_retention_days -> { max_cache_retention_days })
-    |> Jsont.Object.mem "max_cache_retention_days" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_cache_retention_days)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_cache_retention_limit_for_organization"
+           (fun max_cache_retention_days -> { max_cache_retention_days })
+        |> Jsont.Object.mem "max_cache_retention_days" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_cache_retention_days)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_cache_retention_days () = { max_cache_retention_days }
 end
@@ -48,12 +54,14 @@ module Actions_cache_storage_limit_for_organization = struct
   type t = { max_cache_size_gb : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_cache_storage_limit_for_organization"
-      (fun max_cache_size_gb -> { max_cache_size_gb })
-    |> Jsont.Object.mem "max_cache_size_gb" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_cache_size_gb)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_cache_storage_limit_for_organization"
+           (fun max_cache_size_gb -> { max_cache_size_gb })
+        |> Jsont.Object.mem "max_cache_size_gb" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_cache_size_gb)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_cache_size_gb () = { max_cache_size_gb }
 end
@@ -65,16 +73,18 @@ module Actions_cache_usage_org_enterprise = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_cache_usage_org_enterprise"
-      (fun total_active_caches_count total_active_caches_size_in_bytes ->
-        { total_active_caches_count; total_active_caches_size_in_bytes })
-    |> Jsont.Object.mem "total_active_caches_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.total_active_caches_count)
-    |> Jsont.Object.mem "total_active_caches_size_in_bytes"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_active_caches_size_in_bytes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_cache_usage_org_enterprise"
+           (fun total_active_caches_count total_active_caches_size_in_bytes ->
+             { total_active_caches_count; total_active_caches_size_in_bytes })
+        |> Jsont.Object.mem "total_active_caches_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.total_active_caches_count)
+        |> Jsont.Object.mem "total_active_caches_size_in_bytes"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.total_active_caches_size_in_bytes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_active_caches_count ~total_active_caches_size_in_bytes () =
     { total_active_caches_count; total_active_caches_size_in_bytes }
@@ -88,18 +98,21 @@ module Actions_cache_usage_by_repository = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_cache_usage_by_repository"
-      (fun full_name active_caches_size_in_bytes active_caches_count ->
-        { full_name; active_caches_size_in_bytes; active_caches_count })
-    |> Jsont.Object.mem "full_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.full_name)
-    |> Jsont.Object.mem "active_caches_size_in_bytes"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.active_caches_size_in_bytes)
-    |> Jsont.Object.mem "active_caches_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.active_caches_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_cache_usage_by_repository"
+           (fun full_name active_caches_size_in_bytes active_caches_count ->
+             { full_name; active_caches_size_in_bytes; active_caches_count })
+        |> Jsont.Object.mem "full_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.full_name)
+        |> Jsont.Object.mem "active_caches_size_in_bytes"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.active_caches_size_in_bytes)
+        |> Jsont.Object.mem "active_caches_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.active_caches_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~full_name ~active_caches_size_in_bytes ~active_caches_count () =
     { full_name; active_caches_size_in_bytes; active_caches_count }
@@ -109,18 +122,20 @@ module Actions_hosted_runner_machine_spec = struct
   type t = { id : string; cpu_cores : int; memory_gb : int; storage_gb : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_hosted_runner_machine_spec"
-      (fun id cpu_cores memory_gb storage_gb ->
-        { id; cpu_cores; memory_gb; storage_gb })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "cpu_cores" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.cpu_cores)
-    |> Jsont.Object.mem "memory_gb" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.memory_gb)
-    |> Jsont.Object.mem "storage_gb" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.storage_gb)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_hosted_runner_machine_spec"
+           (fun id cpu_cores memory_gb storage_gb ->
+             { id; cpu_cores; memory_gb; storage_gb })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "cpu_cores" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.cpu_cores)
+        |> Jsont.Object.mem "memory_gb" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.memory_gb)
+        |> Jsont.Object.mem "storage_gb" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.storage_gb)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~cpu_cores ~memory_gb ~storage_gb () =
     { id; cpu_cores; memory_gb; storage_gb }
@@ -142,8 +157,10 @@ module Actions_hosted_runner_pool_image_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Actions_hosted_runner_pool_image_source" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Actions_hosted_runner_pool_image_source"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Actions_hosted_runner_pool_image = struct
@@ -156,21 +173,25 @@ module Actions_hosted_runner_pool_image = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_hosted_runner_pool_image"
-      (fun id size_gb display_name source version ->
-        { id; size_gb; display_name; source; version })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "size_gb" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.size_gb)
-    |> Jsont.Object.mem "display_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "source" Actions_hosted_runner_pool_image_source.jsont
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_hosted_runner_pool_image"
+           (fun id size_gb display_name source version ->
+             { id; size_gb; display_name; source; version })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "size_gb" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.size_gb)
+        |> Jsont.Object.mem "display_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "source"
+             Actions_hosted_runner_pool_image_source.jsont ~enc:(fun (r : t) ->
+               r.source)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~size_gb ~display_name ~source ?version () =
     { id; size_gb; display_name; source; version }
@@ -202,8 +223,10 @@ module Actions_hosted_runner_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Actions_hosted_runner_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Actions_hosted_runner_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Public_ip = struct
@@ -214,18 +237,20 @@ module Public_ip = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Public_ip" (fun enabled prefix length ->
-        { enabled; prefix; length })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prefix)
-    |> Jsont.Object.mem "length" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.length)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Public_ip" (fun enabled prefix length ->
+             { enabled; prefix; length })
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prefix)
+        |> Jsont.Object.mem "length" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.length)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enabled ?prefix ?length () = { enabled; prefix; length }
 end
@@ -247,70 +272,75 @@ module Actions_hosted_runner = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_hosted_runner"
-      (fun
-        id
-        name
-        runner_group_id
-        image_details
-        machine_size_details
-        status
-        platform
-        maximum_runners
-        public_ip_enabled
-        public_ips
-        last_active_on
-        image_gen
-      ->
-        {
-          id;
-          name;
-          runner_group_id;
-          image_details;
-          machine_size_details;
-          status;
-          platform;
-          maximum_runners;
-          public_ip_enabled;
-          public_ips;
-          last_active_on;
-          image_gen;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "runner_group_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_group_id)
-    |> Jsont.Object.mem "image_details"
-         (Jsont.option Actions_hosted_runner_pool_image.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.image_details)
-    |> Jsont.Object.mem "machine_size_details"
-         Actions_hosted_runner_machine_spec.jsont ~enc:(fun (r : t) ->
-           r.machine_size_details)
-    |> Jsont.Object.mem "status" Actions_hosted_runner_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "platform" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.platform)
-    |> Jsont.Object.mem "maximum_runners" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maximum_runners)
-    |> Jsont.Object.mem "public_ip_enabled"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.public_ip_enabled)
-    |> Jsont.Object.mem "public_ips"
-         (Jsont.option (Jsont.list Public_ip.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public_ips)
-    |> Jsont.Object.mem "last_active_on"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_active_on)
-    |> Jsont.Object.mem "image_gen" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.image_gen)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_hosted_runner"
+           (fun
+             id
+             name
+             runner_group_id
+             image_details
+             machine_size_details
+             status
+             platform
+             maximum_runners
+             public_ip_enabled
+             public_ips
+             last_active_on
+             image_gen
+           ->
+             {
+               id;
+               name;
+               runner_group_id;
+               image_details;
+               machine_size_details;
+               status;
+               platform;
+               maximum_runners;
+               public_ip_enabled;
+               public_ips;
+               last_active_on;
+               image_gen;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "runner_group_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_group_id)
+        |> Jsont.Object.mem "image_details"
+             (Jsont.option Actions_hosted_runner_pool_image.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.image_details)
+        |> Jsont.Object.mem "machine_size_details"
+             Actions_hosted_runner_machine_spec.jsont ~enc:(fun (r : t) ->
+               r.machine_size_details)
+        |> Jsont.Object.mem "status" Actions_hosted_runner_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "platform" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.platform)
+        |> Jsont.Object.mem "maximum_runners" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maximum_runners)
+        |> Jsont.Object.mem "public_ip_enabled"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.public_ip_enabled)
+        |> Jsont.Object.mem "public_ips"
+             (Jsont.option (Jsont.list Public_ip.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public_ips)
+        |> Jsont.Object.mem "last_active_on"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_active_on)
+        |> Jsont.Object.mem "image_gen" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.image_gen)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ?runner_group_id ?image_details ~machine_size_details
       ~status ~platform ?maximum_runners ~public_ip_enabled ?public_ips
@@ -344,46 +374,50 @@ module Actions_hosted_runner_custom_image = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_hosted_runner_custom_image"
-      (fun
-        id
-        platform
-        total_versions_size
-        name
-        source
-        versions_count
-        latest_version
-        state
-      ->
-        {
-          id;
-          platform;
-          total_versions_size;
-          name;
-          source;
-          versions_count;
-          latest_version;
-          state;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "platform" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.platform)
-    |> Jsont.Object.mem "total_versions_size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_versions_size)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "versions_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.versions_count)
-    |> Jsont.Object.mem "latest_version"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.latest_version)
-    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_hosted_runner_custom_image"
+           (fun
+             id
+             platform
+             total_versions_size
+             name
+             source
+             versions_count
+             latest_version
+             state
+           ->
+             {
+               id;
+               platform;
+               total_versions_size;
+               name;
+               source;
+               versions_count;
+               latest_version;
+               state;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "platform" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.platform)
+        |> Jsont.Object.mem "total_versions_size"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.total_versions_size)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "source" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "versions_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.versions_count)
+        |> Jsont.Object.mem "latest_version"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.latest_version)
+        |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~platform ~total_versions_size ~name ~source ~versions_count
       ~latest_version ~state () =
@@ -409,21 +443,24 @@ module Actions_hosted_runner_custom_image_version = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_hosted_runner_custom_image_version"
-      (fun version state size_gb created_on state_details ->
-        { version; state; size_gb; created_on; state_details })
-    |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "size_gb" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.size_gb)
-    |> Jsont.Object.mem "created_on" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.mem "state_details"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.state_details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_hosted_runner_custom_image_version"
+           (fun version state size_gb created_on state_details ->
+             { version; state; size_gb; created_on; state_details })
+        |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "size_gb" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.size_gb)
+        |> Jsont.Object.mem "created_on"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.mem "state_details"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.state_details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~version ~state ~size_gb ~created_on ~state_details () =
     { version; state; size_gb; created_on; state_details }
@@ -439,20 +476,24 @@ module Actions_hosted_runner_curated_image = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_hosted_runner_curated_image"
-      (fun id platform size_gb display_name source ->
-        { id; platform; size_gb; display_name; source })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "platform" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.platform)
-    |> Jsont.Object.mem "size_gb" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.size_gb)
-    |> Jsont.Object.mem "display_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "source" Actions_hosted_runner_pool_image_source.jsont
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_hosted_runner_curated_image"
+           (fun id platform size_gb display_name source ->
+             { id; platform; size_gb; display_name; source })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "platform" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.platform)
+        |> Jsont.Object.mem "size_gb" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.size_gb)
+        |> Jsont.Object.mem "display_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "source"
+             Actions_hosted_runner_pool_image_source.jsont ~enc:(fun (r : t) ->
+               r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~platform ~size_gb ~display_name ~source () =
     { id; platform; size_gb; display_name; source }
@@ -462,14 +503,17 @@ module Actions_hosted_runner_limits_public_ips = struct
   type t = { maximum : int64; current_usage : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_hosted_runner_limits_public_ips"
-      (fun maximum current_usage -> { maximum; current_usage })
-    |> Jsont.Object.mem "maximum"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.maximum)
-    |> Jsont.Object.mem "current_usage" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.current_usage)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_hosted_runner_limits_public_ips"
+           (fun maximum current_usage -> { maximum; current_usage })
+        |> Jsont.Object.mem "maximum"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.maximum)
+        |> Jsont.Object.mem "current_usage"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.current_usage)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~maximum ~current_usage () = { maximum; current_usage }
 end
@@ -478,12 +522,14 @@ module Actions_hosted_runner_limits = struct
   type t = { public_ips : Actions_hosted_runner_limits_public_ips.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_hosted_runner_limits" (fun public_ips ->
-        { public_ips })
-    |> Jsont.Object.mem "public_ips"
-         Actions_hosted_runner_limits_public_ips.jsont ~enc:(fun (r : t) ->
-           r.public_ips)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_hosted_runner_limits"
+           (fun public_ips -> { public_ips })
+        |> Jsont.Object.mem "public_ips"
+             Actions_hosted_runner_limits_public_ips.jsont ~enc:(fun (r : t) ->
+               r.public_ips)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~public_ips () = { public_ips }
 end
@@ -504,8 +550,10 @@ module Enabled_repositories = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Enabled_repositories" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Enabled_repositories" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Allowed_actions = struct
@@ -524,7 +572,10 @@ module Allowed_actions = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Allowed_actions" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Allowed_actions" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Actions_organization_permissions = struct
@@ -537,36 +588,40 @@ module Actions_organization_permissions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_organization_permissions"
-      (fun
-        enabled_repositories
-        selected_repositories_url
-        allowed_actions
-        selected_actions_url
-        sha_pinning_required
-      ->
-        {
-          enabled_repositories;
-          selected_repositories_url;
-          allowed_actions;
-          selected_actions_url;
-          sha_pinning_required;
-        })
-    |> Jsont.Object.mem "enabled_repositories" Enabled_repositories.jsont
-         ~enc:(fun (r : t) -> r.enabled_repositories)
-    |> Jsont.Object.mem "selected_repositories_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_repositories_url)
-    |> Jsont.Object.mem "allowed_actions" (Jsont.option Allowed_actions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_actions)
-    |> Jsont.Object.mem "selected_actions_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_actions_url)
-    |> Jsont.Object.mem "sha_pinning_required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha_pinning_required)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_organization_permissions"
+           (fun
+             enabled_repositories
+             selected_repositories_url
+             allowed_actions
+             selected_actions_url
+             sha_pinning_required
+           ->
+             {
+               enabled_repositories;
+               selected_repositories_url;
+               allowed_actions;
+               selected_actions_url;
+               sha_pinning_required;
+             })
+        |> Jsont.Object.mem "enabled_repositories" Enabled_repositories.jsont
+             ~enc:(fun (r : t) -> r.enabled_repositories)
+        |> Jsont.Object.mem "selected_repositories_url"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_repositories_url)
+        |> Jsont.Object.mem "allowed_actions"
+             (Jsont.option Allowed_actions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_actions)
+        |> Jsont.Object.mem "selected_actions_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_actions_url)
+        |> Jsont.Object.mem "sha_pinning_required" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha_pinning_required)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled_repositories ?selected_repositories_url ?allowed_actions
       ?selected_actions_url ?sha_pinning_required () =
@@ -583,14 +638,16 @@ module Actions_artifact_and_log_retention_response = struct
   type t = { days : int; maximum_allowed_days : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_artifact_and_log_retention_response"
-      (fun days maximum_allowed_days -> { days; maximum_allowed_days })
-    |> Jsont.Object.mem "days" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.days)
-    |> Jsont.Object.mem "maximum_allowed_days"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.maximum_allowed_days)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_artifact_and_log_retention_response"
+           (fun days maximum_allowed_days -> { days; maximum_allowed_days })
+        |> Jsont.Object.mem "days" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.days)
+        |> Jsont.Object.mem "maximum_allowed_days"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.maximum_allowed_days)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~days ~maximum_allowed_days () = { days; maximum_allowed_days }
 end
@@ -599,11 +656,13 @@ module Actions_artifact_and_log_retention = struct
   type t = { days : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_artifact_and_log_retention" (fun days ->
-        { days })
-    |> Jsont.Object.mem "days" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.days)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_artifact_and_log_retention"
+           (fun days -> { days })
+        |> Jsont.Object.mem "days" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.days)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~days () = { days }
 end
@@ -630,8 +689,10 @@ module Actions_fork_pr_contributor_approval_approval_policy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Actions_fork_pr_contributor_approval_approval_policy"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Actions_fork_pr_contributor_approval_approval_policy"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Actions_fork_pr_contributor_approval = struct
@@ -640,12 +701,14 @@ module Actions_fork_pr_contributor_approval = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_fork_pr_contributor_approval"
-      (fun approval_policy -> { approval_policy })
-    |> Jsont.Object.mem "approval_policy"
-         Actions_fork_pr_contributor_approval_approval_policy.jsont
-         ~enc:(fun (r : t) -> r.approval_policy)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_fork_pr_contributor_approval"
+           (fun approval_policy -> { approval_policy })
+        |> Jsont.Object.mem "approval_policy"
+             Actions_fork_pr_contributor_approval_approval_policy.jsont
+             ~enc:(fun (r : t) -> r.approval_policy)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~approval_policy () = { approval_policy }
 end
@@ -659,32 +722,34 @@ module Actions_fork_pr_workflows_private_repos = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_fork_pr_workflows_private_repos"
-      (fun
-        run_workflows_from_fork_pull_requests
-        send_write_tokens_to_workflows
-        send_secrets_and_variables
-        require_approval_for_fork_pr_workflows
-      ->
-        {
-          run_workflows_from_fork_pull_requests;
-          send_write_tokens_to_workflows;
-          send_secrets_and_variables;
-          require_approval_for_fork_pr_workflows;
-        })
-    |> Jsont.Object.mem "run_workflows_from_fork_pull_requests"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.run_workflows_from_fork_pull_requests)
-    |> Jsont.Object.mem "send_write_tokens_to_workflows"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.send_write_tokens_to_workflows)
-    |> Jsont.Object.mem "send_secrets_and_variables"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.send_secrets_and_variables)
-    |> Jsont.Object.mem "require_approval_for_fork_pr_workflows"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.require_approval_for_fork_pr_workflows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_fork_pr_workflows_private_repos"
+           (fun
+             run_workflows_from_fork_pull_requests
+             send_write_tokens_to_workflows
+             send_secrets_and_variables
+             require_approval_for_fork_pr_workflows
+           ->
+             {
+               run_workflows_from_fork_pull_requests;
+               send_write_tokens_to_workflows;
+               send_secrets_and_variables;
+               require_approval_for_fork_pr_workflows;
+             })
+        |> Jsont.Object.mem "run_workflows_from_fork_pull_requests"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.run_workflows_from_fork_pull_requests)
+        |> Jsont.Object.mem "send_write_tokens_to_workflows"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.send_write_tokens_to_workflows)
+        |> Jsont.Object.mem "send_secrets_and_variables"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.send_secrets_and_variables)
+        |> Jsont.Object.mem "require_approval_for_fork_pr_workflows"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.require_approval_for_fork_pr_workflows)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~run_workflows_from_fork_pull_requests
       ~send_write_tokens_to_workflows ~send_secrets_and_variables
@@ -706,34 +771,38 @@ module Actions_fork_pr_workflows_private_repos_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_fork_pr_workflows_private_repos_request"
-      (fun
-        run_workflows_from_fork_pull_requests
-        send_write_tokens_to_workflows
-        send_secrets_and_variables
-        require_approval_for_fork_pr_workflows
-      ->
-        {
-          run_workflows_from_fork_pull_requests;
-          send_write_tokens_to_workflows;
-          send_secrets_and_variables;
-          require_approval_for_fork_pr_workflows;
-        })
-    |> Jsont.Object.mem "run_workflows_from_fork_pull_requests"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.run_workflows_from_fork_pull_requests)
-    |> Jsont.Object.mem "send_write_tokens_to_workflows"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.send_write_tokens_to_workflows)
-    |> Jsont.Object.mem "send_secrets_and_variables" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.send_secrets_and_variables)
-    |> Jsont.Object.mem "require_approval_for_fork_pr_workflows"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_approval_for_fork_pr_workflows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Actions_fork_pr_workflows_private_repos_request"
+           (fun
+             run_workflows_from_fork_pull_requests
+             send_write_tokens_to_workflows
+             send_secrets_and_variables
+             require_approval_for_fork_pr_workflows
+           ->
+             {
+               run_workflows_from_fork_pull_requests;
+               send_write_tokens_to_workflows;
+               send_secrets_and_variables;
+               require_approval_for_fork_pr_workflows;
+             })
+        |> Jsont.Object.mem "run_workflows_from_fork_pull_requests"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.run_workflows_from_fork_pull_requests)
+        |> Jsont.Object.mem "send_write_tokens_to_workflows"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.send_write_tokens_to_workflows)
+        |> Jsont.Object.mem "send_secrets_and_variables"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.send_secrets_and_variables)
+        |> Jsont.Object.mem "require_approval_for_fork_pr_workflows"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.require_approval_for_fork_pr_workflows)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~run_workflows_from_fork_pull_requests
       ?send_write_tokens_to_workflows ?send_secrets_and_variables
@@ -754,20 +823,22 @@ module Selected_actions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Selected_actions"
-      (fun github_owned_allowed verified_allowed patterns_allowed ->
-        { github_owned_allowed; verified_allowed; patterns_allowed })
-    |> Jsont.Object.mem "github_owned_allowed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.github_owned_allowed)
-    |> Jsont.Object.mem "verified_allowed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verified_allowed)
-    |> Jsont.Object.mem "patterns_allowed"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.patterns_allowed)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Selected_actions"
+           (fun github_owned_allowed verified_allowed patterns_allowed ->
+             { github_owned_allowed; verified_allowed; patterns_allowed })
+        |> Jsont.Object.mem "github_owned_allowed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.github_owned_allowed)
+        |> Jsont.Object.mem "verified_allowed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verified_allowed)
+        |> Jsont.Object.mem "patterns_allowed"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.patterns_allowed)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?github_owned_allowed ?verified_allowed ?patterns_allowed () =
     { github_owned_allowed; verified_allowed; patterns_allowed }
@@ -789,8 +860,10 @@ module Self_hosted_runners_settings_enabled_repositories = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Self_hosted_runners_settings_enabled_repositories"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Self_hosted_runners_settings_enabled_repositories"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Self_hosted_runners_settings = struct
@@ -800,16 +873,19 @@ module Self_hosted_runners_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Self_hosted_runners_settings"
-      (fun enabled_repositories selected_repositories_url ->
-        { enabled_repositories; selected_repositories_url })
-    |> Jsont.Object.mem "enabled_repositories"
-         Self_hosted_runners_settings_enabled_repositories.jsont
-         ~enc:(fun (r : t) -> r.enabled_repositories)
-    |> Jsont.Object.mem "selected_repositories_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_repositories_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Self_hosted_runners_settings"
+           (fun enabled_repositories selected_repositories_url ->
+             { enabled_repositories; selected_repositories_url })
+        |> Jsont.Object.mem "enabled_repositories"
+             Self_hosted_runners_settings_enabled_repositories.jsont
+             ~enc:(fun (r : t) -> r.enabled_repositories)
+        |> Jsont.Object.mem "selected_repositories_url"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_repositories_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled_repositories ?selected_repositories_url () =
     { enabled_repositories; selected_repositories_url }
@@ -822,8 +898,10 @@ module Actions_default_workflow_permissions = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Actions_default_workflow_permissions" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Actions_default_workflow_permissions" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Actions_get_default_workflow_permissions = struct
@@ -833,16 +911,18 @@ module Actions_get_default_workflow_permissions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_get_default_workflow_permissions"
-      (fun default_workflow_permissions can_approve_pull_request_reviews ->
-        { default_workflow_permissions; can_approve_pull_request_reviews })
-    |> Jsont.Object.mem "default_workflow_permissions"
-         Actions_default_workflow_permissions.jsont ~enc:(fun (r : t) ->
-           r.default_workflow_permissions)
-    |> Jsont.Object.mem "can_approve_pull_request_reviews"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.can_approve_pull_request_reviews)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_get_default_workflow_permissions"
+           (fun default_workflow_permissions can_approve_pull_request_reviews ->
+             { default_workflow_permissions; can_approve_pull_request_reviews })
+        |> Jsont.Object.mem "default_workflow_permissions"
+             Actions_default_workflow_permissions.jsont ~enc:(fun (r : t) ->
+               r.default_workflow_permissions)
+        |> Jsont.Object.mem "can_approve_pull_request_reviews"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.can_approve_pull_request_reviews)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~default_workflow_permissions ~can_approve_pull_request_reviews () =
     { default_workflow_permissions; can_approve_pull_request_reviews }
@@ -856,18 +936,20 @@ module Actions_set_default_workflow_permissions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_set_default_workflow_permissions"
-      (fun default_workflow_permissions can_approve_pull_request_reviews ->
-        { default_workflow_permissions; can_approve_pull_request_reviews })
-    |> Jsont.Object.mem "default_workflow_permissions"
-         (Jsont.option Actions_default_workflow_permissions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_workflow_permissions)
-    |> Jsont.Object.mem "can_approve_pull_request_reviews"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.can_approve_pull_request_reviews)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_set_default_workflow_permissions"
+           (fun default_workflow_permissions can_approve_pull_request_reviews ->
+             { default_workflow_permissions; can_approve_pull_request_reviews })
+        |> Jsont.Object.mem "default_workflow_permissions"
+             (Jsont.option Actions_default_workflow_permissions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_workflow_permissions)
+        |> Jsont.Object.mem "can_approve_pull_request_reviews"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.can_approve_pull_request_reviews)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_workflow_permissions ?can_approve_pull_request_reviews () =
     { default_workflow_permissions; can_approve_pull_request_reviews }
@@ -877,18 +959,20 @@ module Actions_policy_workflow_path_condition_workflow_path = struct
   type t = { include_ : string list; exclude : string list }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Actions_policy_workflow_path_condition_workflow_path"
-      (fun include_ exclude -> { include_; exclude })
-    |> Jsont.Object.mem "include"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.include_)
-    |> Jsont.Object.mem "exclude"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.exclude)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Actions_policy_workflow_path_condition_workflow_path"
+           (fun include_ exclude -> { include_; exclude })
+        |> Jsont.Object.mem "include"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.include_)
+        |> Jsont.Object.mem "exclude"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.exclude)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~include_ ~exclude () = { include_; exclude }
 end
@@ -900,14 +984,16 @@ module Actions_policy_workflow_path_condition = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_policy_workflow_path_condition"
-      (fun workflow_path -> { workflow_path })
-    |> Jsont.Object.mem "workflow_path"
-         (Jsont.option
-            Actions_policy_workflow_path_condition_workflow_path.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_policy_workflow_path_condition"
+           (fun workflow_path -> { workflow_path })
+        |> Jsont.Object.mem "workflow_path"
+             (Jsont.option
+                Actions_policy_workflow_path_condition_workflow_path.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?workflow_path () = { workflow_path }
 end
@@ -920,26 +1006,28 @@ module Actions_policy_repo_conditions = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            Jsont.json (fun x -> Json x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "workflow_path" ], []))
-            Actions_policy_workflow_path_condition.jsont
-            (fun x -> Actions_policy_workflow_path_condition x);
-        ]
-    in
-    let enc = function
-      | Json x -> Openapi_runtime.Untagged.encode Jsont.json x
-      | Actions_policy_workflow_path_condition x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_workflow_path_condition.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Actions_policy_repo_conditions" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 Jsont.json (fun x -> Json x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "workflow_path" ], []))
+                 Actions_policy_workflow_path_condition.jsont
+                 (fun x -> Actions_policy_workflow_path_condition x);
+             ]
+         in
+         let enc = function
+           | Json x -> Openapi_runtime.Untagged.encode Jsont.json x
+           | Actions_policy_workflow_path_condition x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_workflow_path_condition.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Actions_policy_repo_conditions" ~dec ~enc Jsont.json))
 end
 
 module Actions_policy_org_conditions_with_repository_name = struct
@@ -953,18 +1041,22 @@ module Actions_policy_org_conditions_with_repository_name = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_policy_org_conditions_with_repository_name"
-      (fun repository_name workflow_path -> { repository_name; workflow_path })
-    |> Jsont.Object.mem "repository_name"
-         Schemas_a74f0318
-         .Actions_policy_org_conditions_with_repository_name_repository_name
-         .jsont ~enc:(fun (r : t) -> r.repository_name)
-    |> Jsont.Object.mem "workflow_path"
-         (Jsont.option
-            Actions_policy_workflow_path_condition_workflow_path.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Actions_policy_org_conditions_with_repository_name"
+           (fun repository_name workflow_path ->
+             { repository_name; workflow_path })
+        |> Jsont.Object.mem "repository_name"
+             Schemas_a74f0318
+             .Actions_policy_org_conditions_with_repository_name_repository_name
+             .jsont ~enc:(fun (r : t) -> r.repository_name)
+        |> Jsont.Object.mem "workflow_path"
+             (Jsont.option
+                Actions_policy_workflow_path_condition_workflow_path.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~repository_name ?workflow_path () =
     { repository_name; workflow_path }
@@ -981,18 +1073,20 @@ module Actions_policy_conditions_with_repository_id = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_policy_conditions_with_repository_id"
-      (fun repository_id workflow_path -> { repository_id; workflow_path })
-    |> Jsont.Object.mem "repository_id"
-         Schemas_a74f0318
-         .Actions_policy_conditions_with_repository_id_repository_id
-         .jsont ~enc:(fun (r : t) -> r.repository_id)
-    |> Jsont.Object.mem "workflow_path"
-         (Jsont.option
-            Actions_policy_workflow_path_condition_workflow_path.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_policy_conditions_with_repository_id"
+           (fun repository_id workflow_path -> { repository_id; workflow_path })
+        |> Jsont.Object.mem "repository_id"
+             Schemas_a74f0318
+             .Actions_policy_conditions_with_repository_id_repository_id
+             .jsont ~enc:(fun (r : t) -> r.repository_id)
+        |> Jsont.Object.mem "workflow_path"
+             (Jsont.option
+                Actions_policy_workflow_path_condition_workflow_path.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~repository_id ?workflow_path () = { repository_id; workflow_path }
 end
@@ -1008,20 +1102,22 @@ module Actions_policy_org_conditions_with_repository_property = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Actions_policy_org_conditions_with_repository_property"
-      (fun repository_property workflow_path ->
-        { repository_property; workflow_path })
-    |> Jsont.Object.mem "repository_property"
-         Schemas_a74f0318
-         .Actions_policy_org_conditions_with_repository_property_repository_property
-         .jsont ~enc:(fun (r : t) -> r.repository_property)
-    |> Jsont.Object.mem "workflow_path"
-         (Jsont.option
-            Actions_policy_workflow_path_condition_workflow_path.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Actions_policy_org_conditions_with_repository_property"
+           (fun repository_property workflow_path ->
+             { repository_property; workflow_path })
+        |> Jsont.Object.mem "repository_property"
+             Schemas_a74f0318
+             .Actions_policy_org_conditions_with_repository_property_repository_property
+             .jsont ~enc:(fun (r : t) -> r.repository_property)
+        |> Jsont.Object.mem "workflow_path"
+             (Jsont.option
+                Actions_policy_workflow_path_condition_workflow_path.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~repository_property ?workflow_path () =
     { repository_property; workflow_path }
@@ -1037,41 +1133,44 @@ module Actions_policy_org_conditions = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "repository_name"; "workflow_path" ], [ "repository_name" ]))
-            Actions_policy_org_conditions_with_repository_name.jsont
-            (fun x -> With_repository_name x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "repository_id"; "workflow_path" ], [ "repository_id" ]))
-            Actions_policy_conditions_with_repository_id.jsont
-            (fun x -> With_repository_id x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "repository_property"; "workflow_path" ],
-                 [ "repository_property" ] ))
-            Actions_policy_org_conditions_with_repository_property.jsont
-            (fun x -> With_repository_property x);
-        ]
-    in
-    let enc = function
-      | With_repository_name x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_org_conditions_with_repository_name.jsont x
-      | With_repository_id x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_conditions_with_repository_id.jsont x
-      | With_repository_property x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_org_conditions_with_repository_property.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Actions_policy_org_conditions" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "repository_name"; "workflow_path" ],
+                      [ "repository_name" ] ))
+                 Actions_policy_org_conditions_with_repository_name.jsont
+                 (fun x -> With_repository_name x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "repository_id"; "workflow_path" ], [ "repository_id" ]))
+                 Actions_policy_conditions_with_repository_id.jsont
+                 (fun x -> With_repository_id x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "repository_property"; "workflow_path" ],
+                      [ "repository_property" ] ))
+                 Actions_policy_org_conditions_with_repository_property.jsont
+                 (fun x -> With_repository_property x);
+             ]
+         in
+         let enc = function
+           | With_repository_name x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_org_conditions_with_repository_name.jsont x
+           | With_repository_id x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_conditions_with_repository_id.jsont x
+           | With_repository_property x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_org_conditions_with_repository_property.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Actions_policy_org_conditions" ~dec ~enc Jsont.json))
 end
 
 module Actions_rule_params_actor_type = struct
@@ -1109,21 +1208,26 @@ module Actions_rule_params_actor_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Actions_rule_params_actor_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Actions_rule_params_actor_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Actions_rule_params_actor = struct
   type t = { id : int64; type_ : Actions_rule_params_actor_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_rule_params_actor" (fun id type_ ->
-        { id; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" Actions_rule_params_actor_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_rule_params_actor" (fun id type_ ->
+             { id; type_ })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" Actions_rule_params_actor_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~type_ () = { id; type_ }
 end
@@ -1132,14 +1236,17 @@ module Actions_rule_restrict_actions_actors_parameters = struct
   type t = { allowed_actors : Actions_rule_params_actor.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_rule_restrict_actions_actors_parameters"
-      (fun allowed_actors -> { allowed_actors })
-    |> Jsont.Object.mem "allowed_actors"
-         (Openapi_runtime.lenient []
-            (Jsont.list Actions_rule_params_actor.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.allowed_actors)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Actions_rule_restrict_actions_actors_parameters"
+           (fun allowed_actors -> { allowed_actors })
+        |> Jsont.Object.mem "allowed_actors"
+             (Openapi_runtime.lenient []
+                (Jsont.list Actions_rule_params_actor.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.allowed_actors)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allowed_actors () = { allowed_actors }
 end
@@ -1150,13 +1257,15 @@ module Actions_rule_restrict_actions_actors = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_rule_restrict_actions_actors"
-      (fun parameters -> { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Actions_rule_restrict_actions_actors_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_rule_restrict_actions_actors"
+           (fun parameters -> { parameters })
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option Actions_rule_restrict_actions_actors_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?parameters () = { parameters }
 end
@@ -1281,9 +1390,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Actions_rule_restrict_action_events_parameters_allowed_events_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Actions_rule_restrict_action_events_parameters_allowed_events_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Actions_rule_restrict_action_events_parameters = struct
@@ -1293,16 +1405,18 @@ module Actions_rule_restrict_action_events_parameters = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_rule_restrict_action_events_parameters"
-      (fun allowed_events -> { allowed_events })
-    |> Jsont.Object.mem "allowed_events"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Actions_rule_restrict_action_events_parameters_allowed_events_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.allowed_events)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_rule_restrict_action_events_parameters"
+           (fun allowed_events -> { allowed_events })
+        |> Jsont.Object.mem "allowed_events"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Actions_rule_restrict_action_events_parameters_allowed_events_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.allowed_events)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allowed_events () = { allowed_events }
 end
@@ -1313,13 +1427,15 @@ module Actions_rule_restrict_action_events = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_rule_restrict_action_events"
-      (fun parameters -> { parameters })
-    |> Jsont.Object.mem "parameters"
-         (Jsont.option Actions_rule_restrict_action_events_parameters.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parameters)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_rule_restrict_action_events"
+           (fun parameters -> { parameters })
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option Actions_rule_restrict_action_events_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?parameters () = { parameters }
 end
@@ -1334,59 +1450,70 @@ module Actions_rule = struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known =
-      [
-        "restrict_actions_actors"; "restrict_action_events"; "require_lockfile";
-      ]
-    in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_Restrict_actions_actors =
-      Jsont.Object.Case.map (Stdlib.Option.Some "restrict_actions_actors")
-        Actions_rule_restrict_actions_actors.jsont ~dec:(fun x ->
-          Restrict_actions_actors x)
-    in
-    let case_Restrict_action_events =
-      Jsont.Object.Case.map (Stdlib.Option.Some "restrict_action_events")
-        Actions_rule_restrict_action_events.jsont ~dec:(fun x ->
-          Restrict_action_events x)
-    in
-    let case_Require_lockfile =
-      Jsont.Object.Case.map (Stdlib.Option.Some "require_lockfile")
-        (Jsont.Object.map ~kind:"require_lockfile" ()
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-        ~dec:(fun () -> Require_lockfile)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Actions_rule" (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | Restrict_actions_actors x ->
-               Jsont.Object.Case.value case_Restrict_actions_actors x
-           | Restrict_action_events x ->
-               Jsont.Object.Case.value case_Restrict_action_events x
-           | Require_lockfile ->
-               Jsont.Object.Case.value case_Require_lockfile ()
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known =
            [
-             make case_Restrict_actions_actors;
-             make case_Restrict_action_events;
-             make case_Require_lockfile;
-             make case_other;
+             "restrict_actions_actors";
+             "restrict_action_events";
+             "require_lockfile";
            ]
-    |> Jsont.Object.finish
+         in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_Restrict_actions_actors =
+           Jsont.Object.Case.map (Stdlib.Option.Some "restrict_actions_actors")
+             (object_codec Actions_rule_restrict_actions_actors.jsont)
+             ~dec:(fun x -> Restrict_actions_actors x)
+         in
+         let case_Restrict_action_events =
+           Jsont.Object.Case.map (Stdlib.Option.Some "restrict_action_events")
+             (object_codec Actions_rule_restrict_action_events.jsont)
+             ~dec:(fun x -> Restrict_action_events x)
+         in
+         let case_Require_lockfile =
+           Jsont.Object.Case.map (Stdlib.Option.Some "require_lockfile")
+             (Jsont.Object.map ~kind:"require_lockfile" ()
+             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+             ~dec:(fun () -> Require_lockfile)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Actions_rule" (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | Restrict_actions_actors x ->
+                    Jsont.Object.Case.value case_Restrict_actions_actors x
+                | Restrict_action_events x ->
+                    Jsont.Object.Case.value case_Restrict_action_events x
+                | Require_lockfile ->
+                    Jsont.Object.Case.value case_Require_lockfile ()
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_Restrict_actions_actors;
+                  make case_Restrict_action_events;
+                  make case_Require_lockfile;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -1407,8 +1534,10 @@ module Actions_policy_source_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Actions_policy_source_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Actions_policy_source_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module
@@ -1417,19 +1546,21 @@ struct
   type t = { include_ : string list option; exclude : string list option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Actions_policy_conditions_organization_name_and_repository_name_organization_name"
-      (fun include_ exclude -> { include_; exclude })
-    |> Jsont.Object.mem "include"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_)
-    |> Jsont.Object.mem "exclude"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Actions_policy_conditions_organization_name_and_repository_name_organization_name"
+           (fun include_ exclude -> { include_; exclude })
+        |> Jsont.Object.mem "include"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_)
+        |> Jsont.Object.mem "exclude"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?include_ ?exclude () = { include_; exclude }
 end
@@ -1448,23 +1579,26 @@ module Actions_policy_conditions_organization_name_and_repository_name = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Actions_policy_conditions_organization_name_and_repository_name"
-      (fun organization_name repository_name workflow_path ->
-        { organization_name; repository_name; workflow_path })
-    |> Jsont.Object.mem "organization_name"
-         Actions_policy_conditions_organization_name_and_repository_name_organization_name
-         .jsont ~enc:(fun (r : t) -> r.organization_name)
-    |> Jsont.Object.mem "repository_name"
-         Schemas_a74f0318
-         .Actions_policy_org_conditions_with_repository_name_repository_name
-         .jsont ~enc:(fun (r : t) -> r.repository_name)
-    |> Jsont.Object.mem "workflow_path"
-         (Jsont.option
-            Actions_policy_workflow_path_condition_workflow_path.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Actions_policy_conditions_organization_name_and_repository_name"
+           (fun organization_name repository_name workflow_path ->
+             { organization_name; repository_name; workflow_path })
+        |> Jsont.Object.mem "organization_name"
+             Actions_policy_conditions_organization_name_and_repository_name_organization_name
+             .jsont ~enc:(fun (r : t) -> r.organization_name)
+        |> Jsont.Object.mem "repository_name"
+             Schemas_a74f0318
+             .Actions_policy_org_conditions_with_repository_name_repository_name
+             .jsont ~enc:(fun (r : t) -> r.repository_name)
+        |> Jsont.Object.mem "workflow_path"
+             (Jsont.option
+                Actions_policy_workflow_path_condition_workflow_path.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~organization_name ~repository_name ?workflow_path () =
     { organization_name; repository_name; workflow_path }
@@ -1485,24 +1619,26 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Actions_policy_conditions_organization_name_and_repository_property"
-      (fun organization_name repository_property workflow_path ->
-        { organization_name; repository_property; workflow_path })
-    |> Jsont.Object.mem "organization_name"
-         Actions_policy_conditions_organization_name_and_repository_name_organization_name
-         .jsont ~enc:(fun (r : t) -> r.organization_name)
-    |> Jsont.Object.mem "repository_property"
-         Schemas_a74f0318
-         .Actions_policy_org_conditions_with_repository_property_repository_property
-         .jsont ~enc:(fun (r : t) -> r.repository_property)
-    |> Jsont.Object.mem "workflow_path"
-         (Jsont.option
-            Actions_policy_workflow_path_condition_workflow_path.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Actions_policy_conditions_organization_name_and_repository_property"
+           (fun organization_name repository_property workflow_path ->
+             { organization_name; repository_property; workflow_path })
+        |> Jsont.Object.mem "organization_name"
+             Actions_policy_conditions_organization_name_and_repository_name_organization_name
+             .jsont ~enc:(fun (r : t) -> r.organization_name)
+        |> Jsont.Object.mem "repository_property"
+             Schemas_a74f0318
+             .Actions_policy_org_conditions_with_repository_property_repository_property
+             .jsont ~enc:(fun (r : t) -> r.repository_property)
+        |> Jsont.Object.mem "workflow_path"
+             (Jsont.option
+                Actions_policy_workflow_path_condition_workflow_path.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~organization_name ~repository_property ?workflow_path () =
     { organization_name; repository_property; workflow_path }
@@ -1514,15 +1650,17 @@ struct
   type t = { organization_ids : int64 list option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Actions_policy_conditions_organization_id_and_repository_name_organization_id"
-      (fun organization_ids -> { organization_ids })
-    |> Jsont.Object.mem "organization_ids"
-         (Jsont.option (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Actions_policy_conditions_organization_id_and_repository_name_organization_id"
+           (fun organization_ids -> { organization_ids })
+        |> Jsont.Object.mem "organization_ids"
+             (Jsont.option (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?organization_ids () = { organization_ids }
 end
@@ -1541,23 +1679,25 @@ module Actions_policy_conditions_organization_id_and_repository_name = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Actions_policy_conditions_organization_id_and_repository_name"
-      (fun organization_id repository_name workflow_path ->
-        { organization_id; repository_name; workflow_path })
-    |> Jsont.Object.mem "organization_id"
-         Actions_policy_conditions_organization_id_and_repository_name_organization_id
-         .jsont ~enc:(fun (r : t) -> r.organization_id)
-    |> Jsont.Object.mem "repository_name"
-         Schemas_a74f0318
-         .Actions_policy_org_conditions_with_repository_name_repository_name
-         .jsont ~enc:(fun (r : t) -> r.repository_name)
-    |> Jsont.Object.mem "workflow_path"
-         (Jsont.option
-            Actions_policy_workflow_path_condition_workflow_path.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Actions_policy_conditions_organization_id_and_repository_name"
+           (fun organization_id repository_name workflow_path ->
+             { organization_id; repository_name; workflow_path })
+        |> Jsont.Object.mem "organization_id"
+             Actions_policy_conditions_organization_id_and_repository_name_organization_id
+             .jsont ~enc:(fun (r : t) -> r.organization_id)
+        |> Jsont.Object.mem "repository_name"
+             Schemas_a74f0318
+             .Actions_policy_org_conditions_with_repository_name_repository_name
+             .jsont ~enc:(fun (r : t) -> r.repository_name)
+        |> Jsont.Object.mem "workflow_path"
+             (Jsont.option
+                Actions_policy_workflow_path_condition_workflow_path.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~organization_id ~repository_name ?workflow_path () =
     { organization_id; repository_name; workflow_path }
@@ -1578,23 +1718,26 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Actions_policy_conditions_organization_id_and_repository_property"
-      (fun organization_id repository_property workflow_path ->
-        { organization_id; repository_property; workflow_path })
-    |> Jsont.Object.mem "organization_id"
-         Actions_policy_conditions_organization_id_and_repository_name_organization_id
-         .jsont ~enc:(fun (r : t) -> r.organization_id)
-    |> Jsont.Object.mem "repository_property"
-         Schemas_a74f0318
-         .Actions_policy_org_conditions_with_repository_property_repository_property
-         .jsont ~enc:(fun (r : t) -> r.repository_property)
-    |> Jsont.Object.mem "workflow_path"
-         (Jsont.option
-            Actions_policy_workflow_path_condition_workflow_path.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Actions_policy_conditions_organization_id_and_repository_property"
+           (fun organization_id repository_property workflow_path ->
+             { organization_id; repository_property; workflow_path })
+        |> Jsont.Object.mem "organization_id"
+             Actions_policy_conditions_organization_id_and_repository_name_organization_id
+             .jsont ~enc:(fun (r : t) -> r.organization_id)
+        |> Jsont.Object.mem "repository_property"
+             Schemas_a74f0318
+             .Actions_policy_org_conditions_with_repository_property_repository_property
+             .jsont ~enc:(fun (r : t) -> r.repository_property)
+        |> Jsont.Object.mem "workflow_path"
+             (Jsont.option
+                Actions_policy_workflow_path_condition_workflow_path.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~organization_id ~repository_property ?workflow_path () =
     { organization_id; repository_property; workflow_path }
@@ -1604,16 +1747,18 @@ module Enterprise_ruleset_conditions_organization_property_spec = struct
   type t = { name : string; property_values : string list }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Enterprise_ruleset_conditions_organization_property_spec"
-      (fun name property_values -> { name; property_values })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "property_values"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.property_values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Enterprise_ruleset_conditions_organization_property_spec"
+           (fun name property_values -> { name; property_values })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "property_values"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.property_values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~property_values () = { name; property_values }
 end
@@ -1629,23 +1774,27 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Actions_policy_conditions_organization_property_and_repository_name_organization_property"
-      (fun include_ exclude -> { include_; exclude })
-    |> Jsont.Object.mem "include"
-         (Jsont.option
-            (Jsont.list
-               Enterprise_ruleset_conditions_organization_property_spec.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_)
-    |> Jsont.Object.mem "exclude"
-         (Jsont.option
-            (Jsont.list
-               Enterprise_ruleset_conditions_organization_property_spec.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.exclude)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Actions_policy_conditions_organization_property_and_repository_name_organization_property"
+           (fun include_ exclude -> { include_; exclude })
+        |> Jsont.Object.mem "include"
+             (Jsont.option
+                (Jsont.list
+                   Enterprise_ruleset_conditions_organization_property_spec
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_)
+        |> Jsont.Object.mem "exclude"
+             (Jsont.option
+                (Jsont.list
+                   Enterprise_ruleset_conditions_organization_property_spec
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.exclude)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?include_ ?exclude () = { include_; exclude }
 end
@@ -1665,24 +1814,26 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Actions_policy_conditions_organization_property_and_repository_name"
-      (fun organization_property repository_name workflow_path ->
-        { organization_property; repository_name; workflow_path })
-    |> Jsont.Object.mem "organization_property"
-         Actions_policy_conditions_organization_property_and_repository_name_organization_property
-         .jsont ~enc:(fun (r : t) -> r.organization_property)
-    |> Jsont.Object.mem "repository_name"
-         Schemas_a74f0318
-         .Actions_policy_org_conditions_with_repository_name_repository_name
-         .jsont ~enc:(fun (r : t) -> r.repository_name)
-    |> Jsont.Object.mem "workflow_path"
-         (Jsont.option
-            Actions_policy_workflow_path_condition_workflow_path.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Actions_policy_conditions_organization_property_and_repository_name"
+           (fun organization_property repository_name workflow_path ->
+             { organization_property; repository_name; workflow_path })
+        |> Jsont.Object.mem "organization_property"
+             Actions_policy_conditions_organization_property_and_repository_name_organization_property
+             .jsont ~enc:(fun (r : t) -> r.organization_property)
+        |> Jsont.Object.mem "repository_name"
+             Schemas_a74f0318
+             .Actions_policy_org_conditions_with_repository_name_repository_name
+             .jsont ~enc:(fun (r : t) -> r.repository_name)
+        |> Jsont.Object.mem "workflow_path"
+             (Jsont.option
+                Actions_policy_workflow_path_condition_workflow_path.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~organization_property ~repository_name ?workflow_path () =
     { organization_property; repository_name; workflow_path }
@@ -1703,24 +1854,26 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Actions_policy_conditions_organization_property_and_repository_property"
-      (fun organization_property repository_property workflow_path ->
-        { organization_property; repository_property; workflow_path })
-    |> Jsont.Object.mem "organization_property"
-         Actions_policy_conditions_organization_property_and_repository_name_organization_property
-         .jsont ~enc:(fun (r : t) -> r.organization_property)
-    |> Jsont.Object.mem "repository_property"
-         Schemas_a74f0318
-         .Actions_policy_org_conditions_with_repository_property_repository_property
-         .jsont ~enc:(fun (r : t) -> r.repository_property)
-    |> Jsont.Object.mem "workflow_path"
-         (Jsont.option
-            Actions_policy_workflow_path_condition_workflow_path.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_path)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Actions_policy_conditions_organization_property_and_repository_property"
+           (fun organization_property repository_property workflow_path ->
+             { organization_property; repository_property; workflow_path })
+        |> Jsont.Object.mem "organization_property"
+             Actions_policy_conditions_organization_property_and_repository_name_organization_property
+             .jsont ~enc:(fun (r : t) -> r.organization_property)
+        |> Jsont.Object.mem "repository_property"
+             Schemas_a74f0318
+             .Actions_policy_org_conditions_with_repository_property_repository_property
+             .jsont ~enc:(fun (r : t) -> r.repository_property)
+        |> Jsont.Object.mem "workflow_path"
+             (Jsont.option
+                Actions_policy_workflow_path_condition_workflow_path.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_path)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~organization_property ~repository_property ?workflow_path () =
     { organization_property; repository_property; workflow_path }
@@ -1752,131 +1905,148 @@ module Actions_policy_conditions = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            Jsont.json (fun x -> Json x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "workflow_path" ], []))
-            Actions_policy_workflow_path_condition.jsont
-            (fun x -> Actions_policy_workflow_path_condition x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "repository_name"; "workflow_path" ], [ "repository_name" ]))
-            Actions_policy_org_conditions_with_repository_name.jsont
-            (fun x -> With_repository_name_and_workflow_path x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "repository_id"; "workflow_path" ], [ "repository_id" ]))
-            Actions_policy_conditions_with_repository_id.jsont
-            (fun x -> With_repository_id x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "repository_property"; "workflow_path" ],
-                 [ "repository_property" ] ))
-            Actions_policy_org_conditions_with_repository_property.jsont
-            (fun x -> With_repository_property_and_workflow_path x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "organization_name"; "repository_name"; "workflow_path" ],
-                 [ "organization_name"; "repository_name" ] ))
-            Actions_policy_conditions_organization_name_and_repository_name
-            .jsont
-            (fun x -> Organization_name_and_repository_name x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "organization_name"; "repository_property"; "workflow_path" ],
-                 [ "organization_name"; "repository_property" ] ))
-            Actions_policy_conditions_organization_name_and_repository_property
-            .jsont
-            (fun x -> Organization_name_and_repository_property x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "organization_id"; "repository_name"; "workflow_path" ],
-                 [ "organization_id"; "repository_name" ] ))
-            Actions_policy_conditions_organization_id_and_repository_name.jsont
-            (fun x -> Organization_id_and_repository_name x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "organization_id"; "repository_property"; "workflow_path" ],
-                 [ "organization_id"; "repository_property" ] ))
-            Actions_policy_conditions_organization_id_and_repository_property
-            .jsont
-            (fun x -> Organization_id_and_repository_property x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "organization_property"; "repository_name"; "workflow_path" ],
-                 [ "organization_property"; "repository_name" ] ))
-            Actions_policy_conditions_organization_property_and_repository_name
-            .jsont
-            (fun x -> Organization_property_and_repository_name x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "organization_property";
-                   "repository_property";
-                   "workflow_path";
-                 ],
-                 [ "organization_property"; "repository_property" ] ))
-            Actions_policy_conditions_organization_property_and_repository_property
-            .jsont
-            (fun x -> Organization_property_and_repository_property x);
-        ]
-    in
-    let enc = function
-      | Json x -> Openapi_runtime.Untagged.encode Jsont.json x
-      | Actions_policy_workflow_path_condition x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_workflow_path_condition.jsont x
-      | With_repository_name_and_workflow_path x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_org_conditions_with_repository_name.jsont x
-      | With_repository_id x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_conditions_with_repository_id.jsont x
-      | With_repository_property_and_workflow_path x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_org_conditions_with_repository_property.jsont x
-      | Organization_name_and_repository_name x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_conditions_organization_name_and_repository_name
-            .jsont x
-      | Organization_name_and_repository_property x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_conditions_organization_name_and_repository_property
-            .jsont x
-      | Organization_id_and_repository_name x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_conditions_organization_id_and_repository_name.jsont
-            x
-      | Organization_id_and_repository_property x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_conditions_organization_id_and_repository_property
-            .jsont x
-      | Organization_property_and_repository_name x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_conditions_organization_property_and_repository_name
-            .jsont x
-      | Organization_property_and_repository_property x ->
-          Openapi_runtime.Untagged.encode
-            Actions_policy_conditions_organization_property_and_repository_property
-            .jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Actions_policy_conditions" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 Jsont.json (fun x -> Json x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "workflow_path" ], []))
+                 Actions_policy_workflow_path_condition.jsont
+                 (fun x -> Actions_policy_workflow_path_condition x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "repository_name"; "workflow_path" ],
+                      [ "repository_name" ] ))
+                 Actions_policy_org_conditions_with_repository_name.jsont
+                 (fun x -> With_repository_name_and_workflow_path x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "repository_id"; "workflow_path" ], [ "repository_id" ]))
+                 Actions_policy_conditions_with_repository_id.jsont
+                 (fun x -> With_repository_id x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "repository_property"; "workflow_path" ],
+                      [ "repository_property" ] ))
+                 Actions_policy_org_conditions_with_repository_property.jsont
+                 (fun x -> With_repository_property_and_workflow_path x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "organization_name"; "repository_name"; "workflow_path" ],
+                      [ "organization_name"; "repository_name" ] ))
+                 Actions_policy_conditions_organization_name_and_repository_name
+                 .jsont
+                 (fun x -> Organization_name_and_repository_name x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "organization_name";
+                        "repository_property";
+                        "workflow_path";
+                      ],
+                      [ "organization_name"; "repository_property" ] ))
+                 Actions_policy_conditions_organization_name_and_repository_property
+                 .jsont
+                 (fun x -> Organization_name_and_repository_property x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "organization_id"; "repository_name"; "workflow_path" ],
+                      [ "organization_id"; "repository_name" ] ))
+                 Actions_policy_conditions_organization_id_and_repository_name
+                 .jsont
+                 (fun x -> Organization_id_and_repository_name x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "organization_id"; "repository_property"; "workflow_path";
+                      ],
+                      [ "organization_id"; "repository_property" ] ))
+                 Actions_policy_conditions_organization_id_and_repository_property
+                 .jsont
+                 (fun x -> Organization_id_and_repository_property x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "organization_property";
+                        "repository_name";
+                        "workflow_path";
+                      ],
+                      [ "organization_property"; "repository_name" ] ))
+                 Actions_policy_conditions_organization_property_and_repository_name
+                 .jsont
+                 (fun x -> Organization_property_and_repository_name x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "organization_property";
+                        "repository_property";
+                        "workflow_path";
+                      ],
+                      [ "organization_property"; "repository_property" ] ))
+                 Actions_policy_conditions_organization_property_and_repository_property
+                 .jsont
+                 (fun x -> Organization_property_and_repository_property x);
+             ]
+         in
+         let enc = function
+           | Json x -> Openapi_runtime.Untagged.encode Jsont.json x
+           | Actions_policy_workflow_path_condition x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_workflow_path_condition.jsont x
+           | With_repository_name_and_workflow_path x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_org_conditions_with_repository_name.jsont x
+           | With_repository_id x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_conditions_with_repository_id.jsont x
+           | With_repository_property_and_workflow_path x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_org_conditions_with_repository_property.jsont x
+           | Organization_name_and_repository_name x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_conditions_organization_name_and_repository_name
+                 .jsont x
+           | Organization_name_and_repository_property x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_conditions_organization_name_and_repository_property
+                 .jsont x
+           | Organization_id_and_repository_name x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_conditions_organization_id_and_repository_name
+                 .jsont x
+           | Organization_id_and_repository_property x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_conditions_organization_id_and_repository_property
+                 .jsont x
+           | Organization_property_and_repository_name x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_conditions_organization_property_and_repository_name
+                 .jsont x
+           | Organization_property_and_repository_property x ->
+               Openapi_runtime.Untagged.encode
+                 Actions_policy_conditions_organization_property_and_repository_property
+                 .jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Actions_policy_conditions" ~dec ~enc Jsont.json))
 end
 
 module Actions_policy_links_self = struct
   type t = { href : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_policy_links_self" (fun href -> { href })
-    |> Jsont.Object.mem "href" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.href)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_policy_links_self" (fun href ->
+             { href })
+        |> Jsont.Object.mem "href" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.href)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?href () = { href }
 end
@@ -1885,11 +2055,14 @@ module Actions_policy_links_html = struct
   type t = { href : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_policy_links_html" (fun href -> { href })
-    |> Jsont.Object.mem "href" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.href)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_policy_links_html" (fun href ->
+             { href })
+        |> Jsont.Object.mem "href" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.href)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?href () = { href }
 end
@@ -1901,15 +2074,19 @@ module Actions_policy_links = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_policy_links" (fun self html ->
-        { self; html })
-    |> Jsont.Object.mem "self" (Jsont.option Actions_policy_links_self.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.self)
-    |> Jsont.Object.mem "html" (Jsont.option Actions_policy_links_html.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_policy_links" (fun self html ->
+             { self; html })
+        |> Jsont.Object.mem "self"
+             (Jsont.option Actions_policy_links_self.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.self)
+        |> Jsont.Object.mem "html"
+             (Jsont.option Actions_policy_links_html.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?self ?html () = { self; html }
 end
@@ -1931,71 +2108,74 @@ module Actions_policy = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_policy"
-      (fun
-        id
-        name
-        target
-        source_type
-        source
-        enforcement
-        conditions
-        rules
-        node_id
-        links
-        created_at
-        updated_at
-      ->
-        {
-          id;
-          name;
-          target;
-          source_type;
-          source;
-          enforcement;
-          conditions;
-          rules;
-          node_id;
-          links;
-          created_at;
-          updated_at;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "target" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.target)
-    |> Jsont.Object.mem "source_type" Actions_policy_source_type.jsont
-         ~enc:(fun (r : t) -> r.source_type)
-    |> Jsont.Object.mem "source" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.mem "enforcement"
-         Schemas_a74f0318.Repository_rule_enforcement.jsont ~enc:(fun (r : t) ->
-           r.enforcement)
-    |> Jsont.Object.mem "conditions"
-         (Jsont.option Actions_policy_conditions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "rules"
-         (Jsont.option (Jsont.list Actions_rule.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rules)
-    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "_links" (Jsont.option Actions_policy_links.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.links)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_policy"
+           (fun
+             id
+             name
+             target
+             source_type
+             source
+             enforcement
+             conditions
+             rules
+             node_id
+             links
+             created_at
+             updated_at
+           ->
+             {
+               id;
+               name;
+               target;
+               source_type;
+               source;
+               enforcement;
+               conditions;
+               rules;
+               node_id;
+               links;
+               created_at;
+               updated_at;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "target" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.target)
+        |> Jsont.Object.mem "source_type" Actions_policy_source_type.jsont
+             ~enc:(fun (r : t) -> r.source_type)
+        |> Jsont.Object.mem "source" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.source)
+        |> Jsont.Object.mem "enforcement"
+             Schemas_a74f0318.Repository_rule_enforcement.jsont
+             ~enc:(fun (r : t) -> r.enforcement)
+        |> Jsont.Object.mem "conditions"
+             (Jsont.option Actions_policy_conditions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.conditions)
+        |> Jsont.Object.mem "rules"
+             (Jsont.option (Jsont.list Actions_rule.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rules)
+        |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "_links" (Jsont.option Actions_policy_links.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.links)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ~source_type ~source ~enforcement ?conditions ?rules
       ?node_id ?links ?created_at ?updated_at () =
@@ -2034,79 +2214,86 @@ module Runner_groups_org = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Runner_groups_org"
-      (fun
-        id
-        name
-        visibility
-        default
-        selected_repositories_url
-        runners_url
-        hosted_runners_url
-        network_configuration_id
-        inherited
-        inherited_allows_public_repositories
-        allows_public_repositories
-        workflow_restrictions_read_only
-        restricted_to_workflows
-        selected_workflows
-      ->
-        {
-          id;
-          name;
-          visibility;
-          default;
-          selected_repositories_url;
-          runners_url;
-          hosted_runners_url;
-          network_configuration_id;
-          inherited;
-          inherited_allows_public_repositories;
-          allows_public_repositories;
-          workflow_restrictions_read_only;
-          restricted_to_workflows;
-          selected_workflows;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "visibility" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.mem "default" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "selected_repositories_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_repositories_url)
-    |> Jsont.Object.mem "runners_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.runners_url)
-    |> Jsont.Object.mem "hosted_runners_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hosted_runners_url)
-    |> Jsont.Object.mem "network_configuration_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_configuration_id)
-    |> Jsont.Object.mem "inherited" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.inherited)
-    |> Jsont.Object.mem "inherited_allows_public_repositories"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.inherited_allows_public_repositories)
-    |> Jsont.Object.mem "allows_public_repositories"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.allows_public_repositories)
-    |> Jsont.Object.mem "workflow_restrictions_read_only"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.workflow_restrictions_read_only)
-    |> Jsont.Object.mem "restricted_to_workflows" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restricted_to_workflows)
-    |> Jsont.Object.mem "selected_workflows"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_workflows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Runner_groups_org"
+           (fun
+             id
+             name
+             visibility
+             default
+             selected_repositories_url
+             runners_url
+             hosted_runners_url
+             network_configuration_id
+             inherited
+             inherited_allows_public_repositories
+             allows_public_repositories
+             workflow_restrictions_read_only
+             restricted_to_workflows
+             selected_workflows
+           ->
+             {
+               id;
+               name;
+               visibility;
+               default;
+               selected_repositories_url;
+               runners_url;
+               hosted_runners_url;
+               network_configuration_id;
+               inherited;
+               inherited_allows_public_repositories;
+               allows_public_repositories;
+               workflow_restrictions_read_only;
+               restricted_to_workflows;
+               selected_workflows;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0. Jsont.number)
+             ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "visibility"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.mem "default" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.mem "selected_repositories_url"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_repositories_url)
+        |> Jsont.Object.mem "runners_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.runners_url)
+        |> Jsont.Object.mem "hosted_runners_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hosted_runners_url)
+        |> Jsont.Object.mem "network_configuration_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_configuration_id)
+        |> Jsont.Object.mem "inherited"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.inherited)
+        |> Jsont.Object.mem "inherited_allows_public_repositories"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.inherited_allows_public_repositories)
+        |> Jsont.Object.mem "allows_public_repositories"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.allows_public_repositories)
+        |> Jsont.Object.mem "workflow_restrictions_read_only"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.workflow_restrictions_read_only)
+        |> Jsont.Object.mem "restricted_to_workflows" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restricted_to_workflows)
+        |> Jsont.Object.mem "selected_workflows"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_workflows)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ~visibility ~default ?selected_repositories_url
       ~runners_url ?hosted_runners_url ?network_configuration_id ~inherited
@@ -2145,8 +2332,10 @@ module Runner_label_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Runner_label_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Runner_label_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Runner_label = struct
@@ -2157,17 +2346,19 @@ module Runner_label = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Runner_label" (fun id name type_ ->
-        { id; name; type_ })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" (Jsont.option Runner_label_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Runner_label" (fun id name type_ ->
+             { id; name; type_ })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Jsont.option Runner_label_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ~name ?type_ () = { id; name; type_ }
 end
@@ -2186,43 +2377,48 @@ module Runner = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Runner"
-      (fun id runner_group_id name os status busy labels ephemeral version ->
-        {
-          id;
-          runner_group_id;
-          name;
-          os;
-          status;
-          busy;
-          labels;
-          ephemeral;
-          version;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "runner_group_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_group_id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "os" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.os)
-    |> Jsont.Object.mem "status" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "busy" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.busy)
-    |> Jsont.Object.mem "labels"
-         (Openapi_runtime.lenient [] (Jsont.list Runner_label.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "ephemeral" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ephemeral)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Runner"
+           (fun
+             id runner_group_id name os status busy labels ephemeral version ->
+             {
+               id;
+               runner_group_id;
+               name;
+               os;
+               status;
+               busy;
+               labels;
+               ephemeral;
+               version;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "runner_group_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_group_id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "os" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.os)
+        |> Jsont.Object.mem "status" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "busy" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.busy)
+        |> Jsont.Object.mem "labels"
+             (Openapi_runtime.lenient [] (Jsont.list Runner_label.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "ephemeral" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ephemeral)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?runner_group_id ~name ~os ~status ~busy ~labels ?ephemeral
       ?version () =
@@ -2240,38 +2436,42 @@ module Runner_application = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Runner_application"
-      (fun
-        os
-        architecture
-        download_url
-        filename
-        temp_download_token
-        sha256_checksum
-      ->
-        {
-          os;
-          architecture;
-          download_url;
-          filename;
-          temp_download_token;
-          sha256_checksum;
-        })
-    |> Jsont.Object.mem "os" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.os)
-    |> Jsont.Object.mem "architecture" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.architecture)
-    |> Jsont.Object.mem "download_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.download_url)
-    |> Jsont.Object.mem "filename" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.mem "temp_download_token" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.temp_download_token)
-    |> Jsont.Object.mem "sha256_checksum" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha256_checksum)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Runner_application"
+           (fun
+             os
+             architecture
+             download_url
+             filename
+             temp_download_token
+             sha256_checksum
+           ->
+             {
+               os;
+               architecture;
+               download_url;
+               filename;
+               temp_download_token;
+               sha256_checksum;
+             })
+        |> Jsont.Object.mem "os" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.os)
+        |> Jsont.Object.mem "architecture"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.architecture)
+        |> Jsont.Object.mem "download_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.download_url)
+        |> Jsont.Object.mem "filename" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
+        |> Jsont.Object.mem "temp_download_token" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.temp_download_token)
+        |> Jsont.Object.mem "sha256_checksum" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha256_checksum)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~os ~architecture ~download_url ~filename ?temp_download_token
       ?sha256_checksum () =
@@ -2297,44 +2497,47 @@ module Authentication_token = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Authentication_token"
-      (fun
-        token
-        expires_at
-        permissions
-        repositories
-        single_file
-        repository_selection
-      ->
-        {
-          token;
-          expires_at;
-          permissions;
-          repositories;
-          single_file;
-          repository_selection;
-        })
-    |> Jsont.Object.mem "token" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "permissions" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "repositories"
-         (Jsont.option (Jsont.list Schemas_9dfdcbde.Repository.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repositories)
-    |> Jsont.Object.mem "single_file" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.single_file)
-    |> Jsont.Object.mem "repository_selection"
-         (Jsont.option Schemas_f9ab2ec6.Installation_repository_selection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_selection)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Authentication_token"
+           (fun
+             token
+             expires_at
+             permissions
+             repositories
+             single_file
+             repository_selection
+           ->
+             {
+               token;
+               expires_at;
+               permissions;
+               repositories;
+               single_file;
+               repository_selection;
+             })
+        |> Jsont.Object.mem "token" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "permissions" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "repositories"
+             (Jsont.option (Jsont.list Schemas_9dfdcbde.Repository.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repositories)
+        |> Jsont.Object.mem "single_file" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.single_file)
+        |> Jsont.Object.mem "repository_selection"
+             (Jsont.option
+                Schemas_f9ab2ec6.Installation_repository_selection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_selection)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~token ?expires_at ?permissions ?repositories ?single_file
       ?repository_selection () =
@@ -2358,26 +2561,28 @@ module Artifact_workflow_run = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Artifact_workflow_run"
-      (fun id repository_id head_repository_id head_branch head_sha ->
-        { id; repository_id; head_repository_id; head_branch; head_sha })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "repository_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_id)
-    |> Jsont.Object.mem "head_repository_id"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.head_repository_id)
-    |> Jsont.Object.mem "head_branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.head_branch)
-    |> Jsont.Object.mem "head_sha" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.head_sha)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Artifact_workflow_run"
+           (fun id repository_id head_repository_id head_branch head_sha ->
+             { id; repository_id; head_repository_id; head_branch; head_sha })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "repository_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_id)
+        |> Jsont.Object.mem "head_repository_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.head_repository_id)
+        |> Jsont.Object.mem "head_branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.head_branch)
+        |> Jsont.Object.mem "head_sha" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.head_sha)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?repository_id ?head_repository_id ?head_branch ?head_sha () =
     { id; repository_id; head_repository_id; head_branch; head_sha }
@@ -2400,71 +2605,74 @@ module Artifact = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Artifact"
-      (fun
-        id
-        node_id
-        name
-        size_in_bytes
-        url
-        archive_download_url
-        expired
-        created_at
-        expires_at
-        updated_at
-        digest
-        workflow_run
-      ->
-        {
-          id;
-          node_id;
-          name;
-          size_in_bytes;
-          url;
-          archive_download_url;
-          expired;
-          created_at;
-          expires_at;
-          updated_at;
-          digest;
-          workflow_run;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "size_in_bytes"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size_in_bytes)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "archive_download_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.archive_download_url)
-    |> Jsont.Object.mem "expired" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.expired)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "digest" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.digest)
-    |> Jsont.Object.mem "workflow_run"
-         (Jsont.option Artifact_workflow_run.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_run)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Artifact"
+           (fun
+             id
+             node_id
+             name
+             size_in_bytes
+             url
+             archive_download_url
+             expired
+             created_at
+             expires_at
+             updated_at
+             digest
+             workflow_run
+           ->
+             {
+               id;
+               node_id;
+               name;
+               size_in_bytes;
+               url;
+               archive_download_url;
+               expired;
+               created_at;
+               expires_at;
+               updated_at;
+               digest;
+               workflow_run;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "size_in_bytes"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.size_in_bytes)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "archive_download_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.archive_download_url)
+        |> Jsont.Object.mem "expired" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.expired)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "digest" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.digest)
+        |> Jsont.Object.mem "workflow_run"
+             (Jsont.option Artifact_workflow_run.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_run)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~name ~size_in_bytes ~url ~archive_download_url ~expired
       ?created_at ?expires_at ?updated_at ?digest ?workflow_run () =
@@ -2488,12 +2696,14 @@ module Actions_cache_retention_limit_for_repository = struct
   type t = { max_cache_retention_days : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_cache_retention_limit_for_repository"
-      (fun max_cache_retention_days -> { max_cache_retention_days })
-    |> Jsont.Object.mem "max_cache_retention_days" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_cache_retention_days)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_cache_retention_limit_for_repository"
+           (fun max_cache_retention_days -> { max_cache_retention_days })
+        |> Jsont.Object.mem "max_cache_retention_days" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_cache_retention_days)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_cache_retention_days () = { max_cache_retention_days }
 end
@@ -2502,12 +2712,14 @@ module Actions_cache_storage_limit_for_repository = struct
   type t = { max_cache_size_gb : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_cache_storage_limit_for_repository"
-      (fun max_cache_size_gb -> { max_cache_size_gb })
-    |> Jsont.Object.mem "max_cache_size_gb" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_cache_size_gb)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_cache_storage_limit_for_repository"
+           (fun max_cache_size_gb -> { max_cache_size_gb })
+        |> Jsont.Object.mem "max_cache_size_gb" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_cache_size_gb)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?max_cache_size_gb () = { max_cache_size_gb }
 end
@@ -2524,33 +2736,43 @@ module Actions_cache_list_actions_caches_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_cache_list_actions_caches_item"
-      (fun id ref key version last_accessed_at created_at size_in_bytes ->
-        { id; ref; key; version; last_accessed_at; created_at; size_in_bytes })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "last_accessed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_accessed_at)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "size_in_bytes" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.size_in_bytes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_cache_list_actions_caches_item"
+           (fun id ref key version last_accessed_at created_at size_in_bytes ->
+             {
+               id;
+               ref;
+               key;
+               version;
+               last_accessed_at;
+               created_at;
+               size_in_bytes;
+             })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "last_accessed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_accessed_at)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "size_in_bytes" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.size_in_bytes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?ref ?key ?version ?last_accessed_at ?created_at ?size_in_bytes
       () =
@@ -2564,16 +2786,18 @@ module Actions_cache_list = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_cache_list"
-      (fun total_count actions_caches -> { total_count; actions_caches })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "actions_caches"
-         (Openapi_runtime.lenient []
-            (Jsont.list Actions_cache_list_actions_caches_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.actions_caches)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_cache_list"
+           (fun total_count actions_caches -> { total_count; actions_caches })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "actions_caches"
+             (Openapi_runtime.lenient []
+                (Jsont.list Actions_cache_list_actions_caches_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.actions_caches)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~actions_caches () = { total_count; actions_caches }
 end
@@ -2592,8 +2816,10 @@ module Concurrency_group_group_members_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Concurrency_group_group_members_item_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Concurrency_group_group_members_item_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Concurrency_group_group_members_item = struct
@@ -2610,54 +2836,56 @@ module Concurrency_group_group_members_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Concurrency_group_group_members_item"
-      (fun
-        run_id
-        run_name
-        run_url
-        run_html_url
-        job_id
-        job_name
-        job_url
-        job_html_url
-        status
-      ->
-        {
-          run_id;
-          run_name;
-          run_url;
-          run_html_url;
-          job_id;
-          job_name;
-          job_url;
-          job_html_url;
-          status;
-        })
-    |> Jsont.Object.mem "run_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.run_id)
-    |> Jsont.Object.mem "run_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.run_name)
-    |> Jsont.Object.mem "run_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.run_url)
-    |> Jsont.Object.mem "run_html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.run_html_url)
-    |> Jsont.Object.mem "job_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_id)
-    |> Jsont.Object.mem "job_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_name)
-    |> Jsont.Object.mem "job_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_url)
-    |> Jsont.Object.mem "job_html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_html_url)
-    |> Jsont.Object.mem "status"
-         Concurrency_group_group_members_item_status.jsont ~enc:(fun (r : t) ->
-           r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Concurrency_group_group_members_item"
+           (fun
+             run_id
+             run_name
+             run_url
+             run_html_url
+             job_id
+             job_name
+             job_url
+             job_html_url
+             status
+           ->
+             {
+               run_id;
+               run_name;
+               run_url;
+               run_html_url;
+               job_id;
+               job_name;
+               job_url;
+               job_html_url;
+               status;
+             })
+        |> Jsont.Object.mem "run_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.run_id)
+        |> Jsont.Object.mem "run_name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.run_name)
+        |> Jsont.Object.mem "run_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.run_url)
+        |> Jsont.Object.mem "run_html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.run_html_url)
+        |> Jsont.Object.mem "job_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_id)
+        |> Jsont.Object.mem "job_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_name)
+        |> Jsont.Object.mem "job_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_url)
+        |> Jsont.Object.mem "job_html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_html_url)
+        |> Jsont.Object.mem "status"
+             Concurrency_group_group_members_item_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~run_id ~run_name ?run_url ?run_html_url ?job_id ?job_name ?job_url
       ?job_html_url ~status () =
@@ -2683,21 +2911,25 @@ module Concurrency_group = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Concurrency_group"
-      (fun group_name group_url total_count group_members ->
-        { group_name; group_url; total_count; group_members })
-    |> Jsont.Object.mem "group_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.group_name)
-    |> Jsont.Object.mem "group_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.group_url)
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "group_members"
-         (Openapi_runtime.lenient []
-            (Jsont.list Concurrency_group_group_members_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.group_members)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Concurrency_group"
+           (fun group_name group_url total_count group_members ->
+             { group_name; group_url; total_count; group_members })
+        |> Jsont.Object.mem "group_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.group_name)
+        |> Jsont.Object.mem "group_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.group_url)
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "group_members"
+             (Openapi_runtime.lenient []
+                (Jsont.list Concurrency_group_group_members_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.group_members)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~group_name ~group_url ~total_count ~group_members () =
     { group_name; group_url; total_count; group_members }
@@ -2732,7 +2964,9 @@ module Job_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Job_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Job_status" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Job_conclusion = struct
@@ -2767,7 +3001,10 @@ module Job_conclusion = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Job_conclusion" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Job_conclusion" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Job_steps_item_status = struct
@@ -2786,8 +3023,10 @@ module Job_steps_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Job_steps_item_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Job_steps_item_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Job_steps_item = struct
@@ -2801,26 +3040,28 @@ module Job_steps_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job_steps_item"
-      (fun status conclusion name number started_at completed_at ->
-        { status; conclusion; name; number; started_at; completed_at })
-    |> Jsont.Object.mem "status" Job_steps_item_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "conclusion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.conclusion)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "started_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.started_at)
-    |> Jsont.Object.mem "completed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completed_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job_steps_item"
+           (fun status conclusion name number started_at completed_at ->
+             { status; conclusion; name; number; started_at; completed_at })
+        |> Jsont.Object.mem "status" Job_steps_item_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "conclusion" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.conclusion)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "started_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.started_at)
+        |> Jsont.Object.mem "completed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completed_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status ?conclusion ~name ~number ?started_at ?completed_at () =
     { status; conclusion; name; number; started_at; completed_at }
@@ -2854,117 +3095,123 @@ module Job = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Job"
-      (fun
-        id
-        run_id
-        run_url
-        run_attempt
-        node_id
-        head_sha
-        url
-        html_url
-        status
-        conclusion
-        created_at
-        started_at
-        completed_at
-        name
-        steps
-        check_run_url
-        labels
-        runner_id
-        runner_name
-        runner_group_id
-        runner_group_name
-        workflow_name
-        head_branch
-      ->
-        {
-          id;
-          run_id;
-          run_url;
-          run_attempt;
-          node_id;
-          head_sha;
-          url;
-          html_url;
-          status;
-          conclusion;
-          created_at;
-          started_at;
-          completed_at;
-          name;
-          steps;
-          check_run_url;
-          labels;
-          runner_id;
-          runner_name;
-          runner_group_id;
-          runner_group_name;
-          workflow_name;
-          head_branch;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "run_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.run_id)
-    |> Jsont.Object.mem "run_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.run_url)
-    |> Jsont.Object.mem "run_attempt" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.run_attempt)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "head_sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.head_sha)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "status" Job_status.jsont ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "conclusion" (Jsont.option Job_conclusion.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.conclusion)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "started_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.started_at)
-    |> Jsont.Object.mem "completed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completed_at)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "steps"
-         (Jsont.option (Jsont.list Job_steps_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.steps)
-    |> Jsont.Object.mem "check_run_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.check_run_url)
-    |> Jsont.Object.mem "labels"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "runner_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.runner_id)
-    |> Jsont.Object.mem "runner_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.runner_name)
-    |> Jsont.Object.mem "runner_group_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.runner_group_id)
-    |> Jsont.Object.mem "runner_group_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.runner_group_name)
-    |> Jsont.Object.mem "workflow_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.workflow_name)
-    |> Jsont.Object.mem "head_branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.head_branch)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Job"
+           (fun
+             id
+             run_id
+             run_url
+             run_attempt
+             node_id
+             head_sha
+             url
+             html_url
+             status
+             conclusion
+             created_at
+             started_at
+             completed_at
+             name
+             steps
+             check_run_url
+             labels
+             runner_id
+             runner_name
+             runner_group_id
+             runner_group_name
+             workflow_name
+             head_branch
+           ->
+             {
+               id;
+               run_id;
+               run_url;
+               run_attempt;
+               node_id;
+               head_sha;
+               url;
+               html_url;
+               status;
+               conclusion;
+               created_at;
+               started_at;
+               completed_at;
+               name;
+               steps;
+               check_run_url;
+               labels;
+               runner_id;
+               runner_name;
+               runner_group_id;
+               runner_group_name;
+               workflow_name;
+               head_branch;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "run_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.run_id)
+        |> Jsont.Object.mem "run_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.run_url)
+        |> Jsont.Object.mem "run_attempt" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.run_attempt)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "head_sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.head_sha)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "status" Job_status.jsont ~enc:(fun (r : t) ->
+            r.status)
+        |> Jsont.Object.mem "conclusion" (Jsont.option Job_conclusion.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.conclusion)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "started_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.started_at)
+        |> Jsont.Object.mem "completed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completed_at)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "steps"
+             (Jsont.option (Jsont.list Job_steps_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.steps)
+        |> Jsont.Object.mem "check_run_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.check_run_url)
+        |> Jsont.Object.mem "labels"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "runner_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.runner_id)
+        |> Jsont.Object.mem "runner_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.runner_name)
+        |> Jsont.Object.mem "runner_group_id"
+             (Jsont.option Openapi_runtime.int64) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.runner_group_id)
+        |> Jsont.Object.mem "runner_group_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.runner_group_name)
+        |> Jsont.Object.mem "workflow_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.workflow_name)
+        |> Jsont.Object.mem "head_branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.head_branch)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~run_id ~run_url ?run_attempt ~node_id ~head_sha ~url ?html_url
       ~status ?conclusion ?created_at ?started_at ?completed_at ~name ?steps
@@ -3006,28 +3253,35 @@ module Oidc_custom_sub_repo = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Oidc_custom_sub_repo"
-      (fun
-        use_default include_claim_keys use_immutable_subject sub_claim_prefix ->
-        {
-          use_default;
-          include_claim_keys;
-          use_immutable_subject;
-          sub_claim_prefix;
-        })
-    |> Jsont.Object.mem "use_default" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.use_default)
-    |> Jsont.Object.mem "include_claim_keys"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.include_claim_keys)
-    |> Jsont.Object.mem "use_immutable_subject" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_immutable_subject)
-    |> Jsont.Object.mem "sub_claim_prefix" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_claim_prefix)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Oidc_custom_sub_repo"
+           (fun
+             use_default
+             include_claim_keys
+             use_immutable_subject
+             sub_claim_prefix
+           ->
+             {
+               use_default;
+               include_claim_keys;
+               use_immutable_subject;
+               sub_claim_prefix;
+             })
+        |> Jsont.Object.mem "use_default"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.use_default)
+        |> Jsont.Object.mem "include_claim_keys"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.include_claim_keys)
+        |> Jsont.Object.mem "use_immutable_subject" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_immutable_subject)
+        |> Jsont.Object.mem "sub_claim_prefix" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sub_claim_prefix)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~use_default ?include_claim_keys ?use_immutable_subject
       ?sub_claim_prefix () =
@@ -3043,21 +3297,34 @@ module Actions_repository_permissions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_repository_permissions"
-      (fun enabled allowed_actions selected_actions_url sha_pinning_required ->
-        { enabled; allowed_actions; selected_actions_url; sha_pinning_required })
-    |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "allowed_actions" (Jsont.option Allowed_actions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_actions)
-    |> Jsont.Object.mem "selected_actions_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_actions_url)
-    |> Jsont.Object.mem "sha_pinning_required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha_pinning_required)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_repository_permissions"
+           (fun
+             enabled
+             allowed_actions
+             selected_actions_url
+             sha_pinning_required
+           ->
+             {
+               enabled;
+               allowed_actions;
+               selected_actions_url;
+               sha_pinning_required;
+             })
+        |> Jsont.Object.mem "enabled" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "allowed_actions"
+             (Jsont.option Allowed_actions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_actions)
+        |> Jsont.Object.mem "selected_actions_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_actions_url)
+        |> Jsont.Object.mem "sha_pinning_required" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha_pinning_required)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled ?allowed_actions ?selected_actions_url ?sha_pinning_required
       () =
@@ -3080,8 +3347,10 @@ module Actions_workflow_access_to_repository_access_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Actions_workflow_access_to_repository_access_level"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Actions_workflow_access_to_repository_access_level"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Actions_workflow_access_to_repository = struct
@@ -3090,12 +3359,14 @@ module Actions_workflow_access_to_repository = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Actions_workflow_access_to_repository"
-      (fun access_level -> { access_level })
-    |> Jsont.Object.mem "access_level"
-         Actions_workflow_access_to_repository_access_level.jsont
-         ~enc:(fun (r : t) -> r.access_level)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Actions_workflow_access_to_repository"
+           (fun access_level -> { access_level })
+        |> Jsont.Object.mem "access_level"
+             Actions_workflow_access_to_repository_access_level.jsont
+             ~enc:(fun (r : t) -> r.access_level)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~access_level () = { access_level }
 end
@@ -3104,16 +3375,18 @@ module Referenced_workflow = struct
   type t = { path : string; sha : string; ref : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Referenced_workflow" (fun path sha ref ->
-        { path; sha; ref })
-    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Referenced_workflow" (fun path sha ref ->
+             { path; sha; ref })
+        |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~path ~sha ?ref () = { path; sha; ref }
 end
@@ -3159,183 +3432,192 @@ module Workflow_run = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workflow_run"
-      (fun
-        id
-        name
-        node_id
-        check_suite_id
-        check_suite_node_id
-        head_branch
-        head_sha
-        path
-        run_number
-        run_attempt
-        referenced_workflows
-        event
-        status
-        conclusion
-        workflow_id
-        url
-        html_url
-        pull_requests
-        created_at
-        updated_at
-        actor
-        triggering_actor
-        run_started_at
-        jobs_url
-        logs_url
-        check_suite_url
-        artifacts_url
-        cancel_url
-        rerun_url
-        previous_attempt_url
-        workflow_url
-        head_commit
-        repository
-        head_repository
-        head_repository_id
-        display_title
-      ->
-        {
-          id;
-          name;
-          node_id;
-          check_suite_id;
-          check_suite_node_id;
-          head_branch;
-          head_sha;
-          path;
-          run_number;
-          run_attempt;
-          referenced_workflows;
-          event;
-          status;
-          conclusion;
-          workflow_id;
-          url;
-          html_url;
-          pull_requests;
-          created_at;
-          updated_at;
-          actor;
-          triggering_actor;
-          run_started_at;
-          jobs_url;
-          logs_url;
-          check_suite_url;
-          artifacts_url;
-          cancel_url;
-          rerun_url;
-          previous_attempt_url;
-          workflow_url;
-          head_commit;
-          repository;
-          head_repository;
-          head_repository_id;
-          display_title;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "check_suite_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.check_suite_id)
-    |> Jsont.Object.mem "check_suite_node_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.check_suite_node_id)
-    |> Jsont.Object.mem "head_branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.head_branch)
-    |> Jsont.Object.mem "head_sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.head_sha)
-    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "run_number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.run_number)
-    |> Jsont.Object.mem "run_attempt" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.run_attempt)
-    |> Jsont.Object.mem "referenced_workflows"
-         (Jsont.option (Jsont.list Referenced_workflow.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.referenced_workflows)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "conclusion" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.conclusion)
-    |> Jsont.Object.mem "workflow_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.workflow_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "pull_requests"
-         (Jsont.option (Jsont.list Schemas_a1779a0a.Pull_request_minimal.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.pull_requests)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "actor"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "triggering_actor"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.triggering_actor)
-    |> Jsont.Object.mem "run_started_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.run_started_at)
-    |> Jsont.Object.mem "jobs_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.jobs_url)
-    |> Jsont.Object.mem "logs_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.logs_url)
-    |> Jsont.Object.mem "check_suite_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.check_suite_url)
-    |> Jsont.Object.mem "artifacts_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.artifacts_url)
-    |> Jsont.Object.mem "cancel_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cancel_url)
-    |> Jsont.Object.mem "rerun_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.rerun_url)
-    |> Jsont.Object.mem "previous_attempt_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_attempt_url)
-    |> Jsont.Object.mem "workflow_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.workflow_url)
-    |> Jsont.Object.mem "head_commit"
-         (Jsont.option Schemas_0cc17e76.Simple_commit.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.head_commit)
-    |> Jsont.Object.mem "repository" Schemas_bcba3c72.Minimal_repository.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "head_repository"
-         Schemas_bcba3c72.Minimal_repository.jsont ~enc:(fun (r : t) ->
-           r.head_repository)
-    |> Jsont.Object.mem "head_repository_id"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.head_repository_id)
-    |> Jsont.Object.mem "display_title"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.display_title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workflow_run"
+           (fun
+             id
+             name
+             node_id
+             check_suite_id
+             check_suite_node_id
+             head_branch
+             head_sha
+             path
+             run_number
+             run_attempt
+             referenced_workflows
+             event
+             status
+             conclusion
+             workflow_id
+             url
+             html_url
+             pull_requests
+             created_at
+             updated_at
+             actor
+             triggering_actor
+             run_started_at
+             jobs_url
+             logs_url
+             check_suite_url
+             artifacts_url
+             cancel_url
+             rerun_url
+             previous_attempt_url
+             workflow_url
+             head_commit
+             repository
+             head_repository
+             head_repository_id
+             display_title
+           ->
+             {
+               id;
+               name;
+               node_id;
+               check_suite_id;
+               check_suite_node_id;
+               head_branch;
+               head_sha;
+               path;
+               run_number;
+               run_attempt;
+               referenced_workflows;
+               event;
+               status;
+               conclusion;
+               workflow_id;
+               url;
+               html_url;
+               pull_requests;
+               created_at;
+               updated_at;
+               actor;
+               triggering_actor;
+               run_started_at;
+               jobs_url;
+               logs_url;
+               check_suite_url;
+               artifacts_url;
+               cancel_url;
+               rerun_url;
+               previous_attempt_url;
+               workflow_url;
+               head_commit;
+               repository;
+               head_repository;
+               head_repository_id;
+               display_title;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "check_suite_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.check_suite_id)
+        |> Jsont.Object.mem "check_suite_node_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.check_suite_node_id)
+        |> Jsont.Object.mem "head_branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.head_branch)
+        |> Jsont.Object.mem "head_sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.head_sha)
+        |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "run_number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.run_number)
+        |> Jsont.Object.mem "run_attempt" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.run_attempt)
+        |> Jsont.Object.mem "referenced_workflows"
+             (Jsont.option (Jsont.list Referenced_workflow.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.referenced_workflows)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "status" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "conclusion" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.conclusion)
+        |> Jsont.Object.mem "workflow_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.workflow_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "pull_requests"
+             (Jsont.option
+                (Jsont.list Schemas_a1779a0a.Pull_request_minimal.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.pull_requests)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "actor"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "triggering_actor"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.triggering_actor)
+        |> Jsont.Object.mem "run_started_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.run_started_at)
+        |> Jsont.Object.mem "jobs_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.jobs_url)
+        |> Jsont.Object.mem "logs_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.logs_url)
+        |> Jsont.Object.mem "check_suite_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.check_suite_url)
+        |> Jsont.Object.mem "artifacts_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.artifacts_url)
+        |> Jsont.Object.mem "cancel_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.cancel_url)
+        |> Jsont.Object.mem "rerun_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rerun_url)
+        |> Jsont.Object.mem "previous_attempt_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_attempt_url)
+        |> Jsont.Object.mem "workflow_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.workflow_url)
+        |> Jsont.Object.mem "head_commit"
+             (Jsont.option Schemas_0cc17e76.Simple_commit.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.head_commit)
+        |> Jsont.Object.mem "repository"
+             Schemas_bcba3c72.Minimal_repository.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "head_repository"
+             Schemas_bcba3c72.Minimal_repository.jsont ~enc:(fun (r : t) ->
+               r.head_repository)
+        |> Jsont.Object.mem "head_repository_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.head_repository_id)
+        |> Jsont.Object.mem "display_title"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?name ~node_id ?check_suite_id ?check_suite_node_id ?head_branch
       ~head_sha ~path ~run_number ?run_attempt ?referenced_workflows ~event
@@ -3396,33 +3678,35 @@ module Environment_approvals_environments_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Environment_approvals_environments_item"
-      (fun id node_id name url html_url created_at updated_at ->
-        { id; node_id; name; url; html_url; created_at; updated_at })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Environment_approvals_environments_item"
+           (fun id node_id name url html_url created_at updated_at ->
+             { id; node_id; name; url; html_url; created_at; updated_at })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?node_id ?name ?url ?html_url ?created_at ?updated_at () =
     { id; node_id; name; url; html_url; created_at; updated_at }
@@ -3444,8 +3728,10 @@ module Environment_approvals_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Environment_approvals_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Environment_approvals_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Environment_approvals = struct
@@ -3457,21 +3743,23 @@ module Environment_approvals = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Environment_approvals"
-      (fun environments state user comment ->
-        { environments; state; user; comment })
-    |> Jsont.Object.mem "environments"
-         (Openapi_runtime.lenient []
-            (Jsont.list Environment_approvals_environments_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.environments)
-    |> Jsont.Object.mem "state" Environment_approvals_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "user" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "comment" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Environment_approvals"
+           (fun environments state user comment ->
+             { environments; state; user; comment })
+        |> Jsont.Object.mem "environments"
+             (Openapi_runtime.lenient []
+                (Jsont.list Environment_approvals_environments_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.environments)
+        |> Jsont.Object.mem "state" Environment_approvals_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "user" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "comment" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~environments ~state ~user ~comment () =
     { environments; state; user; comment }
@@ -3481,14 +3769,16 @@ module Review_custom_gates_comment_required = struct
   type t = { environment_name : string; comment : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Review_custom_gates_comment_required"
-      (fun environment_name comment -> { environment_name; comment })
-    |> Jsont.Object.mem "environment_name"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.environment_name)
-    |> Jsont.Object.mem "comment" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Review_custom_gates_comment_required"
+           (fun environment_name comment -> { environment_name; comment })
+        |> Jsont.Object.mem "environment_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.environment_name)
+        |> Jsont.Object.mem "comment" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~environment_name ~comment () = { environment_name; comment }
 end
@@ -3507,8 +3797,10 @@ module Review_custom_gates_state_required_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Review_custom_gates_state_required_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Review_custom_gates_state_required_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Review_custom_gates_state_required = struct
@@ -3519,18 +3811,21 @@ module Review_custom_gates_state_required = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Review_custom_gates_state_required"
-      (fun environment_name state comment ->
-        { environment_name; state; comment })
-    |> Jsont.Object.mem "environment_name"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.environment_name)
-    |> Jsont.Object.mem "state" Review_custom_gates_state_required_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Review_custom_gates_state_required"
+           (fun environment_name state comment ->
+             { environment_name; state; comment })
+        |> Jsont.Object.mem "environment_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.environment_name)
+        |> Jsont.Object.mem "state"
+             Review_custom_gates_state_required_state.jsont ~enc:(fun (r : t) ->
+               r.state)
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~environment_name ~state ?comment () =
     { environment_name; state; comment }
@@ -3546,24 +3841,27 @@ module Pending_deployment_environment = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pending_deployment_environment"
-      (fun id node_id name url html_url -> { id; node_id; name; url; html_url })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pending_deployment_environment"
+           (fun id node_id name url html_url ->
+             { id; node_id; name; url; html_url })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?node_id ?name ?url ?html_url () =
     { id; node_id; name; url; html_url }
@@ -3579,38 +3877,41 @@ module Pending_deployment = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pending_deployment"
-      (fun
-        environment
-        wait_timer
-        wait_timer_started_at
-        current_user_can_approve
-        reviewers
-      ->
-        {
-          environment;
-          wait_timer;
-          wait_timer_started_at;
-          current_user_can_approve;
-          reviewers;
-        })
-    |> Jsont.Object.mem "environment" Pending_deployment_environment.jsont
-         ~enc:(fun (r : t) -> r.environment)
-    |> Jsont.Object.mem "wait_timer" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.wait_timer)
-    |> Jsont.Object.mem "wait_timer_started_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wait_timer_started_at)
-    |> Jsont.Object.mem "current_user_can_approve"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.current_user_can_approve)
-    |> Jsont.Object.mem "reviewers"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_15e226ac.Pending_deployment_reviewers_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.reviewers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pending_deployment"
+           (fun
+             environment
+             wait_timer
+             wait_timer_started_at
+             current_user_can_approve
+             reviewers
+           ->
+             {
+               environment;
+               wait_timer;
+               wait_timer_started_at;
+               current_user_can_approve;
+               reviewers;
+             })
+        |> Jsont.Object.mem "environment" Pending_deployment_environment.jsont
+             ~enc:(fun (r : t) -> r.environment)
+        |> Jsont.Object.mem "wait_timer" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.wait_timer)
+        |> Jsont.Object.mem "wait_timer_started_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wait_timer_started_at)
+        |> Jsont.Object.mem "current_user_can_approve"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.current_user_can_approve)
+        |> Jsont.Object.mem "reviewers"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Schemas_15e226ac.Pending_deployment_reviewers_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.reviewers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~environment ~wait_timer ?wait_timer_started_at
       ~current_user_can_approve ~reviewers () =
@@ -3627,15 +3928,18 @@ module Workflow_run_usage_billable_macos_job_runs_item = struct
   type t = { job_id : int64; duration_ms : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workflow_run_usage_billable_macos_job_runs_item"
-      (fun job_id duration_ms -> { job_id; duration_ms })
-    |> Jsont.Object.mem "job_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.job_id)
-    |> Jsont.Object.mem "duration_ms"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.duration_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Workflow_run_usage_billable_macos_job_runs_item"
+           (fun job_id duration_ms -> { job_id; duration_ms })
+        |> Jsont.Object.mem "job_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.job_id)
+        |> Jsont.Object.mem "duration_ms"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.duration_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~job_id ~duration_ms () = { job_id; duration_ms }
 end
@@ -3648,19 +3952,22 @@ module Workflow_run_usage_billable_macos = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workflow_run_usage_billable_macos"
-      (fun total_ms jobs job_runs -> { total_ms; jobs; job_runs })
-    |> Jsont.Object.mem "total_ms"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.total_ms)
-    |> Jsont.Object.mem "jobs" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.jobs)
-    |> Jsont.Object.mem "job_runs"
-         (Jsont.option
-            (Jsont.list Workflow_run_usage_billable_macos_job_runs_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.job_runs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workflow_run_usage_billable_macos"
+           (fun total_ms jobs job_runs -> { total_ms; jobs; job_runs })
+        |> Jsont.Object.mem "total_ms"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.total_ms)
+        |> Jsont.Object.mem "jobs" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.jobs)
+        |> Jsont.Object.mem "job_runs"
+             (Jsont.option
+                (Jsont.list
+                   Workflow_run_usage_billable_macos_job_runs_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.job_runs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_ms ~jobs ?job_runs () = { total_ms; jobs; job_runs }
 end
@@ -3673,21 +3980,23 @@ module Workflow_run_usage_billable = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workflow_run_usage_billable"
-      (fun ubuntu macos windows -> { ubuntu; macos; windows })
-    |> Jsont.Object.mem "UBUNTU"
-         (Jsont.option Workflow_run_usage_billable_macos.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ubuntu)
-    |> Jsont.Object.mem "MACOS"
-         (Jsont.option Workflow_run_usage_billable_macos.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.macos)
-    |> Jsont.Object.mem "WINDOWS"
-         (Jsont.option Workflow_run_usage_billable_macos.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.windows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workflow_run_usage_billable"
+           (fun ubuntu macos windows -> { ubuntu; macos; windows })
+        |> Jsont.Object.mem "UBUNTU"
+             (Jsont.option Workflow_run_usage_billable_macos.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ubuntu)
+        |> Jsont.Object.mem "MACOS"
+             (Jsont.option Workflow_run_usage_billable_macos.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.macos)
+        |> Jsont.Object.mem "WINDOWS"
+             (Jsont.option Workflow_run_usage_billable_macos.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.windows)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ubuntu ?macos ?windows () = { ubuntu; macos; windows }
 end

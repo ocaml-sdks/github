@@ -9,24 +9,29 @@ module Campaign_state = struct
   let to_string = function Open -> "open" | Closed -> "closed" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Campaign_state" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Campaign_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Campaign_summary_alert_stats = struct
   type t = { open_count : int; closed_count : int; in_progress_count : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Campaign_summary_alert_stats"
-      (fun open_count closed_count in_progress_count ->
-        { open_count; closed_count; in_progress_count })
-    |> Jsont.Object.mem "open_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.open_count)
-    |> Jsont.Object.mem "closed_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.closed_count)
-    |> Jsont.Object.mem "in_progress_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.in_progress_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Campaign_summary_alert_stats"
+           (fun open_count closed_count in_progress_count ->
+             { open_count; closed_count; in_progress_count })
+        |> Jsont.Object.mem "open_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.open_count)
+        |> Jsont.Object.mem "closed_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.closed_count)
+        |> Jsont.Object.mem "in_progress_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.in_progress_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~open_count ~closed_count ~in_progress_count () =
     { open_count; closed_count; in_progress_count }
@@ -50,82 +55,85 @@ module Campaign_summary = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Campaign_summary"
-      (fun
-        number
-        created_at
-        updated_at
-        name
-        description
-        managers
-        team_managers
-        published_at
-        ends_at
-        closed_at
-        state
-        contact_link
-        alert_stats
-      ->
-        {
-          number;
-          created_at;
-          updated_at;
-          name;
-          description;
-          managers;
-          team_managers;
-          published_at;
-          ends_at;
-          closed_at;
-          state;
-          contact_link;
-          alert_stats;
-        })
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "managers"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_9dead1de.Simple_user.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.managers)
-    |> Jsont.Object.mem "team_managers"
-         (Jsont.option (Jsont.list Schemas_29f80392.Team.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.team_managers)
-    |> Jsont.Object.mem "published_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.published_at)
-    |> Jsont.Object.mem "ends_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ends_at)
-    |> Jsont.Object.mem "closed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.closed_at)
-    |> Jsont.Object.mem "state" Campaign_state.jsont ~enc:(fun (r : t) ->
-        r.state)
-    |> Jsont.Object.mem "contact_link" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.contact_link)
-    |> Jsont.Object.mem "alert_stats"
-         (Jsont.option Campaign_summary_alert_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alert_stats)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Campaign_summary"
+           (fun
+             number
+             created_at
+             updated_at
+             name
+             description
+             managers
+             team_managers
+             published_at
+             ends_at
+             closed_at
+             state
+             contact_link
+             alert_stats
+           ->
+             {
+               number;
+               created_at;
+               updated_at;
+               name;
+               description;
+               managers;
+               team_managers;
+               published_at;
+               ends_at;
+               closed_at;
+               state;
+               contact_link;
+               alert_stats;
+             })
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "managers"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_9dead1de.Simple_user.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.managers)
+        |> Jsont.Object.mem "team_managers"
+             (Jsont.option (Jsont.list Schemas_29f80392.Team.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.team_managers)
+        |> Jsont.Object.mem "published_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.published_at)
+        |> Jsont.Object.mem "ends_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ends_at)
+        |> Jsont.Object.mem "closed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.closed_at)
+        |> Jsont.Object.mem "state" Campaign_state.jsont ~enc:(fun (r : t) ->
+            r.state)
+        |> Jsont.Object.mem "contact_link" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.contact_link)
+        |> Jsont.Object.mem "alert_stats"
+             (Jsont.option Campaign_summary_alert_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alert_stats)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~number ?created_at ?updated_at ?name ~description ~managers
       ?team_managers ?published_at ?ends_at ?closed_at ~state ?contact_link

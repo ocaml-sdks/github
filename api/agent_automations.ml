@@ -6,15 +6,18 @@ module List_automations_item_repository = struct
   type t = { id : int64; owner : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_repository"
-      (fun id owner name -> { id; owner; name })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "owner" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_automations_item_repository"
+           (fun id owner name -> { id; owner; name })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "owner" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~owner ~name () = { id; owner; name }
 end
@@ -33,8 +36,10 @@ module List_automations_item_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_automations_item_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_automations_item_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_automations_item_triggers_interval_cadence_item = struct
@@ -53,8 +58,10 @@ module List_automations_item_triggers_interval_cadence_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_automations_item_triggers_interval_cadence_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_automations_item_triggers_interval_cadence_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_automations_item_triggers_interval_write_scope = struct
@@ -71,8 +78,10 @@ module List_automations_item_triggers_interval_write_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_automations_item_triggers_interval_write_scope"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_automations_item_triggers_interval_write_scope"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_automations_item_triggers_interval = struct
@@ -86,46 +95,49 @@ module List_automations_item_triggers_interval = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_interval"
-      (fun
-        cadence
-        hour_utc
-        day_of_week
-        minute_utc
-        write_scope
-        allow_copilot_triggers
-      ->
-        {
-          cadence;
-          hour_utc;
-          day_of_week;
-          minute_utc;
-          write_scope;
-          allow_copilot_triggers;
-        })
-    |> Jsont.Object.mem "cadence"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               List_automations_item_triggers_interval_cadence_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.cadence)
-    |> Jsont.Object.mem "hour_utc" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hour_utc)
-    |> Jsont.Object.mem "day_of_week" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.day_of_week)
-    |> Jsont.Object.mem "minute_utc" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minute_utc)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option List_automations_item_triggers_interval_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_automations_item_triggers_interval"
+           (fun
+             cadence
+             hour_utc
+             day_of_week
+             minute_utc
+             write_scope
+             allow_copilot_triggers
+           ->
+             {
+               cadence;
+               hour_utc;
+               day_of_week;
+               minute_utc;
+               write_scope;
+               allow_copilot_triggers;
+             })
+        |> Jsont.Object.mem "cadence"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   List_automations_item_triggers_interval_cadence_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.cadence)
+        |> Jsont.Object.mem "hour_utc" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hour_utc)
+        |> Jsont.Object.mem "day_of_week" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.day_of_week)
+        |> Jsont.Object.mem "minute_utc" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.minute_utc)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_interval_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cadence ?hour_utc ?day_of_week ?minute_utc ?write_scope
       ?allow_copilot_triggers () =
@@ -153,8 +165,11 @@ module List_automations_item_triggers_issue_closed_write_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_automations_item_triggers_issue_closed_write_scope"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"List_automations_item_triggers_issue_closed_write_scope"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_automations_item_triggers_issue_closed = struct
@@ -166,21 +181,23 @@ module List_automations_item_triggers_issue_closed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_issue_closed"
-      (fun query write_scope allow_copilot_triggers ->
-        { query; write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_automations_item_triggers_issue_closed"
+           (fun query write_scope allow_copilot_triggers ->
+             { query; write_scope; allow_copilot_triggers })
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?query ?write_scope ?allow_copilot_triggers () =
     { query; write_scope; allow_copilot_triggers }
@@ -196,25 +213,27 @@ module List_automations_item_triggers_issue_labeled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_issue_labeled"
-      (fun query labels write_scope allow_copilot_triggers ->
-        { query; labels; write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_automations_item_triggers_issue_labeled"
+           (fun query labels write_scope allow_copilot_triggers ->
+             { query; labels; write_scope; allow_copilot_triggers })
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?query ?labels ?write_scope ?allow_copilot_triggers () =
     { query; labels; write_scope; allow_copilot_triggers }
@@ -231,29 +250,38 @@ module List_automations_item_triggers_workflow_run = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_workflow_run"
-      (fun workflows conclusions query write_scope allow_copilot_triggers ->
-        { workflows; conclusions; query; write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "workflows"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.workflows)
-    |> Jsont.Object.mem "conclusions"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.conclusions)
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_automations_item_triggers_workflow_run"
+           (fun
+             workflows conclusions query write_scope allow_copilot_triggers ->
+             {
+               workflows;
+               conclusions;
+               query;
+               write_scope;
+               allow_copilot_triggers;
+             })
+        |> Jsont.Object.mem "workflows"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.workflows)
+        |> Jsont.Object.mem "conclusions"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.conclusions)
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~workflows ~conclusions ?query ?write_scope ?allow_copilot_triggers
       () =
@@ -270,25 +298,28 @@ module List_automations_item_triggers_pull_request_closed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_pull_request_closed"
-      (fun query paths write_scope allow_copilot_triggers ->
-        { query; paths; write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "paths"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.paths)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_automations_item_triggers_pull_request_closed"
+           (fun query paths write_scope allow_copilot_triggers ->
+             { query; paths; write_scope; allow_copilot_triggers })
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "paths"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.paths)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?query ?paths ?write_scope ?allow_copilot_triggers () =
     { query; paths; write_scope; allow_copilot_triggers }
@@ -304,24 +335,26 @@ module List_automations_item_triggers_issue_comment = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_issue_comment"
-      (fun query body_substring write_scope allow_copilot_triggers ->
-        { query; body_substring; write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "body_substring" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_substring)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_automations_item_triggers_issue_comment"
+           (fun query body_substring write_scope allow_copilot_triggers ->
+             { query; body_substring; write_scope; allow_copilot_triggers })
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "body_substring" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_substring)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?query ?body_substring ?write_scope ?allow_copilot_triggers () =
     { query; body_substring; write_scope; allow_copilot_triggers }
@@ -342,10 +375,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "List_automations_item_triggers_pull_request_comment_comment_types_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "List_automations_item_triggers_pull_request_comment_comment_types_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_automations_item_triggers_pull_request_comment = struct
@@ -362,49 +397,52 @@ module List_automations_item_triggers_pull_request_comment = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_pull_request_comment"
-      (fun
-        comment_types
-        query
-        paths
-        body_substring
-        write_scope
-        allow_copilot_triggers
-      ->
-        {
-          comment_types;
-          query;
-          paths;
-          body_substring;
-          write_scope;
-          allow_copilot_triggers;
-        })
-    |> Jsont.Object.mem "comment_types"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               List_automations_item_triggers_pull_request_comment_comment_types_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.comment_types)
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "paths"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.paths)
-    |> Jsont.Object.mem "body_substring" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_substring)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_automations_item_triggers_pull_request_comment"
+           (fun
+             comment_types
+             query
+             paths
+             body_substring
+             write_scope
+             allow_copilot_triggers
+           ->
+             {
+               comment_types;
+               query;
+               paths;
+               body_substring;
+               write_scope;
+               allow_copilot_triggers;
+             })
+        |> Jsont.Object.mem "comment_types"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   List_automations_item_triggers_pull_request_comment_comment_types_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.comment_types)
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "paths"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.paths)
+        |> Jsont.Object.mem "body_substring" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_substring)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~comment_types ?query ?paths ?body_substring ?write_scope
       ?allow_copilot_triggers () =
@@ -428,25 +466,28 @@ module List_automations_item_triggers_discussion_opened = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_discussion_opened"
-      (fun categories body_substring write_scope allow_copilot_triggers ->
-        { categories; body_substring; write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "categories"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.categories)
-    |> Jsont.Object.mem "body_substring" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_substring)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_automations_item_triggers_discussion_opened"
+           (fun categories body_substring write_scope allow_copilot_triggers ->
+             { categories; body_substring; write_scope; allow_copilot_triggers })
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "body_substring" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_substring)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?categories ?body_substring ?write_scope ?allow_copilot_triggers () =
     { categories; body_substring; write_scope; allow_copilot_triggers }
@@ -467,10 +508,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "List_automations_item_triggers_discussion_comment_comment_types_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "List_automations_item_triggers_discussion_comment_comment_types_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_automations_item_triggers_discussion_comment = struct
@@ -487,44 +530,47 @@ module List_automations_item_triggers_discussion_comment = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_discussion_comment"
-      (fun
-        comment_types
-        categories
-        body_substring
-        write_scope
-        allow_copilot_triggers
-      ->
-        {
-          comment_types;
-          categories;
-          body_substring;
-          write_scope;
-          allow_copilot_triggers;
-        })
-    |> Jsont.Object.mem "comment_types"
-         (Jsont.option
-            (Jsont.list
-               List_automations_item_triggers_discussion_comment_comment_types_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment_types)
-    |> Jsont.Object.mem "categories"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.categories)
-    |> Jsont.Object.mem "body_substring" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_substring)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_automations_item_triggers_discussion_comment"
+           (fun
+             comment_types
+             categories
+             body_substring
+             write_scope
+             allow_copilot_triggers
+           ->
+             {
+               comment_types;
+               categories;
+               body_substring;
+               write_scope;
+               allow_copilot_triggers;
+             })
+        |> Jsont.Object.mem "comment_types"
+             (Jsont.option
+                (Jsont.list
+                   List_automations_item_triggers_discussion_comment_comment_types_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment_types)
+        |> Jsont.Object.mem "categories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.categories)
+        |> Jsont.Object.mem "body_substring" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_substring)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?comment_types ?categories ?body_substring ?write_scope
       ?allow_copilot_triggers () =
@@ -547,25 +593,27 @@ module List_automations_item_triggers_issue_assigned = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_issue_assigned"
-      (fun query assignees write_scope allow_copilot_triggers ->
-        { query; assignees; write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "assignees"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignees)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_automations_item_triggers_issue_assigned"
+           (fun query assignees write_scope allow_copilot_triggers ->
+             { query; assignees; write_scope; allow_copilot_triggers })
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "assignees"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignees)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?query ?assignees ?write_scope ?allow_copilot_triggers () =
     { query; assignees; write_scope; allow_copilot_triggers }
@@ -582,30 +630,32 @@ module List_automations_item_triggers_pull_request_assigned = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_automations_item_triggers_pull_request_assigned"
-      (fun query paths assignees write_scope allow_copilot_triggers ->
-        { query; paths; assignees; write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "paths"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.paths)
-    |> Jsont.Object.mem "assignees"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignees)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_automations_item_triggers_pull_request_assigned"
+           (fun query paths assignees write_scope allow_copilot_triggers ->
+             { query; paths; assignees; write_scope; allow_copilot_triggers })
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "paths"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.paths)
+        |> Jsont.Object.mem "assignees"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignees)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?query ?paths ?assignees ?write_scope ?allow_copilot_triggers () =
     { query; paths; assignees; write_scope; allow_copilot_triggers }
@@ -622,29 +672,32 @@ module List_automations_item_triggers_pull_request_labeled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_pull_request_labeled"
-      (fun query paths labels write_scope allow_copilot_triggers ->
-        { query; paths; labels; write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "paths"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.paths)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_automations_item_triggers_pull_request_labeled"
+           (fun query paths labels write_scope allow_copilot_triggers ->
+             { query; paths; labels; write_scope; allow_copilot_triggers })
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "paths"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.paths)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?query ?paths ?labels ?write_scope ?allow_copilot_triggers () =
     { query; paths; labels; write_scope; allow_copilot_triggers }
@@ -667,10 +720,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "List_automations_item_triggers_pull_request_review_submitted_states_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "List_automations_item_triggers_pull_request_review_submitted_states_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_automations_item_triggers_pull_request_review_submitted = struct
@@ -686,33 +741,35 @@ module List_automations_item_triggers_pull_request_review_submitted = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_automations_item_triggers_pull_request_review_submitted"
-      (fun query paths states write_scope allow_copilot_triggers ->
-        { query; paths; states; write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.query)
-    |> Jsont.Object.mem "paths"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.paths)
-    |> Jsont.Object.mem "states"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               List_automations_item_triggers_pull_request_review_submitted_states_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.states)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_automations_item_triggers_pull_request_review_submitted"
+           (fun query paths states write_scope allow_copilot_triggers ->
+             { query; paths; states; write_scope; allow_copilot_triggers })
+        |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.query)
+        |> Jsont.Object.mem "paths"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.paths)
+        |> Jsont.Object.mem "states"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   List_automations_item_triggers_pull_request_review_submitted_states_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.states)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?query ?paths ~states ?write_scope ?allow_copilot_triggers () =
     { query; paths; states; write_scope; allow_copilot_triggers }
@@ -727,22 +784,25 @@ module List_automations_item_triggers_automation_completed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_automation_completed"
-      (fun automation_ids write_scope allow_copilot_triggers ->
-        { automation_ids; write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "automation_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.automation_ids)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_automations_item_triggers_automation_completed"
+           (fun automation_ids write_scope allow_copilot_triggers ->
+             { automation_ids; write_scope; allow_copilot_triggers })
+        |> Jsont.Object.mem "automation_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.automation_ids)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~automation_ids ?write_scope ?allow_copilot_triggers () =
     { automation_ids; write_scope; allow_copilot_triggers }
@@ -764,9 +824,11 @@ module List_automations_item_triggers_automation_failed_reasons_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"List_automations_item_triggers_automation_failed_reasons_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"List_automations_item_triggers_automation_failed_reasons_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_automations_item_triggers_automation_failed = struct
@@ -781,29 +843,32 @@ module List_automations_item_triggers_automation_failed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_automation_failed"
-      (fun automation_ids reasons write_scope allow_copilot_triggers ->
-        { automation_ids; reasons; write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "automation_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.automation_ids)
-    |> Jsont.Object.mem "reasons"
-         (Jsont.option
-            (Jsont.list
-               List_automations_item_triggers_automation_failed_reasons_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reasons)
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_automations_item_triggers_automation_failed"
+           (fun automation_ids reasons write_scope allow_copilot_triggers ->
+             { automation_ids; reasons; write_scope; allow_copilot_triggers })
+        |> Jsont.Object.mem "automation_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.automation_ids)
+        |> Jsont.Object.mem "reasons"
+             (Jsont.option
+                (Jsont.list
+                   List_automations_item_triggers_automation_failed_reasons_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reasons)
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~automation_ids ?reasons ?write_scope ?allow_copilot_triggers () =
     { automation_ids; reasons; write_scope; allow_copilot_triggers }
@@ -817,18 +882,21 @@ module List_automations_item_triggers_dependabot_alert = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers_dependabot_alert"
-      (fun write_scope allow_copilot_triggers ->
-        { write_scope; allow_copilot_triggers })
-    |> Jsont.Object.mem "write_scope"
-         (Jsont.option
-            List_automations_item_triggers_issue_closed_write_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.write_scope)
-    |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_copilot_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_automations_item_triggers_dependabot_alert"
+           (fun write_scope allow_copilot_triggers ->
+             { write_scope; allow_copilot_triggers })
+        |> Jsont.Object.mem "write_scope"
+             (Jsont.option
+                List_automations_item_triggers_issue_closed_write_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.write_scope)
+        |> Jsont.Object.mem "allow_copilot_triggers" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_copilot_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?write_scope ?allow_copilot_triggers () =
     { write_scope; allow_copilot_triggers }
@@ -895,212 +963,234 @@ module List_automations_item_triggers = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_triggers"
-      (fun
-        interval
-        issue_opened
-        issue_labeled
-        workflow_run
-        pull_request_opened
-        pull_request_synchronize
-        pull_request_merged
-        issue_comment
-        pull_request_comment
-        discussion_opened
-        discussion_updated
-        discussion_comment
-        issue_assigned
-        pull_request_assigned
-        sub_issue_added
-        pull_request_ready_for_review
-        pull_request_labeled
-        pull_request_merge_conflict
-        pull_request_review_submitted
-        pull_request_review_requested
-        issue_closed
-        issue_reopened
-        pull_request_closed
-        pull_request_reopened
-        pull_request_converted_to_draft
-        pull_request_review_dismissed
-        pull_request_review_thread_resolved
-        pull_request_review_thread_unresolved
-        automation_completed
-        automation_failed
-        code_scanning_alert
-        secret_scanning_alert
-        dependabot_alert
-      ->
-        {
-          interval;
-          issue_opened;
-          issue_labeled;
-          workflow_run;
-          pull_request_opened;
-          pull_request_synchronize;
-          pull_request_merged;
-          issue_comment;
-          pull_request_comment;
-          discussion_opened;
-          discussion_updated;
-          discussion_comment;
-          issue_assigned;
-          pull_request_assigned;
-          sub_issue_added;
-          pull_request_ready_for_review;
-          pull_request_labeled;
-          pull_request_merge_conflict;
-          pull_request_review_submitted;
-          pull_request_review_requested;
-          issue_closed;
-          issue_reopened;
-          pull_request_closed;
-          pull_request_reopened;
-          pull_request_converted_to_draft;
-          pull_request_review_dismissed;
-          pull_request_review_thread_resolved;
-          pull_request_review_thread_unresolved;
-          automation_completed;
-          automation_failed;
-          code_scanning_alert;
-          secret_scanning_alert;
-          dependabot_alert;
-        })
-    |> Jsont.Object.mem "interval"
-         (Jsont.option List_automations_item_triggers_interval.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interval)
-    |> Jsont.Object.mem "issue_opened"
-         (Jsont.option List_automations_item_triggers_issue_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_opened)
-    |> Jsont.Object.mem "issue_labeled"
-         (Jsont.option List_automations_item_triggers_issue_labeled.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_labeled)
-    |> Jsont.Object.mem "workflow_run"
-         (Jsont.option List_automations_item_triggers_workflow_run.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflow_run)
-    |> Jsont.Object.mem "pull_request_opened"
-         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_opened)
-    |> Jsont.Object.mem "pull_request_synchronize"
-         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_synchronize)
-    |> Jsont.Object.mem "pull_request_merged"
-         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_merged)
-    |> Jsont.Object.mem "issue_comment"
-         (Jsont.option List_automations_item_triggers_issue_comment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_comment)
-    |> Jsont.Object.mem "pull_request_comment"
-         (Jsont.option List_automations_item_triggers_pull_request_comment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_comment)
-    |> Jsont.Object.mem "discussion_opened"
-         (Jsont.option List_automations_item_triggers_discussion_opened.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discussion_opened)
-    |> Jsont.Object.mem "discussion_updated"
-         (Jsont.option List_automations_item_triggers_discussion_opened.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discussion_updated)
-    |> Jsont.Object.mem "discussion_comment"
-         (Jsont.option List_automations_item_triggers_discussion_comment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discussion_comment)
-    |> Jsont.Object.mem "issue_assigned"
-         (Jsont.option List_automations_item_triggers_issue_assigned.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_assigned)
-    |> Jsont.Object.mem "pull_request_assigned"
-         (Jsont.option
-            List_automations_item_triggers_pull_request_assigned.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_assigned)
-    |> Jsont.Object.mem "sub_issue_added"
-         (Jsont.option List_automations_item_triggers_issue_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_issue_added)
-    |> Jsont.Object.mem "pull_request_ready_for_review"
-         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_ready_for_review)
-    |> Jsont.Object.mem "pull_request_labeled"
-         (Jsont.option List_automations_item_triggers_pull_request_labeled.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_labeled)
-    |> Jsont.Object.mem "pull_request_merge_conflict"
-         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_merge_conflict)
-    |> Jsont.Object.mem "pull_request_review_submitted"
-         (Jsont.option
-            List_automations_item_triggers_pull_request_review_submitted.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_review_submitted)
-    |> Jsont.Object.mem "pull_request_review_requested"
-         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_review_requested)
-    |> Jsont.Object.mem "issue_closed"
-         (Jsont.option List_automations_item_triggers_issue_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_closed)
-    |> Jsont.Object.mem "issue_reopened"
-         (Jsont.option List_automations_item_triggers_issue_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_reopened)
-    |> Jsont.Object.mem "pull_request_closed"
-         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_closed)
-    |> Jsont.Object.mem "pull_request_reopened"
-         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_reopened)
-    |> Jsont.Object.mem "pull_request_converted_to_draft"
-         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_converted_to_draft)
-    |> Jsont.Object.mem "pull_request_review_dismissed"
-         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_review_dismissed)
-    |> Jsont.Object.mem "pull_request_review_thread_resolved"
-         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_review_thread_resolved)
-    |> Jsont.Object.mem "pull_request_review_thread_unresolved"
-         (Jsont.option List_automations_item_triggers_pull_request_closed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_review_thread_unresolved)
-    |> Jsont.Object.mem "automation_completed"
-         (Jsont.option List_automations_item_triggers_automation_completed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.automation_completed)
-    |> Jsont.Object.mem "automation_failed"
-         (Jsont.option List_automations_item_triggers_automation_failed.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.automation_failed)
-    |> Jsont.Object.mem "code_scanning_alert"
-         (Jsont.option List_automations_item_triggers_dependabot_alert.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code_scanning_alert)
-    |> Jsont.Object.mem "secret_scanning_alert"
-         (Jsont.option List_automations_item_triggers_dependabot_alert.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_scanning_alert)
-    |> Jsont.Object.mem "dependabot_alert"
-         (Jsont.option List_automations_item_triggers_dependabot_alert.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependabot_alert)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_automations_item_triggers"
+           (fun
+             interval
+             issue_opened
+             issue_labeled
+             workflow_run
+             pull_request_opened
+             pull_request_synchronize
+             pull_request_merged
+             issue_comment
+             pull_request_comment
+             discussion_opened
+             discussion_updated
+             discussion_comment
+             issue_assigned
+             pull_request_assigned
+             sub_issue_added
+             pull_request_ready_for_review
+             pull_request_labeled
+             pull_request_merge_conflict
+             pull_request_review_submitted
+             pull_request_review_requested
+             issue_closed
+             issue_reopened
+             pull_request_closed
+             pull_request_reopened
+             pull_request_converted_to_draft
+             pull_request_review_dismissed
+             pull_request_review_thread_resolved
+             pull_request_review_thread_unresolved
+             automation_completed
+             automation_failed
+             code_scanning_alert
+             secret_scanning_alert
+             dependabot_alert
+           ->
+             {
+               interval;
+               issue_opened;
+               issue_labeled;
+               workflow_run;
+               pull_request_opened;
+               pull_request_synchronize;
+               pull_request_merged;
+               issue_comment;
+               pull_request_comment;
+               discussion_opened;
+               discussion_updated;
+               discussion_comment;
+               issue_assigned;
+               pull_request_assigned;
+               sub_issue_added;
+               pull_request_ready_for_review;
+               pull_request_labeled;
+               pull_request_merge_conflict;
+               pull_request_review_submitted;
+               pull_request_review_requested;
+               issue_closed;
+               issue_reopened;
+               pull_request_closed;
+               pull_request_reopened;
+               pull_request_converted_to_draft;
+               pull_request_review_dismissed;
+               pull_request_review_thread_resolved;
+               pull_request_review_thread_unresolved;
+               automation_completed;
+               automation_failed;
+               code_scanning_alert;
+               secret_scanning_alert;
+               dependabot_alert;
+             })
+        |> Jsont.Object.mem "interval"
+             (Jsont.option List_automations_item_triggers_interval.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interval)
+        |> Jsont.Object.mem "issue_opened"
+             (Jsont.option List_automations_item_triggers_issue_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_opened)
+        |> Jsont.Object.mem "issue_labeled"
+             (Jsont.option List_automations_item_triggers_issue_labeled.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_labeled)
+        |> Jsont.Object.mem "workflow_run"
+             (Jsont.option List_automations_item_triggers_workflow_run.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflow_run)
+        |> Jsont.Object.mem "pull_request_opened"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_opened)
+        |> Jsont.Object.mem "pull_request_synchronize"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_synchronize)
+        |> Jsont.Object.mem "pull_request_merged"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_merged)
+        |> Jsont.Object.mem "issue_comment"
+             (Jsont.option List_automations_item_triggers_issue_comment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_comment)
+        |> Jsont.Object.mem "pull_request_comment"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_comment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_comment)
+        |> Jsont.Object.mem "discussion_opened"
+             (Jsont.option
+                List_automations_item_triggers_discussion_opened.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discussion_opened)
+        |> Jsont.Object.mem "discussion_updated"
+             (Jsont.option
+                List_automations_item_triggers_discussion_opened.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discussion_updated)
+        |> Jsont.Object.mem "discussion_comment"
+             (Jsont.option
+                List_automations_item_triggers_discussion_comment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discussion_comment)
+        |> Jsont.Object.mem "issue_assigned"
+             (Jsont.option List_automations_item_triggers_issue_assigned.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_assigned)
+        |> Jsont.Object.mem "pull_request_assigned"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_assigned.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_assigned)
+        |> Jsont.Object.mem "sub_issue_added"
+             (Jsont.option List_automations_item_triggers_issue_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sub_issue_added)
+        |> Jsont.Object.mem "pull_request_ready_for_review"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_ready_for_review)
+        |> Jsont.Object.mem "pull_request_labeled"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_labeled.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_labeled)
+        |> Jsont.Object.mem "pull_request_merge_conflict"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_merge_conflict)
+        |> Jsont.Object.mem "pull_request_review_submitted"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_review_submitted
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_review_submitted)
+        |> Jsont.Object.mem "pull_request_review_requested"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_review_requested)
+        |> Jsont.Object.mem "issue_closed"
+             (Jsont.option List_automations_item_triggers_issue_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_closed)
+        |> Jsont.Object.mem "issue_reopened"
+             (Jsont.option List_automations_item_triggers_issue_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_reopened)
+        |> Jsont.Object.mem "pull_request_closed"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_closed)
+        |> Jsont.Object.mem "pull_request_reopened"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_reopened)
+        |> Jsont.Object.mem "pull_request_converted_to_draft"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_converted_to_draft)
+        |> Jsont.Object.mem "pull_request_review_dismissed"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_review_dismissed)
+        |> Jsont.Object.mem "pull_request_review_thread_resolved"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_review_thread_resolved)
+        |> Jsont.Object.mem "pull_request_review_thread_unresolved"
+             (Jsont.option
+                List_automations_item_triggers_pull_request_closed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_review_thread_unresolved)
+        |> Jsont.Object.mem "automation_completed"
+             (Jsont.option
+                List_automations_item_triggers_automation_completed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.automation_completed)
+        |> Jsont.Object.mem "automation_failed"
+             (Jsont.option
+                List_automations_item_triggers_automation_failed.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.automation_failed)
+        |> Jsont.Object.mem "code_scanning_alert"
+             (Jsont.option List_automations_item_triggers_dependabot_alert.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code_scanning_alert)
+        |> Jsont.Object.mem "secret_scanning_alert"
+             (Jsont.option List_automations_item_triggers_dependabot_alert.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_scanning_alert)
+        |> Jsont.Object.mem "dependabot_alert"
+             (Jsont.option List_automations_item_triggers_dependabot_alert.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependabot_alert)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?interval ?issue_opened ?issue_labeled ?workflow_run
       ?pull_request_opened ?pull_request_synchronize ?pull_request_merged
@@ -1156,11 +1246,14 @@ module List_automations_item_created_by = struct
   type t = { id : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item_created_by" (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_automations_item_created_by" (fun id ->
+             { id })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -1183,78 +1276,81 @@ module List_automations_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automations_item"
-      (fun
-        tools
-        id
-        repository
-        name
-        enabled
-        type_
-        require_actor_write_permission
-        model
-        reasoning_effort
-        triggers
-        created_at
-        updated_at
-        created_by
-      ->
-        {
-          tools;
-          id;
-          repository;
-          name;
-          enabled;
-          type_;
-          require_actor_write_permission;
-          model;
-          reasoning_effort;
-          triggers;
-          created_at;
-          updated_at;
-          created_by;
-        })
-    |> Jsont.Object.mem "tools"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "repository" List_automations_item_repository.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "type" (Jsont.option List_automations_item_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "require_actor_write_permission"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_actor_write_permission)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "reasoning_effort" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reasoning_effort)
-    |> Jsont.Object.mem "triggers"
-         (Jsont.option List_automations_item_triggers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.triggers)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "created_by" List_automations_item_created_by.jsont
-         ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_automations_item"
+           (fun
+             tools
+             id
+             repository
+             name
+             enabled
+             type_
+             require_actor_write_permission
+             model
+             reasoning_effort
+             triggers
+             created_at
+             updated_at
+             created_by
+           ->
+             {
+               tools;
+               id;
+               repository;
+               name;
+               enabled;
+               type_;
+               require_actor_write_permission;
+               model;
+               reasoning_effort;
+               triggers;
+               created_at;
+               updated_at;
+               created_by;
+             })
+        |> Jsont.Object.mem "tools"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "repository" List_automations_item_repository.jsont
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "type"
+             (Jsont.option List_automations_item_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "require_actor_write_permission"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.require_actor_write_permission)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "reasoning_effort" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reasoning_effort)
+        |> Jsont.Object.mem "triggers"
+             (Jsont.option List_automations_item_triggers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.triggers)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "created_by" List_automations_item_created_by.jsont
+             ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?tools ~id ~repository ~name ?enabled ?type_
       ?require_actor_write_permission ?model ?reasoning_effort ?triggers
@@ -1289,7 +1385,9 @@ module Type = struct
     | Shared -> "shared"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"Type" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"Type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_repo_automation_tags_item = struct
@@ -1303,26 +1401,29 @@ module List_repo_automation_tags_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_repo_automation_tags_item"
-      (fun id name description version created_at updated_at ->
-        { id; name; description; version; created_at; updated_at })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_repo_automation_tags_item"
+           (fun id name description version created_at updated_at ->
+             { id; name; description; version; created_at; updated_at })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ~description ~version ?created_at ?updated_at () =
     { id; name; description; version; created_at; updated_at }
@@ -1336,18 +1437,20 @@ module Create_repo_automation_tag_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_repo_automation_tag_body"
-      (fun name description idempotency_key ->
-        { name; description; idempotency_key })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "idempotency_key"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.idempotency_key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_repo_automation_tag_body"
+           (fun name description idempotency_key ->
+             { name; description; idempotency_key })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "idempotency_key"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.idempotency_key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?description ~idempotency_key () =
     { name; description; idempotency_key }
@@ -1364,19 +1467,21 @@ module Update_repo_automation_tag_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_repo_automation_tag_body"
-      (fun name description expected_tag_version ->
-        { name; description; expected_tag_version })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "expected_tag_version"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.expected_tag_version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_repo_automation_tag_body"
+           (fun name description expected_tag_version ->
+             { name; description; expected_tag_version })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "expected_tag_version"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expected_tag_version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?description ~expected_tag_version () =
     { name; description; expected_tag_version }
@@ -1404,91 +1509,94 @@ module List_repo_automations_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_repo_automations_item"
-      (fun
-        tools
-        id
-        tag_ids
-        unavailable_tag_ids
-        tag_membership_version
-        name
-        enabled
-        type_
-        require_actor_write_permission
-        model
-        reasoning_effort
-        triggers
-        created_at
-        updated_at
-        created_by
-      ->
-        {
-          tools;
-          id;
-          tag_ids;
-          unavailable_tag_ids;
-          tag_membership_version;
-          name;
-          enabled;
-          type_;
-          require_actor_write_permission;
-          model;
-          reasoning_effort;
-          triggers;
-          created_at;
-          updated_at;
-          created_by;
-        })
-    |> Jsont.Object.mem "tools"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "tag_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag_ids)
-    |> Jsont.Object.mem "unavailable_tag_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unavailable_tag_ids)
-    |> Jsont.Object.mem "tag_membership_version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag_membership_version)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "type" (Jsont.option List_automations_item_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "require_actor_write_permission"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_actor_write_permission)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "reasoning_effort" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reasoning_effort)
-    |> Jsont.Object.mem "triggers"
-         (Jsont.option List_automations_item_triggers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.triggers)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "created_by" List_automations_item_created_by.jsont
-         ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_repo_automations_item"
+           (fun
+             tools
+             id
+             tag_ids
+             unavailable_tag_ids
+             tag_membership_version
+             name
+             enabled
+             type_
+             require_actor_write_permission
+             model
+             reasoning_effort
+             triggers
+             created_at
+             updated_at
+             created_by
+           ->
+             {
+               tools;
+               id;
+               tag_ids;
+               unavailable_tag_ids;
+               tag_membership_version;
+               name;
+               enabled;
+               type_;
+               require_actor_write_permission;
+               model;
+               reasoning_effort;
+               triggers;
+               created_at;
+               updated_at;
+               created_by;
+             })
+        |> Jsont.Object.mem "tools"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "tag_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag_ids)
+        |> Jsont.Object.mem "unavailable_tag_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unavailable_tag_ids)
+        |> Jsont.Object.mem "tag_membership_version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag_membership_version)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "type"
+             (Jsont.option List_automations_item_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "require_actor_write_permission"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.require_actor_write_permission)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "reasoning_effort" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reasoning_effort)
+        |> Jsont.Object.mem "triggers"
+             (Jsont.option List_automations_item_triggers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.triggers)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "created_by" List_automations_item_created_by.jsont
+             ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?tools ~id ?tag_ids ?unavailable_tag_ids ?tag_membership_version
       ~name ?enabled ?type_ ?require_actor_write_permission ?model
@@ -1526,8 +1634,10 @@ module Create_repo_automation_body_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_repo_automation_body_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_repo_automation_body_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_repo_automation_body = struct
@@ -1545,64 +1655,66 @@ module Create_repo_automation_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_repo_automation_body"
-      (fun
-        name
-        triggers
-        prompt
-        model
-        reasoning_effort
-        tools
-        enabled
-        type_
-        require_actor_write_permission
-        continuous_history
-      ->
-        {
-          name;
-          triggers;
-          prompt;
-          model;
-          reasoning_effort;
-          tools;
-          enabled;
-          type_;
-          require_actor_write_permission;
-          continuous_history;
-        })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "triggers"
-         (Jsont.option List_automations_item_triggers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.triggers)
-    |> Jsont.Object.mem "prompt" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "reasoning_effort" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reasoning_effort)
-    |> Jsont.Object.mem "tools"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Create_repo_automation_body_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "require_actor_write_permission"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_actor_write_permission)
-    |> Jsont.Object.mem "continuous_history" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.continuous_history)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_repo_automation_body"
+           (fun
+             name
+             triggers
+             prompt
+             model
+             reasoning_effort
+             tools
+             enabled
+             type_
+             require_actor_write_permission
+             continuous_history
+           ->
+             {
+               name;
+               triggers;
+               prompt;
+               model;
+               reasoning_effort;
+               tools;
+               enabled;
+               type_;
+               require_actor_write_permission;
+               continuous_history;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "triggers"
+             (Jsont.option List_automations_item_triggers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.triggers)
+        |> Jsont.Object.mem "prompt" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "reasoning_effort" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reasoning_effort)
+        |> Jsont.Object.mem "tools"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Create_repo_automation_body_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "require_actor_write_permission"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.require_actor_write_permission)
+        |> Jsont.Object.mem "continuous_history" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.continuous_history)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?triggers ~prompt ?model ?reasoning_effort ?tools ?enabled
       ?type_ ?require_actor_write_permission ?continuous_history () =
@@ -1642,100 +1754,103 @@ module Create_repo_automation_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_repo_automation_response"
-      (fun
-        id
-        tag_ids
-        unavailable_tag_ids
-        tag_membership_version
-        name
-        enabled
-        type_
-        require_actor_write_permission
-        continuous_history
-        triggers
-        prompt
-        tools
-        model
-        reasoning_effort
-        created_at
-        updated_at
-        created_by
-      ->
-        {
-          id;
-          tag_ids;
-          unavailable_tag_ids;
-          tag_membership_version;
-          name;
-          enabled;
-          type_;
-          require_actor_write_permission;
-          continuous_history;
-          triggers;
-          prompt;
-          tools;
-          model;
-          reasoning_effort;
-          created_at;
-          updated_at;
-          created_by;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "tag_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag_ids)
-    |> Jsont.Object.mem "unavailable_tag_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unavailable_tag_ids)
-    |> Jsont.Object.mem "tag_membership_version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag_membership_version)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "type" (Jsont.option List_automations_item_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "require_actor_write_permission"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_actor_write_permission)
-    |> Jsont.Object.mem "continuous_history" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.continuous_history)
-    |> Jsont.Object.mem "triggers"
-         (Jsont.option List_automations_item_triggers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.triggers)
-    |> Jsont.Object.mem "prompt" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "tools"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "reasoning_effort" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reasoning_effort)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "created_by" List_automations_item_created_by.jsont
-         ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_repo_automation_response"
+           (fun
+             id
+             tag_ids
+             unavailable_tag_ids
+             tag_membership_version
+             name
+             enabled
+             type_
+             require_actor_write_permission
+             continuous_history
+             triggers
+             prompt
+             tools
+             model
+             reasoning_effort
+             created_at
+             updated_at
+             created_by
+           ->
+             {
+               id;
+               tag_ids;
+               unavailable_tag_ids;
+               tag_membership_version;
+               name;
+               enabled;
+               type_;
+               require_actor_write_permission;
+               continuous_history;
+               triggers;
+               prompt;
+               tools;
+               model;
+               reasoning_effort;
+               created_at;
+               updated_at;
+               created_by;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "tag_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag_ids)
+        |> Jsont.Object.mem "unavailable_tag_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unavailable_tag_ids)
+        |> Jsont.Object.mem "tag_membership_version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tag_membership_version)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "type"
+             (Jsont.option List_automations_item_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "require_actor_write_permission"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.require_actor_write_permission)
+        |> Jsont.Object.mem "continuous_history" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.continuous_history)
+        |> Jsont.Object.mem "triggers"
+             (Jsont.option List_automations_item_triggers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.triggers)
+        |> Jsont.Object.mem "prompt" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
+        |> Jsont.Object.mem "tools"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "reasoning_effort" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reasoning_effort)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "created_by" List_automations_item_created_by.jsont
+             ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?tag_ids ?unavailable_tag_ids ?tag_membership_version ~name
       ?enabled ?type_ ?require_actor_write_permission ?continuous_history
@@ -1771,10 +1886,12 @@ struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "List_available_repo_automation_tools_response_tool_groups_item_tools_item_scope"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "List_available_repo_automation_tools_response_tool_groups_item_tools_item_scope"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_available_repo_automation_tools_response_tool_groups_item_tools_item =
@@ -1790,23 +1907,26 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "List_available_repo_automation_tools_response_tool_groups_item_tools_item"
-      (fun id title description scope -> { id; title; description; scope })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "scope"
-         (Jsont.option
-            List_available_repo_automation_tools_response_tool_groups_item_tools_item_scope
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_available_repo_automation_tools_response_tool_groups_item_tools_item"
+           (fun id title description scope -> { id; title; description; scope })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "scope"
+             (Jsont.option
+                List_available_repo_automation_tools_response_tool_groups_item_tools_item_scope
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~title ~description ?scope () = { id; title; description; scope }
 end
@@ -1822,21 +1942,24 @@ module List_available_repo_automation_tools_response_tool_groups_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_available_repo_automation_tools_response_tool_groups_item"
-      (fun id title tools -> { id; title; tools })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "tools"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               List_available_repo_automation_tools_response_tool_groups_item_tools_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_available_repo_automation_tools_response_tool_groups_item"
+           (fun id title tools -> { id; title; tools })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "tools"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   List_available_repo_automation_tools_response_tool_groups_item_tools_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~title ~tools () = { id; title; tools }
 end
@@ -1846,13 +1969,15 @@ struct
   type t = { id : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "List_available_repo_automation_tools_response_mcp_servers_item_tools_item"
-      (fun id -> { id })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_available_repo_automation_tools_response_mcp_servers_item_tools_item"
+           (fun id -> { id })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -1868,22 +1993,26 @@ module List_available_repo_automation_tools_response_mcp_servers_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_available_repo_automation_tools_response_mcp_servers_item"
-      (fun name tools supports_wildcard -> { name; tools; supports_wildcard })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "tools"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               List_available_repo_automation_tools_response_mcp_servers_item_tools_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.mem "supports_wildcard"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.supports_wildcard)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_available_repo_automation_tools_response_mcp_servers_item"
+           (fun name tools supports_wildcard ->
+             { name; tools; supports_wildcard })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "tools"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   List_available_repo_automation_tools_response_mcp_servers_item_tools_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.mem "supports_wildcard"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.supports_wildcard)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~tools ~supports_wildcard () =
     { name; tools; supports_wildcard }
@@ -1898,23 +2027,25 @@ module List_available_repo_automation_tools_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_available_repo_automation_tools_response"
-      (fun tool_groups mcp_servers -> { tool_groups; mcp_servers })
-    |> Jsont.Object.mem "tool_groups"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               List_available_repo_automation_tools_response_tool_groups_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tool_groups)
-    |> Jsont.Object.mem "mcp_servers"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               List_available_repo_automation_tools_response_mcp_servers_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.mcp_servers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_available_repo_automation_tools_response"
+           (fun tool_groups mcp_servers -> { tool_groups; mcp_servers })
+        |> Jsont.Object.mem "tool_groups"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   List_available_repo_automation_tools_response_tool_groups_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tool_groups)
+        |> Jsont.Object.mem "mcp_servers"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   List_available_repo_automation_tools_response_mcp_servers_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.mcp_servers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tool_groups ~mcp_servers () = { tool_groups; mcp_servers }
 end
@@ -1925,18 +2056,20 @@ struct
   type t = { enum : string list option; min_length : int option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "List_available_repo_automation_triggers_response_item_fields_item_schema_String"
-      (fun enum min_length -> { enum; min_length })
-    |> Jsont.Object.mem "enum"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enum)
-    |> Jsont.Object.mem "minLength" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_length)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_available_repo_automation_triggers_response_item_fields_item_schema_String"
+           (fun enum min_length -> { enum; min_length })
+        |> Jsont.Object.mem "enum"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enum)
+        |> Jsont.Object.mem "minLength" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_length)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enum ?min_length () = { enum; min_length }
 end
@@ -1951,20 +2084,22 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items"
-      (fun type_ enum min_length -> { type_; enum; min_length })
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "enum"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enum)
-    |> Jsont.Object.mem "minLength" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_length)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items"
+           (fun type_ enum min_length -> { type_; enum; min_length })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "enum"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enum)
+        |> Jsont.Object.mem "minLength" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_length)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enum ?min_length () = { type_ = "string"; enum; min_length }
 end
@@ -1982,24 +2117,26 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "List_available_repo_automation_triggers_response_item_fields_item_schema_Array"
-      (fun items min_items max_items unique_items ->
-        { items; min_items; max_items; unique_items })
-    |> Jsont.Object.mem "items"
-         List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items
-         .jsont ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "minItems" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.min_items)
-    |> Jsont.Object.mem "maxItems" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.max_items)
-    |> Jsont.Object.mem "uniqueItems" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unique_items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_available_repo_automation_triggers_response_item_fields_item_schema_Array"
+           (fun items min_items max_items unique_items ->
+             { items; min_items; max_items; unique_items })
+        |> Jsont.Object.mem "items"
+             List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items
+             .jsont ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "minItems" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.min_items)
+        |> Jsont.Object.mem "maxItems" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.max_items)
+        |> Jsont.Object.mem "uniqueItems" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unique_items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~items ?min_items ?max_items ?unique_items () =
     { items; min_items; max_items; unique_items }
@@ -2015,21 +2152,23 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "List_available_repo_automation_triggers_response_item_fields_item_schema_Integer"
-      (fun enum minimum maximum -> { enum; minimum; maximum })
-    |> Jsont.Object.mem "enum"
-         (Jsont.option (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enum)
-    |> Jsont.Object.mem "minimum" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minimum)
-    |> Jsont.Object.mem "maximum" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maximum)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_available_repo_automation_triggers_response_item_fields_item_schema_Integer"
+           (fun enum minimum maximum -> { enum; minimum; maximum })
+        |> Jsont.Object.mem "enum"
+             (Jsont.option (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enum)
+        |> Jsont.Object.mem "minimum" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.minimum)
+        |> Jsont.Object.mem "maximum" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maximum)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enum ?minimum ?maximum () = { enum; minimum; maximum }
 end
@@ -2051,54 +2190,66 @@ struct
   type t = { type_ : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-    let known = [ "string"; "array"; "integer" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_String =
-      Jsont.Object.Case.map (Stdlib.Option.Some "string")
-        List_available_repo_automation_triggers_response_item_fields_item_schema_String
-        .jsont ~dec:(fun x -> String x)
-    in
-    let case_Array =
-      Jsont.Object.Case.map (Stdlib.Option.Some "array")
-        List_available_repo_automation_triggers_response_item_fields_item_schema_Array
-        .jsont ~dec:(fun x -> Array x)
-    in
-    let case_Integer =
-      Jsont.Object.Case.map (Stdlib.Option.Some "integer")
-        List_available_repo_automation_triggers_response_item_fields_item_schema_Integer
-        .jsont ~dec:(fun x -> Integer x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map
-      ~kind:
-        "List_available_repo_automation_triggers_response_item_fields_item_schema"
-      (fun type_ -> { type_ })
-    |> Jsont.Object.case_mem "type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.type_)
-         ~enc_case:(function
-           | String x -> Jsont.Object.Case.value case_String x
-           | Array x -> Jsont.Object.Case.value case_Array x
-           | Integer x -> Jsont.Object.Case.value case_Integer x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.
-           [
-             make case_String;
-             make case_Array;
-             make case_Integer;
-             make case_other;
-           ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
+         let known = [ "string"; "array"; "integer" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_String =
+           Jsont.Object.Case.map (Stdlib.Option.Some "string")
+             (object_codec
+                List_available_repo_automation_triggers_response_item_fields_item_schema_String
+                .jsont) ~dec:(fun x -> String x)
+         in
+         let case_Array =
+           Jsont.Object.Case.map (Stdlib.Option.Some "array")
+             (object_codec
+                List_available_repo_automation_triggers_response_item_fields_item_schema_Array
+                .jsont) ~dec:(fun x -> Array x)
+         in
+         let case_Integer =
+           Jsont.Object.Case.map (Stdlib.Option.Some "integer")
+             (object_codec
+                List_available_repo_automation_triggers_response_item_fields_item_schema_Integer
+                .jsont) ~dec:(fun x -> Integer x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map
+           ~kind:
+             "List_available_repo_automation_triggers_response_item_fields_item_schema"
+           (fun type_ -> { type_ })
+         |> Jsont.Object.case_mem "type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.type_)
+              ~enc_case:(function
+                | String x -> Jsont.Object.Case.value case_String x
+                | Array x -> Jsont.Object.Case.value case_Array x
+                | Integer x -> Jsont.Object.Case.value case_Integer x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [
+                  make case_String;
+                  make case_Array;
+                  make case_Integer;
+                  make case_other;
+                ]
+         |> Jsont.Object.finish))
 
   let make ~type_ () = { type_ }
 end
@@ -2115,23 +2266,27 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_available_repo_automation_triggers_response_item_fields_item"
-      (fun id label required description schema ->
-        { id; label; required; description; schema })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "label" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "required" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "schema"
-         List_available_repo_automation_triggers_response_item_fields_item_schema
-         .jsont ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_available_repo_automation_triggers_response_item_fields_item"
+           (fun id label required description schema ->
+             { id; label; required; description; schema })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "label" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "required"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.required)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "schema"
+             List_available_repo_automation_triggers_response_item_fields_item_schema
+             .jsont ~enc:(fun (r : t) -> r.schema)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~label ~required ?description ~schema () =
     { id; label; required; description; schema }
@@ -2147,23 +2302,27 @@ module List_available_repo_automation_triggers_response_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_available_repo_automation_triggers_response_item"
-      (fun id title description fields -> { id; title; description; fields })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "fields"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               List_available_repo_automation_triggers_response_item_fields_item
-               .jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_available_repo_automation_triggers_response_item"
+           (fun id title description fields ->
+             { id; title; description; fields })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "fields"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   List_available_repo_automation_triggers_response_item_fields_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.fields)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~title ~description ~fields () =
     { id; title; description; fields }
@@ -2185,60 +2344,62 @@ module Edit_repo_automation_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Edit_repo_automation_body"
-      (fun
-        name
-        enabled
-        require_actor_write_permission
-        continuous_history
-        model
-        reasoning_effort
-        triggers
-        prompt
-        tools
-      ->
-        {
-          name;
-          enabled;
-          require_actor_write_permission;
-          continuous_history;
-          model;
-          reasoning_effort;
-          triggers;
-          prompt;
-          tools;
-        })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "require_actor_write_permission"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_actor_write_permission)
-    |> Jsont.Object.mem "continuous_history" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.continuous_history)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "reasoning_effort" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reasoning_effort)
-    |> Jsont.Object.mem "triggers"
-         (Jsont.option List_automations_item_triggers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.triggers)
-    |> Jsont.Object.mem "prompt" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "tools"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Edit_repo_automation_body"
+           (fun
+             name
+             enabled
+             require_actor_write_permission
+             continuous_history
+             model
+             reasoning_effort
+             triggers
+             prompt
+             tools
+           ->
+             {
+               name;
+               enabled;
+               require_actor_write_permission;
+               continuous_history;
+               model;
+               reasoning_effort;
+               triggers;
+               prompt;
+               tools;
+             })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "require_actor_write_permission"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.require_actor_write_permission)
+        |> Jsont.Object.mem "continuous_history" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.continuous_history)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "reasoning_effort" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reasoning_effort)
+        |> Jsont.Object.mem "triggers"
+             (Jsont.option List_automations_item_triggers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.triggers)
+        |> Jsont.Object.mem "prompt" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prompt)
+        |> Jsont.Object.mem "tools"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?enabled ?require_actor_write_permission ?continuous_history
       ?model ?reasoning_effort ?triggers ?prompt ?tools () =
@@ -2289,8 +2450,10 @@ module List_automation_revisions_item_change_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_automation_revisions_item_change_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_automation_revisions_item_change_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_automation_revisions_item_editor_type = struct
@@ -2309,8 +2472,10 @@ module List_automation_revisions_item_editor_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_automation_revisions_item_editor_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_automation_revisions_item_editor_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_automation_revisions_item_snapshot = struct
@@ -2331,78 +2496,81 @@ module List_automation_revisions_item_snapshot = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automation_revisions_item_snapshot"
-      (fun
-        id
-        name
-        enabled
-        type_
-        require_actor_write_permission
-        triggers
-        prompt
-        tools
-        model
-        reasoning_effort
-        created_at
-        updated_at
-        created_by
-      ->
-        {
-          id;
-          name;
-          enabled;
-          type_;
-          require_actor_write_permission;
-          triggers;
-          prompt;
-          tools;
-          model;
-          reasoning_effort;
-          created_at;
-          updated_at;
-          created_by;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "type" (Jsont.option List_automations_item_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "require_actor_write_permission"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.require_actor_write_permission)
-    |> Jsont.Object.mem "triggers"
-         (Jsont.option List_automations_item_triggers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.triggers)
-    |> Jsont.Object.mem "prompt" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "tools"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tools)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "reasoning_effort" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reasoning_effort)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "created_by" List_automations_item_created_by.jsont
-         ~enc:(fun (r : t) -> r.created_by)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_automation_revisions_item_snapshot"
+           (fun
+             id
+             name
+             enabled
+             type_
+             require_actor_write_permission
+             triggers
+             prompt
+             tools
+             model
+             reasoning_effort
+             created_at
+             updated_at
+             created_by
+           ->
+             {
+               id;
+               name;
+               enabled;
+               type_;
+               require_actor_write_permission;
+               triggers;
+               prompt;
+               tools;
+               model;
+               reasoning_effort;
+               created_at;
+               updated_at;
+               created_by;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enabled)
+        |> Jsont.Object.mem "type"
+             (Jsont.option List_automations_item_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "require_actor_write_permission"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.require_actor_write_permission)
+        |> Jsont.Object.mem "triggers"
+             (Jsont.option List_automations_item_triggers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.triggers)
+        |> Jsont.Object.mem "prompt" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
+        |> Jsont.Object.mem "tools"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tools)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "reasoning_effort" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reasoning_effort)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "created_by" List_automations_item_created_by.jsont
+             ~enc:(fun (r : t) -> r.created_by)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ?enabled ?type_ ?require_actor_write_permission ?triggers
       ~prompt ?tools ?model ?reasoning_effort ?created_at ?updated_at
@@ -2439,66 +2607,69 @@ module List_automation_revisions_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_automation_revisions_item"
-      (fun
-        id
-        automation_id
-        revision_number
-        change_type
-        creator
-        editor
-        editor_type
-        changed_at
-        restored_from_revision_id
-        snapshot
-      ->
-        {
-          id;
-          automation_id;
-          revision_number;
-          change_type;
-          creator;
-          editor;
-          editor_type;
-          changed_at;
-          restored_from_revision_id;
-          snapshot;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "automation_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.automation_id)
-    |> Jsont.Object.mem "revision_number"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.revision_number)
-    |> Jsont.Object.mem "change_type"
-         List_automation_revisions_item_change_type.jsont ~enc:(fun (r : t) ->
-           r.change_type)
-    |> Jsont.Object.mem "creator"
-         (Jsont.option List_automations_item_created_by.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "editor"
-         (Jsont.option List_automations_item_created_by.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.editor)
-    |> Jsont.Object.mem "editor_type"
-         (Jsont.option List_automation_revisions_item_editor_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.editor_type)
-    |> Jsont.Object.mem "changed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.changed_at)
-    |> Jsont.Object.mem "restored_from_revision_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.restored_from_revision_id)
-    |> Jsont.Object.mem "snapshot"
-         (Jsont.option List_automation_revisions_item_snapshot.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.snapshot)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_automation_revisions_item"
+           (fun
+             id
+             automation_id
+             revision_number
+             change_type
+             creator
+             editor
+             editor_type
+             changed_at
+             restored_from_revision_id
+             snapshot
+           ->
+             {
+               id;
+               automation_id;
+               revision_number;
+               change_type;
+               creator;
+               editor;
+               editor_type;
+               changed_at;
+               restored_from_revision_id;
+               snapshot;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "automation_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.automation_id)
+        |> Jsont.Object.mem "revision_number"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.revision_number)
+        |> Jsont.Object.mem "change_type"
+             List_automation_revisions_item_change_type.jsont
+             ~enc:(fun (r : t) -> r.change_type)
+        |> Jsont.Object.mem "creator"
+             (Jsont.option List_automations_item_created_by.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.mem "editor"
+             (Jsont.option List_automations_item_created_by.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.editor)
+        |> Jsont.Object.mem "editor_type"
+             (Jsont.option List_automation_revisions_item_editor_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.editor_type)
+        |> Jsont.Object.mem "changed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.changed_at)
+        |> Jsont.Object.mem "restored_from_revision_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.restored_from_revision_id)
+        |> Jsont.Object.mem "snapshot"
+             (Jsont.option List_automation_revisions_item_snapshot.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.snapshot)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~automation_id ~revision_number ~change_type ?creator ?editor
       ?editor_type ?changed_at ?restored_from_revision_id ?snapshot () =
@@ -2522,13 +2693,15 @@ module Attach_automation_tag_body = struct
   type t = { expected_tag_membership_version : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Attach_automation_tag_body"
-      (fun expected_tag_membership_version ->
-        { expected_tag_membership_version })
-    |> Jsont.Object.mem "expected_tag_membership_version"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.expected_tag_membership_version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Attach_automation_tag_body"
+           (fun expected_tag_membership_version ->
+             { expected_tag_membership_version })
+        |> Jsont.Object.mem "expected_tag_membership_version"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expected_tag_membership_version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~expected_tag_membership_version () =
     { expected_tag_membership_version }
@@ -2543,23 +2716,25 @@ module Attach_automation_tag_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Attach_automation_tag_response"
-      (fun automation_id tag_ids unavailable_tag_ids version ->
-        { automation_id; tag_ids; unavailable_tag_ids; version })
-    |> Jsont.Object.mem "automation_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.automation_id)
-    |> Jsont.Object.mem "tag_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tag_ids)
-    |> Jsont.Object.mem "unavailable_tag_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.unavailable_tag_ids)
-    |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Attach_automation_tag_response"
+           (fun automation_id tag_ids unavailable_tag_ids version ->
+             { automation_id; tag_ids; unavailable_tag_ids; version })
+        |> Jsont.Object.mem "automation_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.automation_id)
+        |> Jsont.Object.mem "tag_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tag_ids)
+        |> Jsont.Object.mem "unavailable_tag_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.unavailable_tag_ids)
+        |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~automation_id ~tag_ids ~unavailable_tag_ids ~version () =
     { automation_id; tag_ids; unavailable_tag_ids; version }
@@ -2571,16 +2746,19 @@ module List_repo_automation_tasks_item_clients_item = struct
   type t = { integration_id : string; slug : string; creator : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_repo_automation_tasks_item_clients_item"
-      (fun integration_id slug creator -> { integration_id; slug; creator })
-    |> Jsont.Object.mem "integration_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.integration_id)
-    |> Jsont.Object.mem "slug" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "creator" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_repo_automation_tasks_item_clients_item"
+           (fun integration_id slug creator ->
+             { integration_id; slug; creator })
+        |> Jsont.Object.mem "integration_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.integration_id)
+        |> Jsont.Object.mem "slug" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "creator" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~integration_id ~slug ~creator () = { integration_id; slug; creator }
 end
@@ -2589,12 +2767,14 @@ module List_repo_automation_tasks_item_creator = struct
   type t = { id : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_repo_automation_tasks_item_creator" (fun id ->
-        { id })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_repo_automation_tasks_item_creator"
+           (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -2613,20 +2793,24 @@ module List_repo_automation_tasks_item_creator_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_repo_automation_tasks_item_creator_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_repo_automation_tasks_item_creator_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_repo_automation_tasks_item_owner = struct
   type t = { id : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_repo_automation_tasks_item_owner" (fun id ->
-        { id })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_repo_automation_tasks_item_owner"
+           (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -2635,12 +2819,14 @@ module List_repo_automation_tasks_item_repository = struct
   type t = { id : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_repo_automation_tasks_item_repository"
-      (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_repo_automation_tasks_item_repository"
+           (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -2680,8 +2866,10 @@ module List_repo_automation_tasks_item_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_repo_automation_tasks_item_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_repo_automation_tasks_item_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_repo_automation_tasks_item_artifacts_item_type = struct
@@ -2691,23 +2879,28 @@ module List_repo_automation_tasks_item_artifacts_item_type = struct
   let to_string = function Pull -> "pull" | Branch -> "branch" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_repo_automation_tasks_item_artifacts_item_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_repo_automation_tasks_item_artifacts_item_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_repo_automation_tasks_item_artifacts_item_data_with_id = struct
   type t = { id : int64; global_id : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_repo_automation_tasks_item_artifacts_item_data_with_id"
-      (fun id global_id -> { id; global_id })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "global_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.global_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"List_repo_automation_tasks_item_artifacts_item_data_with_id"
+           (fun id global_id -> { id; global_id })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "global_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.global_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?global_id () = { id; global_id }
 end
@@ -2717,14 +2910,17 @@ struct
   type t = { head_ref : string; base_ref : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_repo_automation_tasks_item_artifacts_item_data_with_head_ref"
-      (fun head_ref base_ref -> { head_ref; base_ref })
-    |> Jsont.Object.mem "head_ref" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.head_ref)
-    |> Jsont.Object.mem "base_ref" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.base_ref)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_repo_automation_tasks_item_artifacts_item_data_with_head_ref"
+           (fun head_ref base_ref -> { head_ref; base_ref })
+        |> Jsont.Object.mem "head_ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.head_ref)
+        |> Jsont.Object.mem "base_ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.base_ref)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~head_ref ~base_ref () = { head_ref; base_ref }
 end
@@ -2737,34 +2933,39 @@ module List_repo_automation_tasks_item_artifacts_item_data = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "id"; "global_id" ], [ "id" ]))
-            List_repo_automation_tasks_item_artifacts_item_data_with_id.jsont
-            (fun x -> With_id x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "head_ref"; "base_ref" ], [ "head_ref"; "base_ref" ]))
-            List_repo_automation_tasks_item_artifacts_item_data_with_head_ref
-            .jsont
-            (fun x -> With_head_ref x);
-        ]
-    in
-    let enc = function
-      | With_id x ->
-          Openapi_runtime.Untagged.encode
-            List_repo_automation_tasks_item_artifacts_item_data_with_id.jsont x
-      | With_head_ref x ->
-          Openapi_runtime.Untagged.encode
-            List_repo_automation_tasks_item_artifacts_item_data_with_head_ref
-            .jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"List_repo_automation_tasks_item_artifacts_item_data" ~dec
-      ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "id"; "global_id" ], [ "id" ]))
+                 List_repo_automation_tasks_item_artifacts_item_data_with_id
+                 .jsont
+                 (fun x -> With_id x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "head_ref"; "base_ref" ], [ "head_ref"; "base_ref" ]))
+                 List_repo_automation_tasks_item_artifacts_item_data_with_head_ref
+                 .jsont
+                 (fun x -> With_head_ref x);
+             ]
+         in
+         let enc = function
+           | With_id x ->
+               Openapi_runtime.Untagged.encode
+                 List_repo_automation_tasks_item_artifacts_item_data_with_id
+                 .jsont x
+           | With_head_ref x ->
+               Openapi_runtime.Untagged.encode
+                 List_repo_automation_tasks_item_artifacts_item_data_with_head_ref
+                 .jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"List_repo_automation_tasks_item_artifacts_item_data"
+           ~dec ~enc Jsont.json))
 end
 
 module List_repo_automation_tasks_item_artifacts_item = struct
@@ -2775,17 +2976,19 @@ module List_repo_automation_tasks_item_artifacts_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_repo_automation_tasks_item_artifacts_item"
-      (fun provider type_ data -> { provider; type_; data })
-    |> Jsont.Object.mem "provider" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.provider)
-    |> Jsont.Object.mem "type"
-         List_repo_automation_tasks_item_artifacts_item_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "data"
-         List_repo_automation_tasks_item_artifacts_item_data.jsont
-         ~enc:(fun (r : t) -> r.data)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_repo_automation_tasks_item_artifacts_item"
+           (fun provider type_ data -> { provider; type_; data })
+        |> Jsont.Object.mem "provider" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.provider)
+        |> Jsont.Object.mem "type"
+             List_repo_automation_tasks_item_artifacts_item_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "data"
+             List_repo_automation_tasks_item_artifacts_item_data.jsont
+             ~enc:(fun (r : t) -> r.data)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ ~data () = { provider = "github"; type_; data }
 end
@@ -2794,12 +2997,14 @@ module List_repo_automation_tasks_item_custom_agent = struct
   type t = { id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_repo_automation_tasks_item_custom_agent"
-      (fun id -> { id })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_repo_automation_tasks_item_custom_agent"
+           (fun id -> { id })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id () = { id }
 end
@@ -2826,108 +3031,110 @@ module List_repo_automation_tasks_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_repo_automation_tasks_item"
-      (fun
-        id
-        url
-        html_url
-        name
-        clients
-        creator
-        creator_type
-        user_collaborators
-        owner
-        repository
-        state
-        session_count
-        artifacts
-        archived_at
-        updated_at
-        created_at
-        custom_agent
-      ->
-        {
-          id;
-          url;
-          html_url;
-          name;
-          clients;
-          creator;
-          creator_type;
-          user_collaborators;
-          owner;
-          repository;
-          state;
-          session_count;
-          artifacts;
-          archived_at;
-          updated_at;
-          created_at;
-          custom_agent;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "clients"
-         (Jsont.option
-            (Jsont.list List_repo_automation_tasks_item_clients_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.clients)
-    |> Jsont.Object.mem "creator"
-         (Jsont.option List_repo_automation_tasks_item_creator.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "creator_type"
-         (Jsont.option List_repo_automation_tasks_item_creator_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.creator_type)
-    |> Jsont.Object.mem "user_collaborators"
-         (Jsont.option (Jsont.list List_automations_item_created_by.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_collaborators)
-    |> Jsont.Object.mem "owner"
-         (Jsont.option List_repo_automation_tasks_item_owner.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option List_repo_automation_tasks_item_repository.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "state" List_repo_automation_tasks_item_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "session_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.session_count)
-    |> Jsont.Object.mem "artifacts"
-         (Jsont.option
-            (Jsont.list List_repo_automation_tasks_item_artifacts_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.artifacts)
-    |> Jsont.Object.mem "archived_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "custom_agent"
-         (Jsont.option List_repo_automation_tasks_item_custom_agent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_agent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_repo_automation_tasks_item"
+           (fun
+             id
+             url
+             html_url
+             name
+             clients
+             creator
+             creator_type
+             user_collaborators
+             owner
+             repository
+             state
+             session_count
+             artifacts
+             archived_at
+             updated_at
+             created_at
+             custom_agent
+           ->
+             {
+               id;
+               url;
+               html_url;
+               name;
+               clients;
+               creator;
+               creator_type;
+               user_collaborators;
+               owner;
+               repository;
+               state;
+               session_count;
+               artifacts;
+               archived_at;
+               updated_at;
+               created_at;
+               custom_agent;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "clients"
+             (Jsont.option
+                (Jsont.list List_repo_automation_tasks_item_clients_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.clients)
+        |> Jsont.Object.mem "creator"
+             (Jsont.option List_repo_automation_tasks_item_creator.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.mem "creator_type"
+             (Jsont.option List_repo_automation_tasks_item_creator_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.creator_type)
+        |> Jsont.Object.mem "user_collaborators"
+             (Jsont.option (Jsont.list List_automations_item_created_by.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_collaborators)
+        |> Jsont.Object.mem "owner"
+             (Jsont.option List_repo_automation_tasks_item_owner.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option List_repo_automation_tasks_item_repository.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "state" List_repo_automation_tasks_item_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "session_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.session_count)
+        |> Jsont.Object.mem "artifacts"
+             (Jsont.option
+                (Jsont.list List_repo_automation_tasks_item_artifacts_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.artifacts)
+        |> Jsont.Object.mem "archived_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "custom_agent"
+             (Jsont.option List_repo_automation_tasks_item_custom_agent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_agent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?url ?html_url ?name ?clients ?creator ?creator_type
       ?user_collaborators ?owner ?repository ~state ?session_count ?artifacts
@@ -2967,8 +3174,10 @@ module List_repo_automation_tasks_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_repo_automation_tasks_sort" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_repo_automation_tasks_sort" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_repo_automation_tasks_direction = struct
@@ -2978,22 +3187,26 @@ module List_repo_automation_tasks_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_repo_automation_tasks_direction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_repo_automation_tasks_direction" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_repo_automation_task_body = struct
   type t = { event : string; context : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_repo_automation_task_body"
-      (fun event context -> { event; context })
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.context)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_repo_automation_task_body"
+           (fun event context -> { event; context })
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "context" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.context)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?context () = { event = "manual"; context }
 end
@@ -3002,16 +3215,19 @@ module Create_repo_automation_task_response = struct
   type t = { task_id : string; automation_id : string; event : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_repo_automation_task_response"
-      (fun task_id automation_id event -> { task_id; automation_id; event })
-    |> Jsont.Object.mem "task_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.task_id)
-    |> Jsont.Object.mem "automation_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.automation_id)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_repo_automation_task_response"
+           (fun task_id automation_id event ->
+             { task_id; automation_id; event })
+        |> Jsont.Object.mem "task_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.task_id)
+        |> Jsont.Object.mem "automation_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.automation_id)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~task_id ~automation_id () =
     { task_id; automation_id; event = "manual" }

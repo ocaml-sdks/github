@@ -89,7 +89,10 @@ module List_team_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_team_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_team_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_privacy = struct
@@ -106,8 +109,10 @@ module Create_body_privacy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_privacy" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_privacy" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_notification_setting = struct
@@ -124,8 +129,10 @@ module Create_body_notification_setting = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_notification_setting" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_notification_setting" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_body = struct
@@ -141,54 +148,57 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
-      (fun
-        name
-        description
-        maintainers
-        repo_names
-        privacy
-        notification_setting
-        parent_team_id
-        parent_team_slug
-      ->
-        {
-          name;
-          description;
-          maintainers;
-          repo_names;
-          privacy;
-          notification_setting;
-          parent_team_id;
-          parent_team_slug;
-        })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "maintainers"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maintainers)
-    |> Jsont.Object.mem "repo_names"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repo_names)
-    |> Jsont.Object.mem "privacy" (Jsont.option Create_body_privacy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.privacy)
-    |> Jsont.Object.mem "notification_setting"
-         (Jsont.option Create_body_notification_setting.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_setting)
-    |> Jsont.Object.mem "parent_team_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_team_id)
-    |> Jsont.Object.mem "parent_team_slug" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_team_slug)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body"
+           (fun
+             name
+             description
+             maintainers
+             repo_names
+             privacy
+             notification_setting
+             parent_team_id
+             parent_team_slug
+           ->
+             {
+               name;
+               description;
+               maintainers;
+               repo_names;
+               privacy;
+               notification_setting;
+               parent_team_id;
+               parent_team_slug;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "maintainers"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maintainers)
+        |> Jsont.Object.mem "repo_names"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repo_names)
+        |> Jsont.Object.mem "privacy" (Jsont.option Create_body_privacy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.privacy)
+        |> Jsont.Object.mem "notification_setting"
+             (Jsont.option Create_body_notification_setting.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_setting)
+        |> Jsont.Object.mem "parent_team_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_team_id)
+        |> Jsont.Object.mem "parent_team_slug" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_team_slug)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?description ?maintainers ?repo_names ?privacy
       ?notification_setting ?parent_team_id ?parent_team_slug () =
@@ -218,8 +228,10 @@ module Update_in_org_body_privacy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_in_org_body_privacy" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_in_org_body_privacy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_in_org_body_notification_setting = struct
@@ -236,8 +248,10 @@ module Update_in_org_body_notification_setting = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_in_org_body_notification_setting" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_in_org_body_notification_setting"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_in_org_body_permission = struct
@@ -256,8 +270,10 @@ module Update_in_org_body_permission = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_in_org_body_permission" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_in_org_body_permission" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_in_org_body = struct
@@ -272,52 +288,54 @@ module Update_in_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_in_org_body"
-      (fun
-        name
-        description
-        privacy
-        notification_setting
-        permission
-        parent_team_id
-        parent_team_slug
-      ->
-        {
-          name;
-          description;
-          privacy;
-          notification_setting;
-          permission;
-          parent_team_id;
-          parent_team_slug;
-        })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "privacy"
-         (Jsont.option Update_in_org_body_privacy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.privacy)
-    |> Jsont.Object.mem "notification_setting"
-         (Jsont.option Update_in_org_body_notification_setting.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_setting)
-    |> Jsont.Object.mem "permission"
-         (Jsont.option Update_in_org_body_permission.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permission)
-    |> Jsont.Object.mem "parent_team_id"
-         (Openapi_runtime.nullable Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_team_id)
-    |> Jsont.Object.mem "parent_team_slug"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_team_slug)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_in_org_body"
+           (fun
+             name
+             description
+             privacy
+             notification_setting
+             permission
+             parent_team_id
+             parent_team_slug
+           ->
+             {
+               name;
+               description;
+               privacy;
+               notification_setting;
+               permission;
+               parent_team_id;
+               parent_team_slug;
+             })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "privacy"
+             (Jsont.option Update_in_org_body_privacy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.privacy)
+        |> Jsont.Object.mem "notification_setting"
+             (Jsont.option Update_in_org_body_notification_setting.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_setting)
+        |> Jsont.Object.mem "permission"
+             (Jsont.option Update_in_org_body_permission.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permission)
+        |> Jsont.Object.mem "parent_team_id"
+             (Openapi_runtime.nullable Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_team_id)
+        |> Jsont.Object.mem "parent_team_slug"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_team_slug)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?description ?privacy ?notification_setting ?permission
       ?parent_team_id ?parent_team_slug () =
@@ -347,7 +365,9 @@ module Role = struct
     | All -> "all"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"Role" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"Role" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Add_or_update_membership_for_user_in_org_body_role = struct
@@ -364,8 +384,10 @@ module Add_or_update_membership_for_user_in_org_body_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Add_or_update_membership_for_user_in_org_body_role"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Add_or_update_membership_for_user_in_org_body_role"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Add_or_update_membership_for_user_in_org_body = struct
@@ -374,13 +396,16 @@ module Add_or_update_membership_for_user_in_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_or_update_membership_for_user_in_org_body"
-      (fun role -> { role })
-    |> Jsont.Object.mem "role"
-         (Jsont.option Add_or_update_membership_for_user_in_org_body_role.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_or_update_membership_for_user_in_org_body"
+           (fun role -> { role })
+        |> Jsont.Object.mem "role"
+             (Jsont.option
+                Add_or_update_membership_for_user_in_org_body_role.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?role () = { role }
 end
@@ -389,12 +414,14 @@ module Add_or_update_repo_permissions_in_org_body = struct
   type t = { permission : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_or_update_repo_permissions_in_org_body"
-      (fun permission -> { permission })
-    |> Jsont.Object.mem "permission" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permission)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_or_update_repo_permissions_in_org_body"
+           (fun permission -> { permission })
+        |> Jsont.Object.mem "permission" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permission)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?permission () = { permission }
 end
@@ -413,8 +440,10 @@ module Update_legacy_body_privacy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_legacy_body_privacy" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_legacy_body_privacy" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_legacy_body = struct
@@ -429,51 +458,53 @@ module Update_legacy_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_legacy_body"
-      (fun
-        name
-        description
-        privacy
-        notification_setting
-        permission
-        parent_team_id
-        parent_team_slug
-      ->
-        {
-          name;
-          description;
-          privacy;
-          notification_setting;
-          permission;
-          parent_team_id;
-          parent_team_slug;
-        })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "privacy"
-         (Jsont.option Update_legacy_body_privacy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.privacy)
-    |> Jsont.Object.mem "notification_setting"
-         (Jsont.option Update_in_org_body_notification_setting.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_setting)
-    |> Jsont.Object.mem "permission"
-         (Jsont.option Update_in_org_body_permission.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permission)
-    |> Jsont.Object.mem "parent_team_id"
-         (Openapi_runtime.nullable Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_team_id)
-    |> Jsont.Object.mem "parent_team_slug"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_team_slug)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_legacy_body"
+           (fun
+             name
+             description
+             privacy
+             notification_setting
+             permission
+             parent_team_id
+             parent_team_slug
+           ->
+             {
+               name;
+               description;
+               privacy;
+               notification_setting;
+               permission;
+               parent_team_id;
+               parent_team_slug;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "privacy"
+             (Jsont.option Update_legacy_body_privacy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.privacy)
+        |> Jsont.Object.mem "notification_setting"
+             (Jsont.option Update_in_org_body_notification_setting.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_setting)
+        |> Jsont.Object.mem "permission"
+             (Jsont.option Update_in_org_body_permission.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permission)
+        |> Jsont.Object.mem "parent_team_id"
+             (Openapi_runtime.nullable Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_team_id)
+        |> Jsont.Object.mem "parent_team_slug"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_team_slug)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?description ?privacy ?notification_setting ?permission
       ?parent_team_id ?parent_team_slug () =
@@ -509,8 +540,10 @@ module Add_or_update_repo_permissions_legacy_body_permission = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Add_or_update_repo_permissions_legacy_body_permission"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Add_or_update_repo_permissions_legacy_body_permission"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Add_or_update_repo_permissions_legacy_body = struct
@@ -519,14 +552,16 @@ module Add_or_update_repo_permissions_legacy_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_or_update_repo_permissions_legacy_body"
-      (fun permission -> { permission })
-    |> Jsont.Object.mem "permission"
-         (Jsont.option
-            Add_or_update_repo_permissions_legacy_body_permission.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permission)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_or_update_repo_permissions_legacy_body"
+           (fun permission -> { permission })
+        |> Jsont.Object.mem "permission"
+             (Jsont.option
+                Add_or_update_repo_permissions_legacy_body_permission.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permission)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?permission () = { permission }
 end

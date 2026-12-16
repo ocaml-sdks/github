@@ -53,8 +53,10 @@ module Create_for_org_body_base_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_for_org_body_base_role" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_for_org_body_base_role" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_for_org_body_resources_attributes_item_resource_type = struct
@@ -89,9 +91,11 @@ module Create_for_org_body_resources_attributes_item_resource_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Create_for_org_body_resources_attributes_item_resource_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Create_for_org_body_resources_attributes_item_resource_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_for_org_body_resources_attributes_item_metadata = struct
@@ -104,26 +108,28 @@ module Create_for_org_body_resources_attributes_item_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Create_for_org_body_resources_attributes_item_metadata"
-      (fun repository_id file_path text name number ->
-        { repository_id; file_path; text; name; number })
-    |> Jsont.Object.mem "repository_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_id)
-    |> Jsont.Object.mem "file_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_path)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "number" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_for_org_body_resources_attributes_item_metadata"
+           (fun repository_id file_path text name number ->
+             { repository_id; file_path; text; name; number })
+        |> Jsont.Object.mem "repository_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_id)
+        |> Jsont.Object.mem "file_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_path)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "number" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?repository_id ?file_path ?text ?name ?number () =
     { repository_id; file_path; text; name; number }
@@ -137,19 +143,22 @@ module Create_for_org_body_resources_attributes_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_for_org_body_resources_attributes_item"
-      (fun resource_type metadata -> { resource_type; metadata })
-    |> Jsont.Object.mem "resource_type"
-         (Jsont.option
-            Create_for_org_body_resources_attributes_item_resource_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_type)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option
-            Create_for_org_body_resources_attributes_item_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_for_org_body_resources_attributes_item"
+           (fun resource_type metadata -> { resource_type; metadata })
+        |> Jsont.Object.mem "resource_type"
+             (Jsont.option
+                Create_for_org_body_resources_attributes_item_resource_type
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option
+                Create_for_org_body_resources_attributes_item_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?resource_type ?metadata () = { resource_type; metadata }
 end
@@ -165,34 +174,41 @@ module Create_for_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_for_org_body"
-      (fun
-        name description general_instructions base_role resources_attributes ->
-        {
-          name;
-          description;
-          general_instructions;
-          base_role;
-          resources_attributes;
-        })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "general_instructions" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.general_instructions)
-    |> Jsont.Object.mem "base_role"
-         (Jsont.option Create_for_org_body_base_role.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_role)
-    |> Jsont.Object.mem "resources_attributes"
-         (Jsont.option
-            (Jsont.list Create_for_org_body_resources_attributes_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resources_attributes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_for_org_body"
+           (fun
+             name
+             description
+             general_instructions
+             base_role
+             resources_attributes
+           ->
+             {
+               name;
+               description;
+               general_instructions;
+               base_role;
+               resources_attributes;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "general_instructions" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.general_instructions)
+        |> Jsont.Object.mem "base_role"
+             (Jsont.option Create_for_org_body_base_role.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base_role)
+        |> Jsont.Object.mem "resources_attributes"
+             (Jsont.option
+                (Jsont.list Create_for_org_body_resources_attributes_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resources_attributes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?description ?general_instructions ?base_role
       ?resources_attributes () =
@@ -217,8 +233,10 @@ module Update_for_org_body_base_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_for_org_body_base_role" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_for_org_body_base_role" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_for_org_body = struct
@@ -232,35 +250,42 @@ module Update_for_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_for_org_body"
-      (fun
-        name description general_instructions base_role resources_attributes ->
-        {
-          name;
-          description;
-          general_instructions;
-          base_role;
-          resources_attributes;
-        })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "general_instructions" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.general_instructions)
-    |> Jsont.Object.mem "base_role"
-         (Jsont.option Update_for_org_body_base_role.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_role)
-    |> Jsont.Object.mem "resources_attributes"
-         (Jsont.option
-            (Jsont.list Create_for_org_body_resources_attributes_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resources_attributes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_for_org_body"
+           (fun
+             name
+             description
+             general_instructions
+             base_role
+             resources_attributes
+           ->
+             {
+               name;
+               description;
+               general_instructions;
+               base_role;
+               resources_attributes;
+             })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "general_instructions" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.general_instructions)
+        |> Jsont.Object.mem "base_role"
+             (Jsont.option Update_for_org_body_base_role.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base_role)
+        |> Jsont.Object.mem "resources_attributes"
+             (Jsont.option
+                (Jsont.list Create_for_org_body_resources_attributes_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resources_attributes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?description ?general_instructions ?base_role
       ?resources_attributes () =
@@ -271,14 +296,16 @@ module List_collaborators_for_org_response = struct
   type t = { collaborators : Copilot_space_collaborator.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_collaborators_for_org_response"
-      (fun collaborators -> { collaborators })
-    |> Jsont.Object.mem "collaborators"
-         (Openapi_runtime.lenient []
-            (Jsont.list Copilot_space_collaborator.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.collaborators)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_collaborators_for_org_response"
+           (fun collaborators -> { collaborators })
+        |> Jsont.Object.mem "collaborators"
+             (Openapi_runtime.lenient []
+                (Jsont.list Copilot_space_collaborator.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.collaborators)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~collaborators () = { collaborators }
 end
@@ -290,8 +317,10 @@ module Add_collaborator_for_org_body_actor_type = struct
   let to_string = function User -> "User" | Team -> "Team" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Add_collaborator_for_org_body_actor_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Add_collaborator_for_org_body_actor_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Add_collaborator_for_org_body_role = struct
@@ -310,8 +339,10 @@ module Add_collaborator_for_org_body_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Add_collaborator_for_org_body_role" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Add_collaborator_for_org_body_role" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Add_collaborator_for_org_body = struct
@@ -322,18 +353,20 @@ module Add_collaborator_for_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_collaborator_for_org_body"
-      (fun actor_type actor_identifier role ->
-        { actor_type; actor_identifier; role })
-    |> Jsont.Object.mem "actor_type"
-         Add_collaborator_for_org_body_actor_type.jsont ~enc:(fun (r : t) ->
-           r.actor_type)
-    |> Jsont.Object.mem "actor_identifier"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.actor_identifier)
-    |> Jsont.Object.mem "role" Add_collaborator_for_org_body_role.jsont
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_collaborator_for_org_body"
+           (fun actor_type actor_identifier role ->
+             { actor_type; actor_identifier; role })
+        |> Jsont.Object.mem "actor_type"
+             Add_collaborator_for_org_body_actor_type.jsont ~enc:(fun (r : t) ->
+               r.actor_type)
+        |> Jsont.Object.mem "actor_identifier"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.actor_identifier)
+        |> Jsont.Object.mem "role" Add_collaborator_for_org_body_role.jsont
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actor_type ~actor_identifier ~role () =
     { actor_type; actor_identifier; role }
@@ -357,19 +390,23 @@ module Update_collaborator_for_org_body_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_collaborator_for_org_body_role" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_collaborator_for_org_body_role" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_collaborator_for_org_body = struct
   type t = { role : Update_collaborator_for_org_body_role.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_collaborator_for_org_body" (fun role ->
-        { role })
-    |> Jsont.Object.mem "role" Update_collaborator_for_org_body_role.jsont
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_collaborator_for_org_body" (fun role ->
+             { role })
+        |> Jsont.Object.mem "role" Update_collaborator_for_org_body_role.jsont
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~role () = { role }
 end
@@ -381,20 +418,25 @@ module Actor_type = struct
   let to_string = function User -> "User" | Team -> "Team" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Actor_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Actor_type" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_resources_for_org_response = struct
   type t = { resources : Copilot_space_resource.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_resources_for_org_response" (fun resources ->
-        { resources })
-    |> Jsont.Object.mem "resources"
-         (Openapi_runtime.lenient [] (Jsont.list Copilot_space_resource.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.resources)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"List_resources_for_org_response"
+           (fun resources -> { resources })
+        |> Jsont.Object.mem "resources"
+             (Openapi_runtime.lenient []
+                (Jsont.list Copilot_space_resource.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.resources)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~resources () = { resources }
 end
@@ -425,8 +467,10 @@ module Create_resource_for_org_body_resource_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_resource_for_org_body_resource_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_resource_for_org_body_resource_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_resource_for_org_body = struct
@@ -436,13 +480,16 @@ module Create_resource_for_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_resource_for_org_body"
-      (fun resource_type metadata -> { resource_type; metadata })
-    |> Jsont.Object.mem "resource_type"
-         Create_resource_for_org_body_resource_type.jsont ~enc:(fun (r : t) ->
-           r.resource_type)
-    |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_resource_for_org_body"
+           (fun resource_type metadata -> { resource_type; metadata })
+        |> Jsont.Object.mem "resource_type"
+             Create_resource_for_org_body_resource_type.jsont
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) ->
+            r.metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~resource_type ~metadata () = { resource_type; metadata }
 end
@@ -451,12 +498,14 @@ module Update_resource_for_org_body = struct
   type t = { metadata : Jsont.json option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_resource_for_org_body" (fun metadata ->
-        { metadata })
-    |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_resource_for_org_body" (fun metadata ->
+             { metadata })
+        |> Jsont.Object.mem "metadata" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?metadata () = { metadata }
 end
@@ -475,8 +524,10 @@ module Create_for_user_body_base_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_for_user_body_base_role" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_for_user_body_base_role" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_for_user_body = struct
@@ -490,34 +541,41 @@ module Create_for_user_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_for_user_body"
-      (fun
-        name description general_instructions base_role resources_attributes ->
-        {
-          name;
-          description;
-          general_instructions;
-          base_role;
-          resources_attributes;
-        })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "general_instructions" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.general_instructions)
-    |> Jsont.Object.mem "base_role"
-         (Jsont.option Create_for_user_body_base_role.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_role)
-    |> Jsont.Object.mem "resources_attributes"
-         (Jsont.option
-            (Jsont.list Create_for_org_body_resources_attributes_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resources_attributes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_for_user_body"
+           (fun
+             name
+             description
+             general_instructions
+             base_role
+             resources_attributes
+           ->
+             {
+               name;
+               description;
+               general_instructions;
+               base_role;
+               resources_attributes;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "general_instructions" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.general_instructions)
+        |> Jsont.Object.mem "base_role"
+             (Jsont.option Create_for_user_body_base_role.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base_role)
+        |> Jsont.Object.mem "resources_attributes"
+             (Jsont.option
+                (Jsont.list Create_for_org_body_resources_attributes_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resources_attributes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?description ?general_instructions ?base_role
       ?resources_attributes () =
@@ -538,8 +596,10 @@ module Update_for_user_body_base_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_for_user_body_base_role" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_for_user_body_base_role" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_for_user_body = struct
@@ -553,35 +613,42 @@ module Update_for_user_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_for_user_body"
-      (fun
-        name description general_instructions base_role resources_attributes ->
-        {
-          name;
-          description;
-          general_instructions;
-          base_role;
-          resources_attributes;
-        })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "general_instructions" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.general_instructions)
-    |> Jsont.Object.mem "base_role"
-         (Jsont.option Update_for_user_body_base_role.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_role)
-    |> Jsont.Object.mem "resources_attributes"
-         (Jsont.option
-            (Jsont.list Create_for_org_body_resources_attributes_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resources_attributes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_for_user_body"
+           (fun
+             name
+             description
+             general_instructions
+             base_role
+             resources_attributes
+           ->
+             {
+               name;
+               description;
+               general_instructions;
+               base_role;
+               resources_attributes;
+             })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "general_instructions" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.general_instructions)
+        |> Jsont.Object.mem "base_role"
+             (Jsont.option Update_for_user_body_base_role.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base_role)
+        |> Jsont.Object.mem "resources_attributes"
+             (Jsont.option
+                (Jsont.list Create_for_org_body_resources_attributes_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resources_attributes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?description ?general_instructions ?base_role
       ?resources_attributes () =
@@ -598,8 +665,10 @@ module Add_collaborator_for_user_body_actor_type = struct
   let to_string = function User -> "User" | Team -> "Team" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Add_collaborator_for_user_body_actor_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Add_collaborator_for_user_body_actor_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Add_collaborator_for_user_body = struct
@@ -610,18 +679,20 @@ module Add_collaborator_for_user_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_collaborator_for_user_body"
-      (fun actor_type actor_identifier role ->
-        { actor_type; actor_identifier; role })
-    |> Jsont.Object.mem "actor_type"
-         Add_collaborator_for_user_body_actor_type.jsont ~enc:(fun (r : t) ->
-           r.actor_type)
-    |> Jsont.Object.mem "actor_identifier"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.actor_identifier)
-    |> Jsont.Object.mem "role" Add_collaborator_for_org_body_role.jsont
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_collaborator_for_user_body"
+           (fun actor_type actor_identifier role ->
+             { actor_type; actor_identifier; role })
+        |> Jsont.Object.mem "actor_type"
+             Add_collaborator_for_user_body_actor_type.jsont
+             ~enc:(fun (r : t) -> r.actor_type)
+        |> Jsont.Object.mem "actor_identifier"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.actor_identifier)
+        |> Jsont.Object.mem "role" Add_collaborator_for_org_body_role.jsont
+             ~enc:(fun (r : t) -> r.role)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~actor_type ~actor_identifier ~role () =
     { actor_type; actor_identifier; role }

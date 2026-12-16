@@ -6,13 +6,15 @@ module Issue_event_label = struct
   type t = { name : string option; color : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_event_label" (fun name color ->
-        { name; color })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_event_label" (fun name color ->
+             { name; color })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?color () = { name; color }
 end
@@ -26,21 +28,23 @@ module Issue_event_dismissed_review = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_event_dismissed_review"
-      (fun state review_id dismissal_message dismissal_commit_id ->
-        { state; review_id; dismissal_message; dismissal_commit_id })
-    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "review_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.review_id)
-    |> Jsont.Object.mem "dismissal_message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.dismissal_message)
-    |> Jsont.Object.mem "dismissal_commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dismissal_commit_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_event_dismissed_review"
+           (fun state review_id dismissal_message dismissal_commit_id ->
+             { state; review_id; dismissal_message; dismissal_commit_id })
+        |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "review_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.review_id)
+        |> Jsont.Object.mem "dismissal_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.dismissal_message)
+        |> Jsont.Object.mem "dismissal_commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dismissal_commit_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~state ~review_id ?dismissal_message ?dismissal_commit_id () =
     { state; review_id; dismissal_message; dismissal_commit_id }
@@ -50,10 +54,12 @@ module Issue_event_milestone = struct
   type t = { title : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_event_milestone" (fun title -> { title })
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_event_milestone" (fun title -> { title })
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~title () = { title }
 end
@@ -69,24 +75,37 @@ module Issue_event_project_card = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_event_project_card"
-      (fun url id project_url project_id column_name previous_column_name ->
-        { url; id; project_url; project_id; column_name; previous_column_name })
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "project_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.project_url)
-    |> Jsont.Object.mem "project_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.mem "column_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.column_name)
-    |> Jsont.Object.mem "previous_column_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_column_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_event_project_card"
+           (fun
+             url id project_url project_id column_name previous_column_name ->
+             {
+               url;
+               id;
+               project_url;
+               project_id;
+               column_name;
+               previous_column_name;
+             })
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "project_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.project_url)
+        |> Jsont.Object.mem "project_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.project_id)
+        |> Jsont.Object.mem "column_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.column_name)
+        |> Jsont.Object.mem "previous_column_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_column_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ~id ~project_url ~project_id ~column_name ?previous_column_name
       () =
@@ -97,12 +116,15 @@ module Issue_event_rename = struct
   type t = { from : string; to_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_event_rename" (fun from to_ -> { from; to_ })
-    |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "to" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_event_rename" (fun from to_ ->
+             { from; to_ })
+        |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.mem "to" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~from ~to_ () = { from; to_ }
 end
@@ -115,17 +137,20 @@ module Issue_type_webhook = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_type_webhook" (fun id name color ->
-        { id; name; color })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "color"
-         (Jsont.option Schemas_6ee156b4.Issue_type_color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_type_webhook" (fun id name color ->
+             { id; name; color })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "color"
+             (Jsont.option Schemas_6ee156b4.Issue_type_color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ?color () = { id; name; color }
 end
@@ -139,18 +164,21 @@ module Issue_reference_issue_type = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_reference_issue_type"
-      (fun id node_id name color -> { id; node_id; name; color })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_reference_issue_type"
+           (fun id node_id name color -> { id; node_id; name; color })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "color" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~name ?color () = { id; node_id; name; color }
 end
@@ -166,24 +194,27 @@ module Issue_reference = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_reference"
-      (fun number title state state_reason repository issue_type ->
-        { number; title; state; state_reason; repository; issue_type })
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state_reason)
-    |> Jsont.Object.mem "repository" Schemas_7841dec4.Simple_repository.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "issue_type"
-         (Jsont.option Issue_reference_issue_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issue_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_reference"
+           (fun number title state state_reason repository issue_type ->
+             { number; title; state; state_reason; repository; issue_type })
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state_reason)
+        |> Jsont.Object.mem "repository"
+             Schemas_7841dec4.Simple_repository.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "issue_type"
+             (Jsont.option Issue_reference_issue_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issue_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~number ~title ~state ?state_reason ~repository ?issue_type () =
     { number; title; state; state_reason; repository; issue_type }
@@ -205,8 +236,10 @@ module Issue_event_intent_confidence = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Issue_event_intent_confidence" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Issue_event_intent_confidence" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Issue_event_intent = struct
@@ -216,16 +249,18 @@ module Issue_event_intent = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_event_intent" (fun rationale confidence ->
-        { rationale; confidence })
-    |> Jsont.Object.mem "rationale" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rationale)
-    |> Jsont.Object.mem "confidence"
-         (Jsont.option Issue_event_intent_confidence.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_event_intent"
+           (fun rationale confidence -> { rationale; confidence })
+        |> Jsont.Object.mem "rationale" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rationale)
+        |> Jsont.Object.mem "confidence"
+             (Jsont.option Issue_event_intent_confidence.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?rationale ?confidence () = { rationale; confidence }
 end
@@ -264,162 +299,166 @@ module Issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        issue
-        label
-        assignee
-        assigner
-        review_requester
-        requested_reviewer
-        requested_team
-        dismissed_review
-        milestone
-        project_card
-        rename
-        issue_type
-        prev_issue_type
-        sub_issue
-        parent_issue
-        blocked_by
-        blocking
-        intent
-        author_association
-        lock_reason
-        performed_via_github_app
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          issue;
-          label;
-          assignee;
-          assigner;
-          review_requester;
-          requested_reviewer;
-          requested_team;
-          dismissed_review;
-          milestone;
-          project_card;
-          rename;
-          issue_type;
-          prev_issue_type;
-          sub_issue;
-          parent_issue;
-          blocked_by;
-          blocking;
-          intent;
-          author_association;
-          lock_reason;
-          performed_via_github_app;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "issue" (Jsont.option Schemas_92fa0394.Issue.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue)
-    |> Jsont.Object.mem "label" (Jsont.option Issue_event_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignee)
-    |> Jsont.Object.mem "assigner"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assigner)
-    |> Jsont.Object.mem "review_requester"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.review_requester)
-    |> Jsont.Object.mem "requested_reviewer"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requested_reviewer)
-    |> Jsont.Object.mem "requested_team"
-         (Jsont.option Schemas_29f80392.Team.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requested_team)
-    |> Jsont.Object.mem "dismissed_review"
-         (Jsont.option Issue_event_dismissed_review.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dismissed_review)
-    |> Jsont.Object.mem "milestone" (Jsont.option Issue_event_milestone.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.mem "project_card"
-         (Jsont.option Issue_event_project_card.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_card)
-    |> Jsont.Object.mem "rename" (Jsont.option Issue_event_rename.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.rename)
-    |> Jsont.Object.mem "issue_type" (Jsont.option Issue_type_webhook.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_type)
-    |> Jsont.Object.mem "prev_issue_type"
-         (Jsont.option Issue_type_webhook.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prev_issue_type)
-    |> Jsont.Object.mem "sub_issue" (Jsont.option Issue_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_issue)
-    |> Jsont.Object.mem "parent_issue" (Jsont.option Issue_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent_issue)
-    |> Jsont.Object.mem "blocked_by" (Jsont.option Issue_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blocked_by)
-    |> Jsont.Object.mem "blocking" (Jsont.option Issue_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.blocking)
-    |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intent)
-    |> Jsont.Object.mem "author_association"
-         (Jsont.option Schemas_bb59995c.Author_association.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.author_association)
-    |> Jsont.Object.mem "lock_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lock_reason)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.performed_via_github_app)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             issue
+             label
+             assignee
+             assigner
+             review_requester
+             requested_reviewer
+             requested_team
+             dismissed_review
+             milestone
+             project_card
+             rename
+             issue_type
+             prev_issue_type
+             sub_issue
+             parent_issue
+             blocked_by
+             blocking
+             intent
+             author_association
+             lock_reason
+             performed_via_github_app
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               issue;
+               label;
+               assignee;
+               assigner;
+               review_requester;
+               requested_reviewer;
+               requested_team;
+               dismissed_review;
+               milestone;
+               project_card;
+               rename;
+               issue_type;
+               prev_issue_type;
+               sub_issue;
+               parent_issue;
+               blocked_by;
+               blocking;
+               intent;
+               author_association;
+               lock_reason;
+               performed_via_github_app;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "issue" (Jsont.option Schemas_92fa0394.Issue.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue)
+        |> Jsont.Object.mem "label" (Jsont.option Issue_event_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "assignee"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignee)
+        |> Jsont.Object.mem "assigner"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assigner)
+        |> Jsont.Object.mem "review_requester"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.review_requester)
+        |> Jsont.Object.mem "requested_reviewer"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requested_reviewer)
+        |> Jsont.Object.mem "requested_team"
+             (Jsont.option Schemas_29f80392.Team.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requested_team)
+        |> Jsont.Object.mem "dismissed_review"
+             (Jsont.option Issue_event_dismissed_review.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dismissed_review)
+        |> Jsont.Object.mem "milestone"
+             (Jsont.option Issue_event_milestone.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.milestone)
+        |> Jsont.Object.mem "project_card"
+             (Jsont.option Issue_event_project_card.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.project_card)
+        |> Jsont.Object.mem "rename" (Jsont.option Issue_event_rename.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.rename)
+        |> Jsont.Object.mem "issue_type" (Jsont.option Issue_type_webhook.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_type)
+        |> Jsont.Object.mem "prev_issue_type"
+             (Jsont.option Issue_type_webhook.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prev_issue_type)
+        |> Jsont.Object.mem "sub_issue" (Jsont.option Issue_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sub_issue)
+        |> Jsont.Object.mem "parent_issue" (Jsont.option Issue_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent_issue)
+        |> Jsont.Object.mem "blocked_by" (Jsont.option Issue_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blocked_by)
+        |> Jsont.Object.mem "blocking" (Jsont.option Issue_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.blocking)
+        |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intent)
+        |> Jsont.Object.mem "author_association"
+             (Jsont.option Schemas_bb59995c.Author_association.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.author_association)
+        |> Jsont.Object.mem "lock_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lock_reason)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.performed_via_github_app)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ?actor ~event ?commit_id ?commit_url ?created_at
       ?issue ?label ?assignee ?assigner ?review_requester ?requested_reviewer
@@ -464,13 +503,16 @@ module Issue_artifact_creator = struct
   type t = { login : string; id : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_artifact_creator" (fun login id ->
-        { login; id })
-    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_artifact_creator" (fun login id ->
+             { login; id })
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~login ~id () = { login; id }
 end
@@ -479,13 +521,16 @@ module Issue_artifact_updated_by_actor = struct
   type t = { login : string; id : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_artifact_updated_by_actor" (fun login id ->
-        { login; id })
-    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_artifact_updated_by_actor"
+           (fun login id -> { login; id })
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~login ~id () = { login; id }
 end
@@ -507,66 +552,72 @@ module Issue_artifact = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_artifact"
-      (fun
-        id
-        html_url
-        number
-        type_
-        name
-        body
-        body_html
-        description
-        creator
-        updated_by_actor
-        created_at
-        updated_at
-      ->
-        {
-          id;
-          html_url;
-          number;
-          type_;
-          name;
-          body;
-          body_html;
-          description;
-          creator;
-          updated_by_actor;
-          created_at;
-          updated_at;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "body_html" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body_html)
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "creator" (Jsont.option Issue_artifact_creator.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "updated_by_actor"
-         (Jsont.option Issue_artifact_updated_by_actor.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_by_actor)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_artifact"
+           (fun
+             id
+             html_url
+             number
+             type_
+             name
+             body
+             body_html
+             description
+             creator
+             updated_by_actor
+             created_at
+             updated_at
+           ->
+             {
+               id;
+               html_url;
+               number;
+               type_;
+               name;
+               body;
+               body_html;
+               description;
+               creator;
+               updated_by_actor;
+               created_at;
+               updated_at;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "body_html" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body_html)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "creator"
+             (Jsont.option Issue_artifact_creator.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.mem "updated_by_actor"
+             (Jsont.option Issue_artifact_updated_by_actor.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.updated_by_actor)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?html_url ~number ~type_ ~name ~body ?body_html ~description
       ?creator ?updated_by_actor ?created_at ?updated_at () =
@@ -590,13 +641,15 @@ module Labeled_issue_event_label = struct
   type t = { name : string; color : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Labeled_issue_event_label" (fun name color ->
-        { name; color })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "color" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Labeled_issue_event_label" (fun name color ->
+             { name; color })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "color" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~color () = { name; color }
 end
@@ -617,59 +670,63 @@ module Labeled_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Labeled_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        label
-        intent
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          label;
-          intent;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "label" Labeled_issue_event_label.jsont
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Labeled_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             label
+             intent
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               label;
+               intent;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "label" Labeled_issue_event_label.jsont
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ~label ?intent () =
@@ -704,59 +761,63 @@ module Unlabeled_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Unlabeled_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        label
-        intent
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          label;
-          intent;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "label" Labeled_issue_event_label.jsont
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Unlabeled_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             label
+             intent
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               label;
+               intent;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "label" Labeled_issue_event_label.jsont
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ~label ?intent () =
@@ -792,63 +853,67 @@ module Assigned_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Assigned_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        assignee
-        assigner
-        intent
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          assignee;
-          assigner;
-          intent;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "assignee" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.assignee)
-    |> Jsont.Object.mem "assigner" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.assigner)
-    |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Assigned_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             assignee
+             assigner
+             intent
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               assignee;
+               assigner;
+               intent;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "assignee" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.assignee)
+        |> Jsont.Object.mem "assigner" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.assigner)
+        |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ~assignee ~assigner ?intent () =
@@ -884,58 +949,62 @@ module Unassigned_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Unassigned_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        assignee
-        assigner
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          assignee;
-          assigner;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "assignee" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.assignee)
-    |> Jsont.Object.mem "assigner" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.assigner)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Unassigned_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             assignee
+             assigner
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               assignee;
+               assigner;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "assignee" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.assignee)
+        |> Jsont.Object.mem "assigner" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.assigner)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ~assignee ~assigner () =
@@ -958,11 +1027,13 @@ module Milestoned_issue_event_milestone = struct
   type t = { title : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Milestoned_issue_event_milestone" (fun title ->
-        { title })
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Milestoned_issue_event_milestone" (fun title ->
+             { title })
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~title () = { title }
 end
@@ -982,54 +1053,58 @@ module Milestoned_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Milestoned_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        milestone
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          milestone;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "milestone" Milestoned_issue_event_milestone.jsont
-         ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Milestoned_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             milestone
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               milestone;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "milestone" Milestoned_issue_event_milestone.jsont
+             ~enc:(fun (r : t) -> r.milestone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ~milestone () =
@@ -1062,54 +1137,58 @@ module Demilestoned_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Demilestoned_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        milestone
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          milestone;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "milestone" Milestoned_issue_event_milestone.jsont
-         ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Demilestoned_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             milestone
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               milestone;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "milestone" Milestoned_issue_event_milestone.jsont
+             ~enc:(fun (r : t) -> r.milestone)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ~milestone () =
@@ -1131,13 +1210,15 @@ module Renamed_issue_event_rename = struct
   type t = { from : string; to_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Renamed_issue_event_rename" (fun from to_ ->
-        { from; to_ })
-    |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "to" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Renamed_issue_event_rename" (fun from to_ ->
+             { from; to_ })
+        |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.mem "to" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~from ~to_ () = { from; to_ }
 end
@@ -1157,54 +1238,58 @@ module Renamed_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Renamed_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        rename
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          rename;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "rename" Renamed_issue_event_rename.jsont
-         ~enc:(fun (r : t) -> r.rename)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Renamed_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             rename
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               rename;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "rename" Renamed_issue_event_rename.jsont
+             ~enc:(fun (r : t) -> r.rename)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ~rename () =
@@ -1239,66 +1324,71 @@ module Review_requested_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Review_requested_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        review_requester
-        requested_team
-        requested_reviewer
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          review_requester;
-          requested_team;
-          requested_reviewer;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "review_requester" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.review_requester)
-    |> Jsont.Object.mem "requested_team"
-         (Jsont.option Schemas_29f80392.Team.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requested_team)
-    |> Jsont.Object.mem "requested_reviewer"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requested_reviewer)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Review_requested_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             review_requester
+             requested_team
+             requested_reviewer
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               review_requester;
+               requested_team;
+               requested_reviewer;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "review_requester"
+             Schemas_9dead1de.Simple_user.jsont ~enc:(fun (r : t) ->
+               r.review_requester)
+        |> Jsont.Object.mem "requested_team"
+             (Jsont.option Schemas_29f80392.Team.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requested_team)
+        |> Jsont.Object.mem "requested_reviewer"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requested_reviewer)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ~review_requester ?requested_team
@@ -1336,66 +1426,71 @@ module Review_request_removed_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Review_request_removed_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        review_requester
-        requested_team
-        requested_reviewer
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          review_requester;
-          requested_team;
-          requested_reviewer;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "review_requester" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.review_requester)
-    |> Jsont.Object.mem "requested_team"
-         (Jsont.option Schemas_29f80392.Team.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requested_team)
-    |> Jsont.Object.mem "requested_reviewer"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.requested_reviewer)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Review_request_removed_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             review_requester
+             requested_team
+             requested_reviewer
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               review_requester;
+               requested_team;
+               requested_reviewer;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "review_requester"
+             Schemas_9dead1de.Simple_user.jsont ~enc:(fun (r : t) ->
+               r.review_requester)
+        |> Jsont.Object.mem "requested_team"
+             (Jsont.option Schemas_29f80392.Team.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requested_team)
+        |> Jsont.Object.mem "requested_reviewer"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.requested_reviewer)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ~review_requester ?requested_team
@@ -1425,21 +1520,23 @@ module Review_dismissed_issue_event_dismissed_review = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Review_dismissed_issue_event_dismissed_review"
-      (fun state review_id dismissal_message dismissal_commit_id ->
-        { state; review_id; dismissal_message; dismissal_commit_id })
-    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "review_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.review_id)
-    |> Jsont.Object.mem "dismissal_message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.dismissal_message)
-    |> Jsont.Object.mem "dismissal_commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dismissal_commit_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Review_dismissed_issue_event_dismissed_review"
+           (fun state review_id dismissal_message dismissal_commit_id ->
+             { state; review_id; dismissal_message; dismissal_commit_id })
+        |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "review_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.review_id)
+        |> Jsont.Object.mem "dismissal_message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.dismissal_message)
+        |> Jsont.Object.mem "dismissal_commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dismissal_commit_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~state ~review_id ?dismissal_message ?dismissal_commit_id () =
     { state; review_id; dismissal_message; dismissal_commit_id }
@@ -1460,55 +1557,59 @@ module Review_dismissed_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Review_dismissed_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        dismissed_review
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          dismissed_review;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "dismissed_review"
-         Review_dismissed_issue_event_dismissed_review.jsont
-         ~enc:(fun (r : t) -> r.dismissed_review)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Review_dismissed_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             dismissed_review
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               dismissed_review;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "dismissed_review"
+             Review_dismissed_issue_event_dismissed_review.jsont
+             ~enc:(fun (r : t) -> r.dismissed_review)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ~dismissed_review () =
@@ -1541,54 +1642,58 @@ module Locked_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Locked_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        lock_reason
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          lock_reason;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "lock_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.lock_reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Locked_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             lock_reason
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               lock_reason;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "lock_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.lock_reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?lock_reason () =
@@ -1617,24 +1722,37 @@ module Added_to_project_issue_event_project_card = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Added_to_project_issue_event_project_card"
-      (fun id url project_id project_url column_name previous_column_name ->
-        { id; url; project_id; project_url; column_name; previous_column_name })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "project_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.project_id)
-    |> Jsont.Object.mem "project_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.project_url)
-    |> Jsont.Object.mem "column_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.column_name)
-    |> Jsont.Object.mem "previous_column_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_column_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Added_to_project_issue_event_project_card"
+           (fun
+             id url project_id project_url column_name previous_column_name ->
+             {
+               id;
+               url;
+               project_id;
+               project_url;
+               column_name;
+               previous_column_name;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "project_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.project_id)
+        |> Jsont.Object.mem "project_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.project_url)
+        |> Jsont.Object.mem "column_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.column_name)
+        |> Jsont.Object.mem "previous_column_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_column_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url ~project_id ~project_url ~column_name ?previous_column_name
       () =
@@ -1656,56 +1774,60 @@ module Added_to_project_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Added_to_project_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        project_card
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          project_card;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "project_card"
-         (Jsont.option Added_to_project_issue_event_project_card.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_card)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Added_to_project_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             project_card
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               project_card;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "project_card"
+             (Jsont.option Added_to_project_issue_event_project_card.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.project_card)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?project_card () =
@@ -1738,56 +1860,60 @@ module Moved_column_in_project_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Moved_column_in_project_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        project_card
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          project_card;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "project_card"
-         (Jsont.option Added_to_project_issue_event_project_card.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_card)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Moved_column_in_project_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             project_card
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               project_card;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "project_card"
+             (Jsont.option Added_to_project_issue_event_project_card.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.project_card)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?project_card () =
@@ -1820,56 +1946,60 @@ module Removed_from_project_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Removed_from_project_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        project_card
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          project_card;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "project_card"
-         (Jsont.option Added_to_project_issue_event_project_card.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_card)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Removed_from_project_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             project_card
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               project_card;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "project_card"
+             (Jsont.option Added_to_project_issue_event_project_card.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.project_card)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?project_card () =
@@ -1902,56 +2032,60 @@ module Converted_note_to_issue_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Converted_note_to_issue_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        project_card
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          project_card;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "project_card"
-         (Jsont.option Added_to_project_issue_event_project_card.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.project_card)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Converted_note_to_issue_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             project_card
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               project_card;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "project_card"
+             (Jsont.option Added_to_project_issue_event_project_card.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.project_card)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?project_card () =
@@ -1985,59 +2119,63 @@ module Issue_type_added_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_type_added_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        issue_type
-        intent
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          issue_type;
-          intent;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "issue_type" (Jsont.option Issue_type_webhook.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issue_type)
-    |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_type_added_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             issue_type
+             intent
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               issue_type;
+               intent;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "issue_type" (Jsont.option Issue_type_webhook.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issue_type)
+        |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?issue_type ?intent () =
@@ -2072,60 +2210,65 @@ module Issue_type_removed_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_type_removed_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        prev_issue_type
-        intent
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          prev_issue_type;
-          intent;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "prev_issue_type"
-         (Jsont.option Issue_type_webhook.jsont) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.prev_issue_type)
-    |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_type_removed_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             prev_issue_type
+             intent
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               prev_issue_type;
+               intent;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "prev_issue_type"
+             (Jsont.option Issue_type_webhook.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.prev_issue_type)
+        |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?prev_issue_type ?intent () =
@@ -2161,64 +2304,69 @@ module Issue_type_changed_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_type_changed_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        issue_type
-        prev_issue_type
-        intent
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          issue_type;
-          prev_issue_type;
-          intent;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "issue_type" (Jsont.option Issue_type_webhook.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issue_type)
-    |> Jsont.Object.mem "prev_issue_type"
-         (Jsont.option Issue_type_webhook.jsont) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.prev_issue_type)
-    |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_type_changed_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             issue_type
+             prev_issue_type
+             intent
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               issue_type;
+               prev_issue_type;
+               intent;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "issue_type" (Jsont.option Issue_type_webhook.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issue_type)
+        |> Jsont.Object.mem "prev_issue_type"
+             (Jsont.option Issue_type_webhook.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.prev_issue_type)
+        |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?issue_type ?prev_issue_type ?intent () =
@@ -2253,54 +2401,58 @@ module Sub_issue_added_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sub_issue_added_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        sub_issue
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          sub_issue;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "sub_issue" (Jsont.option Issue_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.sub_issue)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sub_issue_added_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             sub_issue
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               sub_issue;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "sub_issue" (Jsont.option Issue_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.sub_issue)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?sub_issue () =
@@ -2333,54 +2485,58 @@ module Sub_issue_removed_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Sub_issue_removed_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        sub_issue
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          sub_issue;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "sub_issue" (Jsont.option Issue_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.sub_issue)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Sub_issue_removed_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             sub_issue
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               sub_issue;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "sub_issue" (Jsont.option Issue_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.sub_issue)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?sub_issue () =
@@ -2413,54 +2569,58 @@ module Parent_issue_added_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Parent_issue_added_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        parent_issue
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          parent_issue;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "parent_issue" (Jsont.option Issue_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parent_issue)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Parent_issue_added_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             parent_issue
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               parent_issue;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "parent_issue" (Jsont.option Issue_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parent_issue)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?parent_issue () =
@@ -2493,54 +2653,58 @@ module Parent_issue_removed_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Parent_issue_removed_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        parent_issue
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          parent_issue;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "parent_issue" (Jsont.option Issue_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parent_issue)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Parent_issue_removed_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             parent_issue
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               parent_issue;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "parent_issue" (Jsont.option Issue_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.parent_issue)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?parent_issue () =
@@ -2573,54 +2737,58 @@ module Blocked_by_added_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Blocked_by_added_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        blocked_by
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          blocked_by;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "blocked_by" (Jsont.option Issue_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.blocked_by)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Blocked_by_added_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             blocked_by
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               blocked_by;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "blocked_by" (Jsont.option Issue_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.blocked_by)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?blocked_by () =
@@ -2653,54 +2821,58 @@ module Blocked_by_removed_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Blocked_by_removed_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        blocked_by
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          blocked_by;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "blocked_by" (Jsont.option Issue_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.blocked_by)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Blocked_by_removed_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             blocked_by
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               blocked_by;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "blocked_by" (Jsont.option Issue_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.blocked_by)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?blocked_by () =
@@ -2733,54 +2905,58 @@ module Blocking_added_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Blocking_added_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        blocking
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          blocking;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "blocking" (Jsont.option Issue_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.blocking)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Blocking_added_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             blocking
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               blocking;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "blocking" (Jsont.option Issue_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.blocking)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?blocking () =
@@ -2813,54 +2989,58 @@ module Blocking_removed_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Blocking_removed_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        blocking
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          blocking;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "blocking" (Jsont.option Issue_reference.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.blocking)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Blocking_removed_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             blocking
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               blocking;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "blocking" (Jsont.option Issue_reference.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.blocking)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?blocking () =
@@ -2911,813 +3091,828 @@ module Issue_event_for_issue = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "label";
-                   "intent";
-                 ],
-                 [
-                   "label";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Labeled_issue_event.jsont
-            (fun x -> Labeled_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "label";
-                   "intent";
-                 ],
-                 [
-                   "label";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Unlabeled_issue_event.jsont
-            (fun x -> Unlabeled_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "assignee";
-                   "assigner";
-                   "intent";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "assignee";
-                   "assigner";
-                 ] ))
-            Assigned_issue_event.jsont
-            (fun x -> Assigned_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "assignee";
-                   "assigner";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "assignee";
-                   "assigner";
-                 ] ))
-            Unassigned_issue_event.jsont
-            (fun x -> Unassigned_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "milestone";
-                 ],
-                 [
-                   "milestone";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Milestoned_issue_event.jsont
-            (fun x -> Milestoned_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "milestone";
-                 ],
-                 [
-                   "milestone";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Demilestoned_issue_event.jsont
-            (fun x -> Demilestoned_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "rename";
-                 ],
-                 [
-                   "rename";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Renamed_issue_event.jsont
-            (fun x -> Renamed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "review_requester";
-                   "requested_team";
-                   "requested_reviewer";
-                 ],
-                 [
-                   "review_requester";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Review_requested_issue_event.jsont
-            (fun x -> Review_requested_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "review_requester";
-                   "requested_team";
-                   "requested_reviewer";
-                 ],
-                 [
-                   "review_requester";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Review_request_removed_issue_event.jsont
-            (fun x -> Review_request_removed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "dismissed_review";
-                 ],
-                 [
-                   "dismissed_review";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Review_dismissed_issue_event.jsont
-            (fun x -> Review_dismissed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "lock_reason";
-                 ],
-                 [
-                   "lock_reason";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Locked_issue_event.jsont
-            (fun x -> Locked_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "project_card";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Added_to_project_issue_event.jsont
-            (fun x -> Added_to_project_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "project_card";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Moved_column_in_project_issue_event.jsont
-            (fun x -> Moved_column_in_project_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "project_card";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Removed_from_project_issue_event.jsont
-            (fun x -> Removed_from_project_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "project_card";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Converted_note_to_issue_issue_event.jsont
-            (fun x -> Converted_note_to_issue_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "issue_type";
-                   "intent";
-                 ],
-                 [
-                   "issue_type";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Issue_type_added_issue_event.jsont
-            (fun x -> Issue_type_added_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "prev_issue_type";
-                   "intent";
-                 ],
-                 [
-                   "prev_issue_type";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Issue_type_removed_issue_event.jsont
-            (fun x -> Issue_type_removed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "issue_type";
-                   "prev_issue_type";
-                   "intent";
-                 ],
-                 [
-                   "issue_type";
-                   "prev_issue_type";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Issue_type_changed_issue_event.jsont
-            (fun x -> Issue_type_changed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "sub_issue";
-                 ],
-                 [
-                   "sub_issue";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Sub_issue_added_issue_event.jsont
-            (fun x -> Sub_issue_added_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "sub_issue";
-                 ],
-                 [
-                   "sub_issue";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Sub_issue_removed_issue_event.jsont
-            (fun x -> Sub_issue_removed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "parent_issue";
-                 ],
-                 [
-                   "parent_issue";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Parent_issue_added_issue_event.jsont
-            (fun x -> Parent_issue_added_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "parent_issue";
-                 ],
-                 [
-                   "parent_issue";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Parent_issue_removed_issue_event.jsont
-            (fun x -> Parent_issue_removed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "blocked_by";
-                 ],
-                 [
-                   "blocked_by";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Blocked_by_added_issue_event.jsont
-            (fun x -> Blocked_by_added_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "blocked_by";
-                 ],
-                 [
-                   "blocked_by";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Blocked_by_removed_issue_event.jsont
-            (fun x -> Blocked_by_removed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "blocking";
-                 ],
-                 [
-                   "blocking";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Blocking_added_issue_event.jsont
-            (fun x -> Blocking_added_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "blocking";
-                 ],
-                 [
-                   "blocking";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Blocking_removed_issue_event.jsont
-            (fun x -> Blocking_removed_issue_event x);
-        ]
-    in
-    let enc = function
-      | Labeled_issue_event x ->
-          Openapi_runtime.Untagged.encode Labeled_issue_event.jsont x
-      | Unlabeled_issue_event x ->
-          Openapi_runtime.Untagged.encode Unlabeled_issue_event.jsont x
-      | Assigned_issue_event x ->
-          Openapi_runtime.Untagged.encode Assigned_issue_event.jsont x
-      | Unassigned_issue_event x ->
-          Openapi_runtime.Untagged.encode Unassigned_issue_event.jsont x
-      | Milestoned_issue_event x ->
-          Openapi_runtime.Untagged.encode Milestoned_issue_event.jsont x
-      | Demilestoned_issue_event x ->
-          Openapi_runtime.Untagged.encode Demilestoned_issue_event.jsont x
-      | Renamed_issue_event x ->
-          Openapi_runtime.Untagged.encode Renamed_issue_event.jsont x
-      | Review_requested_issue_event x ->
-          Openapi_runtime.Untagged.encode Review_requested_issue_event.jsont x
-      | Review_request_removed_issue_event x ->
-          Openapi_runtime.Untagged.encode
-            Review_request_removed_issue_event.jsont x
-      | Review_dismissed_issue_event x ->
-          Openapi_runtime.Untagged.encode Review_dismissed_issue_event.jsont x
-      | Locked_issue_event x ->
-          Openapi_runtime.Untagged.encode Locked_issue_event.jsont x
-      | Added_to_project_issue_event x ->
-          Openapi_runtime.Untagged.encode Added_to_project_issue_event.jsont x
-      | Moved_column_in_project_issue_event x ->
-          Openapi_runtime.Untagged.encode
-            Moved_column_in_project_issue_event.jsont x
-      | Removed_from_project_issue_event x ->
-          Openapi_runtime.Untagged.encode Removed_from_project_issue_event.jsont
-            x
-      | Converted_note_to_issue_issue_event x ->
-          Openapi_runtime.Untagged.encode
-            Converted_note_to_issue_issue_event.jsont x
-      | Issue_type_added_issue_event x ->
-          Openapi_runtime.Untagged.encode Issue_type_added_issue_event.jsont x
-      | Issue_type_removed_issue_event x ->
-          Openapi_runtime.Untagged.encode Issue_type_removed_issue_event.jsont x
-      | Issue_type_changed_issue_event x ->
-          Openapi_runtime.Untagged.encode Issue_type_changed_issue_event.jsont x
-      | Sub_issue_added_issue_event x ->
-          Openapi_runtime.Untagged.encode Sub_issue_added_issue_event.jsont x
-      | Sub_issue_removed_issue_event x ->
-          Openapi_runtime.Untagged.encode Sub_issue_removed_issue_event.jsont x
-      | Parent_issue_added_issue_event x ->
-          Openapi_runtime.Untagged.encode Parent_issue_added_issue_event.jsont x
-      | Parent_issue_removed_issue_event x ->
-          Openapi_runtime.Untagged.encode Parent_issue_removed_issue_event.jsont
-            x
-      | Blocked_by_added_issue_event x ->
-          Openapi_runtime.Untagged.encode Blocked_by_added_issue_event.jsont x
-      | Blocked_by_removed_issue_event x ->
-          Openapi_runtime.Untagged.encode Blocked_by_removed_issue_event.jsont x
-      | Blocking_added_issue_event x ->
-          Openapi_runtime.Untagged.encode Blocking_added_issue_event.jsont x
-      | Blocking_removed_issue_event x ->
-          Openapi_runtime.Untagged.encode Blocking_removed_issue_event.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Issue_event_for_issue" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "label";
+                        "intent";
+                      ],
+                      [
+                        "label";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Labeled_issue_event.jsont
+                 (fun x -> Labeled_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "label";
+                        "intent";
+                      ],
+                      [
+                        "label";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Unlabeled_issue_event.jsont
+                 (fun x -> Unlabeled_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "assignee";
+                        "assigner";
+                        "intent";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "assignee";
+                        "assigner";
+                      ] ))
+                 Assigned_issue_event.jsont
+                 (fun x -> Assigned_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "assignee";
+                        "assigner";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "assignee";
+                        "assigner";
+                      ] ))
+                 Unassigned_issue_event.jsont
+                 (fun x -> Unassigned_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "milestone";
+                      ],
+                      [
+                        "milestone";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Milestoned_issue_event.jsont
+                 (fun x -> Milestoned_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "milestone";
+                      ],
+                      [
+                        "milestone";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Demilestoned_issue_event.jsont
+                 (fun x -> Demilestoned_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "rename";
+                      ],
+                      [
+                        "rename";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Renamed_issue_event.jsont
+                 (fun x -> Renamed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "review_requester";
+                        "requested_team";
+                        "requested_reviewer";
+                      ],
+                      [
+                        "review_requester";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Review_requested_issue_event.jsont
+                 (fun x -> Review_requested_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "review_requester";
+                        "requested_team";
+                        "requested_reviewer";
+                      ],
+                      [
+                        "review_requester";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Review_request_removed_issue_event.jsont
+                 (fun x -> Review_request_removed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "dismissed_review";
+                      ],
+                      [
+                        "dismissed_review";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Review_dismissed_issue_event.jsont
+                 (fun x -> Review_dismissed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "lock_reason";
+                      ],
+                      [
+                        "lock_reason";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Locked_issue_event.jsont
+                 (fun x -> Locked_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "project_card";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Added_to_project_issue_event.jsont
+                 (fun x -> Added_to_project_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "project_card";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Moved_column_in_project_issue_event.jsont
+                 (fun x -> Moved_column_in_project_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "project_card";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Removed_from_project_issue_event.jsont
+                 (fun x -> Removed_from_project_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "project_card";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Converted_note_to_issue_issue_event.jsont
+                 (fun x -> Converted_note_to_issue_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "issue_type";
+                        "intent";
+                      ],
+                      [
+                        "issue_type";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Issue_type_added_issue_event.jsont
+                 (fun x -> Issue_type_added_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "prev_issue_type";
+                        "intent";
+                      ],
+                      [
+                        "prev_issue_type";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Issue_type_removed_issue_event.jsont
+                 (fun x -> Issue_type_removed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "issue_type";
+                        "prev_issue_type";
+                        "intent";
+                      ],
+                      [
+                        "issue_type";
+                        "prev_issue_type";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Issue_type_changed_issue_event.jsont
+                 (fun x -> Issue_type_changed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "sub_issue";
+                      ],
+                      [
+                        "sub_issue";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Sub_issue_added_issue_event.jsont
+                 (fun x -> Sub_issue_added_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "sub_issue";
+                      ],
+                      [
+                        "sub_issue";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Sub_issue_removed_issue_event.jsont
+                 (fun x -> Sub_issue_removed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "parent_issue";
+                      ],
+                      [
+                        "parent_issue";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Parent_issue_added_issue_event.jsont
+                 (fun x -> Parent_issue_added_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "parent_issue";
+                      ],
+                      [
+                        "parent_issue";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Parent_issue_removed_issue_event.jsont
+                 (fun x -> Parent_issue_removed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "blocked_by";
+                      ],
+                      [
+                        "blocked_by";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Blocked_by_added_issue_event.jsont
+                 (fun x -> Blocked_by_added_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "blocked_by";
+                      ],
+                      [
+                        "blocked_by";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Blocked_by_removed_issue_event.jsont
+                 (fun x -> Blocked_by_removed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "blocking";
+                      ],
+                      [
+                        "blocking";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Blocking_added_issue_event.jsont
+                 (fun x -> Blocking_added_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "blocking";
+                      ],
+                      [
+                        "blocking";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Blocking_removed_issue_event.jsont
+                 (fun x -> Blocking_removed_issue_event x);
+             ]
+         in
+         let enc = function
+           | Labeled_issue_event x ->
+               Openapi_runtime.Untagged.encode Labeled_issue_event.jsont x
+           | Unlabeled_issue_event x ->
+               Openapi_runtime.Untagged.encode Unlabeled_issue_event.jsont x
+           | Assigned_issue_event x ->
+               Openapi_runtime.Untagged.encode Assigned_issue_event.jsont x
+           | Unassigned_issue_event x ->
+               Openapi_runtime.Untagged.encode Unassigned_issue_event.jsont x
+           | Milestoned_issue_event x ->
+               Openapi_runtime.Untagged.encode Milestoned_issue_event.jsont x
+           | Demilestoned_issue_event x ->
+               Openapi_runtime.Untagged.encode Demilestoned_issue_event.jsont x
+           | Renamed_issue_event x ->
+               Openapi_runtime.Untagged.encode Renamed_issue_event.jsont x
+           | Review_requested_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Review_requested_issue_event.jsont x
+           | Review_request_removed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Review_request_removed_issue_event.jsont x
+           | Review_dismissed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Review_dismissed_issue_event.jsont x
+           | Locked_issue_event x ->
+               Openapi_runtime.Untagged.encode Locked_issue_event.jsont x
+           | Added_to_project_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Added_to_project_issue_event.jsont x
+           | Moved_column_in_project_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Moved_column_in_project_issue_event.jsont x
+           | Removed_from_project_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Removed_from_project_issue_event.jsont x
+           | Converted_note_to_issue_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Converted_note_to_issue_issue_event.jsont x
+           | Issue_type_added_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Issue_type_added_issue_event.jsont x
+           | Issue_type_removed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Issue_type_removed_issue_event.jsont x
+           | Issue_type_changed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Issue_type_changed_issue_event.jsont x
+           | Sub_issue_added_issue_event x ->
+               Openapi_runtime.Untagged.encode Sub_issue_added_issue_event.jsont
+                 x
+           | Sub_issue_removed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Sub_issue_removed_issue_event.jsont x
+           | Parent_issue_added_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Parent_issue_added_issue_event.jsont x
+           | Parent_issue_removed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Parent_issue_removed_issue_event.jsont x
+           | Blocked_by_added_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Blocked_by_added_issue_event.jsont x
+           | Blocked_by_removed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Blocked_by_removed_issue_event.jsont x
+           | Blocking_added_issue_event x ->
+               Openapi_runtime.Untagged.encode Blocking_added_issue_event.jsont
+                 x
+           | Blocking_removed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Blocking_removed_issue_event.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Issue_event_for_issue" ~dec ~enc Jsont.json))
 end
 
 module Issue_suggestion_action = struct
@@ -3746,8 +3941,10 @@ module Issue_suggestion_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Issue_suggestion_action" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Issue_suggestion_action" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Issue_suggestion_state = struct
@@ -3779,8 +3976,10 @@ module Issue_suggestion_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Issue_suggestion_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Issue_suggestion_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Issue_suggestion_target_value = struct
@@ -3792,28 +3991,31 @@ module Issue_suggestion_target_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Bool Jsont.bool
-            (fun x -> Bool x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Number x -> Openapi_runtime.Untagged.encode Jsont.number x
-      | Bool x -> Openapi_runtime.Untagged.encode Jsont.bool x
-      | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Issue_suggestion_target_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Number
+                 Jsont.number (fun x -> Number x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Jsont.string) (fun x -> List x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Number x -> Openapi_runtime.Untagged.encode Jsont.number x
+           | Bool x -> Openapi_runtime.Untagged.encode Jsont.bool x
+           | List x ->
+               Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Issue_suggestion_target_value" ~dec ~enc Jsont.json))
 end
 
 module Issue_suggestion_confidence = struct
@@ -3832,8 +4034,10 @@ module Issue_suggestion_confidence = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Issue_suggestion_confidence" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Issue_suggestion_confidence" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Issue_suggestion = struct
@@ -3854,71 +4058,75 @@ module Issue_suggestion = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issue_suggestion"
-      (fun
-        id
-        issue_id
-        action
-        state
-        target_id
-        target_value
-        rationale
-        confidence
-        actor_id
-        issue_event_id
-        resolved_by
-        created_at
-        updated_at
-      ->
-        {
-          id;
-          issue_id;
-          action;
-          state;
-          target_id;
-          target_value;
-          rationale;
-          confidence;
-          actor_id;
-          issue_event_id;
-          resolved_by;
-          created_at;
-          updated_at;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "issue_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.issue_id)
-    |> Jsont.Object.mem "action" Issue_suggestion_action.jsont
-         ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "state" Issue_suggestion_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "target_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.target_id)
-    |> Jsont.Object.mem "target_value"
-         (Jsont.option Issue_suggestion_target_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.target_value)
-    |> Jsont.Object.mem "rationale" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.rationale)
-    |> Jsont.Object.mem "confidence"
-         (Jsont.option Issue_suggestion_confidence.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.confidence)
-    |> Jsont.Object.mem "actor_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.actor_id)
-    |> Jsont.Object.mem "issue_event_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.issue_event_id)
-    |> Jsont.Object.mem "resolved_by" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resolved_by)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issue_suggestion"
+           (fun
+             id
+             issue_id
+             action
+             state
+             target_id
+             target_value
+             rationale
+             confidence
+             actor_id
+             issue_event_id
+             resolved_by
+             created_at
+             updated_at
+           ->
+             {
+               id;
+               issue_id;
+               action;
+               state;
+               target_id;
+               target_value;
+               rationale;
+               confidence;
+               actor_id;
+               issue_event_id;
+               resolved_by;
+               created_at;
+               updated_at;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "issue_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.issue_id)
+        |> Jsont.Object.mem "action" Issue_suggestion_action.jsont
+             ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "state" Issue_suggestion_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "target_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.target_id)
+        |> Jsont.Object.mem "target_value"
+             (Jsont.option Issue_suggestion_target_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.target_value)
+        |> Jsont.Object.mem "rationale" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.rationale)
+        |> Jsont.Object.mem "confidence"
+             (Jsont.option Issue_suggestion_confidence.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.confidence)
+        |> Jsont.Object.mem "actor_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.actor_id)
+        |> Jsont.Object.mem "issue_event_id"
+             (Jsont.option Openapi_runtime.int64) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.issue_event_id)
+        |> Jsont.Object.mem "resolved_by" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.resolved_by)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~issue_id ~action ~state ?target_id ?target_value ?rationale
       ?confidence ?actor_id ?issue_event_id ?resolved_by ?created_at ?updated_at
@@ -3963,100 +4171,104 @@ module Timeline_comment_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeline_comment_event"
-      (fun
-        event
-        actor
-        id
-        node_id
-        url
-        body
-        body_text
-        body_html
-        html_url
-        user
-        created_at
-        updated_at
-        issue_url
-        author_association
-        performed_via_github_app
-        reactions
-        pin
-        minimized
-      ->
-        {
-          event;
-          actor;
-          id;
-          node_id;
-          url;
-          body;
-          body_text;
-          body_html;
-          html_url;
-          user;
-          created_at;
-          updated_at;
-          issue_url;
-          author_association;
-          performed_via_github_app;
-          reactions;
-          pin;
-          minimized;
-        })
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "body_text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_text)
-    |> Jsont.Object.mem "body_html" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_html)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "user" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "issue_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.issue_url)
-    |> Jsont.Object.mem "author_association"
-         Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
-           r.author_association)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.performed_via_github_app)
-    |> Jsont.Object.mem "reactions"
-         (Jsont.option Schemas_ed0096a0.Reaction_rollup.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reactions)
-    |> Jsont.Object.mem "pin"
-         (Jsont.option Schemas_602fe12b.Pinned_issue_comment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pin)
-    |> Jsont.Object.mem "minimized"
-         (Jsont.option Schemas_602fe12b.Issue_comment_minimized.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.minimized)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeline_comment_event"
+           (fun
+             event
+             actor
+             id
+             node_id
+             url
+             body
+             body_text
+             body_html
+             html_url
+             user
+             created_at
+             updated_at
+             issue_url
+             author_association
+             performed_via_github_app
+             reactions
+             pin
+             minimized
+           ->
+             {
+               event;
+               actor;
+               id;
+               node_id;
+               url;
+               body;
+               body_text;
+               body_html;
+               html_url;
+               user;
+               created_at;
+               updated_at;
+               issue_url;
+               author_association;
+               performed_via_github_app;
+               reactions;
+               pin;
+               minimized;
+             })
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "body_text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_text)
+        |> Jsont.Object.mem "body_html" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_html)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "user" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "issue_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issue_url)
+        |> Jsont.Object.mem "author_association"
+             Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
+               r.author_association)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.performed_via_github_app)
+        |> Jsont.Object.mem "reactions"
+             (Jsont.option Schemas_ed0096a0.Reaction_rollup.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reactions)
+        |> Jsont.Object.mem "pin"
+             (Jsont.option Schemas_602fe12b.Pinned_issue_comment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pin)
+        |> Jsont.Object.mem "minimized"
+             (Jsont.option Schemas_602fe12b.Issue_comment_minimized.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.minimized)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~event ~actor ~id ~node_id ~url ?body ?body_text ?body_html ~html_url
       ~user ?created_at ?updated_at ~issue_url ~author_association
@@ -4087,15 +4299,17 @@ module Timeline_cross_referenced_event_source = struct
   type t = { type_ : string option; issue : Schemas_92fa0394.Issue.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeline_cross_referenced_event_source"
-      (fun type_ issue -> { type_; issue })
-    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "issue" (Jsont.option Schemas_92fa0394.Issue.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeline_cross_referenced_event_source"
+           (fun type_ issue -> { type_; issue })
+        |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "issue" (Jsont.option Schemas_92fa0394.Issue.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ ?issue () = { type_; issue }
 end
@@ -4110,26 +4324,29 @@ module Timeline_cross_referenced_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeline_cross_referenced_event"
-      (fun event actor created_at updated_at source ->
-        { event; actor; created_at; updated_at; source })
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "actor"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "source" Timeline_cross_referenced_event_source.jsont
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeline_cross_referenced_event"
+           (fun event actor created_at updated_at source ->
+             { event; actor; created_at; updated_at; source })
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "actor"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "source"
+             Timeline_cross_referenced_event_source.jsont ~enc:(fun (r : t) ->
+               r.source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~event ?actor ?created_at ?updated_at ~source () =
     { event; actor; created_at; updated_at; source }
@@ -4151,61 +4368,63 @@ module Timeline_committed_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeline_committed_event"
-      (fun
-        event
-        sha
-        node_id
-        url
-        author
-        committer
-        message
-        tree
-        parents
-        verification
-        html_url
-      ->
-        {
-          event;
-          sha;
-          node_id;
-          url;
-          author;
-          committer;
-          message;
-          tree;
-          parents;
-          verification;
-          html_url;
-        })
-    |> Jsont.Object.mem "event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "author" Schemas_37793402.Git_commit_author.jsont
-         ~enc:(fun (r : t) -> r.author)
-    |> Jsont.Object.mem "committer" Schemas_37793402.Git_commit_author.jsont
-         ~enc:(fun (r : t) -> r.committer)
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "tree" Schemas_37793402.Git_commit_tree.jsont
-         ~enc:(fun (r : t) -> r.tree)
-    |> Jsont.Object.mem "parents"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_37793402.Git_commit_parents_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.parents)
-    |> Jsont.Object.mem "verification"
-         Schemas_37793402.Git_commit_verification.jsont ~enc:(fun (r : t) ->
-           r.verification)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeline_committed_event"
+           (fun
+             event
+             sha
+             node_id
+             url
+             author
+             committer
+             message
+             tree
+             parents
+             verification
+             html_url
+           ->
+             {
+               event;
+               sha;
+               node_id;
+               url;
+               author;
+               committer;
+               message;
+               tree;
+               parents;
+               verification;
+               html_url;
+             })
+        |> Jsont.Object.mem "event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "author" Schemas_37793402.Git_commit_author.jsont
+             ~enc:(fun (r : t) -> r.author)
+        |> Jsont.Object.mem "committer" Schemas_37793402.Git_commit_author.jsont
+             ~enc:(fun (r : t) -> r.committer)
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "tree" Schemas_37793402.Git_commit_tree.jsont
+             ~enc:(fun (r : t) -> r.tree)
+        |> Jsont.Object.mem "parents"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_37793402.Git_commit_parents_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.parents)
+        |> Jsont.Object.mem "verification"
+             Schemas_37793402.Git_commit_verification.jsont ~enc:(fun (r : t) ->
+               r.verification)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?event ~sha ~node_id ~url ~author ~committer ~message ~tree ~parents
       ~verification ~html_url () =
@@ -4244,81 +4463,85 @@ module Timeline_reviewed_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeline_reviewed_event"
-      (fun
-        event
-        id
-        node_id
-        user
-        body
-        state
-        html_url
-        pull_request_url
-        links
-        submitted_at
-        updated_at
-        commit_id
-        body_html
-        body_text
-        author_association
-      ->
-        {
-          event;
-          id;
-          node_id;
-          user;
-          body;
-          state;
-          html_url;
-          pull_request_url;
-          links;
-          submitted_at;
-          updated_at;
-          commit_id;
-          body_html;
-          body_text;
-          author_association;
-        })
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "user" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "pull_request_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.pull_request_url)
-    |> Jsont.Object.mem "_links"
-         Schemas_8f1a7ffd.Pull_request_review_links.jsont ~enc:(fun (r : t) ->
-           r.links)
-    |> Jsont.Object.mem "submitted_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.submitted_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "commit_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "body_html" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_html)
-    |> Jsont.Object.mem "body_text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_text)
-    |> Jsont.Object.mem "author_association"
-         Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
-           r.author_association)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeline_reviewed_event"
+           (fun
+             event
+             id
+             node_id
+             user
+             body
+             state
+             html_url
+             pull_request_url
+             links
+             submitted_at
+             updated_at
+             commit_id
+             body_html
+             body_text
+             author_association
+           ->
+             {
+               event;
+               id;
+               node_id;
+               user;
+               body;
+               state;
+               html_url;
+               pull_request_url;
+               links;
+               submitted_at;
+               updated_at;
+               commit_id;
+               body_html;
+               body_text;
+               author_association;
+             })
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "user" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "pull_request_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pull_request_url)
+        |> Jsont.Object.mem "_links"
+             Schemas_8f1a7ffd.Pull_request_review_links.jsont
+             ~enc:(fun (r : t) -> r.links)
+        |> Jsont.Object.mem "submitted_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.submitted_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "commit_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "body_html" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_html)
+        |> Jsont.Object.mem "body_text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_text)
+        |> Jsont.Object.mem "author_association"
+             Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
+               r.author_association)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~event ~id ~node_id ~user ?body ~state ~html_url ~pull_request_url
       ~links ?submitted_at ?updated_at ~commit_id ?body_html ?body_text
@@ -4350,20 +4573,22 @@ module Timeline_line_commented_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeline_line_commented_event"
-      (fun event node_id comments -> { event; node_id; comments })
-    |> Jsont.Object.mem "event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "comments"
-         (Jsont.option
-            (Jsont.list Schemas_3a918658.Pull_request_review_comment.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeline_line_commented_event"
+           (fun event node_id comments -> { event; node_id; comments })
+        |> Jsont.Object.mem "event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "comments"
+             (Jsont.option
+                (Jsont.list Schemas_3a918658.Pull_request_review_comment.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comments)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?event ?node_id ?comments () = { event; node_id; comments }
 end
@@ -4377,23 +4602,25 @@ module Timeline_commit_commented_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeline_commit_commented_event"
-      (fun event node_id commit_id comments ->
-        { event; node_id; commit_id; comments })
-    |> Jsont.Object.mem "event" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "comments"
-         (Jsont.option (Jsont.list Schemas_cd200268.Commit_comment.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeline_commit_commented_event"
+           (fun event node_id commit_id comments ->
+             { event; node_id; commit_id; comments })
+        |> Jsont.Object.mem "event" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "comments"
+             (Jsont.option (Jsont.list Schemas_cd200268.Commit_comment.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comments)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?event ?node_id ?commit_id ?comments () =
     { event; node_id; commit_id; comments }
@@ -4415,59 +4642,63 @@ module Timeline_assigned_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeline_assigned_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        assignee
-        intent
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          assignee;
-          intent;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "assignee" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.assignee)
-    |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeline_assigned_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             assignee
+             intent
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               assignee;
+               intent;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "assignee" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.assignee)
+        |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ~assignee ?intent () =
@@ -4501,54 +4732,58 @@ module Timeline_unassigned_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeline_unassigned_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        assignee
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          assignee;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "assignee" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.assignee)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeline_unassigned_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             assignee
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               assignee;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "assignee" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.assignee)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ~assignee () =
@@ -4582,60 +4817,64 @@ module State_change_issue_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"State_change_issue_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-        state_reason
-        intent
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-          state_reason;
-          intent;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state_reason)
-    |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.intent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"State_change_issue_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+             state_reason
+             intent
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+               state_reason;
+               intent;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state_reason)
+        |> Jsont.Object.mem "intent" (Jsont.option Issue_event_intent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.intent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app ?state_reason ?intent () =
@@ -4668,50 +4907,54 @@ module Timeline_connected_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeline_connected_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeline_connected_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app () =
@@ -4742,50 +4985,54 @@ module Timeline_disconnected_event = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeline_disconnected_event"
-      (fun
-        id
-        node_id
-        url
-        actor
-        event
-        commit_id
-        commit_url
-        created_at
-        performed_via_github_app
-      ->
-        {
-          id;
-          node_id;
-          url;
-          actor;
-          event;
-          commit_id;
-          commit_url;
-          created_at;
-          performed_via_github_app;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.actor)
-    |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option Schemas_591687d8.Integration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.performed_via_github_app)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Timeline_disconnected_event"
+           (fun
+             id
+             node_id
+             url
+             actor
+             event
+             commit_id
+             commit_url
+             created_at
+             performed_via_github_app
+           ->
+             {
+               id;
+               node_id;
+               url;
+               actor;
+               event;
+               commit_id;
+               commit_url;
+               created_at;
+               performed_via_github_app;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "actor" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "event" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.event)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "commit_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option Schemas_591687d8.Integration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.performed_via_github_app)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~url ~actor ~event ?commit_id ?commit_url ~created_at
       ?performed_via_github_app () =
@@ -4844,1024 +5091,1042 @@ module Timeline_issue_events = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "label";
-                   "intent";
-                 ],
-                 [
-                   "label";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Labeled_issue_event.jsont
-            (fun x -> Labeled_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "label";
-                   "intent";
-                 ],
-                 [
-                   "label";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Unlabeled_issue_event.jsont
-            (fun x -> Unlabeled_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "milestone";
-                 ],
-                 [
-                   "milestone";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Milestoned_issue_event.jsont
-            (fun x -> Milestoned_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "milestone";
-                 ],
-                 [
-                   "milestone";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Demilestoned_issue_event.jsont
-            (fun x -> Demilestoned_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "rename";
-                 ],
-                 [
-                   "rename";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Renamed_issue_event.jsont
-            (fun x -> Renamed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "review_requester";
-                   "requested_team";
-                   "requested_reviewer";
-                 ],
-                 [
-                   "review_requester";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Review_requested_issue_event.jsont
-            (fun x -> Review_requested_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "review_requester";
-                   "requested_team";
-                   "requested_reviewer";
-                 ],
-                 [
-                   "review_requester";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Review_request_removed_issue_event.jsont
-            (fun x -> Review_request_removed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "dismissed_review";
-                 ],
-                 [
-                   "dismissed_review";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Review_dismissed_issue_event.jsont
-            (fun x -> Review_dismissed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "lock_reason";
-                 ],
-                 [
-                   "lock_reason";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Locked_issue_event.jsont
-            (fun x -> Locked_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "project_card";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Added_to_project_issue_event.jsont
-            (fun x -> Added_to_project_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "project_card";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Moved_column_in_project_issue_event.jsont
-            (fun x -> Moved_column_in_project_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "project_card";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Removed_from_project_issue_event.jsont
-            (fun x -> Removed_from_project_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "project_card";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Converted_note_to_issue_issue_event.jsont
-            (fun x -> Converted_note_to_issue_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "event";
-                   "actor";
-                   "id";
-                   "node_id";
-                   "url";
-                   "body";
-                   "body_text";
-                   "body_html";
-                   "html_url";
-                   "user";
-                   "created_at";
-                   "updated_at";
-                   "issue_url";
-                   "author_association";
-                   "performed_via_github_app";
-                   "reactions";
-                   "pin";
-                   "minimized";
-                 ],
-                 [
-                   "event";
-                   "actor";
-                   "id";
-                   "node_id";
-                   "html_url";
-                   "issue_url";
-                   "author_association";
-                   "user";
-                   "url";
-                   "created_at";
-                   "updated_at";
-                 ] ))
-            Timeline_comment_event.jsont
-            (fun x -> Timeline_comment_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [ "event"; "actor"; "created_at"; "updated_at"; "source" ],
-                 [ "event"; "created_at"; "updated_at"; "source" ] ))
-            Timeline_cross_referenced_event.jsont
-            (fun x -> Timeline_cross_referenced_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "event";
-                   "sha";
-                   "node_id";
-                   "url";
-                   "author";
-                   "committer";
-                   "message";
-                   "tree";
-                   "parents";
-                   "verification";
-                   "html_url";
-                 ],
-                 [
-                   "sha";
-                   "node_id";
-                   "url";
-                   "html_url";
-                   "author";
-                   "committer";
-                   "tree";
-                   "message";
-                   "parents";
-                   "verification";
-                 ] ))
-            Timeline_committed_event.jsont
-            (fun x -> Timeline_committed_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "event";
-                   "id";
-                   "node_id";
-                   "user";
-                   "body";
-                   "state";
-                   "html_url";
-                   "pull_request_url";
-                   "_links";
-                   "submitted_at";
-                   "updated_at";
-                   "commit_id";
-                   "body_html";
-                   "body_text";
-                   "author_association";
-                 ],
-                 [
-                   "event";
-                   "id";
-                   "node_id";
-                   "user";
-                   "body";
-                   "state";
-                   "commit_id";
-                   "html_url";
-                   "pull_request_url";
-                   "_links";
-                   "author_association";
-                 ] ))
-            Timeline_reviewed_event.jsont
-            (fun x -> Timeline_reviewed_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "event"; "node_id"; "comments" ], []))
-            Timeline_line_commented_event.jsont
-            (fun x -> Timeline_line_commented_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "event"; "node_id"; "commit_id"; "comments" ], []))
-            Timeline_commit_commented_event.jsont
-            (fun x -> Timeline_commit_commented_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "assignee";
-                   "intent";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "assignee";
-                 ] ))
-            Timeline_assigned_issue_event.jsont
-            (fun x -> Timeline_assigned_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "assignee";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "assignee";
-                 ] ))
-            Timeline_unassigned_issue_event.jsont
-            (fun x -> Timeline_unassigned_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "state_reason";
-                   "intent";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            State_change_issue_event.jsont
-            (fun x -> State_change_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "issue_type";
-                   "intent";
-                 ],
-                 [
-                   "issue_type";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Issue_type_added_issue_event.jsont
-            (fun x -> Issue_type_added_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "prev_issue_type";
-                   "intent";
-                 ],
-                 [
-                   "prev_issue_type";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Issue_type_removed_issue_event.jsont
-            (fun x -> Issue_type_removed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "issue_type";
-                   "prev_issue_type";
-                   "intent";
-                 ],
-                 [
-                   "issue_type";
-                   "prev_issue_type";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Issue_type_changed_issue_event.jsont
-            (fun x -> Issue_type_changed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "sub_issue";
-                 ],
-                 [
-                   "sub_issue";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Sub_issue_added_issue_event.jsont
-            (fun x -> Sub_issue_added_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "sub_issue";
-                 ],
-                 [
-                   "sub_issue";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Sub_issue_removed_issue_event.jsont
-            (fun x -> Sub_issue_removed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "parent_issue";
-                 ],
-                 [
-                   "parent_issue";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Parent_issue_added_issue_event.jsont
-            (fun x -> Parent_issue_added_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "parent_issue";
-                 ],
-                 [
-                   "parent_issue";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Parent_issue_removed_issue_event.jsont
-            (fun x -> Parent_issue_removed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "blocked_by";
-                 ],
-                 [
-                   "blocked_by";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Blocked_by_added_issue_event.jsont
-            (fun x -> Blocked_by_added_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "blocked_by";
-                 ],
-                 [
-                   "blocked_by";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Blocked_by_removed_issue_event.jsont
-            (fun x -> Blocked_by_removed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "blocking";
-                 ],
-                 [
-                   "blocking";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Blocking_added_issue_event.jsont
-            (fun x -> Blocking_added_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                   "blocking";
-                 ],
-                 [
-                   "blocking";
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Blocking_removed_issue_event.jsont
-            (fun x -> Blocking_removed_issue_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Timeline_connected_event.jsont
-            (fun x -> Timeline_connected_event x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "actor";
-                   "event";
-                   "commit_id";
-                   "commit_url";
-                   "created_at";
-                   "performed_via_github_app";
-                 ] ))
-            Timeline_disconnected_event.jsont
-            (fun x -> Timeline_disconnected_event x);
-        ]
-    in
-    let enc = function
-      | Labeled_issue_event x ->
-          Openapi_runtime.Untagged.encode Labeled_issue_event.jsont x
-      | Unlabeled_issue_event x ->
-          Openapi_runtime.Untagged.encode Unlabeled_issue_event.jsont x
-      | Milestoned_issue_event x ->
-          Openapi_runtime.Untagged.encode Milestoned_issue_event.jsont x
-      | Demilestoned_issue_event x ->
-          Openapi_runtime.Untagged.encode Demilestoned_issue_event.jsont x
-      | Renamed_issue_event x ->
-          Openapi_runtime.Untagged.encode Renamed_issue_event.jsont x
-      | Review_requested_issue_event x ->
-          Openapi_runtime.Untagged.encode Review_requested_issue_event.jsont x
-      | Review_request_removed_issue_event x ->
-          Openapi_runtime.Untagged.encode
-            Review_request_removed_issue_event.jsont x
-      | Review_dismissed_issue_event x ->
-          Openapi_runtime.Untagged.encode Review_dismissed_issue_event.jsont x
-      | Locked_issue_event x ->
-          Openapi_runtime.Untagged.encode Locked_issue_event.jsont x
-      | Added_to_project_issue_event x ->
-          Openapi_runtime.Untagged.encode Added_to_project_issue_event.jsont x
-      | Moved_column_in_project_issue_event x ->
-          Openapi_runtime.Untagged.encode
-            Moved_column_in_project_issue_event.jsont x
-      | Removed_from_project_issue_event x ->
-          Openapi_runtime.Untagged.encode Removed_from_project_issue_event.jsont
-            x
-      | Converted_note_to_issue_issue_event x ->
-          Openapi_runtime.Untagged.encode
-            Converted_note_to_issue_issue_event.jsont x
-      | Timeline_comment_event x ->
-          Openapi_runtime.Untagged.encode Timeline_comment_event.jsont x
-      | Timeline_cross_referenced_event x ->
-          Openapi_runtime.Untagged.encode Timeline_cross_referenced_event.jsont
-            x
-      | Timeline_committed_event x ->
-          Openapi_runtime.Untagged.encode Timeline_committed_event.jsont x
-      | Timeline_reviewed_event x ->
-          Openapi_runtime.Untagged.encode Timeline_reviewed_event.jsont x
-      | Timeline_line_commented_event x ->
-          Openapi_runtime.Untagged.encode Timeline_line_commented_event.jsont x
-      | Timeline_commit_commented_event x ->
-          Openapi_runtime.Untagged.encode Timeline_commit_commented_event.jsont
-            x
-      | Timeline_assigned_issue_event x ->
-          Openapi_runtime.Untagged.encode Timeline_assigned_issue_event.jsont x
-      | Timeline_unassigned_issue_event x ->
-          Openapi_runtime.Untagged.encode Timeline_unassigned_issue_event.jsont
-            x
-      | State_change_issue_event x ->
-          Openapi_runtime.Untagged.encode State_change_issue_event.jsont x
-      | Issue_type_added_issue_event x ->
-          Openapi_runtime.Untagged.encode Issue_type_added_issue_event.jsont x
-      | Issue_type_removed_issue_event x ->
-          Openapi_runtime.Untagged.encode Issue_type_removed_issue_event.jsont x
-      | Issue_type_changed_issue_event x ->
-          Openapi_runtime.Untagged.encode Issue_type_changed_issue_event.jsont x
-      | Sub_issue_added_issue_event x ->
-          Openapi_runtime.Untagged.encode Sub_issue_added_issue_event.jsont x
-      | Sub_issue_removed_issue_event x ->
-          Openapi_runtime.Untagged.encode Sub_issue_removed_issue_event.jsont x
-      | Parent_issue_added_issue_event x ->
-          Openapi_runtime.Untagged.encode Parent_issue_added_issue_event.jsont x
-      | Parent_issue_removed_issue_event x ->
-          Openapi_runtime.Untagged.encode Parent_issue_removed_issue_event.jsont
-            x
-      | Blocked_by_added_issue_event x ->
-          Openapi_runtime.Untagged.encode Blocked_by_added_issue_event.jsont x
-      | Blocked_by_removed_issue_event x ->
-          Openapi_runtime.Untagged.encode Blocked_by_removed_issue_event.jsont x
-      | Blocking_added_issue_event x ->
-          Openapi_runtime.Untagged.encode Blocking_added_issue_event.jsont x
-      | Blocking_removed_issue_event x ->
-          Openapi_runtime.Untagged.encode Blocking_removed_issue_event.jsont x
-      | Timeline_connected_event x ->
-          Openapi_runtime.Untagged.encode Timeline_connected_event.jsont x
-      | Timeline_disconnected_event x ->
-          Openapi_runtime.Untagged.encode Timeline_disconnected_event.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Timeline_issue_events" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "label";
+                        "intent";
+                      ],
+                      [
+                        "label";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Labeled_issue_event.jsont
+                 (fun x -> Labeled_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "label";
+                        "intent";
+                      ],
+                      [
+                        "label";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Unlabeled_issue_event.jsont
+                 (fun x -> Unlabeled_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "milestone";
+                      ],
+                      [
+                        "milestone";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Milestoned_issue_event.jsont
+                 (fun x -> Milestoned_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "milestone";
+                      ],
+                      [
+                        "milestone";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Demilestoned_issue_event.jsont
+                 (fun x -> Demilestoned_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "rename";
+                      ],
+                      [
+                        "rename";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Renamed_issue_event.jsont
+                 (fun x -> Renamed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "review_requester";
+                        "requested_team";
+                        "requested_reviewer";
+                      ],
+                      [
+                        "review_requester";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Review_requested_issue_event.jsont
+                 (fun x -> Review_requested_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "review_requester";
+                        "requested_team";
+                        "requested_reviewer";
+                      ],
+                      [
+                        "review_requester";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Review_request_removed_issue_event.jsont
+                 (fun x -> Review_request_removed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "dismissed_review";
+                      ],
+                      [
+                        "dismissed_review";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Review_dismissed_issue_event.jsont
+                 (fun x -> Review_dismissed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "lock_reason";
+                      ],
+                      [
+                        "lock_reason";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Locked_issue_event.jsont
+                 (fun x -> Locked_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "project_card";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Added_to_project_issue_event.jsont
+                 (fun x -> Added_to_project_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "project_card";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Moved_column_in_project_issue_event.jsont
+                 (fun x -> Moved_column_in_project_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "project_card";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Removed_from_project_issue_event.jsont
+                 (fun x -> Removed_from_project_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "project_card";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Converted_note_to_issue_issue_event.jsont
+                 (fun x -> Converted_note_to_issue_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "event";
+                        "actor";
+                        "id";
+                        "node_id";
+                        "url";
+                        "body";
+                        "body_text";
+                        "body_html";
+                        "html_url";
+                        "user";
+                        "created_at";
+                        "updated_at";
+                        "issue_url";
+                        "author_association";
+                        "performed_via_github_app";
+                        "reactions";
+                        "pin";
+                        "minimized";
+                      ],
+                      [
+                        "event";
+                        "actor";
+                        "id";
+                        "node_id";
+                        "html_url";
+                        "issue_url";
+                        "author_association";
+                        "user";
+                        "url";
+                        "created_at";
+                        "updated_at";
+                      ] ))
+                 Timeline_comment_event.jsont
+                 (fun x -> Timeline_comment_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [ "event"; "actor"; "created_at"; "updated_at"; "source" ],
+                      [ "event"; "created_at"; "updated_at"; "source" ] ))
+                 Timeline_cross_referenced_event.jsont
+                 (fun x -> Timeline_cross_referenced_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "event";
+                        "sha";
+                        "node_id";
+                        "url";
+                        "author";
+                        "committer";
+                        "message";
+                        "tree";
+                        "parents";
+                        "verification";
+                        "html_url";
+                      ],
+                      [
+                        "sha";
+                        "node_id";
+                        "url";
+                        "html_url";
+                        "author";
+                        "committer";
+                        "tree";
+                        "message";
+                        "parents";
+                        "verification";
+                      ] ))
+                 Timeline_committed_event.jsont
+                 (fun x -> Timeline_committed_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "event";
+                        "id";
+                        "node_id";
+                        "user";
+                        "body";
+                        "state";
+                        "html_url";
+                        "pull_request_url";
+                        "_links";
+                        "submitted_at";
+                        "updated_at";
+                        "commit_id";
+                        "body_html";
+                        "body_text";
+                        "author_association";
+                      ],
+                      [
+                        "event";
+                        "id";
+                        "node_id";
+                        "user";
+                        "body";
+                        "state";
+                        "commit_id";
+                        "html_url";
+                        "pull_request_url";
+                        "_links";
+                        "author_association";
+                      ] ))
+                 Timeline_reviewed_event.jsont
+                 (fun x -> Timeline_reviewed_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "event"; "node_id"; "comments" ], []))
+                 Timeline_line_commented_event.jsont
+                 (fun x -> Timeline_line_commented_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "event"; "node_id"; "commit_id"; "comments" ], []))
+                 Timeline_commit_commented_event.jsont
+                 (fun x -> Timeline_commit_commented_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "assignee";
+                        "intent";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "assignee";
+                      ] ))
+                 Timeline_assigned_issue_event.jsont
+                 (fun x -> Timeline_assigned_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "assignee";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "assignee";
+                      ] ))
+                 Timeline_unassigned_issue_event.jsont
+                 (fun x -> Timeline_unassigned_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "state_reason";
+                        "intent";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 State_change_issue_event.jsont
+                 (fun x -> State_change_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "issue_type";
+                        "intent";
+                      ],
+                      [
+                        "issue_type";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Issue_type_added_issue_event.jsont
+                 (fun x -> Issue_type_added_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "prev_issue_type";
+                        "intent";
+                      ],
+                      [
+                        "prev_issue_type";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Issue_type_removed_issue_event.jsont
+                 (fun x -> Issue_type_removed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "issue_type";
+                        "prev_issue_type";
+                        "intent";
+                      ],
+                      [
+                        "issue_type";
+                        "prev_issue_type";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Issue_type_changed_issue_event.jsont
+                 (fun x -> Issue_type_changed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "sub_issue";
+                      ],
+                      [
+                        "sub_issue";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Sub_issue_added_issue_event.jsont
+                 (fun x -> Sub_issue_added_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "sub_issue";
+                      ],
+                      [
+                        "sub_issue";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Sub_issue_removed_issue_event.jsont
+                 (fun x -> Sub_issue_removed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "parent_issue";
+                      ],
+                      [
+                        "parent_issue";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Parent_issue_added_issue_event.jsont
+                 (fun x -> Parent_issue_added_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "parent_issue";
+                      ],
+                      [
+                        "parent_issue";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Parent_issue_removed_issue_event.jsont
+                 (fun x -> Parent_issue_removed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "blocked_by";
+                      ],
+                      [
+                        "blocked_by";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Blocked_by_added_issue_event.jsont
+                 (fun x -> Blocked_by_added_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "blocked_by";
+                      ],
+                      [
+                        "blocked_by";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Blocked_by_removed_issue_event.jsont
+                 (fun x -> Blocked_by_removed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "blocking";
+                      ],
+                      [
+                        "blocking";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Blocking_added_issue_event.jsont
+                 (fun x -> Blocking_added_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                        "blocking";
+                      ],
+                      [
+                        "blocking";
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Blocking_removed_issue_event.jsont
+                 (fun x -> Blocking_removed_issue_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Timeline_connected_event.jsont
+                 (fun x -> Timeline_connected_event x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "actor";
+                        "event";
+                        "commit_id";
+                        "commit_url";
+                        "created_at";
+                        "performed_via_github_app";
+                      ] ))
+                 Timeline_disconnected_event.jsont
+                 (fun x -> Timeline_disconnected_event x);
+             ]
+         in
+         let enc = function
+           | Labeled_issue_event x ->
+               Openapi_runtime.Untagged.encode Labeled_issue_event.jsont x
+           | Unlabeled_issue_event x ->
+               Openapi_runtime.Untagged.encode Unlabeled_issue_event.jsont x
+           | Milestoned_issue_event x ->
+               Openapi_runtime.Untagged.encode Milestoned_issue_event.jsont x
+           | Demilestoned_issue_event x ->
+               Openapi_runtime.Untagged.encode Demilestoned_issue_event.jsont x
+           | Renamed_issue_event x ->
+               Openapi_runtime.Untagged.encode Renamed_issue_event.jsont x
+           | Review_requested_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Review_requested_issue_event.jsont x
+           | Review_request_removed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Review_request_removed_issue_event.jsont x
+           | Review_dismissed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Review_dismissed_issue_event.jsont x
+           | Locked_issue_event x ->
+               Openapi_runtime.Untagged.encode Locked_issue_event.jsont x
+           | Added_to_project_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Added_to_project_issue_event.jsont x
+           | Moved_column_in_project_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Moved_column_in_project_issue_event.jsont x
+           | Removed_from_project_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Removed_from_project_issue_event.jsont x
+           | Converted_note_to_issue_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Converted_note_to_issue_issue_event.jsont x
+           | Timeline_comment_event x ->
+               Openapi_runtime.Untagged.encode Timeline_comment_event.jsont x
+           | Timeline_cross_referenced_event x ->
+               Openapi_runtime.Untagged.encode
+                 Timeline_cross_referenced_event.jsont x
+           | Timeline_committed_event x ->
+               Openapi_runtime.Untagged.encode Timeline_committed_event.jsont x
+           | Timeline_reviewed_event x ->
+               Openapi_runtime.Untagged.encode Timeline_reviewed_event.jsont x
+           | Timeline_line_commented_event x ->
+               Openapi_runtime.Untagged.encode
+                 Timeline_line_commented_event.jsont x
+           | Timeline_commit_commented_event x ->
+               Openapi_runtime.Untagged.encode
+                 Timeline_commit_commented_event.jsont x
+           | Timeline_assigned_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Timeline_assigned_issue_event.jsont x
+           | Timeline_unassigned_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Timeline_unassigned_issue_event.jsont x
+           | State_change_issue_event x ->
+               Openapi_runtime.Untagged.encode State_change_issue_event.jsont x
+           | Issue_type_added_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Issue_type_added_issue_event.jsont x
+           | Issue_type_removed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Issue_type_removed_issue_event.jsont x
+           | Issue_type_changed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Issue_type_changed_issue_event.jsont x
+           | Sub_issue_added_issue_event x ->
+               Openapi_runtime.Untagged.encode Sub_issue_added_issue_event.jsont
+                 x
+           | Sub_issue_removed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Sub_issue_removed_issue_event.jsont x
+           | Parent_issue_added_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Parent_issue_added_issue_event.jsont x
+           | Parent_issue_removed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Parent_issue_removed_issue_event.jsont x
+           | Blocked_by_added_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Blocked_by_added_issue_event.jsont x
+           | Blocked_by_removed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Blocked_by_removed_issue_event.jsont x
+           | Blocking_added_issue_event x ->
+               Openapi_runtime.Untagged.encode Blocking_added_issue_event.jsont
+                 x
+           | Blocking_removed_issue_event x ->
+               Openapi_runtime.Untagged.encode
+                 Blocking_removed_issue_event.jsont x
+           | Timeline_connected_event x ->
+               Openapi_runtime.Untagged.encode Timeline_connected_event.jsont x
+           | Timeline_disconnected_event x ->
+               Openapi_runtime.Untagged.encode Timeline_disconnected_event.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Timeline_issue_events" ~dec ~enc Jsont.json))
 end

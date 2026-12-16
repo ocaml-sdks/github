@@ -52,8 +52,10 @@ module Security_advisory_ecosystems = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Security_advisory_ecosystems" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Security_advisory_ecosystems" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Global_advisory_identifiers_item_type = struct
@@ -63,21 +65,25 @@ module Global_advisory_identifiers_item_type = struct
   let to_string = function CVE -> "CVE" | GHSA -> "GHSA" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Global_advisory_identifiers_item_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Global_advisory_identifiers_item_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Global_advisory_identifiers_item = struct
   type t = { type_ : Global_advisory_identifiers_item_type.t; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Global_advisory_identifiers_item"
-      (fun type_ value -> { type_; value })
-    |> Jsont.Object.mem "type" Global_advisory_identifiers_item_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Global_advisory_identifiers_item"
+           (fun type_ value -> { type_; value })
+        |> Jsont.Object.mem "type" Global_advisory_identifiers_item_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "value" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~type_ ~value () = { type_; value }
 end
@@ -86,13 +92,15 @@ module Vulnerability_package = struct
   type t = { ecosystem : Security_advisory_ecosystems.t; name : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Vulnerability_package" (fun ecosystem name ->
-        { ecosystem; name })
-    |> Jsont.Object.mem "ecosystem" Security_advisory_ecosystems.jsont
-         ~enc:(fun (r : t) -> r.ecosystem)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Vulnerability_package" (fun ecosystem name ->
+             { ecosystem; name })
+        |> Jsont.Object.mem "ecosystem" Security_advisory_ecosystems.jsont
+             ~enc:(fun (r : t) -> r.ecosystem)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ecosystem ?name () = { ecosystem; name }
 end
@@ -101,13 +109,15 @@ module Global_advisory_cwes_item = struct
   type t = { cwe_id : string; name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Global_advisory_cwes_item" (fun cwe_id name ->
-        { cwe_id; name })
-    |> Jsont.Object.mem "cwe_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.cwe_id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Global_advisory_cwes_item" (fun cwe_id name ->
+             { cwe_id; name })
+        |> Jsont.Object.mem "cwe_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.cwe_id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~cwe_id ?(name = "") () = { cwe_id; name }
 end
@@ -153,8 +163,10 @@ module Security_advisory_credit_types = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Security_advisory_credit_types" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Security_advisory_credit_types" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Repository_advisory_severity = struct
@@ -175,8 +187,10 @@ module Repository_advisory_severity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Repository_advisory_severity" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Repository_advisory_severity" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Repository_advisory_state = struct
@@ -199,19 +213,24 @@ module Repository_advisory_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Repository_advisory_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Repository_advisory_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Repository_advisory_submission = struct
   type t = { accepted : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Repository_advisory_submission" (fun accepted ->
-        { accepted })
-    |> Jsont.Object.mem "accepted" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.accepted)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repository_advisory_submission"
+           (fun accepted -> { accepted })
+        |> Jsont.Object.mem "accepted"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.accepted)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(accepted = false) () = { accepted }
 end
@@ -225,31 +244,34 @@ module Repository_advisory_vulnerability = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Repository_advisory_vulnerability"
-      (fun
-        package
-        vulnerable_version_range
-        patched_versions
-        vulnerable_functions
-      ->
-        {
-          package;
-          vulnerable_version_range;
-          patched_versions;
-          vulnerable_functions;
-        })
-    |> Jsont.Object.mem "package" (Jsont.option Vulnerability_package.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.package)
-    |> Jsont.Object.mem "vulnerable_version_range" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.vulnerable_version_range)
-    |> Jsont.Object.mem "patched_versions" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.patched_versions)
-    |> Jsont.Object.mem "vulnerable_functions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.vulnerable_functions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repository_advisory_vulnerability"
+           (fun
+             package
+             vulnerable_version_range
+             patched_versions
+             vulnerable_functions
+           ->
+             {
+               package;
+               vulnerable_version_range;
+               patched_versions;
+               vulnerable_functions;
+             })
+        |> Jsont.Object.mem "package" (Jsont.option Vulnerability_package.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.package)
+        |> Jsont.Object.mem "vulnerable_version_range"
+             (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.vulnerable_version_range)
+        |> Jsont.Object.mem "patched_versions" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.patched_versions)
+        |> Jsont.Object.mem "vulnerable_functions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.vulnerable_functions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?package ?vulnerable_version_range ?patched_versions
       ?vulnerable_functions () =
@@ -268,16 +290,18 @@ module Repository_advisory_credits_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Repository_advisory_credits_item"
-      (fun login type_ -> { login; type_ })
-    |> Jsont.Object.mem "login" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Security_advisory_credit_types.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repository_advisory_credits_item"
+           (fun login type_ -> { login; type_ })
+        |> Jsont.Object.mem "login" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Security_advisory_credit_types.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?login ?type_ () = { login; type_ }
 end
@@ -298,8 +322,10 @@ module Repository_advisory_credit_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Repository_advisory_credit_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Repository_advisory_credit_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Repository_advisory_credit = struct
@@ -310,15 +336,17 @@ module Repository_advisory_credit = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Repository_advisory_credit" (fun user type_ state ->
-        { user; type_; state })
-    |> Jsont.Object.mem "user" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "type" Security_advisory_credit_types.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "state" Repository_advisory_credit_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repository_advisory_credit"
+           (fun user type_ state -> { user; type_; state })
+        |> Jsont.Object.mem "user" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "type" Security_advisory_credit_types.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "state" Repository_advisory_credit_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~user ~type_ ~state () = { user; type_; state }
 end
@@ -354,150 +382,152 @@ module Repository_advisory = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Repository_advisory"
-      (fun
-        ghsa_id
-        cve_id
-        url
-        html_url
-        summary
-        description
-        severity
-        author
-        publisher
-        identifiers
-        state
-        created_at
-        updated_at
-        published_at
-        closed_at
-        withdrawn_at
-        submission
-        vulnerabilities
-        cvss_severities
-        cwes
-        cwe_ids
-        credits
-        credits_detailed
-        collaborating_users
-        collaborating_teams
-        private_fork
-      ->
-        {
-          ghsa_id;
-          cve_id;
-          url;
-          html_url;
-          summary;
-          description;
-          severity;
-          author;
-          publisher;
-          identifiers;
-          state;
-          created_at;
-          updated_at;
-          published_at;
-          closed_at;
-          withdrawn_at;
-          submission;
-          vulnerabilities;
-          cvss_severities;
-          cwes;
-          cwe_ids;
-          credits;
-          credits_detailed;
-          collaborating_users;
-          collaborating_teams;
-          private_fork;
-        })
-    |> Jsont.Object.mem "ghsa_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ghsa_id)
-    |> Jsont.Object.mem "cve_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cve_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "summary" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "severity"
-         (Jsont.option Repository_advisory_severity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.severity)
-    |> Jsont.Object.mem "author"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.author)
-    |> Jsont.Object.mem "publisher"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.publisher)
-    |> Jsont.Object.mem "identifiers"
-         (Openapi_runtime.lenient []
-            (Jsont.list Global_advisory_identifiers_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.identifiers)
-    |> Jsont.Object.mem "state" Repository_advisory_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "published_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.published_at)
-    |> Jsont.Object.mem "closed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.closed_at)
-    |> Jsont.Object.mem "withdrawn_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.withdrawn_at)
-    |> Jsont.Object.mem "submission"
-         (Jsont.option Repository_advisory_submission.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.submission)
-    |> Jsont.Object.mem "vulnerabilities"
-         (Jsont.option (Jsont.list Repository_advisory_vulnerability.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.vulnerabilities)
-    |> Jsont.Object.mem "cvss_severities"
-         (Jsont.option Schemas_d3c8831d.Cvss_severities.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cvss_severities)
-    |> Jsont.Object.mem "cwes"
-         (Jsont.option (Jsont.list Global_advisory_cwes_item.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.cwes)
-    |> Jsont.Object.mem "cwe_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.cwe_ids)
-    |> Jsont.Object.mem "credits"
-         (Jsont.option (Jsont.list Repository_advisory_credits_item.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.credits)
-    |> Jsont.Object.mem "credits_detailed"
-         (Jsont.option (Jsont.list Repository_advisory_credit.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.credits_detailed)
-    |> Jsont.Object.mem "collaborating_users"
-         (Jsont.option (Jsont.list Schemas_9dead1de.Simple_user.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.collaborating_users)
-    |> Jsont.Object.mem "collaborating_teams"
-         (Jsont.option (Jsont.list Schemas_29f80392.Team.jsont))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.collaborating_teams)
-    |> Jsont.Object.mem "private_fork"
-         (Jsont.option Schemas_7841dec4.Simple_repository.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.private_fork)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repository_advisory"
+           (fun
+             ghsa_id
+             cve_id
+             url
+             html_url
+             summary
+             description
+             severity
+             author
+             publisher
+             identifiers
+             state
+             created_at
+             updated_at
+             published_at
+             closed_at
+             withdrawn_at
+             submission
+             vulnerabilities
+             cvss_severities
+             cwes
+             cwe_ids
+             credits
+             credits_detailed
+             collaborating_users
+             collaborating_teams
+             private_fork
+           ->
+             {
+               ghsa_id;
+               cve_id;
+               url;
+               html_url;
+               summary;
+               description;
+               severity;
+               author;
+               publisher;
+               identifiers;
+               state;
+               created_at;
+               updated_at;
+               published_at;
+               closed_at;
+               withdrawn_at;
+               submission;
+               vulnerabilities;
+               cvss_severities;
+               cwes;
+               cwe_ids;
+               credits;
+               credits_detailed;
+               collaborating_users;
+               collaborating_teams;
+               private_fork;
+             })
+        |> Jsont.Object.mem "ghsa_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ghsa_id)
+        |> Jsont.Object.mem "cve_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.cve_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "summary" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "severity"
+             (Jsont.option Repository_advisory_severity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.severity)
+        |> Jsont.Object.mem "author"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.author)
+        |> Jsont.Object.mem "publisher"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.publisher)
+        |> Jsont.Object.mem "identifiers"
+             (Openapi_runtime.lenient []
+                (Jsont.list Global_advisory_identifiers_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.identifiers)
+        |> Jsont.Object.mem "state" Repository_advisory_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "published_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.published_at)
+        |> Jsont.Object.mem "closed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.closed_at)
+        |> Jsont.Object.mem "withdrawn_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.withdrawn_at)
+        |> Jsont.Object.mem "submission"
+             (Jsont.option Repository_advisory_submission.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.submission)
+        |> Jsont.Object.mem "vulnerabilities"
+             (Jsont.option (Jsont.list Repository_advisory_vulnerability.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.vulnerabilities)
+        |> Jsont.Object.mem "cvss_severities"
+             (Jsont.option Schemas_d3c8831d.Cvss_severities.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cvss_severities)
+        |> Jsont.Object.mem "cwes"
+             (Jsont.option (Jsont.list Global_advisory_cwes_item.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.cwes)
+        |> Jsont.Object.mem "cwe_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.cwe_ids)
+        |> Jsont.Object.mem "credits"
+             (Jsont.option (Jsont.list Repository_advisory_credits_item.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.credits)
+        |> Jsont.Object.mem "credits_detailed"
+             (Jsont.option (Jsont.list Repository_advisory_credit.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.credits_detailed)
+        |> Jsont.Object.mem "collaborating_users"
+             (Jsont.option (Jsont.list Schemas_9dead1de.Simple_user.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.collaborating_users)
+        |> Jsont.Object.mem "collaborating_teams"
+             (Jsont.option (Jsont.list Schemas_29f80392.Team.jsont))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.collaborating_teams)
+        |> Jsont.Object.mem "private_fork"
+             (Jsont.option Schemas_7841dec4.Simple_repository.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.private_fork)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(ghsa_id = "") ?cve_id ?(url = "") ?(html_url = "") ~summary
       ?description ?severity ?author ?publisher ?(identifiers = []) ~state

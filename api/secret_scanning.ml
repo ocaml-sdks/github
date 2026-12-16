@@ -140,8 +140,10 @@ module List_alerts_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_alerts_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_alerts_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_alerts_sort = struct
@@ -158,8 +160,10 @@ module List_alerts_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_alerts_sort" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_alerts_sort" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Direction = struct
@@ -169,7 +173,9 @@ module Direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module List_state = struct
@@ -186,7 +192,9 @@ module List_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_state" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_state" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Push_protection = struct
@@ -203,7 +211,10 @@ module Push_protection = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Push_protection" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Push_protection" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module List_sort = struct
@@ -222,21 +233,25 @@ module List_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_sort" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_sort" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Bulk_create_org_custom_patterns_body = struct
   type t = { patterns : Secret_scanning_custom_pattern_to_create.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_create_org_custom_patterns_body"
-      (fun patterns -> { patterns })
-    |> Jsont.Object.mem "patterns"
-         (Openapi_runtime.lenient []
-            (Jsont.list Secret_scanning_custom_pattern_to_create.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.patterns)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_create_org_custom_patterns_body"
+           (fun patterns -> { patterns })
+        |> Jsont.Object.mem "patterns"
+             (Openapi_runtime.lenient []
+                (Jsont.list Secret_scanning_custom_pattern_to_create.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.patterns)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~patterns () = { patterns }
 end
@@ -245,13 +260,15 @@ module Bulk_create_org_custom_patterns_response = struct
   type t = { created_patterns : Secret_scanning_custom_pattern.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_create_org_custom_patterns_response"
-      (fun created_patterns -> { created_patterns })
-    |> Jsont.Object.mem "created_patterns"
-         (Jsont.option (Jsont.list Secret_scanning_custom_pattern.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_patterns)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_create_org_custom_patterns_response"
+           (fun created_patterns -> { created_patterns })
+        |> Jsont.Object.mem "created_patterns"
+             (Jsont.option (Jsont.list Secret_scanning_custom_pattern.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_patterns)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_patterns () = { created_patterns }
 end
@@ -270,8 +287,11 @@ module Bulk_delete_org_custom_patterns_body_post_delete_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bulk_delete_org_custom_patterns_body_post_delete_action"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Bulk_delete_org_custom_patterns_body_post_delete_action"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Bulk_delete_org_custom_patterns_body = struct
@@ -282,19 +302,21 @@ module Bulk_delete_org_custom_patterns_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_delete_org_custom_patterns_body"
-      (fun patterns post_delete_action -> { patterns; post_delete_action })
-    |> Jsont.Object.mem "patterns"
-         (Openapi_runtime.lenient []
-            (Jsont.list Secret_scanning_custom_pattern_to_delete.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.patterns)
-    |> Jsont.Object.mem "post_delete_action"
-         (Jsont.option
-            Bulk_delete_org_custom_patterns_body_post_delete_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.post_delete_action)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Bulk_delete_org_custom_patterns_body"
+           (fun patterns post_delete_action -> { patterns; post_delete_action })
+        |> Jsont.Object.mem "patterns"
+             (Openapi_runtime.lenient []
+                (Jsont.list Secret_scanning_custom_pattern_to_delete.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.patterns)
+        |> Jsont.Object.mem "post_delete_action"
+             (Jsont.option
+                Bulk_delete_org_custom_patterns_body_post_delete_action.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.post_delete_action)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~patterns ?post_delete_action () = { patterns; post_delete_action }
 end
@@ -317,10 +339,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Update_org_pattern_configs_body_provider_pattern_settings_item_push_protection_setting"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Update_org_pattern_configs_body_provider_pattern_settings_item_push_protection_setting"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_org_pattern_configs_body_provider_pattern_settings_item = struct
@@ -333,20 +357,23 @@ module Update_org_pattern_configs_body_provider_pattern_settings_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Update_org_pattern_configs_body_provider_pattern_settings_item"
-      (fun token_type push_protection_setting ->
-        { token_type; push_protection_setting })
-    |> Jsont.Object.mem "token_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_type)
-    |> Jsont.Object.mem "push_protection_setting"
-         (Jsont.option
-            Update_org_pattern_configs_body_provider_pattern_settings_item_push_protection_setting
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.push_protection_setting)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Update_org_pattern_configs_body_provider_pattern_settings_item"
+           (fun token_type push_protection_setting ->
+             { token_type; push_protection_setting })
+        |> Jsont.Object.mem "token_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_type)
+        |> Jsont.Object.mem "push_protection_setting"
+             (Jsont.option
+                Update_org_pattern_configs_body_provider_pattern_settings_item_push_protection_setting
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.push_protection_setting)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?token_type ?push_protection_setting () =
     { token_type; push_protection_setting }
@@ -368,10 +395,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Update_org_pattern_configs_body_custom_pattern_settings_item_push_protection_setting"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Update_org_pattern_configs_body_custom_pattern_settings_item_push_protection_setting"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_org_pattern_configs_body_custom_pattern_settings_item = struct
@@ -385,24 +414,26 @@ module Update_org_pattern_configs_body_custom_pattern_settings_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Update_org_pattern_configs_body_custom_pattern_settings_item"
-      (fun token_type custom_pattern_version push_protection_setting ->
-        { token_type; custom_pattern_version; push_protection_setting })
-    |> Jsont.Object.mem "token_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_type)
-    |> Jsont.Object.mem "custom_pattern_version"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_pattern_version)
-    |> Jsont.Object.mem "push_protection_setting"
-         (Jsont.option
-            Update_org_pattern_configs_body_custom_pattern_settings_item_push_protection_setting
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.push_protection_setting)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Update_org_pattern_configs_body_custom_pattern_settings_item"
+           (fun token_type custom_pattern_version push_protection_setting ->
+             { token_type; custom_pattern_version; push_protection_setting })
+        |> Jsont.Object.mem "token_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_type)
+        |> Jsont.Object.mem "custom_pattern_version"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_pattern_version)
+        |> Jsont.Object.mem "push_protection_setting"
+             (Jsont.option
+                Update_org_pattern_configs_body_custom_pattern_settings_item_push_protection_setting
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.push_protection_setting)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?token_type ?custom_pattern_version ?push_protection_setting () =
     {
@@ -424,36 +455,38 @@ module Update_org_pattern_configs_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_org_pattern_configs_body"
-      (fun
-        pattern_config_version
-        provider_pattern_settings
-        custom_pattern_settings
-      ->
-        {
-          pattern_config_version;
-          provider_pattern_settings;
-          custom_pattern_settings;
-        })
-    |> Jsont.Object.mem "pattern_config_version"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pattern_config_version)
-    |> Jsont.Object.mem "provider_pattern_settings"
-         (Jsont.option
-            (Jsont.list
-               Update_org_pattern_configs_body_provider_pattern_settings_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.provider_pattern_settings)
-    |> Jsont.Object.mem "custom_pattern_settings"
-         (Jsont.option
-            (Jsont.list
-               Update_org_pattern_configs_body_custom_pattern_settings_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_pattern_settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_org_pattern_configs_body"
+           (fun
+             pattern_config_version
+             provider_pattern_settings
+             custom_pattern_settings
+           ->
+             {
+               pattern_config_version;
+               provider_pattern_settings;
+               custom_pattern_settings;
+             })
+        |> Jsont.Object.mem "pattern_config_version"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pattern_config_version)
+        |> Jsont.Object.mem "provider_pattern_settings"
+             (Jsont.option
+                (Jsont.list
+                   Update_org_pattern_configs_body_provider_pattern_settings_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.provider_pattern_settings)
+        |> Jsont.Object.mem "custom_pattern_settings"
+             (Jsont.option
+                (Jsont.list
+                   Update_org_pattern_configs_body_custom_pattern_settings_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_pattern_settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?pattern_config_version ?provider_pattern_settings
       ?custom_pattern_settings () =
@@ -469,12 +502,14 @@ module Update_org_pattern_configs_response = struct
   type t = { pattern_config_version : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_org_pattern_configs_response"
-      (fun pattern_config_version -> { pattern_config_version })
-    |> Jsont.Object.mem "pattern_config_version" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pattern_config_version)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_org_pattern_configs_response"
+           (fun pattern_config_version -> { pattern_config_version })
+        |> Jsont.Object.mem "pattern_config_version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pattern_config_version)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?pattern_config_version () = { pattern_config_version }
 end
@@ -493,8 +528,10 @@ module Update_alert_body_validity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_alert_body_validity" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_alert_body_validity" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_alert_body = struct
@@ -507,28 +544,31 @@ module Update_alert_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_alert_body"
-      (fun state resolution resolution_comment assignee validity ->
-        { state; resolution; resolution_comment; assignee; validity })
-    |> Jsont.Object.mem "state" (Jsont.option Secret_scanning_alert_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "resolution"
-         (Openapi_runtime.nullable Secret_scanning_alert_resolution.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolution)
-    |> Jsont.Object.mem "resolution_comment"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolution_comment)
-    |> Jsont.Object.mem "assignee" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignee)
-    |> Jsont.Object.mem "validity"
-         (Openapi_runtime.nullable Update_alert_body_validity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validity)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_alert_body"
+           (fun state resolution resolution_comment assignee validity ->
+             { state; resolution; resolution_comment; assignee; validity })
+        |> Jsont.Object.mem "state"
+             (Jsont.option Secret_scanning_alert_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "resolution"
+             (Openapi_runtime.nullable Secret_scanning_alert_resolution.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolution)
+        |> Jsont.Object.mem "resolution_comment"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolution_comment)
+        |> Jsont.Object.mem "assignee" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignee)
+        |> Jsont.Object.mem "validity"
+             (Openapi_runtime.nullable Update_alert_body_validity.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validity)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?state ?resolution ?resolution_comment ?assignee ?validity () =
     {
@@ -557,15 +597,17 @@ module Create_push_protection_bypass_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_push_protection_bypass_body"
-      (fun reason placeholder_id -> { reason; placeholder_id })
-    |> Jsont.Object.mem "reason"
-         Secret_scanning_push_protection_bypass_reason.jsont
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "placeholder_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.placeholder_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_push_protection_bypass_body"
+           (fun reason placeholder_id -> { reason; placeholder_id })
+        |> Jsont.Object.mem "reason"
+             Secret_scanning_push_protection_bypass_reason.jsont
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "placeholder_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.placeholder_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~reason ~placeholder_id () = { reason; placeholder_id }
 end

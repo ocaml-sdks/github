@@ -62,8 +62,10 @@ module List_findings_for_repo_direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_findings_for_repo_direction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_findings_for_repo_direction" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module List_findings_for_repo_state = struct
@@ -80,8 +82,10 @@ module List_findings_for_repo_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_findings_for_repo_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_findings_for_repo_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Update_setup_response = struct
@@ -91,26 +95,28 @@ module Update_setup_response = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            Empty_object.jsont (fun x -> Success x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "run_id"; "run_url" ], []))
-            Code_quality_setup_update_response.jsont
-            (fun x -> Accepted x);
-        ]
-    in
-    let enc = function
-      | Success x -> Openapi_runtime.Untagged.encode Empty_object.jsont x
-      | Accepted x ->
-          Openapi_runtime.Untagged.encode
-            Code_quality_setup_update_response.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_setup_response" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 Empty_object.jsont (fun x -> Success x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "run_id"; "run_url" ], []))
+                 Code_quality_setup_update_response.jsont
+                 (fun x -> Accepted x);
+             ]
+         in
+         let enc = function
+           | Success x -> Openapi_runtime.Untagged.encode Empty_object.jsont x
+           | Accepted x ->
+               Openapi_runtime.Untagged.encode
+                 Code_quality_setup_update_response.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_setup_response" ~dec ~enc Jsont.json))
 end
 
 let list_findings_for_repo ~owner ~repo ?per_page ?direction ?before ?after

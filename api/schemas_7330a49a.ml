@@ -16,8 +16,10 @@ module Custom_property_source_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Custom_property_source_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Custom_property_source_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Custom_property_value_type = struct
@@ -46,30 +48,35 @@ module Custom_property_value_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Custom_property_value_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Custom_property_value_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Custom_property_default_value = struct
   type t = String of string | List of string list | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
-            (Jsont.list Jsont.string) (fun x -> List x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | List x -> Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Custom_property_default_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Array
+                 (Jsont.list Jsont.string) (fun x -> List x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | List x ->
+               Openapi_runtime.Untagged.encode (Jsont.list Jsont.string) x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Custom_property_default_value" ~dec ~enc Jsont.json))
 end
 
 module Custom_property_values_editable_by = struct
@@ -86,8 +93,10 @@ module Custom_property_values_editable_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Custom_property_values_editable_by" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Custom_property_values_editable_by" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Custom_property = struct
@@ -106,70 +115,72 @@ module Custom_property = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_property"
-      (fun
-        property_name
-        url
-        source_type
-        value_type
-        required
-        default_value
-        description
-        allowed_values
-        values_editable_by
-        regex
-        require_explicit_values
-      ->
-        {
-          property_name;
-          url;
-          source_type;
-          value_type;
-          required;
-          default_value;
-          description;
-          allowed_values;
-          values_editable_by;
-          regex;
-          require_explicit_values;
-        })
-    |> Jsont.Object.mem "property_name"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.property_name)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "source_type"
-         (Jsont.option Custom_property_source_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_type)
-    |> Jsont.Object.mem "value_type" Custom_property_value_type.jsont
-         ~enc:(fun (r : t) -> r.value_type)
-    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.required)
-    |> Jsont.Object.mem "default_value"
-         (Jsont.option Custom_property_default_value.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_value)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "allowed_values"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_values)
-    |> Jsont.Object.mem "values_editable_by"
-         (Jsont.option Custom_property_values_editable_by.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.values_editable_by)
-    |> Jsont.Object.mem "regex" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.regex)
-    |> Jsont.Object.mem "require_explicit_values" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_explicit_values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Custom_property"
+           (fun
+             property_name
+             url
+             source_type
+             value_type
+             required
+             default_value
+             description
+             allowed_values
+             values_editable_by
+             regex
+             require_explicit_values
+           ->
+             {
+               property_name;
+               url;
+               source_type;
+               value_type;
+               required;
+               default_value;
+               description;
+               allowed_values;
+               values_editable_by;
+               regex;
+               require_explicit_values;
+             })
+        |> Jsont.Object.mem "property_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.property_name)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "source_type"
+             (Jsont.option Custom_property_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_type)
+        |> Jsont.Object.mem "value_type" Custom_property_value_type.jsont
+             ~enc:(fun (r : t) -> r.value_type)
+        |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.required)
+        |> Jsont.Object.mem "default_value"
+             (Jsont.option Custom_property_default_value.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_value)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "allowed_values"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_values)
+        |> Jsont.Object.mem "values_editable_by"
+             (Jsont.option Custom_property_values_editable_by.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.values_editable_by)
+        |> Jsont.Object.mem "regex" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.regex)
+        |> Jsont.Object.mem "require_explicit_values" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.require_explicit_values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~property_name ?url ?source_type ~value_type ?required ?default_value
       ?description ?allowed_values ?values_editable_by ?regex

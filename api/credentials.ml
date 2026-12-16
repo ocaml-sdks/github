@@ -6,12 +6,15 @@ module Revoke_body = struct
   type t = { credentials : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Revoke_body" (fun credentials -> { credentials })
-    |> Jsont.Object.mem "credentials"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.credentials)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Revoke_body" (fun credentials ->
+             { credentials })
+        |> Jsont.Object.mem "credentials"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.credentials)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~credentials () = { credentials }
 end

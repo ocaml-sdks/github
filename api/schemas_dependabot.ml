@@ -29,111 +29,117 @@ module Dependabot_alert_with_repository = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependabot_alert_with_repository"
-      (fun
-        number
-        state
-        dependency
-        security_advisory
-        security_vulnerability
-        url
-        html_url
-        created_at
-        updated_at
-        dismissed_at
-        dismissed_by
-        dismissed_reason
-        dismissed_comment
-        fixed_at
-        auto_dismissed_at
-        dismissal_request
-        assignees
-        reachability
-        repository
-      ->
-        {
-          number;
-          state;
-          dependency;
-          security_advisory;
-          security_vulnerability;
-          url;
-          html_url;
-          created_at;
-          updated_at;
-          dismissed_at;
-          dismissed_by;
-          dismissed_reason;
-          dismissed_comment;
-          fixed_at;
-          auto_dismissed_at;
-          dismissal_request;
-          assignees;
-          reachability;
-          repository;
-        })
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "state" Schemas_cfc8bf20.Dependabot_alert_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "dependency"
-         Schemas_cfc8bf20.Dependabot_alert_dependency.jsont ~enc:(fun (r : t) ->
-           r.dependency)
-    |> Jsont.Object.mem "security_advisory"
-         Schemas_cfc8bf20.Dependabot_alert_security_advisory.jsont
-         ~enc:(fun (r : t) -> r.security_advisory)
-    |> Jsont.Object.mem "security_vulnerability"
-         Schemas_cfc8bf20.Dependabot_alert_security_vulnerability.jsont
-         ~enc:(fun (r : t) -> r.security_vulnerability)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "dismissed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dismissed_at)
-    |> Jsont.Object.mem "dismissed_by"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dismissed_by)
-    |> Jsont.Object.mem "dismissed_reason"
-         (Jsont.option Schemas_cfc8bf20.Dependabot_alert_dismissed_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dismissed_reason)
-    |> Jsont.Object.mem "dismissed_comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.dismissed_comment)
-    |> Jsont.Object.mem "fixed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.fixed_at)
-    |> Jsont.Object.mem "auto_dismissed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auto_dismissed_at)
-    |> Jsont.Object.mem "dismissal_request"
-         (Jsont.option
-            Schemas_cfc8bf20.Dependabot_alert_dismissal_request_simple.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dismissal_request)
-    |> Jsont.Object.mem "assignees"
-         (Jsont.option (Jsont.list Schemas_9dead1de.Simple_user.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignees)
-    |> Jsont.Object.mem "reachability"
-         (Jsont.option Schemas_cfc8bf20.Dependabot_alert_reachability.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reachability)
-    |> Jsont.Object.mem "repository" Schemas_7841dec4.Simple_repository.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependabot_alert_with_repository"
+           (fun
+             number
+             state
+             dependency
+             security_advisory
+             security_vulnerability
+             url
+             html_url
+             created_at
+             updated_at
+             dismissed_at
+             dismissed_by
+             dismissed_reason
+             dismissed_comment
+             fixed_at
+             auto_dismissed_at
+             dismissal_request
+             assignees
+             reachability
+             repository
+           ->
+             {
+               number;
+               state;
+               dependency;
+               security_advisory;
+               security_vulnerability;
+               url;
+               html_url;
+               created_at;
+               updated_at;
+               dismissed_at;
+               dismissed_by;
+               dismissed_reason;
+               dismissed_comment;
+               fixed_at;
+               auto_dismissed_at;
+               dismissal_request;
+               assignees;
+               reachability;
+               repository;
+             })
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "state"
+             Schemas_cfc8bf20.Dependabot_alert_state.jsont ~enc:(fun (r : t) ->
+               r.state)
+        |> Jsont.Object.mem "dependency"
+             Schemas_cfc8bf20.Dependabot_alert_dependency.jsont
+             ~enc:(fun (r : t) -> r.dependency)
+        |> Jsont.Object.mem "security_advisory"
+             Schemas_cfc8bf20.Dependabot_alert_security_advisory.jsont
+             ~enc:(fun (r : t) -> r.security_advisory)
+        |> Jsont.Object.mem "security_vulnerability"
+             Schemas_cfc8bf20.Dependabot_alert_security_vulnerability.jsont
+             ~enc:(fun (r : t) -> r.security_vulnerability)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "dismissed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dismissed_at)
+        |> Jsont.Object.mem "dismissed_by"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dismissed_by)
+        |> Jsont.Object.mem "dismissed_reason"
+             (Jsont.option
+                Schemas_cfc8bf20.Dependabot_alert_dismissed_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.dismissed_reason)
+        |> Jsont.Object.mem "dismissed_comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.dismissed_comment)
+        |> Jsont.Object.mem "fixed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.fixed_at)
+        |> Jsont.Object.mem "auto_dismissed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auto_dismissed_at)
+        |> Jsont.Object.mem "dismissal_request"
+             (Jsont.option
+                Schemas_cfc8bf20.Dependabot_alert_dismissal_request_simple.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dismissal_request)
+        |> Jsont.Object.mem "assignees"
+             (Jsont.option (Jsont.list Schemas_9dead1de.Simple_user.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignees)
+        |> Jsont.Object.mem "reachability"
+             (Jsont.option Schemas_cfc8bf20.Dependabot_alert_reachability.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reachability)
+        |> Jsont.Object.mem "repository"
+             Schemas_7841dec4.Simple_repository.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?(number = 0) ~state ~dependency ~security_advisory
       ~security_vulnerability ?(url = "") ?(html_url = "") ?created_at
@@ -177,8 +183,10 @@ module Dependabot_repository_access_details_default_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependabot_repository_access_details_default_level"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dependabot_repository_access_details_default_level"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Dependabot_repository_access_details = struct
@@ -189,19 +197,23 @@ module Dependabot_repository_access_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependabot_repository_access_details"
-      (fun default_level accessible_repositories ->
-        { default_level; accessible_repositories })
-    |> Jsont.Object.mem "default_level"
-         (Jsont.option Dependabot_repository_access_details_default_level.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_level)
-    |> Jsont.Object.mem "accessible_repositories"
-         (Jsont.option
-            (Jsont.list (Jsont.option Schemas_7841dec4.Simple_repository.jsont)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.accessible_repositories)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependabot_repository_access_details"
+           (fun default_level accessible_repositories ->
+             { default_level; accessible_repositories })
+        |> Jsont.Object.mem "default_level"
+             (Jsont.option
+                Dependabot_repository_access_details_default_level.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_level)
+        |> Jsont.Object.mem "accessible_repositories"
+             (Jsont.option
+                (Jsont.list
+                   (Jsont.option Schemas_7841dec4.Simple_repository.jsont)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.accessible_repositories)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_level ?accessible_repositories () =
     { default_level; accessible_repositories }
@@ -217,26 +229,36 @@ module Organization_dependabot_secret = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Organization_dependabot_secret"
-      (fun name created_at updated_at visibility selected_repositories_url ->
-        { name; created_at; updated_at; visibility; selected_repositories_url })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "visibility"
-         Schemas_39bc84c9.Organization_actions_secret_visibility.jsont
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.mem "selected_repositories_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_repositories_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Organization_dependabot_secret"
+           (fun
+             name created_at updated_at visibility selected_repositories_url ->
+             {
+               name;
+               created_at;
+               updated_at;
+               visibility;
+               selected_repositories_url;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "visibility"
+             Schemas_39bc84c9.Organization_actions_secret_visibility.jsont
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.mem "selected_repositories_url"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_repositories_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?created_at ?updated_at ~visibility ?selected_repositories_url
       () =
@@ -247,13 +269,15 @@ module Dependabot_public_key = struct
   type t = { key_id : string; key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependabot_public_key" (fun key_id key ->
-        { key_id; key })
-    |> Jsont.Object.mem "key_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key_id)
-    |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependabot_public_key" (fun key_id key ->
+             { key_id; key })
+        |> Jsont.Object.mem "key_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key_id)
+        |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key_id ~key () = { key_id; key }
 end
@@ -272,8 +296,10 @@ module Dependabot_runner_settings_runner_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependabot_runner_settings_runner_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dependabot_runner_settings_runner_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Dependabot_runner_settings = struct
@@ -284,19 +310,21 @@ module Dependabot_runner_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependabot_runner_settings"
-      (fun runner_type runner_labels runner_group ->
-        { runner_type; runner_labels; runner_group })
-    |> Jsont.Object.mem "runner_type"
-         Dependabot_runner_settings_runner_type.jsont ~enc:(fun (r : t) ->
-           r.runner_type)
-    |> Jsont.Object.mem "runner_labels"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.runner_labels)
-    |> Jsont.Object.mem "runner_group" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.runner_group)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependabot_runner_settings"
+           (fun runner_type runner_labels runner_group ->
+             { runner_type; runner_labels; runner_group })
+        |> Jsont.Object.mem "runner_type"
+             Dependabot_runner_settings_runner_type.jsont ~enc:(fun (r : t) ->
+               r.runner_type)
+        |> Jsont.Object.mem "runner_labels"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.runner_labels)
+        |> Jsont.Object.mem "runner_group" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.runner_group)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~runner_type ~runner_labels ?runner_group () =
     { runner_type; runner_labels; runner_group }
@@ -316,8 +344,10 @@ module Dependabot_runner_settings_update_runner_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependabot_runner_settings_update_runner_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dependabot_runner_settings_update_runner_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Dependabot_runner_settings_update = struct
@@ -328,20 +358,23 @@ module Dependabot_runner_settings_update = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependabot_runner_settings_update"
-      (fun runner_type runner_labels runner_group ->
-        { runner_type; runner_labels; runner_group })
-    |> Jsont.Object.mem "runner_type"
-         Dependabot_runner_settings_update_runner_type.jsont
-         ~enc:(fun (r : t) -> r.runner_type)
-    |> Jsont.Object.mem "runner_labels"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_labels)
-    |> Jsont.Object.mem "runner_group" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_group)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependabot_runner_settings_update"
+           (fun runner_type runner_labels runner_group ->
+             { runner_type; runner_labels; runner_group })
+        |> Jsont.Object.mem "runner_type"
+             Dependabot_runner_settings_update_runner_type.jsont
+             ~enc:(fun (r : t) -> r.runner_type)
+        |> Jsont.Object.mem "runner_labels"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_labels)
+        |> Jsont.Object.mem "runner_group"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_group)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~runner_type ?runner_labels ?runner_group () =
     {
@@ -359,19 +392,21 @@ module Dependabot_secret = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependabot_secret"
-      (fun name created_at updated_at -> { name; created_at; updated_at })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependabot_secret"
+           (fun name created_at updated_at -> { name; created_at; updated_at })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?created_at ?updated_at () = { name; created_at; updated_at }
 end

@@ -38,158 +38,167 @@ module Root = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Root"
-      (fun
-        current_user_url
-        current_user_authorizations_html_url
-        code_search_url
-        commit_search_url
-        emails_url
-        emojis_url
-        events_url
-        feeds_url
-        followers_url
-        following_url
-        gists_url
-        issue_search_url
-        issues_url
-        keys_url
-        label_search_url
-        notifications_url
-        organization_url
-        organization_repositories_url
-        organization_teams_url
-        public_gists_url
-        rate_limit_url
-        repository_url
-        repository_search_url
-        current_user_repositories_url
-        starred_url
-        starred_gists_url
-        topic_search_url
-        user_url
-        user_organizations_url
-        user_repositories_url
-        user_search_url
-      ->
-        {
-          current_user_url;
-          current_user_authorizations_html_url;
-          code_search_url;
-          commit_search_url;
-          emails_url;
-          emojis_url;
-          events_url;
-          feeds_url;
-          followers_url;
-          following_url;
-          gists_url;
-          issue_search_url;
-          issues_url;
-          keys_url;
-          label_search_url;
-          notifications_url;
-          organization_url;
-          organization_repositories_url;
-          organization_teams_url;
-          public_gists_url;
-          rate_limit_url;
-          repository_url;
-          repository_search_url;
-          current_user_repositories_url;
-          starred_url;
-          starred_gists_url;
-          topic_search_url;
-          user_url;
-          user_organizations_url;
-          user_repositories_url;
-          user_search_url;
-        })
-    |> Jsont.Object.mem "current_user_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.current_user_url)
-    |> Jsont.Object.mem "current_user_authorizations_html_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.current_user_authorizations_html_url)
-    |> Jsont.Object.mem "code_search_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.code_search_url)
-    |> Jsont.Object.mem "commit_search_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.commit_search_url)
-    |> Jsont.Object.mem "emails_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.emails_url)
-    |> Jsont.Object.mem "emojis_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.emojis_url)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "feeds_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.feeds_url)
-    |> Jsont.Object.mem "followers_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.followers_url)
-    |> Jsont.Object.mem "following_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.following_url)
-    |> Jsont.Object.mem "gists_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.gists_url)
-    |> Jsont.Object.mem "issue_search_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.issue_search_url)
-    |> Jsont.Object.mem "issues_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.issues_url)
-    |> Jsont.Object.mem "keys_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.keys_url)
-    |> Jsont.Object.mem "label_search_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.label_search_url)
-    |> Jsont.Object.mem "notifications_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.notifications_url)
-    |> Jsont.Object.mem "organization_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organization_url)
-    |> Jsont.Object.mem "organization_repositories_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organization_repositories_url)
-    |> Jsont.Object.mem "organization_teams_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organization_teams_url)
-    |> Jsont.Object.mem "public_gists_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.public_gists_url)
-    |> Jsont.Object.mem "rate_limit_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.rate_limit_url)
-    |> Jsont.Object.mem "repository_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repository_url)
-    |> Jsont.Object.mem "repository_search_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repository_search_url)
-    |> Jsont.Object.mem "current_user_repositories_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.current_user_repositories_url)
-    |> Jsont.Object.mem "starred_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.starred_url)
-    |> Jsont.Object.mem "starred_gists_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.starred_gists_url)
-    |> Jsont.Object.mem "topic_search_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.topic_search_url)
-    |> Jsont.Object.mem "user_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user_url)
-    |> Jsont.Object.mem "user_organizations_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.user_organizations_url)
-    |> Jsont.Object.mem "user_repositories_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.user_repositories_url)
-    |> Jsont.Object.mem "user_search_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.user_search_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Root"
+           (fun
+             current_user_url
+             current_user_authorizations_html_url
+             code_search_url
+             commit_search_url
+             emails_url
+             emojis_url
+             events_url
+             feeds_url
+             followers_url
+             following_url
+             gists_url
+             issue_search_url
+             issues_url
+             keys_url
+             label_search_url
+             notifications_url
+             organization_url
+             organization_repositories_url
+             organization_teams_url
+             public_gists_url
+             rate_limit_url
+             repository_url
+             repository_search_url
+             current_user_repositories_url
+             starred_url
+             starred_gists_url
+             topic_search_url
+             user_url
+             user_organizations_url
+             user_repositories_url
+             user_search_url
+           ->
+             {
+               current_user_url;
+               current_user_authorizations_html_url;
+               code_search_url;
+               commit_search_url;
+               emails_url;
+               emojis_url;
+               events_url;
+               feeds_url;
+               followers_url;
+               following_url;
+               gists_url;
+               issue_search_url;
+               issues_url;
+               keys_url;
+               label_search_url;
+               notifications_url;
+               organization_url;
+               organization_repositories_url;
+               organization_teams_url;
+               public_gists_url;
+               rate_limit_url;
+               repository_url;
+               repository_search_url;
+               current_user_repositories_url;
+               starred_url;
+               starred_gists_url;
+               topic_search_url;
+               user_url;
+               user_organizations_url;
+               user_repositories_url;
+               user_search_url;
+             })
+        |> Jsont.Object.mem "current_user_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.current_user_url)
+        |> Jsont.Object.mem "current_user_authorizations_html_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.current_user_authorizations_html_url)
+        |> Jsont.Object.mem "code_search_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.code_search_url)
+        |> Jsont.Object.mem "commit_search_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commit_search_url)
+        |> Jsont.Object.mem "emails_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.emails_url)
+        |> Jsont.Object.mem "emojis_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.emojis_url)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "feeds_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.feeds_url)
+        |> Jsont.Object.mem "followers_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.followers_url)
+        |> Jsont.Object.mem "following_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.following_url)
+        |> Jsont.Object.mem "gists_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.gists_url)
+        |> Jsont.Object.mem "issue_search_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issue_search_url)
+        |> Jsont.Object.mem "issues_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issues_url)
+        |> Jsont.Object.mem "keys_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.keys_url)
+        |> Jsont.Object.mem "label_search_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.label_search_url)
+        |> Jsont.Object.mem "notifications_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.notifications_url)
+        |> Jsont.Object.mem "organization_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization_url)
+        |> Jsont.Object.mem "organization_repositories_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization_repositories_url)
+        |> Jsont.Object.mem "organization_teams_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization_teams_url)
+        |> Jsont.Object.mem "public_gists_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.public_gists_url)
+        |> Jsont.Object.mem "rate_limit_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.rate_limit_url)
+        |> Jsont.Object.mem "repository_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repository_url)
+        |> Jsont.Object.mem "repository_search_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repository_search_url)
+        |> Jsont.Object.mem "current_user_repositories_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.current_user_repositories_url)
+        |> Jsont.Object.mem "starred_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.starred_url)
+        |> Jsont.Object.mem "starred_gists_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.starred_gists_url)
+        |> Jsont.Object.mem "topic_search_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.topic_search_url)
+        |> Jsont.Object.mem "user_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.user_url)
+        |> Jsont.Object.mem "user_organizations_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.user_organizations_url)
+        |> Jsont.Object.mem "user_repositories_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.user_repositories_url)
+        |> Jsont.Object.mem "user_search_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.user_search_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~current_user_url ~current_user_authorizations_html_url
       ~code_search_url ~commit_search_url ~emails_url ~emojis_url ~events_url
@@ -244,22 +253,24 @@ module Api_overview_ssh_key_fingerprints = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Api_overview_ssh_key_fingerprints"
-      (fun sha256_rsa sha256_dsa sha256_ecdsa sha256_ed25519 ->
-        { sha256_rsa; sha256_dsa; sha256_ecdsa; sha256_ed25519 })
-    |> Jsont.Object.mem "SHA256_RSA" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha256_rsa)
-    |> Jsont.Object.mem "SHA256_DSA" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha256_dsa)
-    |> Jsont.Object.mem "SHA256_ECDSA" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha256_ecdsa)
-    |> Jsont.Object.mem "SHA256_ED25519" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha256_ed25519)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Api_overview_ssh_key_fingerprints"
+           (fun sha256_rsa sha256_dsa sha256_ecdsa sha256_ed25519 ->
+             { sha256_rsa; sha256_dsa; sha256_ecdsa; sha256_ed25519 })
+        |> Jsont.Object.mem "SHA256_RSA" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha256_rsa)
+        |> Jsont.Object.mem "SHA256_DSA" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha256_dsa)
+        |> Jsont.Object.mem "SHA256_ECDSA" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha256_ecdsa)
+        |> Jsont.Object.mem "SHA256_ED25519" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha256_ed25519)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?sha256_rsa ?sha256_dsa ?sha256_ecdsa ?sha256_ed25519 () =
     { sha256_rsa; sha256_dsa; sha256_ecdsa; sha256_ed25519 }
@@ -272,17 +283,20 @@ module Api_overview_domains_actions_inbound = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Api_overview_domains_actions_inbound"
-      (fun full_domains wildcard_domains -> { full_domains; wildcard_domains })
-    |> Jsont.Object.mem "full_domains"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.full_domains)
-    |> Jsont.Object.mem "wildcard_domains"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.wildcard_domains)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Api_overview_domains_actions_inbound"
+           (fun full_domains wildcard_domains ->
+             { full_domains; wildcard_domains })
+        |> Jsont.Object.mem "full_domains"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.full_domains)
+        |> Jsont.Object.mem "wildcard_domains"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.wildcard_domains)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?full_domains ?wildcard_domains () =
     { full_domains; wildcard_domains }
@@ -292,16 +306,18 @@ module Api_overview_domains_artifact_attestations = struct
   type t = { trust_domain : string option; services : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Api_overview_domains_artifact_attestations"
-      (fun trust_domain services -> { trust_domain; services })
-    |> Jsont.Object.mem "trust_domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.trust_domain)
-    |> Jsont.Object.mem "services"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.services)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Api_overview_domains_artifact_attestations"
+           (fun trust_domain services -> { trust_domain; services })
+        |> Jsont.Object.mem "trust_domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.trust_domain)
+        |> Jsont.Object.mem "services"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.services)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?trust_domain ?services () = { trust_domain; services }
 end
@@ -319,60 +335,62 @@ module Api_overview_domains = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Api_overview_domains"
-      (fun
-        website
-        codespaces
-        copilot
-        packages
-        storage
-        actions
-        actions_inbound
-        artifact_attestations
-      ->
-        {
-          website;
-          codespaces;
-          copilot;
-          packages;
-          storage;
-          actions;
-          actions_inbound;
-          artifact_attestations;
-        })
-    |> Jsont.Object.mem "website"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.website)
-    |> Jsont.Object.mem "codespaces"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.codespaces)
-    |> Jsont.Object.mem "copilot"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copilot)
-    |> Jsont.Object.mem "packages"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.packages)
-    |> Jsont.Object.mem "storage"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.storage)
-    |> Jsont.Object.mem "actions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actions)
-    |> Jsont.Object.mem "actions_inbound"
-         (Jsont.option Api_overview_domains_actions_inbound.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actions_inbound)
-    |> Jsont.Object.mem "artifact_attestations"
-         (Jsont.option Api_overview_domains_artifact_attestations.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.artifact_attestations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Api_overview_domains"
+           (fun
+             website
+             codespaces
+             copilot
+             packages
+             storage
+             actions
+             actions_inbound
+             artifact_attestations
+           ->
+             {
+               website;
+               codespaces;
+               copilot;
+               packages;
+               storage;
+               actions;
+               actions_inbound;
+               artifact_attestations;
+             })
+        |> Jsont.Object.mem "website"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.website)
+        |> Jsont.Object.mem "codespaces"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.codespaces)
+        |> Jsont.Object.mem "copilot"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.copilot)
+        |> Jsont.Object.mem "packages"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.packages)
+        |> Jsont.Object.mem "storage"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.storage)
+        |> Jsont.Object.mem "actions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actions)
+        |> Jsont.Object.mem "actions_inbound"
+             (Jsont.option Api_overview_domains_actions_inbound.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actions_inbound)
+        |> Jsont.Object.mem "artifact_attestations"
+             (Jsont.option Api_overview_domains_artifact_attestations.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.artifact_attestations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?website ?codespaces ?copilot ?packages ?storage ?actions
       ?actions_inbound ?artifact_attestations () =
@@ -412,124 +430,126 @@ module Api_overview = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Api_overview"
-      (fun
-        verifiable_password_authentication
-        ssh_key_fingerprints
-        ssh_keys
-        hooks
-        github_enterprise_importer
-        web
-        shared_ingress
-        api
-        git
-        packages
-        pages
-        importer
-        actions
-        actions_macos
-        codespaces
-        dependabot
-        copilot
-        commit_signing_keys
-        domains
-      ->
-        {
-          verifiable_password_authentication;
-          ssh_key_fingerprints;
-          ssh_keys;
-          hooks;
-          github_enterprise_importer;
-          web;
-          shared_ingress;
-          api;
-          git;
-          packages;
-          pages;
-          importer;
-          actions;
-          actions_macos;
-          codespaces;
-          dependabot;
-          copilot;
-          commit_signing_keys;
-          domains;
-        })
-    |> Jsont.Object.mem "verifiable_password_authentication"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.verifiable_password_authentication)
-    |> Jsont.Object.mem "ssh_key_fingerprints"
-         (Jsont.option Api_overview_ssh_key_fingerprints.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ssh_key_fingerprints)
-    |> Jsont.Object.mem "ssh_keys"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ssh_keys)
-    |> Jsont.Object.mem "hooks"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.hooks)
-    |> Jsont.Object.mem "github_enterprise_importer"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.github_enterprise_importer)
-    |> Jsont.Object.mem "web"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.web)
-    |> Jsont.Object.mem "shared_ingress"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.shared_ingress)
-    |> Jsont.Object.mem "api"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.api)
-    |> Jsont.Object.mem "git"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.git)
-    |> Jsont.Object.mem "packages"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.packages)
-    |> Jsont.Object.mem "pages"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pages)
-    |> Jsont.Object.mem "importer"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.importer)
-    |> Jsont.Object.mem "actions"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actions)
-    |> Jsont.Object.mem "actions_macos"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actions_macos)
-    |> Jsont.Object.mem "codespaces"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.codespaces)
-    |> Jsont.Object.mem "dependabot"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependabot)
-    |> Jsont.Object.mem "copilot"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copilot)
-    |> Jsont.Object.mem "commit_signing_keys"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.commit_signing_keys)
-    |> Jsont.Object.mem "domains" (Jsont.option Api_overview_domains.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domains)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Api_overview"
+           (fun
+             verifiable_password_authentication
+             ssh_key_fingerprints
+             ssh_keys
+             hooks
+             github_enterprise_importer
+             web
+             shared_ingress
+             api
+             git
+             packages
+             pages
+             importer
+             actions
+             actions_macos
+             codespaces
+             dependabot
+             copilot
+             commit_signing_keys
+             domains
+           ->
+             {
+               verifiable_password_authentication;
+               ssh_key_fingerprints;
+               ssh_keys;
+               hooks;
+               github_enterprise_importer;
+               web;
+               shared_ingress;
+               api;
+               git;
+               packages;
+               pages;
+               importer;
+               actions;
+               actions_macos;
+               codespaces;
+               dependabot;
+               copilot;
+               commit_signing_keys;
+               domains;
+             })
+        |> Jsont.Object.mem "verifiable_password_authentication"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.verifiable_password_authentication)
+        |> Jsont.Object.mem "ssh_key_fingerprints"
+             (Jsont.option Api_overview_ssh_key_fingerprints.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ssh_key_fingerprints)
+        |> Jsont.Object.mem "ssh_keys"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ssh_keys)
+        |> Jsont.Object.mem "hooks"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.hooks)
+        |> Jsont.Object.mem "github_enterprise_importer"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.github_enterprise_importer)
+        |> Jsont.Object.mem "web"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.web)
+        |> Jsont.Object.mem "shared_ingress"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.shared_ingress)
+        |> Jsont.Object.mem "api"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.api)
+        |> Jsont.Object.mem "git"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.git)
+        |> Jsont.Object.mem "packages"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.packages)
+        |> Jsont.Object.mem "pages"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pages)
+        |> Jsont.Object.mem "importer"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.importer)
+        |> Jsont.Object.mem "actions"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actions)
+        |> Jsont.Object.mem "actions_macos"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actions_macos)
+        |> Jsont.Object.mem "codespaces"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.codespaces)
+        |> Jsont.Object.mem "dependabot"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependabot)
+        |> Jsont.Object.mem "copilot"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.copilot)
+        |> Jsont.Object.mem "commit_signing_keys"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.commit_signing_keys)
+        |> Jsont.Object.mem "domains" (Jsont.option Api_overview_domains.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domains)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~verifiable_password_authentication ?ssh_key_fingerprints ?ssh_keys
       ?hooks ?github_enterprise_importer ?web ?shared_ingress ?api ?git

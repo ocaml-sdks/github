@@ -18,6 +18,8 @@ module Organization_actions_secret_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Organization_actions_secret_visibility" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Organization_actions_secret_visibility" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end

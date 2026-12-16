@@ -18,8 +18,10 @@ module Codespace_machine_prebuild_availability = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Codespace_machine_prebuild_availability" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Codespace_machine_prebuild_availability"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Codespace_machine = struct
@@ -34,45 +36,48 @@ module Codespace_machine = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Codespace_machine"
-      (fun
-        name
-        display_name
-        operating_system
-        storage_in_bytes
-        memory_in_bytes
-        cpus
-        prebuild_availability
-      ->
-        {
-          name;
-          display_name;
-          operating_system;
-          storage_in_bytes;
-          memory_in_bytes;
-          cpus;
-          prebuild_availability;
-        })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "display_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "operating_system"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.operating_system)
-    |> Jsont.Object.mem "storage_in_bytes"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.storage_in_bytes)
-    |> Jsont.Object.mem "memory_in_bytes"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.memory_in_bytes)
-    |> Jsont.Object.mem "cpus" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.cpus)
-    |> Jsont.Object.mem "prebuild_availability"
-         (Jsont.option Codespace_machine_prebuild_availability.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.prebuild_availability)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Codespace_machine"
+           (fun
+             name
+             display_name
+             operating_system
+             storage_in_bytes
+             memory_in_bytes
+             cpus
+             prebuild_availability
+           ->
+             {
+               name;
+               display_name;
+               operating_system;
+               storage_in_bytes;
+               memory_in_bytes;
+               cpus;
+               prebuild_availability;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "display_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "operating_system"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.operating_system)
+        |> Jsont.Object.mem "storage_in_bytes"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.storage_in_bytes)
+        |> Jsont.Object.mem "memory_in_bytes"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.memory_in_bytes)
+        |> Jsont.Object.mem "cpus" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.cpus)
+        |> Jsont.Object.mem "prebuild_availability"
+             (Jsont.option Codespace_machine_prebuild_availability.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.prebuild_availability)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~display_name ~operating_system ~storage_in_bytes
       ~memory_in_bytes ~cpus ?prebuild_availability () =
@@ -149,7 +154,10 @@ module Codespace_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Codespace_state" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Codespace_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Codespace_git_status = struct
@@ -162,25 +170,33 @@ module Codespace_git_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Codespace_git_status"
-      (fun ahead behind has_unpushed_changes has_uncommitted_changes ref ->
-        { ahead; behind; has_unpushed_changes; has_uncommitted_changes; ref })
-    |> Jsont.Object.mem "ahead" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ahead)
-    |> Jsont.Object.mem "behind" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.behind)
-    |> Jsont.Object.mem "has_unpushed_changes" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_unpushed_changes)
-    |> Jsont.Object.mem "has_uncommitted_changes" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_uncommitted_changes)
-    |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Codespace_git_status"
+           (fun ahead behind has_unpushed_changes has_uncommitted_changes ref ->
+             {
+               ahead;
+               behind;
+               has_unpushed_changes;
+               has_uncommitted_changes;
+               ref;
+             })
+        |> Jsont.Object.mem "ahead" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ahead)
+        |> Jsont.Object.mem "behind" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.behind)
+        |> Jsont.Object.mem "has_unpushed_changes" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_unpushed_changes)
+        |> Jsont.Object.mem "has_uncommitted_changes" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_uncommitted_changes)
+        |> Jsont.Object.mem "ref" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ahead ?behind ?has_unpushed_changes ?has_uncommitted_changes ?ref ()
       =
@@ -210,21 +226,26 @@ module Codespace_location = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Codespace_location" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Codespace_location" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Codespace_runtime_constraints = struct
   type t = { allowed_port_privacy_settings : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Codespace_runtime_constraints"
-      (fun allowed_port_privacy_settings -> { allowed_port_privacy_settings })
-    |> Jsont.Object.mem "allowed_port_privacy_settings"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allowed_port_privacy_settings)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Codespace_runtime_constraints"
+           (fun allowed_port_privacy_settings ->
+             { allowed_port_privacy_settings })
+        |> Jsont.Object.mem "allowed_port_privacy_settings"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allowed_port_privacy_settings)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allowed_port_privacy_settings () = { allowed_port_privacy_settings }
 end
@@ -266,162 +287,169 @@ module Codespace = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Codespace"
-      (fun
-        id
-        name
-        display_name
-        environment_id
-        owner
-        billable_owner
-        repository
-        machine
-        devcontainer_path
-        prebuild
-        created_at
-        updated_at
-        last_used_at
-        state
-        url
-        git_status
-        location
-        idle_timeout_minutes
-        web_url
-        machines_url
-        start_url
-        stop_url
-        publish_url
-        pulls_url
-        recent_folders
-        runtime_constraints
-        pending_operation
-        pending_operation_disabled_reason
-        idle_timeout_notice
-        retention_period_minutes
-        retention_expires_at
-        last_known_stop_notice
-      ->
-        {
-          id;
-          name;
-          display_name;
-          environment_id;
-          owner;
-          billable_owner;
-          repository;
-          machine;
-          devcontainer_path;
-          prebuild;
-          created_at;
-          updated_at;
-          last_used_at;
-          state;
-          url;
-          git_status;
-          location;
-          idle_timeout_minutes;
-          web_url;
-          machines_url;
-          start_url;
-          stop_url;
-          publish_url;
-          pulls_url;
-          recent_folders;
-          runtime_constraints;
-          pending_operation;
-          pending_operation_disabled_reason;
-          idle_timeout_notice;
-          retention_period_minutes;
-          retention_expires_at;
-          last_known_stop_notice;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "environment_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.environment_id)
-    |> Jsont.Object.mem "owner" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "billable_owner" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.billable_owner)
-    |> Jsont.Object.mem "repository" Schemas_bcba3c72.Minimal_repository.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "machine" (Jsont.option Codespace_machine.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.machine)
-    |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.devcontainer_path)
-    |> Jsont.Object.mem "prebuild" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.prebuild)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "last_used_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_used_at)
-    |> Jsont.Object.mem "state" Codespace_state.jsont ~enc:(fun (r : t) ->
-        r.state)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "git_status" Codespace_git_status.jsont
-         ~enc:(fun (r : t) -> r.git_status)
-    |> Jsont.Object.mem "location" Codespace_location.jsont ~enc:(fun (r : t) ->
-        r.location)
-    |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.idle_timeout_minutes)
-    |> Jsont.Object.mem "web_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.web_url)
-    |> Jsont.Object.mem "machines_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.machines_url)
-    |> Jsont.Object.mem "start_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.start_url)
-    |> Jsont.Object.mem "stop_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.stop_url)
-    |> Jsont.Object.mem "publish_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.publish_url)
-    |> Jsont.Object.mem "pulls_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pulls_url)
-    |> Jsont.Object.mem "recent_folders"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.recent_folders)
-    |> Jsont.Object.mem "runtime_constraints"
-         (Jsont.option Codespace_runtime_constraints.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runtime_constraints)
-    |> Jsont.Object.mem "pending_operation" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pending_operation)
-    |> Jsont.Object.mem "pending_operation_disabled_reason"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pending_operation_disabled_reason)
-    |> Jsont.Object.mem "idle_timeout_notice" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.idle_timeout_notice)
-    |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_period_minutes)
-    |> Jsont.Object.mem "retention_expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_expires_at)
-    |> Jsont.Object.mem "last_known_stop_notice" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_known_stop_notice)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Codespace"
+           (fun
+             id
+             name
+             display_name
+             environment_id
+             owner
+             billable_owner
+             repository
+             machine
+             devcontainer_path
+             prebuild
+             created_at
+             updated_at
+             last_used_at
+             state
+             url
+             git_status
+             location
+             idle_timeout_minutes
+             web_url
+             machines_url
+             start_url
+             stop_url
+             publish_url
+             pulls_url
+             recent_folders
+             runtime_constraints
+             pending_operation
+             pending_operation_disabled_reason
+             idle_timeout_notice
+             retention_period_minutes
+             retention_expires_at
+             last_known_stop_notice
+           ->
+             {
+               id;
+               name;
+               display_name;
+               environment_id;
+               owner;
+               billable_owner;
+               repository;
+               machine;
+               devcontainer_path;
+               prebuild;
+               created_at;
+               updated_at;
+               last_used_at;
+               state;
+               url;
+               git_status;
+               location;
+               idle_timeout_minutes;
+               web_url;
+               machines_url;
+               start_url;
+               stop_url;
+               publish_url;
+               pulls_url;
+               recent_folders;
+               runtime_constraints;
+               pending_operation;
+               pending_operation_disabled_reason;
+               idle_timeout_notice;
+               retention_period_minutes;
+               retention_expires_at;
+               last_known_stop_notice;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "environment_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.environment_id)
+        |> Jsont.Object.mem "owner" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "billable_owner" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.billable_owner)
+        |> Jsont.Object.mem "repository"
+             Schemas_bcba3c72.Minimal_repository.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "machine" (Jsont.option Codespace_machine.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.machine)
+        |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.devcontainer_path)
+        |> Jsont.Object.mem "prebuild" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.prebuild)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "last_used_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_used_at)
+        |> Jsont.Object.mem "state" Codespace_state.jsont ~enc:(fun (r : t) ->
+            r.state)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "git_status" Codespace_git_status.jsont
+             ~enc:(fun (r : t) -> r.git_status)
+        |> Jsont.Object.mem "location" Codespace_location.jsont
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.idle_timeout_minutes)
+        |> Jsont.Object.mem "web_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.web_url)
+        |> Jsont.Object.mem "machines_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.machines_url)
+        |> Jsont.Object.mem "start_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.start_url)
+        |> Jsont.Object.mem "stop_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.stop_url)
+        |> Jsont.Object.mem "publish_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.publish_url)
+        |> Jsont.Object.mem "pulls_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pulls_url)
+        |> Jsont.Object.mem "recent_folders"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.recent_folders)
+        |> Jsont.Object.mem "runtime_constraints"
+             (Jsont.option Codespace_runtime_constraints.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runtime_constraints)
+        |> Jsont.Object.mem "pending_operation" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pending_operation)
+        |> Jsont.Object.mem "pending_operation_disabled_reason"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pending_operation_disabled_reason)
+        |> Jsont.Object.mem "idle_timeout_notice" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.idle_timeout_notice)
+        |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_period_minutes)
+        |> Jsont.Object.mem "retention_expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_expires_at)
+        |> Jsont.Object.mem "last_known_stop_notice" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_known_stop_notice)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ?display_name ?environment_id ~owner ~billable_owner
       ~repository ?machine ?devcontainer_path ?prebuild ?created_at ?updated_at
@@ -483,8 +511,10 @@ module Codespaces_secret_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Codespaces_secret_visibility" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Codespaces_secret_visibility" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Codespaces_org_secret = struct
@@ -497,25 +527,35 @@ module Codespaces_org_secret = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Codespaces_org_secret"
-      (fun name created_at updated_at visibility selected_repositories_url ->
-        { name; created_at; updated_at; visibility; selected_repositories_url })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "visibility" Codespaces_secret_visibility.jsont
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.mem "selected_repositories_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_repositories_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Codespaces_org_secret"
+           (fun
+             name created_at updated_at visibility selected_repositories_url ->
+             {
+               name;
+               created_at;
+               updated_at;
+               visibility;
+               selected_repositories_url;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "visibility" Codespaces_secret_visibility.jsont
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.mem "selected_repositories_url"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_repositories_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?created_at ?updated_at ~visibility ?selected_repositories_url
       () =
@@ -533,26 +573,28 @@ module Codespaces_public_key = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Codespaces_public_key"
-      (fun key_id key id url title created_at ->
-        { key_id; key; id; url; title; created_at })
-    |> Jsont.Object.mem "key_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key_id)
-    |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Codespaces_public_key"
+           (fun key_id key id url title created_at ->
+             { key_id; key; id; url; title; created_at })
+        |> Jsont.Object.mem "key_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key_id)
+        |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "created_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key_id ~key ?id ?url ?title ?created_at () =
     { key_id; key; id; url; title; created_at }
@@ -562,11 +604,14 @@ module Codespaces_permissions_check_for_devcontainer = struct
   type t = { accepted : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Codespaces_permissions_check_for_devcontainer"
-      (fun accepted -> { accepted })
-    |> Jsont.Object.mem "accepted" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.accepted)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Codespaces_permissions_check_for_devcontainer"
+           (fun accepted -> { accepted })
+        |> Jsont.Object.mem "accepted"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.accepted)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~accepted () = { accepted }
 end
@@ -579,19 +624,21 @@ module Repo_codespaces_secret = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Repo_codespaces_secret"
-      (fun name created_at updated_at -> { name; created_at; updated_at })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repo_codespaces_secret"
+           (fun name created_at updated_at -> { name; created_at; updated_at })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?created_at ?updated_at () = { name; created_at; updated_at }
 end
@@ -606,25 +653,34 @@ module Codespaces_secret = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Codespaces_secret"
-      (fun name created_at updated_at visibility selected_repositories_url ->
-        { name; created_at; updated_at; visibility; selected_repositories_url })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "visibility" Codespaces_secret_visibility.jsont
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.mem "selected_repositories_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.selected_repositories_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Codespaces_secret"
+           (fun
+             name created_at updated_at visibility selected_repositories_url ->
+             {
+               name;
+               created_at;
+               updated_at;
+               visibility;
+               selected_repositories_url;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "visibility" Codespaces_secret_visibility.jsont
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.mem "selected_repositories_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.selected_repositories_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?created_at ?updated_at ~visibility ~selected_repositories_url
       () =
@@ -635,13 +691,15 @@ module Codespaces_user_public_key = struct
   type t = { key_id : string; key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Codespaces_user_public_key" (fun key_id key ->
-        { key_id; key })
-    |> Jsont.Object.mem "key_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key_id)
-    |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Codespaces_user_public_key" (fun key_id key ->
+             { key_id; key })
+        |> Jsont.Object.mem "key_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key_id)
+        |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key_id ~key () = { key_id; key }
 end
@@ -658,32 +716,34 @@ module Codespace_export_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Codespace_export_details"
-      (fun state completed_at branch sha id export_url html_url ->
-        { state; completed_at; branch; sha; id; export_url; html_url })
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "completed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.completed_at)
-    |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.branch)
-    |> Jsont.Object.mem "sha" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "export_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.export_url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Codespace_export_details"
+           (fun state completed_at branch sha id export_url html_url ->
+             { state; completed_at; branch; sha; id; export_url; html_url })
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "completed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.completed_at)
+        |> Jsont.Object.mem "branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.branch)
+        |> Jsont.Object.mem "sha" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "export_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.export_url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?state ?completed_at ?branch ?sha ?id ?export_url ?html_url () =
     { state; completed_at; branch; sha; id; export_url; html_url }
@@ -725,157 +785,163 @@ module Codespace_with_full_repository = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Codespace_with_full_repository"
-      (fun
-        id
-        name
-        display_name
-        environment_id
-        owner
-        billable_owner
-        repository
-        machine
-        devcontainer_path
-        prebuild
-        created_at
-        updated_at
-        last_used_at
-        state
-        url
-        git_status
-        location
-        idle_timeout_minutes
-        web_url
-        machines_url
-        start_url
-        stop_url
-        publish_url
-        pulls_url
-        recent_folders
-        runtime_constraints
-        pending_operation
-        pending_operation_disabled_reason
-        idle_timeout_notice
-        retention_period_minutes
-        retention_expires_at
-      ->
-        {
-          id;
-          name;
-          display_name;
-          environment_id;
-          owner;
-          billable_owner;
-          repository;
-          machine;
-          devcontainer_path;
-          prebuild;
-          created_at;
-          updated_at;
-          last_used_at;
-          state;
-          url;
-          git_status;
-          location;
-          idle_timeout_minutes;
-          web_url;
-          machines_url;
-          start_url;
-          stop_url;
-          publish_url;
-          pulls_url;
-          recent_folders;
-          runtime_constraints;
-          pending_operation;
-          pending_operation_disabled_reason;
-          idle_timeout_notice;
-          retention_period_minutes;
-          retention_expires_at;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "environment_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.environment_id)
-    |> Jsont.Object.mem "owner" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "billable_owner" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.billable_owner)
-    |> Jsont.Object.mem "repository" Schemas_e5b0c282.Full_repository.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "machine" (Jsont.option Codespace_machine.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.machine)
-    |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.devcontainer_path)
-    |> Jsont.Object.mem "prebuild" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.prebuild)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "last_used_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.last_used_at)
-    |> Jsont.Object.mem "state" Codespace_state.jsont ~enc:(fun (r : t) ->
-        r.state)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "git_status" Codespace_git_status.jsont
-         ~enc:(fun (r : t) -> r.git_status)
-    |> Jsont.Object.mem "location" Codespace_location.jsont ~enc:(fun (r : t) ->
-        r.location)
-    |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.idle_timeout_minutes)
-    |> Jsont.Object.mem "web_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.web_url)
-    |> Jsont.Object.mem "machines_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.machines_url)
-    |> Jsont.Object.mem "start_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.start_url)
-    |> Jsont.Object.mem "stop_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.stop_url)
-    |> Jsont.Object.mem "publish_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.publish_url)
-    |> Jsont.Object.mem "pulls_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pulls_url)
-    |> Jsont.Object.mem "recent_folders"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.recent_folders)
-    |> Jsont.Object.mem "runtime_constraints"
-         (Jsont.option Codespace_runtime_constraints.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runtime_constraints)
-    |> Jsont.Object.mem "pending_operation" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pending_operation)
-    |> Jsont.Object.mem "pending_operation_disabled_reason"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pending_operation_disabled_reason)
-    |> Jsont.Object.mem "idle_timeout_notice" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.idle_timeout_notice)
-    |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_period_minutes)
-    |> Jsont.Object.mem "retention_expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.retention_expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Codespace_with_full_repository"
+           (fun
+             id
+             name
+             display_name
+             environment_id
+             owner
+             billable_owner
+             repository
+             machine
+             devcontainer_path
+             prebuild
+             created_at
+             updated_at
+             last_used_at
+             state
+             url
+             git_status
+             location
+             idle_timeout_minutes
+             web_url
+             machines_url
+             start_url
+             stop_url
+             publish_url
+             pulls_url
+             recent_folders
+             runtime_constraints
+             pending_operation
+             pending_operation_disabled_reason
+             idle_timeout_notice
+             retention_period_minutes
+             retention_expires_at
+           ->
+             {
+               id;
+               name;
+               display_name;
+               environment_id;
+               owner;
+               billable_owner;
+               repository;
+               machine;
+               devcontainer_path;
+               prebuild;
+               created_at;
+               updated_at;
+               last_used_at;
+               state;
+               url;
+               git_status;
+               location;
+               idle_timeout_minutes;
+               web_url;
+               machines_url;
+               start_url;
+               stop_url;
+               publish_url;
+               pulls_url;
+               recent_folders;
+               runtime_constraints;
+               pending_operation;
+               pending_operation_disabled_reason;
+               idle_timeout_notice;
+               retention_period_minutes;
+               retention_expires_at;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.display_name)
+        |> Jsont.Object.mem "environment_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.environment_id)
+        |> Jsont.Object.mem "owner" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "billable_owner" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.billable_owner)
+        |> Jsont.Object.mem "repository" Schemas_e5b0c282.Full_repository.jsont
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "machine" (Jsont.option Codespace_machine.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.machine)
+        |> Jsont.Object.mem "devcontainer_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.devcontainer_path)
+        |> Jsont.Object.mem "prebuild" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.prebuild)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "last_used_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.last_used_at)
+        |> Jsont.Object.mem "state" Codespace_state.jsont ~enc:(fun (r : t) ->
+            r.state)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "git_status" Codespace_git_status.jsont
+             ~enc:(fun (r : t) -> r.git_status)
+        |> Jsont.Object.mem "location" Codespace_location.jsont
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "idle_timeout_minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.idle_timeout_minutes)
+        |> Jsont.Object.mem "web_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.web_url)
+        |> Jsont.Object.mem "machines_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.machines_url)
+        |> Jsont.Object.mem "start_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.start_url)
+        |> Jsont.Object.mem "stop_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.stop_url)
+        |> Jsont.Object.mem "publish_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.publish_url)
+        |> Jsont.Object.mem "pulls_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pulls_url)
+        |> Jsont.Object.mem "recent_folders"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.recent_folders)
+        |> Jsont.Object.mem "runtime_constraints"
+             (Jsont.option Codespace_runtime_constraints.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runtime_constraints)
+        |> Jsont.Object.mem "pending_operation" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pending_operation)
+        |> Jsont.Object.mem "pending_operation_disabled_reason"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pending_operation_disabled_reason)
+        |> Jsont.Object.mem "idle_timeout_notice" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.idle_timeout_notice)
+        |> Jsont.Object.mem "retention_period_minutes" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_period_minutes)
+        |> Jsont.Object.mem "retention_expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.retention_expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ?display_name ?environment_id ~owner ~billable_owner
       ~repository ?machine ?devcontainer_path ?prebuild ?created_at ?updated_at

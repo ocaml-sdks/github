@@ -21,10 +21,9 @@
     ]}
 
     The payloads' types are those of {!Github_api}, such as
-    {!Github_api.Webhook_issues_opened}. A program that handles a single
-    event can decode its payload with that module's codec, [jsont],
-    without {!Event}: the program is smaller in JavaScript and
-    WebAssembly, where unused code is left out. *)
+    {!Github_api.Webhook_issues_opened}. A program that handles a few
+    events can name them with {!decode_only}: it is then smaller in
+    JavaScript and WebAssembly, where unused code is left out. *)
 
 module Event = Event
 
@@ -54,6 +53,17 @@ val decode :
     [application/x-www-form-urlencoded] sends the payload as the form's
     [payload] field: [content_type], the value of the [Content-Type]
     header, says so. *)
+
+val decode_only :
+  Event.decoder list ->
+  event:string ->
+  ?content_type:string ->
+  string ->
+  (Event.t, Event.error) result
+(** [decode_only decoders ~event body] is [decode ~event body] for the
+    events of [decoders], such as [Event.Decoder.[ issues; push ]]. Another
+    event is [Other], with its payload. The program links only the codecs
+    of these events' payloads, while {!decode} links them all. *)
 
 val payload : ?content_type:string -> string -> (string, string) result
 (** [payload body] is the JSON payload of [body]: [body] itself, or its

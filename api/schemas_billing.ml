@@ -6,17 +6,19 @@ module Billing_usage_summary_report_org_time_period = struct
   type t = { year : int; month : int option; day : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_usage_summary_report_org_time_period"
-      (fun year month day -> { year; month; day })
-    |> Jsont.Object.mem "year" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.year)
-    |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.month)
-    |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.day)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_usage_summary_report_org_time_period"
+           (fun year month day -> { year; month; day })
+        |> Jsont.Object.mem "year" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.year)
+        |> Jsont.Object.mem "month" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.month)
+        |> Jsont.Object.mem "day" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.day)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~year ?month ?day () = { year; month; day }
 end
@@ -43,89 +45,100 @@ module Billing_ai_credit_usage_report_org_usage_items_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_ai_credit_usage_report_org_usage_items_item"
-      (fun
-        product
-        sku
-        model
-        unit_type
-        price_per_unit
-        gross_quantity
-        gross_amount
-        discount_quantity
-        discount_amount
-        net_quantity
-        net_amount
-        token_input
-        token_output
-        token_image_input
-        token_image_output
-        token_cache_read
-        token_cache_write
-      ->
-        {
-          product;
-          sku;
-          model;
-          unit_type;
-          price_per_unit;
-          gross_quantity;
-          gross_amount;
-          discount_quantity;
-          discount_amount;
-          net_quantity;
-          net_amount;
-          token_input;
-          token_output;
-          token_image_input;
-          token_image_output;
-          token_cache_read;
-          token_cache_write;
-        })
-    |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "sku" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sku)
-    |> Jsont.Object.mem "model" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "unitType" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_type)
-    |> Jsont.Object.mem "pricePerUnit" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.price_per_unit)
-    |> Jsont.Object.mem "grossQuantity"
-         (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.gross_quantity)
-    |> Jsont.Object.mem "grossAmount" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.gross_amount)
-    |> Jsont.Object.mem "discountQuantity"
-         (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.discount_quantity)
-    |> Jsont.Object.mem "discountAmount"
-         (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.discount_amount)
-    |> Jsont.Object.mem "netQuantity" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.net_quantity)
-    |> Jsont.Object.mem "netAmount" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.net_amount)
-    |> Jsont.Object.mem "tokenInput" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_input)
-    |> Jsont.Object.mem "tokenOutput" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_output)
-    |> Jsont.Object.mem "tokenImageInput" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_image_input)
-    |> Jsont.Object.mem "tokenImageOutput" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_image_output)
-    |> Jsont.Object.mem "tokenCacheRead" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_cache_read)
-    |> Jsont.Object.mem "tokenCacheWrite" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.token_cache_write)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Billing_ai_credit_usage_report_org_usage_items_item"
+           (fun
+             product
+             sku
+             model
+             unit_type
+             price_per_unit
+             gross_quantity
+             gross_amount
+             discount_quantity
+             discount_amount
+             net_quantity
+             net_amount
+             token_input
+             token_output
+             token_image_input
+             token_image_output
+             token_cache_read
+             token_cache_write
+           ->
+             {
+               product;
+               sku;
+               model;
+               unit_type;
+               price_per_unit;
+               gross_quantity;
+               gross_amount;
+               discount_quantity;
+               discount_amount;
+               net_quantity;
+               net_amount;
+               token_input;
+               token_output;
+               token_image_input;
+               token_image_output;
+               token_cache_read;
+               token_cache_write;
+             })
+        |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "sku" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sku)
+        |> Jsont.Object.mem "model" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "unitType" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_type)
+        |> Jsont.Object.mem "pricePerUnit"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.price_per_unit)
+        |> Jsont.Object.mem "grossQuantity"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.gross_quantity)
+        |> Jsont.Object.mem "grossAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.gross_amount)
+        |> Jsont.Object.mem "discountQuantity"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.discount_quantity)
+        |> Jsont.Object.mem "discountAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.discount_amount)
+        |> Jsont.Object.mem "netQuantity"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.net_quantity)
+        |> Jsont.Object.mem "netAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.net_amount)
+        |> Jsont.Object.mem "tokenInput" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_input)
+        |> Jsont.Object.mem "tokenOutput" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_output)
+        |> Jsont.Object.mem "tokenImageInput"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_image_input)
+        |> Jsont.Object.mem "tokenImageOutput"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_image_output)
+        |> Jsont.Object.mem "tokenCacheRead"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_cache_read)
+        |> Jsont.Object.mem "tokenCacheWrite"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.token_cache_write)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~product ~sku ~model ~unit_type ~price_per_unit ~gross_quantity
       ~gross_amount ~discount_quantity ~discount_amount ~net_quantity
@@ -163,30 +176,33 @@ module Billing_ai_credit_usage_report_org = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_ai_credit_usage_report_org"
-      (fun time_period organization user product model usage_items ->
-        { time_period; organization; user; product; model; usage_items })
-    |> Jsont.Object.mem "timePeriod"
-         Billing_usage_summary_report_org_time_period.jsont ~enc:(fun (r : t) ->
-           r.time_period)
-    |> Jsont.Object.mem "organization" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "usageItems"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Billing_ai_credit_usage_report_org_usage_items_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.usage_items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_ai_credit_usage_report_org"
+           (fun time_period organization user product model usage_items ->
+             { time_period; organization; user; product; model; usage_items })
+        |> Jsont.Object.mem "timePeriod"
+             Billing_usage_summary_report_org_time_period.jsont
+             ~enc:(fun (r : t) -> r.time_period)
+        |> Jsont.Object.mem "organization"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "usageItems"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Billing_ai_credit_usage_report_org_usage_items_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.usage_items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~time_period ~organization ?user ?product ?model ~usage_items () =
     { time_period; organization; user; product; model; usage_items }
@@ -224,23 +240,28 @@ module Budget_budget_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Budget_budget_scope" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Budget_budget_scope" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Budget_budget_alerting = struct
   type t = { will_alert : bool; alert_recipients : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Budget_budget_alerting"
-      (fun will_alert alert_recipients -> { will_alert; alert_recipients })
-    |> Jsont.Object.mem "will_alert" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.will_alert)
-    |> Jsont.Object.mem "alert_recipients"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.alert_recipients)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Budget_budget_alerting"
+           (fun will_alert alert_recipients -> { will_alert; alert_recipients })
+        |> Jsont.Object.mem "will_alert"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.will_alert)
+        |> Jsont.Object.mem "alert_recipients"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.alert_recipients)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~will_alert ~alert_recipients () = { will_alert; alert_recipients }
 end
@@ -261,63 +282,67 @@ module Budget = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Budget"
-      (fun
-        id
-        budget_type
-        budget_amount
-        prevent_further_usage
-        budget_scope
-        budget_entity_name
-        user
-        consumed_amount
-        budget_product_sku
-        budget_alerting
-        expires_at
-      ->
-        {
-          id;
-          budget_type;
-          budget_amount;
-          prevent_further_usage;
-          budget_scope;
-          budget_entity_name;
-          user;
-          consumed_amount;
-          budget_product_sku;
-          budget_alerting;
-          expires_at;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "budget_type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.budget_type)
-    |> Jsont.Object.mem "budget_amount" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.budget_amount)
-    |> Jsont.Object.mem "prevent_further_usage"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.prevent_further_usage)
-    |> Jsont.Object.mem "budget_scope" Budget_budget_scope.jsont
-         ~enc:(fun (r : t) -> r.budget_scope)
-    |> Jsont.Object.mem "budget_entity_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_entity_name)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "consumed_amount" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consumed_amount)
-    |> Jsont.Object.mem "budget_product_sku"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.budget_product_sku)
-    |> Jsont.Object.mem "budget_alerting" Budget_budget_alerting.jsont
-         ~enc:(fun (r : t) -> r.budget_alerting)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Budget"
+           (fun
+             id
+             budget_type
+             budget_amount
+             prevent_further_usage
+             budget_scope
+             budget_entity_name
+             user
+             consumed_amount
+             budget_product_sku
+             budget_alerting
+             expires_at
+           ->
+             {
+               id;
+               budget_type;
+               budget_amount;
+               prevent_further_usage;
+               budget_scope;
+               budget_entity_name;
+               user;
+               consumed_amount;
+               budget_product_sku;
+               budget_alerting;
+               expires_at;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "budget_type"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.budget_type)
+        |> Jsont.Object.mem "budget_amount"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.budget_amount)
+        |> Jsont.Object.mem "prevent_further_usage"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.prevent_further_usage)
+        |> Jsont.Object.mem "budget_scope" Budget_budget_scope.jsont
+             ~enc:(fun (r : t) -> r.budget_scope)
+        |> Jsont.Object.mem "budget_entity_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_entity_name)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "consumed_amount" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consumed_amount)
+        |> Jsont.Object.mem "budget_product_sku"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.budget_product_sku)
+        |> Jsont.Object.mem "budget_alerting" Budget_budget_alerting.jsont
+             ~enc:(fun (r : t) -> r.budget_alerting)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~budget_type ~budget_amount ~prevent_further_usage ~budget_scope
       ?budget_entity_name ?user ?consumed_amount ~budget_product_sku
@@ -341,17 +366,20 @@ module Get_all_budgets_effective_budget = struct
   type t = { id : string; budget_amount : int; consumed_amount : float }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_all_budgets_effective_budget"
-      (fun id budget_amount consumed_amount ->
-        { id; budget_amount; consumed_amount })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "budget_amount" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.budget_amount)
-    |> Jsont.Object.mem "consumed_amount"
-         (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.consumed_amount)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_all_budgets_effective_budget"
+           (fun id budget_amount consumed_amount ->
+             { id; budget_amount; consumed_amount })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "budget_amount"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.budget_amount)
+        |> Jsont.Object.mem "consumed_amount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.consumed_amount)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~budget_amount ~consumed_amount () =
     { id; budget_amount; consumed_amount }
@@ -367,27 +395,29 @@ module Get_all_budgets = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_all_budgets"
-      (fun budgets user effective_budget has_next_page total_count ->
-        { budgets; user; effective_budget; has_next_page; total_count })
-    |> Jsont.Object.mem "budgets"
-         (Openapi_runtime.lenient [] (Jsont.list Budget.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.budgets)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "effective_budget"
-         (Jsont.option Get_all_budgets_effective_budget.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_budget)
-    |> Jsont.Object.mem "has_next_page" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_next_page)
-    |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_all_budgets"
+           (fun budgets user effective_budget has_next_page total_count ->
+             { budgets; user; effective_budget; has_next_page; total_count })
+        |> Jsont.Object.mem "budgets"
+             (Openapi_runtime.lenient [] (Jsont.list Budget.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.budgets)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "effective_budget"
+             (Jsont.option Get_all_budgets_effective_budget.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_budget)
+        |> Jsont.Object.mem "has_next_page" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_next_page)
+        |> Jsont.Object.mem "total_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~budgets ?user ?effective_budget ?has_next_page ?total_count () =
     { budgets; user; effective_budget; has_next_page; total_count }
@@ -425,24 +455,28 @@ module Get_budget_budget_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_budget_budget_scope" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_budget_budget_scope" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_budget_budget_budget_alerting = struct
   type t = { will_alert : bool option; alert_recipients : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_budget_budget_budget_alerting"
-      (fun will_alert alert_recipients -> { will_alert; alert_recipients })
-    |> Jsont.Object.mem "will_alert" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.will_alert)
-    |> Jsont.Object.mem "alert_recipients"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alert_recipients)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_budget_budget_budget_alerting"
+           (fun will_alert alert_recipients -> { will_alert; alert_recipients })
+        |> Jsont.Object.mem "will_alert" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.will_alert)
+        |> Jsont.Object.mem "alert_recipients"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alert_recipients)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?will_alert ?alert_recipients () = { will_alert; alert_recipients }
 end
@@ -463,70 +497,72 @@ module Create_budget_budget = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_budget_budget"
-      (fun
-        id
-        budget_scope
-        budget_entity_name
-        user
-        consumed_amount
-        budget_amount
-        prevent_further_usage
-        budget_product_sku
-        budget_type
-        budget_alerting
-        expires_at
-      ->
-        {
-          id;
-          budget_scope;
-          budget_entity_name;
-          user;
-          consumed_amount;
-          budget_amount;
-          prevent_further_usage;
-          budget_product_sku;
-          budget_type;
-          budget_alerting;
-          expires_at;
-        })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "budget_scope"
-         (Jsont.option Get_budget_budget_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_scope)
-    |> Jsont.Object.mem "budget_entity_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_entity_name)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "consumed_amount" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consumed_amount)
-    |> Jsont.Object.mem "budget_amount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_amount)
-    |> Jsont.Object.mem "prevent_further_usage" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prevent_further_usage)
-    |> Jsont.Object.mem "budget_product_sku" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_product_sku)
-    |> Jsont.Object.mem "budget_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_type)
-    |> Jsont.Object.mem "budget_alerting"
-         (Jsont.option Create_budget_budget_budget_alerting.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_alerting)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_budget_budget"
+           (fun
+             id
+             budget_scope
+             budget_entity_name
+             user
+             consumed_amount
+             budget_amount
+             prevent_further_usage
+             budget_product_sku
+             budget_type
+             budget_alerting
+             expires_at
+           ->
+             {
+               id;
+               budget_scope;
+               budget_entity_name;
+               user;
+               consumed_amount;
+               budget_amount;
+               prevent_further_usage;
+               budget_product_sku;
+               budget_type;
+               budget_alerting;
+               expires_at;
+             })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "budget_scope"
+             (Jsont.option Get_budget_budget_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_scope)
+        |> Jsont.Object.mem "budget_entity_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_entity_name)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "consumed_amount" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consumed_amount)
+        |> Jsont.Object.mem "budget_amount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_amount)
+        |> Jsont.Object.mem "prevent_further_usage" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prevent_further_usage)
+        |> Jsont.Object.mem "budget_product_sku" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_product_sku)
+        |> Jsont.Object.mem "budget_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_type)
+        |> Jsont.Object.mem "budget_alerting"
+             (Jsont.option Create_budget_budget_budget_alerting.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_alerting)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?budget_scope ?budget_entity_name ?user ?consumed_amount
       ?budget_amount ?prevent_further_usage ?budget_product_sku ?budget_type
@@ -550,13 +586,15 @@ module Create_budget = struct
   type t = { message : string; budget : Create_budget_budget.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_budget" (fun message budget ->
-        { message; budget })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "budget" Create_budget_budget.jsont ~enc:(fun (r : t) ->
-        r.budget)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_budget" (fun message budget ->
+             { message; budget })
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "budget" Create_budget_budget.jsont
+             ~enc:(fun (r : t) -> r.budget)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message ~budget () = { message; budget }
 end
@@ -565,16 +603,18 @@ module Get_budget_budget_alerting = struct
   type t = { will_alert : bool option; alert_recipients : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_budget_budget_alerting"
-      (fun will_alert alert_recipients -> { will_alert; alert_recipients })
-    |> Jsont.Object.mem "will_alert" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.will_alert)
-    |> Jsont.Object.mem "alert_recipients"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alert_recipients)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_budget_budget_alerting"
+           (fun will_alert alert_recipients -> { will_alert; alert_recipients })
+        |> Jsont.Object.mem "will_alert" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.will_alert)
+        |> Jsont.Object.mem "alert_recipients"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alert_recipients)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?will_alert ?alert_recipients () = { will_alert; alert_recipients }
 end
@@ -594,57 +634,61 @@ module Get_budget = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_budget"
-      (fun
-        id
-        budget_scope
-        budget_entity_name
-        user
-        budget_amount
-        prevent_further_usage
-        budget_product_sku
-        budget_type
-        budget_alerting
-        consumed_amount
-      ->
-        {
-          id;
-          budget_scope;
-          budget_entity_name;
-          user;
-          budget_amount;
-          prevent_further_usage;
-          budget_product_sku;
-          budget_type;
-          budget_alerting;
-          consumed_amount;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "budget_scope" Get_budget_budget_scope.jsont
-         ~enc:(fun (r : t) -> r.budget_scope)
-    |> Jsont.Object.mem "budget_entity_name"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.budget_entity_name)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "budget_amount" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.budget_amount)
-    |> Jsont.Object.mem "prevent_further_usage"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.prevent_further_usage)
-    |> Jsont.Object.mem "budget_product_sku"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.budget_product_sku)
-    |> Jsont.Object.mem "budget_type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.budget_type)
-    |> Jsont.Object.mem "budget_alerting" Get_budget_budget_alerting.jsont
-         ~enc:(fun (r : t) -> r.budget_alerting)
-    |> Jsont.Object.mem "consumed_amount" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consumed_amount)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_budget"
+           (fun
+             id
+             budget_scope
+             budget_entity_name
+             user
+             budget_amount
+             prevent_further_usage
+             budget_product_sku
+             budget_type
+             budget_alerting
+             consumed_amount
+           ->
+             {
+               id;
+               budget_scope;
+               budget_entity_name;
+               user;
+               budget_amount;
+               prevent_further_usage;
+               budget_product_sku;
+               budget_type;
+               budget_alerting;
+               consumed_amount;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "budget_scope" Get_budget_budget_scope.jsont
+             ~enc:(fun (r : t) -> r.budget_scope)
+        |> Jsont.Object.mem "budget_entity_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.budget_entity_name)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "budget_amount"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.budget_amount)
+        |> Jsont.Object.mem "prevent_further_usage"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.prevent_further_usage)
+        |> Jsont.Object.mem "budget_product_sku"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.budget_product_sku)
+        |> Jsont.Object.mem "budget_type"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.budget_type)
+        |> Jsont.Object.mem "budget_alerting" Get_budget_budget_alerting.jsont
+             ~enc:(fun (r : t) -> r.budget_alerting)
+        |> Jsont.Object.mem "consumed_amount" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consumed_amount)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~budget_scope ~budget_entity_name ?user ~budget_amount
       ~prevent_further_usage ~budget_product_sku ~budget_type ~budget_alerting
@@ -667,16 +711,18 @@ module Update_budget_budget_budget_alerting = struct
   type t = { will_alert : bool option; alert_recipients : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_budget_budget_budget_alerting"
-      (fun will_alert alert_recipients -> { will_alert; alert_recipients })
-    |> Jsont.Object.mem "will_alert" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.will_alert)
-    |> Jsont.Object.mem "alert_recipients"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alert_recipients)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_budget_budget_budget_alerting"
+           (fun will_alert alert_recipients -> { will_alert; alert_recipients })
+        |> Jsont.Object.mem "will_alert" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.will_alert)
+        |> Jsont.Object.mem "alert_recipients"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alert_recipients)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?will_alert ?alert_recipients () = { will_alert; alert_recipients }
 end
@@ -697,70 +743,72 @@ module Update_budget_budget = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_budget_budget"
-      (fun
-        id
-        budget_scope
-        budget_entity_name
-        user
-        consumed_amount
-        budget_amount
-        prevent_further_usage
-        budget_product_sku
-        budget_type
-        budget_alerting
-        expires_at
-      ->
-        {
-          id;
-          budget_scope;
-          budget_entity_name;
-          user;
-          consumed_amount;
-          budget_amount;
-          prevent_further_usage;
-          budget_product_sku;
-          budget_type;
-          budget_alerting;
-          expires_at;
-        })
-    |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "budget_scope"
-         (Jsont.option Get_budget_budget_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_scope)
-    |> Jsont.Object.mem "budget_entity_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_entity_name)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "consumed_amount" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.consumed_amount)
-    |> Jsont.Object.mem "budget_amount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_amount)
-    |> Jsont.Object.mem "prevent_further_usage" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prevent_further_usage)
-    |> Jsont.Object.mem "budget_product_sku" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_product_sku)
-    |> Jsont.Object.mem "budget_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_type)
-    |> Jsont.Object.mem "budget_alerting"
-         (Jsont.option Update_budget_budget_budget_alerting.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_alerting)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_budget_budget"
+           (fun
+             id
+             budget_scope
+             budget_entity_name
+             user
+             consumed_amount
+             budget_amount
+             prevent_further_usage
+             budget_product_sku
+             budget_type
+             budget_alerting
+             expires_at
+           ->
+             {
+               id;
+               budget_scope;
+               budget_entity_name;
+               user;
+               consumed_amount;
+               budget_amount;
+               prevent_further_usage;
+               budget_product_sku;
+               budget_type;
+               budget_alerting;
+               expires_at;
+             })
+        |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "budget_scope"
+             (Jsont.option Get_budget_budget_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_scope)
+        |> Jsont.Object.mem "budget_entity_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_entity_name)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "consumed_amount" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.consumed_amount)
+        |> Jsont.Object.mem "budget_amount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_amount)
+        |> Jsont.Object.mem "prevent_further_usage" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prevent_further_usage)
+        |> Jsont.Object.mem "budget_product_sku" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_product_sku)
+        |> Jsont.Object.mem "budget_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_type)
+        |> Jsont.Object.mem "budget_alerting"
+             (Jsont.option Update_budget_budget_budget_alerting.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_alerting)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?budget_scope ?budget_entity_name ?user ?consumed_amount
       ?budget_amount ?prevent_further_usage ?budget_product_sku ?budget_type
@@ -784,13 +832,15 @@ module Update_budget = struct
   type t = { message : string; budget : Update_budget_budget.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_budget" (fun message budget ->
-        { message; budget })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "budget" Update_budget_budget.jsont ~enc:(fun (r : t) ->
-        r.budget)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_budget" (fun message budget ->
+             { message; budget })
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "budget" Update_budget_budget.jsont
+             ~enc:(fun (r : t) -> r.budget)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message ~budget () = { message; budget }
 end
@@ -799,12 +849,15 @@ module Delete_budget = struct
   type t = { message : string; id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_budget" (fun message id -> { message; id })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Delete_budget" (fun message id ->
+             { message; id })
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message ~id () = { message; id }
 end
@@ -825,60 +878,66 @@ module Billing_premium_request_usage_report_org_usage_items_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Billing_premium_request_usage_report_org_usage_items_item"
-      (fun
-        product
-        sku
-        model
-        unit_type
-        price_per_unit
-        gross_quantity
-        gross_amount
-        discount_quantity
-        discount_amount
-        net_quantity
-        net_amount
-      ->
-        {
-          product;
-          sku;
-          model;
-          unit_type;
-          price_per_unit;
-          gross_quantity;
-          gross_amount;
-          discount_quantity;
-          discount_amount;
-          net_quantity;
-          net_amount;
-        })
-    |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "sku" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sku)
-    |> Jsont.Object.mem "model" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "unitType" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_type)
-    |> Jsont.Object.mem "pricePerUnit" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.price_per_unit)
-    |> Jsont.Object.mem "grossQuantity"
-         (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.gross_quantity)
-    |> Jsont.Object.mem "grossAmount" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.gross_amount)
-    |> Jsont.Object.mem "discountQuantity"
-         (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.discount_quantity)
-    |> Jsont.Object.mem "discountAmount"
-         (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.discount_amount)
-    |> Jsont.Object.mem "netQuantity" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.net_quantity)
-    |> Jsont.Object.mem "netAmount" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.net_amount)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Billing_premium_request_usage_report_org_usage_items_item"
+           (fun
+             product
+             sku
+             model
+             unit_type
+             price_per_unit
+             gross_quantity
+             gross_amount
+             discount_quantity
+             discount_amount
+             net_quantity
+             net_amount
+           ->
+             {
+               product;
+               sku;
+               model;
+               unit_type;
+               price_per_unit;
+               gross_quantity;
+               gross_amount;
+               discount_quantity;
+               discount_amount;
+               net_quantity;
+               net_amount;
+             })
+        |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "sku" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sku)
+        |> Jsont.Object.mem "model" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "unitType" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_type)
+        |> Jsont.Object.mem "pricePerUnit"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.price_per_unit)
+        |> Jsont.Object.mem "grossQuantity"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.gross_quantity)
+        |> Jsont.Object.mem "grossAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.gross_amount)
+        |> Jsont.Object.mem "discountQuantity"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.discount_quantity)
+        |> Jsont.Object.mem "discountAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.discount_amount)
+        |> Jsont.Object.mem "netQuantity"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.net_quantity)
+        |> Jsont.Object.mem "netAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.net_amount)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~product ~sku ~model ~unit_type ~price_per_unit ~gross_quantity
       ~gross_amount ~discount_quantity ~discount_amount ~net_quantity
@@ -910,30 +969,34 @@ module Billing_premium_request_usage_report_org = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_premium_request_usage_report_org"
-      (fun time_period organization user product model usage_items ->
-        { time_period; organization; user; product; model; usage_items })
-    |> Jsont.Object.mem "timePeriod"
-         Billing_usage_summary_report_org_time_period.jsont ~enc:(fun (r : t) ->
-           r.time_period)
-    |> Jsont.Object.mem "organization" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "usageItems"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Billing_premium_request_usage_report_org_usage_items_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.usage_items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_premium_request_usage_report_org"
+           (fun time_period organization user product model usage_items ->
+             { time_period; organization; user; product; model; usage_items })
+        |> Jsont.Object.mem "timePeriod"
+             Billing_usage_summary_report_org_time_period.jsont
+             ~enc:(fun (r : t) -> r.time_period)
+        |> Jsont.Object.mem "organization"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "usageItems"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Billing_premium_request_usage_report_org_usage_items_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.usage_items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~time_period ~organization ?user ?product ?model ~usage_items () =
     { time_period; organization; user; product; model; usage_items }
@@ -955,59 +1018,64 @@ module Billing_usage_report_usage_items_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_usage_report_usage_items_item"
-      (fun
-        date
-        product
-        sku
-        quantity
-        unit_type
-        price_per_unit
-        gross_amount
-        discount_amount
-        net_amount
-        organization_name
-        repository_name
-      ->
-        {
-          date;
-          product;
-          sku;
-          quantity;
-          unit_type;
-          price_per_unit;
-          gross_amount;
-          discount_amount;
-          net_amount;
-          organization_name;
-          repository_name;
-        })
-    |> Jsont.Object.mem "date" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "sku" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sku)
-    |> Jsont.Object.mem "quantity" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.quantity)
-    |> Jsont.Object.mem "unitType" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_type)
-    |> Jsont.Object.mem "pricePerUnit" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.price_per_unit)
-    |> Jsont.Object.mem "grossAmount" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.gross_amount)
-    |> Jsont.Object.mem "discountAmount"
-         (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.discount_amount)
-    |> Jsont.Object.mem "netAmount" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.net_amount)
-    |> Jsont.Object.mem "organizationName"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organization_name)
-    |> Jsont.Object.mem "repositoryName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_usage_report_usage_items_item"
+           (fun
+             date
+             product
+             sku
+             quantity
+             unit_type
+             price_per_unit
+             gross_amount
+             discount_amount
+             net_amount
+             organization_name
+             repository_name
+           ->
+             {
+               date;
+               product;
+               sku;
+               quantity;
+               unit_type;
+               price_per_unit;
+               gross_amount;
+               discount_amount;
+               net_amount;
+               organization_name;
+               repository_name;
+             })
+        |> Jsont.Object.mem "date" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "sku" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sku)
+        |> Jsont.Object.mem "quantity" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.quantity)
+        |> Jsont.Object.mem "unitType" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_type)
+        |> Jsont.Object.mem "pricePerUnit"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.price_per_unit)
+        |> Jsont.Object.mem "grossAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.gross_amount)
+        |> Jsont.Object.mem "discountAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.discount_amount)
+        |> Jsont.Object.mem "netAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.net_amount)
+        |> Jsont.Object.mem "organizationName"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization_name)
+        |> Jsont.Object.mem "repositoryName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~date ~product ~sku ~quantity ~unit_type ~price_per_unit
       ~gross_amount ~discount_amount ~net_amount ~organization_name
@@ -1031,13 +1099,16 @@ module Billing_usage_report = struct
   type t = { usage_items : Billing_usage_report_usage_items_item.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_usage_report" (fun usage_items ->
-        { usage_items })
-    |> Jsont.Object.mem "usageItems"
-         (Jsont.option (Jsont.list Billing_usage_report_usage_items_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.usage_items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_usage_report" (fun usage_items ->
+             { usage_items })
+        |> Jsont.Object.mem "usageItems"
+             (Jsont.option
+                (Jsont.list Billing_usage_report_usage_items_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.usage_items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?usage_items () = { usage_items }
 end
@@ -1057,55 +1128,62 @@ module Billing_usage_summary_report_org_usage_items_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_usage_summary_report_org_usage_items_item"
-      (fun
-        product
-        sku
-        unit_type
-        price_per_unit
-        gross_quantity
-        gross_amount
-        discount_quantity
-        discount_amount
-        net_quantity
-        net_amount
-      ->
-        {
-          product;
-          sku;
-          unit_type;
-          price_per_unit;
-          gross_quantity;
-          gross_amount;
-          discount_quantity;
-          discount_amount;
-          net_quantity;
-          net_amount;
-        })
-    |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "sku" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sku)
-    |> Jsont.Object.mem "unitType" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_type)
-    |> Jsont.Object.mem "pricePerUnit" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.price_per_unit)
-    |> Jsont.Object.mem "grossQuantity"
-         (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.gross_quantity)
-    |> Jsont.Object.mem "grossAmount" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.gross_amount)
-    |> Jsont.Object.mem "discountQuantity"
-         (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.discount_quantity)
-    |> Jsont.Object.mem "discountAmount"
-         (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.discount_amount)
-    |> Jsont.Object.mem "netQuantity" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.net_quantity)
-    |> Jsont.Object.mem "netAmount" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.net_amount)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Billing_usage_summary_report_org_usage_items_item"
+           (fun
+             product
+             sku
+             unit_type
+             price_per_unit
+             gross_quantity
+             gross_amount
+             discount_quantity
+             discount_amount
+             net_quantity
+             net_amount
+           ->
+             {
+               product;
+               sku;
+               unit_type;
+               price_per_unit;
+               gross_quantity;
+               gross_amount;
+               discount_quantity;
+               discount_amount;
+               net_quantity;
+               net_amount;
+             })
+        |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "sku" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sku)
+        |> Jsont.Object.mem "unitType" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_type)
+        |> Jsont.Object.mem "pricePerUnit"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.price_per_unit)
+        |> Jsont.Object.mem "grossQuantity"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.gross_quantity)
+        |> Jsont.Object.mem "grossAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.gross_amount)
+        |> Jsont.Object.mem "discountQuantity"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.discount_quantity)
+        |> Jsont.Object.mem "discountAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.discount_amount)
+        |> Jsont.Object.mem "netQuantity"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.net_quantity)
+        |> Jsont.Object.mem "netAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.net_amount)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~product ~sku ~unit_type ~price_per_unit ~gross_quantity
       ~gross_amount ~discount_quantity ~discount_amount ~net_quantity
@@ -1135,29 +1213,40 @@ module Billing_usage_summary_report_org = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_usage_summary_report_org"
-      (fun time_period organization repository product sku usage_items ->
-        { time_period; organization; repository; product; sku; usage_items })
-    |> Jsont.Object.mem "timePeriod"
-         Billing_usage_summary_report_org_time_period.jsont ~enc:(fun (r : t) ->
-           r.time_period)
-    |> Jsont.Object.mem "organization" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "sku" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sku)
-    |> Jsont.Object.mem "usageItems"
-         (Openapi_runtime.lenient []
-            (Jsont.list Billing_usage_summary_report_org_usage_items_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.usage_items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_usage_summary_report_org"
+           (fun time_period organization repository product sku usage_items ->
+             {
+               time_period;
+               organization;
+               repository;
+               product;
+               sku;
+               usage_items;
+             })
+        |> Jsont.Object.mem "timePeriod"
+             Billing_usage_summary_report_org_time_period.jsont
+             ~enc:(fun (r : t) -> r.time_period)
+        |> Jsont.Object.mem "organization"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "sku" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sku)
+        |> Jsont.Object.mem "usageItems"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Billing_usage_summary_report_org_usage_items_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.usage_items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~time_period ~organization ?repository ?product ?sku ~usage_items ()
       =
@@ -1174,27 +1263,29 @@ module Billing_ai_credit_usage_report_user = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_ai_credit_usage_report_user"
-      (fun time_period user product model usage_items ->
-        { time_period; user; product; model; usage_items })
-    |> Jsont.Object.mem "timePeriod"
-         Billing_usage_summary_report_org_time_period.jsont ~enc:(fun (r : t) ->
-           r.time_period)
-    |> Jsont.Object.mem "user" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "usageItems"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Billing_ai_credit_usage_report_org_usage_items_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.usage_items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_ai_credit_usage_report_user"
+           (fun time_period user product model usage_items ->
+             { time_period; user; product; model; usage_items })
+        |> Jsont.Object.mem "timePeriod"
+             Billing_usage_summary_report_org_time_period.jsont
+             ~enc:(fun (r : t) -> r.time_period)
+        |> Jsont.Object.mem "user" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "usageItems"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Billing_ai_credit_usage_report_org_usage_items_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.usage_items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~time_period ~user ?product ?model ~usage_items () =
     { time_period; user; product; model; usage_items }
@@ -1211,27 +1302,30 @@ module Billing_premium_request_usage_report_user = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_premium_request_usage_report_user"
-      (fun time_period user product model usage_items ->
-        { time_period; user; product; model; usage_items })
-    |> Jsont.Object.mem "timePeriod"
-         Billing_usage_summary_report_org_time_period.jsont ~enc:(fun (r : t) ->
-           r.time_period)
-    |> Jsont.Object.mem "user" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "usageItems"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Billing_premium_request_usage_report_org_usage_items_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.usage_items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_premium_request_usage_report_user"
+           (fun time_period user product model usage_items ->
+             { time_period; user; product; model; usage_items })
+        |> Jsont.Object.mem "timePeriod"
+             Billing_usage_summary_report_org_time_period.jsont
+             ~enc:(fun (r : t) -> r.time_period)
+        |> Jsont.Object.mem "user" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.model)
+        |> Jsont.Object.mem "usageItems"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Billing_premium_request_usage_report_org_usage_items_item
+                   .jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.usage_items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~time_period ~user ?product ?model ~usage_items () =
     { time_period; user; product; model; usage_items }
@@ -1252,54 +1346,59 @@ module Billing_usage_report_user_usage_items_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_usage_report_user_usage_items_item"
-      (fun
-        date
-        product
-        sku
-        quantity
-        unit_type
-        price_per_unit
-        gross_amount
-        discount_amount
-        net_amount
-        repository_name
-      ->
-        {
-          date;
-          product;
-          sku;
-          quantity;
-          unit_type;
-          price_per_unit;
-          gross_amount;
-          discount_amount;
-          net_amount;
-          repository_name;
-        })
-    |> Jsont.Object.mem "date" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "sku" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sku)
-    |> Jsont.Object.mem "quantity" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.quantity)
-    |> Jsont.Object.mem "unitType" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_type)
-    |> Jsont.Object.mem "pricePerUnit" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.price_per_unit)
-    |> Jsont.Object.mem "grossAmount" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.gross_amount)
-    |> Jsont.Object.mem "discountAmount"
-         (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.discount_amount)
-    |> Jsont.Object.mem "netAmount" (Openapi_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.net_amount)
-    |> Jsont.Object.mem "repositoryName" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_usage_report_user_usage_items_item"
+           (fun
+             date
+             product
+             sku
+             quantity
+             unit_type
+             price_per_unit
+             gross_amount
+             discount_amount
+             net_amount
+             repository_name
+           ->
+             {
+               date;
+               product;
+               sku;
+               quantity;
+               unit_type;
+               price_per_unit;
+               gross_amount;
+               discount_amount;
+               net_amount;
+               repository_name;
+             })
+        |> Jsont.Object.mem "date" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.mem "product" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "sku" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sku)
+        |> Jsont.Object.mem "quantity" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.quantity)
+        |> Jsont.Object.mem "unitType" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.unit_type)
+        |> Jsont.Object.mem "pricePerUnit"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.price_per_unit)
+        |> Jsont.Object.mem "grossAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.gross_amount)
+        |> Jsont.Object.mem "discountAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.discount_amount)
+        |> Jsont.Object.mem "netAmount"
+             (Openapi_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+             ~enc:(fun (r : t) -> r.net_amount)
+        |> Jsont.Object.mem "repositoryName" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~date ~product ~sku ~quantity ~unit_type ~price_per_unit
       ~gross_amount ~discount_amount ~net_amount ?repository_name () =
@@ -1323,14 +1422,16 @@ module Billing_usage_report_user = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_usage_report_user" (fun usage_items ->
-        { usage_items })
-    |> Jsont.Object.mem "usageItems"
-         (Jsont.option
-            (Jsont.list Billing_usage_report_user_usage_items_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.usage_items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_usage_report_user" (fun usage_items ->
+             { usage_items })
+        |> Jsont.Object.mem "usageItems"
+             (Jsont.option
+                (Jsont.list Billing_usage_report_user_usage_items_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.usage_items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?usage_items () = { usage_items }
 end
@@ -1346,29 +1447,32 @@ module Billing_usage_summary_report_user = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Billing_usage_summary_report_user"
-      (fun time_period user repository product sku usage_items ->
-        { time_period; user; repository; product; sku; usage_items })
-    |> Jsont.Object.mem "timePeriod"
-         Billing_usage_summary_report_org_time_period.jsont ~enc:(fun (r : t) ->
-           r.time_period)
-    |> Jsont.Object.mem "user" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "repository" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.product)
-    |> Jsont.Object.mem "sku" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sku)
-    |> Jsont.Object.mem "usageItems"
-         (Openapi_runtime.lenient []
-            (Jsont.list Billing_usage_summary_report_org_usage_items_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.usage_items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Billing_usage_summary_report_user"
+           (fun time_period user repository product sku usage_items ->
+             { time_period; user; repository; product; sku; usage_items })
+        |> Jsont.Object.mem "timePeriod"
+             Billing_usage_summary_report_org_time_period.jsont
+             ~enc:(fun (r : t) -> r.time_period)
+        |> Jsont.Object.mem "user" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "repository" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "product" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.product)
+        |> Jsont.Object.mem "sku" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sku)
+        |> Jsont.Object.mem "usageItems"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Billing_usage_summary_report_org_usage_items_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.usage_items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~time_period ~user ?repository ?product ?sku ~usage_items () =
     { time_period; user; repository; product; sku; usage_items }

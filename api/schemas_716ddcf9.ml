@@ -12,22 +12,24 @@ module Full_repository_permissions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Full_repository_permissions"
-      (fun admin maintain push triage pull ->
-        { admin; maintain; push; triage; pull })
-    |> Jsont.Object.mem "admin" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.admin)
-    |> Jsont.Object.mem "maintain" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.maintain)
-    |> Jsont.Object.mem "push" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.push)
-    |> Jsont.Object.mem "triage" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.triage)
-    |> Jsont.Object.mem "pull" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.pull)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Full_repository_permissions"
+           (fun admin maintain push triage pull ->
+             { admin; maintain; push; triage; pull })
+        |> Jsont.Object.mem "admin" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.admin)
+        |> Jsont.Object.mem "maintain" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.maintain)
+        |> Jsont.Object.mem "push" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.push)
+        |> Jsont.Object.mem "triage" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.triage)
+        |> Jsont.Object.mem "pull" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.pull)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~admin ?maintain ~push ?triage ~pull () =
     { admin; maintain; push; triage; pull }

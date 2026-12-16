@@ -41,7 +41,10 @@ module List_content = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_content" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_content" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_for_commit_comment_body_content = struct
@@ -79,19 +82,24 @@ module Create_for_commit_comment_body_content = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_for_commit_comment_body_content" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_for_commit_comment_body_content" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_for_commit_comment_body = struct
   type t = { content : Create_for_commit_comment_body_content.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_for_commit_comment_body" (fun content ->
-        { content })
-    |> Jsont.Object.mem "content" Create_for_commit_comment_body_content.jsont
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_for_commit_comment_body" (fun content ->
+             { content })
+        |> Jsont.Object.mem "content"
+             Create_for_commit_comment_body_content.jsont ~enc:(fun (r : t) ->
+               r.content)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content () = { content }
 end
@@ -131,19 +139,24 @@ module Create_for_issue_comment_body_content = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_for_issue_comment_body_content" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_for_issue_comment_body_content" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_for_issue_comment_body = struct
   type t = { content : Create_for_issue_comment_body_content.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_for_issue_comment_body" (fun content ->
-        { content })
-    |> Jsont.Object.mem "content" Create_for_issue_comment_body_content.jsont
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_for_issue_comment_body" (fun content ->
+             { content })
+        |> Jsont.Object.mem "content"
+             Create_for_issue_comment_body_content.jsont ~enc:(fun (r : t) ->
+               r.content)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content () = { content }
 end
@@ -183,18 +196,23 @@ module Create_for_issue_body_content = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_for_issue_body_content" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_for_issue_body_content" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_for_issue_body = struct
   type t = { content : Create_for_issue_body_content.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_for_issue_body" (fun content -> { content })
-    |> Jsont.Object.mem "content" Create_for_issue_body_content.jsont
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_for_issue_body" (fun content ->
+             { content })
+        |> Jsont.Object.mem "content" Create_for_issue_body_content.jsont
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content () = { content }
 end
@@ -234,20 +252,24 @@ module Create_for_pull_request_review_comment_body_content = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_for_pull_request_review_comment_body_content"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_for_pull_request_review_comment_body_content"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_for_pull_request_review_comment_body = struct
   type t = { content : Create_for_pull_request_review_comment_body_content.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_for_pull_request_review_comment_body"
-      (fun content -> { content })
-    |> Jsont.Object.mem "content"
-         Create_for_pull_request_review_comment_body_content.jsont
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_for_pull_request_review_comment_body"
+           (fun content -> { content })
+        |> Jsont.Object.mem "content"
+             Create_for_pull_request_review_comment_body_content.jsont
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content () = { content }
 end
@@ -274,8 +296,10 @@ module List_for_release_content = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_for_release_content" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"List_for_release_content" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_for_release_body_content = struct
@@ -300,19 +324,23 @@ module Create_for_release_body_content = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_for_release_body_content" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_for_release_body_content" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_for_release_body = struct
   type t = { content : Create_for_release_body_content.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_for_release_body" (fun content ->
-        { content })
-    |> Jsont.Object.mem "content" Create_for_release_body_content.jsont
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_for_release_body" (fun content ->
+             { content })
+        |> Jsont.Object.mem "content" Create_for_release_body_content.jsont
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content () = { content }
 end

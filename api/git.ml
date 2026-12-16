@@ -22,14 +22,16 @@ module Create_blob_body = struct
   type t = { content : string; encoding : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_blob_body" (fun content encoding ->
-        { content; encoding })
-    |> Jsont.Object.mem "content" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "encoding" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encoding)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_blob_body" (fun content encoding ->
+             { content; encoding })
+        |> Jsont.Object.mem "content" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "encoding" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encoding)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content ?encoding () = { content; encoding }
 end
@@ -38,17 +40,19 @@ module Create_commit_body_author = struct
   type t = { name : string; email : string; date : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_commit_body_author" (fun name email date ->
-        { name; email; date })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "email" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "date"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_commit_body_author"
+           (fun name email date -> { name; email; date })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "email" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "date"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~email ?date () = { name; email; date }
 end
@@ -61,19 +65,21 @@ module Create_commit_body_committer = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_commit_body_committer"
-      (fun name email date -> { name; email; date })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "date"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_commit_body_committer"
+           (fun name email date -> { name; email; date })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "date"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?email ?date () = { name; email; date }
 end
@@ -89,28 +95,31 @@ module Create_commit_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_commit_body"
-      (fun message tree parents author committer signature ->
-        { message; tree; parents; author; committer; signature })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "tree" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tree)
-    |> Jsont.Object.mem "parents"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parents)
-    |> Jsont.Object.mem "author" (Jsont.option Create_commit_body_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.author)
-    |> Jsont.Object.mem "committer"
-         (Jsont.option Create_commit_body_committer.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.committer)
-    |> Jsont.Object.mem "signature" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.signature)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_commit_body"
+           (fun message tree parents author committer signature ->
+             { message; tree; parents; author; committer; signature })
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "tree" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tree)
+        |> Jsont.Object.mem "parents"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parents)
+        |> Jsont.Object.mem "author"
+             (Jsont.option Create_commit_body_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.author)
+        |> Jsont.Object.mem "committer"
+             (Jsont.option Create_commit_body_committer.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.committer)
+        |> Jsont.Object.mem "signature" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.signature)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message ~tree ?parents ?author ?committer ?signature () =
     { message; tree; parents; author; committer; signature }
@@ -120,12 +129,14 @@ module Create_ref_body = struct
   type t = { ref : string; sha : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_ref_body" (fun ref sha -> { ref; sha })
-    |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_ref_body" (fun ref sha -> { ref; sha })
+        |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ref ~sha () = { ref; sha }
 end
@@ -134,13 +145,16 @@ module Update_ref_body = struct
   type t = { sha : string; force : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_ref_body" (fun sha force -> { sha; force })
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "force" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.force)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_ref_body" (fun sha force ->
+             { sha; force })
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "force" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.force)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sha ?force () = { sha; force }
 end
@@ -161,25 +175,29 @@ module Create_tag_body_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_tag_body_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_tag_body_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_tag_body_tagger = struct
   type t = { name : string; email : string; date : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_tag_body_tagger" (fun name email date ->
-        { name; email; date })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "email" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "date"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.date)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_tag_body_tagger" (fun name email date ->
+             { name; email; date })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "email" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "date"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.date)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~email ?date () = { name; email; date }
 end
@@ -194,21 +212,23 @@ module Create_tag_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_tag_body"
-      (fun tag message object_ type_ tagger ->
-        { tag; message; object_; type_; tagger })
-    |> Jsont.Object.mem "tag" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tag)
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
-    |> Jsont.Object.mem "type" Create_tag_body_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
-    |> Jsont.Object.mem "tagger" (Jsont.option Create_tag_body_tagger.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tagger)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_tag_body"
+           (fun tag message object_ type_ tagger ->
+             { tag; message; object_; type_; tagger })
+        |> Jsont.Object.mem "tag" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tag)
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "object" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.object_)
+        |> Jsont.Object.mem "type" Create_tag_body_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "tagger" (Jsont.option Create_tag_body_tagger.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tagger)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tag ~message ~object_ ~type_ ?tagger () =
     { tag; message; object_; type_; tagger }
@@ -234,8 +254,10 @@ module Create_tree_body_tree_item_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_tree_body_tree_item_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_tree_body_tree_item_mode" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_tree_body_tree_item_type = struct
@@ -254,8 +276,10 @@ module Create_tree_body_tree_item_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_tree_body_tree_item_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_tree_body_tree_item_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_tree_body_tree_item = struct
@@ -268,26 +292,29 @@ module Create_tree_body_tree_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_tree_body_tree_item"
-      (fun path mode type_ sha content -> { path; mode; type_; sha; content })
-    |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "mode"
-         (Jsont.option Create_tree_body_tree_item_mode.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Create_tree_body_tree_item_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "sha" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_tree_body_tree_item"
+           (fun path mode type_ sha content ->
+             { path; mode; type_; sha; content })
+        |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "mode"
+             (Jsont.option Create_tree_body_tree_item_mode.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Create_tree_body_tree_item_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "sha" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?path ?mode ?type_ ?sha ?content () =
     {
@@ -306,17 +333,19 @@ module Create_tree_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_tree_body" (fun tree base_tree ->
-        { tree; base_tree })
-    |> Jsont.Object.mem "tree"
-         (Openapi_runtime.lenient []
-            (Jsont.list Create_tree_body_tree_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.tree)
-    |> Jsont.Object.mem "base_tree" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.base_tree)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_tree_body" (fun tree base_tree ->
+             { tree; base_tree })
+        |> Jsont.Object.mem "tree"
+             (Openapi_runtime.lenient []
+                (Jsont.list Create_tree_body_tree_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.tree)
+        |> Jsont.Object.mem "base_tree" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.base_tree)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~tree ?base_tree () = { tree; base_tree }
 end

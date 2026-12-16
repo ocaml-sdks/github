@@ -169,8 +169,10 @@ module Set_enterprise_code_review_policy_body_policy_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Set_enterprise_code_review_policy_body_policy_state"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Set_enterprise_code_review_policy_body_policy_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Set_enterprise_code_review_policy_body = struct
@@ -179,12 +181,14 @@ module Set_enterprise_code_review_policy_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_enterprise_code_review_policy_body"
-      (fun policy_state -> { policy_state })
-    |> Jsont.Object.mem "policy_state"
-         Set_enterprise_code_review_policy_body_policy_state.jsont
-         ~enc:(fun (r : t) -> r.policy_state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_enterprise_code_review_policy_body"
+           (fun policy_state -> { policy_state })
+        |> Jsont.Object.mem "policy_state"
+             Set_enterprise_code_review_policy_body_policy_state.jsont
+             ~enc:(fun (r : t) -> r.policy_state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~policy_state () = { policy_state }
 end
@@ -212,8 +216,10 @@ module Set_enterprise_coding_agent_policy_body_policy_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Set_enterprise_coding_agent_policy_body_policy_state"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Set_enterprise_coding_agent_policy_body_policy_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Set_enterprise_coding_agent_policy_body = struct
@@ -222,12 +228,14 @@ module Set_enterprise_coding_agent_policy_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_enterprise_coding_agent_policy_body"
-      (fun policy_state -> { policy_state })
-    |> Jsont.Object.mem "policy_state"
-         Set_enterprise_coding_agent_policy_body_policy_state.jsont
-         ~enc:(fun (r : t) -> r.policy_state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_enterprise_coding_agent_policy_body"
+           (fun policy_state -> { policy_state })
+        |> Jsont.Object.mem "policy_state"
+             Set_enterprise_coding_agent_policy_body_policy_state.jsont
+             ~enc:(fun (r : t) -> r.policy_state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~policy_state () = { policy_state }
 end
@@ -238,18 +246,20 @@ struct
   type t = { property_name : string; values : string list }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Add_organizations_to_enterprise_coding_agent_policy_body_custom_properties_item"
-      (fun property_name values -> { property_name; values })
-    |> Jsont.Object.mem "property_name"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.property_name)
-    |> Jsont.Object.mem "values"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.values)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Add_organizations_to_enterprise_coding_agent_policy_body_custom_properties_item"
+           (fun property_name values -> { property_name; values })
+        |> Jsont.Object.mem "property_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.property_name)
+        |> Jsont.Object.mem "values"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~property_name ~values () = { property_name; values }
 end
@@ -265,22 +275,24 @@ module Add_organizations_to_enterprise_coding_agent_policy_body = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Add_organizations_to_enterprise_coding_agent_policy_body"
-      (fun organizations custom_properties ->
-        { organizations; custom_properties })
-    |> Jsont.Object.mem "organizations"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organizations)
-    |> Jsont.Object.mem "custom_properties"
-         (Jsont.option
-            (Jsont.list
-               Add_organizations_to_enterprise_coding_agent_policy_body_custom_properties_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_properties)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Add_organizations_to_enterprise_coding_agent_policy_body"
+           (fun organizations custom_properties ->
+             { organizations; custom_properties })
+        |> Jsont.Object.mem "organizations"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organizations)
+        |> Jsont.Object.mem "custom_properties"
+             (Jsont.option
+                (Jsont.list
+                   Add_organizations_to_enterprise_coding_agent_policy_body_custom_properties_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_properties)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?organizations ?custom_properties () =
     { organizations; custom_properties }
@@ -297,22 +309,24 @@ module Remove_organizations_from_enterprise_coding_agent_policy_body = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Remove_organizations_from_enterprise_coding_agent_policy_body"
-      (fun organizations custom_properties ->
-        { organizations; custom_properties })
-    |> Jsont.Object.mem "organizations"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organizations)
-    |> Jsont.Object.mem "custom_properties"
-         (Jsont.option
-            (Jsont.list
-               Add_organizations_to_enterprise_coding_agent_policy_body_custom_properties_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_properties)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Remove_organizations_from_enterprise_coding_agent_policy_body"
+           (fun organizations custom_properties ->
+             { organizations; custom_properties })
+        |> Jsont.Object.mem "organizations"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organizations)
+        |> Jsont.Object.mem "custom_properties"
+             (Jsont.option
+                (Jsont.list
+                   Add_organizations_to_enterprise_coding_agent_policy_body_custom_properties_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_properties)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?organizations ?custom_properties () =
     { organizations; custom_properties }
@@ -322,13 +336,15 @@ module Add_copilot_seats_for_teams_body = struct
   type t = { selected_teams : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_copilot_seats_for_teams_body"
-      (fun selected_teams -> { selected_teams })
-    |> Jsont.Object.mem "selected_teams"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.selected_teams)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_copilot_seats_for_teams_body"
+           (fun selected_teams -> { selected_teams })
+        |> Jsont.Object.mem "selected_teams"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.selected_teams)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~selected_teams () = { selected_teams }
 end
@@ -337,11 +353,14 @@ module Add_copilot_seats_for_teams_response = struct
   type t = { seats_created : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_copilot_seats_for_teams_response"
-      (fun seats_created -> { seats_created })
-    |> Jsont.Object.mem "seats_created" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.seats_created)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_copilot_seats_for_teams_response"
+           (fun seats_created -> { seats_created })
+        |> Jsont.Object.mem "seats_created"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.seats_created)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~seats_created () = { seats_created }
 end
@@ -350,13 +369,15 @@ module Cancel_copilot_seat_assignment_for_teams_body = struct
   type t = { selected_teams : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cancel_copilot_seat_assignment_for_teams_body"
-      (fun selected_teams -> { selected_teams })
-    |> Jsont.Object.mem "selected_teams"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.selected_teams)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cancel_copilot_seat_assignment_for_teams_body"
+           (fun selected_teams -> { selected_teams })
+        |> Jsont.Object.mem "selected_teams"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.selected_teams)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~selected_teams () = { selected_teams }
 end
@@ -365,11 +386,15 @@ module Cancel_copilot_seat_assignment_for_teams_response = struct
   type t = { seats_cancelled : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cancel_copilot_seat_assignment_for_teams_response"
-      (fun seats_cancelled -> { seats_cancelled })
-    |> Jsont.Object.mem "seats_cancelled" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.seats_cancelled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Cancel_copilot_seat_assignment_for_teams_response"
+           (fun seats_cancelled -> { seats_cancelled })
+        |> Jsont.Object.mem "seats_cancelled"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.seats_cancelled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~seats_cancelled () = { seats_cancelled }
 end
@@ -378,13 +403,15 @@ module Add_copilot_seats_for_users_body = struct
   type t = { selected_usernames : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_copilot_seats_for_users_body"
-      (fun selected_usernames -> { selected_usernames })
-    |> Jsont.Object.mem "selected_usernames"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.selected_usernames)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_copilot_seats_for_users_body"
+           (fun selected_usernames -> { selected_usernames })
+        |> Jsont.Object.mem "selected_usernames"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.selected_usernames)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~selected_usernames () = { selected_usernames }
 end
@@ -393,11 +420,14 @@ module Add_copilot_seats_for_users_response = struct
   type t = { seats_created : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Add_copilot_seats_for_users_response"
-      (fun seats_created -> { seats_created })
-    |> Jsont.Object.mem "seats_created" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.seats_created)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Add_copilot_seats_for_users_response"
+           (fun seats_created -> { seats_created })
+        |> Jsont.Object.mem "seats_created"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.seats_created)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~seats_created () = { seats_created }
 end
@@ -406,13 +436,15 @@ module Cancel_copilot_seat_assignment_for_users_body = struct
   type t = { selected_usernames : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cancel_copilot_seat_assignment_for_users_body"
-      (fun selected_usernames -> { selected_usernames })
-    |> Jsont.Object.mem "selected_usernames"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.selected_usernames)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cancel_copilot_seat_assignment_for_users_body"
+           (fun selected_usernames -> { selected_usernames })
+        |> Jsont.Object.mem "selected_usernames"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.selected_usernames)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~selected_usernames () = { selected_usernames }
 end
@@ -421,11 +453,15 @@ module Cancel_copilot_seat_assignment_for_users_response = struct
   type t = { seats_cancelled : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cancel_copilot_seat_assignment_for_users_response"
-      (fun seats_cancelled -> { seats_cancelled })
-    |> Jsont.Object.mem "seats_cancelled" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.seats_cancelled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Cancel_copilot_seat_assignment_for_users_response"
+           (fun seats_cancelled -> { seats_cancelled })
+        |> Jsont.Object.mem "seats_cancelled"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.seats_cancelled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~seats_cancelled () = { seats_cancelled }
 end
@@ -444,8 +480,10 @@ module Set_organization_code_review_runner_body_runner_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Set_organization_code_review_runner_body_runner_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Set_organization_code_review_runner_body_runner_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Set_organization_code_review_runner_body = struct
@@ -457,35 +495,37 @@ module Set_organization_code_review_runner_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_organization_code_review_runner_body"
-      (fun
-        runner_type
-        runner_labels
-        runner_group_name
-        allow_repository_customization
-      ->
-        {
-          runner_type;
-          runner_labels;
-          runner_group_name;
-          allow_repository_customization;
-        })
-    |> Jsont.Object.mem "runner_type"
-         Set_organization_code_review_runner_body_runner_type.jsont
-         ~enc:(fun (r : t) -> r.runner_type)
-    |> Jsont.Object.mem "runner_labels"
-         (Openapi_runtime.nullable (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_labels)
-    |> Jsont.Object.mem "runner_group_name"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_group_name)
-    |> Jsont.Object.mem "allow_repository_customization"
-         (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
-         ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
-           r.allow_repository_customization)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_organization_code_review_runner_body"
+           (fun
+             runner_type
+             runner_labels
+             runner_group_name
+             allow_repository_customization
+           ->
+             {
+               runner_type;
+               runner_labels;
+               runner_group_name;
+               allow_repository_customization;
+             })
+        |> Jsont.Object.mem "runner_type"
+             Set_organization_code_review_runner_body_runner_type.jsont
+             ~enc:(fun (r : t) -> r.runner_type)
+        |> Jsont.Object.mem "runner_labels"
+             (Openapi_runtime.nullable (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_labels)
+        |> Jsont.Object.mem "runner_group_name"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_group_name)
+        |> Jsont.Object.mem "allow_repository_customization"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.allow_repository_customization)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~runner_type ?runner_labels ?runner_group_name
       ?allow_repository_customization () =
@@ -501,12 +541,14 @@ module Update_organization_code_review_settings_body = struct
   type t = { default_review_effort : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_organization_code_review_settings_body"
-      (fun default_review_effort -> { default_review_effort })
-    |> Jsont.Object.mem "default_review_effort" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_review_effort)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_organization_code_review_settings_body"
+           (fun default_review_effort -> { default_review_effort })
+        |> Jsont.Object.mem "default_review_effort" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.default_review_effort)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?default_review_effort () = { default_review_effort }
 end
@@ -529,10 +571,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Set_copilot_coding_agent_permissions_organization_body_enabled_repositories"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Set_copilot_coding_agent_permissions_organization_body_enabled_repositories"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_copilot_coding_agent_permissions_organization_response = struct
@@ -544,17 +588,20 @@ module Get_copilot_coding_agent_permissions_organization_response = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Get_copilot_coding_agent_permissions_organization_response"
-      (fun enabled_repositories selected_repositories_url ->
-        { enabled_repositories; selected_repositories_url })
-    |> Jsont.Object.mem "enabled_repositories"
-         Set_copilot_coding_agent_permissions_organization_body_enabled_repositories
-         .jsont ~enc:(fun (r : t) -> r.enabled_repositories)
-    |> Jsont.Object.mem "selected_repositories_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_repositories_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_copilot_coding_agent_permissions_organization_response"
+           (fun enabled_repositories selected_repositories_url ->
+             { enabled_repositories; selected_repositories_url })
+        |> Jsont.Object.mem "enabled_repositories"
+             Set_copilot_coding_agent_permissions_organization_body_enabled_repositories
+             .jsont ~enc:(fun (r : t) -> r.enabled_repositories)
+        |> Jsont.Object.mem "selected_repositories_url"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_repositories_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled_repositories ?selected_repositories_url () =
     { enabled_repositories; selected_repositories_url }
@@ -568,13 +615,15 @@ module Set_copilot_coding_agent_permissions_organization_body = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Set_copilot_coding_agent_permissions_organization_body"
-      (fun enabled_repositories -> { enabled_repositories })
-    |> Jsont.Object.mem "enabled_repositories"
-         Set_copilot_coding_agent_permissions_organization_body_enabled_repositories
-         .jsont ~enc:(fun (r : t) -> r.enabled_repositories)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Set_copilot_coding_agent_permissions_organization_body"
+           (fun enabled_repositories -> { enabled_repositories })
+        |> Jsont.Object.mem "enabled_repositories"
+             Set_copilot_coding_agent_permissions_organization_body_enabled_repositories
+             .jsont ~enc:(fun (r : t) -> r.enabled_repositories)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~enabled_repositories () = { enabled_repositories }
 end
@@ -584,17 +633,19 @@ struct
   type t = { total_count : int; repositories : Minimal_repository.t list }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "List_copilot_coding_agent_selected_repositories_for_organization_response"
-      (fun total_count repositories -> { total_count; repositories })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "repositories"
-         (Openapi_runtime.lenient [] (Jsont.list Minimal_repository.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.repositories)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "List_copilot_coding_agent_selected_repositories_for_organization_response"
+           (fun total_count repositories -> { total_count; repositories })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "repositories"
+             (Openapi_runtime.lenient [] (Jsont.list Minimal_repository.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.repositories)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~repositories () = { total_count; repositories }
 end
@@ -604,15 +655,17 @@ struct
   type t = { selected_repository_ids : int64 list }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Set_copilot_coding_agent_selected_repositories_for_organization_body"
-      (fun selected_repository_ids -> { selected_repository_ids })
-    |> Jsont.Object.mem "selected_repository_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.selected_repository_ids)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Set_copilot_coding_agent_selected_repositories_for_organization_body"
+           (fun selected_repository_ids -> { selected_repository_ids })
+        |> Jsont.Object.mem "selected_repository_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.selected_repository_ids)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~selected_repository_ids () = { selected_repository_ids }
 end
@@ -623,15 +676,17 @@ struct
   type t = { if_any_match : string list }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Set_copilot_content_exclusion_for_organization_body_value_item_with_if_any_match"
-      (fun if_any_match -> { if_any_match })
-    |> Jsont.Object.mem "ifAnyMatch"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.if_any_match)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Set_copilot_content_exclusion_for_organization_body_value_item_with_if_any_match"
+           (fun if_any_match -> { if_any_match })
+        |> Jsont.Object.mem "ifAnyMatch"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.if_any_match)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~if_any_match () = { if_any_match }
 end
@@ -642,15 +697,17 @@ struct
   type t = { if_none_match : string list }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Set_copilot_content_exclusion_for_organization_body_value_item_with_if_none_match"
-      (fun if_none_match -> { if_none_match })
-    |> Jsont.Object.mem "ifNoneMatch"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.if_none_match)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Set_copilot_content_exclusion_for_organization_body_value_item_with_if_none_match"
+           (fun if_none_match -> { if_none_match })
+        |> Jsont.Object.mem "ifNoneMatch"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.if_none_match)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~if_none_match () = { if_none_match }
 end
@@ -667,53 +724,59 @@ module Set_copilot_content_exclusion_for_organization_body_value_item = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "ifAnyMatch" ], [ "ifAnyMatch" ]))
-            Set_copilot_content_exclusion_for_organization_body_value_item_with_if_any_match
-            .jsont
-            (fun x -> With_if_any_match x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "ifNoneMatch" ], [ "ifNoneMatch" ]))
-            Set_copilot_content_exclusion_for_organization_body_value_item_with_if_none_match
-            .jsont
-            (fun x -> With_if_none_match x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | With_if_any_match x ->
-          Openapi_runtime.Untagged.encode
-            Set_copilot_content_exclusion_for_organization_body_value_item_with_if_any_match
-            .jsont x
-      | With_if_none_match x ->
-          Openapi_runtime.Untagged.encode
-            Set_copilot_content_exclusion_for_organization_body_value_item_with_if_none_match
-            .jsont x
-      | Other j -> j
-    in
-    Jsont.map
-      ~kind:"Set_copilot_content_exclusion_for_organization_body_value_item"
-      ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "ifAnyMatch" ], [ "ifAnyMatch" ]))
+                 Set_copilot_content_exclusion_for_organization_body_value_item_with_if_any_match
+                 .jsont
+                 (fun x -> With_if_any_match x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "ifNoneMatch" ], [ "ifNoneMatch" ]))
+                 Set_copilot_content_exclusion_for_organization_body_value_item_with_if_none_match
+                 .jsont
+                 (fun x -> With_if_none_match x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | With_if_any_match x ->
+               Openapi_runtime.Untagged.encode
+                 Set_copilot_content_exclusion_for_organization_body_value_item_with_if_any_match
+                 .jsont x
+           | With_if_none_match x ->
+               Openapi_runtime.Untagged.encode
+                 Set_copilot_content_exclusion_for_organization_body_value_item_with_if_none_match
+                 .jsont x
+           | Other j -> j
+         in
+         Jsont.map
+           ~kind:
+             "Set_copilot_content_exclusion_for_organization_body_value_item"
+           ~dec ~enc Jsont.json))
 end
 
 module Set_copilot_content_exclusion_for_organization_response = struct
   type t = { message : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Set_copilot_content_exclusion_for_organization_response"
-      (fun message -> { message })
-    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Set_copilot_content_exclusion_for_organization_response"
+           (fun message -> { message })
+        |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?message () = { message }
 end
@@ -732,20 +795,24 @@ module Set_organization_code_review_policy_body_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Set_organization_code_review_policy_body_state"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Set_organization_code_review_policy_body_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Set_organization_code_review_policy_body = struct
   type t = { state : Set_organization_code_review_policy_body_state.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Set_organization_code_review_policy_body"
-      (fun state -> { state })
-    |> Jsont.Object.mem "state"
-         Set_organization_code_review_policy_body_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Set_organization_code_review_policy_body"
+           (fun state -> { state })
+        |> Jsont.Object.mem "state"
+             Set_organization_code_review_policy_body_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~state () = { state }
 end
@@ -755,13 +822,16 @@ struct
   type t = { state : string option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Get_copilot_team_customizations_response_plugin_assignments_value"
-      (fun state -> { state })
-    |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Get_copilot_team_customizations_response_plugin_assignments_value"
+           (fun state -> { state })
+        |> Jsont.Object.mem "state" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?state () = { state }
 end
@@ -776,21 +846,23 @@ module Get_copilot_team_customizations_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_copilot_team_customizations_response"
-      (fun plugin_assignments extra_known_marketplaces ->
-        { plugin_assignments; extra_known_marketplaces })
-    |> Jsont.Object.mem "pluginAssignments"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               Get_copilot_team_customizations_response_plugin_assignments_value
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.plugin_assignments)
-    |> Jsont.Object.mem "extraKnownMarketplaces"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.json))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.extra_known_marketplaces)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_copilot_team_customizations_response"
+           (fun plugin_assignments extra_known_marketplaces ->
+             { plugin_assignments; extra_known_marketplaces })
+        |> Jsont.Object.mem "pluginAssignments"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   Get_copilot_team_customizations_response_plugin_assignments_value
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.plugin_assignments)
+        |> Jsont.Object.mem "extraKnownMarketplaces"
+             (Jsont.option (Jsont.Object.as_string_map Jsont.json))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.extra_known_marketplaces)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?plugin_assignments ?extra_known_marketplaces () =
     { plugin_assignments; extra_known_marketplaces }
@@ -811,32 +883,34 @@ module Get_copilot_cloud_agent_configuration_response_enabled_tools = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Get_copilot_cloud_agent_configuration_response_enabled_tools"
-      (fun
-        codeql
-        copilot_code_review
-        secret_scanning
-        dependency_vulnerability_checks
-      ->
-        {
-          codeql;
-          copilot_code_review;
-          secret_scanning;
-          dependency_vulnerability_checks;
-        })
-    |> Jsont.Object.mem "codeql" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.codeql)
-    |> Jsont.Object.mem "copilot_code_review"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.copilot_code_review)
-    |> Jsont.Object.mem "secret_scanning"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.secret_scanning)
-    |> Jsont.Object.mem "dependency_vulnerability_checks"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.dependency_vulnerability_checks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Get_copilot_cloud_agent_configuration_response_enabled_tools"
+           (fun
+             codeql
+             copilot_code_review
+             secret_scanning
+             dependency_vulnerability_checks
+           ->
+             {
+               codeql;
+               copilot_code_review;
+               secret_scanning;
+               dependency_vulnerability_checks;
+             })
+        |> Jsont.Object.mem "codeql" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.codeql)
+        |> Jsont.Object.mem "copilot_code_review"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.copilot_code_review)
+        |> Jsont.Object.mem "secret_scanning"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.secret_scanning)
+        |> Jsont.Object.mem "dependency_vulnerability_checks"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.dependency_vulnerability_checks)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~codeql ~copilot_code_review ~secret_scanning
       ~dependency_vulnerability_checks () =
@@ -862,53 +936,56 @@ module Get_copilot_cloud_agent_configuration_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_copilot_cloud_agent_configuration_response"
-      (fun
-        mcp_configuration
-        enabled_tools
-        require_actions_workflow_approval
-        is_firewall_enabled
-        is_firewall_recommended_allowlist_enabled
-        custom_allowlist
-        is_automations_enabled
-        require_write_access_for_automation_triggers
-      ->
-        {
-          mcp_configuration;
-          enabled_tools;
-          require_actions_workflow_approval;
-          is_firewall_enabled;
-          is_firewall_recommended_allowlist_enabled;
-          custom_allowlist;
-          is_automations_enabled;
-          require_write_access_for_automation_triggers;
-        })
-    |> Jsont.Object.mem "mcp_configuration" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.mcp_configuration)
-    |> Jsont.Object.mem "enabled_tools"
-         Get_copilot_cloud_agent_configuration_response_enabled_tools.jsont
-         ~enc:(fun (r : t) -> r.enabled_tools)
-    |> Jsont.Object.mem "require_actions_workflow_approval"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.require_actions_workflow_approval)
-    |> Jsont.Object.mem "is_firewall_enabled"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_firewall_enabled)
-    |> Jsont.Object.mem "is_firewall_recommended_allowlist_enabled"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_firewall_recommended_allowlist_enabled)
-    |> Jsont.Object.mem "custom_allowlist"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.custom_allowlist)
-    |> Jsont.Object.mem "is_automations_enabled"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.is_automations_enabled)
-    |> Jsont.Object.mem "require_write_access_for_automation_triggers"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.require_write_access_for_automation_triggers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_copilot_cloud_agent_configuration_response"
+           (fun
+             mcp_configuration
+             enabled_tools
+             require_actions_workflow_approval
+             is_firewall_enabled
+             is_firewall_recommended_allowlist_enabled
+             custom_allowlist
+             is_automations_enabled
+             require_write_access_for_automation_triggers
+           ->
+             {
+               mcp_configuration;
+               enabled_tools;
+               require_actions_workflow_approval;
+               is_firewall_enabled;
+               is_firewall_recommended_allowlist_enabled;
+               custom_allowlist;
+               is_automations_enabled;
+               require_write_access_for_automation_triggers;
+             })
+        |> Jsont.Object.mem "mcp_configuration" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.mcp_configuration)
+        |> Jsont.Object.mem "enabled_tools"
+             Get_copilot_cloud_agent_configuration_response_enabled_tools.jsont
+             ~enc:(fun (r : t) -> r.enabled_tools)
+        |> Jsont.Object.mem "require_actions_workflow_approval"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.require_actions_workflow_approval)
+        |> Jsont.Object.mem "is_firewall_enabled"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_firewall_enabled)
+        |> Jsont.Object.mem "is_firewall_recommended_allowlist_enabled"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_firewall_recommended_allowlist_enabled)
+        |> Jsont.Object.mem "custom_allowlist"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.custom_allowlist)
+        |> Jsont.Object.mem "is_automations_enabled"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.is_automations_enabled)
+        |> Jsont.Object.mem "require_write_access_for_automation_triggers"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) ->
+               r.require_write_access_for_automation_triggers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?mcp_configuration ~enabled_tools ~require_actions_workflow_approval
       ~is_firewall_enabled ~is_firewall_recommended_allowlist_enabled
@@ -942,9 +1019,11 @@ module Update_repository_code_review_settings_body_severity_filter = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Update_repository_code_review_settings_body_severity_filter"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Update_repository_code_review_settings_body_severity_filter"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_repository_code_review_settings_body = struct
@@ -958,39 +1037,44 @@ module Update_repository_code_review_settings_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_repository_code_review_settings_body"
-      (fun
-        review_effort
-        severity_filter
-        custom_instructions_enabled
-        mcp_enabled
-        cross_repo_context_enabled
-      ->
-        {
-          review_effort;
-          severity_filter;
-          custom_instructions_enabled;
-          mcp_enabled;
-          cross_repo_context_enabled;
-        })
-    |> Jsont.Object.mem "review_effort" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.review_effort)
-    |> Jsont.Object.mem "severity_filter"
-         (Jsont.option
-            Update_repository_code_review_settings_body_severity_filter.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.severity_filter)
-    |> Jsont.Object.mem "custom_instructions_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_instructions_enabled)
-    |> Jsont.Object.mem "mcp_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mcp_enabled)
-    |> Jsont.Object.mem "cross_repo_context_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cross_repo_context_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_repository_code_review_settings_body"
+           (fun
+             review_effort
+             severity_filter
+             custom_instructions_enabled
+             mcp_enabled
+             cross_repo_context_enabled
+           ->
+             {
+               review_effort;
+               severity_filter;
+               custom_instructions_enabled;
+               mcp_enabled;
+               cross_repo_context_enabled;
+             })
+        |> Jsont.Object.mem "review_effort" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.review_effort)
+        |> Jsont.Object.mem "severity_filter"
+             (Jsont.option
+                Update_repository_code_review_settings_body_severity_filter
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.severity_filter)
+        |> Jsont.Object.mem "custom_instructions_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.custom_instructions_enabled)
+        |> Jsont.Object.mem "mcp_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mcp_enabled)
+        |> Jsont.Object.mem "cross_repo_context_enabled"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.cross_repo_context_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?review_effort ?severity_filter ?custom_instructions_enabled
       ?mcp_enabled ?cross_repo_context_enabled () =

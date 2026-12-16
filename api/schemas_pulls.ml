@@ -6,13 +6,15 @@ module Copilot_code_review_request = struct
   type t = { node_id : string; state : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Copilot_code_review_request" (fun node_id state ->
-        { node_id; state })
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Copilot_code_review_request"
+           (fun node_id state -> { node_id; state })
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~node_id () = { node_id; state = "PENDING" }
 end
@@ -21,15 +23,17 @@ module Pull_request_merge_result = struct
   type t = { sha : string; merged : bool; message : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_merge_result"
-      (fun sha merged message -> { sha; merged; message })
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "merged" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.merged)
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_merge_result"
+           (fun sha merged message -> { sha; merged; message })
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "merged" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.merged)
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sha ~merged ~message () = { sha; merged; message }
 end
@@ -52,8 +56,10 @@ module Pull_request_merge_async_result_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Pull_request_merge_async_result_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Pull_request_merge_async_result_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pull_request_merge_async_result_details_with_uuid_merge_method = struct
@@ -74,9 +80,12 @@ module Pull_request_merge_async_result_details_with_uuid_merge_method = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Pull_request_merge_async_result_details_with_uuid_merge_method"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Pull_request_merge_async_result_details_with_uuid_merge_method"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Pull_request_merge_async_result_details_with_uuid_merge_action = struct
@@ -95,9 +104,12 @@ module Pull_request_merge_async_result_details_with_uuid_merge_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Pull_request_merge_async_result_details_with_uuid_merge_action"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Pull_request_merge_async_result_details_with_uuid_merge_action"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Pull_request_merge_async_result_details_with_uuid = struct
@@ -113,34 +125,43 @@ module Pull_request_merge_async_result_details_with_uuid = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_merge_async_result_details_with_uuid"
-      (fun
-        message uuid merge_method merge_action expected_head_sha bypass_rules ->
-        {
-          message;
-          uuid;
-          merge_method;
-          merge_action;
-          expected_head_sha;
-          bypass_rules;
-        })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "uuid" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.mem "merge_method"
-         Pull_request_merge_async_result_details_with_uuid_merge_method.jsont
-         ~enc:(fun (r : t) -> r.merge_method)
-    |> Jsont.Object.mem "merge_action"
-         Pull_request_merge_async_result_details_with_uuid_merge_action.jsont
-         ~enc:(fun (r : t) -> r.merge_action)
-    |> Jsont.Object.mem "expected_head_sha"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.expected_head_sha)
-    |> Jsont.Object.mem "bypass_rules" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.bypass_rules)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Pull_request_merge_async_result_details_with_uuid"
+           (fun
+             message
+             uuid
+             merge_method
+             merge_action
+             expected_head_sha
+             bypass_rules
+           ->
+             {
+               message;
+               uuid;
+               merge_method;
+               merge_action;
+               expected_head_sha;
+               bypass_rules;
+             })
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "uuid" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
+        |> Jsont.Object.mem "merge_method"
+             Pull_request_merge_async_result_details_with_uuid_merge_method
+             .jsont ~enc:(fun (r : t) -> r.merge_method)
+        |> Jsont.Object.mem "merge_action"
+             Pull_request_merge_async_result_details_with_uuid_merge_action
+             .jsont ~enc:(fun (r : t) -> r.merge_action)
+        |> Jsont.Object.mem "expected_head_sha"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expected_head_sha)
+        |> Jsont.Object.mem "bypass_rules" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.bypass_rules)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message ~uuid ~merge_method ~merge_action ~expected_head_sha
       ?bypass_rules () =
@@ -158,11 +179,13 @@ module Pull_request_merge_async_result_details_2 = struct
   type t = { message : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_merge_async_result_details_2"
-      (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_merge_async_result_details_2"
+           (fun message -> { message })
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message () = { message }
 end
@@ -171,11 +194,13 @@ module Pull_request_merge_async_result_details_3 = struct
   type t = { message : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_merge_async_result_details_3"
-      (fun message -> { message })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_merge_async_result_details_3"
+           (fun message -> { message })
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message () = { message }
 end
@@ -184,13 +209,16 @@ module Pull_request_merge_async_result_details_with_sha = struct
   type t = { message : string; sha : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_merge_async_result_details_with_sha"
-      (fun message sha -> { message; sha })
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Pull_request_merge_async_result_details_with_sha"
+           (fun message sha -> { message; sha })
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~message ~sha () = { message; sha }
 end
@@ -206,61 +234,63 @@ module Pull_request_merge_async_result_details = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "message";
-                   "uuid";
-                   "merge_method";
-                   "merge_action";
-                   "expected_head_sha";
-                   "bypass_rules";
-                 ],
-                 [
-                   "message";
-                   "uuid";
-                   "merge_method";
-                   "merge_action";
-                   "expected_head_sha";
-                 ] ))
-            Pull_request_merge_async_result_details_with_uuid.jsont
-            (fun x -> With_uuid x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "message" ], [ "message" ]))
-            Pull_request_merge_async_result_details_2.jsont
-            (fun x -> Pull_request_merge_async_result_details_2 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "message" ], [ "message" ]))
-            Pull_request_merge_async_result_details_3.jsont
-            (fun x -> Pull_request_merge_async_result_details_3 x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ([ "message"; "sha" ], [ "message"; "sha" ]))
-            Pull_request_merge_async_result_details_with_sha.jsont
-            (fun x -> With_sha x);
-        ]
-    in
-    let enc = function
-      | With_uuid x ->
-          Openapi_runtime.Untagged.encode
-            Pull_request_merge_async_result_details_with_uuid.jsont x
-      | Pull_request_merge_async_result_details_2 x ->
-          Openapi_runtime.Untagged.encode
-            Pull_request_merge_async_result_details_2.jsont x
-      | Pull_request_merge_async_result_details_3 x ->
-          Openapi_runtime.Untagged.encode
-            Pull_request_merge_async_result_details_3.jsont x
-      | With_sha x ->
-          Openapi_runtime.Untagged.encode
-            Pull_request_merge_async_result_details_with_sha.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Pull_request_merge_async_result_details" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "message";
+                        "uuid";
+                        "merge_method";
+                        "merge_action";
+                        "expected_head_sha";
+                        "bypass_rules";
+                      ],
+                      [
+                        "message";
+                        "uuid";
+                        "merge_method";
+                        "merge_action";
+                        "expected_head_sha";
+                      ] ))
+                 Pull_request_merge_async_result_details_with_uuid.jsont
+                 (fun x -> With_uuid x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "message" ], [ "message" ]))
+                 Pull_request_merge_async_result_details_2.jsont
+                 (fun x -> Pull_request_merge_async_result_details_2 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "message" ], [ "message" ]))
+                 Pull_request_merge_async_result_details_3.jsont
+                 (fun x -> Pull_request_merge_async_result_details_3 x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ([ "message"; "sha" ], [ "message"; "sha" ]))
+                 Pull_request_merge_async_result_details_with_sha.jsont
+                 (fun x -> With_sha x);
+             ]
+         in
+         let enc = function
+           | With_uuid x ->
+               Openapi_runtime.Untagged.encode
+                 Pull_request_merge_async_result_details_with_uuid.jsont x
+           | Pull_request_merge_async_result_details_2 x ->
+               Openapi_runtime.Untagged.encode
+                 Pull_request_merge_async_result_details_2.jsont x
+           | Pull_request_merge_async_result_details_3 x ->
+               Openapi_runtime.Untagged.encode
+                 Pull_request_merge_async_result_details_3.jsont x
+           | With_sha x ->
+               Openapi_runtime.Untagged.encode
+                 Pull_request_merge_async_result_details_with_sha.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Pull_request_merge_async_result_details" ~dec ~enc
+           Jsont.json))
 end
 
 module Pull_request_merge_async_result = struct
@@ -270,13 +300,17 @@ module Pull_request_merge_async_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_merge_async_result"
-      (fun status details -> { status; details })
-    |> Jsont.Object.mem "status" Pull_request_merge_async_result_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "details" Pull_request_merge_async_result_details.jsont
-         ~enc:(fun (r : t) -> r.details)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_merge_async_result"
+           (fun status details -> { status; details })
+        |> Jsont.Object.mem "status"
+             Pull_request_merge_async_result_status.jsont ~enc:(fun (r : t) ->
+               r.status)
+        |> Jsont.Object.mem "details"
+             Pull_request_merge_async_result_details.jsont ~enc:(fun (r : t) ->
+               r.details)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status ~details () = { status; details }
 end
@@ -288,18 +322,21 @@ module Pull_request_review_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_review_request" (fun users teams ->
-        { users; teams })
-    |> Jsont.Object.mem "users"
-         (Openapi_runtime.lenient []
-            (Jsont.list Schemas_9dead1de.Simple_user.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.users)
-    |> Jsont.Object.mem "teams"
-         (Openapi_runtime.lenient [] (Jsont.list Schemas_29f80392.Team.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.teams)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_review_request"
+           (fun users teams -> { users; teams })
+        |> Jsont.Object.mem "users"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_9dead1de.Simple_user.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.users)
+        |> Jsont.Object.mem "teams"
+             (Openapi_runtime.lenient []
+                (Jsont.list Schemas_29f80392.Team.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.teams)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~users ~teams () = { users; teams }
 end
@@ -324,81 +361,86 @@ module Pull_request_review = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_review"
-      (fun
-        id
-        node_id
-        user
-        body
-        state
-        is_copilot_code_review
-        copilot_code_review_effort
-        html_url
-        pull_request_url
-        links
-        submitted_at
-        commit_id
-        body_html
-        body_text
-        author_association
-      ->
-        {
-          id;
-          node_id;
-          user;
-          body;
-          state;
-          is_copilot_code_review;
-          copilot_code_review_effort;
-          html_url;
-          pull_request_url;
-          links;
-          submitted_at;
-          commit_id;
-          body_html;
-          body_text;
-          author_association;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "is_copilot_code_review" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_copilot_code_review)
-    |> Jsont.Object.mem "copilot_code_review_effort" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copilot_code_review_effort)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "pull_request_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.pull_request_url)
-    |> Jsont.Object.mem "_links"
-         Schemas_8f1a7ffd.Pull_request_review_links.jsont ~enc:(fun (r : t) ->
-           r.links)
-    |> Jsont.Object.mem "submitted_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.submitted_at)
-    |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "body_html" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_html)
-    |> Jsont.Object.mem "body_text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_text)
-    |> Jsont.Object.mem "author_association"
-         Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
-           r.author_association)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_review"
+           (fun
+             id
+             node_id
+             user
+             body
+             state
+             is_copilot_code_review
+             copilot_code_review_effort
+             html_url
+             pull_request_url
+             links
+             submitted_at
+             commit_id
+             body_html
+             body_text
+             author_association
+           ->
+             {
+               id;
+               node_id;
+               user;
+               body;
+               state;
+               is_copilot_code_review;
+               copilot_code_review_effort;
+               html_url;
+               pull_request_url;
+               links;
+               submitted_at;
+               commit_id;
+               body_html;
+               body_text;
+               author_association;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "user"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "is_copilot_code_review" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_copilot_code_review)
+        |> Jsont.Object.mem "copilot_code_review_effort"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.copilot_code_review_effort)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "pull_request_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pull_request_url)
+        |> Jsont.Object.mem "_links"
+             Schemas_8f1a7ffd.Pull_request_review_links.jsont
+             ~enc:(fun (r : t) -> r.links)
+        |> Jsont.Object.mem "submitted_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.submitted_at)
+        |> Jsont.Object.mem "commit_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "body_html" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_html)
+        |> Jsont.Object.mem "body_text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_text)
+        |> Jsont.Object.mem "author_association"
+             Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
+               r.author_association)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ?user ~body ~state ?is_copilot_code_review
       ?copilot_code_review_effort ~html_url ~pull_request_url ~links
@@ -430,15 +472,17 @@ module Review_comment_links = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Review_comment_links" (fun self html pull_request ->
-        { self; html; pull_request })
-    |> Jsont.Object.mem "self" Schemas_c6322d4f.Link.jsont ~enc:(fun (r : t) ->
-        r.self)
-    |> Jsont.Object.mem "html" Schemas_c6322d4f.Link.jsont ~enc:(fun (r : t) ->
-        r.html)
-    |> Jsont.Object.mem "pull_request" Schemas_c6322d4f.Link.jsont
-         ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Review_comment_links"
+           (fun self html pull_request -> { self; html; pull_request })
+        |> Jsont.Object.mem "self" Schemas_c6322d4f.Link.jsont
+             ~enc:(fun (r : t) -> r.self)
+        |> Jsont.Object.mem "html" Schemas_c6322d4f.Link.jsont
+             ~enc:(fun (r : t) -> r.html)
+        |> Jsont.Object.mem "pull_request" Schemas_c6322d4f.Link.jsont
+             ~enc:(fun (r : t) -> r.pull_request)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~self ~html ~pull_request () = { self; html; pull_request }
 end
@@ -450,8 +494,10 @@ module Review_comment_side = struct
   let to_string = function LEFT -> "LEFT" | RIGHT -> "RIGHT" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Review_comment_side" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Review_comment_side" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Review_comment = struct
@@ -494,172 +540,181 @@ module Review_comment = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Review_comment"
-      (fun
-        is_copilot_code_review
-        copilot_code_review_severity
-        copilot_code_review_sources
-        url
-        pull_request_review_id
-        id
-        node_id
-        diff_hunk
-        path
-        position
-        original_position
-        commit_id
-        original_commit_id
-        in_reply_to_id
-        user
-        body
-        created_at
-        updated_at
-        html_url
-        pull_request_url
-        author_association
-        links
-        body_text
-        body_html
-        reactions
-        side
-        start_side
-        line
-        original_line
-        start_line
-        original_start_line
-        subject_type
-      ->
-        {
-          is_copilot_code_review;
-          copilot_code_review_severity;
-          copilot_code_review_sources;
-          url;
-          pull_request_review_id;
-          id;
-          node_id;
-          diff_hunk;
-          path;
-          position;
-          original_position;
-          commit_id;
-          original_commit_id;
-          in_reply_to_id;
-          user;
-          body;
-          created_at;
-          updated_at;
-          html_url;
-          pull_request_url;
-          author_association;
-          links;
-          body_text;
-          body_html;
-          reactions;
-          side;
-          start_side;
-          line;
-          original_line;
-          start_line;
-          original_start_line;
-          subject_type;
-        })
-    |> Jsont.Object.mem "is_copilot_code_review" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_copilot_code_review)
-    |> Jsont.Object.mem "copilot_code_review_severity"
-         (Jsont.option
-            Schemas_3a918658.Review_comment_copilot_code_review_severity.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copilot_code_review_severity)
-    |> Jsont.Object.mem "copilot_code_review_sources"
-         (Jsont.option
-            (Jsont.list
-               Schemas_3a918658.Review_comment_copilot_code_review_sources_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copilot_code_review_sources)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "pull_request_review_id"
-         (Jsont.option Openapi_runtime.int64) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.pull_request_review_id)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "diff_hunk" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.diff_hunk)
-    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "position" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.position)
-    |> Jsont.Object.mem "original_position"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.original_position)
-    |> Jsont.Object.mem "commit_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_id)
-    |> Jsont.Object.mem "original_commit_id"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.original_commit_id)
-    |> Jsont.Object.mem "in_reply_to_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.in_reply_to_id)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "pull_request_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.pull_request_url)
-    |> Jsont.Object.mem "author_association"
-         Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
-           r.author_association)
-    |> Jsont.Object.mem "_links" Review_comment_links.jsont ~enc:(fun (r : t) ->
-        r.links)
-    |> Jsont.Object.mem "body_text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_text)
-    |> Jsont.Object.mem "body_html" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.body_html)
-    |> Jsont.Object.mem "reactions"
-         (Jsont.option Schemas_ed0096a0.Reaction_rollup.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reactions)
-    |> Jsont.Object.mem "side" (Jsont.option Review_comment_side.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.side)
-    |> Jsont.Object.mem "start_side"
-         (Jsont.option Schemas_6b33a3dd.Review_comment_start_side.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_side)
-    |> Jsont.Object.mem "line" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.line)
-    |> Jsont.Object.mem "original_line" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.original_line)
-    |> Jsont.Object.mem "start_line" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_line)
-    |> Jsont.Object.mem "original_start_line" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.original_start_line)
-    |> Jsont.Object.mem "subject_type"
-         (Jsont.option Schemas_6b33a3dd.Review_comment_subject_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subject_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Review_comment"
+           (fun
+             is_copilot_code_review
+             copilot_code_review_severity
+             copilot_code_review_sources
+             url
+             pull_request_review_id
+             id
+             node_id
+             diff_hunk
+             path
+             position
+             original_position
+             commit_id
+             original_commit_id
+             in_reply_to_id
+             user
+             body
+             created_at
+             updated_at
+             html_url
+             pull_request_url
+             author_association
+             links
+             body_text
+             body_html
+             reactions
+             side
+             start_side
+             line
+             original_line
+             start_line
+             original_start_line
+             subject_type
+           ->
+             {
+               is_copilot_code_review;
+               copilot_code_review_severity;
+               copilot_code_review_sources;
+               url;
+               pull_request_review_id;
+               id;
+               node_id;
+               diff_hunk;
+               path;
+               position;
+               original_position;
+               commit_id;
+               original_commit_id;
+               in_reply_to_id;
+               user;
+               body;
+               created_at;
+               updated_at;
+               html_url;
+               pull_request_url;
+               author_association;
+               links;
+               body_text;
+               body_html;
+               reactions;
+               side;
+               start_side;
+               line;
+               original_line;
+               start_line;
+               original_start_line;
+               subject_type;
+             })
+        |> Jsont.Object.mem "is_copilot_code_review" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_copilot_code_review)
+        |> Jsont.Object.mem "copilot_code_review_severity"
+             (Jsont.option
+                Schemas_3a918658.Review_comment_copilot_code_review_severity
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.copilot_code_review_severity)
+        |> Jsont.Object.mem "copilot_code_review_sources"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_3a918658
+                   .Review_comment_copilot_code_review_sources_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.copilot_code_review_sources)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "pull_request_review_id"
+             (Jsont.option Openapi_runtime.int64) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.pull_request_review_id)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "diff_hunk"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.diff_hunk)
+        |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "position" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.position)
+        |> Jsont.Object.mem "original_position"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.original_position)
+        |> Jsont.Object.mem "commit_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commit_id)
+        |> Jsont.Object.mem "original_commit_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.original_commit_id)
+        |> Jsont.Object.mem "in_reply_to_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.in_reply_to_id)
+        |> Jsont.Object.mem "user"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "pull_request_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pull_request_url)
+        |> Jsont.Object.mem "author_association"
+             Schemas_bb59995c.Author_association.jsont ~enc:(fun (r : t) ->
+               r.author_association)
+        |> Jsont.Object.mem "_links" Review_comment_links.jsont
+             ~enc:(fun (r : t) -> r.links)
+        |> Jsont.Object.mem "body_text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_text)
+        |> Jsont.Object.mem "body_html" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.body_html)
+        |> Jsont.Object.mem "reactions"
+             (Jsont.option Schemas_ed0096a0.Reaction_rollup.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reactions)
+        |> Jsont.Object.mem "side" (Jsont.option Review_comment_side.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.side)
+        |> Jsont.Object.mem "start_side"
+             (Jsont.option Schemas_6b33a3dd.Review_comment_start_side.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_side)
+        |> Jsont.Object.mem "line" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.line)
+        |> Jsont.Object.mem "original_line" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.original_line)
+        |> Jsont.Object.mem "start_line" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_line)
+        |> Jsont.Object.mem "original_start_line" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.original_start_line)
+        |> Jsont.Object.mem "subject_type"
+             (Jsont.option Schemas_6b33a3dd.Review_comment_subject_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subject_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?is_copilot_code_review ?copilot_code_review_severity
       ?copilot_code_review_sources ~url ?pull_request_review_id ~id ~node_id
@@ -708,11 +763,13 @@ module Pull_request_stack_minimal_base = struct
   type t = { ref : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_stack_minimal_base" (fun ref ->
-        { ref })
-    |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_stack_minimal_base" (fun ref ->
+             { ref })
+        |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ref () = { ref }
 end
@@ -721,13 +778,16 @@ module Pull_request_stack_minimal_pull_requests_item_head = struct
   type t = { ref : string; sha : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_stack_minimal_pull_requests_item_head"
-      (fun ref sha -> { ref; sha })
-    |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Pull_request_stack_minimal_pull_requests_item_head"
+           (fun ref sha -> { ref; sha })
+        |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~ref ~sha () = { ref; sha }
 end
@@ -742,24 +802,26 @@ module Pull_request_stack_minimal_pull_requests_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_stack_minimal_pull_requests_item"
-      (fun number state draft merged_at head ->
-        { number; state; draft; merged_at; head })
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "state"
-         Schemas_d8b0f170.Pull_request_stack_pull_request_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "draft" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.draft)
-    |> Jsont.Object.mem "merged_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.merged_at)
-    |> Jsont.Object.mem "head"
-         Pull_request_stack_minimal_pull_requests_item_head.jsont
-         ~enc:(fun (r : t) -> r.head)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_stack_minimal_pull_requests_item"
+           (fun number state draft merged_at head ->
+             { number; state; draft; merged_at; head })
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "state"
+             Schemas_d8b0f170.Pull_request_stack_pull_request_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "draft" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.draft)
+        |> Jsont.Object.mem "merged_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.merged_at)
+        |> Jsont.Object.mem "head"
+             Pull_request_stack_minimal_pull_requests_item_head.jsont
+             ~enc:(fun (r : t) -> r.head)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~number ~state ~draft ?merged_at ~head () =
     { number; state; draft; merged_at; head }
@@ -778,31 +840,43 @@ module Pull_request_stack_minimal = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_stack_minimal"
-      (fun id number node_id url base open_ created_at pull_requests ->
-        { id; number; node_id; url; base; open_; created_at; pull_requests })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "base" Pull_request_stack_minimal_base.jsont
-         ~enc:(fun (r : t) -> r.base)
-    |> Jsont.Object.mem "open" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.open_)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "pull_requests"
-         (Openapi_runtime.lenient []
-            (Jsont.list Pull_request_stack_minimal_pull_requests_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.pull_requests)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_stack_minimal"
+           (fun id number node_id url base open_ created_at pull_requests ->
+             {
+               id;
+               number;
+               node_id;
+               url;
+               base;
+               open_;
+               created_at;
+               pull_requests;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "base" Pull_request_stack_minimal_base.jsont
+             ~enc:(fun (r : t) -> r.base)
+        |> Jsont.Object.mem "open" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.open_)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "pull_requests"
+             (Openapi_runtime.lenient []
+                (Jsont.list Pull_request_stack_minimal_pull_requests_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.pull_requests)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~number ~node_id ~url ~base ~open_ ?created_at ~pull_requests ()
       =
@@ -826,63 +900,69 @@ module Pull_request_stack_pull_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_stack_pull_request"
-      (fun
-        id
-        number
-        url
-        head
-        base
-        node_id
-        title
-        state
-        merged_at
-        draft
-        html_url
-        user
-      ->
-        {
-          id;
-          number;
-          url;
-          head;
-          base;
-          node_id;
-          title;
-          state;
-          merged_at;
-          draft;
-          html_url;
-          user;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "head" Schemas_2fbbbe91.Pull_request_minimal_base.jsont
-         ~enc:(fun (r : t) -> r.head)
-    |> Jsont.Object.mem "base" Schemas_2fbbbe91.Pull_request_minimal_base.jsont
-         ~enc:(fun (r : t) -> r.base)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "state"
-         Schemas_d8b0f170.Pull_request_stack_pull_request_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "merged_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.merged_at)
-    |> Jsont.Object.mem "draft" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.draft)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_stack_pull_request"
+           (fun
+             id
+             number
+             url
+             head
+             base
+             node_id
+             title
+             state
+             merged_at
+             draft
+             html_url
+             user
+           ->
+             {
+               id;
+               number;
+               url;
+               head;
+               base;
+               node_id;
+               title;
+               state;
+               merged_at;
+               draft;
+               html_url;
+               user;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "head"
+             Schemas_2fbbbe91.Pull_request_minimal_base.jsont
+             ~enc:(fun (r : t) -> r.head)
+        |> Jsont.Object.mem "base"
+             Schemas_2fbbbe91.Pull_request_minimal_base.jsont
+             ~enc:(fun (r : t) -> r.base)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "state"
+             Schemas_d8b0f170.Pull_request_stack_pull_request_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "merged_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.merged_at)
+        |> Jsont.Object.mem "draft" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.draft)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "user"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~number ~url ~head ~base ~node_id ~title ~state ?merged_at ~draft
       ~html_url ?user () =

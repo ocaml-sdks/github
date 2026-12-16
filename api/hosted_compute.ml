@@ -23,8 +23,11 @@ module Create_network_configuration_for_org_body_compute_service = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_network_configuration_for_org_body_compute_service"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Create_network_configuration_for_org_body_compute_service"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_network_configuration_for_org_body = struct
@@ -38,40 +41,42 @@ module Create_network_configuration_for_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_network_configuration_for_org_body"
-      (fun
-        name
-        compute_service
-        network_settings_ids
-        failover_network_settings_ids
-        failover_network_enabled
-      ->
-        {
-          name;
-          compute_service;
-          network_settings_ids;
-          failover_network_settings_ids;
-          failover_network_enabled;
-        })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "compute_service"
-         (Jsont.option
-            Create_network_configuration_for_org_body_compute_service.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compute_service)
-    |> Jsont.Object.mem "network_settings_ids"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.network_settings_ids)
-    |> Jsont.Object.mem "failover_network_settings_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failover_network_settings_ids)
-    |> Jsont.Object.mem "failover_network_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failover_network_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_network_configuration_for_org_body"
+           (fun
+             name
+             compute_service
+             network_settings_ids
+             failover_network_settings_ids
+             failover_network_enabled
+           ->
+             {
+               name;
+               compute_service;
+               network_settings_ids;
+               failover_network_settings_ids;
+               failover_network_enabled;
+             })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "compute_service"
+             (Jsont.option
+                Create_network_configuration_for_org_body_compute_service.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.compute_service)
+        |> Jsont.Object.mem "network_settings_ids"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.network_settings_ids)
+        |> Jsont.Object.mem "failover_network_settings_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failover_network_settings_ids)
+        |> Jsont.Object.mem "failover_network_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failover_network_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?compute_service ~network_settings_ids
       ?failover_network_settings_ids ?failover_network_enabled () =
@@ -95,41 +100,43 @@ module Update_network_configuration_for_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_network_configuration_for_org_body"
-      (fun
-        name
-        compute_service
-        network_settings_ids
-        failover_network_settings_ids
-        failover_network_enabled
-      ->
-        {
-          name;
-          compute_service;
-          network_settings_ids;
-          failover_network_settings_ids;
-          failover_network_enabled;
-        })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "compute_service"
-         (Jsont.option
-            Create_network_configuration_for_org_body_compute_service.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compute_service)
-    |> Jsont.Object.mem "network_settings_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_settings_ids)
-    |> Jsont.Object.mem "failover_network_settings_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failover_network_settings_ids)
-    |> Jsont.Object.mem "failover_network_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failover_network_enabled)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_network_configuration_for_org_body"
+           (fun
+             name
+             compute_service
+             network_settings_ids
+             failover_network_settings_ids
+             failover_network_enabled
+           ->
+             {
+               name;
+               compute_service;
+               network_settings_ids;
+               failover_network_settings_ids;
+               failover_network_enabled;
+             })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "compute_service"
+             (Jsont.option
+                Create_network_configuration_for_org_body_compute_service.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.compute_service)
+        |> Jsont.Object.mem "network_settings_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_settings_ids)
+        |> Jsont.Object.mem "failover_network_settings_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failover_network_settings_ids)
+        |> Jsont.Object.mem "failover_network_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failover_network_enabled)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?compute_service ?network_settings_ids
       ?failover_network_settings_ids ?failover_network_enabled () =

@@ -705,981 +705,1743 @@ let payload codec body f =
 
 let other body f = payload Jsont.json body f
 
+(* An event's decoder, from the payload's action and the payload: a
+   value whose codecs are linked only if the program uses it. *)
+type decoder = {
+  event : string;
+  decode : string option -> string -> (t, error) result;
+}
+
+module Decoder = struct
+  let branch_protection_configuration =
+    {
+      event = "branch_protection_configuration";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "disabled" ->
+              payload
+                Github_api.Webhook_branch_protection_configuration_disabled
+                .jsont body (fun p ->
+                  Branch_protection_configuration
+                    (Branch_protection_configuration.Disabled p))
+          | Some "enabled" ->
+              payload
+                Github_api.Webhook_branch_protection_configuration_enabled.jsont
+                body (fun p ->
+                  Branch_protection_configuration
+                    (Branch_protection_configuration.Enabled p))
+          | _ ->
+              other body (fun j ->
+                  Branch_protection_configuration
+                    (Branch_protection_configuration.Other j)));
+    }
+
+  let branch_protection_rule =
+    {
+      event = "branch_protection_rule";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_branch_protection_rule_created.jsont
+                body (fun p ->
+                  Branch_protection_rule (Branch_protection_rule.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_branch_protection_rule_deleted.jsont
+                body (fun p ->
+                  Branch_protection_rule (Branch_protection_rule.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_branch_protection_rule_edited.jsont
+                body (fun p ->
+                  Branch_protection_rule (Branch_protection_rule.Edited p))
+          | _ ->
+              other body (fun j ->
+                  Branch_protection_rule (Branch_protection_rule.Other j)));
+    }
+
+  let check_run =
+    {
+      event = "check_run";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "completed" ->
+              payload Github_api.Webhook_check_run_completed.jsont body
+                (fun p -> Check_run (Check_run.Completed p))
+          | Some "created" ->
+              payload Github_api.Webhook_check_run_created.jsont body (fun p ->
+                  Check_run (Check_run.Created p))
+          | Some "requested_action" ->
+              payload Github_api.Webhook_check_run_requested_action.jsont body
+                (fun p -> Check_run (Check_run.Requested_action p))
+          | Some "rerequested" ->
+              payload Github_api.Webhook_check_run_rerequested.jsont body
+                (fun p -> Check_run (Check_run.Rerequested p))
+          | _ -> other body (fun j -> Check_run (Check_run.Other j)));
+    }
+
+  let check_suite =
+    {
+      event = "check_suite";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "completed" ->
+              payload Github_api.Webhook_check_suite_completed.jsont body
+                (fun p -> Check_suite (Check_suite.Completed p))
+          | Some "requested" ->
+              payload Github_api.Webhook_check_suite_requested.jsont body
+                (fun p -> Check_suite (Check_suite.Requested p))
+          | Some "rerequested" ->
+              payload Github_api.Webhook_check_suite_rerequested.jsont body
+                (fun p -> Check_suite (Check_suite.Rerequested p))
+          | _ -> other body (fun j -> Check_suite (Check_suite.Other j)));
+    }
+
+  let code_scanning_alert =
+    {
+      event = "code_scanning_alert";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "appeared_in_branch" ->
+              payload
+                Github_api.Webhook_code_scanning_alert_appeared_in_branch.jsont
+                body (fun p ->
+                  Code_scanning_alert (Code_scanning_alert.Appeared_in_branch p))
+          | Some "closed_by_user" ->
+              payload
+                Github_api.Webhook_code_scanning_alert_closed_by_user.jsont body
+                (fun p ->
+                  Code_scanning_alert (Code_scanning_alert.Closed_by_user p))
+          | Some "created" ->
+              payload Github_api.Webhook_code_scanning_alert_created.jsont body
+                (fun p -> Code_scanning_alert (Code_scanning_alert.Created p))
+          | Some "fixed" ->
+              payload Github_api.Webhook_code_scanning_alert_fixed.jsont body
+                (fun p -> Code_scanning_alert (Code_scanning_alert.Fixed p))
+          | Some "reopened" ->
+              payload Github_api.Webhook_code_scanning_alert_reopened.jsont body
+                (fun p -> Code_scanning_alert (Code_scanning_alert.Reopened p))
+          | Some "reopened_by_user" ->
+              payload
+                Github_api.Webhook_code_scanning_alert_reopened_by_user.jsont
+                body (fun p ->
+                  Code_scanning_alert (Code_scanning_alert.Reopened_by_user p))
+          | Some "updated_assignment" ->
+              payload
+                Github_api.Webhook_code_scanning_alert_updated_assignment.jsont
+                body (fun p ->
+                  Code_scanning_alert (Code_scanning_alert.Updated_assignment p))
+          | _ ->
+              other body (fun j ->
+                  Code_scanning_alert (Code_scanning_alert.Other j)));
+    }
+
+  let commit_comment =
+    {
+      event = "commit_comment";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_commit_comment_created.jsont body
+                (fun p -> Commit_comment (Commit_comment.Created p))
+          | _ -> other body (fun j -> Commit_comment (Commit_comment.Other j)));
+    }
+
+  let create =
+    {
+      event = "create";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_create.jsont body (fun p -> Create p));
+    }
+
+  let custom_property =
+    {
+      event = "custom_property";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_custom_property_created.jsont body
+                (fun p -> Custom_property (Custom_property.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_custom_property_deleted.jsont body
+                (fun p -> Custom_property (Custom_property.Deleted p))
+          | Some "promote_to_enterprise" ->
+              payload
+                Github_api.Webhook_custom_property_promoted_to_enterprise.jsont
+                body (fun p ->
+                  Custom_property (Custom_property.Promote_to_enterprise p))
+          | Some "updated" ->
+              payload Github_api.Webhook_custom_property_updated.jsont body
+                (fun p -> Custom_property (Custom_property.Updated p))
+          | _ -> other body (fun j -> Custom_property (Custom_property.Other j)));
+    }
+
+  let custom_property_values =
+    {
+      event = "custom_property_values";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "updated" ->
+              payload Github_api.Webhook_custom_property_values_updated.jsont
+                body (fun p ->
+                  Custom_property_values (Custom_property_values.Updated p))
+          | _ ->
+              other body (fun j ->
+                  Custom_property_values (Custom_property_values.Other j)));
+    }
+
+  let delete =
+    {
+      event = "delete";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_delete.jsont body (fun p -> Delete p));
+    }
+
+  let dependabot_alert =
+    {
+      event = "dependabot_alert";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "assignees_changed" ->
+              payload
+                Github_api.Webhook_dependabot_alert_assignees_changed.jsont body
+                (fun p ->
+                  Dependabot_alert (Dependabot_alert.Assignees_changed p))
+          | Some "auto_dismissed" ->
+              payload Github_api.Webhook_dependabot_alert_auto_dismissed.jsont
+                body (fun p ->
+                  Dependabot_alert (Dependabot_alert.Auto_dismissed p))
+          | Some "auto_reopened" ->
+              payload Github_api.Webhook_dependabot_alert_auto_reopened.jsont
+                body (fun p ->
+                  Dependabot_alert (Dependabot_alert.Auto_reopened p))
+          | Some "created" ->
+              payload Github_api.Webhook_dependabot_alert_created.jsont body
+                (fun p -> Dependabot_alert (Dependabot_alert.Created p))
+          | Some "dismissed" ->
+              payload Github_api.Webhook_dependabot_alert_dismissed.jsont body
+                (fun p -> Dependabot_alert (Dependabot_alert.Dismissed p))
+          | Some "fixed" ->
+              payload Github_api.Webhook_dependabot_alert_fixed.jsont body
+                (fun p -> Dependabot_alert (Dependabot_alert.Fixed p))
+          | Some "reintroduced" ->
+              payload Github_api.Webhook_dependabot_alert_reintroduced.jsont
+                body (fun p ->
+                  Dependabot_alert (Dependabot_alert.Reintroduced p))
+          | Some "reopened" ->
+              payload Github_api.Webhook_dependabot_alert_reopened.jsont body
+                (fun p -> Dependabot_alert (Dependabot_alert.Reopened p))
+          | Some "withdrawn" ->
+              payload Github_api.Webhook_dependabot_alert_withdrawn.jsont body
+                (fun p -> Dependabot_alert (Dependabot_alert.Withdrawn p))
+          | _ ->
+              other body (fun j -> Dependabot_alert (Dependabot_alert.Other j)));
+    }
+
+  let deploy_key =
+    {
+      event = "deploy_key";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_deploy_key_created.jsont body (fun p ->
+                  Deploy_key (Deploy_key.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_deploy_key_deleted.jsont body (fun p ->
+                  Deploy_key (Deploy_key.Deleted p))
+          | _ -> other body (fun j -> Deploy_key (Deploy_key.Other j)));
+    }
+
+  let deployment =
+    {
+      event = "deployment";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_deployment_created.jsont body (fun p ->
+                  Deployment (Deployment.Created p))
+          | _ -> other body (fun j -> Deployment (Deployment.Other j)));
+    }
+
+  let deployment_protection_rule =
+    {
+      event = "deployment_protection_rule";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "requested" ->
+              payload
+                Github_api.Webhook_deployment_protection_rule_requested.jsont
+                body (fun p ->
+                  Deployment_protection_rule
+                    (Deployment_protection_rule.Requested p))
+          | _ ->
+              other body (fun j ->
+                  Deployment_protection_rule
+                    (Deployment_protection_rule.Other j)));
+    }
+
+  let deployment_review =
+    {
+      event = "deployment_review";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "approved" ->
+              payload Github_api.Webhook_deployment_review_approved.jsont body
+                (fun p -> Deployment_review (Deployment_review.Approved p))
+          | Some "rejected" ->
+              payload Github_api.Webhook_deployment_review_rejected.jsont body
+                (fun p -> Deployment_review (Deployment_review.Rejected p))
+          | Some "requested" ->
+              payload Github_api.Webhook_deployment_review_requested.jsont body
+                (fun p -> Deployment_review (Deployment_review.Requested p))
+          | _ ->
+              other body (fun j ->
+                  Deployment_review (Deployment_review.Other j)));
+    }
+
+  let deployment_status =
+    {
+      event = "deployment_status";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_deployment_status_created.jsont body
+                (fun p -> Deployment_status (Deployment_status.Created p))
+          | _ ->
+              other body (fun j ->
+                  Deployment_status (Deployment_status.Other j)));
+    }
+
+  let discussion =
+    {
+      event = "discussion";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "answered" ->
+              payload Github_api.Webhook_discussion_answered.jsont body
+                (fun p -> Discussion (Discussion.Answered p))
+          | Some "category_changed" ->
+              payload Github_api.Webhook_discussion_category_changed.jsont body
+                (fun p -> Discussion (Discussion.Category_changed p))
+          | Some "closed" ->
+              payload Github_api.Webhook_discussion_closed.jsont body (fun p ->
+                  Discussion (Discussion.Closed p))
+          | Some "created" ->
+              payload Github_api.Webhook_discussion_created.jsont body (fun p ->
+                  Discussion (Discussion.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_discussion_deleted.jsont body (fun p ->
+                  Discussion (Discussion.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_discussion_edited.jsont body (fun p ->
+                  Discussion (Discussion.Edited p))
+          | Some "labeled" ->
+              payload Github_api.Webhook_discussion_labeled.jsont body (fun p ->
+                  Discussion (Discussion.Labeled p))
+          | Some "locked" ->
+              payload Github_api.Webhook_discussion_locked.jsont body (fun p ->
+                  Discussion (Discussion.Locked p))
+          | Some "pinned" ->
+              payload Github_api.Webhook_discussion_pinned.jsont body (fun p ->
+                  Discussion (Discussion.Pinned p))
+          | Some "reopened" ->
+              payload Github_api.Webhook_discussion_reopened.jsont body
+                (fun p -> Discussion (Discussion.Reopened p))
+          | Some "transferred" ->
+              payload Github_api.Webhook_discussion_transferred.jsont body
+                (fun p -> Discussion (Discussion.Transferred p))
+          | Some "unanswered" ->
+              payload Github_api.Webhook_discussion_unanswered.jsont body
+                (fun p -> Discussion (Discussion.Unanswered p))
+          | Some "unlabeled" ->
+              payload Github_api.Webhook_discussion_unlabeled.jsont body
+                (fun p -> Discussion (Discussion.Unlabeled p))
+          | Some "unlocked" ->
+              payload Github_api.Webhook_discussion_unlocked.jsont body
+                (fun p -> Discussion (Discussion.Unlocked p))
+          | Some "unpinned" ->
+              payload Github_api.Webhook_discussion_unpinned.jsont body
+                (fun p -> Discussion (Discussion.Unpinned p))
+          | _ -> other body (fun j -> Discussion (Discussion.Other j)));
+    }
+
+  let discussion_comment =
+    {
+      event = "discussion_comment";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_discussion_comment_created.jsont body
+                (fun p -> Discussion_comment (Discussion_comment.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_discussion_comment_deleted.jsont body
+                (fun p -> Discussion_comment (Discussion_comment.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_discussion_comment_edited.jsont body
+                (fun p -> Discussion_comment (Discussion_comment.Edited p))
+          | _ ->
+              other body (fun j ->
+                  Discussion_comment (Discussion_comment.Other j)));
+    }
+
+  let fork =
+    {
+      event = "fork";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_fork.jsont body (fun p -> Fork p));
+    }
+
+  let github_app_authorization =
+    {
+      event = "github_app_authorization";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "revoked" ->
+              payload Github_api.Webhook_github_app_authorization_revoked.jsont
+                body (fun p ->
+                  Github_app_authorization (Github_app_authorization.Revoked p))
+          | _ ->
+              other body (fun j ->
+                  Github_app_authorization (Github_app_authorization.Other j)));
+    }
+
+  let gollum =
+    {
+      event = "gollum";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_gollum.jsont body (fun p -> Gollum p));
+    }
+
+  let installation =
+    {
+      event = "installation";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_installation_created.jsont body
+                (fun p -> Installation (Installation.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_installation_deleted.jsont body
+                (fun p -> Installation (Installation.Deleted p))
+          | Some "new_permissions_accepted" ->
+              payload
+                Github_api.Webhook_installation_new_permissions_accepted.jsont
+                body (fun p ->
+                  Installation (Installation.New_permissions_accepted p))
+          | Some "suspend" ->
+              payload Github_api.Webhook_installation_suspend.jsont body
+                (fun p -> Installation (Installation.Suspend p))
+          | Some "unsuspend" ->
+              payload Github_api.Webhook_installation_unsuspend.jsont body
+                (fun p -> Installation (Installation.Unsuspend p))
+          | _ -> other body (fun j -> Installation (Installation.Other j)));
+    }
+
+  let installation_repositories =
+    {
+      event = "installation_repositories";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "added" ->
+              payload Github_api.Webhook_installation_repositories_added.jsont
+                body (fun p ->
+                  Installation_repositories (Installation_repositories.Added p))
+          | Some "removed" ->
+              payload Github_api.Webhook_installation_repositories_removed.jsont
+                body (fun p ->
+                  Installation_repositories
+                    (Installation_repositories.Removed p))
+          | _ ->
+              other body (fun j ->
+                  Installation_repositories (Installation_repositories.Other j)));
+    }
+
+  let installation_target =
+    {
+      event = "installation_target";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "renamed" ->
+              payload Github_api.Webhook_installation_target_renamed.jsont body
+                (fun p -> Installation_target (Installation_target.Renamed p))
+          | _ ->
+              other body (fun j ->
+                  Installation_target (Installation_target.Other j)));
+    }
+
+  let issue_comment =
+    {
+      event = "issue_comment";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_issue_comment_created.jsont body
+                (fun p -> Issue_comment (Issue_comment.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_issue_comment_deleted.jsont body
+                (fun p -> Issue_comment (Issue_comment.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_issue_comment_edited.jsont body
+                (fun p -> Issue_comment (Issue_comment.Edited p))
+          | Some "pinned" ->
+              payload Github_api.Webhook_issue_comment_pinned.jsont body
+                (fun p -> Issue_comment (Issue_comment.Pinned p))
+          | Some "unpinned" ->
+              payload Github_api.Webhook_issue_comment_unpinned.jsont body
+                (fun p -> Issue_comment (Issue_comment.Unpinned p))
+          | _ -> other body (fun j -> Issue_comment (Issue_comment.Other j)));
+    }
+
+  let issue_dependencies =
+    {
+      event = "issue_dependencies";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "blocked_by_added" ->
+              payload
+                Github_api.Webhook_issue_dependencies_blocked_by_added.jsont
+                body (fun p ->
+                  Issue_dependencies (Issue_dependencies.Blocked_by_added p))
+          | Some "blocked_by_removed" ->
+              payload
+                Github_api.Webhook_issue_dependencies_blocked_by_removed.jsont
+                body (fun p ->
+                  Issue_dependencies (Issue_dependencies.Blocked_by_removed p))
+          | Some "blocking_added" ->
+              payload Github_api.Webhook_issue_dependencies_blocking_added.jsont
+                body (fun p ->
+                  Issue_dependencies (Issue_dependencies.Blocking_added p))
+          | Some "blocking_removed" ->
+              payload
+                Github_api.Webhook_issue_dependencies_blocking_removed.jsont
+                body (fun p ->
+                  Issue_dependencies (Issue_dependencies.Blocking_removed p))
+          | _ ->
+              other body (fun j ->
+                  Issue_dependencies (Issue_dependencies.Other j)));
+    }
+
+  let issue_relates_to =
+    {
+      event = "issue_relates_to";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "relates_to_added" ->
+              payload Github_api.Webhook_issue_relates_to_added.jsont body
+                (fun p ->
+                  Issue_relates_to (Issue_relates_to.Relates_to_added p))
+          | Some "relates_to_removed" ->
+              payload Github_api.Webhook_issue_relates_to_removed.jsont body
+                (fun p ->
+                  Issue_relates_to (Issue_relates_to.Relates_to_removed p))
+          | _ ->
+              other body (fun j -> Issue_relates_to (Issue_relates_to.Other j)));
+    }
+
+  let issues =
+    {
+      event = "issues";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "assigned" ->
+              payload Github_api.Webhook_issues_assigned.jsont body (fun p ->
+                  Issues (Issues.Assigned p))
+          | Some "closed" ->
+              payload Github_api.Webhook_issues_closed.jsont body (fun p ->
+                  Issues (Issues.Closed p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_issues_deleted.jsont body (fun p ->
+                  Issues (Issues.Deleted p))
+          | Some "demilestoned" ->
+              payload Github_api.Webhook_issues_demilestoned.jsont body
+                (fun p -> Issues (Issues.Demilestoned p))
+          | Some "edited" ->
+              payload Github_api.Webhook_issues_edited.jsont body (fun p ->
+                  Issues (Issues.Edited p))
+          | Some "field_added" ->
+              payload Github_api.Webhook_issues_field_added.jsont body (fun p ->
+                  Issues (Issues.Field_added p))
+          | Some "field_removed" ->
+              payload Github_api.Webhook_issues_field_removed.jsont body
+                (fun p -> Issues (Issues.Field_removed p))
+          | Some "labeled" ->
+              payload Github_api.Webhook_issues_labeled.jsont body (fun p ->
+                  Issues (Issues.Labeled p))
+          | Some "locked" ->
+              payload Github_api.Webhook_issues_locked.jsont body (fun p ->
+                  Issues (Issues.Locked p))
+          | Some "milestoned" ->
+              payload Github_api.Webhook_issues_milestoned.jsont body (fun p ->
+                  Issues (Issues.Milestoned p))
+          | Some "opened" ->
+              payload Github_api.Webhook_issues_opened.jsont body (fun p ->
+                  Issues (Issues.Opened p))
+          | Some "pinned" ->
+              payload Github_api.Webhook_issues_pinned.jsont body (fun p ->
+                  Issues (Issues.Pinned p))
+          | Some "reopened" ->
+              payload Github_api.Webhook_issues_reopened.jsont body (fun p ->
+                  Issues (Issues.Reopened p))
+          | Some "status_changed" ->
+              payload Github_api.Webhook_issues_status_changed.jsont body
+                (fun p -> Issues (Issues.Status_changed p))
+          | Some "transferred" ->
+              payload Github_api.Webhook_issues_transferred.jsont body (fun p ->
+                  Issues (Issues.Transferred p))
+          | Some "typed" ->
+              payload Github_api.Webhook_issues_typed.jsont body (fun p ->
+                  Issues (Issues.Typed p))
+          | Some "unassigned" ->
+              payload Github_api.Webhook_issues_unassigned.jsont body (fun p ->
+                  Issues (Issues.Unassigned p))
+          | Some "unlabeled" ->
+              payload Github_api.Webhook_issues_unlabeled.jsont body (fun p ->
+                  Issues (Issues.Unlabeled p))
+          | Some "unlocked" ->
+              payload Github_api.Webhook_issues_unlocked.jsont body (fun p ->
+                  Issues (Issues.Unlocked p))
+          | Some "unpinned" ->
+              payload Github_api.Webhook_issues_unpinned.jsont body (fun p ->
+                  Issues (Issues.Unpinned p))
+          | Some "untyped" ->
+              payload Github_api.Webhook_issues_untyped.jsont body (fun p ->
+                  Issues (Issues.Untyped p))
+          | _ -> other body (fun j -> Issues (Issues.Other j)));
+    }
+
+  let label =
+    {
+      event = "label";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "archived" ->
+              payload Github_api.Webhook_label_archived.jsont body (fun p ->
+                  Label (Label.Archived p))
+          | Some "created" ->
+              payload Github_api.Webhook_label_created.jsont body (fun p ->
+                  Label (Label.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_label_deleted.jsont body (fun p ->
+                  Label (Label.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_label_edited.jsont body (fun p ->
+                  Label (Label.Edited p))
+          | Some "unarchived" ->
+              payload Github_api.Webhook_label_unarchived.jsont body (fun p ->
+                  Label (Label.Unarchived p))
+          | _ -> other body (fun j -> Label (Label.Other j)));
+    }
+
+  let marketplace_purchase =
+    {
+      event = "marketplace_purchase";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "cancelled" ->
+              payload Github_api.Webhook_marketplace_purchase_cancelled.jsont
+                body (fun p ->
+                  Marketplace_purchase (Marketplace_purchase.Cancelled p))
+          | Some "changed" ->
+              payload Github_api.Webhook_marketplace_purchase_changed.jsont body
+                (fun p -> Marketplace_purchase (Marketplace_purchase.Changed p))
+          | Some "pending_change" ->
+              payload
+                Github_api.Webhook_marketplace_purchase_pending_change.jsont
+                body (fun p ->
+                  Marketplace_purchase (Marketplace_purchase.Pending_change p))
+          | Some "pending_change_cancelled" ->
+              payload
+                Github_api.Webhook_marketplace_purchase_pending_change_cancelled
+                .jsont body (fun p ->
+                  Marketplace_purchase
+                    (Marketplace_purchase.Pending_change_cancelled p))
+          | Some "purchased" ->
+              payload Github_api.Webhook_marketplace_purchase_purchased.jsont
+                body (fun p ->
+                  Marketplace_purchase (Marketplace_purchase.Purchased p))
+          | _ ->
+              other body (fun j ->
+                  Marketplace_purchase (Marketplace_purchase.Other j)));
+    }
+
+  let member =
+    {
+      event = "member";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "added" ->
+              payload Github_api.Webhook_member_added.jsont body (fun p ->
+                  Member (Member.Added p))
+          | Some "edited" ->
+              payload Github_api.Webhook_member_edited.jsont body (fun p ->
+                  Member (Member.Edited p))
+          | Some "removed" ->
+              payload Github_api.Webhook_member_removed.jsont body (fun p ->
+                  Member (Member.Removed p))
+          | _ -> other body (fun j -> Member (Member.Other j)));
+    }
+
+  let membership =
+    {
+      event = "membership";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "added" ->
+              payload Github_api.Webhook_membership_added.jsont body (fun p ->
+                  Membership (Membership.Added p))
+          | Some "removed" ->
+              payload Github_api.Webhook_membership_removed.jsont body (fun p ->
+                  Membership (Membership.Removed p))
+          | _ -> other body (fun j -> Membership (Membership.Other j)));
+    }
+
+  let merge_group =
+    {
+      event = "merge_group";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "checks_requested" ->
+              payload Github_api.Webhook_merge_group_checks_requested.jsont body
+                (fun p -> Merge_group (Merge_group.Checks_requested p))
+          | Some "destroyed" ->
+              payload Github_api.Webhook_merge_group_destroyed.jsont body
+                (fun p -> Merge_group (Merge_group.Destroyed p))
+          | _ -> other body (fun j -> Merge_group (Merge_group.Other j)));
+    }
+
+  let meta =
+    {
+      event = "meta";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "deleted" ->
+              payload Github_api.Webhook_meta_deleted.jsont body (fun p ->
+                  Meta (Meta.Deleted p))
+          | _ -> other body (fun j -> Meta (Meta.Other j)));
+    }
+
+  let milestone =
+    {
+      event = "milestone";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "closed" ->
+              payload Github_api.Webhook_milestone_closed.jsont body (fun p ->
+                  Milestone (Milestone.Closed p))
+          | Some "created" ->
+              payload Github_api.Webhook_milestone_created.jsont body (fun p ->
+                  Milestone (Milestone.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_milestone_deleted.jsont body (fun p ->
+                  Milestone (Milestone.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_milestone_edited.jsont body (fun p ->
+                  Milestone (Milestone.Edited p))
+          | Some "opened" ->
+              payload Github_api.Webhook_milestone_opened.jsont body (fun p ->
+                  Milestone (Milestone.Opened p))
+          | _ -> other body (fun j -> Milestone (Milestone.Other j)));
+    }
+
+  let org_block =
+    {
+      event = "org_block";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "blocked" ->
+              payload Github_api.Webhook_org_block_blocked.jsont body (fun p ->
+                  Org_block (Org_block.Blocked p))
+          | Some "unblocked" ->
+              payload Github_api.Webhook_org_block_unblocked.jsont body
+                (fun p -> Org_block (Org_block.Unblocked p))
+          | _ -> other body (fun j -> Org_block (Org_block.Other j)));
+    }
+
+  let organization =
+    {
+      event = "organization";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "deleted" ->
+              payload Github_api.Webhook_organization_deleted.jsont body
+                (fun p -> Organization (Organization.Deleted p))
+          | Some "member_added" ->
+              payload Github_api.Webhook_organization_member_added.jsont body
+                (fun p -> Organization (Organization.Member_added p))
+          | Some "member_invited" ->
+              payload Github_api.Webhook_organization_member_invited.jsont body
+                (fun p -> Organization (Organization.Member_invited p))
+          | Some "member_removed" ->
+              payload Github_api.Webhook_organization_member_removed.jsont body
+                (fun p -> Organization (Organization.Member_removed p))
+          | Some "renamed" ->
+              payload Github_api.Webhook_organization_renamed.jsont body
+                (fun p -> Organization (Organization.Renamed p))
+          | _ -> other body (fun j -> Organization (Organization.Other j)));
+    }
+
+  let package =
+    {
+      event = "package";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "published" ->
+              payload Github_api.Webhook_package_published.jsont body (fun p ->
+                  Package (Package.Published p))
+          | Some "updated" ->
+              payload Github_api.Webhook_package_updated.jsont body (fun p ->
+                  Package (Package.Updated p))
+          | _ -> other body (fun j -> Package (Package.Other j)));
+    }
+
+  let page_build =
+    {
+      event = "page_build";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_page_build.jsont body (fun p ->
+              Page_build p));
+    }
+
+  let personal_access_token_request =
+    {
+      event = "personal_access_token_request";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "approved" ->
+              payload
+                Github_api.Webhook_personal_access_token_request_approved.jsont
+                body (fun p ->
+                  Personal_access_token_request
+                    (Personal_access_token_request.Approved p))
+          | Some "cancelled" ->
+              payload
+                Github_api.Webhook_personal_access_token_request_cancelled.jsont
+                body (fun p ->
+                  Personal_access_token_request
+                    (Personal_access_token_request.Cancelled p))
+          | Some "created" ->
+              payload
+                Github_api.Webhook_personal_access_token_request_created.jsont
+                body (fun p ->
+                  Personal_access_token_request
+                    (Personal_access_token_request.Created p))
+          | Some "denied" ->
+              payload
+                Github_api.Webhook_personal_access_token_request_denied.jsont
+                body (fun p ->
+                  Personal_access_token_request
+                    (Personal_access_token_request.Denied p))
+          | _ ->
+              other body (fun j ->
+                  Personal_access_token_request
+                    (Personal_access_token_request.Other j)));
+    }
+
+  let ping =
+    {
+      event = "ping";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_ping.jsont body (fun p -> Ping p));
+    }
+
+  let project =
+    {
+      event = "project";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "closed" ->
+              payload Github_api.Webhook_project_closed.jsont body (fun p ->
+                  Project (Project.Closed p))
+          | Some "created" ->
+              payload Github_api.Webhook_project_created.jsont body (fun p ->
+                  Project (Project.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_project_deleted.jsont body (fun p ->
+                  Project (Project.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_project_edited.jsont body (fun p ->
+                  Project (Project.Edited p))
+          | Some "reopened" ->
+              payload Github_api.Webhook_project_reopened.jsont body (fun p ->
+                  Project (Project.Reopened p))
+          | _ -> other body (fun j -> Project (Project.Other j)));
+    }
+
+  let project_card =
+    {
+      event = "project_card";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "converted" ->
+              payload Github_api.Webhook_project_card_converted.jsont body
+                (fun p -> Project_card (Project_card.Converted p))
+          | Some "created" ->
+              payload Github_api.Webhook_project_card_created.jsont body
+                (fun p -> Project_card (Project_card.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_project_card_deleted.jsont body
+                (fun p -> Project_card (Project_card.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_project_card_edited.jsont body
+                (fun p -> Project_card (Project_card.Edited p))
+          | Some "moved" ->
+              payload Github_api.Webhook_project_card_moved.jsont body (fun p ->
+                  Project_card (Project_card.Moved p))
+          | _ -> other body (fun j -> Project_card (Project_card.Other j)));
+    }
+
+  let project_column =
+    {
+      event = "project_column";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_project_column_created.jsont body
+                (fun p -> Project_column (Project_column.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_project_column_deleted.jsont body
+                (fun p -> Project_column (Project_column.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_project_column_edited.jsont body
+                (fun p -> Project_column (Project_column.Edited p))
+          | Some "moved" ->
+              payload Github_api.Webhook_project_column_moved.jsont body
+                (fun p -> Project_column (Project_column.Moved p))
+          | _ -> other body (fun j -> Project_column (Project_column.Other j)));
+    }
+
+  let projects_v2 =
+    {
+      event = "projects_v2";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "closed" ->
+              payload Github_api.Webhook_projects_v2_project_closed.jsont body
+                (fun p -> Projects_v2 (Projects_v2.Closed p))
+          | Some "created" ->
+              payload Github_api.Webhook_projects_v2_project_created.jsont body
+                (fun p -> Projects_v2 (Projects_v2.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_projects_v2_project_deleted.jsont body
+                (fun p -> Projects_v2 (Projects_v2.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_projects_v2_project_edited.jsont body
+                (fun p -> Projects_v2 (Projects_v2.Edited p))
+          | Some "reopened" ->
+              payload Github_api.Webhook_projects_v2_project_reopened.jsont body
+                (fun p -> Projects_v2 (Projects_v2.Reopened p))
+          | _ -> other body (fun j -> Projects_v2 (Projects_v2.Other j)));
+    }
+
+  let projects_v2_item =
+    {
+      event = "projects_v2_item";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "archived" ->
+              payload Github_api.Webhook_projects_v2_item_archived.jsont body
+                (fun p -> Projects_v2_item (Projects_v2_item.Archived p))
+          | Some "converted" ->
+              payload Github_api.Webhook_projects_v2_item_converted.jsont body
+                (fun p -> Projects_v2_item (Projects_v2_item.Converted p))
+          | Some "created" ->
+              payload Github_api.Webhook_projects_v2_item_created.jsont body
+                (fun p -> Projects_v2_item (Projects_v2_item.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_projects_v2_item_deleted.jsont body
+                (fun p -> Projects_v2_item (Projects_v2_item.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_projects_v2_item_edited.jsont body
+                (fun p -> Projects_v2_item (Projects_v2_item.Edited p))
+          | Some "reordered" ->
+              payload Github_api.Webhook_projects_v2_item_reordered.jsont body
+                (fun p -> Projects_v2_item (Projects_v2_item.Reordered p))
+          | Some "restored" ->
+              payload Github_api.Webhook_projects_v2_item_restored.jsont body
+                (fun p -> Projects_v2_item (Projects_v2_item.Restored p))
+          | _ ->
+              other body (fun j -> Projects_v2_item (Projects_v2_item.Other j)));
+    }
+
+  let projects_v2_status_update =
+    {
+      event = "projects_v2_status_update";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_projects_v2_status_update_created.jsont
+                body (fun p ->
+                  Projects_v2_status_update
+                    (Projects_v2_status_update.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_projects_v2_status_update_deleted.jsont
+                body (fun p ->
+                  Projects_v2_status_update
+                    (Projects_v2_status_update.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_projects_v2_status_update_edited.jsont
+                body (fun p ->
+                  Projects_v2_status_update (Projects_v2_status_update.Edited p))
+          | _ ->
+              other body (fun j ->
+                  Projects_v2_status_update (Projects_v2_status_update.Other j)));
+    }
+
+  let public =
+    {
+      event = "public";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_public.jsont body (fun p -> Public p));
+    }
+
+  let pull_request =
+    {
+      event = "pull_request";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "assigned" ->
+              payload Github_api.Webhook_pull_request_assigned.jsont body
+                (fun p -> Pull_request (Pull_request.Assigned p))
+          | Some "auto_merge_disabled" ->
+              payload Github_api.Webhook_pull_request_auto_merge_disabled.jsont
+                body (fun p ->
+                  Pull_request (Pull_request.Auto_merge_disabled p))
+          | Some "auto_merge_enabled" ->
+              payload Github_api.Webhook_pull_request_auto_merge_enabled.jsont
+                body (fun p -> Pull_request (Pull_request.Auto_merge_enabled p))
+          | Some "closed" ->
+              payload Github_api.Webhook_pull_request_closed.jsont body
+                (fun p -> Pull_request (Pull_request.Closed p))
+          | Some "converted_to_draft" ->
+              payload Github_api.Webhook_pull_request_converted_to_draft.jsont
+                body (fun p -> Pull_request (Pull_request.Converted_to_draft p))
+          | Some "demilestoned" ->
+              payload Github_api.Webhook_pull_request_demilestoned.jsont body
+                (fun p -> Pull_request (Pull_request.Demilestoned p))
+          | Some "dequeued" ->
+              payload Github_api.Webhook_pull_request_dequeued.jsont body
+                (fun p -> Pull_request (Pull_request.Dequeued p))
+          | Some "edited" ->
+              payload Github_api.Webhook_pull_request_edited.jsont body
+                (fun p -> Pull_request (Pull_request.Edited p))
+          | Some "enqueued" ->
+              payload Github_api.Webhook_pull_request_enqueued.jsont body
+                (fun p -> Pull_request (Pull_request.Enqueued p))
+          | Some "labeled" ->
+              payload Github_api.Webhook_pull_request_labeled.jsont body
+                (fun p -> Pull_request (Pull_request.Labeled p))
+          | Some "locked" ->
+              payload Github_api.Webhook_pull_request_locked.jsont body
+                (fun p -> Pull_request (Pull_request.Locked p))
+          | Some "milestoned" ->
+              payload Github_api.Webhook_pull_request_milestoned.jsont body
+                (fun p -> Pull_request (Pull_request.Milestoned p))
+          | Some "opened" ->
+              payload Github_api.Webhook_pull_request_opened.jsont body
+                (fun p -> Pull_request (Pull_request.Opened p))
+          | Some "ready_for_review" ->
+              payload Github_api.Webhook_pull_request_ready_for_review.jsont
+                body (fun p -> Pull_request (Pull_request.Ready_for_review p))
+          | Some "reopened" ->
+              payload Github_api.Webhook_pull_request_reopened.jsont body
+                (fun p -> Pull_request (Pull_request.Reopened p))
+          | Some "review_request_removed" ->
+              payload
+                Github_api.Webhook_pull_request_review_request_removed.jsont
+                body (fun p ->
+                  Pull_request (Pull_request.Review_request_removed p))
+          | Some "review_requested" ->
+              payload Github_api.Webhook_pull_request_review_requested.jsont
+                body (fun p -> Pull_request (Pull_request.Review_requested p))
+          | Some "stacked" ->
+              payload Github_api.Webhook_pull_request_stacked.jsont body
+                (fun p -> Pull_request (Pull_request.Stacked p))
+          | Some "synchronize" ->
+              payload Github_api.Webhook_pull_request_synchronize.jsont body
+                (fun p -> Pull_request (Pull_request.Synchronize p))
+          | Some "unassigned" ->
+              payload Github_api.Webhook_pull_request_unassigned.jsont body
+                (fun p -> Pull_request (Pull_request.Unassigned p))
+          | Some "unlabeled" ->
+              payload Github_api.Webhook_pull_request_unlabeled.jsont body
+                (fun p -> Pull_request (Pull_request.Unlabeled p))
+          | Some "unlocked" ->
+              payload Github_api.Webhook_pull_request_unlocked.jsont body
+                (fun p -> Pull_request (Pull_request.Unlocked p))
+          | _ -> other body (fun j -> Pull_request (Pull_request.Other j)));
+    }
+
+  let pull_request_review =
+    {
+      event = "pull_request_review";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "dismissed" ->
+              payload Github_api.Webhook_pull_request_review_dismissed.jsont
+                body (fun p ->
+                  Pull_request_review (Pull_request_review.Dismissed p))
+          | Some "edited" ->
+              payload Github_api.Webhook_pull_request_review_edited.jsont body
+                (fun p -> Pull_request_review (Pull_request_review.Edited p))
+          | Some "submitted" ->
+              payload Github_api.Webhook_pull_request_review_submitted.jsont
+                body (fun p ->
+                  Pull_request_review (Pull_request_review.Submitted p))
+          | _ ->
+              other body (fun j ->
+                  Pull_request_review (Pull_request_review.Other j)));
+    }
+
+  let pull_request_review_comment =
+    {
+      event = "pull_request_review_comment";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload
+                Github_api.Webhook_pull_request_review_comment_created.jsont
+                body (fun p ->
+                  Pull_request_review_comment
+                    (Pull_request_review_comment.Created p))
+          | Some "deleted" ->
+              payload
+                Github_api.Webhook_pull_request_review_comment_deleted.jsont
+                body (fun p ->
+                  Pull_request_review_comment
+                    (Pull_request_review_comment.Deleted p))
+          | Some "edited" ->
+              payload
+                Github_api.Webhook_pull_request_review_comment_edited.jsont body
+                (fun p ->
+                  Pull_request_review_comment
+                    (Pull_request_review_comment.Edited p))
+          | _ ->
+              other body (fun j ->
+                  Pull_request_review_comment
+                    (Pull_request_review_comment.Other j)));
+    }
+
+  let pull_request_review_thread =
+    {
+      event = "pull_request_review_thread";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "resolved" ->
+              payload
+                Github_api.Webhook_pull_request_review_thread_resolved.jsont
+                body (fun p ->
+                  Pull_request_review_thread
+                    (Pull_request_review_thread.Resolved p))
+          | Some "unresolved" ->
+              payload
+                Github_api.Webhook_pull_request_review_thread_unresolved.jsont
+                body (fun p ->
+                  Pull_request_review_thread
+                    (Pull_request_review_thread.Unresolved p))
+          | _ ->
+              other body (fun j ->
+                  Pull_request_review_thread
+                    (Pull_request_review_thread.Other j)));
+    }
+
+  let push =
+    {
+      event = "push";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_push.jsont body (fun p -> Push p));
+    }
+
+  let registry_package =
+    {
+      event = "registry_package";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "published" ->
+              payload Github_api.Webhook_registry_package_published.jsont body
+                (fun p -> Registry_package (Registry_package.Published p))
+          | Some "updated" ->
+              payload Github_api.Webhook_registry_package_updated.jsont body
+                (fun p -> Registry_package (Registry_package.Updated p))
+          | _ ->
+              other body (fun j -> Registry_package (Registry_package.Other j)));
+    }
+
+  let release =
+    {
+      event = "release";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_release_created.jsont body (fun p ->
+                  Release (Release.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_release_deleted.jsont body (fun p ->
+                  Release (Release.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_release_edited.jsont body (fun p ->
+                  Release (Release.Edited p))
+          | Some "prereleased" ->
+              payload Github_api.Webhook_release_prereleased.jsont body
+                (fun p -> Release (Release.Prereleased p))
+          | Some "published" ->
+              payload Github_api.Webhook_release_published.jsont body (fun p ->
+                  Release (Release.Published p))
+          | Some "released" ->
+              payload Github_api.Webhook_release_released.jsont body (fun p ->
+                  Release (Release.Released p))
+          | Some "unpublished" ->
+              payload Github_api.Webhook_release_unpublished.jsont body
+                (fun p -> Release (Release.Unpublished p))
+          | _ -> other body (fun j -> Release (Release.Other j)));
+    }
+
+  let repository =
+    {
+      event = "repository";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "archived" ->
+              payload Github_api.Webhook_repository_archived.jsont body
+                (fun p -> Repository (Repository.Archived p))
+          | Some "created" ->
+              payload Github_api.Webhook_repository_created.jsont body (fun p ->
+                  Repository (Repository.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_repository_deleted.jsont body (fun p ->
+                  Repository (Repository.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_repository_edited.jsont body (fun p ->
+                  Repository (Repository.Edited p))
+          | Some "privatized" ->
+              payload Github_api.Webhook_repository_privatized.jsont body
+                (fun p -> Repository (Repository.Privatized p))
+          | Some "publicized" ->
+              payload Github_api.Webhook_repository_publicized.jsont body
+                (fun p -> Repository (Repository.Publicized p))
+          | Some "renamed" ->
+              payload Github_api.Webhook_repository_renamed.jsont body (fun p ->
+                  Repository (Repository.Renamed p))
+          | Some "transferred" ->
+              payload Github_api.Webhook_repository_transferred.jsont body
+                (fun p -> Repository (Repository.Transferred p))
+          | Some "unarchived" ->
+              payload Github_api.Webhook_repository_unarchived.jsont body
+                (fun p -> Repository (Repository.Unarchived p))
+          | _ -> other body (fun j -> Repository (Repository.Other j)));
+    }
+
+  let repository_advisory =
+    {
+      event = "repository_advisory";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "published" ->
+              payload Github_api.Webhook_repository_advisory_published.jsont
+                body (fun p ->
+                  Repository_advisory (Repository_advisory.Published p))
+          | Some "reported" ->
+              payload Github_api.Webhook_repository_advisory_reported.jsont body
+                (fun p -> Repository_advisory (Repository_advisory.Reported p))
+          | _ ->
+              other body (fun j ->
+                  Repository_advisory (Repository_advisory.Other j)));
+    }
+
+  let repository_dispatch =
+    {
+      event = "repository_dispatch";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_repository_dispatch_sample.jsont body
+            (fun p -> Repository_dispatch p));
+    }
+
+  let repository_import =
+    {
+      event = "repository_import";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_repository_import.jsont body (fun p ->
+              Repository_import p));
+    }
+
+  let repository_ruleset =
+    {
+      event = "repository_ruleset";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_repository_ruleset_created.jsont body
+                (fun p -> Repository_ruleset (Repository_ruleset.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_repository_ruleset_deleted.jsont body
+                (fun p -> Repository_ruleset (Repository_ruleset.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_repository_ruleset_edited.jsont body
+                (fun p -> Repository_ruleset (Repository_ruleset.Edited p))
+          | _ ->
+              other body (fun j ->
+                  Repository_ruleset (Repository_ruleset.Other j)));
+    }
+
+  let repository_vulnerability_alert =
+    {
+      event = "repository_vulnerability_alert";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "create" ->
+              payload
+                Github_api.Webhook_repository_vulnerability_alert_create.jsont
+                body (fun p ->
+                  Repository_vulnerability_alert
+                    (Repository_vulnerability_alert.Create p))
+          | Some "dismiss" ->
+              payload
+                Github_api.Webhook_repository_vulnerability_alert_dismiss.jsont
+                body (fun p ->
+                  Repository_vulnerability_alert
+                    (Repository_vulnerability_alert.Dismiss p))
+          | Some "reopen" ->
+              payload
+                Github_api.Webhook_repository_vulnerability_alert_reopen.jsont
+                body (fun p ->
+                  Repository_vulnerability_alert
+                    (Repository_vulnerability_alert.Reopen p))
+          | Some "resolve" ->
+              payload
+                Github_api.Webhook_repository_vulnerability_alert_resolve.jsont
+                body (fun p ->
+                  Repository_vulnerability_alert
+                    (Repository_vulnerability_alert.Resolve p))
+          | _ ->
+              other body (fun j ->
+                  Repository_vulnerability_alert
+                    (Repository_vulnerability_alert.Other j)));
+    }
+
+  let secret_scanning_alert =
+    {
+      event = "secret_scanning_alert";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "assigned" ->
+              payload Github_api.Webhook_secret_scanning_alert_assigned.jsont
+                body (fun p ->
+                  Secret_scanning_alert (Secret_scanning_alert.Assigned p))
+          | Some "created" ->
+              payload Github_api.Webhook_secret_scanning_alert_created.jsont
+                body (fun p ->
+                  Secret_scanning_alert (Secret_scanning_alert.Created p))
+          | Some "metadata_created" ->
+              payload
+                Github_api.Webhook_secret_scanning_alert_metadata_created.jsont
+                body (fun p ->
+                  Secret_scanning_alert
+                    (Secret_scanning_alert.Metadata_created p))
+          | Some "metadata_removed" ->
+              payload
+                Github_api.Webhook_secret_scanning_alert_metadata_removed.jsont
+                body (fun p ->
+                  Secret_scanning_alert
+                    (Secret_scanning_alert.Metadata_removed p))
+          | Some "publicly_leaked" ->
+              payload
+                Github_api.Webhook_secret_scanning_alert_publicly_leaked.jsont
+                body (fun p ->
+                  Secret_scanning_alert
+                    (Secret_scanning_alert.Publicly_leaked p))
+          | Some "reopened" ->
+              payload Github_api.Webhook_secret_scanning_alert_reopened.jsont
+                body (fun p ->
+                  Secret_scanning_alert (Secret_scanning_alert.Reopened p))
+          | Some "resolved" ->
+              payload Github_api.Webhook_secret_scanning_alert_resolved.jsont
+                body (fun p ->
+                  Secret_scanning_alert (Secret_scanning_alert.Resolved p))
+          | Some "unassigned" ->
+              payload Github_api.Webhook_secret_scanning_alert_unassigned.jsont
+                body (fun p ->
+                  Secret_scanning_alert (Secret_scanning_alert.Unassigned p))
+          | Some "validated" ->
+              payload Github_api.Webhook_secret_scanning_alert_validated.jsont
+                body (fun p ->
+                  Secret_scanning_alert (Secret_scanning_alert.Validated p))
+          | _ ->
+              other body (fun j ->
+                  Secret_scanning_alert (Secret_scanning_alert.Other j)));
+    }
+
+  let secret_scanning_alert_location =
+    {
+      event = "secret_scanning_alert_location";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload
+                Github_api.Webhook_secret_scanning_alert_location_created.jsont
+                body (fun p ->
+                  Secret_scanning_alert_location
+                    (Secret_scanning_alert_location.Created p))
+          | _ ->
+              other body (fun j ->
+                  Secret_scanning_alert_location
+                    (Secret_scanning_alert_location.Other j)));
+    }
+
+  let secret_scanning_scan =
+    {
+      event = "secret_scanning_scan";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "completed" ->
+              payload Github_api.Webhook_secret_scanning_scan_completed.jsont
+                body (fun p ->
+                  Secret_scanning_scan (Secret_scanning_scan.Completed p))
+          | _ ->
+              other body (fun j ->
+                  Secret_scanning_scan (Secret_scanning_scan.Other j)));
+    }
+
+  let security_advisory =
+    {
+      event = "security_advisory";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "published" ->
+              payload Github_api.Webhook_security_advisory_published.jsont body
+                (fun p -> Security_advisory (Security_advisory.Published p))
+          | Some "updated" ->
+              payload Github_api.Webhook_security_advisory_updated.jsont body
+                (fun p -> Security_advisory (Security_advisory.Updated p))
+          | Some "withdrawn" ->
+              payload Github_api.Webhook_security_advisory_withdrawn.jsont body
+                (fun p -> Security_advisory (Security_advisory.Withdrawn p))
+          | _ ->
+              other body (fun j ->
+                  Security_advisory (Security_advisory.Other j)));
+    }
+
+  let security_and_analysis =
+    {
+      event = "security_and_analysis";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_security_and_analysis.jsont body (fun p ->
+              Security_and_analysis p));
+    }
+
+  let sponsorship =
+    {
+      event = "sponsorship";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "cancelled" ->
+              payload Github_api.Webhook_sponsorship_cancelled.jsont body
+                (fun p -> Sponsorship (Sponsorship.Cancelled p))
+          | Some "created" ->
+              payload Github_api.Webhook_sponsorship_created.jsont body
+                (fun p -> Sponsorship (Sponsorship.Created p))
+          | Some "edited" ->
+              payload Github_api.Webhook_sponsorship_edited.jsont body (fun p ->
+                  Sponsorship (Sponsorship.Edited p))
+          | Some "pending_cancellation" ->
+              payload Github_api.Webhook_sponsorship_pending_cancellation.jsont
+                body (fun p -> Sponsorship (Sponsorship.Pending_cancellation p))
+          | Some "pending_tier_change" ->
+              payload Github_api.Webhook_sponsorship_pending_tier_change.jsont
+                body (fun p -> Sponsorship (Sponsorship.Pending_tier_change p))
+          | Some "tier_changed" ->
+              payload Github_api.Webhook_sponsorship_tier_changed.jsont body
+                (fun p -> Sponsorship (Sponsorship.Tier_changed p))
+          | _ -> other body (fun j -> Sponsorship (Sponsorship.Other j)));
+    }
+
+  let star =
+    {
+      event = "star";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "created" ->
+              payload Github_api.Webhook_star_created.jsont body (fun p ->
+                  Star (Star.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_star_deleted.jsont body (fun p ->
+                  Star (Star.Deleted p))
+          | _ -> other body (fun j -> Star (Star.Other j)));
+    }
+
+  let status =
+    {
+      event = "status";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_status.jsont body (fun p -> Status p));
+    }
+
+  let sub_issues =
+    {
+      event = "sub_issues";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "parent_issue_added" ->
+              payload Github_api.Webhook_sub_issues_parent_issue_added.jsont
+                body (fun p -> Sub_issues (Sub_issues.Parent_issue_added p))
+          | Some "parent_issue_removed" ->
+              payload Github_api.Webhook_sub_issues_parent_issue_removed.jsont
+                body (fun p -> Sub_issues (Sub_issues.Parent_issue_removed p))
+          | Some "sub_issue_added" ->
+              payload Github_api.Webhook_sub_issues_sub_issue_added.jsont body
+                (fun p -> Sub_issues (Sub_issues.Sub_issue_added p))
+          | Some "sub_issue_removed" ->
+              payload Github_api.Webhook_sub_issues_sub_issue_removed.jsont body
+                (fun p -> Sub_issues (Sub_issues.Sub_issue_removed p))
+          | _ -> other body (fun j -> Sub_issues (Sub_issues.Other j)));
+    }
+
+  let team =
+    {
+      event = "team";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "added_to_repository" ->
+              payload Github_api.Webhook_team_added_to_repository.jsont body
+                (fun p -> Team (Team.Added_to_repository p))
+          | Some "created" ->
+              payload Github_api.Webhook_team_created.jsont body (fun p ->
+                  Team (Team.Created p))
+          | Some "deleted" ->
+              payload Github_api.Webhook_team_deleted.jsont body (fun p ->
+                  Team (Team.Deleted p))
+          | Some "edited" ->
+              payload Github_api.Webhook_team_edited.jsont body (fun p ->
+                  Team (Team.Edited p))
+          | Some "removed_from_repository" ->
+              payload Github_api.Webhook_team_removed_from_repository.jsont body
+                (fun p -> Team (Team.Removed_from_repository p))
+          | _ -> other body (fun j -> Team (Team.Other j)));
+    }
+
+  let team_add =
+    {
+      event = "team_add";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_team_add.jsont body (fun p -> Team_add p));
+    }
+
+  let watch =
+    {
+      event = "watch";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "started" ->
+              payload Github_api.Webhook_watch_started.jsont body (fun p ->
+                  Watch (Watch.Started p))
+          | _ -> other body (fun j -> Watch (Watch.Other j)));
+    }
+
+  let workflow_dispatch =
+    {
+      event = "workflow_dispatch";
+      decode =
+        (fun _ body ->
+          payload Github_api.Webhook_workflow_dispatch.jsont body (fun p ->
+              Workflow_dispatch p));
+    }
+
+  let workflow_job =
+    {
+      event = "workflow_job";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "completed" ->
+              payload Github_api.Webhook_workflow_job_completed.jsont body
+                (fun p -> Workflow_job (Workflow_job.Completed p))
+          | Some "in_progress" ->
+              payload Github_api.Webhook_workflow_job_in_progress.jsont body
+                (fun p -> Workflow_job (Workflow_job.In_progress p))
+          | Some "queued" ->
+              payload Github_api.Webhook_workflow_job_queued.jsont body
+                (fun p -> Workflow_job (Workflow_job.Queued p))
+          | Some "waiting" ->
+              payload Github_api.Webhook_workflow_job_waiting.jsont body
+                (fun p -> Workflow_job (Workflow_job.Waiting p))
+          | _ -> other body (fun j -> Workflow_job (Workflow_job.Other j)));
+    }
+
+  let workflow_run =
+    {
+      event = "workflow_run";
+      decode =
+        (fun action body ->
+          match action with
+          | Some "completed" ->
+              payload Github_api.Webhook_workflow_run_completed.jsont body
+                (fun p -> Workflow_run (Workflow_run.Completed p))
+          | Some "in_progress" ->
+              payload Github_api.Webhook_workflow_run_in_progress.jsont body
+                (fun p -> Workflow_run (Workflow_run.In_progress p))
+          | Some "requested" ->
+              payload Github_api.Webhook_workflow_run_requested.jsont body
+                (fun p -> Workflow_run (Workflow_run.Requested p))
+          | _ -> other body (fun j -> Workflow_run (Workflow_run.Other j)));
+    }
+end
+
+let decode_only decoders ~event body =
+  match List.find_opt (fun (d : decoder) -> d.event = event) decoders with
+  | Some d -> d.decode (action_of_text body) body
+  | None -> other body (fun j -> Other (event, j))
+
 let decode ~event body =
-  match (event, action_of_text body) with
-  | "branch_protection_configuration", Some "disabled" ->
-      payload Github_api.Webhook_branch_protection_configuration_disabled.jsont
-        body (fun p ->
-          Branch_protection_configuration
-            (Branch_protection_configuration.Disabled p))
-  | "branch_protection_configuration", Some "enabled" ->
-      payload Github_api.Webhook_branch_protection_configuration_enabled.jsont
-        body (fun p ->
-          Branch_protection_configuration
-            (Branch_protection_configuration.Enabled p))
-  | "branch_protection_configuration", _ ->
-      other body (fun j ->
-          Branch_protection_configuration
-            (Branch_protection_configuration.Other j))
-  | "branch_protection_rule", Some "created" ->
-      payload Github_api.Webhook_branch_protection_rule_created.jsont body
-        (fun p -> Branch_protection_rule (Branch_protection_rule.Created p))
-  | "branch_protection_rule", Some "deleted" ->
-      payload Github_api.Webhook_branch_protection_rule_deleted.jsont body
-        (fun p -> Branch_protection_rule (Branch_protection_rule.Deleted p))
-  | "branch_protection_rule", Some "edited" ->
-      payload Github_api.Webhook_branch_protection_rule_edited.jsont body
-        (fun p -> Branch_protection_rule (Branch_protection_rule.Edited p))
-  | "branch_protection_rule", _ ->
-      other body (fun j ->
-          Branch_protection_rule (Branch_protection_rule.Other j))
-  | "check_run", Some "completed" ->
-      payload Github_api.Webhook_check_run_completed.jsont body (fun p ->
-          Check_run (Check_run.Completed p))
-  | "check_run", Some "created" ->
-      payload Github_api.Webhook_check_run_created.jsont body (fun p ->
-          Check_run (Check_run.Created p))
-  | "check_run", Some "requested_action" ->
-      payload Github_api.Webhook_check_run_requested_action.jsont body (fun p ->
-          Check_run (Check_run.Requested_action p))
-  | "check_run", Some "rerequested" ->
-      payload Github_api.Webhook_check_run_rerequested.jsont body (fun p ->
-          Check_run (Check_run.Rerequested p))
-  | "check_run", _ -> other body (fun j -> Check_run (Check_run.Other j))
-  | "check_suite", Some "completed" ->
-      payload Github_api.Webhook_check_suite_completed.jsont body (fun p ->
-          Check_suite (Check_suite.Completed p))
-  | "check_suite", Some "requested" ->
-      payload Github_api.Webhook_check_suite_requested.jsont body (fun p ->
-          Check_suite (Check_suite.Requested p))
-  | "check_suite", Some "rerequested" ->
-      payload Github_api.Webhook_check_suite_rerequested.jsont body (fun p ->
-          Check_suite (Check_suite.Rerequested p))
-  | "check_suite", _ -> other body (fun j -> Check_suite (Check_suite.Other j))
-  | "code_scanning_alert", Some "appeared_in_branch" ->
-      payload Github_api.Webhook_code_scanning_alert_appeared_in_branch.jsont
-        body (fun p ->
-          Code_scanning_alert (Code_scanning_alert.Appeared_in_branch p))
-  | "code_scanning_alert", Some "closed_by_user" ->
-      payload Github_api.Webhook_code_scanning_alert_closed_by_user.jsont body
-        (fun p -> Code_scanning_alert (Code_scanning_alert.Closed_by_user p))
-  | "code_scanning_alert", Some "created" ->
-      payload Github_api.Webhook_code_scanning_alert_created.jsont body
-        (fun p -> Code_scanning_alert (Code_scanning_alert.Created p))
-  | "code_scanning_alert", Some "fixed" ->
-      payload Github_api.Webhook_code_scanning_alert_fixed.jsont body (fun p ->
-          Code_scanning_alert (Code_scanning_alert.Fixed p))
-  | "code_scanning_alert", Some "reopened" ->
-      payload Github_api.Webhook_code_scanning_alert_reopened.jsont body
-        (fun p -> Code_scanning_alert (Code_scanning_alert.Reopened p))
-  | "code_scanning_alert", Some "reopened_by_user" ->
-      payload Github_api.Webhook_code_scanning_alert_reopened_by_user.jsont body
-        (fun p -> Code_scanning_alert (Code_scanning_alert.Reopened_by_user p))
-  | "code_scanning_alert", Some "updated_assignment" ->
-      payload Github_api.Webhook_code_scanning_alert_updated_assignment.jsont
-        body (fun p ->
-          Code_scanning_alert (Code_scanning_alert.Updated_assignment p))
-  | "code_scanning_alert", _ ->
-      other body (fun j -> Code_scanning_alert (Code_scanning_alert.Other j))
-  | "commit_comment", Some "created" ->
-      payload Github_api.Webhook_commit_comment_created.jsont body (fun p ->
-          Commit_comment (Commit_comment.Created p))
-  | "commit_comment", _ ->
-      other body (fun j -> Commit_comment (Commit_comment.Other j))
-  | "create", _ ->
-      payload Github_api.Webhook_create.jsont body (fun p -> Create p)
-  | "custom_property", Some "created" ->
-      payload Github_api.Webhook_custom_property_created.jsont body (fun p ->
-          Custom_property (Custom_property.Created p))
-  | "custom_property", Some "deleted" ->
-      payload Github_api.Webhook_custom_property_deleted.jsont body (fun p ->
-          Custom_property (Custom_property.Deleted p))
-  | "custom_property", Some "promote_to_enterprise" ->
-      payload Github_api.Webhook_custom_property_promoted_to_enterprise.jsont
-        body (fun p ->
-          Custom_property (Custom_property.Promote_to_enterprise p))
-  | "custom_property", Some "updated" ->
-      payload Github_api.Webhook_custom_property_updated.jsont body (fun p ->
-          Custom_property (Custom_property.Updated p))
-  | "custom_property", _ ->
-      other body (fun j -> Custom_property (Custom_property.Other j))
-  | "custom_property_values", Some "updated" ->
-      payload Github_api.Webhook_custom_property_values_updated.jsont body
-        (fun p -> Custom_property_values (Custom_property_values.Updated p))
-  | "custom_property_values", _ ->
-      other body (fun j ->
-          Custom_property_values (Custom_property_values.Other j))
-  | "delete", _ ->
-      payload Github_api.Webhook_delete.jsont body (fun p -> Delete p)
-  | "dependabot_alert", Some "assignees_changed" ->
-      payload Github_api.Webhook_dependabot_alert_assignees_changed.jsont body
-        (fun p -> Dependabot_alert (Dependabot_alert.Assignees_changed p))
-  | "dependabot_alert", Some "auto_dismissed" ->
-      payload Github_api.Webhook_dependabot_alert_auto_dismissed.jsont body
-        (fun p -> Dependabot_alert (Dependabot_alert.Auto_dismissed p))
-  | "dependabot_alert", Some "auto_reopened" ->
-      payload Github_api.Webhook_dependabot_alert_auto_reopened.jsont body
-        (fun p -> Dependabot_alert (Dependabot_alert.Auto_reopened p))
-  | "dependabot_alert", Some "created" ->
-      payload Github_api.Webhook_dependabot_alert_created.jsont body (fun p ->
-          Dependabot_alert (Dependabot_alert.Created p))
-  | "dependabot_alert", Some "dismissed" ->
-      payload Github_api.Webhook_dependabot_alert_dismissed.jsont body (fun p ->
-          Dependabot_alert (Dependabot_alert.Dismissed p))
-  | "dependabot_alert", Some "fixed" ->
-      payload Github_api.Webhook_dependabot_alert_fixed.jsont body (fun p ->
-          Dependabot_alert (Dependabot_alert.Fixed p))
-  | "dependabot_alert", Some "reintroduced" ->
-      payload Github_api.Webhook_dependabot_alert_reintroduced.jsont body
-        (fun p -> Dependabot_alert (Dependabot_alert.Reintroduced p))
-  | "dependabot_alert", Some "reopened" ->
-      payload Github_api.Webhook_dependabot_alert_reopened.jsont body (fun p ->
-          Dependabot_alert (Dependabot_alert.Reopened p))
-  | "dependabot_alert", Some "withdrawn" ->
-      payload Github_api.Webhook_dependabot_alert_withdrawn.jsont body (fun p ->
-          Dependabot_alert (Dependabot_alert.Withdrawn p))
-  | "dependabot_alert", _ ->
-      other body (fun j -> Dependabot_alert (Dependabot_alert.Other j))
-  | "deploy_key", Some "created" ->
-      payload Github_api.Webhook_deploy_key_created.jsont body (fun p ->
-          Deploy_key (Deploy_key.Created p))
-  | "deploy_key", Some "deleted" ->
-      payload Github_api.Webhook_deploy_key_deleted.jsont body (fun p ->
-          Deploy_key (Deploy_key.Deleted p))
-  | "deploy_key", _ -> other body (fun j -> Deploy_key (Deploy_key.Other j))
-  | "deployment", Some "created" ->
-      payload Github_api.Webhook_deployment_created.jsont body (fun p ->
-          Deployment (Deployment.Created p))
-  | "deployment", _ -> other body (fun j -> Deployment (Deployment.Other j))
-  | "deployment_protection_rule", Some "requested" ->
-      payload Github_api.Webhook_deployment_protection_rule_requested.jsont body
-        (fun p ->
-          Deployment_protection_rule (Deployment_protection_rule.Requested p))
-  | "deployment_protection_rule", _ ->
-      other body (fun j ->
-          Deployment_protection_rule (Deployment_protection_rule.Other j))
-  | "deployment_review", Some "approved" ->
-      payload Github_api.Webhook_deployment_review_approved.jsont body (fun p ->
-          Deployment_review (Deployment_review.Approved p))
-  | "deployment_review", Some "rejected" ->
-      payload Github_api.Webhook_deployment_review_rejected.jsont body (fun p ->
-          Deployment_review (Deployment_review.Rejected p))
-  | "deployment_review", Some "requested" ->
-      payload Github_api.Webhook_deployment_review_requested.jsont body
-        (fun p -> Deployment_review (Deployment_review.Requested p))
-  | "deployment_review", _ ->
-      other body (fun j -> Deployment_review (Deployment_review.Other j))
-  | "deployment_status", Some "created" ->
-      payload Github_api.Webhook_deployment_status_created.jsont body (fun p ->
-          Deployment_status (Deployment_status.Created p))
-  | "deployment_status", _ ->
-      other body (fun j -> Deployment_status (Deployment_status.Other j))
-  | "discussion", Some "answered" ->
-      payload Github_api.Webhook_discussion_answered.jsont body (fun p ->
-          Discussion (Discussion.Answered p))
-  | "discussion", Some "category_changed" ->
-      payload Github_api.Webhook_discussion_category_changed.jsont body
-        (fun p -> Discussion (Discussion.Category_changed p))
-  | "discussion", Some "closed" ->
-      payload Github_api.Webhook_discussion_closed.jsont body (fun p ->
-          Discussion (Discussion.Closed p))
-  | "discussion", Some "created" ->
-      payload Github_api.Webhook_discussion_created.jsont body (fun p ->
-          Discussion (Discussion.Created p))
-  | "discussion", Some "deleted" ->
-      payload Github_api.Webhook_discussion_deleted.jsont body (fun p ->
-          Discussion (Discussion.Deleted p))
-  | "discussion", Some "edited" ->
-      payload Github_api.Webhook_discussion_edited.jsont body (fun p ->
-          Discussion (Discussion.Edited p))
-  | "discussion", Some "labeled" ->
-      payload Github_api.Webhook_discussion_labeled.jsont body (fun p ->
-          Discussion (Discussion.Labeled p))
-  | "discussion", Some "locked" ->
-      payload Github_api.Webhook_discussion_locked.jsont body (fun p ->
-          Discussion (Discussion.Locked p))
-  | "discussion", Some "pinned" ->
-      payload Github_api.Webhook_discussion_pinned.jsont body (fun p ->
-          Discussion (Discussion.Pinned p))
-  | "discussion", Some "reopened" ->
-      payload Github_api.Webhook_discussion_reopened.jsont body (fun p ->
-          Discussion (Discussion.Reopened p))
-  | "discussion", Some "transferred" ->
-      payload Github_api.Webhook_discussion_transferred.jsont body (fun p ->
-          Discussion (Discussion.Transferred p))
-  | "discussion", Some "unanswered" ->
-      payload Github_api.Webhook_discussion_unanswered.jsont body (fun p ->
-          Discussion (Discussion.Unanswered p))
-  | "discussion", Some "unlabeled" ->
-      payload Github_api.Webhook_discussion_unlabeled.jsont body (fun p ->
-          Discussion (Discussion.Unlabeled p))
-  | "discussion", Some "unlocked" ->
-      payload Github_api.Webhook_discussion_unlocked.jsont body (fun p ->
-          Discussion (Discussion.Unlocked p))
-  | "discussion", Some "unpinned" ->
-      payload Github_api.Webhook_discussion_unpinned.jsont body (fun p ->
-          Discussion (Discussion.Unpinned p))
-  | "discussion", _ -> other body (fun j -> Discussion (Discussion.Other j))
-  | "discussion_comment", Some "created" ->
-      payload Github_api.Webhook_discussion_comment_created.jsont body (fun p ->
-          Discussion_comment (Discussion_comment.Created p))
-  | "discussion_comment", Some "deleted" ->
-      payload Github_api.Webhook_discussion_comment_deleted.jsont body (fun p ->
-          Discussion_comment (Discussion_comment.Deleted p))
-  | "discussion_comment", Some "edited" ->
-      payload Github_api.Webhook_discussion_comment_edited.jsont body (fun p ->
-          Discussion_comment (Discussion_comment.Edited p))
-  | "discussion_comment", _ ->
-      other body (fun j -> Discussion_comment (Discussion_comment.Other j))
-  | "fork", _ -> payload Github_api.Webhook_fork.jsont body (fun p -> Fork p)
-  | "github_app_authorization", Some "revoked" ->
-      payload Github_api.Webhook_github_app_authorization_revoked.jsont body
-        (fun p -> Github_app_authorization (Github_app_authorization.Revoked p))
-  | "github_app_authorization", _ ->
-      other body (fun j ->
-          Github_app_authorization (Github_app_authorization.Other j))
-  | "gollum", _ ->
-      payload Github_api.Webhook_gollum.jsont body (fun p -> Gollum p)
-  | "installation", Some "created" ->
-      payload Github_api.Webhook_installation_created.jsont body (fun p ->
-          Installation (Installation.Created p))
-  | "installation", Some "deleted" ->
-      payload Github_api.Webhook_installation_deleted.jsont body (fun p ->
-          Installation (Installation.Deleted p))
-  | "installation", Some "new_permissions_accepted" ->
-      payload Github_api.Webhook_installation_new_permissions_accepted.jsont
-        body (fun p -> Installation (Installation.New_permissions_accepted p))
-  | "installation", Some "suspend" ->
-      payload Github_api.Webhook_installation_suspend.jsont body (fun p ->
-          Installation (Installation.Suspend p))
-  | "installation", Some "unsuspend" ->
-      payload Github_api.Webhook_installation_unsuspend.jsont body (fun p ->
-          Installation (Installation.Unsuspend p))
-  | "installation", _ ->
-      other body (fun j -> Installation (Installation.Other j))
-  | "installation_repositories", Some "added" ->
-      payload Github_api.Webhook_installation_repositories_added.jsont body
-        (fun p -> Installation_repositories (Installation_repositories.Added p))
-  | "installation_repositories", Some "removed" ->
-      payload Github_api.Webhook_installation_repositories_removed.jsont body
-        (fun p ->
-          Installation_repositories (Installation_repositories.Removed p))
-  | "installation_repositories", _ ->
-      other body (fun j ->
-          Installation_repositories (Installation_repositories.Other j))
-  | "installation_target", Some "renamed" ->
-      payload Github_api.Webhook_installation_target_renamed.jsont body
-        (fun p -> Installation_target (Installation_target.Renamed p))
-  | "installation_target", _ ->
-      other body (fun j -> Installation_target (Installation_target.Other j))
-  | "issue_comment", Some "created" ->
-      payload Github_api.Webhook_issue_comment_created.jsont body (fun p ->
-          Issue_comment (Issue_comment.Created p))
-  | "issue_comment", Some "deleted" ->
-      payload Github_api.Webhook_issue_comment_deleted.jsont body (fun p ->
-          Issue_comment (Issue_comment.Deleted p))
-  | "issue_comment", Some "edited" ->
-      payload Github_api.Webhook_issue_comment_edited.jsont body (fun p ->
-          Issue_comment (Issue_comment.Edited p))
-  | "issue_comment", Some "pinned" ->
-      payload Github_api.Webhook_issue_comment_pinned.jsont body (fun p ->
-          Issue_comment (Issue_comment.Pinned p))
-  | "issue_comment", Some "unpinned" ->
-      payload Github_api.Webhook_issue_comment_unpinned.jsont body (fun p ->
-          Issue_comment (Issue_comment.Unpinned p))
-  | "issue_comment", _ ->
-      other body (fun j -> Issue_comment (Issue_comment.Other j))
-  | "issue_dependencies", Some "blocked_by_added" ->
-      payload Github_api.Webhook_issue_dependencies_blocked_by_added.jsont body
-        (fun p -> Issue_dependencies (Issue_dependencies.Blocked_by_added p))
-  | "issue_dependencies", Some "blocked_by_removed" ->
-      payload Github_api.Webhook_issue_dependencies_blocked_by_removed.jsont
-        body (fun p ->
-          Issue_dependencies (Issue_dependencies.Blocked_by_removed p))
-  | "issue_dependencies", Some "blocking_added" ->
-      payload Github_api.Webhook_issue_dependencies_blocking_added.jsont body
-        (fun p -> Issue_dependencies (Issue_dependencies.Blocking_added p))
-  | "issue_dependencies", Some "blocking_removed" ->
-      payload Github_api.Webhook_issue_dependencies_blocking_removed.jsont body
-        (fun p -> Issue_dependencies (Issue_dependencies.Blocking_removed p))
-  | "issue_dependencies", _ ->
-      other body (fun j -> Issue_dependencies (Issue_dependencies.Other j))
-  | "issue_relates_to", Some "relates_to_added" ->
-      payload Github_api.Webhook_issue_relates_to_added.jsont body (fun p ->
-          Issue_relates_to (Issue_relates_to.Relates_to_added p))
-  | "issue_relates_to", Some "relates_to_removed" ->
-      payload Github_api.Webhook_issue_relates_to_removed.jsont body (fun p ->
-          Issue_relates_to (Issue_relates_to.Relates_to_removed p))
-  | "issue_relates_to", _ ->
-      other body (fun j -> Issue_relates_to (Issue_relates_to.Other j))
-  | "issues", Some "assigned" ->
-      payload Github_api.Webhook_issues_assigned.jsont body (fun p ->
-          Issues (Issues.Assigned p))
-  | "issues", Some "closed" ->
-      payload Github_api.Webhook_issues_closed.jsont body (fun p ->
-          Issues (Issues.Closed p))
-  | "issues", Some "deleted" ->
-      payload Github_api.Webhook_issues_deleted.jsont body (fun p ->
-          Issues (Issues.Deleted p))
-  | "issues", Some "demilestoned" ->
-      payload Github_api.Webhook_issues_demilestoned.jsont body (fun p ->
-          Issues (Issues.Demilestoned p))
-  | "issues", Some "edited" ->
-      payload Github_api.Webhook_issues_edited.jsont body (fun p ->
-          Issues (Issues.Edited p))
-  | "issues", Some "field_added" ->
-      payload Github_api.Webhook_issues_field_added.jsont body (fun p ->
-          Issues (Issues.Field_added p))
-  | "issues", Some "field_removed" ->
-      payload Github_api.Webhook_issues_field_removed.jsont body (fun p ->
-          Issues (Issues.Field_removed p))
-  | "issues", Some "labeled" ->
-      payload Github_api.Webhook_issues_labeled.jsont body (fun p ->
-          Issues (Issues.Labeled p))
-  | "issues", Some "locked" ->
-      payload Github_api.Webhook_issues_locked.jsont body (fun p ->
-          Issues (Issues.Locked p))
-  | "issues", Some "milestoned" ->
-      payload Github_api.Webhook_issues_milestoned.jsont body (fun p ->
-          Issues (Issues.Milestoned p))
-  | "issues", Some "opened" ->
-      payload Github_api.Webhook_issues_opened.jsont body (fun p ->
-          Issues (Issues.Opened p))
-  | "issues", Some "pinned" ->
-      payload Github_api.Webhook_issues_pinned.jsont body (fun p ->
-          Issues (Issues.Pinned p))
-  | "issues", Some "reopened" ->
-      payload Github_api.Webhook_issues_reopened.jsont body (fun p ->
-          Issues (Issues.Reopened p))
-  | "issues", Some "status_changed" ->
-      payload Github_api.Webhook_issues_status_changed.jsont body (fun p ->
-          Issues (Issues.Status_changed p))
-  | "issues", Some "transferred" ->
-      payload Github_api.Webhook_issues_transferred.jsont body (fun p ->
-          Issues (Issues.Transferred p))
-  | "issues", Some "typed" ->
-      payload Github_api.Webhook_issues_typed.jsont body (fun p ->
-          Issues (Issues.Typed p))
-  | "issues", Some "unassigned" ->
-      payload Github_api.Webhook_issues_unassigned.jsont body (fun p ->
-          Issues (Issues.Unassigned p))
-  | "issues", Some "unlabeled" ->
-      payload Github_api.Webhook_issues_unlabeled.jsont body (fun p ->
-          Issues (Issues.Unlabeled p))
-  | "issues", Some "unlocked" ->
-      payload Github_api.Webhook_issues_unlocked.jsont body (fun p ->
-          Issues (Issues.Unlocked p))
-  | "issues", Some "unpinned" ->
-      payload Github_api.Webhook_issues_unpinned.jsont body (fun p ->
-          Issues (Issues.Unpinned p))
-  | "issues", Some "untyped" ->
-      payload Github_api.Webhook_issues_untyped.jsont body (fun p ->
-          Issues (Issues.Untyped p))
-  | "issues", _ -> other body (fun j -> Issues (Issues.Other j))
-  | "label", Some "archived" ->
-      payload Github_api.Webhook_label_archived.jsont body (fun p ->
-          Label (Label.Archived p))
-  | "label", Some "created" ->
-      payload Github_api.Webhook_label_created.jsont body (fun p ->
-          Label (Label.Created p))
-  | "label", Some "deleted" ->
-      payload Github_api.Webhook_label_deleted.jsont body (fun p ->
-          Label (Label.Deleted p))
-  | "label", Some "edited" ->
-      payload Github_api.Webhook_label_edited.jsont body (fun p ->
-          Label (Label.Edited p))
-  | "label", Some "unarchived" ->
-      payload Github_api.Webhook_label_unarchived.jsont body (fun p ->
-          Label (Label.Unarchived p))
-  | "label", _ -> other body (fun j -> Label (Label.Other j))
-  | "marketplace_purchase", Some "cancelled" ->
-      payload Github_api.Webhook_marketplace_purchase_cancelled.jsont body
-        (fun p -> Marketplace_purchase (Marketplace_purchase.Cancelled p))
-  | "marketplace_purchase", Some "changed" ->
-      payload Github_api.Webhook_marketplace_purchase_changed.jsont body
-        (fun p -> Marketplace_purchase (Marketplace_purchase.Changed p))
-  | "marketplace_purchase", Some "pending_change" ->
-      payload Github_api.Webhook_marketplace_purchase_pending_change.jsont body
-        (fun p -> Marketplace_purchase (Marketplace_purchase.Pending_change p))
-  | "marketplace_purchase", Some "pending_change_cancelled" ->
-      payload
-        Github_api.Webhook_marketplace_purchase_pending_change_cancelled.jsont
-        body (fun p ->
-          Marketplace_purchase (Marketplace_purchase.Pending_change_cancelled p))
-  | "marketplace_purchase", Some "purchased" ->
-      payload Github_api.Webhook_marketplace_purchase_purchased.jsont body
-        (fun p -> Marketplace_purchase (Marketplace_purchase.Purchased p))
-  | "marketplace_purchase", _ ->
-      other body (fun j -> Marketplace_purchase (Marketplace_purchase.Other j))
-  | "member", Some "added" ->
-      payload Github_api.Webhook_member_added.jsont body (fun p ->
-          Member (Member.Added p))
-  | "member", Some "edited" ->
-      payload Github_api.Webhook_member_edited.jsont body (fun p ->
-          Member (Member.Edited p))
-  | "member", Some "removed" ->
-      payload Github_api.Webhook_member_removed.jsont body (fun p ->
-          Member (Member.Removed p))
-  | "member", _ -> other body (fun j -> Member (Member.Other j))
-  | "membership", Some "added" ->
-      payload Github_api.Webhook_membership_added.jsont body (fun p ->
-          Membership (Membership.Added p))
-  | "membership", Some "removed" ->
-      payload Github_api.Webhook_membership_removed.jsont body (fun p ->
-          Membership (Membership.Removed p))
-  | "membership", _ -> other body (fun j -> Membership (Membership.Other j))
-  | "merge_group", Some "checks_requested" ->
-      payload Github_api.Webhook_merge_group_checks_requested.jsont body
-        (fun p -> Merge_group (Merge_group.Checks_requested p))
-  | "merge_group", Some "destroyed" ->
-      payload Github_api.Webhook_merge_group_destroyed.jsont body (fun p ->
-          Merge_group (Merge_group.Destroyed p))
-  | "merge_group", _ -> other body (fun j -> Merge_group (Merge_group.Other j))
-  | "meta", Some "deleted" ->
-      payload Github_api.Webhook_meta_deleted.jsont body (fun p ->
-          Meta (Meta.Deleted p))
-  | "meta", _ -> other body (fun j -> Meta (Meta.Other j))
-  | "milestone", Some "closed" ->
-      payload Github_api.Webhook_milestone_closed.jsont body (fun p ->
-          Milestone (Milestone.Closed p))
-  | "milestone", Some "created" ->
-      payload Github_api.Webhook_milestone_created.jsont body (fun p ->
-          Milestone (Milestone.Created p))
-  | "milestone", Some "deleted" ->
-      payload Github_api.Webhook_milestone_deleted.jsont body (fun p ->
-          Milestone (Milestone.Deleted p))
-  | "milestone", Some "edited" ->
-      payload Github_api.Webhook_milestone_edited.jsont body (fun p ->
-          Milestone (Milestone.Edited p))
-  | "milestone", Some "opened" ->
-      payload Github_api.Webhook_milestone_opened.jsont body (fun p ->
-          Milestone (Milestone.Opened p))
-  | "milestone", _ -> other body (fun j -> Milestone (Milestone.Other j))
-  | "org_block", Some "blocked" ->
-      payload Github_api.Webhook_org_block_blocked.jsont body (fun p ->
-          Org_block (Org_block.Blocked p))
-  | "org_block", Some "unblocked" ->
-      payload Github_api.Webhook_org_block_unblocked.jsont body (fun p ->
-          Org_block (Org_block.Unblocked p))
-  | "org_block", _ -> other body (fun j -> Org_block (Org_block.Other j))
-  | "organization", Some "deleted" ->
-      payload Github_api.Webhook_organization_deleted.jsont body (fun p ->
-          Organization (Organization.Deleted p))
-  | "organization", Some "member_added" ->
-      payload Github_api.Webhook_organization_member_added.jsont body (fun p ->
-          Organization (Organization.Member_added p))
-  | "organization", Some "member_invited" ->
-      payload Github_api.Webhook_organization_member_invited.jsont body
-        (fun p -> Organization (Organization.Member_invited p))
-  | "organization", Some "member_removed" ->
-      payload Github_api.Webhook_organization_member_removed.jsont body
-        (fun p -> Organization (Organization.Member_removed p))
-  | "organization", Some "renamed" ->
-      payload Github_api.Webhook_organization_renamed.jsont body (fun p ->
-          Organization (Organization.Renamed p))
-  | "organization", _ ->
-      other body (fun j -> Organization (Organization.Other j))
-  | "package", Some "published" ->
-      payload Github_api.Webhook_package_published.jsont body (fun p ->
-          Package (Package.Published p))
-  | "package", Some "updated" ->
-      payload Github_api.Webhook_package_updated.jsont body (fun p ->
-          Package (Package.Updated p))
-  | "package", _ -> other body (fun j -> Package (Package.Other j))
-  | "page_build", _ ->
-      payload Github_api.Webhook_page_build.jsont body (fun p -> Page_build p)
-  | "personal_access_token_request", Some "approved" ->
-      payload Github_api.Webhook_personal_access_token_request_approved.jsont
-        body (fun p ->
-          Personal_access_token_request
-            (Personal_access_token_request.Approved p))
-  | "personal_access_token_request", Some "cancelled" ->
-      payload Github_api.Webhook_personal_access_token_request_cancelled.jsont
-        body (fun p ->
-          Personal_access_token_request
-            (Personal_access_token_request.Cancelled p))
-  | "personal_access_token_request", Some "created" ->
-      payload Github_api.Webhook_personal_access_token_request_created.jsont
-        body (fun p ->
-          Personal_access_token_request
-            (Personal_access_token_request.Created p))
-  | "personal_access_token_request", Some "denied" ->
-      payload Github_api.Webhook_personal_access_token_request_denied.jsont body
-        (fun p ->
-          Personal_access_token_request (Personal_access_token_request.Denied p))
-  | "personal_access_token_request", _ ->
-      other body (fun j ->
-          Personal_access_token_request (Personal_access_token_request.Other j))
-  | "ping", _ -> payload Github_api.Webhook_ping.jsont body (fun p -> Ping p)
-  | "project", Some "closed" ->
-      payload Github_api.Webhook_project_closed.jsont body (fun p ->
-          Project (Project.Closed p))
-  | "project", Some "created" ->
-      payload Github_api.Webhook_project_created.jsont body (fun p ->
-          Project (Project.Created p))
-  | "project", Some "deleted" ->
-      payload Github_api.Webhook_project_deleted.jsont body (fun p ->
-          Project (Project.Deleted p))
-  | "project", Some "edited" ->
-      payload Github_api.Webhook_project_edited.jsont body (fun p ->
-          Project (Project.Edited p))
-  | "project", Some "reopened" ->
-      payload Github_api.Webhook_project_reopened.jsont body (fun p ->
-          Project (Project.Reopened p))
-  | "project", _ -> other body (fun j -> Project (Project.Other j))
-  | "project_card", Some "converted" ->
-      payload Github_api.Webhook_project_card_converted.jsont body (fun p ->
-          Project_card (Project_card.Converted p))
-  | "project_card", Some "created" ->
-      payload Github_api.Webhook_project_card_created.jsont body (fun p ->
-          Project_card (Project_card.Created p))
-  | "project_card", Some "deleted" ->
-      payload Github_api.Webhook_project_card_deleted.jsont body (fun p ->
-          Project_card (Project_card.Deleted p))
-  | "project_card", Some "edited" ->
-      payload Github_api.Webhook_project_card_edited.jsont body (fun p ->
-          Project_card (Project_card.Edited p))
-  | "project_card", Some "moved" ->
-      payload Github_api.Webhook_project_card_moved.jsont body (fun p ->
-          Project_card (Project_card.Moved p))
-  | "project_card", _ ->
-      other body (fun j -> Project_card (Project_card.Other j))
-  | "project_column", Some "created" ->
-      payload Github_api.Webhook_project_column_created.jsont body (fun p ->
-          Project_column (Project_column.Created p))
-  | "project_column", Some "deleted" ->
-      payload Github_api.Webhook_project_column_deleted.jsont body (fun p ->
-          Project_column (Project_column.Deleted p))
-  | "project_column", Some "edited" ->
-      payload Github_api.Webhook_project_column_edited.jsont body (fun p ->
-          Project_column (Project_column.Edited p))
-  | "project_column", Some "moved" ->
-      payload Github_api.Webhook_project_column_moved.jsont body (fun p ->
-          Project_column (Project_column.Moved p))
-  | "project_column", _ ->
-      other body (fun j -> Project_column (Project_column.Other j))
-  | "projects_v2", Some "closed" ->
-      payload Github_api.Webhook_projects_v2_project_closed.jsont body (fun p ->
-          Projects_v2 (Projects_v2.Closed p))
-  | "projects_v2", Some "created" ->
-      payload Github_api.Webhook_projects_v2_project_created.jsont body
-        (fun p -> Projects_v2 (Projects_v2.Created p))
-  | "projects_v2", Some "deleted" ->
-      payload Github_api.Webhook_projects_v2_project_deleted.jsont body
-        (fun p -> Projects_v2 (Projects_v2.Deleted p))
-  | "projects_v2", Some "edited" ->
-      payload Github_api.Webhook_projects_v2_project_edited.jsont body (fun p ->
-          Projects_v2 (Projects_v2.Edited p))
-  | "projects_v2", Some "reopened" ->
-      payload Github_api.Webhook_projects_v2_project_reopened.jsont body
-        (fun p -> Projects_v2 (Projects_v2.Reopened p))
-  | "projects_v2", _ -> other body (fun j -> Projects_v2 (Projects_v2.Other j))
-  | "projects_v2_item", Some "archived" ->
-      payload Github_api.Webhook_projects_v2_item_archived.jsont body (fun p ->
-          Projects_v2_item (Projects_v2_item.Archived p))
-  | "projects_v2_item", Some "converted" ->
-      payload Github_api.Webhook_projects_v2_item_converted.jsont body (fun p ->
-          Projects_v2_item (Projects_v2_item.Converted p))
-  | "projects_v2_item", Some "created" ->
-      payload Github_api.Webhook_projects_v2_item_created.jsont body (fun p ->
-          Projects_v2_item (Projects_v2_item.Created p))
-  | "projects_v2_item", Some "deleted" ->
-      payload Github_api.Webhook_projects_v2_item_deleted.jsont body (fun p ->
-          Projects_v2_item (Projects_v2_item.Deleted p))
-  | "projects_v2_item", Some "edited" ->
-      payload Github_api.Webhook_projects_v2_item_edited.jsont body (fun p ->
-          Projects_v2_item (Projects_v2_item.Edited p))
-  | "projects_v2_item", Some "reordered" ->
-      payload Github_api.Webhook_projects_v2_item_reordered.jsont body (fun p ->
-          Projects_v2_item (Projects_v2_item.Reordered p))
-  | "projects_v2_item", Some "restored" ->
-      payload Github_api.Webhook_projects_v2_item_restored.jsont body (fun p ->
-          Projects_v2_item (Projects_v2_item.Restored p))
-  | "projects_v2_item", _ ->
-      other body (fun j -> Projects_v2_item (Projects_v2_item.Other j))
-  | "projects_v2_status_update", Some "created" ->
-      payload Github_api.Webhook_projects_v2_status_update_created.jsont body
-        (fun p ->
-          Projects_v2_status_update (Projects_v2_status_update.Created p))
-  | "projects_v2_status_update", Some "deleted" ->
-      payload Github_api.Webhook_projects_v2_status_update_deleted.jsont body
-        (fun p ->
-          Projects_v2_status_update (Projects_v2_status_update.Deleted p))
-  | "projects_v2_status_update", Some "edited" ->
-      payload Github_api.Webhook_projects_v2_status_update_edited.jsont body
-        (fun p ->
-          Projects_v2_status_update (Projects_v2_status_update.Edited p))
-  | "projects_v2_status_update", _ ->
-      other body (fun j ->
-          Projects_v2_status_update (Projects_v2_status_update.Other j))
-  | "public", _ ->
-      payload Github_api.Webhook_public.jsont body (fun p -> Public p)
-  | "pull_request", Some "assigned" ->
-      payload Github_api.Webhook_pull_request_assigned.jsont body (fun p ->
-          Pull_request (Pull_request.Assigned p))
-  | "pull_request", Some "auto_merge_disabled" ->
-      payload Github_api.Webhook_pull_request_auto_merge_disabled.jsont body
-        (fun p -> Pull_request (Pull_request.Auto_merge_disabled p))
-  | "pull_request", Some "auto_merge_enabled" ->
-      payload Github_api.Webhook_pull_request_auto_merge_enabled.jsont body
-        (fun p -> Pull_request (Pull_request.Auto_merge_enabled p))
-  | "pull_request", Some "closed" ->
-      payload Github_api.Webhook_pull_request_closed.jsont body (fun p ->
-          Pull_request (Pull_request.Closed p))
-  | "pull_request", Some "converted_to_draft" ->
-      payload Github_api.Webhook_pull_request_converted_to_draft.jsont body
-        (fun p -> Pull_request (Pull_request.Converted_to_draft p))
-  | "pull_request", Some "demilestoned" ->
-      payload Github_api.Webhook_pull_request_demilestoned.jsont body (fun p ->
-          Pull_request (Pull_request.Demilestoned p))
-  | "pull_request", Some "dequeued" ->
-      payload Github_api.Webhook_pull_request_dequeued.jsont body (fun p ->
-          Pull_request (Pull_request.Dequeued p))
-  | "pull_request", Some "edited" ->
-      payload Github_api.Webhook_pull_request_edited.jsont body (fun p ->
-          Pull_request (Pull_request.Edited p))
-  | "pull_request", Some "enqueued" ->
-      payload Github_api.Webhook_pull_request_enqueued.jsont body (fun p ->
-          Pull_request (Pull_request.Enqueued p))
-  | "pull_request", Some "labeled" ->
-      payload Github_api.Webhook_pull_request_labeled.jsont body (fun p ->
-          Pull_request (Pull_request.Labeled p))
-  | "pull_request", Some "locked" ->
-      payload Github_api.Webhook_pull_request_locked.jsont body (fun p ->
-          Pull_request (Pull_request.Locked p))
-  | "pull_request", Some "milestoned" ->
-      payload Github_api.Webhook_pull_request_milestoned.jsont body (fun p ->
-          Pull_request (Pull_request.Milestoned p))
-  | "pull_request", Some "opened" ->
-      payload Github_api.Webhook_pull_request_opened.jsont body (fun p ->
-          Pull_request (Pull_request.Opened p))
-  | "pull_request", Some "ready_for_review" ->
-      payload Github_api.Webhook_pull_request_ready_for_review.jsont body
-        (fun p -> Pull_request (Pull_request.Ready_for_review p))
-  | "pull_request", Some "reopened" ->
-      payload Github_api.Webhook_pull_request_reopened.jsont body (fun p ->
-          Pull_request (Pull_request.Reopened p))
-  | "pull_request", Some "review_request_removed" ->
-      payload Github_api.Webhook_pull_request_review_request_removed.jsont body
-        (fun p -> Pull_request (Pull_request.Review_request_removed p))
-  | "pull_request", Some "review_requested" ->
-      payload Github_api.Webhook_pull_request_review_requested.jsont body
-        (fun p -> Pull_request (Pull_request.Review_requested p))
-  | "pull_request", Some "stacked" ->
-      payload Github_api.Webhook_pull_request_stacked.jsont body (fun p ->
-          Pull_request (Pull_request.Stacked p))
-  | "pull_request", Some "synchronize" ->
-      payload Github_api.Webhook_pull_request_synchronize.jsont body (fun p ->
-          Pull_request (Pull_request.Synchronize p))
-  | "pull_request", Some "unassigned" ->
-      payload Github_api.Webhook_pull_request_unassigned.jsont body (fun p ->
-          Pull_request (Pull_request.Unassigned p))
-  | "pull_request", Some "unlabeled" ->
-      payload Github_api.Webhook_pull_request_unlabeled.jsont body (fun p ->
-          Pull_request (Pull_request.Unlabeled p))
-  | "pull_request", Some "unlocked" ->
-      payload Github_api.Webhook_pull_request_unlocked.jsont body (fun p ->
-          Pull_request (Pull_request.Unlocked p))
-  | "pull_request", _ ->
-      other body (fun j -> Pull_request (Pull_request.Other j))
-  | "pull_request_review", Some "dismissed" ->
-      payload Github_api.Webhook_pull_request_review_dismissed.jsont body
-        (fun p -> Pull_request_review (Pull_request_review.Dismissed p))
-  | "pull_request_review", Some "edited" ->
-      payload Github_api.Webhook_pull_request_review_edited.jsont body (fun p ->
-          Pull_request_review (Pull_request_review.Edited p))
-  | "pull_request_review", Some "submitted" ->
-      payload Github_api.Webhook_pull_request_review_submitted.jsont body
-        (fun p -> Pull_request_review (Pull_request_review.Submitted p))
-  | "pull_request_review", _ ->
-      other body (fun j -> Pull_request_review (Pull_request_review.Other j))
-  | "pull_request_review_comment", Some "created" ->
-      payload Github_api.Webhook_pull_request_review_comment_created.jsont body
-        (fun p ->
-          Pull_request_review_comment (Pull_request_review_comment.Created p))
-  | "pull_request_review_comment", Some "deleted" ->
-      payload Github_api.Webhook_pull_request_review_comment_deleted.jsont body
-        (fun p ->
-          Pull_request_review_comment (Pull_request_review_comment.Deleted p))
-  | "pull_request_review_comment", Some "edited" ->
-      payload Github_api.Webhook_pull_request_review_comment_edited.jsont body
-        (fun p ->
-          Pull_request_review_comment (Pull_request_review_comment.Edited p))
-  | "pull_request_review_comment", _ ->
-      other body (fun j ->
-          Pull_request_review_comment (Pull_request_review_comment.Other j))
-  | "pull_request_review_thread", Some "resolved" ->
-      payload Github_api.Webhook_pull_request_review_thread_resolved.jsont body
-        (fun p ->
-          Pull_request_review_thread (Pull_request_review_thread.Resolved p))
-  | "pull_request_review_thread", Some "unresolved" ->
-      payload Github_api.Webhook_pull_request_review_thread_unresolved.jsont
-        body (fun p ->
-          Pull_request_review_thread (Pull_request_review_thread.Unresolved p))
-  | "pull_request_review_thread", _ ->
-      other body (fun j ->
-          Pull_request_review_thread (Pull_request_review_thread.Other j))
-  | "push", _ -> payload Github_api.Webhook_push.jsont body (fun p -> Push p)
-  | "registry_package", Some "published" ->
-      payload Github_api.Webhook_registry_package_published.jsont body (fun p ->
-          Registry_package (Registry_package.Published p))
-  | "registry_package", Some "updated" ->
-      payload Github_api.Webhook_registry_package_updated.jsont body (fun p ->
-          Registry_package (Registry_package.Updated p))
-  | "registry_package", _ ->
-      other body (fun j -> Registry_package (Registry_package.Other j))
-  | "release", Some "created" ->
-      payload Github_api.Webhook_release_created.jsont body (fun p ->
-          Release (Release.Created p))
-  | "release", Some "deleted" ->
-      payload Github_api.Webhook_release_deleted.jsont body (fun p ->
-          Release (Release.Deleted p))
-  | "release", Some "edited" ->
-      payload Github_api.Webhook_release_edited.jsont body (fun p ->
-          Release (Release.Edited p))
-  | "release", Some "prereleased" ->
-      payload Github_api.Webhook_release_prereleased.jsont body (fun p ->
-          Release (Release.Prereleased p))
-  | "release", Some "published" ->
-      payload Github_api.Webhook_release_published.jsont body (fun p ->
-          Release (Release.Published p))
-  | "release", Some "released" ->
-      payload Github_api.Webhook_release_released.jsont body (fun p ->
-          Release (Release.Released p))
-  | "release", Some "unpublished" ->
-      payload Github_api.Webhook_release_unpublished.jsont body (fun p ->
-          Release (Release.Unpublished p))
-  | "release", _ -> other body (fun j -> Release (Release.Other j))
-  | "repository", Some "archived" ->
-      payload Github_api.Webhook_repository_archived.jsont body (fun p ->
-          Repository (Repository.Archived p))
-  | "repository", Some "created" ->
-      payload Github_api.Webhook_repository_created.jsont body (fun p ->
-          Repository (Repository.Created p))
-  | "repository", Some "deleted" ->
-      payload Github_api.Webhook_repository_deleted.jsont body (fun p ->
-          Repository (Repository.Deleted p))
-  | "repository", Some "edited" ->
-      payload Github_api.Webhook_repository_edited.jsont body (fun p ->
-          Repository (Repository.Edited p))
-  | "repository", Some "privatized" ->
-      payload Github_api.Webhook_repository_privatized.jsont body (fun p ->
-          Repository (Repository.Privatized p))
-  | "repository", Some "publicized" ->
-      payload Github_api.Webhook_repository_publicized.jsont body (fun p ->
-          Repository (Repository.Publicized p))
-  | "repository", Some "renamed" ->
-      payload Github_api.Webhook_repository_renamed.jsont body (fun p ->
-          Repository (Repository.Renamed p))
-  | "repository", Some "transferred" ->
-      payload Github_api.Webhook_repository_transferred.jsont body (fun p ->
-          Repository (Repository.Transferred p))
-  | "repository", Some "unarchived" ->
-      payload Github_api.Webhook_repository_unarchived.jsont body (fun p ->
-          Repository (Repository.Unarchived p))
-  | "repository", _ -> other body (fun j -> Repository (Repository.Other j))
-  | "repository_advisory", Some "published" ->
-      payload Github_api.Webhook_repository_advisory_published.jsont body
-        (fun p -> Repository_advisory (Repository_advisory.Published p))
-  | "repository_advisory", Some "reported" ->
-      payload Github_api.Webhook_repository_advisory_reported.jsont body
-        (fun p -> Repository_advisory (Repository_advisory.Reported p))
-  | "repository_advisory", _ ->
-      other body (fun j -> Repository_advisory (Repository_advisory.Other j))
-  | "repository_dispatch", _ ->
-      payload Github_api.Webhook_repository_dispatch_sample.jsont body (fun p ->
-          Repository_dispatch p)
-  | "repository_import", _ ->
-      payload Github_api.Webhook_repository_import.jsont body (fun p ->
-          Repository_import p)
-  | "repository_ruleset", Some "created" ->
-      payload Github_api.Webhook_repository_ruleset_created.jsont body (fun p ->
-          Repository_ruleset (Repository_ruleset.Created p))
-  | "repository_ruleset", Some "deleted" ->
-      payload Github_api.Webhook_repository_ruleset_deleted.jsont body (fun p ->
-          Repository_ruleset (Repository_ruleset.Deleted p))
-  | "repository_ruleset", Some "edited" ->
-      payload Github_api.Webhook_repository_ruleset_edited.jsont body (fun p ->
-          Repository_ruleset (Repository_ruleset.Edited p))
-  | "repository_ruleset", _ ->
-      other body (fun j -> Repository_ruleset (Repository_ruleset.Other j))
-  | "repository_vulnerability_alert", Some "create" ->
-      payload Github_api.Webhook_repository_vulnerability_alert_create.jsont
-        body (fun p ->
-          Repository_vulnerability_alert
-            (Repository_vulnerability_alert.Create p))
-  | "repository_vulnerability_alert", Some "dismiss" ->
-      payload Github_api.Webhook_repository_vulnerability_alert_dismiss.jsont
-        body (fun p ->
-          Repository_vulnerability_alert
-            (Repository_vulnerability_alert.Dismiss p))
-  | "repository_vulnerability_alert", Some "reopen" ->
-      payload Github_api.Webhook_repository_vulnerability_alert_reopen.jsont
-        body (fun p ->
-          Repository_vulnerability_alert
-            (Repository_vulnerability_alert.Reopen p))
-  | "repository_vulnerability_alert", Some "resolve" ->
-      payload Github_api.Webhook_repository_vulnerability_alert_resolve.jsont
-        body (fun p ->
-          Repository_vulnerability_alert
-            (Repository_vulnerability_alert.Resolve p))
-  | "repository_vulnerability_alert", _ ->
-      other body (fun j ->
-          Repository_vulnerability_alert
-            (Repository_vulnerability_alert.Other j))
-  | "secret_scanning_alert", Some "assigned" ->
-      payload Github_api.Webhook_secret_scanning_alert_assigned.jsont body
-        (fun p -> Secret_scanning_alert (Secret_scanning_alert.Assigned p))
-  | "secret_scanning_alert", Some "created" ->
-      payload Github_api.Webhook_secret_scanning_alert_created.jsont body
-        (fun p -> Secret_scanning_alert (Secret_scanning_alert.Created p))
-  | "secret_scanning_alert", Some "metadata_created" ->
-      payload Github_api.Webhook_secret_scanning_alert_metadata_created.jsont
-        body (fun p ->
-          Secret_scanning_alert (Secret_scanning_alert.Metadata_created p))
-  | "secret_scanning_alert", Some "metadata_removed" ->
-      payload Github_api.Webhook_secret_scanning_alert_metadata_removed.jsont
-        body (fun p ->
-          Secret_scanning_alert (Secret_scanning_alert.Metadata_removed p))
-  | "secret_scanning_alert", Some "publicly_leaked" ->
-      payload Github_api.Webhook_secret_scanning_alert_publicly_leaked.jsont
-        body (fun p ->
-          Secret_scanning_alert (Secret_scanning_alert.Publicly_leaked p))
-  | "secret_scanning_alert", Some "reopened" ->
-      payload Github_api.Webhook_secret_scanning_alert_reopened.jsont body
-        (fun p -> Secret_scanning_alert (Secret_scanning_alert.Reopened p))
-  | "secret_scanning_alert", Some "resolved" ->
-      payload Github_api.Webhook_secret_scanning_alert_resolved.jsont body
-        (fun p -> Secret_scanning_alert (Secret_scanning_alert.Resolved p))
-  | "secret_scanning_alert", Some "unassigned" ->
-      payload Github_api.Webhook_secret_scanning_alert_unassigned.jsont body
-        (fun p -> Secret_scanning_alert (Secret_scanning_alert.Unassigned p))
-  | "secret_scanning_alert", Some "validated" ->
-      payload Github_api.Webhook_secret_scanning_alert_validated.jsont body
-        (fun p -> Secret_scanning_alert (Secret_scanning_alert.Validated p))
-  | "secret_scanning_alert", _ ->
-      other body (fun j ->
-          Secret_scanning_alert (Secret_scanning_alert.Other j))
-  | "secret_scanning_alert_location", Some "created" ->
-      payload Github_api.Webhook_secret_scanning_alert_location_created.jsont
-        body (fun p ->
-          Secret_scanning_alert_location
-            (Secret_scanning_alert_location.Created p))
-  | "secret_scanning_alert_location", _ ->
-      other body (fun j ->
-          Secret_scanning_alert_location
-            (Secret_scanning_alert_location.Other j))
-  | "secret_scanning_scan", Some "completed" ->
-      payload Github_api.Webhook_secret_scanning_scan_completed.jsont body
-        (fun p -> Secret_scanning_scan (Secret_scanning_scan.Completed p))
-  | "secret_scanning_scan", _ ->
-      other body (fun j -> Secret_scanning_scan (Secret_scanning_scan.Other j))
-  | "security_advisory", Some "published" ->
-      payload Github_api.Webhook_security_advisory_published.jsont body
-        (fun p -> Security_advisory (Security_advisory.Published p))
-  | "security_advisory", Some "updated" ->
-      payload Github_api.Webhook_security_advisory_updated.jsont body (fun p ->
-          Security_advisory (Security_advisory.Updated p))
-  | "security_advisory", Some "withdrawn" ->
-      payload Github_api.Webhook_security_advisory_withdrawn.jsont body
-        (fun p -> Security_advisory (Security_advisory.Withdrawn p))
-  | "security_advisory", _ ->
-      other body (fun j -> Security_advisory (Security_advisory.Other j))
-  | "security_and_analysis", _ ->
-      payload Github_api.Webhook_security_and_analysis.jsont body (fun p ->
-          Security_and_analysis p)
-  | "sponsorship", Some "cancelled" ->
-      payload Github_api.Webhook_sponsorship_cancelled.jsont body (fun p ->
-          Sponsorship (Sponsorship.Cancelled p))
-  | "sponsorship", Some "created" ->
-      payload Github_api.Webhook_sponsorship_created.jsont body (fun p ->
-          Sponsorship (Sponsorship.Created p))
-  | "sponsorship", Some "edited" ->
-      payload Github_api.Webhook_sponsorship_edited.jsont body (fun p ->
-          Sponsorship (Sponsorship.Edited p))
-  | "sponsorship", Some "pending_cancellation" ->
-      payload Github_api.Webhook_sponsorship_pending_cancellation.jsont body
-        (fun p -> Sponsorship (Sponsorship.Pending_cancellation p))
-  | "sponsorship", Some "pending_tier_change" ->
-      payload Github_api.Webhook_sponsorship_pending_tier_change.jsont body
-        (fun p -> Sponsorship (Sponsorship.Pending_tier_change p))
-  | "sponsorship", Some "tier_changed" ->
-      payload Github_api.Webhook_sponsorship_tier_changed.jsont body (fun p ->
-          Sponsorship (Sponsorship.Tier_changed p))
-  | "sponsorship", _ -> other body (fun j -> Sponsorship (Sponsorship.Other j))
-  | "star", Some "created" ->
-      payload Github_api.Webhook_star_created.jsont body (fun p ->
-          Star (Star.Created p))
-  | "star", Some "deleted" ->
-      payload Github_api.Webhook_star_deleted.jsont body (fun p ->
-          Star (Star.Deleted p))
-  | "star", _ -> other body (fun j -> Star (Star.Other j))
-  | "status", _ ->
-      payload Github_api.Webhook_status.jsont body (fun p -> Status p)
-  | "sub_issues", Some "parent_issue_added" ->
-      payload Github_api.Webhook_sub_issues_parent_issue_added.jsont body
-        (fun p -> Sub_issues (Sub_issues.Parent_issue_added p))
-  | "sub_issues", Some "parent_issue_removed" ->
-      payload Github_api.Webhook_sub_issues_parent_issue_removed.jsont body
-        (fun p -> Sub_issues (Sub_issues.Parent_issue_removed p))
-  | "sub_issues", Some "sub_issue_added" ->
-      payload Github_api.Webhook_sub_issues_sub_issue_added.jsont body (fun p ->
-          Sub_issues (Sub_issues.Sub_issue_added p))
-  | "sub_issues", Some "sub_issue_removed" ->
-      payload Github_api.Webhook_sub_issues_sub_issue_removed.jsont body
-        (fun p -> Sub_issues (Sub_issues.Sub_issue_removed p))
-  | "sub_issues", _ -> other body (fun j -> Sub_issues (Sub_issues.Other j))
-  | "team", Some "added_to_repository" ->
-      payload Github_api.Webhook_team_added_to_repository.jsont body (fun p ->
-          Team (Team.Added_to_repository p))
-  | "team", Some "created" ->
-      payload Github_api.Webhook_team_created.jsont body (fun p ->
-          Team (Team.Created p))
-  | "team", Some "deleted" ->
-      payload Github_api.Webhook_team_deleted.jsont body (fun p ->
-          Team (Team.Deleted p))
-  | "team", Some "edited" ->
-      payload Github_api.Webhook_team_edited.jsont body (fun p ->
-          Team (Team.Edited p))
-  | "team", Some "removed_from_repository" ->
-      payload Github_api.Webhook_team_removed_from_repository.jsont body
-        (fun p -> Team (Team.Removed_from_repository p))
-  | "team", _ -> other body (fun j -> Team (Team.Other j))
-  | "team_add", _ ->
-      payload Github_api.Webhook_team_add.jsont body (fun p -> Team_add p)
-  | "watch", Some "started" ->
-      payload Github_api.Webhook_watch_started.jsont body (fun p ->
-          Watch (Watch.Started p))
-  | "watch", _ -> other body (fun j -> Watch (Watch.Other j))
-  | "workflow_dispatch", _ ->
-      payload Github_api.Webhook_workflow_dispatch.jsont body (fun p ->
-          Workflow_dispatch p)
-  | "workflow_job", Some "completed" ->
-      payload Github_api.Webhook_workflow_job_completed.jsont body (fun p ->
-          Workflow_job (Workflow_job.Completed p))
-  | "workflow_job", Some "in_progress" ->
-      payload Github_api.Webhook_workflow_job_in_progress.jsont body (fun p ->
-          Workflow_job (Workflow_job.In_progress p))
-  | "workflow_job", Some "queued" ->
-      payload Github_api.Webhook_workflow_job_queued.jsont body (fun p ->
-          Workflow_job (Workflow_job.Queued p))
-  | "workflow_job", Some "waiting" ->
-      payload Github_api.Webhook_workflow_job_waiting.jsont body (fun p ->
-          Workflow_job (Workflow_job.Waiting p))
-  | "workflow_job", _ ->
-      other body (fun j -> Workflow_job (Workflow_job.Other j))
-  | "workflow_run", Some "completed" ->
-      payload Github_api.Webhook_workflow_run_completed.jsont body (fun p ->
-          Workflow_run (Workflow_run.Completed p))
-  | "workflow_run", Some "in_progress" ->
-      payload Github_api.Webhook_workflow_run_in_progress.jsont body (fun p ->
-          Workflow_run (Workflow_run.In_progress p))
-  | "workflow_run", Some "requested" ->
-      payload Github_api.Webhook_workflow_run_requested.jsont body (fun p ->
-          Workflow_run (Workflow_run.Requested p))
-  | "workflow_run", _ ->
-      other body (fun j -> Workflow_run (Workflow_run.Other j))
-  | _ -> other body (fun j -> Other (event, j))
+  decode_only
+    Decoder.
+      [
+        branch_protection_configuration;
+        branch_protection_rule;
+        check_run;
+        check_suite;
+        code_scanning_alert;
+        commit_comment;
+        create;
+        custom_property;
+        custom_property_values;
+        delete;
+        dependabot_alert;
+        deploy_key;
+        deployment;
+        deployment_protection_rule;
+        deployment_review;
+        deployment_status;
+        discussion;
+        discussion_comment;
+        fork;
+        github_app_authorization;
+        gollum;
+        installation;
+        installation_repositories;
+        installation_target;
+        issue_comment;
+        issue_dependencies;
+        issue_relates_to;
+        issues;
+        label;
+        marketplace_purchase;
+        member;
+        membership;
+        merge_group;
+        meta;
+        milestone;
+        org_block;
+        organization;
+        package;
+        page_build;
+        personal_access_token_request;
+        ping;
+        project;
+        project_card;
+        project_column;
+        projects_v2;
+        projects_v2_item;
+        projects_v2_status_update;
+        public;
+        pull_request;
+        pull_request_review;
+        pull_request_review_comment;
+        pull_request_review_thread;
+        push;
+        registry_package;
+        release;
+        repository;
+        repository_advisory;
+        repository_dispatch;
+        repository_import;
+        repository_ruleset;
+        repository_vulnerability_alert;
+        secret_scanning_alert;
+        secret_scanning_alert_location;
+        secret_scanning_scan;
+        security_advisory;
+        security_and_analysis;
+        sponsorship;
+        star;
+        status;
+        sub_issues;
+        team;
+        team_add;
+        watch;
+        workflow_dispatch;
+        workflow_job;
+        workflow_run;
+      ]
+    ~event body
 
 let event = function
   | Branch_protection_configuration _ -> "branch_protection_configuration"

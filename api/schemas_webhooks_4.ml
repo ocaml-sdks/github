@@ -12,19 +12,22 @@ module Webhooks_pull_request_5_base_repo_license = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_pull_request_5_base_repo_license"
-      (fun key name node_id spdx_id url -> { key; name; node_id; spdx_id; url })
-    |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "spdx_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.spdx_id)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_pull_request_5_base_repo_license"
+           (fun key name node_id spdx_id url ->
+             { key; name; node_id; spdx_id; url })
+        |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "spdx_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.spdx_id)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key ~name ~node_id ~spdx_id ?url () =
     { key; name; node_id; spdx_id; url }
@@ -34,24 +37,26 @@ module Webhooks_pull_request_5_base_repo_pushed_at = struct
   type t = Int of int64 | Date_time of Ptime.t | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Openapi_runtime.date_time (fun x -> Date_time x);
-        ]
-    in
-    let enc = function
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Date_time x ->
-          Openapi_runtime.Untagged.encode Openapi_runtime.date_time x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Webhooks_pull_request_5_base_repo_pushed_at" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Openapi_runtime.date_time (fun x -> Date_time x);
+             ]
+         in
+         let enc = function
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | Date_time x ->
+               Openapi_runtime.Untagged.encode Openapi_runtime.date_time x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Webhooks_pull_request_5_base_repo_pushed_at" ~dec ~enc
+           Jsont.json))
 end
 
 module Webhooks_pull_request_5_base_repo_visibility = struct
@@ -70,8 +75,10 @@ module Webhooks_pull_request_5_base_repo_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhooks_pull_request_5_base_repo_visibility"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhooks_pull_request_5_base_repo_visibility"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Webhook_issues_opened_changes_old_repository = struct
@@ -175,439 +182,472 @@ module Webhook_issues_opened_changes_old_repository = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_opened_changes_old_repository"
-      (fun
-        allow_auto_merge
-        allow_forking
-        allow_merge_commit
-        allow_rebase_merge
-        allow_squash_merge
-        allow_update_branch
-        archive_url
-        archived
-        assignees_url
-        blobs_url
-        branches_url
-        clone_url
-        collaborators_url
-        comments_url
-        commits_url
-        compare_url
-        contents_url
-        contributors_url
-        created_at
-        custom_properties
-        default_branch
-        delete_branch_on_merge
-        deployments_url
-        description
-        disabled
-        downloads_url
-        events_url
-        fork
-        forks
-        forks_count
-        forks_url
-        full_name
-        git_commits_url
-        git_refs_url
-        git_tags_url
-        git_url
-        has_discussions
-        has_pull_requests
-        pull_request_creation_policy
-        has_downloads
-        has_issues
-        has_pages
-        has_projects
-        has_wiki
-        homepage
-        hooks_url
-        html_url
-        id
-        is_template
-        issue_comment_url
-        issue_events_url
-        issues_url
-        keys_url
-        labels_url
-        language
-        languages_url
-        license
-        master_branch
-        merges_url
-        milestones_url
-        mirror_url
-        name
-        node_id
-        notifications_url
-        open_issues
-        open_issues_count
-        organization
-        owner
-        permissions
-        private_
-        public
-        pulls_url
-        pushed_at
-        releases_url
-        role_name
-        size
-        ssh_url
-        stargazers
-        stargazers_count
-        stargazers_url
-        statuses_url
-        subscribers_url
-        subscription_url
-        svn_url
-        tags_url
-        teams_url
-        topics
-        trees_url
-        updated_at
-        url
-        visibility
-        watchers
-        watchers_count
-        web_commit_signoff_required
-      ->
-        {
-          allow_auto_merge;
-          allow_forking;
-          allow_merge_commit;
-          allow_rebase_merge;
-          allow_squash_merge;
-          allow_update_branch;
-          archive_url;
-          archived;
-          assignees_url;
-          blobs_url;
-          branches_url;
-          clone_url;
-          collaborators_url;
-          comments_url;
-          commits_url;
-          compare_url;
-          contents_url;
-          contributors_url;
-          created_at;
-          custom_properties;
-          default_branch;
-          delete_branch_on_merge;
-          deployments_url;
-          description;
-          disabled;
-          downloads_url;
-          events_url;
-          fork;
-          forks;
-          forks_count;
-          forks_url;
-          full_name;
-          git_commits_url;
-          git_refs_url;
-          git_tags_url;
-          git_url;
-          has_discussions;
-          has_pull_requests;
-          pull_request_creation_policy;
-          has_downloads;
-          has_issues;
-          has_pages;
-          has_projects;
-          has_wiki;
-          homepage;
-          hooks_url;
-          html_url;
-          id;
-          is_template;
-          issue_comment_url;
-          issue_events_url;
-          issues_url;
-          keys_url;
-          labels_url;
-          language;
-          languages_url;
-          license;
-          master_branch;
-          merges_url;
-          milestones_url;
-          mirror_url;
-          name;
-          node_id;
-          notifications_url;
-          open_issues;
-          open_issues_count;
-          organization;
-          owner;
-          permissions;
-          private_;
-          public;
-          pulls_url;
-          pushed_at;
-          releases_url;
-          role_name;
-          size;
-          ssh_url;
-          stargazers;
-          stargazers_count;
-          stargazers_url;
-          statuses_url;
-          subscribers_url;
-          subscription_url;
-          svn_url;
-          tags_url;
-          teams_url;
-          topics;
-          trees_url;
-          updated_at;
-          url;
-          visibility;
-          watchers;
-          watchers_count;
-          web_commit_signoff_required;
-        })
-    |> Jsont.Object.mem "allow_auto_merge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_auto_merge)
-    |> Jsont.Object.mem "allow_forking" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_forking)
-    |> Jsont.Object.mem "allow_merge_commit" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_merge_commit)
-    |> Jsont.Object.mem "allow_rebase_merge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_rebase_merge)
-    |> Jsont.Object.mem "allow_squash_merge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_squash_merge)
-    |> Jsont.Object.mem "allow_update_branch" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_update_branch)
-    |> Jsont.Object.mem "archive_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.archive_url)
-    |> Jsont.Object.mem "archived" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.archived)
-    |> Jsont.Object.mem "assignees_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.assignees_url)
-    |> Jsont.Object.mem "blobs_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.blobs_url)
-    |> Jsont.Object.mem "branches_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.branches_url)
-    |> Jsont.Object.mem "clone_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.clone_url)
-    |> Jsont.Object.mem "collaborators_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.collaborators_url)
-    |> Jsont.Object.mem "comments_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comments_url)
-    |> Jsont.Object.mem "commits_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.commits_url)
-    |> Jsont.Object.mem "compare_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.compare_url)
-    |> Jsont.Object.mem "contents_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.contents_url)
-    |> Jsont.Object.mem "contributors_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.contributors_url)
-    |> Jsont.Object.mem "created_at"
-         Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.jsont
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "custom_properties" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_properties)
-    |> Jsont.Object.mem "default_branch"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.default_branch)
-    |> Jsont.Object.mem "delete_branch_on_merge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_branch_on_merge)
-    |> Jsont.Object.mem "deployments_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.deployments_url)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "downloads_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.downloads_url)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "fork" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.fork)
-    |> Jsont.Object.mem "forks" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.forks)
-    |> Jsont.Object.mem "forks_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.forks_count)
-    |> Jsont.Object.mem "forks_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.forks_url)
-    |> Jsont.Object.mem "full_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.full_name)
-    |> Jsont.Object.mem "git_commits_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.git_commits_url)
-    |> Jsont.Object.mem "git_refs_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.git_refs_url)
-    |> Jsont.Object.mem "git_tags_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.git_tags_url)
-    |> Jsont.Object.mem "git_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.git_url)
-    |> Jsont.Object.mem "has_discussions" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_discussions)
-    |> Jsont.Object.mem "has_pull_requests" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_pull_requests)
-    |> Jsont.Object.mem "pull_request_creation_policy"
-         (Jsont.option
-            Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_creation_policy)
-    |> Jsont.Object.mem "has_downloads"
-         (Openapi_runtime.lenient true Jsont.bool) ~dec_absent:true
-         ~enc:(fun (r : t) -> r.has_downloads)
-    |> Jsont.Object.mem "has_issues" (Openapi_runtime.lenient true Jsont.bool)
-         ~dec_absent:true ~enc:(fun (r : t) -> r.has_issues)
-    |> Jsont.Object.mem "has_pages" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_pages)
-    |> Jsont.Object.mem "has_projects" (Openapi_runtime.lenient true Jsont.bool)
-         ~dec_absent:true ~enc:(fun (r : t) -> r.has_projects)
-    |> Jsont.Object.mem "has_wiki" (Openapi_runtime.lenient true Jsont.bool)
-         ~dec_absent:true ~enc:(fun (r : t) -> r.has_wiki)
-    |> Jsont.Object.mem "homepage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.homepage)
-    |> Jsont.Object.mem "hooks_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hooks_url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_template" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_template)
-    |> Jsont.Object.mem "issue_comment_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.issue_comment_url)
-    |> Jsont.Object.mem "issue_events_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.issue_events_url)
-    |> Jsont.Object.mem "issues_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.issues_url)
-    |> Jsont.Object.mem "keys_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.keys_url)
-    |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.labels_url)
-    |> Jsont.Object.mem "language" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.language)
-    |> Jsont.Object.mem "languages_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.languages_url)
-    |> Jsont.Object.mem "license"
-         (Jsont.option Webhooks_pull_request_5_base_repo_license.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
-    |> Jsont.Object.mem "master_branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.master_branch)
-    |> Jsont.Object.mem "merges_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.merges_url)
-    |> Jsont.Object.mem "milestones_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.milestones_url)
-    |> Jsont.Object.mem "mirror_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.mirror_url)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "notifications_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.notifications_url)
-    |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "open_issues_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.open_issues_count)
-    |> Jsont.Object.mem "organization" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option Schemas_webhooks_2.Webhook_fork_forkee_permissions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "private" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.private_)
-    |> Jsont.Object.mem "public" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public)
-    |> Jsont.Object.mem "pulls_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.pulls_url)
-    |> Jsont.Object.mem "pushed_at"
-         (Jsont.option Webhooks_pull_request_5_base_repo_pushed_at.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pushed_at)
-    |> Jsont.Object.mem "releases_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.releases_url)
-    |> Jsont.Object.mem "role_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role_name)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "ssh_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ssh_url)
-    |> Jsont.Object.mem "stargazers" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stargazers)
-    |> Jsont.Object.mem "stargazers_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.stargazers_count)
-    |> Jsont.Object.mem "stargazers_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.stargazers_url)
-    |> Jsont.Object.mem "statuses_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.statuses_url)
-    |> Jsont.Object.mem "subscribers_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.subscribers_url)
-    |> Jsont.Object.mem "subscription_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.subscription_url)
-    |> Jsont.Object.mem "svn_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.svn_url)
-    |> Jsont.Object.mem "tags_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tags_url)
-    |> Jsont.Object.mem "teams_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.teams_url)
-    |> Jsont.Object.mem "topics"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.topics)
-    |> Jsont.Object.mem "trees_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.trees_url)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "visibility"
-         Webhooks_pull_request_5_base_repo_visibility.jsont ~enc:(fun (r : t) ->
-           r.visibility)
-    |> Jsont.Object.mem "watchers" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers)
-    |> Jsont.Object.mem "watchers_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers_count)
-    |> Jsont.Object.mem "web_commit_signoff_required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.web_commit_signoff_required)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_opened_changes_old_repository"
+           (fun
+             allow_auto_merge
+             allow_forking
+             allow_merge_commit
+             allow_rebase_merge
+             allow_squash_merge
+             allow_update_branch
+             archive_url
+             archived
+             assignees_url
+             blobs_url
+             branches_url
+             clone_url
+             collaborators_url
+             comments_url
+             commits_url
+             compare_url
+             contents_url
+             contributors_url
+             created_at
+             custom_properties
+             default_branch
+             delete_branch_on_merge
+             deployments_url
+             description
+             disabled
+             downloads_url
+             events_url
+             fork
+             forks
+             forks_count
+             forks_url
+             full_name
+             git_commits_url
+             git_refs_url
+             git_tags_url
+             git_url
+             has_discussions
+             has_pull_requests
+             pull_request_creation_policy
+             has_downloads
+             has_issues
+             has_pages
+             has_projects
+             has_wiki
+             homepage
+             hooks_url
+             html_url
+             id
+             is_template
+             issue_comment_url
+             issue_events_url
+             issues_url
+             keys_url
+             labels_url
+             language
+             languages_url
+             license
+             master_branch
+             merges_url
+             milestones_url
+             mirror_url
+             name
+             node_id
+             notifications_url
+             open_issues
+             open_issues_count
+             organization
+             owner
+             permissions
+             private_
+             public
+             pulls_url
+             pushed_at
+             releases_url
+             role_name
+             size
+             ssh_url
+             stargazers
+             stargazers_count
+             stargazers_url
+             statuses_url
+             subscribers_url
+             subscription_url
+             svn_url
+             tags_url
+             teams_url
+             topics
+             trees_url
+             updated_at
+             url
+             visibility
+             watchers
+             watchers_count
+             web_commit_signoff_required
+           ->
+             {
+               allow_auto_merge;
+               allow_forking;
+               allow_merge_commit;
+               allow_rebase_merge;
+               allow_squash_merge;
+               allow_update_branch;
+               archive_url;
+               archived;
+               assignees_url;
+               blobs_url;
+               branches_url;
+               clone_url;
+               collaborators_url;
+               comments_url;
+               commits_url;
+               compare_url;
+               contents_url;
+               contributors_url;
+               created_at;
+               custom_properties;
+               default_branch;
+               delete_branch_on_merge;
+               deployments_url;
+               description;
+               disabled;
+               downloads_url;
+               events_url;
+               fork;
+               forks;
+               forks_count;
+               forks_url;
+               full_name;
+               git_commits_url;
+               git_refs_url;
+               git_tags_url;
+               git_url;
+               has_discussions;
+               has_pull_requests;
+               pull_request_creation_policy;
+               has_downloads;
+               has_issues;
+               has_pages;
+               has_projects;
+               has_wiki;
+               homepage;
+               hooks_url;
+               html_url;
+               id;
+               is_template;
+               issue_comment_url;
+               issue_events_url;
+               issues_url;
+               keys_url;
+               labels_url;
+               language;
+               languages_url;
+               license;
+               master_branch;
+               merges_url;
+               milestones_url;
+               mirror_url;
+               name;
+               node_id;
+               notifications_url;
+               open_issues;
+               open_issues_count;
+               organization;
+               owner;
+               permissions;
+               private_;
+               public;
+               pulls_url;
+               pushed_at;
+               releases_url;
+               role_name;
+               size;
+               ssh_url;
+               stargazers;
+               stargazers_count;
+               stargazers_url;
+               statuses_url;
+               subscribers_url;
+               subscription_url;
+               svn_url;
+               tags_url;
+               teams_url;
+               topics;
+               trees_url;
+               updated_at;
+               url;
+               visibility;
+               watchers;
+               watchers_count;
+               web_commit_signoff_required;
+             })
+        |> Jsont.Object.mem "allow_auto_merge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_auto_merge)
+        |> Jsont.Object.mem "allow_forking" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_forking)
+        |> Jsont.Object.mem "allow_merge_commit" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_merge_commit)
+        |> Jsont.Object.mem "allow_rebase_merge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_rebase_merge)
+        |> Jsont.Object.mem "allow_squash_merge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_squash_merge)
+        |> Jsont.Object.mem "allow_update_branch" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_update_branch)
+        |> Jsont.Object.mem "archive_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.archive_url)
+        |> Jsont.Object.mem "archived"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.archived)
+        |> Jsont.Object.mem "assignees_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.assignees_url)
+        |> Jsont.Object.mem "blobs_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.blobs_url)
+        |> Jsont.Object.mem "branches_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.branches_url)
+        |> Jsont.Object.mem "clone_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.clone_url)
+        |> Jsont.Object.mem "collaborators_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.collaborators_url)
+        |> Jsont.Object.mem "comments_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.comments_url)
+        |> Jsont.Object.mem "commits_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commits_url)
+        |> Jsont.Object.mem "compare_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.compare_url)
+        |> Jsont.Object.mem "contents_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.contents_url)
+        |> Jsont.Object.mem "contributors_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.contributors_url)
+        |> Jsont.Object.mem "created_at"
+             Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at
+             .jsont ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "custom_properties" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_properties)
+        |> Jsont.Object.mem "default_branch"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.default_branch)
+        |> Jsont.Object.mem "delete_branch_on_merge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delete_branch_on_merge)
+        |> Jsont.Object.mem "deployments_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.deployments_url)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "downloads_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.downloads_url)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "fork" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.fork)
+        |> Jsont.Object.mem "forks" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.forks)
+        |> Jsont.Object.mem "forks_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.forks_count)
+        |> Jsont.Object.mem "forks_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.forks_url)
+        |> Jsont.Object.mem "full_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.full_name)
+        |> Jsont.Object.mem "git_commits_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.git_commits_url)
+        |> Jsont.Object.mem "git_refs_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.git_refs_url)
+        |> Jsont.Object.mem "git_tags_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.git_tags_url)
+        |> Jsont.Object.mem "git_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.git_url)
+        |> Jsont.Object.mem "has_discussions" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_discussions)
+        |> Jsont.Object.mem "has_pull_requests" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_pull_requests)
+        |> Jsont.Object.mem "pull_request_creation_policy"
+             (Jsont.option
+                Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_creation_policy)
+        |> Jsont.Object.mem "has_downloads"
+             (Openapi_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.has_downloads)
+        |> Jsont.Object.mem "has_issues"
+             (Openapi_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.has_issues)
+        |> Jsont.Object.mem "has_pages"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_pages)
+        |> Jsont.Object.mem "has_projects"
+             (Openapi_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.has_projects)
+        |> Jsont.Object.mem "has_wiki" (Openapi_runtime.lenient true Jsont.bool)
+             ~dec_absent:true ~enc:(fun (r : t) -> r.has_wiki)
+        |> Jsont.Object.mem "homepage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.homepage)
+        |> Jsont.Object.mem "hooks_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hooks_url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_template" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_template)
+        |> Jsont.Object.mem "issue_comment_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issue_comment_url)
+        |> Jsont.Object.mem "issue_events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issue_events_url)
+        |> Jsont.Object.mem "issues_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issues_url)
+        |> Jsont.Object.mem "keys_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.keys_url)
+        |> Jsont.Object.mem "labels_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.labels_url)
+        |> Jsont.Object.mem "language" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.language)
+        |> Jsont.Object.mem "languages_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.languages_url)
+        |> Jsont.Object.mem "license"
+             (Jsont.option Webhooks_pull_request_5_base_repo_license.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
+        |> Jsont.Object.mem "master_branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.master_branch)
+        |> Jsont.Object.mem "merges_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.merges_url)
+        |> Jsont.Object.mem "milestones_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.milestones_url)
+        |> Jsont.Object.mem "mirror_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.mirror_url)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "notifications_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.notifications_url)
+        |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
+        |> Jsont.Object.mem "open_issues_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.open_issues_count)
+        |> Jsont.Object.mem "organization" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "owner"
+             (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "permissions"
+             (Jsont.option
+                Schemas_webhooks_2.Webhook_fork_forkee_permissions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "private" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.private_)
+        |> Jsont.Object.mem "public" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public)
+        |> Jsont.Object.mem "pulls_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pulls_url)
+        |> Jsont.Object.mem "pushed_at"
+             (Jsont.option Webhooks_pull_request_5_base_repo_pushed_at.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pushed_at)
+        |> Jsont.Object.mem "releases_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.releases_url)
+        |> Jsont.Object.mem "role_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role_name)
+        |> Jsont.Object.mem "size"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.mem "ssh_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ssh_url)
+        |> Jsont.Object.mem "stargazers" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stargazers)
+        |> Jsont.Object.mem "stargazers_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.stargazers_count)
+        |> Jsont.Object.mem "stargazers_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.stargazers_url)
+        |> Jsont.Object.mem "statuses_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.statuses_url)
+        |> Jsont.Object.mem "subscribers_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscribers_url)
+        |> Jsont.Object.mem "subscription_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscription_url)
+        |> Jsont.Object.mem "svn_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.svn_url)
+        |> Jsont.Object.mem "tags_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tags_url)
+        |> Jsont.Object.mem "teams_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.teams_url)
+        |> Jsont.Object.mem "topics"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.topics)
+        |> Jsont.Object.mem "trees_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.trees_url)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "visibility"
+             Webhooks_pull_request_5_base_repo_visibility.jsont
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.mem "watchers" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers)
+        |> Jsont.Object.mem "watchers_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.watchers_count)
+        |> Jsont.Object.mem "web_commit_signoff_required"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.web_commit_signoff_required)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_auto_merge ?allow_forking ?allow_merge_commit
       ?allow_rebase_merge ?allow_squash_merge ?allow_update_branch ~archive_url
@@ -735,16 +775,18 @@ module Webhook_issues_opened_changes = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_opened_changes"
-      (fun old_issue old_repository -> { old_issue; old_repository })
-    |> Jsont.Object.mem "old_issue"
-         (Jsont.option
-            Schemas_webhooks_3.Webhook_issues_opened_changes_old_issue.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.old_issue)
-    |> Jsont.Object.mem "old_repository"
-         Webhook_issues_opened_changes_old_repository.jsont ~enc:(fun (r : t) ->
-           r.old_repository)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_opened_changes"
+           (fun old_issue old_repository -> { old_issue; old_repository })
+        |> Jsont.Object.mem "old_issue"
+             (Jsont.option
+                Schemas_webhooks_3.Webhook_issues_opened_changes_old_issue.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.old_issue)
+        |> Jsont.Object.mem "old_repository"
+             Webhook_issues_opened_changes_old_repository.jsont
+             ~enc:(fun (r : t) -> r.old_repository)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?old_issue ~old_repository () = { old_issue; old_repository }
 end
@@ -795,203 +837,212 @@ module Webhook_issues_opened_issue = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_opened_issue"
-      (fun
-        active_lock_reason
-        assignee
-        assignees
-        author_association
-        body
-        closed_at
-        comments
-        comments_url
-        created_at
-        draft
-        events_url
-        html_url
-        id
-        labels
-        labels_url
-        locked
-        milestone
-        node_id
-        number
-        performed_via_github_app
-        pull_request
-        reactions
-        repository_url
-        sub_issues_summary
-        issue_dependencies_summary
-        issue_field_values
-        status
-        state
-        state_reason
-        timeline_url
-        title
-        type_
-        updated_at
-        url
-        pinned_comment
-        user
-      ->
-        {
-          active_lock_reason;
-          assignee;
-          assignees;
-          author_association;
-          body;
-          closed_at;
-          comments;
-          comments_url;
-          created_at;
-          draft;
-          events_url;
-          html_url;
-          id;
-          labels;
-          labels_url;
-          locked;
-          milestone;
-          node_id;
-          number;
-          performed_via_github_app;
-          pull_request;
-          reactions;
-          repository_url;
-          sub_issues_summary;
-          issue_dependencies_summary;
-          issue_field_values;
-          status;
-          state;
-          state_reason;
-          timeline_url;
-          title;
-          type_;
-          updated_at;
-          url;
-          pinned_comment;
-          user;
-        })
-    |> Jsont.Object.mem "active_lock_reason"
-         (Jsont.option
-            Schemas_webhooks_3.Webhooks_issue_active_lock_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignee)
-    |> Jsont.Object.mem "assignees"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.assignees)
-    |> Jsont.Object.mem "author_association"
-         Schemas_4ab6ada6.Discussion_author_association.jsont
-         ~enc:(fun (r : t) -> r.author_association)
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "closed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.closed_at)
-    |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "comments_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comments_url)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.draft)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option
-            (Jsont.list
-               Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.labels_url)
-    |> Jsont.Object.mem "locked" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.locked)
-    |> Jsont.Object.mem "milestone"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_milestone.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option
-            Schemas_webhooks_3
-            .Webhook_issues_edited_issue_performed_via_github_app
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.performed_via_github_app)
-    |> Jsont.Object.mem "pull_request"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_pull_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions" Schemas_4ab6ada6.Discussion_reactions.jsont
-         ~enc:(fun (r : t) -> r.reactions)
-    |> Jsont.Object.mem "repository_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repository_url)
-    |> Jsont.Object.mem "sub_issues_summary"
-         (Jsont.option Schemas_602fe12b.Sub_issues_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_issues_summary)
-    |> Jsont.Object.mem "issue_dependencies_summary"
-         (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_dependencies_summary)
-    |> Jsont.Object.mem "issue_field_values"
-         (Jsont.option (Jsont.list Schemas_602fe12b.Issue_field_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_field_values)
-    |> Jsont.Object.mem "status"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state_reason)
-    |> Jsont.Object.mem "timeline_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timeline_url)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "type" (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "pinned_comment"
-         (Jsont.option Schemas_602fe12b.Issue_comment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pinned_comment)
-    |> Jsont.Object.mem "user"
-         (Jsont.option Schemas_4ab6ada6.Discussion_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_opened_issue"
+           (fun
+             active_lock_reason
+             assignee
+             assignees
+             author_association
+             body
+             closed_at
+             comments
+             comments_url
+             created_at
+             draft
+             events_url
+             html_url
+             id
+             labels
+             labels_url
+             locked
+             milestone
+             node_id
+             number
+             performed_via_github_app
+             pull_request
+             reactions
+             repository_url
+             sub_issues_summary
+             issue_dependencies_summary
+             issue_field_values
+             status
+             state
+             state_reason
+             timeline_url
+             title
+             type_
+             updated_at
+             url
+             pinned_comment
+             user
+           ->
+             {
+               active_lock_reason;
+               assignee;
+               assignees;
+               author_association;
+               body;
+               closed_at;
+               comments;
+               comments_url;
+               created_at;
+               draft;
+               events_url;
+               html_url;
+               id;
+               labels;
+               labels_url;
+               locked;
+               milestone;
+               node_id;
+               number;
+               performed_via_github_app;
+               pull_request;
+               reactions;
+               repository_url;
+               sub_issues_summary;
+               issue_dependencies_summary;
+               issue_field_values;
+               status;
+               state;
+               state_reason;
+               timeline_url;
+               title;
+               type_;
+               updated_at;
+               url;
+               pinned_comment;
+               user;
+             })
+        |> Jsont.Object.mem "active_lock_reason"
+             (Jsont.option
+                Schemas_webhooks_3.Webhooks_issue_active_lock_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.active_lock_reason)
+        |> Jsont.Object.mem "assignee"
+             (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignee)
+        |> Jsont.Object.mem "assignees"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.assignees)
+        |> Jsont.Object.mem "author_association"
+             Schemas_4ab6ada6.Discussion_author_association.jsont
+             ~enc:(fun (r : t) -> r.author_association)
+        |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "closed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.closed_at)
+        |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
+        |> Jsont.Object.mem "comments_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.comments_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.draft)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "labels_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.labels_url)
+        |> Jsont.Object.mem "locked" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.locked)
+        |> Jsont.Object.mem "milestone"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_milestone.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option
+                Schemas_webhooks_3
+                .Webhook_issues_edited_issue_performed_via_github_app
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.performed_via_github_app)
+        |> Jsont.Object.mem "pull_request"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_pull_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request)
+        |> Jsont.Object.mem "reactions"
+             Schemas_4ab6ada6.Discussion_reactions.jsont ~enc:(fun (r : t) ->
+               r.reactions)
+        |> Jsont.Object.mem "repository_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repository_url)
+        |> Jsont.Object.mem "sub_issues_summary"
+             (Jsont.option Schemas_602fe12b.Sub_issues_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sub_issues_summary)
+        |> Jsont.Object.mem "issue_dependencies_summary"
+             (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_dependencies_summary)
+        |> Jsont.Object.mem "issue_field_values"
+             (Jsont.option
+                (Jsont.list Schemas_602fe12b.Issue_field_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_field_values)
+        |> Jsont.Object.mem "status"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "state"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state_reason)
+        |> Jsont.Object.mem "timeline_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timeline_url)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "pinned_comment"
+             (Jsont.option Schemas_602fe12b.Issue_comment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pinned_comment)
+        |> Jsont.Object.mem "user"
+             (Jsont.option Schemas_4ab6ada6.Discussion_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_lock_reason ?assignee ~assignees ~author_association ?body
       ?closed_at ~comments ~comments_url ?created_at ?draft ~events_url
@@ -1053,52 +1104,55 @@ module Webhook_issues_opened = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_opened"
-      (fun
-        action
-        changes
-        enterprise
-        installation
-        issue
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          changes;
-          enterprise;
-          installation;
-          issue;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "changes"
-         (Jsont.option Webhook_issues_opened_changes.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "issue" Webhook_issues_opened_issue.jsont
-         ~enc:(fun (r : t) -> r.issue)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_opened"
+           (fun
+             action
+             changes
+             enterprise
+             installation
+             issue
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               changes;
+               enterprise;
+               installation;
+               issue;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "changes"
+             (Jsont.option Webhook_issues_opened_changes.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "issue" Webhook_issues_opened_issue.jsont
+             ~enc:(fun (r : t) -> r.issue)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?enterprise ?installation ~issue ?organization ~repository
       ~sender () =
@@ -1158,199 +1212,209 @@ module Webhooks_issue_2 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_issue_2"
-      (fun
-        active_lock_reason
-        assignee
-        assignees
-        author_association
-        body
-        closed_at
-        comments
-        comments_url
-        created_at
-        draft
-        events_url
-        html_url
-        id
-        labels
-        labels_url
-        locked
-        milestone
-        node_id
-        number
-        performed_via_github_app
-        pull_request
-        reactions
-        repository_url
-        pinned_comment
-        sub_issues_summary
-        issue_dependencies_summary
-        issue_field_values
-        status
-        state
-        state_reason
-        timeline_url
-        title
-        type_
-        updated_at
-        url
-        user
-      ->
-        {
-          active_lock_reason;
-          assignee;
-          assignees;
-          author_association;
-          body;
-          closed_at;
-          comments;
-          comments_url;
-          created_at;
-          draft;
-          events_url;
-          html_url;
-          id;
-          labels;
-          labels_url;
-          locked;
-          milestone;
-          node_id;
-          number;
-          performed_via_github_app;
-          pull_request;
-          reactions;
-          repository_url;
-          pinned_comment;
-          sub_issues_summary;
-          issue_dependencies_summary;
-          issue_field_values;
-          status;
-          state;
-          state_reason;
-          timeline_url;
-          title;
-          type_;
-          updated_at;
-          url;
-          user;
-        })
-    |> Jsont.Object.mem "active_lock_reason"
-         (Jsont.option
-            Schemas_webhooks_3.Webhooks_issue_active_lock_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignee)
-    |> Jsont.Object.mem "assignees"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.assignees)
-    |> Jsont.Object.mem "author_association"
-         Schemas_4ab6ada6.Discussion_author_association.jsont
-         ~enc:(fun (r : t) -> r.author_association)
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "closed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.closed_at)
-    |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "comments_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comments_url)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.draft)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option (Jsont.list Schemas_webhooks_2.Webhooks_label.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.labels_url)
-    |> Jsont.Object.mem "locked" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.locked)
-    |> Jsont.Object.mem "milestone"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_2_milestone.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option
-            Schemas_webhooks_3.Webhooks_issue_2_performed_via_github_app.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.performed_via_github_app)
-    |> Jsont.Object.mem "pull_request"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_pull_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions" Schemas_4ab6ada6.Discussion_reactions.jsont
-         ~enc:(fun (r : t) -> r.reactions)
-    |> Jsont.Object.mem "repository_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repository_url)
-    |> Jsont.Object.mem "pinned_comment"
-         (Jsont.option Schemas_602fe12b.Issue_comment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pinned_comment)
-    |> Jsont.Object.mem "sub_issues_summary"
-         (Jsont.option Schemas_602fe12b.Sub_issues_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_issues_summary)
-    |> Jsont.Object.mem "issue_dependencies_summary"
-         (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_dependencies_summary)
-    |> Jsont.Object.mem "issue_field_values"
-         (Jsont.option (Jsont.list Schemas_602fe12b.Issue_field_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_field_values)
-    |> Jsont.Object.mem "status"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state_reason)
-    |> Jsont.Object.mem "timeline_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timeline_url)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "type" (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user"
-         (Jsont.option Schemas_4ab6ada6.Discussion_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_issue_2"
+           (fun
+             active_lock_reason
+             assignee
+             assignees
+             author_association
+             body
+             closed_at
+             comments
+             comments_url
+             created_at
+             draft
+             events_url
+             html_url
+             id
+             labels
+             labels_url
+             locked
+             milestone
+             node_id
+             number
+             performed_via_github_app
+             pull_request
+             reactions
+             repository_url
+             pinned_comment
+             sub_issues_summary
+             issue_dependencies_summary
+             issue_field_values
+             status
+             state
+             state_reason
+             timeline_url
+             title
+             type_
+             updated_at
+             url
+             user
+           ->
+             {
+               active_lock_reason;
+               assignee;
+               assignees;
+               author_association;
+               body;
+               closed_at;
+               comments;
+               comments_url;
+               created_at;
+               draft;
+               events_url;
+               html_url;
+               id;
+               labels;
+               labels_url;
+               locked;
+               milestone;
+               node_id;
+               number;
+               performed_via_github_app;
+               pull_request;
+               reactions;
+               repository_url;
+               pinned_comment;
+               sub_issues_summary;
+               issue_dependencies_summary;
+               issue_field_values;
+               status;
+               state;
+               state_reason;
+               timeline_url;
+               title;
+               type_;
+               updated_at;
+               url;
+               user;
+             })
+        |> Jsont.Object.mem "active_lock_reason"
+             (Jsont.option
+                Schemas_webhooks_3.Webhooks_issue_active_lock_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.active_lock_reason)
+        |> Jsont.Object.mem "assignee"
+             (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignee)
+        |> Jsont.Object.mem "assignees"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.assignees)
+        |> Jsont.Object.mem "author_association"
+             Schemas_4ab6ada6.Discussion_author_association.jsont
+             ~enc:(fun (r : t) -> r.author_association)
+        |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "closed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.closed_at)
+        |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
+        |> Jsont.Object.mem "comments_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.comments_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.draft)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option (Jsont.list Schemas_webhooks_2.Webhooks_label.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "labels_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.labels_url)
+        |> Jsont.Object.mem "locked" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.locked)
+        |> Jsont.Object.mem "milestone"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_2_milestone.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option
+                Schemas_webhooks_3.Webhooks_issue_2_performed_via_github_app
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.performed_via_github_app)
+        |> Jsont.Object.mem "pull_request"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_pull_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request)
+        |> Jsont.Object.mem "reactions"
+             Schemas_4ab6ada6.Discussion_reactions.jsont ~enc:(fun (r : t) ->
+               r.reactions)
+        |> Jsont.Object.mem "repository_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repository_url)
+        |> Jsont.Object.mem "pinned_comment"
+             (Jsont.option Schemas_602fe12b.Issue_comment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pinned_comment)
+        |> Jsont.Object.mem "sub_issues_summary"
+             (Jsont.option Schemas_602fe12b.Sub_issues_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sub_issues_summary)
+        |> Jsont.Object.mem "issue_dependencies_summary"
+             (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_dependencies_summary)
+        |> Jsont.Object.mem "issue_field_values"
+             (Jsont.option
+                (Jsont.list Schemas_602fe12b.Issue_field_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_field_values)
+        |> Jsont.Object.mem "status"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "state"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state_reason)
+        |> Jsont.Object.mem "timeline_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timeline_url)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "user"
+             (Jsont.option Schemas_4ab6ada6.Discussion_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_lock_reason ?assignee ~assignees ~author_association ?body
       ?closed_at ~comments ~comments_url ?created_at ?draft ~events_url
@@ -1411,39 +1475,49 @@ module Webhook_issues_pinned = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_pinned"
-      (fun
-        action enterprise installation issue organization repository sender ->
-        {
-          action;
-          enterprise;
-          installation;
-          issue;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "issue" Webhooks_issue_2.jsont ~enc:(fun (r : t) ->
-        r.issue)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_pinned"
+           (fun
+             action
+             enterprise
+             installation
+             issue
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               issue;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "issue" Webhooks_issue_2.jsont ~enc:(fun (r : t) ->
+            r.issue)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~issue ?organization ~repository ~sender ()
       =
@@ -1472,43 +1546,55 @@ module Webhook_issues_reopened_issue_labels_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_reopened_issue_labels_item"
-      (fun
-        archived_at archived_by color default description id name node_id url ->
-        {
-          archived_at;
-          archived_by;
-          color;
-          default;
-          description;
-          id;
-          name;
-          node_id;
-          url;
-        })
-    |> Jsont.Object.mem "archived_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived_at)
-    |> Jsont.Object.mem "archived_by"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived_by)
-    |> Jsont.Object.mem "color" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "default" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_reopened_issue_labels_item"
+           (fun
+             archived_at
+             archived_by
+             color
+             default
+             description
+             id
+             name
+             node_id
+             url
+           ->
+             {
+               archived_at;
+               archived_by;
+               color;
+               default;
+               description;
+               id;
+               name;
+               node_id;
+               url;
+             })
+        |> Jsont.Object.mem "archived_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived_at)
+        |> Jsont.Object.mem "archived_by"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived_by)
+        |> Jsont.Object.mem "color" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.mem "default" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?archived_at ?archived_by ~color ~default ?description ~id ~name
       ~node_id ~url () =
@@ -1550,78 +1636,80 @@ module Webhook_issues_reopened_issue_performed_via_github_app = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Webhook_issues_reopened_issue_performed_via_github_app"
-      (fun
-        created_at
-        description
-        events
-        external_url
-        html_url
-        id
-        name
-        node_id
-        owner
-        permissions
-        slug
-        updated_at
-      ->
-        {
-          created_at;
-          description;
-          events;
-          external_url;
-          html_url;
-          id;
-          name;
-          node_id;
-          owner;
-          permissions;
-          slug;
-          updated_at;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "events"
-         (Jsont.option
-            (Jsont.list
-               Schemas_webhooks_3
-               .Webhook_issues_labeled_issue_performed_via_github_app_events_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "external_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.external_url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_webhooks_3.Webhooks_release_1_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option
-            Schemas_webhooks
-            .Webhook_check_suite_completed_check_suite_app_permissions
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "slug" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Webhook_issues_reopened_issue_performed_via_github_app"
+           (fun
+             created_at
+             description
+             events
+             external_url
+             html_url
+             id
+             name
+             node_id
+             owner
+             permissions
+             slug
+             updated_at
+           ->
+             {
+               created_at;
+               description;
+               events;
+               external_url;
+               html_url;
+               id;
+               name;
+               node_id;
+               owner;
+               permissions;
+               slug;
+               updated_at;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "events"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_webhooks_3
+                   .Webhook_issues_labeled_issue_performed_via_github_app_events_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "external_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.external_url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "owner"
+             (Jsont.option Schemas_webhooks_3.Webhooks_release_1_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "permissions"
+             (Jsont.option
+                Schemas_webhooks
+                .Webhook_check_suite_completed_check_suite_app_permissions
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "slug" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?description ?events ?external_url ~html_url ?id ~name
       ~node_id ?owner ?permissions ?slug ?updated_at () =
@@ -1688,204 +1776,214 @@ module Webhook_issues_reopened_issue = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_reopened_issue"
-      (fun
-        active_lock_reason
-        assignee
-        assignees
-        author_association
-        body
-        closed_at
-        comments
-        comments_url
-        created_at
-        draft
-        events_url
-        html_url
-        id
-        labels
-        labels_url
-        locked
-        milestone
-        node_id
-        number
-        performed_via_github_app
-        pull_request
-        reactions
-        repository_url
-        pinned_comment
-        sub_issues_summary
-        issue_dependencies_summary
-        issue_field_values
-        status
-        state
-        state_reason
-        timeline_url
-        title
-        updated_at
-        url
-        user
-        type_
-      ->
-        {
-          active_lock_reason;
-          assignee;
-          assignees;
-          author_association;
-          body;
-          closed_at;
-          comments;
-          comments_url;
-          created_at;
-          draft;
-          events_url;
-          html_url;
-          id;
-          labels;
-          labels_url;
-          locked;
-          milestone;
-          node_id;
-          number;
-          performed_via_github_app;
-          pull_request;
-          reactions;
-          repository_url;
-          pinned_comment;
-          sub_issues_summary;
-          issue_dependencies_summary;
-          issue_field_values;
-          status;
-          state;
-          state_reason;
-          timeline_url;
-          title;
-          updated_at;
-          url;
-          user;
-          type_;
-        })
-    |> Jsont.Object.mem "active_lock_reason"
-         (Jsont.option
-            Schemas_webhooks_3.Webhooks_issue_active_lock_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Schemas_webhooks_3.Webhooks_alert_dismisser.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignee)
-    |> Jsont.Object.mem "assignees"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               (Jsont.option
-                  Schemas_webhooks_3.Webhook_issues_demilestoned_issue_assignee
-                  .jsont)))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.assignees)
-    |> Jsont.Object.mem "author_association"
-         Schemas_4ab6ada6.Discussion_author_association.jsont
-         ~enc:(fun (r : t) -> r.author_association)
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "closed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.closed_at)
-    |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "comments_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comments_url)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.draft)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option
-            (Jsont.list
-               (Jsont.option Webhook_issues_reopened_issue_labels_item.jsont)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.labels_url)
-    |> Jsont.Object.mem "locked" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.locked)
-    |> Jsont.Object.mem "milestone"
-         (Jsont.option
-            Schemas_webhooks_3.Webhook_issues_reopened_issue_milestone.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option
-            Webhook_issues_reopened_issue_performed_via_github_app.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.performed_via_github_app)
-    |> Jsont.Object.mem "pull_request"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_pull_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions"
-         Schemas_webhooks_3.Webhooks_release_1_reactions.jsont
-         ~enc:(fun (r : t) -> r.reactions)
-    |> Jsont.Object.mem "repository_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repository_url)
-    |> Jsont.Object.mem "pinned_comment"
-         (Jsont.option Schemas_602fe12b.Issue_comment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pinned_comment)
-    |> Jsont.Object.mem "sub_issues_summary"
-         (Jsont.option Schemas_602fe12b.Sub_issues_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_issues_summary)
-    |> Jsont.Object.mem "issue_dependencies_summary"
-         (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_dependencies_summary)
-    |> Jsont.Object.mem "issue_field_values"
-         (Jsont.option (Jsont.list Schemas_602fe12b.Issue_field_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_field_values)
-    |> Jsont.Object.mem "status"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state" Schemas_webhooks_3.Webhooks_issue_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state_reason)
-    |> Jsont.Object.mem "timeline_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timeline_url)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user"
-         (Jsont.option
-            Schemas_webhooks_3.Webhook_issues_reopened_issue_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "type" (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_reopened_issue"
+           (fun
+             active_lock_reason
+             assignee
+             assignees
+             author_association
+             body
+             closed_at
+             comments
+             comments_url
+             created_at
+             draft
+             events_url
+             html_url
+             id
+             labels
+             labels_url
+             locked
+             milestone
+             node_id
+             number
+             performed_via_github_app
+             pull_request
+             reactions
+             repository_url
+             pinned_comment
+             sub_issues_summary
+             issue_dependencies_summary
+             issue_field_values
+             status
+             state
+             state_reason
+             timeline_url
+             title
+             updated_at
+             url
+             user
+             type_
+           ->
+             {
+               active_lock_reason;
+               assignee;
+               assignees;
+               author_association;
+               body;
+               closed_at;
+               comments;
+               comments_url;
+               created_at;
+               draft;
+               events_url;
+               html_url;
+               id;
+               labels;
+               labels_url;
+               locked;
+               milestone;
+               node_id;
+               number;
+               performed_via_github_app;
+               pull_request;
+               reactions;
+               repository_url;
+               pinned_comment;
+               sub_issues_summary;
+               issue_dependencies_summary;
+               issue_field_values;
+               status;
+               state;
+               state_reason;
+               timeline_url;
+               title;
+               updated_at;
+               url;
+               user;
+               type_;
+             })
+        |> Jsont.Object.mem "active_lock_reason"
+             (Jsont.option
+                Schemas_webhooks_3.Webhooks_issue_active_lock_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.active_lock_reason)
+        |> Jsont.Object.mem "assignee"
+             (Jsont.option Schemas_webhooks_3.Webhooks_alert_dismisser.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignee)
+        |> Jsont.Object.mem "assignees"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   (Jsont.option
+                      Schemas_webhooks_3
+                      .Webhook_issues_demilestoned_issue_assignee
+                      .jsont)))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.assignees)
+        |> Jsont.Object.mem "author_association"
+             Schemas_4ab6ada6.Discussion_author_association.jsont
+             ~enc:(fun (r : t) -> r.author_association)
+        |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "closed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.closed_at)
+        |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
+        |> Jsont.Object.mem "comments_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.comments_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.draft)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option
+                (Jsont.list
+                   (Jsont.option Webhook_issues_reopened_issue_labels_item.jsont)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "labels_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.labels_url)
+        |> Jsont.Object.mem "locked" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.locked)
+        |> Jsont.Object.mem "milestone"
+             (Jsont.option
+                Schemas_webhooks_3.Webhook_issues_reopened_issue_milestone.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option
+                Webhook_issues_reopened_issue_performed_via_github_app.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.performed_via_github_app)
+        |> Jsont.Object.mem "pull_request"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_pull_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request)
+        |> Jsont.Object.mem "reactions"
+             Schemas_webhooks_3.Webhooks_release_1_reactions.jsont
+             ~enc:(fun (r : t) -> r.reactions)
+        |> Jsont.Object.mem "repository_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repository_url)
+        |> Jsont.Object.mem "pinned_comment"
+             (Jsont.option Schemas_602fe12b.Issue_comment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pinned_comment)
+        |> Jsont.Object.mem "sub_issues_summary"
+             (Jsont.option Schemas_602fe12b.Sub_issues_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sub_issues_summary)
+        |> Jsont.Object.mem "issue_dependencies_summary"
+             (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_dependencies_summary)
+        |> Jsont.Object.mem "issue_field_values"
+             (Jsont.option
+                (Jsont.list Schemas_602fe12b.Issue_field_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_field_values)
+        |> Jsont.Object.mem "status"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "state"
+             Schemas_webhooks_3.Webhooks_issue_state.jsont ~enc:(fun (r : t) ->
+               r.state)
+        |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state_reason)
+        |> Jsont.Object.mem "timeline_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timeline_url)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "user"
+             (Jsont.option
+                Schemas_webhooks_3.Webhook_issues_reopened_issue_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_lock_reason ?assignee ~assignees ~author_association ?body
       ?closed_at ~comments ~comments_url ?created_at ?draft ~events_url
@@ -1946,39 +2044,49 @@ module Webhook_issues_reopened = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_reopened"
-      (fun
-        action enterprise installation issue organization repository sender ->
-        {
-          action;
-          enterprise;
-          installation;
-          issue;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "issue" Webhook_issues_reopened_issue.jsont
-         ~enc:(fun (r : t) -> r.issue)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_reopened"
+           (fun
+             action
+             enterprise
+             installation
+             issue
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               issue;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "issue" Webhook_issues_reopened_issue.jsont
+             ~enc:(fun (r : t) -> r.issue)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~issue ?organization ~repository ~sender ()
       =
@@ -1997,15 +2105,19 @@ module Webhook_issues_status_changed_changes_status_from = struct
   type t = { id : int64; name : string; category : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_status_changed_changes_status_from"
-      (fun id name category -> { id; name; category })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "category" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Webhook_issues_status_changed_changes_status_from"
+           (fun id name category -> { id; name; category })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "category" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ~category () = { id; name; category }
 end
@@ -2014,12 +2126,15 @@ module Webhook_issues_status_changed_changes_status = struct
   type t = { from : Webhook_issues_status_changed_changes_status_from.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_status_changed_changes_status"
-      (fun from -> { from })
-    |> Jsont.Object.mem "from"
-         (Jsont.option Webhook_issues_status_changed_changes_status_from.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_status_changed_changes_status"
+           (fun from -> { from })
+        |> Jsont.Object.mem "from"
+             (Jsont.option
+                Webhook_issues_status_changed_changes_status_from.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?from () = { from }
 end
@@ -2031,20 +2146,24 @@ module Webhook_issues_status_changed_changes_state_from = struct
   let to_string = function Open -> "open" | Closed -> "closed" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_issues_status_changed_changes_state_from"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhook_issues_status_changed_changes_state_from"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Webhook_issues_status_changed_changes_state = struct
   type t = { from : Webhook_issues_status_changed_changes_state_from.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_status_changed_changes_state"
-      (fun from -> { from })
-    |> Jsont.Object.mem "from"
-         Webhook_issues_status_changed_changes_state_from.jsont
-         ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_status_changed_changes_state"
+           (fun from -> { from })
+        |> Jsont.Object.mem "from"
+             Webhook_issues_status_changed_changes_state_from.jsont
+             ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~from () = { from }
 end
@@ -2053,11 +2172,14 @@ module Webhook_issues_status_changed_changes_state_reason = struct
   type t = { from : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_status_changed_changes_state_reason"
-      (fun from -> { from })
-    |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Webhook_issues_status_changed_changes_state_reason"
+           (fun from -> { from })
+        |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?from () = { from }
 end
@@ -2070,20 +2192,23 @@ module Webhook_issues_status_changed_changes = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_status_changed_changes"
-      (fun status state state_reason -> { status; state; state_reason })
-    |> Jsont.Object.mem "status"
-         Webhook_issues_status_changed_changes_status.jsont ~enc:(fun (r : t) ->
-           r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Webhook_issues_status_changed_changes_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "state_reason"
-         (Jsont.option Webhook_issues_status_changed_changes_state_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state_reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_status_changed_changes"
+           (fun status state state_reason -> { status; state; state_reason })
+        |> Jsont.Object.mem "status"
+             Webhook_issues_status_changed_changes_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "state"
+             (Jsont.option Webhook_issues_status_changed_changes_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "state_reason"
+             (Jsont.option
+                Webhook_issues_status_changed_changes_state_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state_reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~status ?state ?state_reason () = { status; state; state_reason }
 end
@@ -2092,15 +2217,18 @@ module Webhook_issues_status_changed_status = struct
   type t = { id : int64; name : string; category : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_status_changed_status"
-      (fun id name category -> { id; name; category })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "category" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_status_changed_status"
+           (fun id name category -> { id; name; category })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "category" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ~category () = { id; name; category }
 end
@@ -2119,54 +2247,58 @@ module Webhook_issues_status_changed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_status_changed"
-      (fun
-        action
-        changes
-        enterprise
-        installation
-        issue
-        organization
-        repository
-        sender
-        status
-      ->
-        {
-          action;
-          changes;
-          enterprise;
-          installation;
-          issue;
-          organization;
-          repository;
-          sender;
-          status;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "changes" Webhook_issues_status_changed_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "issue" Schemas_webhooks_3.Webhooks_issue.jsont
-         ~enc:(fun (r : t) -> r.issue)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.mem "status" Webhook_issues_status_changed_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_status_changed"
+           (fun
+             action
+             changes
+             enterprise
+             installation
+             issue
+             organization
+             repository
+             sender
+             status
+           ->
+             {
+               action;
+               changes;
+               enterprise;
+               installation;
+               issue;
+               organization;
+               repository;
+               sender;
+               status;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "changes"
+             Webhook_issues_status_changed_changes.jsont ~enc:(fun (r : t) ->
+               r.changes)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "issue" Schemas_webhooks_3.Webhooks_issue.jsont
+             ~enc:(fun (r : t) -> r.issue)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.mem "status" Webhook_issues_status_changed_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?enterprise ?installation ~issue ?organization ~repository
       ~sender ~status () =
@@ -2228,201 +2360,211 @@ module Webhook_issues_transferred_changes_new_issue = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_transferred_changes_new_issue"
-      (fun
-        active_lock_reason
-        assignee
-        assignees
-        author_association
-        body
-        closed_at
-        comments
-        comments_url
-        created_at
-        draft
-        events_url
-        html_url
-        id
-        labels
-        labels_url
-        locked
-        milestone
-        node_id
-        number
-        performed_via_github_app
-        pull_request
-        reactions
-        repository_url
-        pinned_comment
-        sub_issues_summary
-        issue_dependencies_summary
-        issue_field_values
-        status
-        state
-        state_reason
-        timeline_url
-        title
-        type_
-        updated_at
-        url
-        user
-      ->
-        {
-          active_lock_reason;
-          assignee;
-          assignees;
-          author_association;
-          body;
-          closed_at;
-          comments;
-          comments_url;
-          created_at;
-          draft;
-          events_url;
-          html_url;
-          id;
-          labels;
-          labels_url;
-          locked;
-          milestone;
-          node_id;
-          number;
-          performed_via_github_app;
-          pull_request;
-          reactions;
-          repository_url;
-          pinned_comment;
-          sub_issues_summary;
-          issue_dependencies_summary;
-          issue_field_values;
-          status;
-          state;
-          state_reason;
-          timeline_url;
-          title;
-          type_;
-          updated_at;
-          url;
-          user;
-        })
-    |> Jsont.Object.mem "active_lock_reason"
-         (Jsont.option
-            Schemas_webhooks_3.Webhooks_issue_active_lock_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignee)
-    |> Jsont.Object.mem "assignees"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.assignees)
-    |> Jsont.Object.mem "author_association"
-         Schemas_4ab6ada6.Discussion_author_association.jsont
-         ~enc:(fun (r : t) -> r.author_association)
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "closed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.closed_at)
-    |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "comments_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comments_url)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.draft)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option
-            (Jsont.list
-               Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.labels_url)
-    |> Jsont.Object.mem "locked" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.locked)
-    |> Jsont.Object.mem "milestone"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_2_milestone.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option
-            Schemas_webhooks_3.Webhooks_issue_2_performed_via_github_app.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.performed_via_github_app)
-    |> Jsont.Object.mem "pull_request"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_pull_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions" Schemas_4ab6ada6.Discussion_reactions.jsont
-         ~enc:(fun (r : t) -> r.reactions)
-    |> Jsont.Object.mem "repository_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repository_url)
-    |> Jsont.Object.mem "pinned_comment"
-         (Jsont.option Schemas_602fe12b.Issue_comment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pinned_comment)
-    |> Jsont.Object.mem "sub_issues_summary"
-         (Jsont.option Schemas_602fe12b.Sub_issues_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_issues_summary)
-    |> Jsont.Object.mem "issue_dependencies_summary"
-         (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_dependencies_summary)
-    |> Jsont.Object.mem "issue_field_values"
-         (Jsont.option (Jsont.list Schemas_602fe12b.Issue_field_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_field_values)
-    |> Jsont.Object.mem "status"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state_reason)
-    |> Jsont.Object.mem "timeline_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timeline_url)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "type" (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user"
-         (Jsont.option Schemas_4ab6ada6.Discussion_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_transferred_changes_new_issue"
+           (fun
+             active_lock_reason
+             assignee
+             assignees
+             author_association
+             body
+             closed_at
+             comments
+             comments_url
+             created_at
+             draft
+             events_url
+             html_url
+             id
+             labels
+             labels_url
+             locked
+             milestone
+             node_id
+             number
+             performed_via_github_app
+             pull_request
+             reactions
+             repository_url
+             pinned_comment
+             sub_issues_summary
+             issue_dependencies_summary
+             issue_field_values
+             status
+             state
+             state_reason
+             timeline_url
+             title
+             type_
+             updated_at
+             url
+             user
+           ->
+             {
+               active_lock_reason;
+               assignee;
+               assignees;
+               author_association;
+               body;
+               closed_at;
+               comments;
+               comments_url;
+               created_at;
+               draft;
+               events_url;
+               html_url;
+               id;
+               labels;
+               labels_url;
+               locked;
+               milestone;
+               node_id;
+               number;
+               performed_via_github_app;
+               pull_request;
+               reactions;
+               repository_url;
+               pinned_comment;
+               sub_issues_summary;
+               issue_dependencies_summary;
+               issue_field_values;
+               status;
+               state;
+               state_reason;
+               timeline_url;
+               title;
+               type_;
+               updated_at;
+               url;
+               user;
+             })
+        |> Jsont.Object.mem "active_lock_reason"
+             (Jsont.option
+                Schemas_webhooks_3.Webhooks_issue_active_lock_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.active_lock_reason)
+        |> Jsont.Object.mem "assignee"
+             (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignee)
+        |> Jsont.Object.mem "assignees"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.assignees)
+        |> Jsont.Object.mem "author_association"
+             Schemas_4ab6ada6.Discussion_author_association.jsont
+             ~enc:(fun (r : t) -> r.author_association)
+        |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "closed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.closed_at)
+        |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
+        |> Jsont.Object.mem "comments_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.comments_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.draft)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_webhooks_3.Webhooks_pull_request_5_labels_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "labels_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.labels_url)
+        |> Jsont.Object.mem "locked" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.locked)
+        |> Jsont.Object.mem "milestone"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_2_milestone.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option
+                Schemas_webhooks_3.Webhooks_issue_2_performed_via_github_app
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.performed_via_github_app)
+        |> Jsont.Object.mem "pull_request"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_pull_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request)
+        |> Jsont.Object.mem "reactions"
+             Schemas_4ab6ada6.Discussion_reactions.jsont ~enc:(fun (r : t) ->
+               r.reactions)
+        |> Jsont.Object.mem "repository_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repository_url)
+        |> Jsont.Object.mem "pinned_comment"
+             (Jsont.option Schemas_602fe12b.Issue_comment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pinned_comment)
+        |> Jsont.Object.mem "sub_issues_summary"
+             (Jsont.option Schemas_602fe12b.Sub_issues_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sub_issues_summary)
+        |> Jsont.Object.mem "issue_dependencies_summary"
+             (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_dependencies_summary)
+        |> Jsont.Object.mem "issue_field_values"
+             (Jsont.option
+                (Jsont.list Schemas_602fe12b.Issue_field_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_field_values)
+        |> Jsont.Object.mem "status"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "state"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state_reason)
+        |> Jsont.Object.mem "timeline_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timeline_url)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "user"
+             (Jsont.option Schemas_4ab6ada6.Discussion_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_lock_reason ?assignee ~assignees ~author_association ?body
       ?closed_at ~comments ~comments_url ?created_at ?draft ~events_url
@@ -2572,439 +2714,472 @@ module Webhook_push_repository = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_push_repository"
-      (fun
-        allow_auto_merge
-        allow_forking
-        allow_merge_commit
-        allow_rebase_merge
-        allow_squash_merge
-        allow_update_branch
-        archive_url
-        archived
-        assignees_url
-        blobs_url
-        branches_url
-        clone_url
-        collaborators_url
-        comments_url
-        commits_url
-        compare_url
-        contents_url
-        contributors_url
-        created_at
-        custom_properties
-        default_branch
-        delete_branch_on_merge
-        deployments_url
-        description
-        disabled
-        downloads_url
-        events_url
-        fork
-        forks
-        forks_count
-        forks_url
-        full_name
-        git_commits_url
-        git_refs_url
-        git_tags_url
-        git_url
-        has_downloads
-        has_issues
-        has_pages
-        has_projects
-        has_wiki
-        has_discussions
-        has_pull_requests
-        pull_request_creation_policy
-        homepage
-        hooks_url
-        html_url
-        id
-        is_template
-        issue_comment_url
-        issue_events_url
-        issues_url
-        keys_url
-        labels_url
-        language
-        languages_url
-        license
-        master_branch
-        merges_url
-        milestones_url
-        mirror_url
-        name
-        node_id
-        notifications_url
-        open_issues
-        open_issues_count
-        organization
-        owner
-        permissions
-        private_
-        public
-        pulls_url
-        pushed_at
-        releases_url
-        role_name
-        size
-        ssh_url
-        stargazers
-        stargazers_count
-        stargazers_url
-        statuses_url
-        subscribers_url
-        subscription_url
-        svn_url
-        tags_url
-        teams_url
-        topics
-        trees_url
-        updated_at
-        url
-        visibility
-        watchers
-        watchers_count
-        web_commit_signoff_required
-      ->
-        {
-          allow_auto_merge;
-          allow_forking;
-          allow_merge_commit;
-          allow_rebase_merge;
-          allow_squash_merge;
-          allow_update_branch;
-          archive_url;
-          archived;
-          assignees_url;
-          blobs_url;
-          branches_url;
-          clone_url;
-          collaborators_url;
-          comments_url;
-          commits_url;
-          compare_url;
-          contents_url;
-          contributors_url;
-          created_at;
-          custom_properties;
-          default_branch;
-          delete_branch_on_merge;
-          deployments_url;
-          description;
-          disabled;
-          downloads_url;
-          events_url;
-          fork;
-          forks;
-          forks_count;
-          forks_url;
-          full_name;
-          git_commits_url;
-          git_refs_url;
-          git_tags_url;
-          git_url;
-          has_downloads;
-          has_issues;
-          has_pages;
-          has_projects;
-          has_wiki;
-          has_discussions;
-          has_pull_requests;
-          pull_request_creation_policy;
-          homepage;
-          hooks_url;
-          html_url;
-          id;
-          is_template;
-          issue_comment_url;
-          issue_events_url;
-          issues_url;
-          keys_url;
-          labels_url;
-          language;
-          languages_url;
-          license;
-          master_branch;
-          merges_url;
-          milestones_url;
-          mirror_url;
-          name;
-          node_id;
-          notifications_url;
-          open_issues;
-          open_issues_count;
-          organization;
-          owner;
-          permissions;
-          private_;
-          public;
-          pulls_url;
-          pushed_at;
-          releases_url;
-          role_name;
-          size;
-          ssh_url;
-          stargazers;
-          stargazers_count;
-          stargazers_url;
-          statuses_url;
-          subscribers_url;
-          subscription_url;
-          svn_url;
-          tags_url;
-          teams_url;
-          topics;
-          trees_url;
-          updated_at;
-          url;
-          visibility;
-          watchers;
-          watchers_count;
-          web_commit_signoff_required;
-        })
-    |> Jsont.Object.mem "allow_auto_merge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_auto_merge)
-    |> Jsont.Object.mem "allow_forking" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_forking)
-    |> Jsont.Object.mem "allow_merge_commit" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_merge_commit)
-    |> Jsont.Object.mem "allow_rebase_merge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_rebase_merge)
-    |> Jsont.Object.mem "allow_squash_merge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_squash_merge)
-    |> Jsont.Object.mem "allow_update_branch" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_update_branch)
-    |> Jsont.Object.mem "archive_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.archive_url)
-    |> Jsont.Object.mem "archived" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.archived)
-    |> Jsont.Object.mem "assignees_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.assignees_url)
-    |> Jsont.Object.mem "blobs_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.blobs_url)
-    |> Jsont.Object.mem "branches_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.branches_url)
-    |> Jsont.Object.mem "clone_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.clone_url)
-    |> Jsont.Object.mem "collaborators_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.collaborators_url)
-    |> Jsont.Object.mem "comments_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comments_url)
-    |> Jsont.Object.mem "commits_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.commits_url)
-    |> Jsont.Object.mem "compare_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.compare_url)
-    |> Jsont.Object.mem "contents_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.contents_url)
-    |> Jsont.Object.mem "contributors_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.contributors_url)
-    |> Jsont.Object.mem "created_at"
-         Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at.jsont
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "custom_properties" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_properties)
-    |> Jsont.Object.mem "default_branch"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.default_branch)
-    |> Jsont.Object.mem "delete_branch_on_merge" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.delete_branch_on_merge)
-    |> Jsont.Object.mem "deployments_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.deployments_url)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.disabled)
-    |> Jsont.Object.mem "downloads_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.downloads_url)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "fork" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.fork)
-    |> Jsont.Object.mem "forks" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.forks)
-    |> Jsont.Object.mem "forks_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.forks_count)
-    |> Jsont.Object.mem "forks_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.forks_url)
-    |> Jsont.Object.mem "full_name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.full_name)
-    |> Jsont.Object.mem "git_commits_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.git_commits_url)
-    |> Jsont.Object.mem "git_refs_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.git_refs_url)
-    |> Jsont.Object.mem "git_tags_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.git_tags_url)
-    |> Jsont.Object.mem "git_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.git_url)
-    |> Jsont.Object.mem "has_downloads"
-         (Openapi_runtime.lenient true Jsont.bool) ~dec_absent:true
-         ~enc:(fun (r : t) -> r.has_downloads)
-    |> Jsont.Object.mem "has_issues" (Openapi_runtime.lenient true Jsont.bool)
-         ~dec_absent:true ~enc:(fun (r : t) -> r.has_issues)
-    |> Jsont.Object.mem "has_pages" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.has_pages)
-    |> Jsont.Object.mem "has_projects" (Openapi_runtime.lenient true Jsont.bool)
-         ~dec_absent:true ~enc:(fun (r : t) -> r.has_projects)
-    |> Jsont.Object.mem "has_wiki" (Openapi_runtime.lenient true Jsont.bool)
-         ~dec_absent:true ~enc:(fun (r : t) -> r.has_wiki)
-    |> Jsont.Object.mem "has_discussions"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_discussions)
-    |> Jsont.Object.mem "has_pull_requests" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_pull_requests)
-    |> Jsont.Object.mem "pull_request_creation_policy"
-         (Jsont.option
-            Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request_creation_policy)
-    |> Jsont.Object.mem "homepage" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.homepage)
-    |> Jsont.Object.mem "hooks_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.hooks_url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "is_template" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_template)
-    |> Jsont.Object.mem "issue_comment_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.issue_comment_url)
-    |> Jsont.Object.mem "issue_events_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.issue_events_url)
-    |> Jsont.Object.mem "issues_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.issues_url)
-    |> Jsont.Object.mem "keys_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.keys_url)
-    |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.labels_url)
-    |> Jsont.Object.mem "language" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.language)
-    |> Jsont.Object.mem "languages_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.languages_url)
-    |> Jsont.Object.mem "license"
-         (Jsont.option Webhooks_pull_request_5_base_repo_license.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
-    |> Jsont.Object.mem "master_branch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.master_branch)
-    |> Jsont.Object.mem "merges_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.merges_url)
-    |> Jsont.Object.mem "milestones_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.milestones_url)
-    |> Jsont.Object.mem "mirror_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.mirror_url)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "notifications_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.notifications_url)
-    |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "open_issues_count"
-         (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
-         ~enc:(fun (r : t) -> r.open_issues_count)
-    |> Jsont.Object.mem "organization" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option Schemas_webhooks_2.Webhook_fork_forkee_permissions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "private" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.private_)
-    |> Jsont.Object.mem "public" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public)
-    |> Jsont.Object.mem "pulls_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.pulls_url)
-    |> Jsont.Object.mem "pushed_at"
-         (Jsont.option Webhooks_pull_request_5_base_repo_pushed_at.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pushed_at)
-    |> Jsont.Object.mem "releases_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.releases_url)
-    |> Jsont.Object.mem "role_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role_name)
-    |> Jsont.Object.mem "size"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.size)
-    |> Jsont.Object.mem "ssh_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ssh_url)
-    |> Jsont.Object.mem "stargazers" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stargazers)
-    |> Jsont.Object.mem "stargazers_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.stargazers_count)
-    |> Jsont.Object.mem "stargazers_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.stargazers_url)
-    |> Jsont.Object.mem "statuses_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.statuses_url)
-    |> Jsont.Object.mem "subscribers_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.subscribers_url)
-    |> Jsont.Object.mem "subscription_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.subscription_url)
-    |> Jsont.Object.mem "svn_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.svn_url)
-    |> Jsont.Object.mem "tags_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.tags_url)
-    |> Jsont.Object.mem "teams_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.teams_url)
-    |> Jsont.Object.mem "topics"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.topics)
-    |> Jsont.Object.mem "trees_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.trees_url)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "visibility"
-         Webhooks_pull_request_5_base_repo_visibility.jsont ~enc:(fun (r : t) ->
-           r.visibility)
-    |> Jsont.Object.mem "watchers" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers)
-    |> Jsont.Object.mem "watchers_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers_count)
-    |> Jsont.Object.mem "web_commit_signoff_required" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.web_commit_signoff_required)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_push_repository"
+           (fun
+             allow_auto_merge
+             allow_forking
+             allow_merge_commit
+             allow_rebase_merge
+             allow_squash_merge
+             allow_update_branch
+             archive_url
+             archived
+             assignees_url
+             blobs_url
+             branches_url
+             clone_url
+             collaborators_url
+             comments_url
+             commits_url
+             compare_url
+             contents_url
+             contributors_url
+             created_at
+             custom_properties
+             default_branch
+             delete_branch_on_merge
+             deployments_url
+             description
+             disabled
+             downloads_url
+             events_url
+             fork
+             forks
+             forks_count
+             forks_url
+             full_name
+             git_commits_url
+             git_refs_url
+             git_tags_url
+             git_url
+             has_downloads
+             has_issues
+             has_pages
+             has_projects
+             has_wiki
+             has_discussions
+             has_pull_requests
+             pull_request_creation_policy
+             homepage
+             hooks_url
+             html_url
+             id
+             is_template
+             issue_comment_url
+             issue_events_url
+             issues_url
+             keys_url
+             labels_url
+             language
+             languages_url
+             license
+             master_branch
+             merges_url
+             milestones_url
+             mirror_url
+             name
+             node_id
+             notifications_url
+             open_issues
+             open_issues_count
+             organization
+             owner
+             permissions
+             private_
+             public
+             pulls_url
+             pushed_at
+             releases_url
+             role_name
+             size
+             ssh_url
+             stargazers
+             stargazers_count
+             stargazers_url
+             statuses_url
+             subscribers_url
+             subscription_url
+             svn_url
+             tags_url
+             teams_url
+             topics
+             trees_url
+             updated_at
+             url
+             visibility
+             watchers
+             watchers_count
+             web_commit_signoff_required
+           ->
+             {
+               allow_auto_merge;
+               allow_forking;
+               allow_merge_commit;
+               allow_rebase_merge;
+               allow_squash_merge;
+               allow_update_branch;
+               archive_url;
+               archived;
+               assignees_url;
+               blobs_url;
+               branches_url;
+               clone_url;
+               collaborators_url;
+               comments_url;
+               commits_url;
+               compare_url;
+               contents_url;
+               contributors_url;
+               created_at;
+               custom_properties;
+               default_branch;
+               delete_branch_on_merge;
+               deployments_url;
+               description;
+               disabled;
+               downloads_url;
+               events_url;
+               fork;
+               forks;
+               forks_count;
+               forks_url;
+               full_name;
+               git_commits_url;
+               git_refs_url;
+               git_tags_url;
+               git_url;
+               has_downloads;
+               has_issues;
+               has_pages;
+               has_projects;
+               has_wiki;
+               has_discussions;
+               has_pull_requests;
+               pull_request_creation_policy;
+               homepage;
+               hooks_url;
+               html_url;
+               id;
+               is_template;
+               issue_comment_url;
+               issue_events_url;
+               issues_url;
+               keys_url;
+               labels_url;
+               language;
+               languages_url;
+               license;
+               master_branch;
+               merges_url;
+               milestones_url;
+               mirror_url;
+               name;
+               node_id;
+               notifications_url;
+               open_issues;
+               open_issues_count;
+               organization;
+               owner;
+               permissions;
+               private_;
+               public;
+               pulls_url;
+               pushed_at;
+               releases_url;
+               role_name;
+               size;
+               ssh_url;
+               stargazers;
+               stargazers_count;
+               stargazers_url;
+               statuses_url;
+               subscribers_url;
+               subscription_url;
+               svn_url;
+               tags_url;
+               teams_url;
+               topics;
+               trees_url;
+               updated_at;
+               url;
+               visibility;
+               watchers;
+               watchers_count;
+               web_commit_signoff_required;
+             })
+        |> Jsont.Object.mem "allow_auto_merge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_auto_merge)
+        |> Jsont.Object.mem "allow_forking" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_forking)
+        |> Jsont.Object.mem "allow_merge_commit" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_merge_commit)
+        |> Jsont.Object.mem "allow_rebase_merge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_rebase_merge)
+        |> Jsont.Object.mem "allow_squash_merge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_squash_merge)
+        |> Jsont.Object.mem "allow_update_branch" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_update_branch)
+        |> Jsont.Object.mem "archive_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.archive_url)
+        |> Jsont.Object.mem "archived"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.archived)
+        |> Jsont.Object.mem "assignees_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.assignees_url)
+        |> Jsont.Object.mem "blobs_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.blobs_url)
+        |> Jsont.Object.mem "branches_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.branches_url)
+        |> Jsont.Object.mem "clone_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.clone_url)
+        |> Jsont.Object.mem "collaborators_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.collaborators_url)
+        |> Jsont.Object.mem "comments_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.comments_url)
+        |> Jsont.Object.mem "commits_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commits_url)
+        |> Jsont.Object.mem "compare_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.compare_url)
+        |> Jsont.Object.mem "contents_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.contents_url)
+        |> Jsont.Object.mem "contributors_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.contributors_url)
+        |> Jsont.Object.mem "created_at"
+             Schemas_webhooks_3.Webhooks_pull_request_5_base_repo_created_at
+             .jsont ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "custom_properties" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_properties)
+        |> Jsont.Object.mem "default_branch"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.default_branch)
+        |> Jsont.Object.mem "delete_branch_on_merge" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.delete_branch_on_merge)
+        |> Jsont.Object.mem "deployments_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.deployments_url)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.disabled)
+        |> Jsont.Object.mem "downloads_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.downloads_url)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "fork" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.fork)
+        |> Jsont.Object.mem "forks" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.forks)
+        |> Jsont.Object.mem "forks_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.forks_count)
+        |> Jsont.Object.mem "forks_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.forks_url)
+        |> Jsont.Object.mem "full_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.full_name)
+        |> Jsont.Object.mem "git_commits_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.git_commits_url)
+        |> Jsont.Object.mem "git_refs_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.git_refs_url)
+        |> Jsont.Object.mem "git_tags_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.git_tags_url)
+        |> Jsont.Object.mem "git_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.git_url)
+        |> Jsont.Object.mem "has_downloads"
+             (Openapi_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.has_downloads)
+        |> Jsont.Object.mem "has_issues"
+             (Openapi_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.has_issues)
+        |> Jsont.Object.mem "has_pages"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_pages)
+        |> Jsont.Object.mem "has_projects"
+             (Openapi_runtime.lenient true Jsont.bool) ~dec_absent:true
+             ~enc:(fun (r : t) -> r.has_projects)
+        |> Jsont.Object.mem "has_wiki" (Openapi_runtime.lenient true Jsont.bool)
+             ~dec_absent:true ~enc:(fun (r : t) -> r.has_wiki)
+        |> Jsont.Object.mem "has_discussions"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_discussions)
+        |> Jsont.Object.mem "has_pull_requests" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.has_pull_requests)
+        |> Jsont.Object.mem "pull_request_creation_policy"
+             (Jsont.option
+                Schemas_bcba3c72.Fork_event_forkee_pull_request_creation_policy
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request_creation_policy)
+        |> Jsont.Object.mem "homepage" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.homepage)
+        |> Jsont.Object.mem "hooks_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.hooks_url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "is_template" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_template)
+        |> Jsont.Object.mem "issue_comment_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issue_comment_url)
+        |> Jsont.Object.mem "issue_events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issue_events_url)
+        |> Jsont.Object.mem "issues_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.issues_url)
+        |> Jsont.Object.mem "keys_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.keys_url)
+        |> Jsont.Object.mem "labels_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.labels_url)
+        |> Jsont.Object.mem "language" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.language)
+        |> Jsont.Object.mem "languages_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.languages_url)
+        |> Jsont.Object.mem "license"
+             (Jsont.option Webhooks_pull_request_5_base_repo_license.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.license)
+        |> Jsont.Object.mem "master_branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.master_branch)
+        |> Jsont.Object.mem "merges_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.merges_url)
+        |> Jsont.Object.mem "milestones_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.milestones_url)
+        |> Jsont.Object.mem "mirror_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.mirror_url)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "notifications_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.notifications_url)
+        |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
+        |> Jsont.Object.mem "open_issues_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.open_issues_count)
+        |> Jsont.Object.mem "organization" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "owner"
+             (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "permissions"
+             (Jsont.option
+                Schemas_webhooks_2.Webhook_fork_forkee_permissions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "private" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.private_)
+        |> Jsont.Object.mem "public" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public)
+        |> Jsont.Object.mem "pulls_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pulls_url)
+        |> Jsont.Object.mem "pushed_at"
+             (Jsont.option Webhooks_pull_request_5_base_repo_pushed_at.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.pushed_at)
+        |> Jsont.Object.mem "releases_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.releases_url)
+        |> Jsont.Object.mem "role_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role_name)
+        |> Jsont.Object.mem "size"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.size)
+        |> Jsont.Object.mem "ssh_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ssh_url)
+        |> Jsont.Object.mem "stargazers" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stargazers)
+        |> Jsont.Object.mem "stargazers_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.stargazers_count)
+        |> Jsont.Object.mem "stargazers_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.stargazers_url)
+        |> Jsont.Object.mem "statuses_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.statuses_url)
+        |> Jsont.Object.mem "subscribers_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscribers_url)
+        |> Jsont.Object.mem "subscription_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscription_url)
+        |> Jsont.Object.mem "svn_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.svn_url)
+        |> Jsont.Object.mem "tags_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.tags_url)
+        |> Jsont.Object.mem "teams_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.teams_url)
+        |> Jsont.Object.mem "topics"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.topics)
+        |> Jsont.Object.mem "trees_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.trees_url)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "visibility"
+             Webhooks_pull_request_5_base_repo_visibility.jsont
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.mem "watchers" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.watchers)
+        |> Jsont.Object.mem "watchers_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.watchers_count)
+        |> Jsont.Object.mem "web_commit_signoff_required"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.web_commit_signoff_required)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_auto_merge ?allow_forking ?allow_merge_commit
       ?allow_rebase_merge ?allow_squash_merge ?allow_update_branch ~archive_url
@@ -3131,14 +3306,16 @@ module Webhook_issues_transferred_changes = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_transferred_changes"
-      (fun new_issue new_repository -> { new_issue; new_repository })
-    |> Jsont.Object.mem "new_issue"
-         Webhook_issues_transferred_changes_new_issue.jsont ~enc:(fun (r : t) ->
-           r.new_issue)
-    |> Jsont.Object.mem "new_repository" Webhook_push_repository.jsont
-         ~enc:(fun (r : t) -> r.new_repository)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_transferred_changes"
+           (fun new_issue new_repository -> { new_issue; new_repository })
+        |> Jsont.Object.mem "new_issue"
+             Webhook_issues_transferred_changes_new_issue.jsont
+             ~enc:(fun (r : t) -> r.new_issue)
+        |> Jsont.Object.mem "new_repository" Webhook_push_repository.jsont
+             ~enc:(fun (r : t) -> r.new_repository)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~new_issue ~new_repository () = { new_issue; new_repository }
 end
@@ -3156,50 +3333,53 @@ module Webhook_issues_transferred = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_transferred"
-      (fun
-        action
-        changes
-        enterprise
-        installation
-        issue
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          changes;
-          enterprise;
-          installation;
-          issue;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "changes" Webhook_issues_transferred_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "issue" Webhooks_issue_2.jsont ~enc:(fun (r : t) ->
-        r.issue)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_transferred"
+           (fun
+             action
+             changes
+             enterprise
+             installation
+             issue
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               changes;
+               enterprise;
+               installation;
+               issue;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "changes" Webhook_issues_transferred_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "issue" Webhooks_issue_2.jsont ~enc:(fun (r : t) ->
+            r.issue)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?enterprise ?installation ~issue ?organization ~repository
       ~sender () =
@@ -3228,50 +3408,54 @@ module Webhook_issues_typed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_typed"
-      (fun
-        action
-        enterprise
-        installation
-        issue
-        type_
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          enterprise;
-          installation;
-          issue;
-          type_;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "issue" Schemas_webhooks_3.Webhooks_issue.jsont
-         ~enc:(fun (r : t) -> r.issue)
-    |> Jsont.Object.mem "type" (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_typed"
+           (fun
+             action
+             enterprise
+             installation
+             issue
+             type_
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               issue;
+               type_;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "issue" Schemas_webhooks_3.Webhooks_issue.jsont
+             ~enc:(fun (r : t) -> r.issue)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~issue ?type_ ?organization ~repository
       ~sender () =
@@ -3314,121 +3498,124 @@ module Webhooks_user_mannequin = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_user_mannequin"
-      (fun
-        avatar_url
-        deleted
-        email
-        events_url
-        followers_url
-        following_url
-        gists_url
-        gravatar_id
-        html_url
-        id
-        login
-        name
-        node_id
-        organizations_url
-        received_events_url
-        repos_url
-        site_admin
-        starred_url
-        subscriptions_url
-        type_
-        url
-        user_view_type
-      ->
-        {
-          avatar_url;
-          deleted;
-          email;
-          events_url;
-          followers_url;
-          following_url;
-          gists_url;
-          gravatar_id;
-          html_url;
-          id;
-          login;
-          name;
-          node_id;
-          organizations_url;
-          received_events_url;
-          repos_url;
-          site_admin;
-          starred_url;
-          subscriptions_url;
-          type_;
-          url;
-          user_view_type;
-        })
-    |> Jsont.Object.mem "avatar_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.avatar_url)
-    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "events_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "followers_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.followers_url)
-    |> Jsont.Object.mem "following_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.following_url)
-    |> Jsont.Object.mem "gists_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gists_url)
-    |> Jsont.Object.mem "gravatar_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gravatar_id)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "organizations_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organizations_url)
-    |> Jsont.Object.mem "received_events_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.received_events_url)
-    |> Jsont.Object.mem "repos_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repos_url)
-    |> Jsont.Object.mem "site_admin" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.site_admin)
-    |> Jsont.Object.mem "starred_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starred_url)
-    |> Jsont.Object.mem "subscriptions_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "type"
-         (Jsont.option Schemas_webhooks_3.Webhooks_user_mannequin_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_view_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_user_mannequin"
+           (fun
+             avatar_url
+             deleted
+             email
+             events_url
+             followers_url
+             following_url
+             gists_url
+             gravatar_id
+             html_url
+             id
+             login
+             name
+             node_id
+             organizations_url
+             received_events_url
+             repos_url
+             site_admin
+             starred_url
+             subscriptions_url
+             type_
+             url
+             user_view_type
+           ->
+             {
+               avatar_url;
+               deleted;
+               email;
+               events_url;
+               followers_url;
+               following_url;
+               gists_url;
+               gravatar_id;
+               html_url;
+               id;
+               login;
+               name;
+               node_id;
+               organizations_url;
+               received_events_url;
+               repos_url;
+               site_admin;
+               starred_url;
+               subscriptions_url;
+               type_;
+               url;
+               user_view_type;
+             })
+        |> Jsont.Object.mem "avatar_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.avatar_url)
+        |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "events_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "followers_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.followers_url)
+        |> Jsont.Object.mem "following_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.following_url)
+        |> Jsont.Object.mem "gists_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gists_url)
+        |> Jsont.Object.mem "gravatar_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gravatar_id)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "organizations_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organizations_url)
+        |> Jsont.Object.mem "received_events_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.received_events_url)
+        |> Jsont.Object.mem "repos_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repos_url)
+        |> Jsont.Object.mem "site_admin" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.site_admin)
+        |> Jsont.Object.mem "starred_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starred_url)
+        |> Jsont.Object.mem "subscriptions_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.subscriptions_url)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Schemas_webhooks_3.Webhooks_user_mannequin_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_view_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?avatar_url ?deleted ?email ?events_url ?followers_url ?following_url
       ?gists_url ?gravatar_id ?html_url ~id ~login ?name ?node_id
@@ -3473,51 +3660,55 @@ module Webhook_issues_unassigned = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_unassigned"
-      (fun
-        action
-        assignee
-        enterprise
-        installation
-        issue
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          assignee;
-          enterprise;
-          installation;
-          issue;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "assignee" (Jsont.option Webhooks_user_mannequin.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignee)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "issue" Schemas_webhooks_3.Webhooks_issue.jsont
-         ~enc:(fun (r : t) -> r.issue)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_unassigned"
+           (fun
+             action
+             assignee
+             enterprise
+             installation
+             issue
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               assignee;
+               enterprise;
+               installation;
+               issue;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "assignee"
+             (Jsont.option Webhooks_user_mannequin.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignee)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "issue" Schemas_webhooks_3.Webhooks_issue.jsont
+             ~enc:(fun (r : t) -> r.issue)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?assignee ?enterprise ?installation ~issue ?organization ~repository
       ~sender () =
@@ -3546,52 +3737,55 @@ module Webhook_issues_unlabeled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_unlabeled"
-      (fun
-        action
-        enterprise
-        installation
-        issue
-        label
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          enterprise;
-          installation;
-          issue;
-          label;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "issue" Schemas_webhooks_3.Webhooks_issue.jsont
-         ~enc:(fun (r : t) -> r.issue)
-    |> Jsont.Object.mem "label"
-         (Jsont.option Schemas_webhooks_2.Webhooks_label.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_unlabeled"
+           (fun
+             action
+             enterprise
+             installation
+             issue
+             label
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               issue;
+               label;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "issue" Schemas_webhooks_3.Webhooks_issue.jsont
+             ~enc:(fun (r : t) -> r.issue)
+        |> Jsont.Object.mem "label"
+             (Jsont.option Schemas_webhooks_2.Webhooks_label.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~issue ?label ?organization ~repository
       ~sender () =
@@ -3633,78 +3827,80 @@ module Webhook_issues_unlocked_issue_performed_via_github_app = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Webhook_issues_unlocked_issue_performed_via_github_app"
-      (fun
-        created_at
-        description
-        events
-        external_url
-        html_url
-        id
-        name
-        node_id
-        owner
-        permissions
-        slug
-        updated_at
-      ->
-        {
-          created_at;
-          description;
-          events;
-          external_url;
-          html_url;
-          id;
-          name;
-          node_id;
-          owner;
-          permissions;
-          slug;
-          updated_at;
-        })
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "events"
-         (Jsont.option
-            (Jsont.list
-               Schemas_webhooks_3
-               .Webhook_issues_unlocked_issue_performed_via_github_app_events_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "external_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.external_url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "owner"
-         (Jsont.option Schemas_webhooks_3.Webhooks_release_1_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option
-            Schemas_webhooks_2
-            .Webhook_issues_locked_issue_performed_via_github_app_permissions
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "slug" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Webhook_issues_unlocked_issue_performed_via_github_app"
+           (fun
+             created_at
+             description
+             events
+             external_url
+             html_url
+             id
+             name
+             node_id
+             owner
+             permissions
+             slug
+             updated_at
+           ->
+             {
+               created_at;
+               description;
+               events;
+               external_url;
+               html_url;
+               id;
+               name;
+               node_id;
+               owner;
+               permissions;
+               slug;
+               updated_at;
+             })
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "events"
+             (Jsont.option
+                (Jsont.list
+                   Schemas_webhooks_3
+                   .Webhook_issues_unlocked_issue_performed_via_github_app_events_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "external_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.external_url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "owner"
+             (Jsont.option Schemas_webhooks_3.Webhooks_release_1_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "permissions"
+             (Jsont.option
+                Schemas_webhooks_2
+                .Webhook_issues_locked_issue_performed_via_github_app_permissions
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "slug" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?created_at ?description ?events ?external_url ~html_url ?id ~name
       ~node_id ?owner ?permissions ?slug ?updated_at () =
@@ -3771,204 +3967,214 @@ module Webhook_issues_unlocked_issue = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_unlocked_issue"
-      (fun
-        active_lock_reason
-        assignee
-        assignees
-        author_association
-        body
-        closed_at
-        comments
-        comments_url
-        created_at
-        draft
-        events_url
-        html_url
-        id
-        labels
-        labels_url
-        locked
-        milestone
-        node_id
-        number
-        performed_via_github_app
-        pull_request
-        reactions
-        repository_url
-        pinned_comment
-        sub_issues_summary
-        issue_dependencies_summary
-        issue_field_values
-        status
-        state
-        state_reason
-        timeline_url
-        title
-        type_
-        updated_at
-        url
-        user
-      ->
-        {
-          active_lock_reason;
-          assignee;
-          assignees;
-          author_association;
-          body;
-          closed_at;
-          comments;
-          comments_url;
-          created_at;
-          draft;
-          events_url;
-          html_url;
-          id;
-          labels;
-          labels_url;
-          locked;
-          milestone;
-          node_id;
-          number;
-          performed_via_github_app;
-          pull_request;
-          reactions;
-          repository_url;
-          pinned_comment;
-          sub_issues_summary;
-          issue_dependencies_summary;
-          issue_field_values;
-          status;
-          state;
-          state_reason;
-          timeline_url;
-          title;
-          type_;
-          updated_at;
-          url;
-          user;
-        })
-    |> Jsont.Object.mem "active_lock_reason"
-         (Jsont.option
-            Schemas_webhooks_3.Webhooks_issue_active_lock_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.active_lock_reason)
-    |> Jsont.Object.mem "assignee"
-         (Jsont.option Schemas_webhooks_3.Webhooks_release_1_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignee)
-    |> Jsont.Object.mem "assignees"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               (Jsont.option Schemas_webhooks_3.Webhooks_release_1_author.jsont)))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.assignees)
-    |> Jsont.Object.mem "author_association"
-         Schemas_4ab6ada6.Discussion_author_association.jsont
-         ~enc:(fun (r : t) -> r.author_association)
-    |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.mem "closed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.closed_at)
-    |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
-    |> Jsont.Object.mem "comments_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comments_url)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.draft)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "labels"
-         (Jsont.option
-            (Jsont.list
-               (Jsont.option
-                  Schemas_webhooks_3.Webhook_issues_locked_issue_labels_item
-                  .jsont)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labels)
-    |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.labels_url)
-    |> Jsont.Object.mem "locked" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.locked)
-    |> Jsont.Object.mem "milestone"
-         (Jsont.option
-            Schemas_webhooks_3.Webhook_issues_locked_issue_milestone.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "performed_via_github_app"
-         (Jsont.option
-            Webhook_issues_unlocked_issue_performed_via_github_app.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.performed_via_github_app)
-    |> Jsont.Object.mem "pull_request"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_pull_request.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_request)
-    |> Jsont.Object.mem "reactions"
-         Schemas_webhooks_3.Webhooks_release_1_reactions.jsont
-         ~enc:(fun (r : t) -> r.reactions)
-    |> Jsont.Object.mem "repository_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repository_url)
-    |> Jsont.Object.mem "pinned_comment"
-         (Jsont.option Schemas_602fe12b.Issue_comment.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pinned_comment)
-    |> Jsont.Object.mem "sub_issues_summary"
-         (Jsont.option Schemas_602fe12b.Sub_issues_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sub_issues_summary)
-    |> Jsont.Object.mem "issue_dependencies_summary"
-         (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_dependencies_summary)
-    |> Jsont.Object.mem "issue_field_values"
-         (Jsont.option (Jsont.list Schemas_602fe12b.Issue_field_value.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issue_field_values)
-    |> Jsont.Object.mem "status"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "state"
-         (Jsont.option Schemas_webhooks_3.Webhooks_issue_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state_reason)
-    |> Jsont.Object.mem "timeline_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.timeline_url)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "type" (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "user"
-         (Jsont.option Schemas_webhooks_3.Webhook_issues_locked_issue_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_unlocked_issue"
+           (fun
+             active_lock_reason
+             assignee
+             assignees
+             author_association
+             body
+             closed_at
+             comments
+             comments_url
+             created_at
+             draft
+             events_url
+             html_url
+             id
+             labels
+             labels_url
+             locked
+             milestone
+             node_id
+             number
+             performed_via_github_app
+             pull_request
+             reactions
+             repository_url
+             pinned_comment
+             sub_issues_summary
+             issue_dependencies_summary
+             issue_field_values
+             status
+             state
+             state_reason
+             timeline_url
+             title
+             type_
+             updated_at
+             url
+             user
+           ->
+             {
+               active_lock_reason;
+               assignee;
+               assignees;
+               author_association;
+               body;
+               closed_at;
+               comments;
+               comments_url;
+               created_at;
+               draft;
+               events_url;
+               html_url;
+               id;
+               labels;
+               labels_url;
+               locked;
+               milestone;
+               node_id;
+               number;
+               performed_via_github_app;
+               pull_request;
+               reactions;
+               repository_url;
+               pinned_comment;
+               sub_issues_summary;
+               issue_dependencies_summary;
+               issue_field_values;
+               status;
+               state;
+               state_reason;
+               timeline_url;
+               title;
+               type_;
+               updated_at;
+               url;
+               user;
+             })
+        |> Jsont.Object.mem "active_lock_reason"
+             (Jsont.option
+                Schemas_webhooks_3.Webhooks_issue_active_lock_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.active_lock_reason)
+        |> Jsont.Object.mem "assignee"
+             (Jsont.option Schemas_webhooks_3.Webhooks_release_1_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignee)
+        |> Jsont.Object.mem "assignees"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   (Jsont.option
+                      Schemas_webhooks_3.Webhooks_release_1_author.jsont)))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.assignees)
+        |> Jsont.Object.mem "author_association"
+             Schemas_4ab6ada6.Discussion_author_association.jsont
+             ~enc:(fun (r : t) -> r.author_association)
+        |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "closed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.closed_at)
+        |> Jsont.Object.mem "comments" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.comments)
+        |> Jsont.Object.mem "comments_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.comments_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "draft" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.draft)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "labels"
+             (Jsont.option
+                (Jsont.list
+                   (Jsont.option
+                      Schemas_webhooks_3.Webhook_issues_locked_issue_labels_item
+                      .jsont)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labels)
+        |> Jsont.Object.mem "labels_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.labels_url)
+        |> Jsont.Object.mem "locked" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.locked)
+        |> Jsont.Object.mem "milestone"
+             (Jsont.option
+                Schemas_webhooks_3.Webhook_issues_locked_issue_milestone.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.milestone)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "performed_via_github_app"
+             (Jsont.option
+                Webhook_issues_unlocked_issue_performed_via_github_app.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.performed_via_github_app)
+        |> Jsont.Object.mem "pull_request"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_pull_request.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_request)
+        |> Jsont.Object.mem "reactions"
+             Schemas_webhooks_3.Webhooks_release_1_reactions.jsont
+             ~enc:(fun (r : t) -> r.reactions)
+        |> Jsont.Object.mem "repository_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repository_url)
+        |> Jsont.Object.mem "pinned_comment"
+             (Jsont.option Schemas_602fe12b.Issue_comment.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pinned_comment)
+        |> Jsont.Object.mem "sub_issues_summary"
+             (Jsont.option Schemas_602fe12b.Sub_issues_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sub_issues_summary)
+        |> Jsont.Object.mem "issue_dependencies_summary"
+             (Jsont.option Schemas_602fe12b.Issue_dependencies_summary.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_dependencies_summary)
+        |> Jsont.Object.mem "issue_field_values"
+             (Jsont.option
+                (Jsont.list Schemas_602fe12b.Issue_field_value.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issue_field_values)
+        |> Jsont.Object.mem "status"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "state"
+             (Jsont.option Schemas_webhooks_3.Webhooks_issue_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "state_reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state_reason)
+        |> Jsont.Object.mem "timeline_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.timeline_url)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "user"
+             (Jsont.option
+                Schemas_webhooks_3.Webhook_issues_locked_issue_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?active_lock_reason ?assignee ~assignees ~author_association ?body
       ?closed_at ~comments ~comments_url ?created_at ?draft ~events_url
@@ -4029,39 +4235,49 @@ module Webhook_issues_unlocked = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_unlocked"
-      (fun
-        action enterprise installation issue organization repository sender ->
-        {
-          action;
-          enterprise;
-          installation;
-          issue;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "issue" Webhook_issues_unlocked_issue.jsont
-         ~enc:(fun (r : t) -> r.issue)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_unlocked"
+           (fun
+             action
+             enterprise
+             installation
+             issue
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               issue;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "issue" Webhook_issues_unlocked_issue.jsont
+             ~enc:(fun (r : t) -> r.issue)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~issue ?organization ~repository ~sender ()
       =
@@ -4088,39 +4304,49 @@ module Webhook_issues_unpinned = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_unpinned"
-      (fun
-        action enterprise installation issue organization repository sender ->
-        {
-          action;
-          enterprise;
-          installation;
-          issue;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "issue" Webhooks_issue_2.jsont ~enc:(fun (r : t) ->
-        r.issue)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_unpinned"
+           (fun
+             action
+             enterprise
+             installation
+             issue
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               issue;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "issue" Webhooks_issue_2.jsont ~enc:(fun (r : t) ->
+            r.issue)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~issue ?organization ~repository ~sender ()
       =
@@ -4148,50 +4374,54 @@ module Webhook_issues_untyped = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_issues_untyped"
-      (fun
-        action
-        enterprise
-        installation
-        issue
-        type_
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          enterprise;
-          installation;
-          issue;
-          type_;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "issue" Schemas_webhooks_3.Webhooks_issue.jsont
-         ~enc:(fun (r : t) -> r.issue)
-    |> Jsont.Object.mem "type" (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_issues_untyped"
+           (fun
+             action
+             enterprise
+             installation
+             issue
+             type_
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               issue;
+               type_;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "issue" Schemas_webhooks_3.Webhooks_issue.jsont
+             ~enc:(fun (r : t) -> r.issue)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Schemas_6ee156b4.Issue_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~issue ?type_ ?organization ~repository
       ~sender () =
@@ -4234,109 +4464,118 @@ module Webhooks_label_archived_archived_by = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_label_archived_archived_by"
-      (fun
-        name
-        email
-        login
-        id
-        node_id
-        avatar_url
-        gravatar_id
-        url
-        html_url
-        followers_url
-        following_url
-        gists_url
-        starred_url
-        subscriptions_url
-        organizations_url
-        repos_url
-        events_url
-        received_events_url
-        type_
-        site_admin
-        starred_at
-        user_view_type
-      ->
-        {
-          name;
-          email;
-          login;
-          id;
-          node_id;
-          avatar_url;
-          gravatar_id;
-          url;
-          html_url;
-          followers_url;
-          following_url;
-          gists_url;
-          starred_url;
-          subscriptions_url;
-          organizations_url;
-          repos_url;
-          events_url;
-          received_events_url;
-          type_;
-          site_admin;
-          starred_at;
-          user_view_type;
-        })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "avatar_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.avatar_url)
-    |> Jsont.Object.mem "gravatar_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.gravatar_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "followers_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.followers_url)
-    |> Jsont.Object.mem "following_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.following_url)
-    |> Jsont.Object.mem "gists_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.gists_url)
-    |> Jsont.Object.mem "starred_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.starred_url)
-    |> Jsont.Object.mem "subscriptions_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "organizations_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organizations_url)
-    |> Jsont.Object.mem "repos_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.repos_url)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "received_events_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.received_events_url)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "site_admin" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.site_admin)
-    |> Jsont.Object.mem "starred_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starred_at)
-    |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_view_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_label_archived_archived_by"
+           (fun
+             name
+             email
+             login
+             id
+             node_id
+             avatar_url
+             gravatar_id
+             url
+             html_url
+             followers_url
+             following_url
+             gists_url
+             starred_url
+             subscriptions_url
+             organizations_url
+             repos_url
+             events_url
+             received_events_url
+             type_
+             site_admin
+             starred_at
+             user_view_type
+           ->
+             {
+               name;
+               email;
+               login;
+               id;
+               node_id;
+               avatar_url;
+               gravatar_id;
+               url;
+               html_url;
+               followers_url;
+               following_url;
+               gists_url;
+               starred_url;
+               subscriptions_url;
+               organizations_url;
+               repos_url;
+               events_url;
+               received_events_url;
+               type_;
+               site_admin;
+               starred_at;
+               user_view_type;
+             })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "avatar_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.avatar_url)
+        |> Jsont.Object.mem "gravatar_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.gravatar_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "followers_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.followers_url)
+        |> Jsont.Object.mem "following_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.following_url)
+        |> Jsont.Object.mem "gists_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.gists_url)
+        |> Jsont.Object.mem "starred_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.starred_url)
+        |> Jsont.Object.mem "subscriptions_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscriptions_url)
+        |> Jsont.Object.mem "organizations_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organizations_url)
+        |> Jsont.Object.mem "repos_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repos_url)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "received_events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.received_events_url)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "site_admin"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.site_admin)
+        |> Jsont.Object.mem "starred_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starred_at)
+        |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_view_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?email ~login ~id ~node_id ~avatar_url ?gravatar_id ~url
       ~html_url ~followers_url ~following_url ~gists_url ~starred_url
@@ -4382,41 +4621,54 @@ module Webhooks_label_archived = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_label_archived"
-      (fun
-        color default description archived_at archived_by id name node_id url ->
-        {
-          color;
-          default;
-          description;
-          archived_at;
-          archived_by;
-          id;
-          name;
-          node_id;
-          url;
-        })
-    |> Jsont.Object.mem "color" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "default" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "archived_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived_at)
-    |> Jsont.Object.mem "archived_by" Webhooks_label_archived_archived_by.jsont
-         ~enc:(fun (r : t) -> r.archived_by)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_label_archived"
+           (fun
+             color
+             default
+             description
+             archived_at
+             archived_by
+             id
+             name
+             node_id
+             url
+           ->
+             {
+               color;
+               default;
+               description;
+               archived_at;
+               archived_by;
+               id;
+               name;
+               node_id;
+               url;
+             })
+        |> Jsont.Object.mem "color" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.mem "default" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "archived_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived_at)
+        |> Jsont.Object.mem "archived_by"
+             Webhooks_label_archived_archived_by.jsont ~enc:(fun (r : t) ->
+               r.archived_by)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~color ~default ?description ?archived_at ~archived_by ~id ~name
       ~node_id ~url () =
@@ -4445,39 +4697,49 @@ module Webhook_label_archived = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_label_archived"
-      (fun
-        action enterprise installation label organization repository sender ->
-        {
-          action;
-          enterprise;
-          installation;
-          label;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "label" Webhooks_label_archived.jsont
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_label_archived"
+           (fun
+             action
+             enterprise
+             installation
+             label
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               label;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "label" Webhooks_label_archived.jsont
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~label ?organization ~repository ~sender ()
       =
@@ -4504,41 +4766,51 @@ module Webhook_label_created = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_label_created"
-      (fun
-        action enterprise installation label organization repository sender ->
-        {
-          action;
-          enterprise;
-          installation;
-          label;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "label" Schemas_webhooks_2.Webhooks_label.jsont
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_label_created"
+           (fun
+             action
+             enterprise
+             installation
+             label
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               label;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "label" Schemas_webhooks_2.Webhooks_label.jsont
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~label ?organization ~repository ?sender ()
       =
@@ -4565,39 +4837,49 @@ module Webhook_label_deleted = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_label_deleted"
-      (fun
-        action enterprise installation label organization repository sender ->
-        {
-          action;
-          enterprise;
-          installation;
-          label;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "label" Schemas_webhooks_2.Webhooks_label.jsont
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_label_deleted"
+           (fun
+             action
+             enterprise
+             installation
+             label
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               label;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "label" Schemas_webhooks_2.Webhooks_label.jsont
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~label ?organization ~repository ~sender ()
       =
@@ -4616,11 +4898,13 @@ module Webhook_label_edited_changes_color = struct
   type t = { from : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_label_edited_changes_color" (fun from ->
-        { from })
-    |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_label_edited_changes_color"
+           (fun from -> { from })
+        |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~from () = { from }
 end
@@ -4629,11 +4913,13 @@ module Webhook_team_edited_changes_description = struct
   type t = { from : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_team_edited_changes_description"
-      (fun from -> { from })
-    |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_team_edited_changes_description"
+           (fun from -> { from })
+        |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~from () = { from }
 end
@@ -4642,11 +4928,13 @@ module Webhook_team_edited_changes_name = struct
   type t = { from : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_team_edited_changes_name" (fun from ->
-        { from })
-    |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_team_edited_changes_name" (fun from ->
+             { from })
+        |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~from () = { from }
 end
@@ -4659,21 +4947,23 @@ module Webhook_label_edited_changes = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_label_edited_changes"
-      (fun color description name -> { color; description; name })
-    |> Jsont.Object.mem "color"
-         (Jsont.option Webhook_label_edited_changes_color.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "description"
-         (Jsont.option Webhook_team_edited_changes_description.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "name"
-         (Jsont.option Webhook_team_edited_changes_name.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_label_edited_changes"
+           (fun color description name -> { color; description; name })
+        |> Jsont.Object.mem "color"
+             (Jsont.option Webhook_label_edited_changes_color.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.mem "description"
+             (Jsont.option Webhook_team_edited_changes_description.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "name"
+             (Jsont.option Webhook_team_edited_changes_name.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?color ?description ?name () = { color; description; name }
 end
@@ -4691,52 +4981,55 @@ module Webhook_label_edited = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_label_edited"
-      (fun
-        action
-        changes
-        enterprise
-        installation
-        label
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          changes;
-          enterprise;
-          installation;
-          label;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "changes"
-         (Jsont.option Webhook_label_edited_changes.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "label" Schemas_webhooks_2.Webhooks_label.jsont
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_label_edited"
+           (fun
+             action
+             changes
+             enterprise
+             installation
+             label
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               changes;
+               enterprise;
+               installation;
+               label;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "changes"
+             (Jsont.option Webhook_label_edited_changes.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "label" Schemas_webhooks_2.Webhooks_label.jsont
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?enterprise ?installation ~label ?organization ~repository
       ~sender () =
@@ -4779,109 +5072,118 @@ module Webhooks_label_unarchived_archived_by = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_label_unarchived_archived_by"
-      (fun
-        name
-        email
-        login
-        id
-        node_id
-        avatar_url
-        gravatar_id
-        url
-        html_url
-        followers_url
-        following_url
-        gists_url
-        starred_url
-        subscriptions_url
-        organizations_url
-        repos_url
-        events_url
-        received_events_url
-        type_
-        site_admin
-        starred_at
-        user_view_type
-      ->
-        {
-          name;
-          email;
-          login;
-          id;
-          node_id;
-          avatar_url;
-          gravatar_id;
-          url;
-          html_url;
-          followers_url;
-          following_url;
-          gists_url;
-          starred_url;
-          subscriptions_url;
-          organizations_url;
-          repos_url;
-          events_url;
-          received_events_url;
-          type_;
-          site_admin;
-          starred_at;
-          user_view_type;
-        })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "avatar_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.avatar_url)
-    |> Jsont.Object.mem "gravatar_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.gravatar_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "followers_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.followers_url)
-    |> Jsont.Object.mem "following_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.following_url)
-    |> Jsont.Object.mem "gists_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.gists_url)
-    |> Jsont.Object.mem "starred_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.starred_url)
-    |> Jsont.Object.mem "subscriptions_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "organizations_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organizations_url)
-    |> Jsont.Object.mem "repos_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.repos_url)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "received_events_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.received_events_url)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "site_admin" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.site_admin)
-    |> Jsont.Object.mem "starred_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starred_at)
-    |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_view_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_label_unarchived_archived_by"
+           (fun
+             name
+             email
+             login
+             id
+             node_id
+             avatar_url
+             gravatar_id
+             url
+             html_url
+             followers_url
+             following_url
+             gists_url
+             starred_url
+             subscriptions_url
+             organizations_url
+             repos_url
+             events_url
+             received_events_url
+             type_
+             site_admin
+             starred_at
+             user_view_type
+           ->
+             {
+               name;
+               email;
+               login;
+               id;
+               node_id;
+               avatar_url;
+               gravatar_id;
+               url;
+               html_url;
+               followers_url;
+               following_url;
+               gists_url;
+               starred_url;
+               subscriptions_url;
+               organizations_url;
+               repos_url;
+               events_url;
+               received_events_url;
+               type_;
+               site_admin;
+               starred_at;
+               user_view_type;
+             })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "avatar_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.avatar_url)
+        |> Jsont.Object.mem "gravatar_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.gravatar_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "followers_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.followers_url)
+        |> Jsont.Object.mem "following_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.following_url)
+        |> Jsont.Object.mem "gists_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.gists_url)
+        |> Jsont.Object.mem "starred_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.starred_url)
+        |> Jsont.Object.mem "subscriptions_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscriptions_url)
+        |> Jsont.Object.mem "organizations_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organizations_url)
+        |> Jsont.Object.mem "repos_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repos_url)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "received_events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.received_events_url)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "site_admin"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.site_admin)
+        |> Jsont.Object.mem "starred_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starred_at)
+        |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_view_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?email ~login ~id ~node_id ~avatar_url ?gravatar_id ~url
       ~html_url ~followers_url ~following_url ~gists_url ~starred_url
@@ -4927,42 +5229,54 @@ module Webhooks_label_unarchived = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_label_unarchived"
-      (fun
-        color default description archived_at archived_by id name node_id url ->
-        {
-          color;
-          default;
-          description;
-          archived_at;
-          archived_by;
-          id;
-          name;
-          node_id;
-          url;
-        })
-    |> Jsont.Object.mem "color" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.color)
-    |> Jsont.Object.mem "default" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.default)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "archived_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.archived_at)
-    |> Jsont.Object.mem "archived_by"
-         Webhooks_label_unarchived_archived_by.jsont ~enc:(fun (r : t) ->
-           r.archived_by)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_label_unarchived"
+           (fun
+             color
+             default
+             description
+             archived_at
+             archived_by
+             id
+             name
+             node_id
+             url
+           ->
+             {
+               color;
+               default;
+               description;
+               archived_at;
+               archived_by;
+               id;
+               name;
+               node_id;
+               url;
+             })
+        |> Jsont.Object.mem "color" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.color)
+        |> Jsont.Object.mem "default" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.default)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "archived_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.archived_at)
+        |> Jsont.Object.mem "archived_by"
+             Webhooks_label_unarchived_archived_by.jsont ~enc:(fun (r : t) ->
+               r.archived_by)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~color ~default ?description ?archived_at ~archived_by ~id ~name
       ~node_id ~url () =
@@ -4991,39 +5305,49 @@ module Webhook_label_unarchived = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_label_unarchived"
-      (fun
-        action enterprise installation label organization repository sender ->
-        {
-          action;
-          enterprise;
-          installation;
-          label;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "label" Webhooks_label_unarchived.jsont
-         ~enc:(fun (r : t) -> r.label)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_label_unarchived"
+           (fun
+             action
+             enterprise
+             installation
+             label
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               label;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "label" Webhooks_label_unarchived.jsont
+             ~enc:(fun (r : t) -> r.label)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~label ?organization ~repository ~sender ()
       =
@@ -5048,21 +5372,24 @@ module Webhooks_marketplace_purchase_account = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_marketplace_purchase_account"
-      (fun id login node_id organization_billing_email type_ ->
-        { id; login; node_id; organization_billing_email; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "organization_billing_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.organization_billing_email)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_marketplace_purchase_account"
+           (fun id login node_id organization_billing_email type_ ->
+             { id; login; node_id; organization_billing_email; type_ })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "organization_billing_email"
+             (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.organization_billing_email)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~login ~node_id ?organization_billing_email ~type_ () =
     { id; login; node_id; organization_billing_email; type_ }
@@ -5084,8 +5411,10 @@ module Webhooks_marketplace_purchase_plan_price_model = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhooks_marketplace_purchase_plan_price_model"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhooks_marketplace_purchase_plan_price_model"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Webhooks_marketplace_purchase_plan = struct
@@ -5102,54 +5431,59 @@ module Webhooks_marketplace_purchase_plan = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_marketplace_purchase_plan"
-      (fun
-        bullets
-        description
-        has_free_trial
-        id
-        monthly_price_in_cents
-        name
-        price_model
-        unit_name
-        yearly_price_in_cents
-      ->
-        {
-          bullets;
-          description;
-          has_free_trial;
-          id;
-          monthly_price_in_cents;
-          name;
-          price_model;
-          unit_name;
-          yearly_price_in_cents;
-        })
-    |> Jsont.Object.mem "bullets"
-         (Openapi_runtime.lenient [] (Jsont.list (Jsont.option Jsont.string)))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.bullets)
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "has_free_trial"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_free_trial)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "monthly_price_in_cents"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.monthly_price_in_cents)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "price_model"
-         Webhooks_marketplace_purchase_plan_price_model.jsont
-         ~enc:(fun (r : t) -> r.price_model)
-    |> Jsont.Object.mem "unit_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_name)
-    |> Jsont.Object.mem "yearly_price_in_cents"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.yearly_price_in_cents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_marketplace_purchase_plan"
+           (fun
+             bullets
+             description
+             has_free_trial
+             id
+             monthly_price_in_cents
+             name
+             price_model
+             unit_name
+             yearly_price_in_cents
+           ->
+             {
+               bullets;
+               description;
+               has_free_trial;
+               id;
+               monthly_price_in_cents;
+               name;
+               price_model;
+               unit_name;
+               yearly_price_in_cents;
+             })
+        |> Jsont.Object.mem "bullets"
+             (Openapi_runtime.lenient []
+                (Jsont.list (Jsont.option Jsont.string)))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.bullets)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "has_free_trial"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_free_trial)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "monthly_price_in_cents"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.monthly_price_in_cents)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "price_model"
+             Webhooks_marketplace_purchase_plan_price_model.jsont
+             ~enc:(fun (r : t) -> r.price_model)
+        |> Jsont.Object.mem "unit_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_name)
+        |> Jsont.Object.mem "yearly_price_in_cents"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.yearly_price_in_cents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bullets ~description ~has_free_trial ~id ~monthly_price_in_cents
       ~name ~price_model ?unit_name ~yearly_price_in_cents () =
@@ -5178,44 +5512,47 @@ module Webhooks_marketplace_purchase = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_marketplace_purchase"
-      (fun
-        account
-        billing_cycle
-        free_trial_ends_on
-        next_billing_date
-        on_free_trial
-        plan
-        unit_count
-      ->
-        {
-          account;
-          billing_cycle;
-          free_trial_ends_on;
-          next_billing_date;
-          on_free_trial;
-          plan;
-          unit_count;
-        })
-    |> Jsont.Object.mem "account" Webhooks_marketplace_purchase_account.jsont
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "billing_cycle"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.billing_cycle)
-    |> Jsont.Object.mem "free_trial_ends_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.free_trial_ends_on)
-    |> Jsont.Object.mem "next_billing_date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.next_billing_date)
-    |> Jsont.Object.mem "on_free_trial"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.on_free_trial)
-    |> Jsont.Object.mem "plan" Webhooks_marketplace_purchase_plan.jsont
-         ~enc:(fun (r : t) -> r.plan)
-    |> Jsont.Object.mem "unit_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.unit_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_marketplace_purchase"
+           (fun
+             account
+             billing_cycle
+             free_trial_ends_on
+             next_billing_date
+             on_free_trial
+             plan
+             unit_count
+           ->
+             {
+               account;
+               billing_cycle;
+               free_trial_ends_on;
+               next_billing_date;
+               on_free_trial;
+               plan;
+               unit_count;
+             })
+        |> Jsont.Object.mem "account"
+             Webhooks_marketplace_purchase_account.jsont ~enc:(fun (r : t) ->
+               r.account)
+        |> Jsont.Object.mem "billing_cycle"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.billing_cycle)
+        |> Jsont.Object.mem "free_trial_ends_on" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.free_trial_ends_on)
+        |> Jsont.Object.mem "next_billing_date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.next_billing_date)
+        |> Jsont.Object.mem "on_free_trial"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.on_free_trial)
+        |> Jsont.Object.mem "plan" Webhooks_marketplace_purchase_plan.jsont
+             ~enc:(fun (r : t) -> r.plan)
+        |> Jsont.Object.mem "unit_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.unit_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account ~billing_cycle ?free_trial_ends_on ?next_billing_date
       ~on_free_trial ~plan ~unit_count () =
@@ -5240,21 +5577,24 @@ module Webhooks_previous_marketplace_purchase_account = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_previous_marketplace_purchase_account"
-      (fun id login node_id organization_billing_email type_ ->
-        { id; login; node_id; organization_billing_email; type_ })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "organization_billing_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.organization_billing_email)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_previous_marketplace_purchase_account"
+           (fun id login node_id organization_billing_email type_ ->
+             { id; login; node_id; organization_billing_email; type_ })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "organization_billing_email"
+             (Jsont.option Jsont.string) ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.organization_billing_email)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~login ~node_id ?organization_billing_email ~type_ () =
     { id; login; node_id; organization_billing_email; type_ }
@@ -5274,54 +5614,58 @@ module Webhooks_previous_marketplace_purchase_plan = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_previous_marketplace_purchase_plan"
-      (fun
-        bullets
-        description
-        has_free_trial
-        id
-        monthly_price_in_cents
-        name
-        price_model
-        unit_name
-        yearly_price_in_cents
-      ->
-        {
-          bullets;
-          description;
-          has_free_trial;
-          id;
-          monthly_price_in_cents;
-          name;
-          price_model;
-          unit_name;
-          yearly_price_in_cents;
-        })
-    |> Jsont.Object.mem "bullets"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.bullets)
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "has_free_trial"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_free_trial)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "monthly_price_in_cents"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.monthly_price_in_cents)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "price_model"
-         Webhooks_marketplace_purchase_plan_price_model.jsont
-         ~enc:(fun (r : t) -> r.price_model)
-    |> Jsont.Object.mem "unit_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_name)
-    |> Jsont.Object.mem "yearly_price_in_cents"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.yearly_price_in_cents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_previous_marketplace_purchase_plan"
+           (fun
+             bullets
+             description
+             has_free_trial
+             id
+             monthly_price_in_cents
+             name
+             price_model
+             unit_name
+             yearly_price_in_cents
+           ->
+             {
+               bullets;
+               description;
+               has_free_trial;
+               id;
+               monthly_price_in_cents;
+               name;
+               price_model;
+               unit_name;
+               yearly_price_in_cents;
+             })
+        |> Jsont.Object.mem "bullets"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.bullets)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "has_free_trial"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_free_trial)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "monthly_price_in_cents"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.monthly_price_in_cents)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "price_model"
+             Webhooks_marketplace_purchase_plan_price_model.jsont
+             ~enc:(fun (r : t) -> r.price_model)
+        |> Jsont.Object.mem "unit_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_name)
+        |> Jsont.Object.mem "yearly_price_in_cents"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.yearly_price_in_cents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bullets ~description ~has_free_trial ~id ~monthly_price_in_cents
       ~name ~price_model ?unit_name ~yearly_price_in_cents () =
@@ -5350,45 +5694,48 @@ module Webhooks_previous_marketplace_purchase = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_previous_marketplace_purchase"
-      (fun
-        account
-        billing_cycle
-        free_trial_ends_on
-        next_billing_date
-        on_free_trial
-        plan
-        unit_count
-      ->
-        {
-          account;
-          billing_cycle;
-          free_trial_ends_on;
-          next_billing_date;
-          on_free_trial;
-          plan;
-          unit_count;
-        })
-    |> Jsont.Object.mem "account"
-         Webhooks_previous_marketplace_purchase_account.jsont
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "billing_cycle"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.billing_cycle)
-    |> Jsont.Object.mem "free_trial_ends_on" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.free_trial_ends_on)
-    |> Jsont.Object.mem "next_billing_date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_billing_date)
-    |> Jsont.Object.mem "on_free_trial"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.on_free_trial)
-    |> Jsont.Object.mem "plan" Webhooks_previous_marketplace_purchase_plan.jsont
-         ~enc:(fun (r : t) -> r.plan)
-    |> Jsont.Object.mem "unit_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.unit_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_previous_marketplace_purchase"
+           (fun
+             account
+             billing_cycle
+             free_trial_ends_on
+             next_billing_date
+             on_free_trial
+             plan
+             unit_count
+           ->
+             {
+               account;
+               billing_cycle;
+               free_trial_ends_on;
+               next_billing_date;
+               on_free_trial;
+               plan;
+               unit_count;
+             })
+        |> Jsont.Object.mem "account"
+             Webhooks_previous_marketplace_purchase_account.jsont
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "billing_cycle"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.billing_cycle)
+        |> Jsont.Object.mem "free_trial_ends_on" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.free_trial_ends_on)
+        |> Jsont.Object.mem "next_billing_date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_billing_date)
+        |> Jsont.Object.mem "on_free_trial"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.on_free_trial)
+        |> Jsont.Object.mem "plan"
+             Webhooks_previous_marketplace_purchase_plan.jsont
+             ~enc:(fun (r : t) -> r.plan)
+        |> Jsont.Object.mem "unit_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.unit_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account ~billing_cycle ?free_trial_ends_on ?next_billing_date
       ~on_free_trial ~plan ~unit_count () =
@@ -5418,60 +5765,62 @@ module Webhook_marketplace_purchase_cancelled = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_marketplace_purchase_cancelled"
-      (fun
-        action
-        effective_date
-        enterprise
-        installation
-        marketplace_purchase
-        organization
-        previous_marketplace_purchase
-        repository
-        sender
-      ->
-        {
-          action;
-          effective_date;
-          enterprise;
-          installation;
-          marketplace_purchase;
-          organization;
-          previous_marketplace_purchase;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "effective_date"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.effective_date)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "marketplace_purchase"
-         Webhooks_marketplace_purchase.jsont ~enc:(fun (r : t) ->
-           r.marketplace_purchase)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "previous_marketplace_purchase"
-         (Jsont.option Webhooks_previous_marketplace_purchase.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_marketplace_purchase)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_marketplace_purchase_cancelled"
+           (fun
+             action
+             effective_date
+             enterprise
+             installation
+             marketplace_purchase
+             organization
+             previous_marketplace_purchase
+             repository
+             sender
+           ->
+             {
+               action;
+               effective_date;
+               enterprise;
+               installation;
+               marketplace_purchase;
+               organization;
+               previous_marketplace_purchase;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "effective_date"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.effective_date)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "marketplace_purchase"
+             Webhooks_marketplace_purchase.jsont ~enc:(fun (r : t) ->
+               r.marketplace_purchase)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "previous_marketplace_purchase"
+             (Jsont.option Webhooks_previous_marketplace_purchase.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_marketplace_purchase)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~effective_date ?enterprise ?installation ~marketplace_purchase
       ?organization ?previous_marketplace_purchase ?repository ~sender () =
@@ -5501,45 +5850,50 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Webhook_marketplace_purchase_changed_previous_marketplace_purchase"
-      (fun
-        account
-        billing_cycle
-        free_trial_ends_on
-        next_billing_date
-        on_free_trial
-        plan
-        unit_count
-      ->
-        {
-          account;
-          billing_cycle;
-          free_trial_ends_on;
-          next_billing_date;
-          on_free_trial;
-          plan;
-          unit_count;
-        })
-    |> Jsont.Object.mem "account"
-         Webhooks_previous_marketplace_purchase_account.jsont
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "billing_cycle"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.billing_cycle)
-    |> Jsont.Object.mem "free_trial_ends_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.free_trial_ends_on)
-    |> Jsont.Object.mem "next_billing_date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_billing_date)
-    |> Jsont.Object.mem "on_free_trial" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.on_free_trial)
-    |> Jsont.Object.mem "plan" Webhooks_previous_marketplace_purchase_plan.jsont
-         ~enc:(fun (r : t) -> r.plan)
-    |> Jsont.Object.mem "unit_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.unit_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Webhook_marketplace_purchase_changed_previous_marketplace_purchase"
+           (fun
+             account
+             billing_cycle
+             free_trial_ends_on
+             next_billing_date
+             on_free_trial
+             plan
+             unit_count
+           ->
+             {
+               account;
+               billing_cycle;
+               free_trial_ends_on;
+               next_billing_date;
+               on_free_trial;
+               plan;
+               unit_count;
+             })
+        |> Jsont.Object.mem "account"
+             Webhooks_previous_marketplace_purchase_account.jsont
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "billing_cycle"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.billing_cycle)
+        |> Jsont.Object.mem "free_trial_ends_on" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.free_trial_ends_on)
+        |> Jsont.Object.mem "next_billing_date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_billing_date)
+        |> Jsont.Object.mem "on_free_trial" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.on_free_trial)
+        |> Jsont.Object.mem "plan"
+             Webhooks_previous_marketplace_purchase_plan.jsont
+             ~enc:(fun (r : t) -> r.plan)
+        |> Jsont.Object.mem "unit_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.unit_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account ~billing_cycle ?free_trial_ends_on ?next_billing_date
       ?on_free_trial ~plan ~unit_count () =
@@ -5570,62 +5924,64 @@ module Webhook_marketplace_purchase_changed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_marketplace_purchase_changed"
-      (fun
-        action
-        effective_date
-        enterprise
-        installation
-        marketplace_purchase
-        organization
-        previous_marketplace_purchase
-        repository
-        sender
-      ->
-        {
-          action;
-          effective_date;
-          enterprise;
-          installation;
-          marketplace_purchase;
-          organization;
-          previous_marketplace_purchase;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "effective_date"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.effective_date)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "marketplace_purchase"
-         Webhooks_marketplace_purchase.jsont ~enc:(fun (r : t) ->
-           r.marketplace_purchase)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "previous_marketplace_purchase"
-         (Jsont.option
-            Webhook_marketplace_purchase_changed_previous_marketplace_purchase
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_marketplace_purchase)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_marketplace_purchase_changed"
+           (fun
+             action
+             effective_date
+             enterprise
+             installation
+             marketplace_purchase
+             organization
+             previous_marketplace_purchase
+             repository
+             sender
+           ->
+             {
+               action;
+               effective_date;
+               enterprise;
+               installation;
+               marketplace_purchase;
+               organization;
+               previous_marketplace_purchase;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "effective_date"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.effective_date)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "marketplace_purchase"
+             Webhooks_marketplace_purchase.jsont ~enc:(fun (r : t) ->
+               r.marketplace_purchase)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "previous_marketplace_purchase"
+             (Jsont.option
+                Webhook_marketplace_purchase_changed_previous_marketplace_purchase
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_marketplace_purchase)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~effective_date ?enterprise ?installation ~marketplace_purchase
       ?organization ?previous_marketplace_purchase ?repository ~sender () =
@@ -5655,47 +6011,50 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Webhook_marketplace_purchase_pending_change_previous_marketplace_purchase"
-      (fun
-        account
-        billing_cycle
-        free_trial_ends_on
-        next_billing_date
-        on_free_trial
-        plan
-        unit_count
-      ->
-        {
-          account;
-          billing_cycle;
-          free_trial_ends_on;
-          next_billing_date;
-          on_free_trial;
-          plan;
-          unit_count;
-        })
-    |> Jsont.Object.mem "account"
-         Webhooks_previous_marketplace_purchase_account.jsont
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "billing_cycle"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.billing_cycle)
-    |> Jsont.Object.mem "free_trial_ends_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.free_trial_ends_on)
-    |> Jsont.Object.mem "next_billing_date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_billing_date)
-    |> Jsont.Object.mem "on_free_trial"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.on_free_trial)
-    |> Jsont.Object.mem "plan" Webhooks_previous_marketplace_purchase_plan.jsont
-         ~enc:(fun (r : t) -> r.plan)
-    |> Jsont.Object.mem "unit_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.unit_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Webhook_marketplace_purchase_pending_change_previous_marketplace_purchase"
+           (fun
+             account
+             billing_cycle
+             free_trial_ends_on
+             next_billing_date
+             on_free_trial
+             plan
+             unit_count
+           ->
+             {
+               account;
+               billing_cycle;
+               free_trial_ends_on;
+               next_billing_date;
+               on_free_trial;
+               plan;
+               unit_count;
+             })
+        |> Jsont.Object.mem "account"
+             Webhooks_previous_marketplace_purchase_account.jsont
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "billing_cycle"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.billing_cycle)
+        |> Jsont.Object.mem "free_trial_ends_on" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.free_trial_ends_on)
+        |> Jsont.Object.mem "next_billing_date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_billing_date)
+        |> Jsont.Object.mem "on_free_trial"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.on_free_trial)
+        |> Jsont.Object.mem "plan"
+             Webhooks_previous_marketplace_purchase_plan.jsont
+             ~enc:(fun (r : t) -> r.plan)
+        |> Jsont.Object.mem "unit_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.unit_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account ~billing_cycle ?free_trial_ends_on ?next_billing_date
       ~on_free_trial ~plan ~unit_count () =
@@ -5727,62 +6086,64 @@ module Webhook_marketplace_purchase_pending_change = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_marketplace_purchase_pending_change"
-      (fun
-        action
-        effective_date
-        enterprise
-        installation
-        marketplace_purchase
-        organization
-        previous_marketplace_purchase
-        repository
-        sender
-      ->
-        {
-          action;
-          effective_date;
-          enterprise;
-          installation;
-          marketplace_purchase;
-          organization;
-          previous_marketplace_purchase;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "effective_date"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.effective_date)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "marketplace_purchase"
-         Webhooks_marketplace_purchase.jsont ~enc:(fun (r : t) ->
-           r.marketplace_purchase)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "previous_marketplace_purchase"
-         (Jsont.option
-            Webhook_marketplace_purchase_pending_change_previous_marketplace_purchase
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_marketplace_purchase)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_marketplace_purchase_pending_change"
+           (fun
+             action
+             effective_date
+             enterprise
+             installation
+             marketplace_purchase
+             organization
+             previous_marketplace_purchase
+             repository
+             sender
+           ->
+             {
+               action;
+               effective_date;
+               enterprise;
+               installation;
+               marketplace_purchase;
+               organization;
+               previous_marketplace_purchase;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "effective_date"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.effective_date)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "marketplace_purchase"
+             Webhooks_marketplace_purchase.jsont ~enc:(fun (r : t) ->
+               r.marketplace_purchase)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "previous_marketplace_purchase"
+             (Jsont.option
+                Webhook_marketplace_purchase_pending_change_previous_marketplace_purchase
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_marketplace_purchase)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~effective_date ?enterprise ?installation ~marketplace_purchase
       ?organization ?previous_marketplace_purchase ?repository ~sender () =
@@ -5815,56 +6176,60 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Webhook_marketplace_purchase_pending_change_cancelled_marketplace_purchase_plan"
-      (fun
-        bullets
-        description
-        has_free_trial
-        id
-        monthly_price_in_cents
-        name
-        price_model
-        unit_name
-        yearly_price_in_cents
-      ->
-        {
-          bullets;
-          description;
-          has_free_trial;
-          id;
-          monthly_price_in_cents;
-          name;
-          price_model;
-          unit_name;
-          yearly_price_in_cents;
-        })
-    |> Jsont.Object.mem "bullets"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.bullets)
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "has_free_trial"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_free_trial)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "monthly_price_in_cents"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.monthly_price_in_cents)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "price_model"
-         Webhooks_marketplace_purchase_plan_price_model.jsont
-         ~enc:(fun (r : t) -> r.price_model)
-    |> Jsont.Object.mem "unit_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_name)
-    |> Jsont.Object.mem "yearly_price_in_cents"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.yearly_price_in_cents)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Webhook_marketplace_purchase_pending_change_cancelled_marketplace_purchase_plan"
+           (fun
+             bullets
+             description
+             has_free_trial
+             id
+             monthly_price_in_cents
+             name
+             price_model
+             unit_name
+             yearly_price_in_cents
+           ->
+             {
+               bullets;
+               description;
+               has_free_trial;
+               id;
+               monthly_price_in_cents;
+               name;
+               price_model;
+               unit_name;
+               yearly_price_in_cents;
+             })
+        |> Jsont.Object.mem "bullets"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.bullets)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "has_free_trial"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_free_trial)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "monthly_price_in_cents"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.monthly_price_in_cents)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "price_model"
+             Webhooks_marketplace_purchase_plan_price_model.jsont
+             ~enc:(fun (r : t) -> r.price_model)
+        |> Jsont.Object.mem "unit_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_name)
+        |> Jsont.Object.mem "yearly_price_in_cents"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.yearly_price_in_cents)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~bullets ~description ~has_free_trial ~id ~monthly_price_in_cents
       ~name ~price_model ?unit_name ~yearly_price_in_cents () =
@@ -5897,47 +6262,50 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Webhook_marketplace_purchase_pending_change_cancelled_marketplace_purchase"
-      (fun
-        account
-        billing_cycle
-        free_trial_ends_on
-        next_billing_date
-        on_free_trial
-        plan
-        unit_count
-      ->
-        {
-          account;
-          billing_cycle;
-          free_trial_ends_on;
-          next_billing_date;
-          on_free_trial;
-          plan;
-          unit_count;
-        })
-    |> Jsont.Object.mem "account" Webhooks_marketplace_purchase_account.jsont
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "billing_cycle"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.billing_cycle)
-    |> Jsont.Object.mem "free_trial_ends_on" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.free_trial_ends_on)
-    |> Jsont.Object.mem "next_billing_date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.next_billing_date)
-    |> Jsont.Object.mem "on_free_trial"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.on_free_trial)
-    |> Jsont.Object.mem "plan"
-         Webhook_marketplace_purchase_pending_change_cancelled_marketplace_purchase_plan
-         .jsont ~enc:(fun (r : t) -> r.plan)
-    |> Jsont.Object.mem "unit_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.unit_count)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Webhook_marketplace_purchase_pending_change_cancelled_marketplace_purchase"
+           (fun
+             account
+             billing_cycle
+             free_trial_ends_on
+             next_billing_date
+             on_free_trial
+             plan
+             unit_count
+           ->
+             {
+               account;
+               billing_cycle;
+               free_trial_ends_on;
+               next_billing_date;
+               on_free_trial;
+               plan;
+               unit_count;
+             })
+        |> Jsont.Object.mem "account"
+             Webhooks_marketplace_purchase_account.jsont ~enc:(fun (r : t) ->
+               r.account)
+        |> Jsont.Object.mem "billing_cycle"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.billing_cycle)
+        |> Jsont.Object.mem "free_trial_ends_on" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.free_trial_ends_on)
+        |> Jsont.Object.mem "next_billing_date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.next_billing_date)
+        |> Jsont.Object.mem "on_free_trial"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.on_free_trial)
+        |> Jsont.Object.mem "plan"
+             Webhook_marketplace_purchase_pending_change_cancelled_marketplace_purchase_plan
+             .jsont ~enc:(fun (r : t) -> r.plan)
+        |> Jsont.Object.mem "unit_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.unit_count)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~account ~billing_cycle ?free_trial_ends_on ?next_billing_date
       ~on_free_trial ~plan ~unit_count () =
@@ -5969,61 +6337,63 @@ module Webhook_marketplace_purchase_pending_change_cancelled = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Webhook_marketplace_purchase_pending_change_cancelled"
-      (fun
-        action
-        effective_date
-        enterprise
-        installation
-        marketplace_purchase
-        organization
-        previous_marketplace_purchase
-        repository
-        sender
-      ->
-        {
-          action;
-          effective_date;
-          enterprise;
-          installation;
-          marketplace_purchase;
-          organization;
-          previous_marketplace_purchase;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "effective_date"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.effective_date)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "marketplace_purchase"
-         Webhook_marketplace_purchase_pending_change_cancelled_marketplace_purchase
-         .jsont ~enc:(fun (r : t) -> r.marketplace_purchase)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "previous_marketplace_purchase"
-         (Jsont.option Webhooks_previous_marketplace_purchase.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_marketplace_purchase)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Webhook_marketplace_purchase_pending_change_cancelled"
+           (fun
+             action
+             effective_date
+             enterprise
+             installation
+             marketplace_purchase
+             organization
+             previous_marketplace_purchase
+             repository
+             sender
+           ->
+             {
+               action;
+               effective_date;
+               enterprise;
+               installation;
+               marketplace_purchase;
+               organization;
+               previous_marketplace_purchase;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "effective_date"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.effective_date)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "marketplace_purchase"
+             Webhook_marketplace_purchase_pending_change_cancelled_marketplace_purchase
+             .jsont ~enc:(fun (r : t) -> r.marketplace_purchase)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "previous_marketplace_purchase"
+             (Jsont.option Webhooks_previous_marketplace_purchase.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_marketplace_purchase)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~effective_date ?enterprise ?installation ~marketplace_purchase
       ?organization ?previous_marketplace_purchase ?repository ~sender () =
@@ -6055,60 +6425,62 @@ module Webhook_marketplace_purchase_purchased = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_marketplace_purchase_purchased"
-      (fun
-        action
-        effective_date
-        enterprise
-        installation
-        marketplace_purchase
-        organization
-        previous_marketplace_purchase
-        repository
-        sender
-      ->
-        {
-          action;
-          effective_date;
-          enterprise;
-          installation;
-          marketplace_purchase;
-          organization;
-          previous_marketplace_purchase;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "effective_date"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.effective_date)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "marketplace_purchase"
-         Webhooks_marketplace_purchase.jsont ~enc:(fun (r : t) ->
-           r.marketplace_purchase)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "previous_marketplace_purchase"
-         (Jsont.option Webhooks_previous_marketplace_purchase.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_marketplace_purchase)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_marketplace_purchase_purchased"
+           (fun
+             action
+             effective_date
+             enterprise
+             installation
+             marketplace_purchase
+             organization
+             previous_marketplace_purchase
+             repository
+             sender
+           ->
+             {
+               action;
+               effective_date;
+               enterprise;
+               installation;
+               marketplace_purchase;
+               organization;
+               previous_marketplace_purchase;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "effective_date"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.effective_date)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "marketplace_purchase"
+             Webhooks_marketplace_purchase.jsont ~enc:(fun (r : t) ->
+               r.marketplace_purchase)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "previous_marketplace_purchase"
+             (Jsont.option Webhooks_previous_marketplace_purchase.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_marketplace_purchase)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~effective_date ?enterprise ?installation ~marketplace_purchase
       ?organization ?previous_marketplace_purchase ?repository ~sender () =
@@ -6141,19 +6513,24 @@ module Webhook_member_added_changes_permission_to = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_member_added_changes_permission_to" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhook_member_added_changes_permission_to"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Webhook_member_added_changes_permission = struct
   type t = { to_ : Webhook_member_added_changes_permission_to.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_member_added_changes_permission" (fun to_ ->
-        { to_ })
-    |> Jsont.Object.mem "to" Webhook_member_added_changes_permission_to.jsont
-         ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_member_added_changes_permission"
+           (fun to_ -> { to_ })
+        |> Jsont.Object.mem "to"
+             Webhook_member_added_changes_permission_to.jsont
+             ~enc:(fun (r : t) -> r.to_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~to_ () = { to_ }
 end
@@ -6162,11 +6539,13 @@ module Webhook_member_added_changes_role_name = struct
   type t = { to_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_member_added_changes_role_name" (fun to_ ->
-        { to_ })
-    |> Jsont.Object.mem "to" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_member_added_changes_role_name"
+           (fun to_ -> { to_ })
+        |> Jsont.Object.mem "to" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~to_ () = { to_ }
 end
@@ -6178,17 +6557,19 @@ module Webhook_member_added_changes = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_member_added_changes"
-      (fun permission role_name -> { permission; role_name })
-    |> Jsont.Object.mem "permission"
-         (Jsont.option Webhook_member_added_changes_permission.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permission)
-    |> Jsont.Object.mem "role_name"
-         (Jsont.option Webhook_member_added_changes_role_name.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_member_added_changes"
+           (fun permission role_name -> { permission; role_name })
+        |> Jsont.Object.mem "permission"
+             (Jsont.option Webhook_member_added_changes_permission.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permission)
+        |> Jsont.Object.mem "role_name"
+             (Jsont.option Webhook_member_added_changes_role_name.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?permission ?role_name () = { permission; role_name }
 end
@@ -6206,53 +6587,56 @@ module Webhook_member_added = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_member_added"
-      (fun
-        action
-        changes
-        enterprise
-        installation
-        member
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          changes;
-          enterprise;
-          installation;
-          member;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "changes"
-         (Jsont.option Webhook_member_added_changes.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "member"
-         (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.member)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_member_added"
+           (fun
+             action
+             changes
+             enterprise
+             installation
+             member
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               changes;
+               enterprise;
+               installation;
+               member;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "changes"
+             (Jsont.option Webhook_member_added_changes.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "member"
+             (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.member)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?changes ?enterprise ?installation ?member ?organization ~repository
       ~sender () =
@@ -6272,11 +6656,13 @@ module Webhook_member_edited_changes_old_permission = struct
   type t = { from : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_member_edited_changes_old_permission"
-      (fun from -> { from })
-    |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_member_edited_changes_old_permission"
+           (fun from -> { from })
+        |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~from () = { from }
 end
@@ -6285,15 +6671,17 @@ module Webhook_member_edited_changes_permission = struct
   type t = { from : string option; to_ : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_member_edited_changes_permission"
-      (fun from to_ -> { from; to_ })
-    |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.mem "to" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.to_)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_member_edited_changes_permission"
+           (fun from to_ -> { from; to_ })
+        |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.mem "to" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.to_)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?from ?to_ () = { from; to_ }
 end
@@ -6305,17 +6693,19 @@ module Webhook_member_edited_changes = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_member_edited_changes"
-      (fun old_permission permission -> { old_permission; permission })
-    |> Jsont.Object.mem "old_permission"
-         (Jsont.option Webhook_member_edited_changes_old_permission.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.old_permission)
-    |> Jsont.Object.mem "permission"
-         (Jsont.option Webhook_member_edited_changes_permission.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permission)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_member_edited_changes"
+           (fun old_permission permission -> { old_permission; permission })
+        |> Jsont.Object.mem "old_permission"
+             (Jsont.option Webhook_member_edited_changes_old_permission.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.old_permission)
+        |> Jsont.Object.mem "permission"
+             (Jsont.option Webhook_member_edited_changes_permission.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permission)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?old_permission ?permission () = { old_permission; permission }
 end
@@ -6333,51 +6723,54 @@ module Webhook_member_edited = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_member_edited"
-      (fun
-        action
-        changes
-        enterprise
-        installation
-        member
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          changes;
-          enterprise;
-          installation;
-          member;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "changes" Webhook_member_edited_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "member"
-         (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.member)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_member_edited"
+           (fun
+             action
+             changes
+             enterprise
+             installation
+             member
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               changes;
+               enterprise;
+               installation;
+               member;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "changes" Webhook_member_edited_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "member"
+             (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.member)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?enterprise ?installation ?member ?organization ~repository
       ~sender () =
@@ -6405,40 +6798,50 @@ module Webhook_member_removed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_member_removed"
-      (fun
-        action enterprise installation member organization repository sender ->
-        {
-          action;
-          enterprise;
-          installation;
-          member;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "member"
-         (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.member)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_member_removed"
+           (fun
+             action
+             enterprise
+             installation
+             member
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               member;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "member"
+             (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.member)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ?member ?organization ~repository ~sender
       () =
@@ -6469,8 +6872,10 @@ module Webhooks_team_privacy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhooks_team_privacy" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhooks_team_privacy" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Webhooks_team_1_notification_setting = struct
@@ -6487,8 +6892,10 @@ module Webhooks_team_1_notification_setting = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhooks_team_1_notification_setting" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhooks_team_1_notification_setting" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Webhooks_team_parent = struct
@@ -6511,76 +6918,82 @@ module Webhooks_team_parent = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_team_parent"
-      (fun
-        description
-        html_url
-        id
-        members_url
-        name
-        node_id
-        permission
-        privacy
-        notification_setting
-        repositories_url
-        slug
-        url
-        type_
-        organization_id
-        enterprise_id
-      ->
-        {
-          description;
-          html_url;
-          id;
-          members_url;
-          name;
-          node_id;
-          permission;
-          privacy;
-          notification_setting;
-          repositories_url;
-          slug;
-          url;
-          type_;
-          organization_id;
-          enterprise_id;
-        })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "members_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.members_url)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "permission" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.permission)
-    |> Jsont.Object.mem "privacy" Webhooks_team_privacy.jsont
-         ~enc:(fun (r : t) -> r.privacy)
-    |> Jsont.Object.mem "notification_setting"
-         Webhooks_team_1_notification_setting.jsont ~enc:(fun (r : t) ->
-           r.notification_setting)
-    |> Jsont.Object.mem "repositories_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repositories_url)
-    |> Jsont.Object.mem "slug" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "type" Schemas_29f80392.Team_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "organization_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_id)
-    |> Jsont.Object.mem "enterprise_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_team_parent"
+           (fun
+             description
+             html_url
+             id
+             members_url
+             name
+             node_id
+             permission
+             privacy
+             notification_setting
+             repositories_url
+             slug
+             url
+             type_
+             organization_id
+             enterprise_id
+           ->
+             {
+               description;
+               html_url;
+               id;
+               members_url;
+               name;
+               node_id;
+               permission;
+               privacy;
+               notification_setting;
+               repositories_url;
+               slug;
+               url;
+               type_;
+               organization_id;
+               enterprise_id;
+             })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "members_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.members_url)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "permission"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.permission)
+        |> Jsont.Object.mem "privacy" Webhooks_team_privacy.jsont
+             ~enc:(fun (r : t) -> r.privacy)
+        |> Jsont.Object.mem "notification_setting"
+             Webhooks_team_1_notification_setting.jsont ~enc:(fun (r : t) ->
+               r.notification_setting)
+        |> Jsont.Object.mem "repositories_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repositories_url)
+        |> Jsont.Object.mem "slug" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "type" Schemas_29f80392.Team_type.jsont
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "organization_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_id)
+        |> Jsont.Object.mem "enterprise_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~html_url ~id ~members_url ~name ~node_id ~permission
       ~privacy ~notification_setting ~repositories_url ~slug ~url ~type_
@@ -6618,8 +7031,10 @@ module Webhooks_team_notification_setting = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhooks_team_notification_setting" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhooks_team_notification_setting" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Webhooks_team = struct
@@ -6644,96 +7059,101 @@ module Webhooks_team = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_team"
-      (fun
-        deleted
-        description
-        html_url
-        id
-        members_url
-        name
-        node_id
-        parent
-        permission
-        privacy
-        notification_setting
-        repositories_url
-        slug
-        url
-        type_
-        organization_id
-        enterprise_id
-      ->
-        {
-          deleted;
-          description;
-          html_url;
-          id;
-          members_url;
-          name;
-          node_id;
-          parent;
-          permission;
-          privacy;
-          notification_setting;
-          repositories_url;
-          slug;
-          url;
-          type_;
-          organization_id;
-          enterprise_id;
-        })
-    |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "members_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.members_url)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "parent" (Jsont.option Webhooks_team_parent.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.mem "permission" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permission)
-    |> Jsont.Object.mem "privacy" (Jsont.option Webhooks_team_privacy.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.privacy)
-    |> Jsont.Object.mem "notification_setting"
-         (Jsont.option Webhooks_team_notification_setting.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_setting)
-    |> Jsont.Object.mem "repositories_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repositories_url)
-    |> Jsont.Object.mem "slug" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "type" (Jsont.option Schemas_29f80392.Team_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "organization_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_id)
-    |> Jsont.Object.mem "enterprise_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_team"
+           (fun
+             deleted
+             description
+             html_url
+             id
+             members_url
+             name
+             node_id
+             parent
+             permission
+             privacy
+             notification_setting
+             repositories_url
+             slug
+             url
+             type_
+             organization_id
+             enterprise_id
+           ->
+             {
+               deleted;
+               description;
+               html_url;
+               id;
+               members_url;
+               name;
+               node_id;
+               parent;
+               permission;
+               privacy;
+               notification_setting;
+               repositories_url;
+               slug;
+               url;
+               type_;
+               organization_id;
+               enterprise_id;
+             })
+        |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "members_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.members_url)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "parent" (Jsont.option Webhooks_team_parent.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.mem "permission" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permission)
+        |> Jsont.Object.mem "privacy" (Jsont.option Webhooks_team_privacy.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.privacy)
+        |> Jsont.Object.mem "notification_setting"
+             (Jsont.option Webhooks_team_notification_setting.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_setting)
+        |> Jsont.Object.mem "repositories_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repositories_url)
+        |> Jsont.Object.mem "slug" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "type"
+             (Jsont.option Schemas_29f80392.Team_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "organization_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_id)
+        |> Jsont.Object.mem "enterprise_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?deleted ?description ?html_url ~id ?members_url ~name ?node_id
       ?parent ?permission ?privacy ?notification_setting ?repositories_url ?slug
@@ -6773,56 +7193,59 @@ module Webhook_membership_added = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_membership_added"
-      (fun
-        action
-        enterprise
-        installation
-        member
-        organization
-        repository
-        scope
-        sender
-        team
-      ->
-        {
-          action;
-          enterprise;
-          installation;
-          member;
-          organization;
-          repository;
-          scope;
-          sender;
-          team;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "member"
-         (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.member)
-    |> Jsont.Object.mem "organization"
-         Schemas_webhooks.Organization_simple_webhooks.jsont
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "scope" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "sender"
-         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.mem "team" Webhooks_team.jsont ~enc:(fun (r : t) -> r.team)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_membership_added"
+           (fun
+             action
+             enterprise
+             installation
+             member
+             organization
+             repository
+             scope
+             sender
+             team
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               member;
+               organization;
+               repository;
+               scope;
+               sender;
+               team;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "member"
+             (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.member)
+        |> Jsont.Object.mem "organization"
+             Schemas_webhooks.Organization_simple_webhooks.jsont
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "scope" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "sender"
+             (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.mem "team" Webhooks_team.jsont ~enc:(fun (r : t) ->
+            r.team)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ?member ~organization ?repository ?sender
       ~team () =
@@ -6853,8 +7276,10 @@ module Webhook_membership_removed_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_membership_removed_scope" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhook_membership_removed_scope" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Webhook_membership_removed = struct
@@ -6871,56 +7296,59 @@ module Webhook_membership_removed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_membership_removed"
-      (fun
-        action
-        enterprise
-        installation
-        member
-        organization
-        repository
-        scope
-        sender
-        team
-      ->
-        {
-          action;
-          enterprise;
-          installation;
-          member;
-          organization;
-          repository;
-          scope;
-          sender;
-          team;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "member"
-         (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.member)
-    |> Jsont.Object.mem "organization"
-         Schemas_webhooks.Organization_simple_webhooks.jsont
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "scope" Webhook_membership_removed_scope.jsont
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "sender"
-         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.mem "team" Webhooks_team.jsont ~enc:(fun (r : t) -> r.team)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_membership_removed"
+           (fun
+             action
+             enterprise
+             installation
+             member
+             organization
+             repository
+             scope
+             sender
+             team
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               member;
+               organization;
+               repository;
+               scope;
+               sender;
+               team;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "member"
+             (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.member)
+        |> Jsont.Object.mem "organization"
+             Schemas_webhooks.Organization_simple_webhooks.jsont
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "scope" Webhook_membership_removed_scope.jsont
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "sender"
+             (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.mem "team" Webhooks_team.jsont ~enc:(fun (r : t) ->
+            r.team)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ?member ~organization ?repository ~scope
       ?sender ~team () =
@@ -6947,20 +7375,22 @@ module Merge_group = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Merge_group"
-      (fun head_sha head_ref base_sha base_ref head_commit ->
-        { head_sha; head_ref; base_sha; base_ref; head_commit })
-    |> Jsont.Object.mem "head_sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.head_sha)
-    |> Jsont.Object.mem "head_ref" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.head_ref)
-    |> Jsont.Object.mem "base_sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.base_sha)
-    |> Jsont.Object.mem "base_ref" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.base_ref)
-    |> Jsont.Object.mem "head_commit" Schemas_0cc17e76.Simple_commit.jsont
-         ~enc:(fun (r : t) -> r.head_commit)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Merge_group"
+           (fun head_sha head_ref base_sha base_ref head_commit ->
+             { head_sha; head_ref; base_sha; base_ref; head_commit })
+        |> Jsont.Object.mem "head_sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.head_sha)
+        |> Jsont.Object.mem "head_ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.head_ref)
+        |> Jsont.Object.mem "base_sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.base_sha)
+        |> Jsont.Object.mem "base_ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.base_ref)
+        |> Jsont.Object.mem "head_commit" Schemas_0cc17e76.Simple_commit.jsont
+             ~enc:(fun (r : t) -> r.head_commit)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~head_sha ~head_ref ~base_sha ~base_ref ~head_commit () =
     { head_sha; head_ref; base_sha; base_ref; head_commit }
@@ -6977,30 +7407,40 @@ module Webhook_merge_group_checks_requested = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_merge_group_checks_requested"
-      (fun action installation merge_group organization repository sender ->
-        { action; installation; merge_group; organization; repository; sender })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "merge_group" Merge_group.jsont ~enc:(fun (r : t) ->
-        r.merge_group)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_merge_group_checks_requested"
+           (fun
+             action installation merge_group organization repository sender ->
+             {
+               action;
+               installation;
+               merge_group;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "merge_group" Merge_group.jsont ~enc:(fun (r : t) ->
+            r.merge_group)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "sender"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?installation ~merge_group ?organization ?repository ?sender () =
     {
@@ -7029,8 +7469,10 @@ module Webhook_merge_group_destroyed_reason = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_merge_group_destroyed_reason" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhook_merge_group_destroyed_reason" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Webhook_merge_group_destroyed = struct
@@ -7045,43 +7487,52 @@ module Webhook_merge_group_destroyed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_merge_group_destroyed"
-      (fun
-        action reason installation merge_group organization repository sender ->
-        {
-          action;
-          reason;
-          installation;
-          merge_group;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "reason"
-         (Jsont.option Webhook_merge_group_destroyed_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reason)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "merge_group" Merge_group.jsont ~enc:(fun (r : t) ->
-        r.merge_group)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_merge_group_destroyed"
+           (fun
+             action
+             reason
+             installation
+             merge_group
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               reason;
+               installation;
+               merge_group;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "reason"
+             (Jsont.option Webhook_merge_group_destroyed_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "merge_group" Merge_group.jsont ~enc:(fun (r : t) ->
+            r.merge_group)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "sender"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?reason ?installation ~merge_group ?organization ?repository ?sender
       () =
@@ -7103,8 +7554,10 @@ module Webhook_meta_deleted_hook_config_content_type = struct
   let to_string = function Json -> "json" | Form -> "form" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_meta_deleted_hook_config_content_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhook_meta_deleted_hook_config_content_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Webhook_meta_deleted_hook_config = struct
@@ -7116,20 +7569,23 @@ module Webhook_meta_deleted_hook_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_meta_deleted_hook_config"
-      (fun content_type insecure_ssl secret url ->
-        { content_type; insecure_ssl; secret; url })
-    |> Jsont.Object.mem "content_type"
-         Webhook_meta_deleted_hook_config_content_type.jsont
-         ~enc:(fun (r : t) -> r.content_type)
-    |> Jsont.Object.mem "insecure_ssl" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.insecure_ssl)
-    |> Jsont.Object.mem "secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_meta_deleted_hook_config"
+           (fun content_type insecure_ssl secret url ->
+             { content_type; insecure_ssl; secret; url })
+        |> Jsont.Object.mem "content_type"
+             Webhook_meta_deleted_hook_config_content_type.jsont
+             ~enc:(fun (r : t) -> r.content_type)
+        |> Jsont.Object.mem "insecure_ssl"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.insecure_ssl)
+        |> Jsont.Object.mem "secret" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content_type ~insecure_ssl ?secret ~url () =
     { content_type; insecure_ssl; secret; url }
@@ -7302,8 +7758,10 @@ module Webhook_meta_deleted_hook_events_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Webhook_meta_deleted_hook_events_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Webhook_meta_deleted_hook_events_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Webhook_meta_deleted_hook = struct
@@ -7319,29 +7777,34 @@ module Webhook_meta_deleted_hook = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_meta_deleted_hook"
-      (fun active config created_at events id name type_ updated_at ->
-        { active; config; created_at; events; id; name; type_; updated_at })
-    |> Jsont.Object.mem "active" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.active)
-    |> Jsont.Object.mem "config" Webhook_meta_deleted_hook_config.jsont
-         ~enc:(fun (r : t) -> r.config)
-    |> Jsont.Object.mem "created_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "events"
-         (Openapi_runtime.lenient []
-            (Jsont.list Webhook_meta_deleted_hook_events_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "updated_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_meta_deleted_hook"
+           (fun active config created_at events id name type_ updated_at ->
+             { active; config; created_at; events; id; name; type_; updated_at })
+        |> Jsont.Object.mem "active" (Openapi_runtime.lenient false Jsont.bool)
+             ~dec_absent:false ~enc:(fun (r : t) -> r.active)
+        |> Jsont.Object.mem "config" Webhook_meta_deleted_hook_config.jsont
+             ~enc:(fun (r : t) -> r.config)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "events"
+             (Openapi_runtime.lenient []
+                (Jsont.list Webhook_meta_deleted_hook_events_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~active ~config ~created_at ~events ~id ~name ~type_ ~updated_at () =
     { active; config; created_at; events; id; name; type_; updated_at }
@@ -7360,55 +7823,57 @@ module Webhook_meta_deleted = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_meta_deleted"
-      (fun
-        action
-        enterprise
-        hook
-        hook_id
-        installation
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          enterprise;
-          hook;
-          hook_id;
-          installation;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "hook" Webhook_meta_deleted_hook.jsont
-         ~enc:(fun (r : t) -> r.hook)
-    |> Jsont.Object.mem "hook_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.hook_id)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_meta_deleted"
+           (fun
+             action
+             enterprise
+             hook
+             hook_id
+             installation
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               hook;
+               hook_id;
+               installation;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "hook" Webhook_meta_deleted_hook.jsont
+             ~enc:(fun (r : t) -> r.hook)
+        |> Jsont.Object.mem "hook_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.hook_id)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "sender"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ~hook ~hook_id ?installation ?organization ?repository
       ?sender () =
@@ -7436,46 +7901,50 @@ module Webhook_milestone_closed = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_milestone_closed"
-      (fun
-        action
-        enterprise
-        installation
-        milestone
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          enterprise;
-          installation;
-          milestone;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "milestone" Schemas_webhooks_3.Webhooks_milestone.jsont
-         ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_closed"
+           (fun
+             action
+             enterprise
+             installation
+             milestone
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               milestone;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "milestone"
+             Schemas_webhooks_3.Webhooks_milestone.jsont ~enc:(fun (r : t) ->
+               r.milestone)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~milestone ?organization ~repository
       ~sender () =
@@ -7511,86 +7980,91 @@ module Webhooks_milestone_3 = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhooks_milestone_3"
-      (fun
-        closed_at
-        closed_issues
-        created_at
-        creator
-        description
-        due_on
-        html_url
-        id
-        labels_url
-        node_id
-        number
-        open_issues
-        state
-        title
-        updated_at
-        url
-      ->
-        {
-          closed_at;
-          closed_issues;
-          created_at;
-          creator;
-          description;
-          due_on;
-          html_url;
-          id;
-          labels_url;
-          node_id;
-          number;
-          open_issues;
-          state;
-          title;
-          updated_at;
-          url;
-        })
-    |> Jsont.Object.mem "closed_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.closed_at)
-    |> Jsont.Object.mem "closed_issues" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.closed_issues)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "creator"
-         (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "due_on"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.due_on)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "labels_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.labels_url)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
-    |> Jsont.Object.mem "state"
-         Schemas_webhooks_3.Webhooks_milestone_state.jsont ~enc:(fun (r : t) ->
-           r.state)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhooks_milestone_3"
+           (fun
+             closed_at
+             closed_issues
+             created_at
+             creator
+             description
+             due_on
+             html_url
+             id
+             labels_url
+             node_id
+             number
+             open_issues
+             state
+             title
+             updated_at
+             url
+           ->
+             {
+               closed_at;
+               closed_issues;
+               created_at;
+               creator;
+               description;
+               due_on;
+               html_url;
+               id;
+               labels_url;
+               node_id;
+               number;
+               open_issues;
+               state;
+               title;
+               updated_at;
+               url;
+             })
+        |> Jsont.Object.mem "closed_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.closed_at)
+        |> Jsont.Object.mem "closed_issues"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.closed_issues)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "creator"
+             (Jsont.option Schemas_4ab6ada6.Webhooks_release_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "due_on"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.due_on)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "labels_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.labels_url)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "open_issues" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.open_issues)
+        |> Jsont.Object.mem "state"
+             Schemas_webhooks_3.Webhooks_milestone_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?closed_at ~closed_issues ?created_at ?creator ?description ?due_on
       ~html_url ~id ~labels_url ~node_id ~number ~open_issues ~state ~title
@@ -7627,46 +8101,49 @@ module Webhook_milestone_created = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_milestone_created"
-      (fun
-        action
-        enterprise
-        installation
-        milestone
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          enterprise;
-          installation;
-          milestone;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "milestone" Webhooks_milestone_3.jsont
-         ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_created"
+           (fun
+             action
+             enterprise
+             installation
+             milestone
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               milestone;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "milestone" Webhooks_milestone_3.jsont
+             ~enc:(fun (r : t) -> r.milestone)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~milestone ?organization ~repository
       ~sender () =
@@ -7693,46 +8170,50 @@ module Webhook_milestone_deleted = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_milestone_deleted"
-      (fun
-        action
-        enterprise
-        installation
-        milestone
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          enterprise;
-          installation;
-          milestone;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "milestone" Schemas_webhooks_3.Webhooks_milestone.jsont
-         ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_deleted"
+           (fun
+             action
+             enterprise
+             installation
+             milestone
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               milestone;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "milestone"
+             Schemas_webhooks_3.Webhooks_milestone.jsont ~enc:(fun (r : t) ->
+               r.milestone)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~milestone ?organization ~repository
       ~sender () =
@@ -7751,11 +8232,13 @@ module Webhook_milestone_edited_changes_due_on = struct
   type t = { from : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_milestone_edited_changes_due_on"
-      (fun from -> { from })
-    |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_edited_changes_due_on"
+           (fun from -> { from })
+        |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~from () = { from }
 end
@@ -7764,11 +8247,13 @@ module Webhook_milestone_edited_changes_title = struct
   type t = { from : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_milestone_edited_changes_title" (fun from ->
-        { from })
-    |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_edited_changes_title"
+           (fun from -> { from })
+        |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~from () = { from }
 end
@@ -7781,21 +8266,23 @@ module Webhook_milestone_edited_changes = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_milestone_edited_changes"
-      (fun description due_on title -> { description; due_on; title })
-    |> Jsont.Object.mem "description"
-         (Jsont.option Webhook_team_edited_changes_description.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "due_on"
-         (Jsont.option Webhook_milestone_edited_changes_due_on.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.due_on)
-    |> Jsont.Object.mem "title"
-         (Jsont.option Webhook_milestone_edited_changes_title.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_edited_changes"
+           (fun description due_on title -> { description; due_on; title })
+        |> Jsont.Object.mem "description"
+             (Jsont.option Webhook_team_edited_changes_description.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "due_on"
+             (Jsont.option Webhook_milestone_edited_changes_due_on.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.due_on)
+        |> Jsont.Object.mem "title"
+             (Jsont.option Webhook_milestone_edited_changes_title.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?due_on ?title () = { description; due_on; title }
 end
@@ -7813,50 +8300,54 @@ module Webhook_milestone_edited = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_milestone_edited"
-      (fun
-        action
-        changes
-        enterprise
-        installation
-        milestone
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          changes;
-          enterprise;
-          installation;
-          milestone;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "changes" Webhook_milestone_edited_changes.jsont
-         ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "milestone" Schemas_webhooks_3.Webhooks_milestone.jsont
-         ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_edited"
+           (fun
+             action
+             changes
+             enterprise
+             installation
+             milestone
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               changes;
+               enterprise;
+               installation;
+               milestone;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "changes" Webhook_milestone_edited_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "milestone"
+             Schemas_webhooks_3.Webhooks_milestone.jsont ~enc:(fun (r : t) ->
+               r.milestone)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~changes ?enterprise ?installation ~milestone ?organization
       ~repository ~sender () =
@@ -7884,46 +8375,49 @@ module Webhook_milestone_opened = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_milestone_opened"
-      (fun
-        action
-        enterprise
-        installation
-        milestone
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          enterprise;
-          installation;
-          milestone;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "milestone" Webhooks_milestone_3.jsont
-         ~enc:(fun (r : t) -> r.milestone)
-    |> Jsont.Object.mem "organization"
-         (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository" Schemas_webhooks.Repository_webhooks.jsont
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_opened"
+           (fun
+             action
+             enterprise
+             installation
+             milestone
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               milestone;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "milestone" Webhooks_milestone_3.jsont
+             ~enc:(fun (r : t) -> r.milestone)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?enterprise ?installation ~milestone ?organization ~repository
       ~sender () =
@@ -7950,48 +8444,50 @@ module Webhook_org_block_blocked = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Webhook_org_block_blocked"
-      (fun
-        action
-        blocked_user
-        enterprise
-        installation
-        organization
-        repository
-        sender
-      ->
-        {
-          action;
-          blocked_user;
-          enterprise;
-          installation;
-          organization;
-          repository;
-          sender;
-        })
-    |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-    |> Jsont.Object.mem "blocked_user"
-         (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.blocked_user)
-    |> Jsont.Object.mem "enterprise"
-         (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise)
-    |> Jsont.Object.mem "installation"
-         (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "organization"
-         Schemas_webhooks.Organization_simple_webhooks.jsont
-         ~enc:(fun (r : t) -> r.organization)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.sender)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_org_block_blocked"
+           (fun
+             action
+             blocked_user
+             enterprise
+             installation
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               blocked_user;
+               enterprise;
+               installation;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "blocked_user"
+             (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.blocked_user)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "organization"
+             Schemas_webhooks.Organization_simple_webhooks.jsont
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?blocked_user ?enterprise ?installation ~organization ?repository
       ~sender () =

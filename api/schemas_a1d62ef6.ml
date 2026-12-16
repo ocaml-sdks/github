@@ -9,8 +9,10 @@ module App_permissions_actions = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_actions" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_actions" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module App_permissions_administration = struct
@@ -20,8 +22,10 @@ module App_permissions_administration = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_administration" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_administration" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_artifact_metadata = struct
@@ -31,8 +35,10 @@ module App_permissions_artifact_metadata = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_artifact_metadata" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_artifact_metadata" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_attestations = struct
@@ -42,8 +48,10 @@ module App_permissions_attestations = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_attestations" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_attestations" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_checks = struct
@@ -53,8 +61,10 @@ module App_permissions_checks = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_checks" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_checks" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module App_permissions_code_quality = struct
@@ -64,8 +74,10 @@ module App_permissions_code_quality = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_code_quality" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_code_quality" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_codespaces = struct
@@ -75,8 +87,10 @@ module App_permissions_codespaces = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_codespaces" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_codespaces" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_contents = struct
@@ -86,8 +100,10 @@ module App_permissions_contents = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_contents" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_contents" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_dependabot_secrets = struct
@@ -97,8 +113,10 @@ module App_permissions_dependabot_secrets = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_dependabot_secrets" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_dependabot_secrets" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_deployments = struct
@@ -108,8 +126,10 @@ module App_permissions_deployments = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_deployments" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_deployments" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_discussions = struct
@@ -119,8 +139,10 @@ module App_permissions_discussions = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_discussions" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_discussions" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_environments = struct
@@ -130,8 +152,10 @@ module App_permissions_environments = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_environments" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_environments" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_issues = struct
@@ -141,8 +165,10 @@ module App_permissions_issues = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_issues" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_issues" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module App_permissions_merge_queues = struct
@@ -152,8 +178,10 @@ module App_permissions_merge_queues = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_merge_queues" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_merge_queues" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_metadata = struct
@@ -163,8 +191,10 @@ module App_permissions_metadata = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_metadata" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_metadata" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_packages = struct
@@ -174,8 +204,10 @@ module App_permissions_packages = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_packages" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_packages" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_pages = struct
@@ -185,8 +217,10 @@ module App_permissions_pages = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_pages" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_pages" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module App_permissions_pull_requests = struct
@@ -196,8 +230,10 @@ module App_permissions_pull_requests = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_pull_requests" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_pull_requests" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_repository_custom_properties = struct
@@ -207,8 +243,10 @@ module App_permissions_repository_custom_properties = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_repository_custom_properties"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_repository_custom_properties"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_repository_hooks = struct
@@ -218,8 +256,10 @@ module App_permissions_repository_hooks = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_repository_hooks" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_repository_hooks" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_repository_projects = struct
@@ -238,8 +278,10 @@ module App_permissions_repository_projects = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_repository_projects" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_repository_projects" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_secret_scanning_alerts = struct
@@ -249,8 +291,10 @@ module App_permissions_secret_scanning_alerts = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_secret_scanning_alerts" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_secret_scanning_alerts" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_secrets = struct
@@ -260,8 +304,10 @@ module App_permissions_secrets = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_secrets" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_secrets" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module App_permissions_security_events = struct
@@ -271,8 +317,10 @@ module App_permissions_security_events = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_security_events" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_security_events" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_single_file = struct
@@ -282,8 +330,10 @@ module App_permissions_single_file = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_single_file" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_single_file" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_statuses = struct
@@ -293,8 +343,10 @@ module App_permissions_statuses = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_statuses" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_statuses" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_vulnerability_alerts = struct
@@ -304,8 +356,10 @@ module App_permissions_vulnerability_alerts = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_vulnerability_alerts" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_vulnerability_alerts" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_custom_properties_for_organizations = struct
@@ -315,8 +369,10 @@ module App_permissions_custom_properties_for_organizations = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_custom_properties_for_organizations"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_custom_properties_for_organizations"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_members = struct
@@ -326,8 +382,10 @@ module App_permissions_members = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_members" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_members" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module App_permissions_organization_administration = struct
@@ -337,8 +395,10 @@ module App_permissions_organization_administration = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_administration" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_administration"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_custom_roles = struct
@@ -348,8 +408,10 @@ module App_permissions_organization_custom_roles = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_custom_roles" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_custom_roles"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_custom_org_roles = struct
@@ -359,8 +421,10 @@ module App_permissions_organization_custom_org_roles = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_custom_org_roles"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_custom_org_roles"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_custom_properties = struct
@@ -379,8 +443,10 @@ module App_permissions_organization_custom_properties = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_custom_properties"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_custom_properties"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_copilot_seat_management = struct
@@ -390,8 +456,10 @@ module App_permissions_organization_copilot_seat_management = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_copilot_seat_management"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_copilot_seat_management"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_copilot_agent_settings = struct
@@ -401,8 +469,10 @@ module App_permissions_organization_copilot_agent_settings = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_copilot_agent_settings"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_copilot_agent_settings"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_external_properties_for_repos = struct
@@ -421,8 +491,11 @@ module App_permissions_organization_external_properties_for_repos = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_external_properties_for_repos"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"App_permissions_organization_external_properties_for_repos"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_announcement_banners = struct
@@ -432,8 +505,10 @@ module App_permissions_organization_announcement_banners = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_announcement_banners"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_announcement_banners"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_hooks = struct
@@ -443,8 +518,10 @@ module App_permissions_organization_hooks = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_hooks" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_hooks" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_personal_access_tokens = struct
@@ -454,8 +531,10 @@ module App_permissions_organization_personal_access_tokens = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_personal_access_tokens"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_personal_access_tokens"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_personal_access_token_requests = struct
@@ -465,9 +544,11 @@ module App_permissions_organization_personal_access_token_requests = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"App_permissions_organization_personal_access_token_requests"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"App_permissions_organization_personal_access_token_requests"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_projects = struct
@@ -486,8 +567,10 @@ module App_permissions_organization_projects = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_projects" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_projects" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_packages = struct
@@ -497,8 +580,10 @@ module App_permissions_organization_packages = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_packages" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_packages" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_secrets = struct
@@ -508,8 +593,10 @@ module App_permissions_organization_secrets = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_secrets" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_secrets" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_self_hosted_runners = struct
@@ -519,8 +606,10 @@ module App_permissions_organization_self_hosted_runners = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_self_hosted_runners"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_self_hosted_runners"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_organization_user_blocking = struct
@@ -530,8 +619,10 @@ module App_permissions_organization_user_blocking = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_organization_user_blocking" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_organization_user_blocking"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions_email_addresses = struct
@@ -541,8 +632,10 @@ module App_permissions_email_addresses = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_email_addresses" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_email_addresses" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_followers = struct
@@ -552,8 +645,10 @@ module App_permissions_followers = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_followers" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_followers" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_git_ssh_keys = struct
@@ -563,8 +658,10 @@ module App_permissions_git_ssh_keys = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_git_ssh_keys" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_git_ssh_keys" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_gpg_keys = struct
@@ -574,8 +671,10 @@ module App_permissions_gpg_keys = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_gpg_keys" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_gpg_keys" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_interaction_limits = struct
@@ -585,8 +684,10 @@ module App_permissions_interaction_limits = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_interaction_limits" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_interaction_limits" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_starring = struct
@@ -596,8 +697,10 @@ module App_permissions_starring = struct
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_permissions_starring" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"App_permissions_starring" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module App_permissions_enterprise_custom_properties_for_organizations = struct
@@ -616,9 +719,12 @@ module App_permissions_enterprise_custom_properties_for_organizations = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"App_permissions_enterprise_custom_properties_for_organizations"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "App_permissions_enterprise_custom_properties_for_organizations"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module App_permissions = struct
@@ -698,342 +804,361 @@ module App_permissions = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"App_permissions"
-      (fun
-        actions
-        administration
-        artifact_metadata
-        attestations
-        checks
-        code_quality
-        codespaces
-        contents
-        dependabot_secrets
-        deployments
-        discussions
-        environments
-        issues
-        merge_queues
-        metadata
-        packages
-        pages
-        pull_requests
-        repository_custom_properties
-        repository_hooks
-        repository_projects
-        secret_scanning_alerts
-        secrets
-        security_events
-        single_file
-        statuses
-        vulnerability_alerts
-        workflows
-        custom_properties_for_organizations
-        members
-        organization_administration
-        organization_custom_roles
-        organization_custom_org_roles
-        organization_custom_properties
-        organization_copilot_seat_management
-        organization_copilot_agent_settings
-        organization_copilot_requests
-        organization_external_properties_for_repos
-        organization_announcement_banners
-        organization_events
-        organization_hooks
-        organization_personal_access_tokens
-        organization_personal_access_token_requests
-        organization_plan
-        organization_projects
-        organization_packages
-        organization_secrets
-        organization_self_hosted_runners
-        organization_user_blocking
-        email_addresses
-        followers
-        git_ssh_keys
-        gpg_keys
-        interaction_limits
-        profile
-        starring
-        enterprise_custom_properties_for_organizations
-      ->
-        {
-          actions;
-          administration;
-          artifact_metadata;
-          attestations;
-          checks;
-          code_quality;
-          codespaces;
-          contents;
-          dependabot_secrets;
-          deployments;
-          discussions;
-          environments;
-          issues;
-          merge_queues;
-          metadata;
-          packages;
-          pages;
-          pull_requests;
-          repository_custom_properties;
-          repository_hooks;
-          repository_projects;
-          secret_scanning_alerts;
-          secrets;
-          security_events;
-          single_file;
-          statuses;
-          vulnerability_alerts;
-          workflows;
-          custom_properties_for_organizations;
-          members;
-          organization_administration;
-          organization_custom_roles;
-          organization_custom_org_roles;
-          organization_custom_properties;
-          organization_copilot_seat_management;
-          organization_copilot_agent_settings;
-          organization_copilot_requests;
-          organization_external_properties_for_repos;
-          organization_announcement_banners;
-          organization_events;
-          organization_hooks;
-          organization_personal_access_tokens;
-          organization_personal_access_token_requests;
-          organization_plan;
-          organization_projects;
-          organization_packages;
-          organization_secrets;
-          organization_self_hosted_runners;
-          organization_user_blocking;
-          email_addresses;
-          followers;
-          git_ssh_keys;
-          gpg_keys;
-          interaction_limits;
-          profile;
-          starring;
-          enterprise_custom_properties_for_organizations;
-        })
-    |> Jsont.Object.mem "actions" (Jsont.option App_permissions_actions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.actions)
-    |> Jsont.Object.mem "administration"
-         (Jsont.option App_permissions_administration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.administration)
-    |> Jsont.Object.mem "artifact_metadata"
-         (Jsont.option App_permissions_artifact_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.artifact_metadata)
-    |> Jsont.Object.mem "attestations"
-         (Jsont.option App_permissions_attestations.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.attestations)
-    |> Jsont.Object.mem "checks" (Jsont.option App_permissions_checks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.checks)
-    |> Jsont.Object.mem "code_quality"
-         (Jsont.option App_permissions_code_quality.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code_quality)
-    |> Jsont.Object.mem "codespaces"
-         (Jsont.option App_permissions_codespaces.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.codespaces)
-    |> Jsont.Object.mem "contents" (Jsont.option App_permissions_contents.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.contents)
-    |> Jsont.Object.mem "dependabot_secrets"
-         (Jsont.option App_permissions_dependabot_secrets.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependabot_secrets)
-    |> Jsont.Object.mem "deployments"
-         (Jsont.option App_permissions_deployments.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deployments)
-    |> Jsont.Object.mem "discussions"
-         (Jsont.option App_permissions_discussions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.discussions)
-    |> Jsont.Object.mem "environments"
-         (Jsont.option App_permissions_environments.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.environments)
-    |> Jsont.Object.mem "issues" (Jsont.option App_permissions_issues.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.issues)
-    |> Jsont.Object.mem "merge_queues"
-         (Jsont.option App_permissions_merge_queues.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.merge_queues)
-    |> Jsont.Object.mem "metadata" (Jsont.option App_permissions_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "packages" (Jsont.option App_permissions_packages.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.packages)
-    |> Jsont.Object.mem "pages" (Jsont.option App_permissions_pages.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pages)
-    |> Jsont.Object.mem "pull_requests"
-         (Jsont.option App_permissions_pull_requests.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.pull_requests)
-    |> Jsont.Object.mem "repository_custom_properties"
-         (Jsont.option App_permissions_repository_custom_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_custom_properties)
-    |> Jsont.Object.mem "repository_hooks"
-         (Jsont.option App_permissions_repository_hooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_hooks)
-    |> Jsont.Object.mem "repository_projects"
-         (Jsont.option App_permissions_repository_projects.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_projects)
-    |> Jsont.Object.mem "secret_scanning_alerts"
-         (Jsont.option App_permissions_secret_scanning_alerts.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_scanning_alerts)
-    |> Jsont.Object.mem "secrets" (Jsont.option App_permissions_secrets.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secrets)
-    |> Jsont.Object.mem "security_events"
-         (Jsont.option App_permissions_security_events.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.security_events)
-    |> Jsont.Object.mem "single_file"
-         (Jsont.option App_permissions_single_file.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.single_file)
-    |> Jsont.Object.mem "statuses" (Jsont.option App_permissions_statuses.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.statuses)
-    |> Jsont.Object.mem "vulnerability_alerts"
-         (Jsont.option App_permissions_vulnerability_alerts.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.vulnerability_alerts)
-    |> Jsont.Object.mem "workflows" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workflows)
-    |> Jsont.Object.mem "custom_properties_for_organizations"
-         (Jsont.option App_permissions_custom_properties_for_organizations.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.custom_properties_for_organizations)
-    |> Jsont.Object.mem "members" (Jsont.option App_permissions_members.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.members)
-    |> Jsont.Object.mem "organization_administration"
-         (Jsont.option App_permissions_organization_administration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_administration)
-    |> Jsont.Object.mem "organization_custom_roles"
-         (Jsont.option App_permissions_organization_custom_roles.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_custom_roles)
-    |> Jsont.Object.mem "organization_custom_org_roles"
-         (Jsont.option App_permissions_organization_custom_org_roles.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_custom_org_roles)
-    |> Jsont.Object.mem "organization_custom_properties"
-         (Jsont.option App_permissions_organization_custom_properties.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_custom_properties)
-    |> Jsont.Object.mem "organization_copilot_seat_management"
-         (Jsont.option
-            App_permissions_organization_copilot_seat_management.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_copilot_seat_management)
-    |> Jsont.Object.mem "organization_copilot_agent_settings"
-         (Jsont.option App_permissions_organization_copilot_agent_settings.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_copilot_agent_settings)
-    |> Jsont.Object.mem "organization_copilot_requests"
-         (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_copilot_requests)
-    |> Jsont.Object.mem "organization_external_properties_for_repos"
-         (Jsont.option
-            App_permissions_organization_external_properties_for_repos.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_external_properties_for_repos)
-    |> Jsont.Object.mem "organization_announcement_banners"
-         (Jsont.option App_permissions_organization_announcement_banners.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_announcement_banners)
-    |> Jsont.Object.mem "organization_events" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_events)
-    |> Jsont.Object.mem "organization_hooks"
-         (Jsont.option App_permissions_organization_hooks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_hooks)
-    |> Jsont.Object.mem "organization_personal_access_tokens"
-         (Jsont.option App_permissions_organization_personal_access_tokens.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_personal_access_tokens)
-    |> Jsont.Object.mem "organization_personal_access_token_requests"
-         (Jsont.option
-            App_permissions_organization_personal_access_token_requests.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_personal_access_token_requests)
-    |> Jsont.Object.mem "organization_plan" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_plan)
-    |> Jsont.Object.mem "organization_projects"
-         (Jsont.option App_permissions_organization_projects.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_projects)
-    |> Jsont.Object.mem "organization_packages"
-         (Jsont.option App_permissions_organization_packages.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_packages)
-    |> Jsont.Object.mem "organization_secrets"
-         (Jsont.option App_permissions_organization_secrets.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_secrets)
-    |> Jsont.Object.mem "organization_self_hosted_runners"
-         (Jsont.option App_permissions_organization_self_hosted_runners.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_self_hosted_runners)
-    |> Jsont.Object.mem "organization_user_blocking"
-         (Jsont.option App_permissions_organization_user_blocking.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_user_blocking)
-    |> Jsont.Object.mem "email_addresses"
-         (Jsont.option App_permissions_email_addresses.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email_addresses)
-    |> Jsont.Object.mem "followers"
-         (Jsont.option App_permissions_followers.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.followers)
-    |> Jsont.Object.mem "git_ssh_keys"
-         (Jsont.option App_permissions_git_ssh_keys.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.git_ssh_keys)
-    |> Jsont.Object.mem "gpg_keys" (Jsont.option App_permissions_gpg_keys.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.gpg_keys)
-    |> Jsont.Object.mem "interaction_limits"
-         (Jsont.option App_permissions_interaction_limits.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.interaction_limits)
-    |> Jsont.Object.mem "profile" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.profile)
-    |> Jsont.Object.mem "starring" (Jsont.option App_permissions_starring.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starring)
-    |> Jsont.Object.mem "enterprise_custom_properties_for_organizations"
-         (Jsont.option
-            App_permissions_enterprise_custom_properties_for_organizations.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enterprise_custom_properties_for_organizations)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"App_permissions"
+           (fun
+             actions
+             administration
+             artifact_metadata
+             attestations
+             checks
+             code_quality
+             codespaces
+             contents
+             dependabot_secrets
+             deployments
+             discussions
+             environments
+             issues
+             merge_queues
+             metadata
+             packages
+             pages
+             pull_requests
+             repository_custom_properties
+             repository_hooks
+             repository_projects
+             secret_scanning_alerts
+             secrets
+             security_events
+             single_file
+             statuses
+             vulnerability_alerts
+             workflows
+             custom_properties_for_organizations
+             members
+             organization_administration
+             organization_custom_roles
+             organization_custom_org_roles
+             organization_custom_properties
+             organization_copilot_seat_management
+             organization_copilot_agent_settings
+             organization_copilot_requests
+             organization_external_properties_for_repos
+             organization_announcement_banners
+             organization_events
+             organization_hooks
+             organization_personal_access_tokens
+             organization_personal_access_token_requests
+             organization_plan
+             organization_projects
+             organization_packages
+             organization_secrets
+             organization_self_hosted_runners
+             organization_user_blocking
+             email_addresses
+             followers
+             git_ssh_keys
+             gpg_keys
+             interaction_limits
+             profile
+             starring
+             enterprise_custom_properties_for_organizations
+           ->
+             {
+               actions;
+               administration;
+               artifact_metadata;
+               attestations;
+               checks;
+               code_quality;
+               codespaces;
+               contents;
+               dependabot_secrets;
+               deployments;
+               discussions;
+               environments;
+               issues;
+               merge_queues;
+               metadata;
+               packages;
+               pages;
+               pull_requests;
+               repository_custom_properties;
+               repository_hooks;
+               repository_projects;
+               secret_scanning_alerts;
+               secrets;
+               security_events;
+               single_file;
+               statuses;
+               vulnerability_alerts;
+               workflows;
+               custom_properties_for_organizations;
+               members;
+               organization_administration;
+               organization_custom_roles;
+               organization_custom_org_roles;
+               organization_custom_properties;
+               organization_copilot_seat_management;
+               organization_copilot_agent_settings;
+               organization_copilot_requests;
+               organization_external_properties_for_repos;
+               organization_announcement_banners;
+               organization_events;
+               organization_hooks;
+               organization_personal_access_tokens;
+               organization_personal_access_token_requests;
+               organization_plan;
+               organization_projects;
+               organization_packages;
+               organization_secrets;
+               organization_self_hosted_runners;
+               organization_user_blocking;
+               email_addresses;
+               followers;
+               git_ssh_keys;
+               gpg_keys;
+               interaction_limits;
+               profile;
+               starring;
+               enterprise_custom_properties_for_organizations;
+             })
+        |> Jsont.Object.mem "actions"
+             (Jsont.option App_permissions_actions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.actions)
+        |> Jsont.Object.mem "administration"
+             (Jsont.option App_permissions_administration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.administration)
+        |> Jsont.Object.mem "artifact_metadata"
+             (Jsont.option App_permissions_artifact_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.artifact_metadata)
+        |> Jsont.Object.mem "attestations"
+             (Jsont.option App_permissions_attestations.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.attestations)
+        |> Jsont.Object.mem "checks" (Jsont.option App_permissions_checks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.checks)
+        |> Jsont.Object.mem "code_quality"
+             (Jsont.option App_permissions_code_quality.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code_quality)
+        |> Jsont.Object.mem "codespaces"
+             (Jsont.option App_permissions_codespaces.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.codespaces)
+        |> Jsont.Object.mem "contents"
+             (Jsont.option App_permissions_contents.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.contents)
+        |> Jsont.Object.mem "dependabot_secrets"
+             (Jsont.option App_permissions_dependabot_secrets.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependabot_secrets)
+        |> Jsont.Object.mem "deployments"
+             (Jsont.option App_permissions_deployments.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deployments)
+        |> Jsont.Object.mem "discussions"
+             (Jsont.option App_permissions_discussions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.discussions)
+        |> Jsont.Object.mem "environments"
+             (Jsont.option App_permissions_environments.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.environments)
+        |> Jsont.Object.mem "issues" (Jsont.option App_permissions_issues.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.issues)
+        |> Jsont.Object.mem "merge_queues"
+             (Jsont.option App_permissions_merge_queues.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.merge_queues)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option App_permissions_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "packages"
+             (Jsont.option App_permissions_packages.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.packages)
+        |> Jsont.Object.mem "pages" (Jsont.option App_permissions_pages.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pages)
+        |> Jsont.Object.mem "pull_requests"
+             (Jsont.option App_permissions_pull_requests.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.pull_requests)
+        |> Jsont.Object.mem "repository_custom_properties"
+             (Jsont.option App_permissions_repository_custom_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_custom_properties)
+        |> Jsont.Object.mem "repository_hooks"
+             (Jsont.option App_permissions_repository_hooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_hooks)
+        |> Jsont.Object.mem "repository_projects"
+             (Jsont.option App_permissions_repository_projects.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_projects)
+        |> Jsont.Object.mem "secret_scanning_alerts"
+             (Jsont.option App_permissions_secret_scanning_alerts.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_scanning_alerts)
+        |> Jsont.Object.mem "secrets"
+             (Jsont.option App_permissions_secrets.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secrets)
+        |> Jsont.Object.mem "security_events"
+             (Jsont.option App_permissions_security_events.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.security_events)
+        |> Jsont.Object.mem "single_file"
+             (Jsont.option App_permissions_single_file.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.single_file)
+        |> Jsont.Object.mem "statuses"
+             (Jsont.option App_permissions_statuses.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.statuses)
+        |> Jsont.Object.mem "vulnerability_alerts"
+             (Jsont.option App_permissions_vulnerability_alerts.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.vulnerability_alerts)
+        |> Jsont.Object.mem "workflows" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workflows)
+        |> Jsont.Object.mem "custom_properties_for_organizations"
+             (Jsont.option
+                App_permissions_custom_properties_for_organizations.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_properties_for_organizations)
+        |> Jsont.Object.mem "members"
+             (Jsont.option App_permissions_members.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.members)
+        |> Jsont.Object.mem "organization_administration"
+             (Jsont.option App_permissions_organization_administration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_administration)
+        |> Jsont.Object.mem "organization_custom_roles"
+             (Jsont.option App_permissions_organization_custom_roles.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_custom_roles)
+        |> Jsont.Object.mem "organization_custom_org_roles"
+             (Jsont.option App_permissions_organization_custom_org_roles.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_custom_org_roles)
+        |> Jsont.Object.mem "organization_custom_properties"
+             (Jsont.option App_permissions_organization_custom_properties.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_custom_properties)
+        |> Jsont.Object.mem "organization_copilot_seat_management"
+             (Jsont.option
+                App_permissions_organization_copilot_seat_management.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_copilot_seat_management)
+        |> Jsont.Object.mem "organization_copilot_agent_settings"
+             (Jsont.option
+                App_permissions_organization_copilot_agent_settings.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_copilot_agent_settings)
+        |> Jsont.Object.mem "organization_copilot_requests"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_copilot_requests)
+        |> Jsont.Object.mem "organization_external_properties_for_repos"
+             (Jsont.option
+                App_permissions_organization_external_properties_for_repos.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_external_properties_for_repos)
+        |> Jsont.Object.mem "organization_announcement_banners"
+             (Jsont.option
+                App_permissions_organization_announcement_banners.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_announcement_banners)
+        |> Jsont.Object.mem "organization_events" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_events)
+        |> Jsont.Object.mem "organization_hooks"
+             (Jsont.option App_permissions_organization_hooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_hooks)
+        |> Jsont.Object.mem "organization_personal_access_tokens"
+             (Jsont.option
+                App_permissions_organization_personal_access_tokens.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_personal_access_tokens)
+        |> Jsont.Object.mem "organization_personal_access_token_requests"
+             (Jsont.option
+                App_permissions_organization_personal_access_token_requests
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_personal_access_token_requests)
+        |> Jsont.Object.mem "organization_plan" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_plan)
+        |> Jsont.Object.mem "organization_projects"
+             (Jsont.option App_permissions_organization_projects.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_projects)
+        |> Jsont.Object.mem "organization_packages"
+             (Jsont.option App_permissions_organization_packages.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_packages)
+        |> Jsont.Object.mem "organization_secrets"
+             (Jsont.option App_permissions_organization_secrets.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_secrets)
+        |> Jsont.Object.mem "organization_self_hosted_runners"
+             (Jsont.option
+                App_permissions_organization_self_hosted_runners.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_self_hosted_runners)
+        |> Jsont.Object.mem "organization_user_blocking"
+             (Jsont.option App_permissions_organization_user_blocking.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_user_blocking)
+        |> Jsont.Object.mem "email_addresses"
+             (Jsont.option App_permissions_email_addresses.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email_addresses)
+        |> Jsont.Object.mem "followers"
+             (Jsont.option App_permissions_followers.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.followers)
+        |> Jsont.Object.mem "git_ssh_keys"
+             (Jsont.option App_permissions_git_ssh_keys.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.git_ssh_keys)
+        |> Jsont.Object.mem "gpg_keys"
+             (Jsont.option App_permissions_gpg_keys.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.gpg_keys)
+        |> Jsont.Object.mem "interaction_limits"
+             (Jsont.option App_permissions_interaction_limits.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.interaction_limits)
+        |> Jsont.Object.mem "profile" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.profile)
+        |> Jsont.Object.mem "starring"
+             (Jsont.option App_permissions_starring.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starring)
+        |> Jsont.Object.mem "enterprise_custom_properties_for_organizations"
+             (Jsont.option
+                App_permissions_enterprise_custom_properties_for_organizations
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               r.enterprise_custom_properties_for_organizations)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?actions ?administration ?artifact_metadata ?attestations ?checks
       ?code_quality ?codespaces ?contents ?dependabot_secrets ?deployments
@@ -1121,94 +1246,98 @@ module Installation_account = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "name";
-                   "email";
-                   "login";
-                   "id";
-                   "node_id";
-                   "avatar_url";
-                   "gravatar_id";
-                   "url";
-                   "html_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "starred_url";
-                   "subscriptions_url";
-                   "organizations_url";
-                   "repos_url";
-                   "events_url";
-                   "received_events_url";
-                   "type";
-                   "site_admin";
-                   "starred_at";
-                   "user_view_type";
-                 ],
-                 [
-                   "avatar_url";
-                   "events_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "gravatar_id";
-                   "html_url";
-                   "id";
-                   "node_id";
-                   "login";
-                   "organizations_url";
-                   "received_events_url";
-                   "repos_url";
-                   "site_admin";
-                   "starred_url";
-                   "subscriptions_url";
-                   "type";
-                   "url";
-                 ] ))
-            Schemas_9dead1de.Simple_user.jsont
-            (fun x -> Simple_user x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "description";
-                   "html_url";
-                   "website_url";
-                   "id";
-                   "node_id";
-                   "name";
-                   "slug";
-                   "created_at";
-                   "updated_at";
-                   "avatar_url";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "name";
-                   "slug";
-                   "html_url";
-                   "created_at";
-                   "updated_at";
-                   "avatar_url";
-                 ] ))
-            Schemas_e4080804.Enterprise.jsont
-            (fun x -> Enterprise x);
-        ]
-    in
-    let enc = function
-      | Simple_user x ->
-          Openapi_runtime.Untagged.encode Schemas_9dead1de.Simple_user.jsont x
-      | Enterprise x ->
-          Openapi_runtime.Untagged.encode Schemas_e4080804.Enterprise.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Installation_account" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "name";
+                        "email";
+                        "login";
+                        "id";
+                        "node_id";
+                        "avatar_url";
+                        "gravatar_id";
+                        "url";
+                        "html_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "starred_url";
+                        "subscriptions_url";
+                        "organizations_url";
+                        "repos_url";
+                        "events_url";
+                        "received_events_url";
+                        "type";
+                        "site_admin";
+                        "starred_at";
+                        "user_view_type";
+                      ],
+                      [
+                        "avatar_url";
+                        "events_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "gravatar_id";
+                        "html_url";
+                        "id";
+                        "node_id";
+                        "login";
+                        "organizations_url";
+                        "received_events_url";
+                        "repos_url";
+                        "site_admin";
+                        "starred_url";
+                        "subscriptions_url";
+                        "type";
+                        "url";
+                      ] ))
+                 Schemas_9dead1de.Simple_user.jsont
+                 (fun x -> Simple_user x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "description";
+                        "html_url";
+                        "website_url";
+                        "id";
+                        "node_id";
+                        "name";
+                        "slug";
+                        "created_at";
+                        "updated_at";
+                        "avatar_url";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "name";
+                        "slug";
+                        "html_url";
+                        "created_at";
+                        "updated_at";
+                        "avatar_url";
+                      ] ))
+                 Schemas_e4080804.Enterprise.jsont
+                 (fun x -> Enterprise x);
+             ]
+         in
+         let enc = function
+           | Simple_user x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_9dead1de.Simple_user.jsont x
+           | Enterprise x ->
+               Openapi_runtime.Untagged.encode Schemas_e4080804.Enterprise.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Installation_account" ~dec ~enc Jsont.json))
 end
 
 module Installation = struct
@@ -1237,115 +1366,121 @@ module Installation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Installation"
-      (fun
-        id
-        account
-        repository_selection
-        access_tokens_url
-        repositories_url
-        html_url
-        app_id
-        client_id
-        target_id
-        target_type
-        permissions
-        events
-        created_at
-        updated_at
-        single_file_name
-        has_multiple_single_files
-        single_file_paths
-        app_slug
-        suspended_by
-        suspended_at
-        contact_email
-      ->
-        {
-          id;
-          account;
-          repository_selection;
-          access_tokens_url;
-          repositories_url;
-          html_url;
-          app_id;
-          client_id;
-          target_id;
-          target_type;
-          permissions;
-          events;
-          created_at;
-          updated_at;
-          single_file_name;
-          has_multiple_single_files;
-          single_file_paths;
-          app_slug;
-          suspended_by;
-          suspended_at;
-          contact_email;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "account" (Jsont.option Installation_account.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "repository_selection"
-         Schemas_f9ab2ec6.Installation_repository_selection.jsont
-         ~enc:(fun (r : t) -> r.repository_selection)
-    |> Jsont.Object.mem "access_tokens_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.access_tokens_url)
-    |> Jsont.Object.mem "repositories_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repositories_url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "app_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.app_id)
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "target_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.target_id)
-    |> Jsont.Object.mem "target_type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.target_type)
-    |> Jsont.Object.mem "permissions" App_permissions.jsont ~enc:(fun (r : t) ->
-        r.permissions)
-    |> Jsont.Object.mem "events"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.events)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "single_file_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.single_file_name)
-    |> Jsont.Object.mem "has_multiple_single_files" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_multiple_single_files)
-    |> Jsont.Object.mem "single_file_paths"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.single_file_paths)
-    |> Jsont.Object.mem "app_slug" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.app_slug)
-    |> Jsont.Object.mem "suspended_by"
-         (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.suspended_by)
-    |> Jsont.Object.mem "suspended_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.suspended_at)
-    |> Jsont.Object.mem "contact_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.contact_email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Installation"
+           (fun
+             id
+             account
+             repository_selection
+             access_tokens_url
+             repositories_url
+             html_url
+             app_id
+             client_id
+             target_id
+             target_type
+             permissions
+             events
+             created_at
+             updated_at
+             single_file_name
+             has_multiple_single_files
+             single_file_paths
+             app_slug
+             suspended_by
+             suspended_at
+             contact_email
+           ->
+             {
+               id;
+               account;
+               repository_selection;
+               access_tokens_url;
+               repositories_url;
+               html_url;
+               app_id;
+               client_id;
+               target_id;
+               target_type;
+               permissions;
+               events;
+               created_at;
+               updated_at;
+               single_file_name;
+               has_multiple_single_files;
+               single_file_paths;
+               app_slug;
+               suspended_by;
+               suspended_at;
+               contact_email;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "account" (Jsont.option Installation_account.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "repository_selection"
+             Schemas_f9ab2ec6.Installation_repository_selection.jsont
+             ~enc:(fun (r : t) -> r.repository_selection)
+        |> Jsont.Object.mem "access_tokens_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.access_tokens_url)
+        |> Jsont.Object.mem "repositories_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repositories_url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "app_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.app_id)
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "target_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.target_id)
+        |> Jsont.Object.mem "target_type"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_type)
+        |> Jsont.Object.mem "permissions" App_permissions.jsont
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "events"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.events)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "single_file_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.single_file_name)
+        |> Jsont.Object.mem "has_multiple_single_files"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.has_multiple_single_files)
+        |> Jsont.Object.mem "single_file_paths"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.single_file_paths)
+        |> Jsont.Object.mem "app_slug" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.app_slug)
+        |> Jsont.Object.mem "suspended_by"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.suspended_by)
+        |> Jsont.Object.mem "suspended_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.suspended_at)
+        |> Jsont.Object.mem "contact_email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.contact_email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?account ~repository_selection ~access_tokens_url
       ~repositories_url ~html_url ~app_id ?client_id ~target_id ~target_type

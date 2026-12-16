@@ -18,8 +18,10 @@ module Code_security_configuration_target_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_security_configuration_target_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_security_configuration_target_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_advanced_security = struct
@@ -45,8 +47,10 @@ module Code_security_configuration_advanced_security = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_security_configuration_advanced_security"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_security_configuration_advanced_security"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_dependency_graph = struct
@@ -65,8 +69,10 @@ module Code_security_configuration_dependency_graph = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_security_configuration_dependency_graph"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_security_configuration_dependency_graph"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_dependency_graph_autosubmit_action = struct
@@ -85,9 +91,12 @@ module Code_security_configuration_dependency_graph_autosubmit_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Code_security_configuration_dependency_graph_autosubmit_action"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Code_security_configuration_dependency_graph_autosubmit_action"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_dependency_graph_autosubmit_action_options =
@@ -95,14 +104,16 @@ struct
   type t = { labeled_runners : bool option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Code_security_configuration_dependency_graph_autosubmit_action_options"
-      (fun labeled_runners -> { labeled_runners })
-    |> Jsont.Object.mem "labeled_runners" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.labeled_runners)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Code_security_configuration_dependency_graph_autosubmit_action_options"
+           (fun labeled_runners -> { labeled_runners })
+        |> Jsont.Object.mem "labeled_runners" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.labeled_runners)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?labeled_runners () = { labeled_runners }
 end
@@ -123,8 +134,10 @@ module Code_security_configuration_dependabot_alerts = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_security_configuration_dependabot_alerts"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_security_configuration_dependabot_alerts"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_dependabot_reachability = struct
@@ -143,8 +156,10 @@ module Code_security_configuration_dependabot_reachability = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_security_configuration_dependabot_reachability"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_security_configuration_dependabot_reachability"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_dependabot_security_updates = struct
@@ -163,8 +178,11 @@ module Code_security_configuration_dependabot_security_updates = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_security_configuration_dependabot_security_updates"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Code_security_configuration_dependabot_security_updates"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_dependabot_delegated_alert_dismissal = struct
@@ -183,21 +201,27 @@ module Code_security_configuration_dependabot_delegated_alert_dismissal = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Code_security_configuration_dependabot_delegated_alert_dismissal"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Code_security_configuration_dependabot_delegated_alert_dismissal"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_code_scanning_options = struct
   type t = { allow_advanced : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_security_configuration_code_scanning_options"
-      (fun allow_advanced -> { allow_advanced })
-    |> Jsont.Object.mem "allow_advanced" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_advanced)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Code_security_configuration_code_scanning_options"
+           (fun allow_advanced -> { allow_advanced })
+        |> Jsont.Object.mem "allow_advanced" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_advanced)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_advanced () = { allow_advanced }
 end
@@ -218,8 +242,11 @@ module Code_security_configuration_code_scanning_default_setup = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_security_configuration_code_scanning_default_setup"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Code_security_configuration_code_scanning_default_setup"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -240,10 +267,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Code_security_configuration_code_scanning_default_setup_options_runner_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Code_security_configuration_code_scanning_default_setup_options_runner_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_code_scanning_default_setup_options = struct
@@ -256,19 +285,22 @@ module Code_security_configuration_code_scanning_default_setup_options = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Code_security_configuration_code_scanning_default_setup_options"
-      (fun runner_type runner_label -> { runner_type; runner_label })
-    |> Jsont.Object.mem "runner_type"
-         (Jsont.option
-            Code_security_configuration_code_scanning_default_setup_options_runner_type
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_type)
-    |> Jsont.Object.mem "runner_label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_label)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Code_security_configuration_code_scanning_default_setup_options"
+           (fun runner_type runner_label -> { runner_type; runner_label })
+        |> Jsont.Object.mem "runner_type"
+             (Jsont.option
+                Code_security_configuration_code_scanning_default_setup_options_runner_type
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_type)
+        |> Jsont.Object.mem "runner_label" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_label)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?runner_type ?runner_label () = { runner_type; runner_label }
 end
@@ -290,10 +322,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Code_security_configuration_code_scanning_delegated_alert_dismissal"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Code_security_configuration_code_scanning_delegated_alert_dismissal"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_secret_scanning = struct
@@ -312,8 +346,10 @@ module Code_security_configuration_secret_scanning = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_security_configuration_secret_scanning" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_security_configuration_secret_scanning"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_secret_scanning_push_protection = struct
@@ -332,9 +368,11 @@ module Code_security_configuration_secret_scanning_push_protection = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Code_security_configuration_secret_scanning_push_protection"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Code_security_configuration_secret_scanning_push_protection"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_secret_scanning_delegated_bypass = struct
@@ -353,9 +391,11 @@ module Code_security_configuration_secret_scanning_delegated_bypass = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Code_security_configuration_secret_scanning_delegated_bypass"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Code_security_configuration_secret_scanning_delegated_bypass"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -376,30 +416,32 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item"
-      (fun reviewer_id reviewer_type mode security_configuration_id ->
-        { reviewer_id; reviewer_type; mode; security_configuration_id })
-    |> Jsont.Object.mem "reviewer_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.reviewer_id)
-    |> Jsont.Object.mem "reviewer_type"
-         Schemas_f13e2d82
-         .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
-         .jsont ~enc:(fun (r : t) -> r.reviewer_type)
-    |> Jsont.Object.mem "mode"
-         (Jsont.option
-            Schemas_f13e2d82
-            .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.mode)
-    |> Jsont.Object.mem "security_configuration_id"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.security_configuration_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item"
+           (fun reviewer_id reviewer_type mode security_configuration_id ->
+             { reviewer_id; reviewer_type; mode; security_configuration_id })
+        |> Jsont.Object.mem "reviewer_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.reviewer_id)
+        |> Jsont.Object.mem "reviewer_type"
+             Schemas_f13e2d82
+             .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type
+             .jsont ~enc:(fun (r : t) -> r.reviewer_type)
+        |> Jsont.Object.mem "mode"
+             (Jsont.option
+                Schemas_f13e2d82
+                .Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.mode)
+        |> Jsont.Object.mem "security_configuration_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.security_configuration_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~reviewer_id ~reviewer_type ?mode ?security_configuration_id () =
     { reviewer_id; reviewer_type; mode; security_configuration_id }
@@ -416,18 +458,20 @@ struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Code_security_configuration_secret_scanning_delegated_bypass_options"
-      (fun reviewers -> { reviewers })
-    |> Jsont.Object.mem "reviewers"
-         (Jsont.option
-            (Jsont.list
-               Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reviewers)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Code_security_configuration_secret_scanning_delegated_bypass_options"
+           (fun reviewers -> { reviewers })
+        |> Jsont.Object.mem "reviewers"
+             (Jsont.option
+                (Jsont.list
+                   Code_security_configuration_secret_scanning_delegated_bypass_options_reviewers_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reviewers)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?reviewers () = { reviewers }
 end
@@ -448,9 +492,11 @@ module Code_security_configuration_secret_scanning_validity_checks = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Code_security_configuration_secret_scanning_validity_checks"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Code_security_configuration_secret_scanning_validity_checks"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_secret_scanning_non_provider_patterns =
@@ -470,9 +516,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Code_security_configuration_secret_scanning_non_provider_patterns"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Code_security_configuration_secret_scanning_non_provider_patterns"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_secret_scanning_generic_secrets = struct
@@ -491,9 +540,11 @@ module Code_security_configuration_secret_scanning_generic_secrets = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Code_security_configuration_secret_scanning_generic_secrets"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Code_security_configuration_secret_scanning_generic_secrets"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -514,10 +565,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Code_security_configuration_secret_scanning_generic_secrets_push_protection"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Code_security_configuration_secret_scanning_generic_secrets_push_protection"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_secret_scanning_delegated_alert_dismissal =
@@ -537,10 +590,12 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Code_security_configuration_secret_scanning_delegated_alert_dismissal"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Code_security_configuration_secret_scanning_delegated_alert_dismissal"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_secret_scanning_extended_metadata = struct
@@ -559,9 +614,11 @@ module Code_security_configuration_secret_scanning_extended_metadata = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Code_security_configuration_secret_scanning_extended_metadata"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Code_security_configuration_secret_scanning_extended_metadata"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_private_vulnerability_reporting = struct
@@ -580,9 +637,11 @@ module Code_security_configuration_private_vulnerability_reporting = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Code_security_configuration_private_vulnerability_reporting"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Code_security_configuration_private_vulnerability_reporting"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_enforcement = struct
@@ -601,8 +660,10 @@ module Code_security_configuration_enforcement = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_security_configuration_enforcement" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_security_configuration_enforcement"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration = struct
@@ -667,224 +728,236 @@ module Code_security_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_security_configuration"
-      (fun
-        id
-        name
-        target_type
-        description
-        advanced_security
-        dependency_graph
-        dependency_graph_autosubmit_action
-        dependency_graph_autosubmit_action_options
-        dependabot_alerts
-        dependabot_reachability
-        dependabot_security_updates
-        dependabot_delegated_alert_dismissal
-        code_scanning_options
-        code_scanning_default_setup
-        code_scanning_default_setup_options
-        code_scanning_delegated_alert_dismissal
-        secret_scanning
-        secret_scanning_push_protection
-        secret_scanning_delegated_bypass
-        secret_scanning_delegated_bypass_options
-        secret_scanning_validity_checks
-        secret_scanning_non_provider_patterns
-        secret_scanning_generic_secrets
-        secret_scanning_generic_secrets_push_protection
-        secret_scanning_delegated_alert_dismissal
-        secret_scanning_extended_metadata
-        private_vulnerability_reporting
-        enforcement
-        url
-        html_url
-        created_at
-        updated_at
-      ->
-        {
-          id;
-          name;
-          target_type;
-          description;
-          advanced_security;
-          dependency_graph;
-          dependency_graph_autosubmit_action;
-          dependency_graph_autosubmit_action_options;
-          dependabot_alerts;
-          dependabot_reachability;
-          dependabot_security_updates;
-          dependabot_delegated_alert_dismissal;
-          code_scanning_options;
-          code_scanning_default_setup;
-          code_scanning_default_setup_options;
-          code_scanning_delegated_alert_dismissal;
-          secret_scanning;
-          secret_scanning_push_protection;
-          secret_scanning_delegated_bypass;
-          secret_scanning_delegated_bypass_options;
-          secret_scanning_validity_checks;
-          secret_scanning_non_provider_patterns;
-          secret_scanning_generic_secrets;
-          secret_scanning_generic_secrets_push_protection;
-          secret_scanning_delegated_alert_dismissal;
-          secret_scanning_extended_metadata;
-          private_vulnerability_reporting;
-          enforcement;
-          url;
-          html_url;
-          created_at;
-          updated_at;
-        })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "target_type"
-         (Jsont.option Code_security_configuration_target_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.target_type)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "advanced_security"
-         (Jsont.option Code_security_configuration_advanced_security.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.advanced_security)
-    |> Jsont.Object.mem "dependency_graph"
-         (Jsont.option Code_security_configuration_dependency_graph.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependency_graph)
-    |> Jsont.Object.mem "dependency_graph_autosubmit_action"
-         (Jsont.option
-            Code_security_configuration_dependency_graph_autosubmit_action.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependency_graph_autosubmit_action)
-    |> Jsont.Object.mem "dependency_graph_autosubmit_action_options"
-         (Jsont.option
-            Code_security_configuration_dependency_graph_autosubmit_action_options
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependency_graph_autosubmit_action_options)
-    |> Jsont.Object.mem "dependabot_alerts"
-         (Jsont.option Code_security_configuration_dependabot_alerts.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependabot_alerts)
-    |> Jsont.Object.mem "dependabot_reachability"
-         (Jsont.option Code_security_configuration_dependabot_reachability.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependabot_reachability)
-    |> Jsont.Object.mem "dependabot_security_updates"
-         (Jsont.option
-            Code_security_configuration_dependabot_security_updates.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependabot_security_updates)
-    |> Jsont.Object.mem "dependabot_delegated_alert_dismissal"
-         (Jsont.option
-            Code_security_configuration_dependabot_delegated_alert_dismissal
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependabot_delegated_alert_dismissal)
-    |> Jsont.Object.mem "code_scanning_options"
-         (Jsont.option Code_security_configuration_code_scanning_options.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code_scanning_options)
-    |> Jsont.Object.mem "code_scanning_default_setup"
-         (Jsont.option
-            Code_security_configuration_code_scanning_default_setup.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code_scanning_default_setup)
-    |> Jsont.Object.mem "code_scanning_default_setup_options"
-         (Jsont.option
-            Code_security_configuration_code_scanning_default_setup_options
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code_scanning_default_setup_options)
-    |> Jsont.Object.mem "code_scanning_delegated_alert_dismissal"
-         (Jsont.option
-            Code_security_configuration_code_scanning_delegated_alert_dismissal
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.code_scanning_delegated_alert_dismissal)
-    |> Jsont.Object.mem "secret_scanning"
-         (Jsont.option Code_security_configuration_secret_scanning.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_scanning)
-    |> Jsont.Object.mem "secret_scanning_push_protection"
-         (Jsont.option
-            Code_security_configuration_secret_scanning_push_protection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_scanning_push_protection)
-    |> Jsont.Object.mem "secret_scanning_delegated_bypass"
-         (Jsont.option
-            Code_security_configuration_secret_scanning_delegated_bypass.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_scanning_delegated_bypass)
-    |> Jsont.Object.mem "secret_scanning_delegated_bypass_options"
-         (Jsont.option
-            Code_security_configuration_secret_scanning_delegated_bypass_options
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_scanning_delegated_bypass_options)
-    |> Jsont.Object.mem "secret_scanning_validity_checks"
-         (Jsont.option
-            Code_security_configuration_secret_scanning_validity_checks.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_scanning_validity_checks)
-    |> Jsont.Object.mem "secret_scanning_non_provider_patterns"
-         (Jsont.option
-            Code_security_configuration_secret_scanning_non_provider_patterns
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_scanning_non_provider_patterns)
-    |> Jsont.Object.mem "secret_scanning_generic_secrets"
-         (Jsont.option
-            Code_security_configuration_secret_scanning_generic_secrets.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_scanning_generic_secrets)
-    |> Jsont.Object.mem "secret_scanning_generic_secrets_push_protection"
-         (Jsont.option
-            Code_security_configuration_secret_scanning_generic_secrets_push_protection
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_scanning_generic_secrets_push_protection)
-    |> Jsont.Object.mem "secret_scanning_delegated_alert_dismissal"
-         (Jsont.option
-            Code_security_configuration_secret_scanning_delegated_alert_dismissal
-            .jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_scanning_delegated_alert_dismissal)
-    |> Jsont.Object.mem "secret_scanning_extended_metadata"
-         (Jsont.option
-            Code_security_configuration_secret_scanning_extended_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_scanning_extended_metadata)
-    |> Jsont.Object.mem "private_vulnerability_reporting"
-         (Jsont.option
-            Code_security_configuration_private_vulnerability_reporting.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.private_vulnerability_reporting)
-    |> Jsont.Object.mem "enforcement"
-         (Jsont.option Code_security_configuration_enforcement.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enforcement)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_security_configuration"
+           (fun
+             id
+             name
+             target_type
+             description
+             advanced_security
+             dependency_graph
+             dependency_graph_autosubmit_action
+             dependency_graph_autosubmit_action_options
+             dependabot_alerts
+             dependabot_reachability
+             dependabot_security_updates
+             dependabot_delegated_alert_dismissal
+             code_scanning_options
+             code_scanning_default_setup
+             code_scanning_default_setup_options
+             code_scanning_delegated_alert_dismissal
+             secret_scanning
+             secret_scanning_push_protection
+             secret_scanning_delegated_bypass
+             secret_scanning_delegated_bypass_options
+             secret_scanning_validity_checks
+             secret_scanning_non_provider_patterns
+             secret_scanning_generic_secrets
+             secret_scanning_generic_secrets_push_protection
+             secret_scanning_delegated_alert_dismissal
+             secret_scanning_extended_metadata
+             private_vulnerability_reporting
+             enforcement
+             url
+             html_url
+             created_at
+             updated_at
+           ->
+             {
+               id;
+               name;
+               target_type;
+               description;
+               advanced_security;
+               dependency_graph;
+               dependency_graph_autosubmit_action;
+               dependency_graph_autosubmit_action_options;
+               dependabot_alerts;
+               dependabot_reachability;
+               dependabot_security_updates;
+               dependabot_delegated_alert_dismissal;
+               code_scanning_options;
+               code_scanning_default_setup;
+               code_scanning_default_setup_options;
+               code_scanning_delegated_alert_dismissal;
+               secret_scanning;
+               secret_scanning_push_protection;
+               secret_scanning_delegated_bypass;
+               secret_scanning_delegated_bypass_options;
+               secret_scanning_validity_checks;
+               secret_scanning_non_provider_patterns;
+               secret_scanning_generic_secrets;
+               secret_scanning_generic_secrets_push_protection;
+               secret_scanning_delegated_alert_dismissal;
+               secret_scanning_extended_metadata;
+               private_vulnerability_reporting;
+               enforcement;
+               url;
+               html_url;
+               created_at;
+               updated_at;
+             })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "target_type"
+             (Jsont.option Code_security_configuration_target_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_type)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "advanced_security"
+             (Jsont.option Code_security_configuration_advanced_security.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.advanced_security)
+        |> Jsont.Object.mem "dependency_graph"
+             (Jsont.option Code_security_configuration_dependency_graph.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependency_graph)
+        |> Jsont.Object.mem "dependency_graph_autosubmit_action"
+             (Jsont.option
+                Code_security_configuration_dependency_graph_autosubmit_action
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependency_graph_autosubmit_action)
+        |> Jsont.Object.mem "dependency_graph_autosubmit_action_options"
+             (Jsont.option
+                Code_security_configuration_dependency_graph_autosubmit_action_options
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependency_graph_autosubmit_action_options)
+        |> Jsont.Object.mem "dependabot_alerts"
+             (Jsont.option Code_security_configuration_dependabot_alerts.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependabot_alerts)
+        |> Jsont.Object.mem "dependabot_reachability"
+             (Jsont.option
+                Code_security_configuration_dependabot_reachability.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependabot_reachability)
+        |> Jsont.Object.mem "dependabot_security_updates"
+             (Jsont.option
+                Code_security_configuration_dependabot_security_updates.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependabot_security_updates)
+        |> Jsont.Object.mem "dependabot_delegated_alert_dismissal"
+             (Jsont.option
+                Code_security_configuration_dependabot_delegated_alert_dismissal
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependabot_delegated_alert_dismissal)
+        |> Jsont.Object.mem "code_scanning_options"
+             (Jsont.option
+                Code_security_configuration_code_scanning_options.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code_scanning_options)
+        |> Jsont.Object.mem "code_scanning_default_setup"
+             (Jsont.option
+                Code_security_configuration_code_scanning_default_setup.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code_scanning_default_setup)
+        |> Jsont.Object.mem "code_scanning_default_setup_options"
+             (Jsont.option
+                Code_security_configuration_code_scanning_default_setup_options
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code_scanning_default_setup_options)
+        |> Jsont.Object.mem "code_scanning_delegated_alert_dismissal"
+             (Jsont.option
+                Code_security_configuration_code_scanning_delegated_alert_dismissal
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.code_scanning_delegated_alert_dismissal)
+        |> Jsont.Object.mem "secret_scanning"
+             (Jsont.option Code_security_configuration_secret_scanning.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_scanning)
+        |> Jsont.Object.mem "secret_scanning_push_protection"
+             (Jsont.option
+                Code_security_configuration_secret_scanning_push_protection
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_scanning_push_protection)
+        |> Jsont.Object.mem "secret_scanning_delegated_bypass"
+             (Jsont.option
+                Code_security_configuration_secret_scanning_delegated_bypass
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_scanning_delegated_bypass)
+        |> Jsont.Object.mem "secret_scanning_delegated_bypass_options"
+             (Jsont.option
+                Code_security_configuration_secret_scanning_delegated_bypass_options
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_scanning_delegated_bypass_options)
+        |> Jsont.Object.mem "secret_scanning_validity_checks"
+             (Jsont.option
+                Code_security_configuration_secret_scanning_validity_checks
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_scanning_validity_checks)
+        |> Jsont.Object.mem "secret_scanning_non_provider_patterns"
+             (Jsont.option
+                Code_security_configuration_secret_scanning_non_provider_patterns
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_scanning_non_provider_patterns)
+        |> Jsont.Object.mem "secret_scanning_generic_secrets"
+             (Jsont.option
+                Code_security_configuration_secret_scanning_generic_secrets
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_scanning_generic_secrets)
+        |> Jsont.Object.mem "secret_scanning_generic_secrets_push_protection"
+             (Jsont.option
+                Code_security_configuration_secret_scanning_generic_secrets_push_protection
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) ->
+               r.secret_scanning_generic_secrets_push_protection)
+        |> Jsont.Object.mem "secret_scanning_delegated_alert_dismissal"
+             (Jsont.option
+                Code_security_configuration_secret_scanning_delegated_alert_dismissal
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_scanning_delegated_alert_dismissal)
+        |> Jsont.Object.mem "secret_scanning_extended_metadata"
+             (Jsont.option
+                Code_security_configuration_secret_scanning_extended_metadata
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.secret_scanning_extended_metadata)
+        |> Jsont.Object.mem "private_vulnerability_reporting"
+             (Jsont.option
+                Code_security_configuration_private_vulnerability_reporting
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.private_vulnerability_reporting)
+        |> Jsont.Object.mem "enforcement"
+             (Jsont.option Code_security_configuration_enforcement.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enforcement)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?name ?target_type ?description ?advanced_security
       ?dependency_graph ?dependency_graph_autosubmit_action
@@ -940,12 +1013,15 @@ module Code_scanning_options = struct
   type t = { allow_advanced : bool option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_scanning_options" (fun allow_advanced ->
-        { allow_advanced })
-    |> Jsont.Object.mem "allow_advanced" (Openapi_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.allow_advanced)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_scanning_options" (fun allow_advanced ->
+             { allow_advanced })
+        |> Jsont.Object.mem "allow_advanced"
+             (Openapi_runtime.nullable Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.allow_advanced)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?allow_advanced () =
     { allow_advanced = Stdlib.Option.map Stdlib.Option.some allow_advanced }
@@ -967,8 +1043,10 @@ module Code_scanning_default_setup_options_runner_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_scanning_default_setup_options_runner_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_scanning_default_setup_options_runner_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_scanning_default_setup_options = struct
@@ -978,16 +1056,19 @@ module Code_scanning_default_setup_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_scanning_default_setup_options"
-      (fun runner_type runner_label -> { runner_type; runner_label })
-    |> Jsont.Object.mem "runner_type"
-         (Jsont.option Code_scanning_default_setup_options_runner_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_type)
-    |> Jsont.Object.mem "runner_label" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_label)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_scanning_default_setup_options"
+           (fun runner_type runner_label -> { runner_type; runner_label })
+        |> Jsont.Object.mem "runner_type"
+             (Jsont.option Code_scanning_default_setup_options_runner_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_type)
+        |> Jsont.Object.mem "runner_label"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_label)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?runner_type ?runner_label () =
     {
@@ -1034,8 +1115,10 @@ module Code_security_configuration_repositories_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_security_configuration_repositories_status"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_security_configuration_repositories_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_security_configuration_repositories = struct
@@ -1045,17 +1128,19 @@ module Code_security_configuration_repositories = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_security_configuration_repositories"
-      (fun status repository -> { status; repository })
-    |> Jsont.Object.mem "status"
-         (Jsont.option Code_security_configuration_repositories_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "repository"
-         (Jsont.option Schemas_7841dec4.Simple_repository.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_security_configuration_repositories"
+           (fun status repository -> { status; repository })
+        |> Jsont.Object.mem "status"
+             (Jsont.option Code_security_configuration_repositories_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_7841dec4.Simple_repository.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?status ?repository () = { status; repository }
 end
@@ -1067,17 +1152,19 @@ module Code_security_configuration_for_repository = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_security_configuration_for_repository"
-      (fun status configuration -> { status; configuration })
-    |> Jsont.Object.mem "status"
-         (Jsont.option Code_security_configuration_repositories_status.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "configuration"
-         (Jsont.option Code_security_configuration.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.configuration)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_security_configuration_for_repository"
+           (fun status configuration -> { status; configuration })
+        |> Jsont.Object.mem "status"
+             (Jsont.option Code_security_configuration_repositories_status.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "configuration"
+             (Jsont.option Code_security_configuration.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.configuration)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?status ?configuration () = { status; configuration }
 end

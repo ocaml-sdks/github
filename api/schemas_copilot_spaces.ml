@@ -20,8 +20,10 @@ module Copilot_space_base_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Copilot_space_base_role" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Copilot_space_base_role" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Copilot_space_owner = struct
@@ -31,101 +33,104 @@ module Copilot_space_owner = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "name";
-                   "email";
-                   "login";
-                   "id";
-                   "node_id";
-                   "avatar_url";
-                   "gravatar_id";
-                   "url";
-                   "html_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "starred_url";
-                   "subscriptions_url";
-                   "organizations_url";
-                   "repos_url";
-                   "events_url";
-                   "received_events_url";
-                   "type";
-                   "site_admin";
-                   "starred_at";
-                   "user_view_type";
-                 ],
-                 [
-                   "avatar_url";
-                   "events_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "gravatar_id";
-                   "html_url";
-                   "id";
-                   "node_id";
-                   "login";
-                   "organizations_url";
-                   "received_events_url";
-                   "repos_url";
-                   "site_admin";
-                   "starred_url";
-                   "subscriptions_url";
-                   "type";
-                   "url";
-                 ] ))
-            Schemas_9dead1de.Simple_user.jsont
-            (fun x -> Simple_user x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "login";
-                   "id";
-                   "node_id";
-                   "url";
-                   "repos_url";
-                   "events_url";
-                   "hooks_url";
-                   "issues_url";
-                   "members_url";
-                   "public_members_url";
-                   "avatar_url";
-                   "description";
-                 ],
-                 [
-                   "login";
-                   "url";
-                   "id";
-                   "node_id";
-                   "repos_url";
-                   "events_url";
-                   "hooks_url";
-                   "issues_url";
-                   "members_url";
-                   "public_members_url";
-                   "avatar_url";
-                   "description";
-                 ] ))
-            Schemas_958624df.Organization_simple.jsont
-            (fun x -> Organization_simple x);
-        ]
-    in
-    let enc = function
-      | Simple_user x ->
-          Openapi_runtime.Untagged.encode Schemas_9dead1de.Simple_user.jsont x
-      | Organization_simple x ->
-          Openapi_runtime.Untagged.encode
-            Schemas_958624df.Organization_simple.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Copilot_space_owner" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "name";
+                        "email";
+                        "login";
+                        "id";
+                        "node_id";
+                        "avatar_url";
+                        "gravatar_id";
+                        "url";
+                        "html_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "starred_url";
+                        "subscriptions_url";
+                        "organizations_url";
+                        "repos_url";
+                        "events_url";
+                        "received_events_url";
+                        "type";
+                        "site_admin";
+                        "starred_at";
+                        "user_view_type";
+                      ],
+                      [
+                        "avatar_url";
+                        "events_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "gravatar_id";
+                        "html_url";
+                        "id";
+                        "node_id";
+                        "login";
+                        "organizations_url";
+                        "received_events_url";
+                        "repos_url";
+                        "site_admin";
+                        "starred_url";
+                        "subscriptions_url";
+                        "type";
+                        "url";
+                      ] ))
+                 Schemas_9dead1de.Simple_user.jsont
+                 (fun x -> Simple_user x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "login";
+                        "id";
+                        "node_id";
+                        "url";
+                        "repos_url";
+                        "events_url";
+                        "hooks_url";
+                        "issues_url";
+                        "members_url";
+                        "public_members_url";
+                        "avatar_url";
+                        "description";
+                      ],
+                      [
+                        "login";
+                        "url";
+                        "id";
+                        "node_id";
+                        "repos_url";
+                        "events_url";
+                        "hooks_url";
+                        "issues_url";
+                        "members_url";
+                        "public_members_url";
+                        "avatar_url";
+                        "description";
+                      ] ))
+                 Schemas_958624df.Organization_simple.jsont
+                 (fun x -> Organization_simple x);
+             ]
+         in
+         let enc = function
+           | Simple_user x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_9dead1de.Simple_user.jsont x
+           | Organization_simple x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_958624df.Organization_simple.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Copilot_space_owner" ~dec ~enc Jsont.json))
 end
 
 module Copilot_space_resources_attributes_item_resource_type = struct
@@ -160,8 +165,10 @@ module Copilot_space_resources_attributes_item_resource_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Copilot_space_resources_attributes_item_resource_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Copilot_space_resources_attributes_item_resource_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Copilot_space_resources_attributes_item_metadata = struct
@@ -179,63 +186,66 @@ module Copilot_space_resources_attributes_item_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Copilot_space_resources_attributes_item_metadata"
-      (fun
-        repository_id
-        file_path
-        text
-        name
-        number
-        copilot_chat_attachment_id
-        media_type
-        url
-        height
-        width
-      ->
-        {
-          repository_id;
-          file_path;
-          text;
-          name;
-          number;
-          copilot_chat_attachment_id;
-          media_type;
-          url;
-          height;
-          width;
-        })
-    |> Jsont.Object.mem "repository_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_id)
-    |> Jsont.Object.mem "file_path" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file_path)
-    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "number" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "copilot_chat_attachment_id"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copilot_chat_attachment_id)
-    |> Jsont.Object.mem "media_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.media_type)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.height)
-    |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.width)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Copilot_space_resources_attributes_item_metadata"
+           (fun
+             repository_id
+             file_path
+             text
+             name
+             number
+             copilot_chat_attachment_id
+             media_type
+             url
+             height
+             width
+           ->
+             {
+               repository_id;
+               file_path;
+               text;
+               name;
+               number;
+               copilot_chat_attachment_id;
+               media_type;
+               url;
+               height;
+               width;
+             })
+        |> Jsont.Object.mem "repository_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_id)
+        |> Jsont.Object.mem "file_path" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file_path)
+        |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "number" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "copilot_chat_attachment_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.copilot_chat_attachment_id)
+        |> Jsont.Object.mem "media_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.media_type)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "height" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.height)
+        |> Jsont.Object.mem "width" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.width)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?repository_id ?file_path ?text ?name ?number
       ?copilot_chat_attachment_id ?media_type ?url ?height ?width () =
@@ -265,48 +275,51 @@ module Copilot_space_resources_attributes_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Copilot_space_resources_attributes_item"
-      (fun
-        id
-        resource_type
-        copilot_chat_attachment_id
-        created_at
-        updated_at
-        metadata
-      ->
-        {
-          id;
-          resource_type;
-          copilot_chat_attachment_id;
-          created_at;
-          updated_at;
-          metadata;
-        })
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "resource_type"
-         (Jsont.option
-            Copilot_space_resources_attributes_item_resource_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resource_type)
-    |> Jsont.Object.mem "copilot_chat_attachment_id"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copilot_chat_attachment_id)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option Copilot_space_resources_attributes_item_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Copilot_space_resources_attributes_item"
+           (fun
+             id
+             resource_type
+             copilot_chat_attachment_id
+             created_at
+             updated_at
+             metadata
+           ->
+             {
+               id;
+               resource_type;
+               copilot_chat_attachment_id;
+               created_at;
+               updated_at;
+               metadata;
+             })
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "resource_type"
+             (Jsont.option
+                Copilot_space_resources_attributes_item_resource_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resource_type)
+        |> Jsont.Object.mem "copilot_chat_attachment_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.copilot_chat_attachment_id)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option
+                Copilot_space_resources_attributes_item_metadata.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?id ?resource_type ?copilot_chat_attachment_id ?created_at
       ?updated_at ?metadata () =
@@ -338,73 +351,76 @@ module Copilot_space = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Copilot_space"
-      (fun
-        id
-        number
-        name
-        description
-        general_instructions
-        base_role
-        owner
-        creator
-        created_at
-        updated_at
-        html_url
-        api_url
-        resources_attributes
-      ->
-        {
-          id;
-          number;
-          name;
-          description;
-          general_instructions;
-          base_role;
-          owner;
-          creator;
-          created_at;
-          updated_at;
-          html_url;
-          api_url;
-          resources_attributes;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "general_instructions" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.general_instructions)
-    |> Jsont.Object.mem "base_role" Copilot_space_base_role.jsont
-         ~enc:(fun (r : t) -> r.base_role)
-    |> Jsont.Object.mem "owner" Copilot_space_owner.jsont ~enc:(fun (r : t) ->
-        r.owner)
-    |> Jsont.Object.mem "creator" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.creator)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "api_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.api_url)
-    |> Jsont.Object.mem "resources_attributes"
-         (Jsont.option
-            (Jsont.list Copilot_space_resources_attributes_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resources_attributes)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Copilot_space"
+           (fun
+             id
+             number
+             name
+             description
+             general_instructions
+             base_role
+             owner
+             creator
+             created_at
+             updated_at
+             html_url
+             api_url
+             resources_attributes
+           ->
+             {
+               id;
+               number;
+               name;
+               description;
+               general_instructions;
+               base_role;
+               owner;
+               creator;
+               created_at;
+               updated_at;
+               html_url;
+               api_url;
+               resources_attributes;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "general_instructions" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.general_instructions)
+        |> Jsont.Object.mem "base_role" Copilot_space_base_role.jsont
+             ~enc:(fun (r : t) -> r.base_role)
+        |> Jsont.Object.mem "owner" Copilot_space_owner.jsont
+             ~enc:(fun (r : t) -> r.owner)
+        |> Jsont.Object.mem "creator" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "api_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.api_url)
+        |> Jsont.Object.mem "resources_attributes"
+             (Jsont.option
+                (Jsont.list Copilot_space_resources_attributes_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resources_attributes)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~number ~name ?description ?general_instructions ~base_role
       ~owner ~creator ?created_at ?updated_at ~html_url ~api_url
@@ -442,8 +458,10 @@ module Copilot_space_collaborator_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Copilot_space_collaborator_role" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Copilot_space_collaborator_role" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Copilot_space_collaborator_User = struct
@@ -473,109 +491,118 @@ module Copilot_space_collaborator_User = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Copilot_space_collaborator_User"
-      (fun
-        name
-        email
-        login
-        id
-        node_id
-        avatar_url
-        gravatar_id
-        url
-        html_url
-        followers_url
-        following_url
-        gists_url
-        starred_url
-        subscriptions_url
-        organizations_url
-        repos_url
-        events_url
-        received_events_url
-        type_
-        site_admin
-        starred_at
-        user_view_type
-      ->
-        {
-          name;
-          email;
-          login;
-          id;
-          node_id;
-          avatar_url;
-          gravatar_id;
-          url;
-          html_url;
-          followers_url;
-          following_url;
-          gists_url;
-          starred_url;
-          subscriptions_url;
-          organizations_url;
-          repos_url;
-          events_url;
-          received_events_url;
-          type_;
-          site_admin;
-          starred_at;
-          user_view_type;
-        })
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "avatar_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.avatar_url)
-    |> Jsont.Object.mem "gravatar_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.gravatar_id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "followers_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.followers_url)
-    |> Jsont.Object.mem "following_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.following_url)
-    |> Jsont.Object.mem "gists_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.gists_url)
-    |> Jsont.Object.mem "starred_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.starred_url)
-    |> Jsont.Object.mem "subscriptions_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.subscriptions_url)
-    |> Jsont.Object.mem "organizations_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.organizations_url)
-    |> Jsont.Object.mem "repos_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.repos_url)
-    |> Jsont.Object.mem "events_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.events_url)
-    |> Jsont.Object.mem "received_events_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.received_events_url)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "site_admin" (Openapi_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.site_admin)
-    |> Jsont.Object.mem "starred_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.starred_at)
-    |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user_view_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Copilot_space_collaborator_User"
+           (fun
+             name
+             email
+             login
+             id
+             node_id
+             avatar_url
+             gravatar_id
+             url
+             html_url
+             followers_url
+             following_url
+             gists_url
+             starred_url
+             subscriptions_url
+             organizations_url
+             repos_url
+             events_url
+             received_events_url
+             type_
+             site_admin
+             starred_at
+             user_view_type
+           ->
+             {
+               name;
+               email;
+               login;
+               id;
+               node_id;
+               avatar_url;
+               gravatar_id;
+               url;
+               html_url;
+               followers_url;
+               following_url;
+               gists_url;
+               starred_url;
+               subscriptions_url;
+               organizations_url;
+               repos_url;
+               events_url;
+               received_events_url;
+               type_;
+               site_admin;
+               starred_at;
+               user_view_type;
+             })
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "avatar_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.avatar_url)
+        |> Jsont.Object.mem "gravatar_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.gravatar_id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "followers_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.followers_url)
+        |> Jsont.Object.mem "following_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.following_url)
+        |> Jsont.Object.mem "gists_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.gists_url)
+        |> Jsont.Object.mem "starred_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.starred_url)
+        |> Jsont.Object.mem "subscriptions_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subscriptions_url)
+        |> Jsont.Object.mem "organizations_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.organizations_url)
+        |> Jsont.Object.mem "repos_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repos_url)
+        |> Jsont.Object.mem "events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.events_url)
+        |> Jsont.Object.mem "received_events_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.received_events_url)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "site_admin"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.site_admin)
+        |> Jsont.Object.mem "starred_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.starred_at)
+        |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user_view_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?email ~login ~id ~node_id ~avatar_url ?gravatar_id ~url
       ~html_url ~followers_url ~following_url ~gists_url ~starred_url
@@ -626,77 +653,81 @@ module Copilot_space_collaborator_Team = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Copilot_space_collaborator_Team"
-      (fun
-        id
-        node_id
-        name
-        slug
-        type_
-        description
-        privacy
-        notification_setting
-        url
-        html_url
-        members_url
-        repositories_url
-        organization_id
-        parent
-      ->
-        {
-          id;
-          node_id;
-          name;
-          slug;
-          type_;
-          description;
-          privacy;
-          notification_setting;
-          url;
-          html_url;
-          members_url;
-          repositories_url;
-          organization_id;
-          parent;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "slug" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "privacy" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.privacy)
-    |> Jsont.Object.mem "notification_setting" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.notification_setting)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "members_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.members_url)
-    |> Jsont.Object.mem "repositories_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repositories_url)
-    |> Jsont.Object.mem "organization_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_id)
-    |> Jsont.Object.mem "parent" (Jsont.option Jsont.json)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.parent)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Copilot_space_collaborator_Team"
+           (fun
+             id
+             node_id
+             name
+             slug
+             type_
+             description
+             privacy
+             notification_setting
+             url
+             html_url
+             members_url
+             repositories_url
+             organization_id
+             parent
+           ->
+             {
+               id;
+               node_id;
+               name;
+               slug;
+               type_;
+               description;
+               privacy;
+               notification_setting;
+               url;
+               html_url;
+               members_url;
+               repositories_url;
+               organization_id;
+               parent;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "slug" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.slug)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "privacy" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.privacy)
+        |> Jsont.Object.mem "notification_setting" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.notification_setting)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "members_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.members_url)
+        |> Jsont.Object.mem "repositories_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repositories_url)
+        |> Jsont.Object.mem "organization_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_id)
+        |> Jsont.Object.mem "parent" (Jsont.option Jsont.json)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parent)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~name ~slug ?description ?privacy ?notification_setting
       ?url ?html_url ?members_url ?repositories_url ?organization_id ?parent ()
@@ -728,40 +759,52 @@ module Copilot_space_collaborator = struct
   type t = { role : Copilot_space_collaborator_role.t; actor_type : case }
 
   let jsont =
-    let tagged = Openapi_runtime.Tagged.create ~name:"actor_type" in
-    let known = [ "User"; "Team" ] in
-    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-    let case_User =
-      Jsont.Object.Case.map (Stdlib.Option.Some "User")
-        Copilot_space_collaborator_User.jsont ~dec:(fun x -> User x)
-    in
-    let case_Team =
-      Jsont.Object.Case.map (Stdlib.Option.Some "Team")
-        Copilot_space_collaborator_Team.jsont ~dec:(fun x -> Team x)
-    in
-    let case_other =
-      Jsont.Object.Case.map Stdlib.Option.None
-        (Jsont.Object.map Stdlib.Fun.id
-        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-        |> Jsont.Object.finish)
-        ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-    in
-    Jsont.Object.map ~kind:"Copilot_space_collaborator" (fun role actor_type ->
-        { role; actor_type })
-    |> Jsont.Object.mem "role" Copilot_space_collaborator_role.jsont
-         ~enc:(fun (r : t) -> r.role)
-    |> Jsont.Object.case_mem "actor_type"
-         (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-         ~tag_compare
-         ~enc:(fun (r : t) -> r.actor_type)
-         ~enc_case:(function
-           | User x -> Jsont.Object.Case.value case_User x
-           | Team x -> Jsont.Object.Case.value case_Team x
-           | Other j ->
-               Jsont.Object.Case.value case_other
-                 (Openapi_runtime.Tagged.encode_other tagged j))
-         Jsont.Object.Case.[ make case_User; make case_Team; make case_other ]
-    |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (let tagged = Openapi_runtime.Tagged.create ~name:"actor_type" in
+         let known = [ "User"; "Team" ] in
+         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
+          fun t ->
+           match Jsont.Repr.of_t t with
+           | Jsont.Repr.Rec l ->
+               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
+           | _ -> t
+         in
+         let case_User =
+           Jsont.Object.Case.map (Stdlib.Option.Some "User")
+             (object_codec Copilot_space_collaborator_User.jsont) ~dec:(fun x ->
+               User x)
+         in
+         let case_Team =
+           Jsont.Object.Case.map (Stdlib.Option.Some "Team")
+             (object_codec Copilot_space_collaborator_Team.jsont) ~dec:(fun x ->
+               Team x)
+         in
+         let case_other =
+           Jsont.Object.Case.map Stdlib.Option.None
+             (Jsont.Object.map Stdlib.Fun.id
+             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+             |> Jsont.Object.finish)
+             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
+         in
+         Jsont.Object.map ~kind:"Copilot_space_collaborator"
+           (fun role actor_type -> { role; actor_type })
+         |> Jsont.Object.mem "role" Copilot_space_collaborator_role.jsont
+              ~enc:(fun (r : t) -> r.role)
+         |> Jsont.Object.case_mem "actor_type"
+              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
+              ~tag_compare
+              ~enc:(fun (r : t) -> r.actor_type)
+              ~enc_case:(function
+                | User x -> Jsont.Object.Case.value case_User x
+                | Team x -> Jsont.Object.Case.value case_Team x
+                | Other j ->
+                    Jsont.Object.Case.value case_other
+                      (Openapi_runtime.Tagged.encode_other tagged j))
+              Jsont.Object.Case.
+                [ make case_User; make case_Team; make case_other ]
+         |> Jsont.Object.finish))
 
   let make ~role ~actor_type () = { role; actor_type }
 end
@@ -798,8 +841,10 @@ module Copilot_space_resource_resource_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Copilot_space_resource_resource_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Copilot_space_resource_resource_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Copilot_space_resource = struct
@@ -813,42 +858,46 @@ module Copilot_space_resource = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Copilot_space_resource"
-      (fun
-        id
-        resource_type
-        copilot_chat_attachment_id
-        metadata
-        created_at
-        updated_at
-      ->
-        {
-          id;
-          resource_type;
-          copilot_chat_attachment_id;
-          metadata;
-          created_at;
-          updated_at;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "resource_type"
-         Copilot_space_resource_resource_type.jsont ~enc:(fun (r : t) ->
-           r.resource_type)
-    |> Jsont.Object.mem "copilot_chat_attachment_id"
-         (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copilot_chat_attachment_id)
-    |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Copilot_space_resource"
+           (fun
+             id
+             resource_type
+             copilot_chat_attachment_id
+             metadata
+             created_at
+             updated_at
+           ->
+             {
+               id;
+               resource_type;
+               copilot_chat_attachment_id;
+               metadata;
+               created_at;
+               updated_at;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "resource_type"
+             Copilot_space_resource_resource_type.jsont ~enc:(fun (r : t) ->
+               r.resource_type)
+        |> Jsont.Object.mem "copilot_chat_attachment_id"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.copilot_chat_attachment_id)
+        |> Jsont.Object.mem "metadata" Jsont.json ~enc:(fun (r : t) ->
+            r.metadata)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~resource_type ?copilot_chat_attachment_id ~metadata ?created_at
       ?updated_at () =

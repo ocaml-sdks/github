@@ -153,19 +153,22 @@ module Code_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_response"
-      (fun total_count incomplete_results items ->
-        { total_count; incomplete_results; items })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "incomplete_results"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.incomplete_results)
-    |> Jsont.Object.mem "items"
-         (Openapi_runtime.lenient [] (Jsont.list Code_search_result_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_response"
+           (fun total_count incomplete_results items ->
+             { total_count; incomplete_results; items })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "incomplete_results"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.incomplete_results)
+        |> Jsont.Object.mem "items"
+             (Openapi_runtime.lenient []
+                (Jsont.list Code_search_result_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~incomplete_results ~items () =
     { total_count; incomplete_results; items }
@@ -176,7 +179,11 @@ module Order = struct
 
   let of_string = function "desc" -> Desc | "asc" -> Asc | s -> Other s
   let to_string = function Desc -> "desc" | Asc -> "asc" | Other s -> s
-  let jsont = Jsont.map ~kind:"Order" ~dec:of_string ~enc:to_string Jsont.string
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Order" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Commits_response = struct
@@ -187,20 +194,22 @@ module Commits_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commits_response"
-      (fun total_count incomplete_results items ->
-        { total_count; incomplete_results; items })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "incomplete_results"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.incomplete_results)
-    |> Jsont.Object.mem "items"
-         (Openapi_runtime.lenient []
-            (Jsont.list Commit_search_result_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commits_response"
+           (fun total_count incomplete_results items ->
+             { total_count; incomplete_results; items })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "incomplete_results"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.incomplete_results)
+        |> Jsont.Object.mem "items"
+             (Openapi_runtime.lenient []
+                (Jsont.list Commit_search_result_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~incomplete_results ~items () =
     { total_count; incomplete_results; items }
@@ -220,7 +229,10 @@ module Commits_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Commits_sort" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Commits_sort" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Issues_and_pull_requests_response_search_type = struct
@@ -239,8 +251,10 @@ module Issues_and_pull_requests_response_search_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Issues_and_pull_requests_response_search_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Issues_and_pull_requests_response_search_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Issues_and_pull_requests_response_lexical_fallback_reason_item = struct
@@ -278,9 +292,12 @@ module Issues_and_pull_requests_response_lexical_fallback_reason_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Issues_and_pull_requests_response_lexical_fallback_reason_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Issues_and_pull_requests_response_lexical_fallback_reason_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Issues_and_pull_requests_response = struct
@@ -295,42 +312,44 @@ module Issues_and_pull_requests_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Issues_and_pull_requests_response"
-      (fun
-        total_count
-        incomplete_results
-        items
-        search_type
-        lexical_fallback_reason
-      ->
-        {
-          total_count;
-          incomplete_results;
-          items;
-          search_type;
-          lexical_fallback_reason;
-        })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "incomplete_results"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.incomplete_results)
-    |> Jsont.Object.mem "items"
-         (Openapi_runtime.lenient []
-            (Jsont.list Issue_search_result_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.mem "search_type"
-         Issues_and_pull_requests_response_search_type.jsont
-         ~enc:(fun (r : t) -> r.search_type)
-    |> Jsont.Object.mem "lexical_fallback_reason"
-         (Jsont.option
-            (Jsont.list
-               Issues_and_pull_requests_response_lexical_fallback_reason_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.lexical_fallback_reason)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Issues_and_pull_requests_response"
+           (fun
+             total_count
+             incomplete_results
+             items
+             search_type
+             lexical_fallback_reason
+           ->
+             {
+               total_count;
+               incomplete_results;
+               items;
+               search_type;
+               lexical_fallback_reason;
+             })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "incomplete_results"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.incomplete_results)
+        |> Jsont.Object.mem "items"
+             (Openapi_runtime.lenient []
+                (Jsont.list Issue_search_result_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.mem "search_type"
+             Issues_and_pull_requests_response_search_type.jsont
+             ~enc:(fun (r : t) -> r.search_type)
+        |> Jsont.Object.mem "lexical_fallback_reason"
+             (Jsont.option
+                (Jsont.list
+                   Issues_and_pull_requests_response_lexical_fallback_reason_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.lexical_fallback_reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~incomplete_results ~items ~search_type
       ?lexical_fallback_reason () =
@@ -387,8 +406,10 @@ module Issues_and_pull_requests_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Issues_and_pull_requests_sort" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Issues_and_pull_requests_sort" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Issues_and_pull_requests_search_type = struct
@@ -405,8 +426,10 @@ module Issues_and_pull_requests_search_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Issues_and_pull_requests_search_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Issues_and_pull_requests_search_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Labels_response = struct
@@ -417,20 +440,22 @@ module Labels_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Labels_response"
-      (fun total_count incomplete_results items ->
-        { total_count; incomplete_results; items })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "incomplete_results"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.incomplete_results)
-    |> Jsont.Object.mem "items"
-         (Openapi_runtime.lenient []
-            (Jsont.list Label_search_result_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Labels_response"
+           (fun total_count incomplete_results items ->
+             { total_count; incomplete_results; items })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "incomplete_results"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.incomplete_results)
+        |> Jsont.Object.mem "items"
+             (Openapi_runtime.lenient []
+                (Jsont.list Label_search_result_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~incomplete_results ~items () =
     { total_count; incomplete_results; items }
@@ -450,7 +475,10 @@ module Labels_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Labels_sort" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Labels_sort" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Repos_response = struct
@@ -461,19 +489,22 @@ module Repos_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Repos_response"
-      (fun total_count incomplete_results items ->
-        { total_count; incomplete_results; items })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "incomplete_results"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.incomplete_results)
-    |> Jsont.Object.mem "items"
-         (Openapi_runtime.lenient [] (Jsont.list Repo_search_result_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repos_response"
+           (fun total_count incomplete_results items ->
+             { total_count; incomplete_results; items })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "incomplete_results"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.incomplete_results)
+        |> Jsont.Object.mem "items"
+             (Openapi_runtime.lenient []
+                (Jsont.list Repo_search_result_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~incomplete_results ~items () =
     { total_count; incomplete_results; items }
@@ -497,7 +528,9 @@ module Repos_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Repos_sort" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Repos_sort" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Topics_response = struct
@@ -508,20 +541,22 @@ module Topics_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Topics_response"
-      (fun total_count incomplete_results items ->
-        { total_count; incomplete_results; items })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "incomplete_results"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.incomplete_results)
-    |> Jsont.Object.mem "items"
-         (Openapi_runtime.lenient []
-            (Jsont.list Topic_search_result_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Topics_response"
+           (fun total_count incomplete_results items ->
+             { total_count; incomplete_results; items })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "incomplete_results"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.incomplete_results)
+        |> Jsont.Object.mem "items"
+             (Openapi_runtime.lenient []
+                (Jsont.list Topic_search_result_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~incomplete_results ~items () =
     { total_count; incomplete_results; items }
@@ -535,19 +570,22 @@ module Users_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Users_response"
-      (fun total_count incomplete_results items ->
-        { total_count; incomplete_results; items })
-    |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
-    |> Jsont.Object.mem "incomplete_results"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.incomplete_results)
-    |> Jsont.Object.mem "items"
-         (Openapi_runtime.lenient [] (Jsont.list User_search_result_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.items)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Users_response"
+           (fun total_count incomplete_results items ->
+             { total_count; incomplete_results; items })
+        |> Jsont.Object.mem "total_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_count)
+        |> Jsont.Object.mem "incomplete_results"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.incomplete_results)
+        |> Jsont.Object.mem "items"
+             (Openapi_runtime.lenient []
+                (Jsont.list User_search_result_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.items)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~total_count ~incomplete_results ~items () =
     { total_count; incomplete_results; items }
@@ -569,7 +607,9 @@ module Users_sort = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Users_sort" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Users_sort" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 let code ~q ?sort ?order ?per_page ?page () =

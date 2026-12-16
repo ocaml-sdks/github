@@ -6,13 +6,16 @@ module Cvss_severities_cvss_v3 = struct
   type t = { vector_string : string option; score : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cvss_severities_cvss_v3" (fun vector_string score ->
-        { vector_string; score })
-    |> Jsont.Object.mem "vector_string" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.vector_string)
-    |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.score)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cvss_severities_cvss_v3"
+           (fun vector_string score -> { vector_string; score })
+        |> Jsont.Object.mem "vector_string" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.vector_string)
+        |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.score)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?vector_string ?score () = { vector_string; score }
 end
@@ -21,13 +24,16 @@ module Cvss_severities_cvss_v4 = struct
   type t = { vector_string : string option; score : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cvss_severities_cvss_v4" (fun vector_string score ->
-        { vector_string; score })
-    |> Jsont.Object.mem "vector_string" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.vector_string)
-    |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.score)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cvss_severities_cvss_v4"
+           (fun vector_string score -> { vector_string; score })
+        |> Jsont.Object.mem "vector_string" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.vector_string)
+        |> Jsont.Object.mem "score" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.score)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?vector_string ?score () = { vector_string; score }
 end
@@ -39,15 +45,19 @@ module Cvss_severities = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cvss_severities" (fun cvss_v3 cvss_v4 ->
-        { cvss_v3; cvss_v4 })
-    |> Jsont.Object.mem "cvss_v3" (Jsont.option Cvss_severities_cvss_v3.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cvss_v3)
-    |> Jsont.Object.mem "cvss_v4" (Jsont.option Cvss_severities_cvss_v4.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.cvss_v4)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Cvss_severities" (fun cvss_v3 cvss_v4 ->
+             { cvss_v3; cvss_v4 })
+        |> Jsont.Object.mem "cvss_v3"
+             (Jsont.option Cvss_severities_cvss_v3.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cvss_v3)
+        |> Jsont.Object.mem "cvss_v4"
+             (Jsont.option Cvss_severities_cvss_v4.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.cvss_v4)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?cvss_v3 ?cvss_v4 () = { cvss_v3; cvss_v4 }
 end
@@ -56,15 +66,17 @@ module Security_advisory_epss = struct
   type t = { percentage : float option; percentile : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Security_advisory_epss"
-      (fun percentage percentile -> { percentage; percentile })
-    |> Jsont.Object.mem "percentage" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.percentage)
-    |> Jsont.Object.mem "percentile" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.percentile)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Security_advisory_epss"
+           (fun percentage percentile -> { percentage; percentile })
+        |> Jsont.Object.mem "percentage" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.percentage)
+        |> Jsont.Object.mem "percentile" (Jsont.option Jsont.number)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.percentile)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?percentage ?percentile () = { percentage; percentile }
 end

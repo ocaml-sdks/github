@@ -1110,6 +1110,98 @@ val decode : event:string -> string -> (t, error) result
     does not decode is an [Error], which keeps the payload's JSON when
     it is JSON. *)
 
+type decoder
+(** The decoder of one event's payloads. *)
+
+(** The decoders, one per event, such as [Decoder.issues] for the
+    [issues] event. *)
+module Decoder : sig
+  val branch_protection_configuration : decoder
+  val branch_protection_rule : decoder
+  val check_run : decoder
+  val check_suite : decoder
+  val code_scanning_alert : decoder
+  val commit_comment : decoder
+  val create : decoder
+  val custom_property : decoder
+  val custom_property_values : decoder
+  val delete : decoder
+  val dependabot_alert : decoder
+  val deploy_key : decoder
+  val deployment : decoder
+  val deployment_protection_rule : decoder
+  val deployment_review : decoder
+  val deployment_status : decoder
+  val discussion : decoder
+  val discussion_comment : decoder
+  val fork : decoder
+  val github_app_authorization : decoder
+  val gollum : decoder
+  val installation : decoder
+  val installation_repositories : decoder
+  val installation_target : decoder
+  val issue_comment : decoder
+  val issue_dependencies : decoder
+  val issue_relates_to : decoder
+  val issues : decoder
+  val label : decoder
+  val marketplace_purchase : decoder
+  val member : decoder
+  val membership : decoder
+  val merge_group : decoder
+  val meta : decoder
+  val milestone : decoder
+  val org_block : decoder
+  val organization : decoder
+  val package : decoder
+  val page_build : decoder
+  val personal_access_token_request : decoder
+  val ping : decoder
+  val project : decoder
+  val project_card : decoder
+  val project_column : decoder
+  val projects_v2 : decoder
+  val projects_v2_item : decoder
+  val projects_v2_status_update : decoder
+  val public : decoder
+  val pull_request : decoder
+  val pull_request_review : decoder
+  val pull_request_review_comment : decoder
+  val pull_request_review_thread : decoder
+  val push : decoder
+  val registry_package : decoder
+  val release : decoder
+  val repository : decoder
+  val repository_advisory : decoder
+  val repository_dispatch : decoder
+  val repository_import : decoder
+  val repository_ruleset : decoder
+  val repository_vulnerability_alert : decoder
+  val secret_scanning_alert : decoder
+  val secret_scanning_alert_location : decoder
+  val secret_scanning_scan : decoder
+  val security_advisory : decoder
+  val security_and_analysis : decoder
+  val sponsorship : decoder
+  val star : decoder
+  val status : decoder
+  val sub_issues : decoder
+  val team : decoder
+  val team_add : decoder
+  val watch : decoder
+  val workflow_dispatch : decoder
+  val workflow_job : decoder
+  val workflow_run : decoder
+end
+
+val decode_only : decoder list -> event:string -> string -> (t, error) result
+(** [decode_only decoders ~event payload] is [decode ~event payload] for
+    the events of [decoders]. Another event is [Other], with its
+    payload. A program that names the events it handles this way links
+    only the codecs of their payloads, while [decode] links them all:
+    in JavaScript and WebAssembly, where unused code is left out, the
+    program is smaller. *)
+
 val event : t -> string
 (** [event e] is the name of [e]'s event, such as ["issues"]. *)
 

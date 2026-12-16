@@ -6,15 +6,17 @@ module Dependency_graph_spdx_sbom_sbom_creation_info = struct
   type t = { created : string; creators : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependency_graph_spdx_sbom_sbom_creation_info"
-      (fun created creators -> { created; creators })
-    |> Jsont.Object.mem "created" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "creators"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.creators)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependency_graph_spdx_sbom_sbom_creation_info"
+           (fun created creators -> { created; creators })
+        |> Jsont.Object.mem "created" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.created)
+        |> Jsont.Object.mem "creators"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.creators)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~created ~creators () = { created; creators }
 end
@@ -27,20 +29,23 @@ module Dependency_graph_spdx_sbom_sbom_packages_item_external_refs_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Dependency_graph_spdx_sbom_sbom_packages_item_external_refs_item"
-      (fun reference_category reference_locator reference_type ->
-        { reference_category; reference_locator; reference_type })
-    |> Jsont.Object.mem "referenceCategory"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.reference_category)
-    |> Jsont.Object.mem "referenceLocator"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.reference_locator)
-    |> Jsont.Object.mem "referenceType"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.reference_type)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Dependency_graph_spdx_sbom_sbom_packages_item_external_refs_item"
+           (fun reference_category reference_locator reference_type ->
+             { reference_category; reference_locator; reference_type })
+        |> Jsont.Object.mem "referenceCategory"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.reference_category)
+        |> Jsont.Object.mem "referenceLocator"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.reference_locator)
+        |> Jsont.Object.mem "referenceType"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.reference_type)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~reference_category ~reference_locator ~reference_type () =
     { reference_category; reference_locator; reference_type }
@@ -63,66 +68,68 @@ module Dependency_graph_spdx_sbom_sbom_packages_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependency_graph_spdx_sbom_sbom_packages_item"
-      (fun
-        spdxid
-        name
-        version_info
-        download_location
-        files_analyzed
-        license_concluded
-        license_declared
-        supplier
-        copyright_text
-        external_refs
-      ->
-        {
-          spdxid;
-          name;
-          version_info;
-          download_location;
-          files_analyzed;
-          license_concluded;
-          license_declared;
-          supplier;
-          copyright_text;
-          external_refs;
-        })
-    |> Jsont.Object.mem "SPDXID" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spdxid)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "versionInfo" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.version_info)
-    |> Jsont.Object.mem "downloadLocation" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.download_location)
-    |> Jsont.Object.mem "filesAnalyzed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.files_analyzed)
-    |> Jsont.Object.mem "licenseConcluded" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.license_concluded)
-    |> Jsont.Object.mem "licenseDeclared" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.license_declared)
-    |> Jsont.Object.mem "supplier" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.supplier)
-    |> Jsont.Object.mem "copyrightText" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.copyright_text)
-    |> Jsont.Object.mem "externalRefs"
-         (Jsont.option
-            (Jsont.list
-               Dependency_graph_spdx_sbom_sbom_packages_item_external_refs_item
-               .jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.external_refs)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependency_graph_spdx_sbom_sbom_packages_item"
+           (fun
+             spdxid
+             name
+             version_info
+             download_location
+             files_analyzed
+             license_concluded
+             license_declared
+             supplier
+             copyright_text
+             external_refs
+           ->
+             {
+               spdxid;
+               name;
+               version_info;
+               download_location;
+               files_analyzed;
+               license_concluded;
+               license_declared;
+               supplier;
+               copyright_text;
+               external_refs;
+             })
+        |> Jsont.Object.mem "SPDXID" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spdxid)
+        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "versionInfo" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.version_info)
+        |> Jsont.Object.mem "downloadLocation" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.download_location)
+        |> Jsont.Object.mem "filesAnalyzed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.files_analyzed)
+        |> Jsont.Object.mem "licenseConcluded" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.license_concluded)
+        |> Jsont.Object.mem "licenseDeclared" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.license_declared)
+        |> Jsont.Object.mem "supplier" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.supplier)
+        |> Jsont.Object.mem "copyrightText" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.copyright_text)
+        |> Jsont.Object.mem "externalRefs"
+             (Jsont.option
+                (Jsont.list
+                   Dependency_graph_spdx_sbom_sbom_packages_item_external_refs_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.external_refs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?spdxid ?name ?version_info ?download_location ?files_analyzed
       ?license_concluded ?license_declared ?supplier ?copyright_text
@@ -149,19 +156,22 @@ module Dependency_graph_spdx_sbom_sbom_relationships_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependency_graph_spdx_sbom_sbom_relationships_item"
-      (fun relationship_type spdx_element_id related_spdx_element ->
-        { relationship_type; spdx_element_id; related_spdx_element })
-    |> Jsont.Object.mem "relationshipType" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.relationship_type)
-    |> Jsont.Object.mem "spdxElementId" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.spdx_element_id)
-    |> Jsont.Object.mem "relatedSpdxElement" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.related_spdx_element)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Dependency_graph_spdx_sbom_sbom_relationships_item"
+           (fun relationship_type spdx_element_id related_spdx_element ->
+             { relationship_type; spdx_element_id; related_spdx_element })
+        |> Jsont.Object.mem "relationshipType" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.relationship_type)
+        |> Jsont.Object.mem "spdxElementId" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.spdx_element_id)
+        |> Jsont.Object.mem "relatedSpdxElement" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.related_spdx_element)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?relationship_type ?spdx_element_id ?related_spdx_element () =
     { relationship_type; spdx_element_id; related_spdx_element }
@@ -182,57 +192,62 @@ module Dependency_graph_spdx_sbom_sbom = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependency_graph_spdx_sbom_sbom"
-      (fun
-        spdxid
-        spdx_version
-        comment
-        creation_info
-        name
-        data_license
-        document_namespace
-        packages
-        relationships
-      ->
-        {
-          spdxid;
-          spdx_version;
-          comment;
-          creation_info;
-          name;
-          data_license;
-          document_namespace;
-          packages;
-          relationships;
-        })
-    |> Jsont.Object.mem "SPDXID" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.spdxid)
-    |> Jsont.Object.mem "spdxVersion" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.spdx_version)
-    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.comment)
-    |> Jsont.Object.mem "creationInfo"
-         Dependency_graph_spdx_sbom_sbom_creation_info.jsont
-         ~enc:(fun (r : t) -> r.creation_info)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "dataLicense" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.data_license)
-    |> Jsont.Object.mem "documentNamespace"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.document_namespace)
-    |> Jsont.Object.mem "packages"
-         (Openapi_runtime.lenient []
-            (Jsont.list Dependency_graph_spdx_sbom_sbom_packages_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.packages)
-    |> Jsont.Object.mem "relationships"
-         (Jsont.option
-            (Jsont.list Dependency_graph_spdx_sbom_sbom_relationships_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.relationships)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependency_graph_spdx_sbom_sbom"
+           (fun
+             spdxid
+             spdx_version
+             comment
+             creation_info
+             name
+             data_license
+             document_namespace
+             packages
+             relationships
+           ->
+             {
+               spdxid;
+               spdx_version;
+               comment;
+               creation_info;
+               name;
+               data_license;
+               document_namespace;
+               packages;
+               relationships;
+             })
+        |> Jsont.Object.mem "SPDXID" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.spdxid)
+        |> Jsont.Object.mem "spdxVersion"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.spdx_version)
+        |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.comment)
+        |> Jsont.Object.mem "creationInfo"
+             Dependency_graph_spdx_sbom_sbom_creation_info.jsont
+             ~enc:(fun (r : t) -> r.creation_info)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "dataLicense"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.data_license)
+        |> Jsont.Object.mem "documentNamespace"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.document_namespace)
+        |> Jsont.Object.mem "packages"
+             (Openapi_runtime.lenient []
+                (Jsont.list Dependency_graph_spdx_sbom_sbom_packages_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.packages)
+        |> Jsont.Object.mem "relationships"
+             (Jsont.option
+                (Jsont.list
+                   Dependency_graph_spdx_sbom_sbom_relationships_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.relationships)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~spdxid ~spdx_version ?comment ~creation_info ~name ~data_license
       ~document_namespace ~packages ?relationships () =
@@ -253,10 +268,13 @@ module Dependency_graph_spdx_sbom = struct
   type t = { sbom : Dependency_graph_spdx_sbom_sbom.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependency_graph_spdx_sbom" (fun sbom -> { sbom })
-    |> Jsont.Object.mem "sbom" Dependency_graph_spdx_sbom_sbom.jsont
-         ~enc:(fun (r : t) -> r.sbom)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependency_graph_spdx_sbom" (fun sbom ->
+             { sbom })
+        |> Jsont.Object.mem "sbom" Dependency_graph_spdx_sbom_sbom.jsont
+             ~enc:(fun (r : t) -> r.sbom)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sbom () = { sbom }
 end
@@ -265,16 +283,19 @@ module Snapshot_job = struct
   type t = { id : string; correlator : string; html_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot_job" (fun id correlator html_url ->
-        { id; correlator; html_url })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "correlator" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.correlator)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Snapshot_job" (fun id correlator html_url ->
+             { id; correlator; html_url })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "correlator"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.correlator)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~correlator ?html_url () = { id; correlator; html_url }
 end
@@ -283,15 +304,17 @@ module Snapshot_detector = struct
   type t = { name : string; version : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot_detector" (fun name version url ->
-        { name; version; url })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Snapshot_detector" (fun name version url ->
+             { name; version; url })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "version" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ~version ~url () = { name; version; url }
 end
@@ -304,37 +327,41 @@ module Metadata_value = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Number
-            Jsont.number (fun x -> Number x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Bool Jsont.bool
-            (fun x -> Bool x);
-        ]
-    in
-    let enc = function
-      | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-      | Number x -> Openapi_runtime.Untagged.encode Jsont.number x
-      | Bool x -> Openapi_runtime.Untagged.encode Jsont.bool x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Metadata_value" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Jsont.string (fun x -> String x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Number
+                 Jsont.number (fun x -> Number x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+             ]
+         in
+         let enc = function
+           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
+           | Number x -> Openapi_runtime.Untagged.encode Jsont.number x
+           | Bool x -> Openapi_runtime.Untagged.encode Jsont.bool x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Metadata_value" ~dec ~enc Jsont.json))
 end
 
 module Manifest_file = struct
   type t = { source_location : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Manifest_file" (fun source_location ->
-        { source_location })
-    |> Jsont.Object.mem "source_location" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.source_location)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Manifest_file" (fun source_location ->
+             { source_location })
+        |> Jsont.Object.mem "source_location" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.source_location)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?source_location () = { source_location }
 end
@@ -353,8 +380,10 @@ module Dependency_relationship = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependency_relationship" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dependency_relationship" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Dependency_scope = struct
@@ -371,8 +400,10 @@ module Dependency_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dependency_scope" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dependency_scope" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Dependency = struct
@@ -385,29 +416,31 @@ module Dependency = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Dependency"
-      (fun package_url metadata relationship scope dependencies ->
-        { package_url; metadata; relationship; scope; dependencies })
-    |> Jsont.Object.mem "package_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.package_url)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option
-            (Jsont.Object.as_string_map (Jsont.option Metadata_value.jsont)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "relationship"
-         (Jsont.option Dependency_relationship.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.relationship)
-    |> Jsont.Object.mem "scope" (Jsont.option Dependency_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "dependencies"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dependencies)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependency"
+           (fun package_url metadata relationship scope dependencies ->
+             { package_url; metadata; relationship; scope; dependencies })
+        |> Jsont.Object.mem "package_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.package_url)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.option Metadata_value.jsont)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "relationship"
+             (Jsont.option Dependency_relationship.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.relationship)
+        |> Jsont.Object.mem "scope" (Jsont.option Dependency_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scope)
+        |> Jsont.Object.mem "dependencies"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dependencies)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?package_url ?metadata ?relationship ?scope ?dependencies () =
     { package_url; metadata; relationship; scope; dependencies }
@@ -422,23 +455,25 @@ module Manifest = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Manifest" (fun name file metadata resolved ->
-        { name; file; metadata; resolved })
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "file" (Jsont.option Manifest_file.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.file)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option
-            (Jsont.Object.as_string_map (Jsont.option Metadata_value.jsont)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "resolved"
-         (Jsont.option (Jsont.Object.as_string_map Dependency.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.resolved)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Manifest" (fun name file metadata resolved ->
+             { name; file; metadata; resolved })
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "file" (Jsont.option Manifest_file.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.file)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.option Metadata_value.jsont)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "resolved"
+             (Jsont.option (Jsont.Object.as_string_map Dependency.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.resolved)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~name ?file ?metadata ?resolved () =
     { name; file; metadata; resolved }
@@ -457,32 +492,34 @@ module Snapshot = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot"
-      (fun version job sha ref detector metadata manifests scanned ->
-        { version; job; sha; ref; detector; metadata; manifests; scanned })
-    |> Jsont.Object.mem "version" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
-    |> Jsont.Object.mem "job" Snapshot_job.jsont ~enc:(fun (r : t) -> r.job)
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "detector" Snapshot_detector.jsont ~enc:(fun (r : t) ->
-        r.detector)
-    |> Jsont.Object.mem "metadata"
-         (Jsont.option
-            (Jsont.Object.as_string_map (Jsont.option Metadata_value.jsont)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "manifests"
-         (Jsont.option (Jsont.Object.as_string_map Manifest.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.manifests)
-    |> Jsont.Object.mem "scanned"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.scanned)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Snapshot"
+           (fun version job sha ref detector metadata manifests scanned ->
+             { version; job; sha; ref; detector; metadata; manifests; scanned })
+        |> Jsont.Object.mem "version" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "job" Snapshot_job.jsont ~enc:(fun (r : t) -> r.job)
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "detector" Snapshot_detector.jsont
+             ~enc:(fun (r : t) -> r.detector)
+        |> Jsont.Object.mem "metadata"
+             (Jsont.option
+                (Jsont.Object.as_string_map (Jsont.option Metadata_value.jsont)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.metadata)
+        |> Jsont.Object.mem "manifests"
+             (Jsont.option (Jsont.Object.as_string_map Manifest.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.manifests)
+        |> Jsont.Object.mem "scanned"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scanned)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~version ~job ~sha ~ref ~detector ?metadata ?manifests ?scanned () =
     { version; job; sha; ref; detector; metadata; manifests; scanned }

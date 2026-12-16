@@ -16,8 +16,10 @@ module Oidc_custom_property_inclusion_inclusion_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Oidc_custom_property_inclusion_inclusion_source"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Oidc_custom_property_inclusion_inclusion_source"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Oidc_custom_property_inclusion = struct
@@ -27,16 +29,18 @@ module Oidc_custom_property_inclusion = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Oidc_custom_property_inclusion"
-      (fun custom_property_name inclusion_source ->
-        { custom_property_name; inclusion_source })
-    |> Jsont.Object.mem "custom_property_name"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.custom_property_name)
-    |> Jsont.Object.mem "inclusion_source"
-         Oidc_custom_property_inclusion_inclusion_source.jsont
-         ~enc:(fun (r : t) -> r.inclusion_source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Oidc_custom_property_inclusion"
+           (fun custom_property_name inclusion_source ->
+             { custom_property_name; inclusion_source })
+        |> Jsont.Object.mem "custom_property_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.custom_property_name)
+        |> Jsont.Object.mem "inclusion_source"
+             Oidc_custom_property_inclusion_inclusion_source.jsont
+             ~enc:(fun (r : t) -> r.inclusion_source)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~custom_property_name ~inclusion_source () =
     { custom_property_name; inclusion_source }
@@ -46,12 +50,14 @@ module Oidc_custom_property_inclusion_input = struct
   type t = { custom_property_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Oidc_custom_property_inclusion_input"
-      (fun custom_property_name -> { custom_property_name })
-    |> Jsont.Object.mem "custom_property_name"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.custom_property_name)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Oidc_custom_property_inclusion_input"
+           (fun custom_property_name -> { custom_property_name })
+        |> Jsont.Object.mem "custom_property_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.custom_property_name)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~custom_property_name () = { custom_property_name }
 end
@@ -63,17 +69,19 @@ module Oidc_custom_sub = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Oidc_custom_sub"
-      (fun include_claim_keys use_immutable_subject ->
-        { include_claim_keys; use_immutable_subject })
-    |> Jsont.Object.mem "include_claim_keys"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.include_claim_keys)
-    |> Jsont.Object.mem "use_immutable_subject" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.use_immutable_subject)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Oidc_custom_sub"
+           (fun include_claim_keys use_immutable_subject ->
+             { include_claim_keys; use_immutable_subject })
+        |> Jsont.Object.mem "include_claim_keys"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.include_claim_keys)
+        |> Jsont.Object.mem "use_immutable_subject" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.use_immutable_subject)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~include_claim_keys ?use_immutable_subject () =
     { include_claim_keys; use_immutable_subject }

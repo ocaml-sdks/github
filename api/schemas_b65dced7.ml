@@ -34,8 +34,10 @@ module Diff_entry_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Diff_entry_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Diff_entry_status" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Diff_entry = struct
@@ -54,58 +56,61 @@ module Diff_entry = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Diff_entry"
-      (fun
-        sha
-        filename
-        status
-        additions
-        deletions
-        changes
-        blob_url
-        raw_url
-        contents_url
-        patch
-        previous_filename
-      ->
-        {
-          sha;
-          filename;
-          status;
-          additions;
-          deletions;
-          changes;
-          blob_url;
-          raw_url;
-          contents_url;
-          patch;
-          previous_filename;
-        })
-    |> Jsont.Object.mem "sha" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "filename" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.mem "status" Diff_entry_status.jsont ~enc:(fun (r : t) ->
-        r.status)
-    |> Jsont.Object.mem "additions" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.additions)
-    |> Jsont.Object.mem "deletions" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.deletions)
-    |> Jsont.Object.mem "changes" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.changes)
-    |> Jsont.Object.mem "blob_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.blob_url)
-    |> Jsont.Object.mem "raw_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.raw_url)
-    |> Jsont.Object.mem "contents_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.contents_url)
-    |> Jsont.Object.mem "patch" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.patch)
-    |> Jsont.Object.mem "previous_filename" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.previous_filename)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Diff_entry"
+           (fun
+             sha
+             filename
+             status
+             additions
+             deletions
+             changes
+             blob_url
+             raw_url
+             contents_url
+             patch
+             previous_filename
+           ->
+             {
+               sha;
+               filename;
+               status;
+               additions;
+               deletions;
+               changes;
+               blob_url;
+               raw_url;
+               contents_url;
+               patch;
+               previous_filename;
+             })
+        |> Jsont.Object.mem "sha" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "filename" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.filename)
+        |> Jsont.Object.mem "status" Diff_entry_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "additions" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.additions)
+        |> Jsont.Object.mem "deletions" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.deletions)
+        |> Jsont.Object.mem "changes" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "blob_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.blob_url)
+        |> Jsont.Object.mem "raw_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.raw_url)
+        |> Jsont.Object.mem "contents_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.contents_url)
+        |> Jsont.Object.mem "patch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.patch)
+        |> Jsont.Object.mem "previous_filename" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.previous_filename)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?sha ~filename ~status ~additions ~deletions ~changes ~blob_url
       ~raw_url ~contents_url ?patch ?previous_filename () =
@@ -128,12 +133,15 @@ module Commit_commit_tree = struct
   type t = { sha : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commit_commit_tree" (fun sha url -> { sha; url })
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commit_commit_tree" (fun sha url ->
+             { sha; url })
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sha ~url () = { sha; url }
 end
@@ -150,27 +158,39 @@ module Commit_commit = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commit_commit"
-      (fun url author committer message comment_count tree verification ->
-        { url; author; committer; message; comment_count; tree; verification })
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "author" (Jsont.option Schemas_945e40c2.Git_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.author)
-    |> Jsont.Object.mem "committer"
-         (Jsont.option Schemas_945e40c2.Git_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.committer)
-    |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "comment_count" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.comment_count)
-    |> Jsont.Object.mem "tree" Commit_commit_tree.jsont ~enc:(fun (r : t) ->
-        r.tree)
-    |> Jsont.Object.mem "verification"
-         (Jsont.option Schemas_53ececbf.Verification.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.verification)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commit_commit"
+           (fun url author committer message comment_count tree verification ->
+             {
+               url;
+               author;
+               committer;
+               message;
+               comment_count;
+               tree;
+               verification;
+             })
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "author"
+             (Jsont.option Schemas_945e40c2.Git_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.author)
+        |> Jsont.Object.mem "committer"
+             (Jsont.option Schemas_945e40c2.Git_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.committer)
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "comment_count"
+             (Openapi_runtime.lenient 0 Jsont.int) ~dec_absent:0
+             ~enc:(fun (r : t) -> r.comment_count)
+        |> Jsont.Object.mem "tree" Commit_commit_tree.jsont ~enc:(fun (r : t) ->
+            r.tree)
+        |> Jsont.Object.mem "verification"
+             (Jsont.option Schemas_53ececbf.Verification.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.verification)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ?author ?committer ~message ~comment_count ~tree ?verification
       () =
@@ -184,86 +204,92 @@ module Commit_author = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "name";
-                   "email";
-                   "login";
-                   "id";
-                   "node_id";
-                   "avatar_url";
-                   "gravatar_id";
-                   "url";
-                   "html_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "starred_url";
-                   "subscriptions_url";
-                   "organizations_url";
-                   "repos_url";
-                   "events_url";
-                   "received_events_url";
-                   "type";
-                   "site_admin";
-                   "starred_at";
-                   "user_view_type";
-                 ],
-                 [
-                   "avatar_url";
-                   "events_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "gravatar_id";
-                   "html_url";
-                   "id";
-                   "node_id";
-                   "login";
-                   "organizations_url";
-                   "received_events_url";
-                   "repos_url";
-                   "site_admin";
-                   "starred_url";
-                   "subscriptions_url";
-                   "type";
-                   "url";
-                 ] ))
-            Schemas_9dead1de.Simple_user.jsont
-            (fun x -> Simple_user x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            Schemas_a044a305.Empty_object.jsont (fun x -> Empty_object x);
-        ]
-    in
-    let enc = function
-      | Simple_user x ->
-          Openapi_runtime.Untagged.encode Schemas_9dead1de.Simple_user.jsont x
-      | Empty_object x ->
-          Openapi_runtime.Untagged.encode Schemas_a044a305.Empty_object.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Commit_author" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "name";
+                        "email";
+                        "login";
+                        "id";
+                        "node_id";
+                        "avatar_url";
+                        "gravatar_id";
+                        "url";
+                        "html_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "starred_url";
+                        "subscriptions_url";
+                        "organizations_url";
+                        "repos_url";
+                        "events_url";
+                        "received_events_url";
+                        "type";
+                        "site_admin";
+                        "starred_at";
+                        "user_view_type";
+                      ],
+                      [
+                        "avatar_url";
+                        "events_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "gravatar_id";
+                        "html_url";
+                        "id";
+                        "node_id";
+                        "login";
+                        "organizations_url";
+                        "received_events_url";
+                        "repos_url";
+                        "site_admin";
+                        "starred_url";
+                        "subscriptions_url";
+                        "type";
+                        "url";
+                      ] ))
+                 Schemas_9dead1de.Simple_user.jsont
+                 (fun x -> Simple_user x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 Schemas_a044a305.Empty_object.jsont (fun x -> Empty_object x);
+             ]
+         in
+         let enc = function
+           | Simple_user x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_9dead1de.Simple_user.jsont x
+           | Empty_object x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_a044a305.Empty_object.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Commit_author" ~dec ~enc Jsont.json))
 end
 
 module Commit_parents_item = struct
   type t = { sha : string; url : string; html_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commit_parents_item" (fun sha url html_url ->
-        { sha; url; html_url })
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commit_parents_item" (fun sha url html_url ->
+             { sha; url; html_url })
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~sha ~url ?html_url () = { sha; url; html_url }
 end
@@ -276,18 +302,20 @@ module Commit_stats = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commit_stats" (fun additions deletions total ->
-        { additions; deletions; total })
-    |> Jsont.Object.mem "additions" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.additions)
-    |> Jsont.Object.mem "deletions" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deletions)
-    |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commit_stats" (fun additions deletions total ->
+             { additions; deletions; total })
+        |> Jsont.Object.mem "additions" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.additions)
+        |> Jsont.Object.mem "deletions" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deletions)
+        |> Jsont.Object.mem "total" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?additions ?deletions ?total () = { additions; deletions; total }
 end
@@ -308,61 +336,64 @@ module Commit = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Commit"
-      (fun
-        url
-        sha
-        node_id
-        html_url
-        comments_url
-        commit
-        author
-        committer
-        parents
-        stats
-        files
-      ->
-        {
-          url;
-          sha;
-          node_id;
-          html_url;
-          comments_url;
-          commit;
-          author;
-          committer;
-          parents;
-          stats;
-          files;
-        })
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "comments_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.comments_url)
-    |> Jsont.Object.mem "commit" Commit_commit.jsont ~enc:(fun (r : t) ->
-        r.commit)
-    |> Jsont.Object.mem "author" (Jsont.option Commit_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.author)
-    |> Jsont.Object.mem "committer" (Jsont.option Commit_author.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.committer)
-    |> Jsont.Object.mem "parents"
-         (Openapi_runtime.lenient [] (Jsont.list Commit_parents_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.parents)
-    |> Jsont.Object.mem "stats" (Jsont.option Commit_stats.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.stats)
-    |> Jsont.Object.mem "files"
-         (Jsont.option (Jsont.list Diff_entry.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.files)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Commit"
+           (fun
+             url
+             sha
+             node_id
+             html_url
+             comments_url
+             commit
+             author
+             committer
+             parents
+             stats
+             files
+           ->
+             {
+               url;
+               sha;
+               node_id;
+               html_url;
+               comments_url;
+               commit;
+               author;
+               committer;
+               parents;
+               stats;
+               files;
+             })
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "sha" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sha)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "comments_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.comments_url)
+        |> Jsont.Object.mem "commit" Commit_commit.jsont ~enc:(fun (r : t) ->
+            r.commit)
+        |> Jsont.Object.mem "author" (Jsont.option Commit_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.author)
+        |> Jsont.Object.mem "committer" (Jsont.option Commit_author.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.committer)
+        |> Jsont.Object.mem "parents"
+             (Openapi_runtime.lenient [] (Jsont.list Commit_parents_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.parents)
+        |> Jsont.Object.mem "stats" (Jsont.option Commit_stats.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.stats)
+        |> Jsont.Object.mem "files"
+             (Jsont.option (Jsont.list Diff_entry.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.files)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ~sha ~node_id ~html_url ~comments_url ~commit ?author ?committer
       ~parents ?stats ?files () =

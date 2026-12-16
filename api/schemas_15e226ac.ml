@@ -9,8 +9,10 @@ module Deployment_reviewer_type = struct
   let to_string = function User -> "User" | Team -> "Team" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Deployment_reviewer_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Deployment_reviewer_type" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Pending_deployment_reviewers_item_reviewer = struct
@@ -20,106 +22,110 @@ module Pending_deployment_reviewers_item_reviewer = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "name";
-                   "email";
-                   "login";
-                   "id";
-                   "node_id";
-                   "avatar_url";
-                   "gravatar_id";
-                   "url";
-                   "html_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "starred_url";
-                   "subscriptions_url";
-                   "organizations_url";
-                   "repos_url";
-                   "events_url";
-                   "received_events_url";
-                   "type";
-                   "site_admin";
-                   "starred_at";
-                   "user_view_type";
-                 ],
-                 [
-                   "avatar_url";
-                   "events_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "gravatar_id";
-                   "html_url";
-                   "id";
-                   "node_id";
-                   "login";
-                   "organizations_url";
-                   "received_events_url";
-                   "repos_url";
-                   "site_admin";
-                   "starred_url";
-                   "subscriptions_url";
-                   "type";
-                   "url";
-                 ] ))
-            Schemas_9dead1de.Simple_user.jsont
-            (fun x -> Simple_user x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "id";
-                   "node_id";
-                   "name";
-                   "slug";
-                   "description";
-                   "privacy";
-                   "notification_setting";
-                   "permission";
-                   "permissions";
-                   "url";
-                   "html_url";
-                   "members_url";
-                   "repositories_url";
-                   "type";
-                   "access_source";
-                   "organization_id";
-                   "enterprise_id";
-                   "parent";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "url";
-                   "members_url";
-                   "name";
-                   "description";
-                   "permission";
-                   "html_url";
-                   "repositories_url";
-                   "slug";
-                   "parent";
-                   "type";
-                 ] ))
-            Schemas_29f80392.Team.jsont
-            (fun x -> Team x);
-        ]
-    in
-    let enc = function
-      | Simple_user x ->
-          Openapi_runtime.Untagged.encode Schemas_9dead1de.Simple_user.jsont x
-      | Team x -> Openapi_runtime.Untagged.encode Schemas_29f80392.Team.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Pending_deployment_reviewers_item_reviewer" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "name";
+                        "email";
+                        "login";
+                        "id";
+                        "node_id";
+                        "avatar_url";
+                        "gravatar_id";
+                        "url";
+                        "html_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "starred_url";
+                        "subscriptions_url";
+                        "organizations_url";
+                        "repos_url";
+                        "events_url";
+                        "received_events_url";
+                        "type";
+                        "site_admin";
+                        "starred_at";
+                        "user_view_type";
+                      ],
+                      [
+                        "avatar_url";
+                        "events_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "gravatar_id";
+                        "html_url";
+                        "id";
+                        "node_id";
+                        "login";
+                        "organizations_url";
+                        "received_events_url";
+                        "repos_url";
+                        "site_admin";
+                        "starred_url";
+                        "subscriptions_url";
+                        "type";
+                        "url";
+                      ] ))
+                 Schemas_9dead1de.Simple_user.jsont
+                 (fun x -> Simple_user x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "id";
+                        "node_id";
+                        "name";
+                        "slug";
+                        "description";
+                        "privacy";
+                        "notification_setting";
+                        "permission";
+                        "permissions";
+                        "url";
+                        "html_url";
+                        "members_url";
+                        "repositories_url";
+                        "type";
+                        "access_source";
+                        "organization_id";
+                        "enterprise_id";
+                        "parent";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "url";
+                        "members_url";
+                        "name";
+                        "description";
+                        "permission";
+                        "html_url";
+                        "repositories_url";
+                        "slug";
+                        "parent";
+                        "type";
+                      ] ))
+                 Schemas_29f80392.Team.jsont
+                 (fun x -> Team x);
+             ]
+         in
+         let enc = function
+           | Simple_user x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_9dead1de.Simple_user.jsont x
+           | Team x ->
+               Openapi_runtime.Untagged.encode Schemas_29f80392.Team.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Pending_deployment_reviewers_item_reviewer" ~dec ~enc
+           Jsont.json))
 end
 
 module Pending_deployment_reviewers_item = struct
@@ -129,16 +135,18 @@ module Pending_deployment_reviewers_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pending_deployment_reviewers_item"
-      (fun type_ reviewer -> { type_; reviewer })
-    |> Jsont.Object.mem "type" (Jsont.option Deployment_reviewer_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "reviewer"
-         (Jsont.option Pending_deployment_reviewers_item_reviewer.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.reviewer)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pending_deployment_reviewers_item"
+           (fun type_ reviewer -> { type_; reviewer })
+        |> Jsont.Object.mem "type" (Jsont.option Deployment_reviewer_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "reviewer"
+             (Jsont.option Pending_deployment_reviewers_item_reviewer.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.reviewer)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?type_ ?reviewer () = { type_; reviewer }
 end

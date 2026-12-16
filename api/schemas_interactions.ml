@@ -22,8 +22,10 @@ module Interaction_group = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Interaction_group" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Interaction_group" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Interaction_limit_response = struct
@@ -34,17 +36,19 @@ module Interaction_limit_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Interaction_limit_response"
-      (fun limit origin expires_at -> { limit; origin; expires_at })
-    |> Jsont.Object.mem "limit" Interaction_group.jsont ~enc:(fun (r : t) ->
-        r.limit)
-    |> Jsont.Object.mem "origin" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Interaction_limit_response"
+           (fun limit origin expires_at -> { limit; origin; expires_at })
+        |> Jsont.Object.mem "limit" Interaction_group.jsont ~enc:(fun (r : t) ->
+            r.limit)
+        |> Jsont.Object.mem "origin" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.origin)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~limit ~origin ?expires_at () = { limit; origin; expires_at }
 end
@@ -75,22 +79,26 @@ module Interaction_expiry = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Interaction_expiry" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Interaction_expiry" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Interaction_limit = struct
   type t = { limit : Interaction_group.t; expiry : Interaction_expiry.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Interaction_limit" (fun limit expiry ->
-        { limit; expiry })
-    |> Jsont.Object.mem "limit" Interaction_group.jsont ~enc:(fun (r : t) ->
-        r.limit)
-    |> Jsont.Object.mem "expiry" (Jsont.option Interaction_expiry.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expiry)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Interaction_limit" (fun limit expiry ->
+             { limit; expiry })
+        |> Jsont.Object.mem "limit" Interaction_group.jsont ~enc:(fun (r : t) ->
+            r.limit)
+        |> Jsont.Object.mem "expiry" (Jsont.option Interaction_expiry.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expiry)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~limit ?expiry () = { limit; expiry }
 end
@@ -99,13 +107,15 @@ module Interaction_limit_pull_request_bypass_list = struct
   type t = { users : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Interaction_limit_pull_request_bypass_list"
-      (fun users -> { users })
-    |> Jsont.Object.mem "users"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.users)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Interaction_limit_pull_request_bypass_list"
+           (fun users -> { users })
+        |> Jsont.Object.mem "users"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.users)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~users () = { users }
 end

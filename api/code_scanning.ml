@@ -254,7 +254,9 @@ module Direction = struct
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Sort = struct
@@ -270,7 +272,9 @@ module Sort = struct
     | Updated -> "updated"
     | Other s -> s
 
-  let jsont = Jsont.map ~kind:"Sort" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont =
+    Jsont.rec'
+      (lazy (Jsont.map ~kind:"Sort" ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_alert_body = struct
@@ -283,35 +287,44 @@ module Update_alert_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_alert_body"
-      (fun state dismissed_reason dismissed_comment create_request assignees ->
-        {
-          state;
-          dismissed_reason;
-          dismissed_comment;
-          create_request;
-          assignees;
-        })
-    |> Jsont.Object.mem "state"
-         (Jsont.option Code_scanning_alert_set_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "dismissed_reason"
-         (Openapi_runtime.nullable Code_scanning_alert_dismissed_reason.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dismissed_reason)
-    |> Jsont.Object.mem "dismissed_comment"
-         (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.dismissed_comment)
-    |> Jsont.Object.mem "create_request" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.create_request)
-    |> Jsont.Object.mem "assignees"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.assignees)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_alert_body"
+           (fun
+             state
+             dismissed_reason
+             dismissed_comment
+             create_request
+             assignees
+           ->
+             {
+               state;
+               dismissed_reason;
+               dismissed_comment;
+               create_request;
+               assignees;
+             })
+        |> Jsont.Object.mem "state"
+             (Jsont.option Code_scanning_alert_set_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "dismissed_reason"
+             (Openapi_runtime.nullable
+                Code_scanning_alert_dismissed_reason.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dismissed_reason)
+        |> Jsont.Object.mem "dismissed_comment"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.dismissed_comment)
+        |> Jsont.Object.mem "create_request" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.create_request)
+        |> Jsont.Object.mem "assignees"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.assignees)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?state ?dismissed_reason ?dismissed_comment ?create_request
       ?assignees () =
@@ -334,33 +347,42 @@ module Create_variant_analysis_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_variant_analysis_body"
-      (fun
-        language query_pack repositories repository_lists repository_owners ->
-        {
-          language;
-          query_pack;
-          repositories;
-          repository_lists;
-          repository_owners;
-        })
-    |> Jsont.Object.mem "language" Code_scanning_variant_analysis_language.jsont
-         ~enc:(fun (r : t) -> r.language)
-    |> Jsont.Object.mem "query_pack" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.query_pack)
-    |> Jsont.Object.mem "repositories"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repositories)
-    |> Jsont.Object.mem "repository_lists"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_lists)
-    |> Jsont.Object.mem "repository_owners"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_owners)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_variant_analysis_body"
+           (fun
+             language
+             query_pack
+             repositories
+             repository_lists
+             repository_owners
+           ->
+             {
+               language;
+               query_pack;
+               repositories;
+               repository_lists;
+               repository_owners;
+             })
+        |> Jsont.Object.mem "language"
+             Code_scanning_variant_analysis_language.jsont ~enc:(fun (r : t) ->
+               r.language)
+        |> Jsont.Object.mem "query_pack"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.query_pack)
+        |> Jsont.Object.mem "repositories"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repositories)
+        |> Jsont.Object.mem "repository_lists"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_lists)
+        |> Jsont.Object.mem "repository_owners"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_owners)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~language ~query_pack ?repositories ?repository_lists
       ?repository_owners () =
@@ -374,26 +396,28 @@ module Update_default_setup_response = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
-            Empty_object.jsont (fun x -> Success x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object ([ "run_id"; "run_url" ], []))
-            Code_scanning_default_setup_update_response.jsont
-            (fun x -> Accepted x);
-        ]
-    in
-    let enc = function
-      | Success x -> Openapi_runtime.Untagged.encode Empty_object.jsont x
-      | Accepted x ->
-          Openapi_runtime.Untagged.encode
-            Code_scanning_default_setup_update_response.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_default_setup_response" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Any_object
+                 Empty_object.jsont (fun x -> Success x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object ([ "run_id"; "run_url" ], []))
+                 Code_scanning_default_setup_update_response.jsont
+                 (fun x -> Accepted x);
+             ]
+         in
+         let enc = function
+           | Success x -> Openapi_runtime.Untagged.encode Empty_object.jsont x
+           | Accepted x ->
+               Openapi_runtime.Untagged.encode
+                 Code_scanning_default_setup_update_response.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_default_setup_response" ~dec ~enc Jsont.json))
 end
 
 module Upload_sarif_body = struct
@@ -408,37 +432,41 @@ module Upload_sarif_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Upload_sarif_body"
-      (fun commit_sha ref sarif checkout_uri started_at tool_name validate ->
-        {
-          commit_sha;
-          ref;
-          sarif;
-          checkout_uri;
-          started_at;
-          tool_name;
-          validate;
-        })
-    |> Jsont.Object.mem "commit_sha" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.commit_sha)
-    |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
-    |> Jsont.Object.mem "sarif" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.sarif)
-    |> Jsont.Object.mem "checkout_uri" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.checkout_uri)
-    |> Jsont.Object.mem "started_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.started_at)
-    |> Jsont.Object.mem "tool_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tool_name)
-    |> Jsont.Object.mem "validate" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.validate)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Upload_sarif_body"
+           (fun
+             commit_sha ref sarif checkout_uri started_at tool_name validate ->
+             {
+               commit_sha;
+               ref;
+               sarif;
+               checkout_uri;
+               started_at;
+               tool_name;
+               validate;
+             })
+        |> Jsont.Object.mem "commit_sha"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.commit_sha)
+        |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "sarif" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.sarif)
+        |> Jsont.Object.mem "checkout_uri" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.checkout_uri)
+        |> Jsont.Object.mem "started_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.started_at)
+        |> Jsont.Object.mem "tool_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tool_name)
+        |> Jsont.Object.mem "validate" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.validate)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~commit_sha ~ref ~sarif ?checkout_uri ?started_at ?tool_name
       ?validate () =

@@ -16,19 +16,24 @@ module Put_agent_merge_enrollment_body_allowed_actions_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Put_agent_merge_enrollment_body_allowed_actions_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Put_agent_merge_enrollment_body_allowed_actions_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Get_agent_merge_enrollment_response_user = struct
   type t = { id : int64 }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_agent_merge_enrollment_response_user" (fun id ->
-        { id })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_agent_merge_enrollment_response_user"
+           (fun id -> { id })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id () = { id }
 end
@@ -43,26 +48,29 @@ module Get_agent_merge_enrollment_response = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_agent_merge_enrollment_response"
-      (fun allowed_actions created_at updated_at user ->
-        { allowed_actions; created_at; updated_at; user })
-    |> Jsont.Object.mem "allowed_actions"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Put_agent_merge_enrollment_body_allowed_actions_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.allowed_actions)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "user" Get_agent_merge_enrollment_response_user.jsont
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_agent_merge_enrollment_response"
+           (fun allowed_actions created_at updated_at user ->
+             { allowed_actions; created_at; updated_at; user })
+        |> Jsont.Object.mem "allowed_actions"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Put_agent_merge_enrollment_body_allowed_actions_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.allowed_actions)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "user"
+             Get_agent_merge_enrollment_response_user.jsont ~enc:(fun (r : t) ->
+               r.user)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allowed_actions ?created_at ?updated_at ~user () =
     { allowed_actions; created_at; updated_at; user }
@@ -75,15 +83,17 @@ module Put_agent_merge_enrollment_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Put_agent_merge_enrollment_body"
-      (fun allowed_actions -> { allowed_actions })
-    |> Jsont.Object.mem "allowed_actions"
-         (Openapi_runtime.lenient []
-            (Jsont.list
-               Put_agent_merge_enrollment_body_allowed_actions_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.allowed_actions)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Put_agent_merge_enrollment_body"
+           (fun allowed_actions -> { allowed_actions })
+        |> Jsont.Object.mem "allowed_actions"
+             (Openapi_runtime.lenient []
+                (Jsont.list
+                   Put_agent_merge_enrollment_body_allowed_actions_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.allowed_actions)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~allowed_actions () = { allowed_actions }
 end

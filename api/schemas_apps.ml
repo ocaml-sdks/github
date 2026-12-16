@@ -9,95 +9,99 @@ module Integration_installation_request_account = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "name";
-                   "email";
-                   "login";
-                   "id";
-                   "node_id";
-                   "avatar_url";
-                   "gravatar_id";
-                   "url";
-                   "html_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "starred_url";
-                   "subscriptions_url";
-                   "organizations_url";
-                   "repos_url";
-                   "events_url";
-                   "received_events_url";
-                   "type";
-                   "site_admin";
-                   "starred_at";
-                   "user_view_type";
-                 ],
-                 [
-                   "avatar_url";
-                   "events_url";
-                   "followers_url";
-                   "following_url";
-                   "gists_url";
-                   "gravatar_id";
-                   "html_url";
-                   "id";
-                   "node_id";
-                   "login";
-                   "organizations_url";
-                   "received_events_url";
-                   "repos_url";
-                   "site_admin";
-                   "starred_url";
-                   "subscriptions_url";
-                   "type";
-                   "url";
-                 ] ))
-            Schemas_9dead1de.Simple_user.jsont
-            (fun x -> Simple_user x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Object
-               ( [
-                   "description";
-                   "html_url";
-                   "website_url";
-                   "id";
-                   "node_id";
-                   "name";
-                   "slug";
-                   "created_at";
-                   "updated_at";
-                   "avatar_url";
-                 ],
-                 [
-                   "id";
-                   "node_id";
-                   "name";
-                   "slug";
-                   "html_url";
-                   "created_at";
-                   "updated_at";
-                   "avatar_url";
-                 ] ))
-            Schemas_e4080804.Enterprise.jsont
-            (fun x -> Enterprise x);
-        ]
-    in
-    let enc = function
-      | Simple_user x ->
-          Openapi_runtime.Untagged.encode Schemas_9dead1de.Simple_user.jsont x
-      | Enterprise x ->
-          Openapi_runtime.Untagged.encode Schemas_e4080804.Enterprise.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Integration_installation_request_account" ~dec ~enc
-      Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "name";
+                        "email";
+                        "login";
+                        "id";
+                        "node_id";
+                        "avatar_url";
+                        "gravatar_id";
+                        "url";
+                        "html_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "starred_url";
+                        "subscriptions_url";
+                        "organizations_url";
+                        "repos_url";
+                        "events_url";
+                        "received_events_url";
+                        "type";
+                        "site_admin";
+                        "starred_at";
+                        "user_view_type";
+                      ],
+                      [
+                        "avatar_url";
+                        "events_url";
+                        "followers_url";
+                        "following_url";
+                        "gists_url";
+                        "gravatar_id";
+                        "html_url";
+                        "id";
+                        "node_id";
+                        "login";
+                        "organizations_url";
+                        "received_events_url";
+                        "repos_url";
+                        "site_admin";
+                        "starred_url";
+                        "subscriptions_url";
+                        "type";
+                        "url";
+                      ] ))
+                 Schemas_9dead1de.Simple_user.jsont
+                 (fun x -> Simple_user x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Object
+                    ( [
+                        "description";
+                        "html_url";
+                        "website_url";
+                        "id";
+                        "node_id";
+                        "name";
+                        "slug";
+                        "created_at";
+                        "updated_at";
+                        "avatar_url";
+                      ],
+                      [
+                        "id";
+                        "node_id";
+                        "name";
+                        "slug";
+                        "html_url";
+                        "created_at";
+                        "updated_at";
+                        "avatar_url";
+                      ] ))
+                 Schemas_e4080804.Enterprise.jsont
+                 (fun x -> Enterprise x);
+             ]
+         in
+         let enc = function
+           | Simple_user x ->
+               Openapi_runtime.Untagged.encode
+                 Schemas_9dead1de.Simple_user.jsont x
+           | Enterprise x ->
+               Openapi_runtime.Untagged.encode Schemas_e4080804.Enterprise.jsont
+                 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Integration_installation_request_account" ~dec ~enc
+           Jsont.json))
 end
 
 module Integration_installation_request = struct
@@ -110,23 +114,27 @@ module Integration_installation_request = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Integration_installation_request"
-      (fun id node_id account requester created_at ->
-        { id; node_id; account; requester; created_at })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "account" Integration_installation_request_account.jsont
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.mem "requester" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.requester)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Integration_installation_request"
+           (fun id node_id account requester created_at ->
+             { id; node_id; account; requester; created_at })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "account"
+             Integration_installation_request_account.jsont ~enc:(fun (r : t) ->
+               r.account)
+        |> Jsont.Object.mem "requester" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.requester)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?node_id ~account ~requester ?created_at () =
     { id; node_id; account; requester; created_at }
@@ -146,8 +154,10 @@ module Installation_token_repository_selection = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Installation_token_repository_selection" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Installation_token_repository_selection"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Installation_token = struct
@@ -163,54 +173,58 @@ module Installation_token = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Installation_token"
-      (fun
-        token
-        expires_at
-        permissions
-        repository_selection
-        repositories
-        single_file
-        has_multiple_single_files
-        single_file_paths
-      ->
-        {
-          token;
-          expires_at;
-          permissions;
-          repository_selection;
-          repositories;
-          single_file;
-          has_multiple_single_files;
-          single_file_paths;
-        })
-    |> Jsont.Object.mem "token" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.mem "expires_at" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "permissions"
-         (Jsont.option Schemas_a1d62ef6.App_permissions.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "repository_selection"
-         (Jsont.option Installation_token_repository_selection.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repository_selection)
-    |> Jsont.Object.mem "repositories"
-         (Jsont.option (Jsont.list Schemas_9dfdcbde.Repository.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.repositories)
-    |> Jsont.Object.mem "single_file" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.single_file)
-    |> Jsont.Object.mem "has_multiple_single_files" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_multiple_single_files)
-    |> Jsont.Object.mem "single_file_paths"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.single_file_paths)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Installation_token"
+           (fun
+             token
+             expires_at
+             permissions
+             repository_selection
+             repositories
+             single_file
+             has_multiple_single_files
+             single_file_paths
+           ->
+             {
+               token;
+               expires_at;
+               permissions;
+               repository_selection;
+               repositories;
+               single_file;
+               has_multiple_single_files;
+               single_file_paths;
+             })
+        |> Jsont.Object.mem "token" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.mem "permissions"
+             (Jsont.option Schemas_a1d62ef6.App_permissions.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "repository_selection"
+             (Jsont.option Installation_token_repository_selection.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository_selection)
+        |> Jsont.Object.mem "repositories"
+             (Jsont.option (Jsont.list Schemas_9dfdcbde.Repository.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repositories)
+        |> Jsont.Object.mem "single_file" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.single_file)
+        |> Jsont.Object.mem "has_multiple_single_files"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.has_multiple_single_files)
+        |> Jsont.Object.mem "single_file_paths"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.single_file_paths)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~token ~expires_at ?permissions ?repository_selection ?repositories
       ?single_file ?has_multiple_single_files ?single_file_paths () =
@@ -230,15 +244,18 @@ module Authorization_app = struct
   type t = { client_id : string; name : string; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Authorization_app" (fun client_id name url ->
-        { client_id; name; url })
-    |> Jsont.Object.mem "client_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Authorization_app" (fun client_id name url ->
+             { client_id; name; url })
+        |> Jsont.Object.mem "client_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~client_id ~name ~url () = { client_id; name; url }
 end
@@ -255,45 +272,49 @@ module Scoped_installation = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scoped_installation"
-      (fun
-        permissions
-        repository_selection
-        single_file_name
-        has_multiple_single_files
-        single_file_paths
-        repositories_url
-        account
-      ->
-        {
-          permissions;
-          repository_selection;
-          single_file_name;
-          has_multiple_single_files;
-          single_file_paths;
-          repositories_url;
-          account;
-        })
-    |> Jsont.Object.mem "permissions" Schemas_a1d62ef6.App_permissions.jsont
-         ~enc:(fun (r : t) -> r.permissions)
-    |> Jsont.Object.mem "repository_selection"
-         Schemas_f9ab2ec6.Installation_repository_selection.jsont
-         ~enc:(fun (r : t) -> r.repository_selection)
-    |> Jsont.Object.mem "single_file_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.single_file_name)
-    |> Jsont.Object.mem "has_multiple_single_files" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.has_multiple_single_files)
-    |> Jsont.Object.mem "single_file_paths"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.single_file_paths)
-    |> Jsont.Object.mem "repositories_url"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.repositories_url)
-    |> Jsont.Object.mem "account" Schemas_9dead1de.Simple_user.jsont
-         ~enc:(fun (r : t) -> r.account)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Scoped_installation"
+           (fun
+             permissions
+             repository_selection
+             single_file_name
+             has_multiple_single_files
+             single_file_paths
+             repositories_url
+             account
+           ->
+             {
+               permissions;
+               repository_selection;
+               single_file_name;
+               has_multiple_single_files;
+               single_file_paths;
+               repositories_url;
+               account;
+             })
+        |> Jsont.Object.mem "permissions" Schemas_a1d62ef6.App_permissions.jsont
+             ~enc:(fun (r : t) -> r.permissions)
+        |> Jsont.Object.mem "repository_selection"
+             Schemas_f9ab2ec6.Installation_repository_selection.jsont
+             ~enc:(fun (r : t) -> r.repository_selection)
+        |> Jsont.Object.mem "single_file_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.single_file_name)
+        |> Jsont.Object.mem "has_multiple_single_files"
+             (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
+             ~enc_omit:Stdlib.Option.is_none ~enc:(fun (r : t) ->
+               r.has_multiple_single_files)
+        |> Jsont.Object.mem "single_file_paths"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.single_file_paths)
+        |> Jsont.Object.mem "repositories_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.repositories_url)
+        |> Jsont.Object.mem "account" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~permissions ~repository_selection ?single_file_name
       ?has_multiple_single_files ?single_file_paths ~repositories_url ~account
@@ -329,82 +350,88 @@ module Authorization = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Authorization"
-      (fun
-        id
-        url
-        scopes
-        token
-        token_last_eight
-        hashed_token
-        app
-        note
-        note_url
-        updated_at
-        created_at
-        fingerprint
-        user
-        installation
-        expires_at
-      ->
-        {
-          id;
-          url;
-          scopes;
-          token;
-          token_last_eight;
-          hashed_token;
-          app;
-          note;
-          note_url;
-          updated_at;
-          created_at;
-          fingerprint;
-          user;
-          installation;
-          expires_at;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.scopes)
-    |> Jsont.Object.mem "token" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
-    |> Jsont.Object.mem "token_last_eight" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.token_last_eight)
-    |> Jsont.Object.mem "hashed_token" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.hashed_token)
-    |> Jsont.Object.mem "app" Authorization_app.jsont ~enc:(fun (r : t) ->
-        r.app)
-    |> Jsont.Object.mem "note" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.note)
-    |> Jsont.Object.mem "note_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.note_url)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.fingerprint)
-    |> Jsont.Object.mem "user" (Jsont.option Schemas_9dead1de.Simple_user.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "installation" (Jsont.option Scoped_installation.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.installation)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Authorization"
+           (fun
+             id
+             url
+             scopes
+             token
+             token_last_eight
+             hashed_token
+             app
+             note
+             note_url
+             updated_at
+             created_at
+             fingerprint
+             user
+             installation
+             expires_at
+           ->
+             {
+               id;
+               url;
+               scopes;
+               token;
+               token_last_eight;
+               hashed_token;
+               app;
+               note;
+               note_url;
+               updated_at;
+               created_at;
+               fingerprint;
+               user;
+               installation;
+               expires_at;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "scopes"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None
+             ~enc:(fun (r : t) -> r.scopes)
+        |> Jsont.Object.mem "token" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
+        |> Jsont.Object.mem "token_last_eight" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.token_last_eight)
+        |> Jsont.Object.mem "hashed_token" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.hashed_token)
+        |> Jsont.Object.mem "app" Authorization_app.jsont ~enc:(fun (r : t) ->
+            r.app)
+        |> Jsont.Object.mem "note" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.note)
+        |> Jsont.Object.mem "note_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.note_url)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "fingerprint" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.fingerprint)
+        |> Jsont.Object.mem "user"
+             (Jsont.option Schemas_9dead1de.Simple_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Scoped_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~url ?scopes ~token ?token_last_eight ?hashed_token ~app ?note
       ?note_url ?updated_at ?created_at ?fingerprint ?user ?installation
@@ -444,8 +471,10 @@ module Marketplace_listing_plan_price_model = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Marketplace_listing_plan_price_model" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Marketplace_listing_plan_price_model" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Marketplace_listing_plan = struct
@@ -466,69 +495,75 @@ module Marketplace_listing_plan = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Marketplace_listing_plan"
-      (fun
-        url
-        accounts_url
-        id
-        number
-        name
-        description
-        monthly_price_in_cents
-        yearly_price_in_cents
-        price_model
-        has_free_trial
-        unit_name
-        state
-        bullets
-      ->
-        {
-          url;
-          accounts_url;
-          id;
-          number;
-          name;
-          description;
-          monthly_price_in_cents;
-          yearly_price_in_cents;
-          price_model;
-          has_free_trial;
-          unit_name;
-          state;
-          bullets;
-        })
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "accounts_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.accounts_url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "monthly_price_in_cents"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.monthly_price_in_cents)
-    |> Jsont.Object.mem "yearly_price_in_cents"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.yearly_price_in_cents)
-    |> Jsont.Object.mem "price_model" Marketplace_listing_plan_price_model.jsont
-         ~enc:(fun (r : t) -> r.price_model)
-    |> Jsont.Object.mem "has_free_trial"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.has_free_trial)
-    |> Jsont.Object.mem "unit_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_name)
-    |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "bullets"
-         (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.bullets)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Marketplace_listing_plan"
+           (fun
+             url
+             accounts_url
+             id
+             number
+             name
+             description
+             monthly_price_in_cents
+             yearly_price_in_cents
+             price_model
+             has_free_trial
+             unit_name
+             state
+             bullets
+           ->
+             {
+               url;
+               accounts_url;
+               id;
+               number;
+               name;
+               description;
+               monthly_price_in_cents;
+               yearly_price_in_cents;
+               price_model;
+               has_free_trial;
+               unit_name;
+               state;
+               bullets;
+             })
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "accounts_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.accounts_url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "monthly_price_in_cents"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.monthly_price_in_cents)
+        |> Jsont.Object.mem "yearly_price_in_cents"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.yearly_price_in_cents)
+        |> Jsont.Object.mem "price_model"
+             Marketplace_listing_plan_price_model.jsont ~enc:(fun (r : t) ->
+               r.price_model)
+        |> Jsont.Object.mem "has_free_trial"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.has_free_trial)
+        |> Jsont.Object.mem "unit_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_name)
+        |> Jsont.Object.mem "state" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "bullets"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.bullets)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ~accounts_url ~id ~number ~name ~description
       ~monthly_price_in_cents ~yearly_price_in_cents ~price_model
@@ -560,25 +595,28 @@ module Marketplace_purchase_marketplace_pending_change = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Marketplace_purchase_marketplace_pending_change"
-      (fun is_installed effective_date unit_count id plan ->
-        { is_installed; effective_date; unit_count; id; plan })
-    |> Jsont.Object.mem "is_installed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_installed)
-    |> Jsont.Object.mem "effective_date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.effective_date)
-    |> Jsont.Object.mem "unit_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unit_count)
-    |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "plan" (Jsont.option Marketplace_listing_plan.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.plan)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Marketplace_purchase_marketplace_pending_change"
+           (fun is_installed effective_date unit_count id plan ->
+             { is_installed; effective_date; unit_count; id; plan })
+        |> Jsont.Object.mem "is_installed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_installed)
+        |> Jsont.Object.mem "effective_date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.effective_date)
+        |> Jsont.Object.mem "unit_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unit_count)
+        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "plan" (Jsont.option Marketplace_listing_plan.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.plan)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?is_installed ?effective_date ?unit_count ?id ?plan () =
     { is_installed; effective_date; unit_count; id; plan }
@@ -597,52 +635,54 @@ module Marketplace_purchase_marketplace_purchase = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Marketplace_purchase_marketplace_purchase"
-      (fun
-        billing_cycle
-        next_billing_date
-        is_installed
-        unit_count
-        on_free_trial
-        free_trial_ends_on
-        updated_at
-        plan
-      ->
-        {
-          billing_cycle;
-          next_billing_date;
-          is_installed;
-          unit_count;
-          on_free_trial;
-          free_trial_ends_on;
-          updated_at;
-          plan;
-        })
-    |> Jsont.Object.mem "billing_cycle" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.billing_cycle)
-    |> Jsont.Object.mem "next_billing_date" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_billing_date)
-    |> Jsont.Object.mem "is_installed" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.is_installed)
-    |> Jsont.Object.mem "unit_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unit_count)
-    |> Jsont.Object.mem "on_free_trial" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.on_free_trial)
-    |> Jsont.Object.mem "free_trial_ends_on" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.free_trial_ends_on)
-    |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "plan" (Jsont.option Marketplace_listing_plan.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.plan)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Marketplace_purchase_marketplace_purchase"
+           (fun
+             billing_cycle
+             next_billing_date
+             is_installed
+             unit_count
+             on_free_trial
+             free_trial_ends_on
+             updated_at
+             plan
+           ->
+             {
+               billing_cycle;
+               next_billing_date;
+               is_installed;
+               unit_count;
+               on_free_trial;
+               free_trial_ends_on;
+               updated_at;
+               plan;
+             })
+        |> Jsont.Object.mem "billing_cycle" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.billing_cycle)
+        |> Jsont.Object.mem "next_billing_date" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_billing_date)
+        |> Jsont.Object.mem "is_installed" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.is_installed)
+        |> Jsont.Object.mem "unit_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.unit_count)
+        |> Jsont.Object.mem "on_free_trial" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.on_free_trial)
+        |> Jsont.Object.mem "free_trial_ends_on" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.free_trial_ends_on)
+        |> Jsont.Object.mem "updated_at" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "plan" (Jsont.option Marketplace_listing_plan.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.plan)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?billing_cycle ?next_billing_date ?is_installed ?unit_count
       ?on_free_trial ?free_trial_ends_on ?updated_at ?plan () =
@@ -672,49 +712,53 @@ module Marketplace_purchase = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Marketplace_purchase"
-      (fun
-        url
-        type_
-        id
-        login
-        organization_billing_email
-        email
-        marketplace_pending_change
-        marketplace_purchase
-      ->
-        {
-          url;
-          type_;
-          id;
-          login;
-          organization_billing_email;
-          email;
-          marketplace_pending_change;
-          marketplace_purchase;
-        })
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "organization_billing_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_billing_email)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "marketplace_pending_change"
-         (Jsont.option Marketplace_purchase_marketplace_pending_change.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.marketplace_pending_change)
-    |> Jsont.Object.mem "marketplace_purchase"
-         Marketplace_purchase_marketplace_purchase.jsont ~enc:(fun (r : t) ->
-           r.marketplace_purchase)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Marketplace_purchase"
+           (fun
+             url
+             type_
+             id
+             login
+             organization_billing_email
+             email
+             marketplace_pending_change
+             marketplace_purchase
+           ->
+             {
+               url;
+               type_;
+               id;
+               login;
+               organization_billing_email;
+               email;
+               marketplace_pending_change;
+               marketplace_purchase;
+             })
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "organization_billing_email"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_billing_email)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "marketplace_pending_change"
+             (Jsont.option Marketplace_purchase_marketplace_pending_change.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.marketplace_pending_change)
+        |> Jsont.Object.mem "marketplace_purchase"
+             Marketplace_purchase_marketplace_purchase.jsont
+             ~enc:(fun (r : t) -> r.marketplace_purchase)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ~type_ ~id ~login ?organization_billing_email ?email
       ?marketplace_pending_change ~marketplace_purchase () =
@@ -742,27 +786,39 @@ module Marketplace_account = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Marketplace_account"
-      (fun url id type_ node_id login email organization_billing_email ->
-        { url; id; type_; node_id; login; email; organization_billing_email })
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
-    |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.email)
-    |> Jsont.Object.mem "organization_billing_email" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.organization_billing_email)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Marketplace_account"
+           (fun url id type_ node_id login email organization_billing_email ->
+             {
+               url;
+               id;
+               type_;
+               node_id;
+               login;
+               email;
+               organization_billing_email;
+             })
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "email" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.email)
+        |> Jsont.Object.mem "organization_billing_email"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization_billing_email)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~url ~id ~type_ ?node_id ~login ?email ?organization_billing_email ()
       =
@@ -782,52 +838,54 @@ module User_marketplace_purchase = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"User_marketplace_purchase"
-      (fun
-        billing_cycle
-        next_billing_date
-        unit_count
-        on_free_trial
-        free_trial_ends_on
-        updated_at
-        account
-        plan
-      ->
-        {
-          billing_cycle;
-          next_billing_date;
-          unit_count;
-          on_free_trial;
-          free_trial_ends_on;
-          updated_at;
-          account;
-          plan;
-        })
-    |> Jsont.Object.mem "billing_cycle"
-         (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.billing_cycle)
-    |> Jsont.Object.mem "next_billing_date"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.next_billing_date)
-    |> Jsont.Object.mem "unit_count" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_count)
-    |> Jsont.Object.mem "on_free_trial"
-         (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.on_free_trial)
-    |> Jsont.Object.mem "free_trial_ends_on"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.free_trial_ends_on)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "account" Marketplace_account.jsont ~enc:(fun (r : t) ->
-        r.account)
-    |> Jsont.Object.mem "plan" Marketplace_listing_plan.jsont
-         ~enc:(fun (r : t) -> r.plan)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"User_marketplace_purchase"
+           (fun
+             billing_cycle
+             next_billing_date
+             unit_count
+             on_free_trial
+             free_trial_ends_on
+             updated_at
+             account
+             plan
+           ->
+             {
+               billing_cycle;
+               next_billing_date;
+               unit_count;
+               on_free_trial;
+               free_trial_ends_on;
+               updated_at;
+               account;
+               plan;
+             })
+        |> Jsont.Object.mem "billing_cycle"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.billing_cycle)
+        |> Jsont.Object.mem "next_billing_date"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.next_billing_date)
+        |> Jsont.Object.mem "unit_count" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.unit_count)
+        |> Jsont.Object.mem "on_free_trial"
+             (Openapi_runtime.lenient false Jsont.bool) ~dec_absent:false
+             ~enc:(fun (r : t) -> r.on_free_trial)
+        |> Jsont.Object.mem "free_trial_ends_on"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.free_trial_ends_on)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "account" Marketplace_account.jsont
+             ~enc:(fun (r : t) -> r.account)
+        |> Jsont.Object.mem "plan" Marketplace_listing_plan.jsont
+             ~enc:(fun (r : t) -> r.plan)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~billing_cycle ?next_billing_date ?unit_count ~on_free_trial
       ?free_trial_ends_on ?updated_at ~account ~plan () =

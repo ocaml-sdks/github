@@ -21,11 +21,13 @@ module Create_body_files_value = struct
   type t = { content : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_files_value" (fun content ->
-        { content })
-    |> Jsont.Object.mem "content" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body_files_value" (fun content ->
+             { content })
+        |> Jsont.Object.mem "content" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~content () = { content }
 end
@@ -37,8 +39,10 @@ module Create_body_public_2 = struct
   let to_string = function True -> "true" | False -> "false" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_public_2" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_body_public_2" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Create_body_public = struct
@@ -48,25 +52,27 @@ module Create_body_public = struct
     | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Bool Jsont.bool
-            (fun x -> Bool x);
-          Openapi_runtime.Untagged.case
-            (Openapi_runtime.Untagged.Enum [ "true"; "false" ])
-            Create_body_public_2.jsont
-            (fun x -> Create_body_public_2 x);
-        ]
-    in
-    let enc = function
-      | Bool x -> Openapi_runtime.Untagged.encode Jsont.bool x
-      | Create_body_public_2 x ->
-          Openapi_runtime.Untagged.encode Create_body_public_2.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Create_body_public" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Bool
+                 Jsont.bool (fun x -> Bool x);
+               Openapi_runtime.Untagged.case
+                 (Openapi_runtime.Untagged.Enum [ "true"; "false" ])
+                 Create_body_public_2.jsont
+                 (fun x -> Create_body_public_2 x);
+             ]
+         in
+         let enc = function
+           | Bool x -> Openapi_runtime.Untagged.encode Jsont.bool x
+           | Create_body_public_2 x ->
+               Openapi_runtime.Untagged.encode Create_body_public_2.jsont x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Create_body_public" ~dec ~enc Jsont.json))
 end
 
 module Create_body = struct
@@ -77,20 +83,22 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun description files public ->
-        { description; files; public })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "files"
-         (Openapi_runtime.lenient Openapi_runtime.String_map.empty
-            (Jsont.Object.as_string_map Create_body_files_value.jsont))
-         ~dec_absent:Openapi_runtime.String_map.empty
-         ~enc:(fun (r : t) -> r.files)
-    |> Jsont.Object.mem "public" (Jsont.option Create_body_public.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.public)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_body" (fun description files public ->
+             { description; files; public })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "files"
+             (Openapi_runtime.lenient Openapi_runtime.String_map.empty
+                (Jsont.Object.as_string_map Create_body_files_value.jsont))
+             ~dec_absent:Openapi_runtime.String_map.empty
+             ~enc:(fun (r : t) -> r.files)
+        |> Jsont.Object.mem "public" (Jsont.option Create_body_public.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.public)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ~files ?public () = { description; files; public }
 end
@@ -99,15 +107,17 @@ module Update_body_files_value = struct
   type t = { content : string option; filename : string option option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_files_value" (fun content filename ->
-        { content; filename })
-    |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "filename" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.filename)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body_files_value"
+           (fun content filename -> { content; filename })
+        |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.content)
+        |> Jsont.Object.mem "filename" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.filename)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?content ?filename () =
     { content; filename = Stdlib.Option.map Stdlib.Option.some filename }
@@ -120,18 +130,20 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun description files ->
-        { description; files })
-    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "files"
-         (Jsont.option
-            (Jsont.Object.as_string_map
-               (Jsont.option Update_body_files_value.jsont)))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.files)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_body" (fun description files ->
+             { description; files })
+        |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "files"
+             (Jsont.option
+                (Jsont.Object.as_string_map
+                   (Jsont.option Update_body_files_value.jsont)))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.files)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?description ?files () = { description; files }
 end
@@ -140,10 +152,12 @@ module Create_comment_body = struct
   type t = { body : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_comment_body" (fun body -> { body })
-    |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_comment_body" (fun body -> { body })
+        |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~body () = { body }
 end

@@ -11,10 +11,12 @@ struct
   let to_string = function TEAM -> "TEAM" | ROLE -> "ROLE" | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_reviewer_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module
@@ -33,8 +35,10 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Security_and_analysis_secret_scanning_delegated_bypass_options_reviewers_item_mode"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end

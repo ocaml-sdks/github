@@ -69,3 +69,8 @@ let decode ~event ?content_type body =
   match payload ?content_type body with
   | Error e -> Error (Event.Not_json e)
   | Ok json -> Event.decode ~event json
+
+let decode_only decoders ~event ?content_type body =
+  match payload ?content_type body with
+  | Error e -> Error (Event.Not_json e)
+  | Ok json -> Event.decode_only decoders ~event json

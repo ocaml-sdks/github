@@ -12,19 +12,24 @@ module Pull_request_minimal = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pull_request_minimal"
-      (fun id number url head base -> { id; number; url; head; base })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "head" Schemas_2fbbbe91.Pull_request_minimal_base.jsont
-         ~enc:(fun (r : t) -> r.head)
-    |> Jsont.Object.mem "base" Schemas_2fbbbe91.Pull_request_minimal_base.jsont
-         ~enc:(fun (r : t) -> r.base)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_minimal"
+           (fun id number url head base -> { id; number; url; head; base })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "head"
+             Schemas_2fbbbe91.Pull_request_minimal_base.jsont
+             ~enc:(fun (r : t) -> r.head)
+        |> Jsont.Object.mem "base"
+             Schemas_2fbbbe91.Pull_request_minimal_base.jsont
+             ~enc:(fun (r : t) -> r.base)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~number ~url ~head ~base () = { id; number; url; head; base }
 end

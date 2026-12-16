@@ -16,6 +16,8 @@ module Installation_repository_selection = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Installation_repository_selection" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Installation_repository_selection" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end

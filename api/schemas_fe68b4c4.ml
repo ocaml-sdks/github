@@ -28,6 +28,8 @@ module Issue_field_data_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Issue_field_data_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Issue_field_data_type" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end

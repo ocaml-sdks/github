@@ -18,8 +18,10 @@ module Network_configuration_compute_service = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Network_configuration_compute_service" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Network_configuration_compute_service" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Network_configuration = struct
@@ -34,49 +36,51 @@ module Network_configuration = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network_configuration"
-      (fun
-        id
-        name
-        compute_service
-        network_settings_ids
-        failover_network_settings_ids
-        failover_network_enabled
-        created_on
-      ->
-        {
-          id;
-          name;
-          compute_service;
-          network_settings_ids;
-          failover_network_settings_ids;
-          failover_network_enabled;
-          created_on;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "compute_service"
-         (Jsont.option Network_configuration_compute_service.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.compute_service)
-    |> Jsont.Object.mem "network_settings_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_settings_ids)
-    |> Jsont.Object.mem "failover_network_settings_ids"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failover_network_settings_ids)
-    |> Jsont.Object.mem "failover_network_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.failover_network_enabled)
-    |> Jsont.Object.mem "created_on"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_on)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network_configuration"
+           (fun
+             id
+             name
+             compute_service
+             network_settings_ids
+             failover_network_settings_ids
+             failover_network_enabled
+             created_on
+           ->
+             {
+               id;
+               name;
+               compute_service;
+               network_settings_ids;
+               failover_network_settings_ids;
+               failover_network_enabled;
+               created_on;
+             })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "compute_service"
+             (Jsont.option Network_configuration_compute_service.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.compute_service)
+        |> Jsont.Object.mem "network_settings_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_settings_ids)
+        |> Jsont.Object.mem "failover_network_settings_ids"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failover_network_settings_ids)
+        |> Jsont.Object.mem "failover_network_enabled" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.failover_network_enabled)
+        |> Jsont.Object.mem "created_on"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_on)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~name ?compute_service ?network_settings_ids
       ?failover_network_settings_ids ?failover_network_enabled ?created_on () =
@@ -101,21 +105,25 @@ module Network_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Network_settings"
-      (fun id network_configuration_id name subnet_id region ->
-        { id; network_configuration_id; name; subnet_id; region })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "network_configuration_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.network_configuration_id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "subnet_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.subnet_id)
-    |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Network_settings"
+           (fun id network_configuration_id name subnet_id region ->
+             { id; network_configuration_id; name; subnet_id; region })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "network_configuration_id"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.network_configuration_id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "subnet_id"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.subnet_id)
+        |> Jsont.Object.mem "region" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ?network_configuration_id ~name ~subnet_id ~region () =
     { id; network_configuration_id; name; subnet_id; region }

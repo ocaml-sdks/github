@@ -78,8 +78,10 @@ module Create_org_private_registry_body_registry_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_org_private_registry_body_registry_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_org_private_registry_body_registry_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_org_private_registry_body_visibility = struct
@@ -98,8 +100,10 @@ module Create_org_private_registry_body_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_org_private_registry_body_visibility" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_org_private_registry_body_visibility"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_org_private_registry_body_auth_type = struct
@@ -137,8 +141,10 @@ module Create_org_private_registry_body_auth_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_org_private_registry_body_auth_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_org_private_registry_body_auth_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_org_private_registry_body = struct
@@ -170,133 +176,137 @@ module Create_org_private_registry_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_org_private_registry_body"
-      (fun
-        registry_type
-        url
-        username
-        replaces_base
-        encrypted_value
-        key_id
-        visibility
-        selected_repository_ids
-        auth_type
-        tenant_id
-        client_id
-        aws_region
-        account_id
-        role_name
-        domain
-        domain_owner
-        jfrog_oidc_provider_name
-        audience
-        identity_mapping_name
-        namespace
-        service_slug
-        api_host
-        workload_identity_provider
-        service_account
-      ->
-        {
-          registry_type;
-          url;
-          username;
-          replaces_base;
-          encrypted_value;
-          key_id;
-          visibility;
-          selected_repository_ids;
-          auth_type;
-          tenant_id;
-          client_id;
-          aws_region;
-          account_id;
-          role_name;
-          domain;
-          domain_owner;
-          jfrog_oidc_provider_name;
-          audience;
-          identity_mapping_name;
-          namespace;
-          service_slug;
-          api_host;
-          workload_identity_provider;
-          service_account;
-        })
-    |> Jsont.Object.mem "registry_type"
-         Create_org_private_registry_body_registry_type.jsont
-         ~enc:(fun (r : t) -> r.registry_type)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "username" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.username)
-    |> Jsont.Object.mem "replaces_base" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replaces_base)
-    |> Jsont.Object.mem "encrypted_value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encrypted_value)
-    |> Jsont.Object.mem "key_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_id)
-    |> Jsont.Object.mem "visibility"
-         Create_org_private_registry_body_visibility.jsont ~enc:(fun (r : t) ->
-           r.visibility)
-    |> Jsont.Object.mem "selected_repository_ids"
-         (Jsont.option (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_repository_ids)
-    |> Jsont.Object.mem "auth_type"
-         (Jsont.option Create_org_private_registry_body_auth_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_type)
-    |> Jsont.Object.mem "tenant_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tenant_id)
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "aws_region" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aws_region)
-    |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "role_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role_name)
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "domain_owner" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain_owner)
-    |> Jsont.Object.mem "jfrog_oidc_provider_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jfrog_oidc_provider_name)
-    |> Jsont.Object.mem "audience" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audience)
-    |> Jsont.Object.mem "identity_mapping_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.identity_mapping_name)
-    |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.namespace)
-    |> Jsont.Object.mem "service_slug" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_slug)
-    |> Jsont.Object.mem "api_host" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.api_host)
-    |> Jsont.Object.mem "workload_identity_provider" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workload_identity_provider)
-    |> Jsont.Object.mem "service_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_account)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_org_private_registry_body"
+           (fun
+             registry_type
+             url
+             username
+             replaces_base
+             encrypted_value
+             key_id
+             visibility
+             selected_repository_ids
+             auth_type
+             tenant_id
+             client_id
+             aws_region
+             account_id
+             role_name
+             domain
+             domain_owner
+             jfrog_oidc_provider_name
+             audience
+             identity_mapping_name
+             namespace
+             service_slug
+             api_host
+             workload_identity_provider
+             service_account
+           ->
+             {
+               registry_type;
+               url;
+               username;
+               replaces_base;
+               encrypted_value;
+               key_id;
+               visibility;
+               selected_repository_ids;
+               auth_type;
+               tenant_id;
+               client_id;
+               aws_region;
+               account_id;
+               role_name;
+               domain;
+               domain_owner;
+               jfrog_oidc_provider_name;
+               audience;
+               identity_mapping_name;
+               namespace;
+               service_slug;
+               api_host;
+               workload_identity_provider;
+               service_account;
+             })
+        |> Jsont.Object.mem "registry_type"
+             Create_org_private_registry_body_registry_type.jsont
+             ~enc:(fun (r : t) -> r.registry_type)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "username" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.username)
+        |> Jsont.Object.mem "replaces_base" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replaces_base)
+        |> Jsont.Object.mem "encrypted_value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encrypted_value)
+        |> Jsont.Object.mem "key_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_id)
+        |> Jsont.Object.mem "visibility"
+             Create_org_private_registry_body_visibility.jsont
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.mem "selected_repository_ids"
+             (Jsont.option (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_repository_ids)
+        |> Jsont.Object.mem "auth_type"
+             (Jsont.option Create_org_private_registry_body_auth_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_type)
+        |> Jsont.Object.mem "tenant_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tenant_id)
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "aws_region" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aws_region)
+        |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "role_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role_name)
+        |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "domain_owner" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain_owner)
+        |> Jsont.Object.mem "jfrog_oidc_provider_name"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jfrog_oidc_provider_name)
+        |> Jsont.Object.mem "audience" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audience)
+        |> Jsont.Object.mem "identity_mapping_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.identity_mapping_name)
+        |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.namespace)
+        |> Jsont.Object.mem "service_slug" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_slug)
+        |> Jsont.Object.mem "api_host" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.api_host)
+        |> Jsont.Object.mem "workload_identity_provider"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workload_identity_provider)
+        |> Jsont.Object.mem "service_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_account)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~registry_type ~url ?username ?replaces_base ?encrypted_value ?key_id
       ~visibility ?selected_repository_ids ?auth_type ?tenant_id ?client_id
@@ -335,13 +345,15 @@ module Get_org_public_key_response = struct
   type t = { key_id : string; key : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_org_public_key_response" (fun key_id key ->
-        { key_id; key })
-    |> Jsont.Object.mem "key_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key_id)
-    |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Get_org_public_key_response" (fun key_id key ->
+             { key_id; key })
+        |> Jsont.Object.mem "key_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key_id)
+        |> Jsont.Object.mem "key" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~key_id ~key () = { key_id; key }
 end
@@ -381,8 +393,10 @@ module Update_org_private_registry_body_auth_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_org_private_registry_body_auth_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Update_org_private_registry_body_auth_type"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Update_org_private_registry_body = struct
@@ -414,136 +428,140 @@ module Update_org_private_registry_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_org_private_registry_body"
-      (fun
-        registry_type
-        url
-        username
-        replaces_base
-        encrypted_value
-        key_id
-        visibility
-        selected_repository_ids
-        auth_type
-        tenant_id
-        client_id
-        aws_region
-        account_id
-        role_name
-        domain
-        domain_owner
-        jfrog_oidc_provider_name
-        audience
-        identity_mapping_name
-        namespace
-        service_slug
-        api_host
-        workload_identity_provider
-        service_account
-      ->
-        {
-          registry_type;
-          url;
-          username;
-          replaces_base;
-          encrypted_value;
-          key_id;
-          visibility;
-          selected_repository_ids;
-          auth_type;
-          tenant_id;
-          client_id;
-          aws_region;
-          account_id;
-          role_name;
-          domain;
-          domain_owner;
-          jfrog_oidc_provider_name;
-          audience;
-          identity_mapping_name;
-          namespace;
-          service_slug;
-          api_host;
-          workload_identity_provider;
-          service_account;
-        })
-    |> Jsont.Object.mem "registry_type"
-         (Jsont.option Create_org_private_registry_body_registry_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.registry_type)
-    |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "username" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.username)
-    |> Jsont.Object.mem "replaces_base" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.replaces_base)
-    |> Jsont.Object.mem "encrypted_value" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.encrypted_value)
-    |> Jsont.Object.mem "key_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.key_id)
-    |> Jsont.Object.mem "visibility"
-         (Jsont.option Create_org_private_registry_body_visibility.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.visibility)
-    |> Jsont.Object.mem "selected_repository_ids"
-         (Jsont.option (Jsont.list Openapi_runtime.int64))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.selected_repository_ids)
-    |> Jsont.Object.mem "auth_type"
-         (Jsont.option Update_org_private_registry_body_auth_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.auth_type)
-    |> Jsont.Object.mem "tenant_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tenant_id)
-    |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.client_id)
-    |> Jsont.Object.mem "aws_region" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.aws_region)
-    |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.account_id)
-    |> Jsont.Object.mem "role_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.role_name)
-    |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain)
-    |> Jsont.Object.mem "domain_owner" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.domain_owner)
-    |> Jsont.Object.mem "jfrog_oidc_provider_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.jfrog_oidc_provider_name)
-    |> Jsont.Object.mem "audience" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.audience)
-    |> Jsont.Object.mem "identity_mapping_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.identity_mapping_name)
-    |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.namespace)
-    |> Jsont.Object.mem "service_slug" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_slug)
-    |> Jsont.Object.mem "api_host" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.api_host)
-    |> Jsont.Object.mem "workload_identity_provider" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.workload_identity_provider)
-    |> Jsont.Object.mem "service_account" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.service_account)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_org_private_registry_body"
+           (fun
+             registry_type
+             url
+             username
+             replaces_base
+             encrypted_value
+             key_id
+             visibility
+             selected_repository_ids
+             auth_type
+             tenant_id
+             client_id
+             aws_region
+             account_id
+             role_name
+             domain
+             domain_owner
+             jfrog_oidc_provider_name
+             audience
+             identity_mapping_name
+             namespace
+             service_slug
+             api_host
+             workload_identity_provider
+             service_account
+           ->
+             {
+               registry_type;
+               url;
+               username;
+               replaces_base;
+               encrypted_value;
+               key_id;
+               visibility;
+               selected_repository_ids;
+               auth_type;
+               tenant_id;
+               client_id;
+               aws_region;
+               account_id;
+               role_name;
+               domain;
+               domain_owner;
+               jfrog_oidc_provider_name;
+               audience;
+               identity_mapping_name;
+               namespace;
+               service_slug;
+               api_host;
+               workload_identity_provider;
+               service_account;
+             })
+        |> Jsont.Object.mem "registry_type"
+             (Jsont.option Create_org_private_registry_body_registry_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.registry_type)
+        |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "username" (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.username)
+        |> Jsont.Object.mem "replaces_base" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.replaces_base)
+        |> Jsont.Object.mem "encrypted_value" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.encrypted_value)
+        |> Jsont.Object.mem "key_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.key_id)
+        |> Jsont.Object.mem "visibility"
+             (Jsont.option Create_org_private_registry_body_visibility.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.visibility)
+        |> Jsont.Object.mem "selected_repository_ids"
+             (Jsont.option (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.selected_repository_ids)
+        |> Jsont.Object.mem "auth_type"
+             (Jsont.option Update_org_private_registry_body_auth_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.auth_type)
+        |> Jsont.Object.mem "tenant_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.tenant_id)
+        |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.client_id)
+        |> Jsont.Object.mem "aws_region" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.aws_region)
+        |> Jsont.Object.mem "account_id" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.account_id)
+        |> Jsont.Object.mem "role_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.role_name)
+        |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain)
+        |> Jsont.Object.mem "domain_owner" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.domain_owner)
+        |> Jsont.Object.mem "jfrog_oidc_provider_name"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.jfrog_oidc_provider_name)
+        |> Jsont.Object.mem "audience" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.audience)
+        |> Jsont.Object.mem "identity_mapping_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.identity_mapping_name)
+        |> Jsont.Object.mem "namespace" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.namespace)
+        |> Jsont.Object.mem "service_slug" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_slug)
+        |> Jsont.Object.mem "api_host" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.api_host)
+        |> Jsont.Object.mem "workload_identity_provider"
+             (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.workload_identity_provider)
+        |> Jsont.Object.mem "service_account" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.service_account)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?registry_type ?url ?username ?replaces_base ?encrypted_value ?key_id
       ?visibility ?selected_repository_ids ?auth_type ?tenant_id ?client_id

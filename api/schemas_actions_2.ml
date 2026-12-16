@@ -9,15 +9,18 @@ module Workflow_run_usage = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workflow_run_usage" (fun billable run_duration_ms ->
-        { billable; run_duration_ms })
-    |> Jsont.Object.mem "billable"
-         Schemas_actions.Workflow_run_usage_billable.jsont ~enc:(fun (r : t) ->
-           r.billable)
-    |> Jsont.Object.mem "run_duration_ms" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.run_duration_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workflow_run_usage"
+           (fun billable run_duration_ms -> { billable; run_duration_ms })
+        |> Jsont.Object.mem "billable"
+             Schemas_actions.Workflow_run_usage_billable.jsont
+             ~enc:(fun (r : t) -> r.billable)
+        |> Jsont.Object.mem "run_duration_ms"
+             (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.run_duration_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~billable ?run_duration_ms () = { billable; run_duration_ms }
 end
@@ -48,7 +51,10 @@ module Workflow_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Workflow_state" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Workflow_state" ~dec:of_string ~enc:to_string
+           Jsont.string))
 end
 
 module Workflow = struct
@@ -67,62 +73,66 @@ module Workflow = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workflow"
-      (fun
-        id
-        node_id
-        name
-        path
-        state
-        created_at
-        updated_at
-        url
-        html_url
-        badge_url
-        deleted_at
-      ->
-        {
-          id;
-          node_id;
-          name;
-          path;
-          state;
-          created_at;
-          updated_at;
-          url;
-          html_url;
-          badge_url;
-          deleted_at;
-        })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient 0L Openapi_runtime.int64)
-         ~dec_absent:0L ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
-    |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "state" Workflow_state.jsont ~enc:(fun (r : t) ->
-        r.state)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.mem "badge_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.badge_url)
-    |> Jsont.Object.mem "deleted_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.deleted_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workflow"
+           (fun
+             id
+             node_id
+             name
+             path
+             state
+             created_at
+             updated_at
+             url
+             html_url
+             badge_url
+             deleted_at
+           ->
+             {
+               id;
+               node_id;
+               name;
+               path;
+               state;
+               created_at;
+               updated_at;
+               url;
+               html_url;
+               badge_url;
+               deleted_at;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "node_id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.node_id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "state" Workflow_state.jsont ~enc:(fun (r : t) ->
+            r.state)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.mem "badge_url"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.badge_url)
+        |> Jsont.Object.mem "deleted_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.deleted_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~node_id ~name ~path ~state ?created_at ?updated_at ~url
       ~html_url ~badge_url ?deleted_at () =
@@ -145,17 +155,19 @@ module Workflow_dispatch_response = struct
   type t = { workflow_run_id : int64; run_url : string; html_url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workflow_dispatch_response"
-      (fun workflow_run_id run_url html_url ->
-        { workflow_run_id; run_url; html_url })
-    |> Jsont.Object.mem "workflow_run_id"
-         (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
-         ~enc:(fun (r : t) -> r.workflow_run_id)
-    |> Jsont.Object.mem "run_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.run_url)
-    |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workflow_dispatch_response"
+           (fun workflow_run_id run_url html_url ->
+             { workflow_run_id; run_url; html_url })
+        |> Jsont.Object.mem "workflow_run_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.workflow_run_id)
+        |> Jsont.Object.mem "run_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.run_url)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~workflow_run_id ~run_url ~html_url () =
     { workflow_run_id; run_url; html_url }
@@ -165,12 +177,14 @@ module Workflow_usage_billable_macos = struct
   type t = { total_ms : int64 option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workflow_usage_billable_macos" (fun total_ms ->
-        { total_ms })
-    |> Jsont.Object.mem "total_ms" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.total_ms)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workflow_usage_billable_macos" (fun total_ms ->
+             { total_ms })
+        |> Jsont.Object.mem "total_ms" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.total_ms)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?total_ms () = { total_ms }
 end
@@ -183,21 +197,23 @@ module Workflow_usage_billable = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workflow_usage_billable"
-      (fun ubuntu macos windows -> { ubuntu; macos; windows })
-    |> Jsont.Object.mem "UBUNTU"
-         (Jsont.option Workflow_usage_billable_macos.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ubuntu)
-    |> Jsont.Object.mem "MACOS"
-         (Jsont.option Workflow_usage_billable_macos.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.macos)
-    |> Jsont.Object.mem "WINDOWS"
-         (Jsont.option Workflow_usage_billable_macos.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.windows)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workflow_usage_billable"
+           (fun ubuntu macos windows -> { ubuntu; macos; windows })
+        |> Jsont.Object.mem "UBUNTU"
+             (Jsont.option Workflow_usage_billable_macos.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ubuntu)
+        |> Jsont.Object.mem "MACOS"
+             (Jsont.option Workflow_usage_billable_macos.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.macos)
+        |> Jsont.Object.mem "WINDOWS"
+             (Jsont.option Workflow_usage_billable_macos.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.windows)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?ubuntu ?macos ?windows () = { ubuntu; macos; windows }
 end
@@ -206,10 +222,12 @@ module Workflow_usage = struct
   type t = { billable : Workflow_usage_billable.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Workflow_usage" (fun billable -> { billable })
-    |> Jsont.Object.mem "billable" Workflow_usage_billable.jsont
-         ~enc:(fun (r : t) -> r.billable)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Workflow_usage" (fun billable -> { billable })
+        |> Jsont.Object.mem "billable" Workflow_usage_billable.jsont
+             ~enc:(fun (r : t) -> r.billable)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~billable () = { billable }
 end

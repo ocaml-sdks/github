@@ -95,24 +95,29 @@ module Get_all_budgets_org_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_all_budgets_org_scope" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Get_all_budgets_org_scope" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Create_organization_budget_body_budget_alerting = struct
   type t = { will_alert : bool option; alert_recipients : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_organization_budget_body_budget_alerting"
-      (fun will_alert alert_recipients -> { will_alert; alert_recipients })
-    |> Jsont.Object.mem "will_alert" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.will_alert)
-    |> Jsont.Object.mem "alert_recipients"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alert_recipients)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Create_organization_budget_body_budget_alerting"
+           (fun will_alert alert_recipients -> { will_alert; alert_recipients })
+        |> Jsont.Object.mem "will_alert" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.will_alert)
+        |> Jsont.Object.mem "alert_recipients"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alert_recipients)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?will_alert ?alert_recipients () = { will_alert; alert_recipients }
 end
@@ -140,8 +145,10 @@ module Create_organization_budget_body_budget_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_organization_budget_body_budget_scope"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Create_organization_budget_body_budget_scope"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Create_organization_budget_body = struct
@@ -158,60 +165,62 @@ module Create_organization_budget_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_organization_budget_body"
-      (fun
-        budget_amount
-        prevent_further_usage
-        budget_alerting
-        budget_scope
-        budget_entity_name
-        budget_type
-        budget_product_sku
-        user
-        expires_at
-      ->
-        {
-          budget_amount;
-          prevent_further_usage;
-          budget_alerting;
-          budget_scope;
-          budget_entity_name;
-          budget_type;
-          budget_product_sku;
-          user;
-          expires_at;
-        })
-    |> Jsont.Object.mem "budget_amount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_amount)
-    |> Jsont.Object.mem "prevent_further_usage" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prevent_further_usage)
-    |> Jsont.Object.mem "budget_alerting"
-         (Jsont.option Create_organization_budget_body_budget_alerting.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_alerting)
-    |> Jsont.Object.mem "budget_scope"
-         (Jsont.option Create_organization_budget_body_budget_scope.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_scope)
-    |> Jsont.Object.mem "budget_entity_name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_entity_name)
-    |> Jsont.Object.mem "budget_type" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_type)
-    |> Jsont.Object.mem "budget_product_sku" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_product_sku)
-    |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.user)
-    |> Jsont.Object.mem "expires_at"
-         (Openapi_runtime.optional Openapi_runtime.date)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Create_organization_budget_body"
+           (fun
+             budget_amount
+             prevent_further_usage
+             budget_alerting
+             budget_scope
+             budget_entity_name
+             budget_type
+             budget_product_sku
+             user
+             expires_at
+           ->
+             {
+               budget_amount;
+               prevent_further_usage;
+               budget_alerting;
+               budget_scope;
+               budget_entity_name;
+               budget_type;
+               budget_product_sku;
+               user;
+               expires_at;
+             })
+        |> Jsont.Object.mem "budget_amount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_amount)
+        |> Jsont.Object.mem "prevent_further_usage" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prevent_further_usage)
+        |> Jsont.Object.mem "budget_alerting"
+             (Jsont.option Create_organization_budget_body_budget_alerting.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_alerting)
+        |> Jsont.Object.mem "budget_scope"
+             (Jsont.option Create_organization_budget_body_budget_scope.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_scope)
+        |> Jsont.Object.mem "budget_entity_name" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_entity_name)
+        |> Jsont.Object.mem "budget_type" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_type)
+        |> Jsont.Object.mem "budget_product_sku" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_product_sku)
+        |> Jsont.Object.mem "user" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.user)
+        |> Jsont.Object.mem "expires_at"
+             (Openapi_runtime.optional Openapi_runtime.date)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?budget_amount ?prevent_further_usage ?budget_alerting ?budget_scope
       ?budget_entity_name ?budget_type ?budget_product_sku ?user ?expires_at ()
@@ -233,16 +242,18 @@ module Update_budget_org_body_budget_alerting = struct
   type t = { will_alert : bool option; alert_recipients : string list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_budget_org_body_budget_alerting"
-      (fun will_alert alert_recipients -> { will_alert; alert_recipients })
-    |> Jsont.Object.mem "will_alert" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.will_alert)
-    |> Jsont.Object.mem "alert_recipients"
-         (Jsont.option (Jsont.list Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.alert_recipients)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_budget_org_body_budget_alerting"
+           (fun will_alert alert_recipients -> { will_alert; alert_recipients })
+        |> Jsont.Object.mem "will_alert" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.will_alert)
+        |> Jsont.Object.mem "alert_recipients"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.alert_recipients)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?will_alert ?alert_recipients () = { will_alert; alert_recipients }
 end
@@ -251,22 +262,25 @@ module Update_budget_org_body_expires_at = struct
   type t = Date of Ptime.date | Int of int64 | Other of Jsont.json
 
   let jsont =
-    let dec =
-      Openapi_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-            Openapi_runtime.date (fun x -> Date x);
-          Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-            Openapi_runtime.int64 (fun x -> Int x);
-        ]
-    in
-    let enc = function
-      | Date x -> Openapi_runtime.Untagged.encode Openapi_runtime.date x
-      | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Update_budget_org_body_expires_at" ~dec ~enc Jsont.json
+    Jsont.rec'
+      (lazy
+        (let dec =
+           Openapi_runtime.Untagged.decode
+             ~other:(fun j -> Other j)
+             [
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
+                 Openapi_runtime.date (fun x -> Date x);
+               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
+                 Openapi_runtime.int64 (fun x -> Int x);
+             ]
+         in
+         let enc = function
+           | Date x -> Openapi_runtime.Untagged.encode Openapi_runtime.date x
+           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
+           | Other j -> j
+         in
+         Jsont.map ~kind:"Update_budget_org_body_expires_at" ~dec ~enc
+           Jsont.json))
 end
 
 module Update_budget_org_body = struct
@@ -278,24 +292,32 @@ module Update_budget_org_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_budget_org_body"
-      (fun budget_amount prevent_further_usage budget_alerting expires_at ->
-        { budget_amount; prevent_further_usage; budget_alerting; expires_at })
-    |> Jsont.Object.mem "budget_amount" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_amount)
-    |> Jsont.Object.mem "prevent_further_usage" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.prevent_further_usage)
-    |> Jsont.Object.mem "budget_alerting"
-         (Jsont.option Update_budget_org_body_budget_alerting.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.budget_alerting)
-    |> Jsont.Object.mem "expires_at"
-         (Jsont.option Update_budget_org_body_expires_at.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Update_budget_org_body"
+           (fun
+             budget_amount prevent_further_usage budget_alerting expires_at ->
+             {
+               budget_amount;
+               prevent_further_usage;
+               budget_alerting;
+               expires_at;
+             })
+        |> Jsont.Object.mem "budget_amount" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_amount)
+        |> Jsont.Object.mem "prevent_further_usage" (Jsont.option Jsont.bool)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.prevent_further_usage)
+        |> Jsont.Object.mem "budget_alerting"
+             (Jsont.option Update_budget_org_body_budget_alerting.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.budget_alerting)
+        |> Jsont.Object.mem "expires_at"
+             (Jsont.option Update_budget_org_body_expires_at.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.expires_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?budget_amount ?prevent_further_usage ?budget_alerting ?expires_at ()
       =

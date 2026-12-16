@@ -16,8 +16,10 @@ module Code_quality_finding_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_quality_finding_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_quality_finding_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Code_quality_finding_rule_severity = struct
@@ -38,8 +40,10 @@ module Code_quality_finding_rule_severity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_quality_finding_rule_severity" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_quality_finding_rule_severity" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Code_quality_finding_rule_category = struct
@@ -58,8 +62,10 @@ module Code_quality_finding_rule_category = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_quality_finding_rule_category" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_quality_finding_rule_category" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Code_quality_finding_rule = struct
@@ -73,23 +79,26 @@ module Code_quality_finding_rule = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_quality_finding_rule"
-      (fun id title description help severity category ->
-        { id; title; description; help; severity; category })
-    |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.mem "description" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "help" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.help)
-    |> Jsont.Object.mem "severity" Code_quality_finding_rule_severity.jsont
-         ~enc:(fun (r : t) -> r.severity)
-    |> Jsont.Object.mem "category" Code_quality_finding_rule_category.jsont
-         ~enc:(fun (r : t) -> r.category)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_quality_finding_rule"
+           (fun id title description help severity category ->
+             { id; title; description; help; severity; category })
+        |> Jsont.Object.mem "id" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "title" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.mem "description"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "help" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.help)
+        |> Jsont.Object.mem "severity" Code_quality_finding_rule_severity.jsont
+             ~enc:(fun (r : t) -> r.severity)
+        |> Jsont.Object.mem "category" Code_quality_finding_rule_category.jsont
+             ~enc:(fun (r : t) -> r.category)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~id ~title ~description ?help ~severity ~category () =
     { id; title; description; help; severity; category }
@@ -105,24 +114,26 @@ module Code_quality_finding_location = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_quality_finding_location"
-      (fun path start_line start_column end_line end_column ->
-        { path; start_line; start_column; end_line; end_column })
-    |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "start_line" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_line)
-    |> Jsont.Object.mem "start_column" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.start_column)
-    |> Jsont.Object.mem "end_line" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_line)
-    |> Jsont.Object.mem "end_column" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.end_column)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_quality_finding_location"
+           (fun path start_line start_column end_line end_column ->
+             { path; start_line; start_column; end_line; end_column })
+        |> Jsont.Object.mem "path" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+        |> Jsont.Object.mem "start_line" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_line)
+        |> Jsont.Object.mem "start_column" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.start_column)
+        |> Jsont.Object.mem "end_line" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_line)
+        |> Jsont.Object.mem "end_column" (Jsont.option Jsont.int)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.end_column)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~path ?start_line ?start_column ?end_line ?end_column () =
     { path; start_line; start_column; end_line; end_column }
@@ -132,13 +143,15 @@ module Code_quality_finding_message = struct
   type t = { text : string; markdown : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_quality_finding_message" (fun text markdown ->
-        { text; markdown })
-    |> Jsont.Object.mem "text" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
-    |> Jsont.Object.mem "markdown" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.markdown)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_quality_finding_message"
+           (fun text markdown -> { text; markdown })
+        |> Jsont.Object.mem "text" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
+        |> Jsont.Object.mem "markdown" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.markdown)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~text ~markdown () = { text; markdown }
 end
@@ -155,26 +168,28 @@ module Code_quality_finding = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_quality_finding"
-      (fun number state url rule location message created_at ->
-        { number; state; url; rule; location; message; created_at })
-    |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "state" Code_quality_finding_state.jsont
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "rule" Code_quality_finding_rule.jsont
-         ~enc:(fun (r : t) -> r.rule)
-    |> Jsont.Object.mem "location" Code_quality_finding_location.jsont
-         ~enc:(fun (r : t) -> r.location)
-    |> Jsont.Object.mem "message" Code_quality_finding_message.jsont
-         ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "created_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_quality_finding"
+           (fun number state url rule location message created_at ->
+             { number; state; url; rule; location; message; created_at })
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "state" Code_quality_finding_state.jsont
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+        |> Jsont.Object.mem "rule" Code_quality_finding_rule.jsont
+             ~enc:(fun (r : t) -> r.rule)
+        |> Jsont.Object.mem "location" Code_quality_finding_location.jsont
+             ~enc:(fun (r : t) -> r.location)
+        |> Jsont.Object.mem "message" Code_quality_finding_message.jsont
+             ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ~number ~state ~url ~rule ~location ~message ?created_at () =
     { number; state; url; rule; location; message; created_at }
@@ -194,8 +209,10 @@ module Code_quality_setup_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_quality_setup_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_quality_setup_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Code_quality_setup_languages_item = struct
@@ -230,8 +247,10 @@ module Code_quality_setup_languages_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_quality_setup_languages_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_quality_setup_languages_item" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Code_quality_setup_ai_findings_option = struct
@@ -248,8 +267,10 @@ module Code_quality_setup_ai_findings_option = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_quality_setup_ai_findings_option" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_quality_setup_ai_findings_option" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Code_quality_setup = struct
@@ -264,51 +285,54 @@ module Code_quality_setup = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_quality_setup"
-      (fun
-        state
-        languages
-        runner_type
-        runner_label
-        updated_at
-        schedule
-        ai_findings_option
-      ->
-        {
-          state;
-          languages;
-          runner_type;
-          runner_label;
-          updated_at;
-          schedule;
-          ai_findings_option;
-        })
-    |> Jsont.Object.mem "state" (Jsont.option Code_quality_setup_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "languages"
-         (Jsont.option (Jsont.list Code_quality_setup_languages_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.languages)
-    |> Jsont.Object.mem "runner_type"
-         (Jsont.option Schemas_caa1d171.Code_quality_setup_runner_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_type)
-    |> Jsont.Object.mem "runner_label" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_label)
-    |> Jsont.Object.mem "updated_at"
-         (Openapi_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.updated_at)
-    |> Jsont.Object.mem "schedule" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.schedule)
-    |> Jsont.Object.mem "ai_findings_option"
-         (Jsont.option Code_quality_setup_ai_findings_option.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_findings_option)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_quality_setup"
+           (fun
+             state
+             languages
+             runner_type
+             runner_label
+             updated_at
+             schedule
+             ai_findings_option
+           ->
+             {
+               state;
+               languages;
+               runner_type;
+               runner_label;
+               updated_at;
+               schedule;
+               ai_findings_option;
+             })
+        |> Jsont.Object.mem "state"
+             (Jsont.option Code_quality_setup_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "languages"
+             (Jsont.option (Jsont.list Code_quality_setup_languages_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.languages)
+        |> Jsont.Object.mem "runner_type"
+             (Jsont.option Schemas_caa1d171.Code_quality_setup_runner_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_type)
+        |> Jsont.Object.mem "runner_label" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_label)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.mem "schedule" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.schedule)
+        |> Jsont.Object.mem "ai_findings_option"
+             (Jsont.option Code_quality_setup_ai_findings_option.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_findings_option)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?state ?languages ?runner_type ?runner_label ?updated_at ?schedule
       ?ai_findings_option () =
@@ -337,8 +361,10 @@ module Code_quality_setup_update_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_quality_setup_update_state" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_quality_setup_update_state" ~dec:of_string
+           ~enc:to_string Jsont.string))
 end
 
 module Code_quality_setup_update_languages_item = struct
@@ -370,8 +396,10 @@ module Code_quality_setup_update_languages_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_quality_setup_update_languages_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_quality_setup_update_languages_item"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_quality_setup_update_ai_findings_option = struct
@@ -388,8 +416,10 @@ module Code_quality_setup_update_ai_findings_option = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Code_quality_setup_update_ai_findings_option"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Code_quality_setup_update_ai_findings_option"
+           ~dec:of_string ~enc:to_string Jsont.string))
 end
 
 module Code_quality_setup_update = struct
@@ -403,31 +433,34 @@ module Code_quality_setup_update = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_quality_setup_update"
-      (fun state runner_type runner_label languages ai_findings_option ->
-        { state; runner_type; runner_label; languages; ai_findings_option })
-    |> Jsont.Object.mem "state"
-         (Jsont.option Code_quality_setup_update_state.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "runner_type"
-         (Jsont.option
-            Schemas_caa1d171.Code_quality_setup_update_runner_type.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_type)
-    |> Jsont.Object.mem "runner_label" (Openapi_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.runner_label)
-    |> Jsont.Object.mem "languages"
-         (Jsont.option
-            (Jsont.list Code_quality_setup_update_languages_item.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.languages)
-    |> Jsont.Object.mem "ai_findings_option"
-         (Jsont.option Code_quality_setup_update_ai_findings_option.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ai_findings_option)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_quality_setup_update"
+           (fun state runner_type runner_label languages ai_findings_option ->
+             { state; runner_type; runner_label; languages; ai_findings_option })
+        |> Jsont.Object.mem "state"
+             (Jsont.option Code_quality_setup_update_state.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.state)
+        |> Jsont.Object.mem "runner_type"
+             (Jsont.option
+                Schemas_caa1d171.Code_quality_setup_update_runner_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_type)
+        |> Jsont.Object.mem "runner_label"
+             (Openapi_runtime.nullable Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.runner_label)
+        |> Jsont.Object.mem "languages"
+             (Jsont.option
+                (Jsont.list Code_quality_setup_update_languages_item.jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.languages)
+        |> Jsont.Object.mem "ai_findings_option"
+             (Jsont.option Code_quality_setup_update_ai_findings_option.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ai_findings_option)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?state ?runner_type ?runner_label ?languages ?ai_findings_option () =
     {
@@ -443,15 +476,17 @@ module Code_quality_setup_update_response = struct
   type t = { run_id : int64 option; run_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Code_quality_setup_update_response"
-      (fun run_id run_url -> { run_id; run_url })
-    |> Jsont.Object.mem "run_id" (Jsont.option Openapi_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.run_id)
-    |> Jsont.Object.mem "run_url" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.run_url)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Code_quality_setup_update_response"
+           (fun run_id run_url -> { run_id; run_url })
+        |> Jsont.Object.mem "run_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.run_id)
+        |> Jsont.Object.mem "run_url" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.run_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?run_id ?run_url () = { run_id; run_url }
 end
