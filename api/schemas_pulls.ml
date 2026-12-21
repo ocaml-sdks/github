@@ -2,6 +2,184 @@
 
 [@@@warning "-30"]
 
+module Pull_request_artifact_creator = struct
+  type t = { login : string; id : int64 }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_artifact_creator" (fun login id ->
+             { login; id })
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~login ~id () = { login; id }
+end
+
+module Pull_request_artifact_updated_by_actor = struct
+  type t = { login : string; id : int64 }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_artifact_updated_by_actor"
+           (fun login id -> { login; id })
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~login ~id () = { login; id }
+end
+
+module Pull_request_artifact = struct
+  type t = {
+    id : int64;
+    number : int;
+    name : string;
+    type_ : string;
+    body : string;
+    creator : Pull_request_artifact_creator.t;
+    updated_by_actor : Pull_request_artifact_updated_by_actor.t option;
+    commit_oid : string option;
+    created_at : Ptime.t option;
+    updated_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_artifact"
+           (fun
+             id
+             number
+             name
+             type_
+             body
+             creator
+             updated_by_actor
+             commit_oid
+             created_at
+             updated_at
+           ->
+             {
+               id;
+               number;
+               name;
+               type_;
+               body;
+               creator;
+               updated_by_actor;
+               commit_oid;
+               created_at;
+               updated_at;
+             })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "number" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.number)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "creator" Pull_request_artifact_creator.jsont
+             ~enc:(fun (r : t) -> r.creator)
+        |> Jsont.Object.mem "updated_by_actor"
+             (Jsont.option Pull_request_artifact_updated_by_actor.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.updated_by_actor)
+        |> Jsont.Object.mem "commit_oid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_oid)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.mem "updated_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.updated_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~id ~number ~name ~type_ ~body ~creator ?updated_by_actor ?commit_oid
+      ?created_at ?updated_at () =
+    {
+      id;
+      number;
+      name;
+      type_;
+      body;
+      creator;
+      updated_by_actor;
+      commit_oid;
+      created_at;
+      updated_at;
+    }
+end
+
+module Pull_request_artifact_version_actor = struct
+  type t = { login : string; id : int64 }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_artifact_version_actor"
+           (fun login id -> { login; id })
+        |> Jsont.Object.mem "login" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.login)
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~login ~id () = { login; id }
+end
+
+module Pull_request_artifact_version = struct
+  type t = {
+    version : int;
+    name : string;
+    body : string;
+    commit_oid : string option;
+    actor : Pull_request_artifact_version_actor.t option;
+    created_at : Ptime.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Pull_request_artifact_version"
+           (fun version name body commit_oid actor created_at ->
+             { version; name; body; commit_oid; actor; created_at })
+        |> Jsont.Object.mem "version" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.version)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "body" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.body)
+        |> Jsont.Object.mem "commit_oid" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_oid)
+        |> Jsont.Object.mem "actor"
+             (Jsont.option Pull_request_artifact_version_actor.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.actor)
+        |> Jsont.Object.mem "created_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.created_at)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~version ~name ~body ?commit_oid ?actor ?created_at () =
+    { version; name; body; commit_oid; actor; created_at }
+end
+
 module Copilot_code_review_request = struct
   type t = { node_id : string; state : string }
 

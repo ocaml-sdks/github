@@ -753,17 +753,41 @@ module Code_scanning_ai_scan_enablement_repository_scan = struct
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
+module Code_scanning_ai_scan_enablement_scheduled_repository_scan = struct
+  type t = Enabled | Disabled | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Code_scanning_ai_scan_enablement_scheduled_repository_scan"
+           ~dec:of_string ~enc:to_string Jsont.string))
+end
+
 module Code_scanning_ai_scan_enablement = struct
   type t = {
     pr_scan : Code_scanning_ai_scan_enablement_pr_scan.t;
     repository_scan : Code_scanning_ai_scan_enablement_repository_scan.t option;
+    scheduled_repository_scan :
+      Code_scanning_ai_scan_enablement_scheduled_repository_scan.t option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Code_scanning_ai_scan_enablement"
-           (fun pr_scan repository_scan -> { pr_scan; repository_scan })
+           (fun pr_scan repository_scan scheduled_repository_scan ->
+             { pr_scan; repository_scan; scheduled_repository_scan })
         |> Jsont.Object.mem "pr_scan"
              Code_scanning_ai_scan_enablement_pr_scan.jsont ~enc:(fun (r : t) ->
                r.pr_scan)
@@ -772,9 +796,15 @@ module Code_scanning_ai_scan_enablement = struct
                 Code_scanning_ai_scan_enablement_repository_scan.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.repository_scan)
+        |> Jsont.Object.mem "scheduled_repository_scan"
+             (Jsont.option
+                Code_scanning_ai_scan_enablement_scheduled_repository_scan.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheduled_repository_scan)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~pr_scan ?repository_scan () = { pr_scan; repository_scan }
+  let make ~pr_scan ?repository_scan ?scheduled_repository_scan () =
+    { pr_scan; repository_scan; scheduled_repository_scan }
 end
 
 module Code_scanning_ai_scan_enablement_update_pr_scan = struct
@@ -818,18 +848,44 @@ module Code_scanning_ai_scan_enablement_update_repository_scan = struct
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
+module Code_scanning_ai_scan_enablement_update_scheduled_repository_scan =
+struct
+  type t = Enabled | Disabled | Other of string
+
+  let of_string = function
+    | "enabled" -> Enabled
+    | "disabled" -> Disabled
+    | s -> Other s
+
+  let to_string = function
+    | Enabled -> "enabled"
+    | Disabled -> "disabled"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:
+             "Code_scanning_ai_scan_enablement_update_scheduled_repository_scan"
+           ~dec:of_string ~enc:to_string Jsont.string))
+end
+
 module Code_scanning_ai_scan_enablement_update = struct
   type t = {
     pr_scan : Code_scanning_ai_scan_enablement_update_pr_scan.t option;
     repository_scan :
       Code_scanning_ai_scan_enablement_update_repository_scan.t option;
+    scheduled_repository_scan :
+      Code_scanning_ai_scan_enablement_update_scheduled_repository_scan.t option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Code_scanning_ai_scan_enablement_update"
-           (fun pr_scan repository_scan -> { pr_scan; repository_scan })
+           (fun pr_scan repository_scan scheduled_repository_scan ->
+             { pr_scan; repository_scan; scheduled_repository_scan })
         |> Jsont.Object.mem "pr_scan"
              (Jsont.option Code_scanning_ai_scan_enablement_update_pr_scan.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -839,9 +895,16 @@ module Code_scanning_ai_scan_enablement_update = struct
                 Code_scanning_ai_scan_enablement_update_repository_scan.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.repository_scan)
+        |> Jsont.Object.mem "scheduled_repository_scan"
+             (Jsont.option
+                Code_scanning_ai_scan_enablement_update_scheduled_repository_scan
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.scheduled_repository_scan)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?pr_scan ?repository_scan () = { pr_scan; repository_scan }
+  let make ?pr_scan ?repository_scan ?scheduled_repository_scan () =
+    { pr_scan; repository_scan; scheduled_repository_scan }
 end
 
 module Pull_requests_on_alerts_state = struct

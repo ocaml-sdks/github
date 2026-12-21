@@ -410,3 +410,212 @@ module Dependabot_secret = struct
 
   let make ~name ?created_at ?updated_at () = { name; created_at; updated_at }
 end
+
+module Dependabot_update_job_status = struct
+  type t =
+    | Queued
+    | In_progress
+    | Completed
+    | Completed_with_errors
+    | Failed
+    | Cancelled
+    | Other of string
+
+  let of_string = function
+    | "queued" -> Queued
+    | "in_progress" -> In_progress
+    | "completed" -> Completed
+    | "completed_with_errors" -> Completed_with_errors
+    | "failed" -> Failed
+    | "cancelled" -> Cancelled
+    | s -> Other s
+
+  let to_string = function
+    | Queued -> "queued"
+    | In_progress -> "in_progress"
+    | Completed -> "completed"
+    | Completed_with_errors -> "completed_with_errors"
+    | Failed -> "failed"
+    | Cancelled -> "cancelled"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dependabot_update_job_status" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
+module Dependabot_update_job_trigger = struct
+  type t = Api | Schedule | Button | Config_change | Unknown | Other of string
+
+  let of_string = function
+    | "api" -> Api
+    | "schedule" -> Schedule
+    | "button" -> Button
+    | "config_change" -> Config_change
+    | "unknown" -> Unknown
+    | s -> Other s
+
+  let to_string = function
+    | Api -> "api"
+    | Schedule -> "schedule"
+    | Button -> "button"
+    | Config_change -> "config_change"
+    | Unknown -> "unknown"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Dependabot_update_job_trigger" ~dec:of_string
+           ~enc:to_string Jsont.string))
+end
+
+module Dependabot_update_job_errors_item = struct
+  type t = { type_ : string; message : string }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependabot_update_job_errors_item"
+           (fun type_ message -> { type_; message })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+        |> Jsont.Object.mem "message" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~type_ ~message () = { type_; message }
+end
+
+module Dependabot_update_job = struct
+  type t = {
+    job_id : int64;
+    update_config_id : int64;
+    status : Dependabot_update_job_status.t;
+    finished_at : Ptime.t option;
+    trigger : Dependabot_update_job_trigger.t;
+    package_ecosystem : string option;
+    directories : string list;
+    target_branch : string;
+    multi_ecosystem_group : string option;
+    pull_requests : int64 list;
+    errors : Dependabot_update_job_errors_item.t list;
+    html_url : string;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependabot_update_job"
+           (fun
+             job_id
+             update_config_id
+             status
+             finished_at
+             trigger
+             package_ecosystem
+             directories
+             target_branch
+             multi_ecosystem_group
+             pull_requests
+             errors
+             html_url
+           ->
+             {
+               job_id;
+               update_config_id;
+               status;
+               finished_at;
+               trigger;
+               package_ecosystem;
+               directories;
+               target_branch;
+               multi_ecosystem_group;
+               pull_requests;
+               errors;
+               html_url;
+             })
+        |> Jsont.Object.mem "job_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.job_id)
+        |> Jsont.Object.mem "update_config_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.update_config_id)
+        |> Jsont.Object.mem "status" Dependabot_update_job_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "finished_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.finished_at)
+        |> Jsont.Object.mem "trigger" Dependabot_update_job_trigger.jsont
+             ~enc:(fun (r : t) -> r.trigger)
+        |> Jsont.Object.mem "package_ecosystem" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.package_ecosystem)
+        |> Jsont.Object.mem "directories"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.directories)
+        |> Jsont.Object.mem "target_branch"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.target_branch)
+        |> Jsont.Object.mem "multi_ecosystem_group" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.multi_ecosystem_group)
+        |> Jsont.Object.mem "pull_requests"
+             (Openapi_runtime.lenient [] (Jsont.list Openapi_runtime.int64))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.pull_requests)
+        |> Jsont.Object.mem "errors"
+             (Openapi_runtime.lenient []
+                (Jsont.list Dependabot_update_job_errors_item.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.errors)
+        |> Jsont.Object.mem "html_url" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.html_url)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~job_id ~update_config_id ~status ?finished_at ~trigger
+      ?package_ecosystem ~directories ~target_branch ?multi_ecosystem_group
+      ~pull_requests ~errors ~html_url () =
+    {
+      job_id;
+      update_config_id;
+      status;
+      finished_at;
+      trigger;
+      package_ecosystem;
+      directories;
+      target_branch;
+      multi_ecosystem_group;
+      pull_requests;
+      errors;
+      html_url;
+    }
+end
+
+module Dependabot_multi_ecosystem_group_update = struct
+  type t = {
+    multi_ecosystem_group : string;
+    jobs : Dependabot_update_job.t list;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Dependabot_multi_ecosystem_group_update"
+           (fun multi_ecosystem_group jobs -> { multi_ecosystem_group; jobs })
+        |> Jsont.Object.mem "multi_ecosystem_group"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.multi_ecosystem_group)
+        |> Jsont.Object.mem "jobs"
+             (Openapi_runtime.lenient []
+                (Jsont.list Dependabot_update_job.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.jobs)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~multi_ecosystem_group ~jobs () = { multi_ecosystem_group; jobs }
+end

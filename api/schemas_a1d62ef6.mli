@@ -1081,7 +1081,7 @@ module App_permissions : sig
       App_permissions_organization_copilot_agent_settings.t option;
         (** The level of permission to grant the access token to view and manage Copilot cloud agent settings for an organization. *)
     organization_copilot_requests : string option;
-        (** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. This property is in public preview and is subject to change. *)
+        (** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. *)
     organization_external_properties_for_repos :
       App_permissions_organization_external_properties_for_repos.t option;
         (** The level of permission to grant the access token for managing external custom properties for repositories in an organization. *)

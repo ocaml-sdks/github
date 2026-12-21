@@ -2,6 +2,272 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
+(** Type of the [repository] member of {!Github_api.Webhook_team_edited_changes.t}.
+
+@canonical Github_api.Webhook_team_edited_changes_repository *)
+module Webhook_team_edited_changes_repository : sig
+  type t = {
+    permissions :
+      Schemas_webhooks_8.Webhook_team_edited_changes_repository_permissions.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    permissions:
+      Schemas_webhooks_8.Webhook_team_edited_changes_repository_permissions.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The changes to the team if the action was [edited].
+
+@canonical Github_api.Webhook_team_edited_changes *)
+module Webhook_team_edited_changes : sig
+  type t = {
+    description :
+      Schemas_webhooks_4.Webhook_team_edited_changes_description.t option;
+    name : Schemas_webhooks_4.Webhook_team_edited_changes_name.t option;
+    privacy : Schemas_webhooks_8.Webhook_team_edited_changes_privacy.t option;
+    notification_setting :
+      Schemas_webhooks_8.Webhook_team_edited_changes_notification_setting.t
+      option;
+    repository : Webhook_team_edited_changes_repository.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?description:Schemas_webhooks_4.Webhook_team_edited_changes_description.t ->
+    ?name:Schemas_webhooks_4.Webhook_team_edited_changes_name.t ->
+    ?privacy:Schemas_webhooks_8.Webhook_team_edited_changes_privacy.t ->
+    ?notification_setting:
+      Schemas_webhooks_8.Webhook_team_edited_changes_notification_setting.t ->
+    ?repository:Webhook_team_edited_changes_repository.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_team_edited *)
+module Webhook_team_edited : sig
+  type t = {
+    action : string;  (** Always ["edited"]: [make] sets it. *)
+    changes : Webhook_team_edited_changes.t;
+        (** The changes to the team if the action was [edited]. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    repository : Schemas_webhooks_8.Webhook_team_edited_repository.t option;
+        (** A git repository *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+    team : Schemas_webhooks_8.Webhooks_team_1.t;
+        (** Groups of organization members that gives permissions on specified repositories. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    changes:Webhook_team_edited_changes.t ->
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    ?repository:Schemas_webhooks_8.Webhook_team_edited_repository.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    team:Schemas_webhooks_8.Webhooks_team_1.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_team_removed_from_repository *)
+module Webhook_team_removed_from_repository : sig
+  type t = {
+    action : string;  (** Always ["removed_from_repository"]: [make] sets it. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    repository : Schemas_webhooks_8.Webhook_team_edited_repository.t option;
+        (** A git repository *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+    team : Schemas_webhooks_8.Webhooks_team_1.t;
+        (** Groups of organization members that gives permissions on specified repositories. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    ?repository:Schemas_webhooks_8.Webhook_team_edited_repository.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    team:Schemas_webhooks_8.Webhooks_team_1.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_watch_started *)
+module Webhook_watch_started : sig
+  type t = {
+    action : string;  (** Always ["started"]: [make] sets it. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    repository : Schemas_webhooks.Repository_webhooks.t;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_workflow_dispatch *)
+module Webhook_workflow_dispatch : sig
+  type t = {
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    inputs : Jsont.json option;
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    ref : string;
+    repository : Schemas_webhooks.Repository_webhooks.t;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+    workflow : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    ?inputs:Jsont.json ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    ref:string ->
+    repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    workflow:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [conclusion] member of {!Github_api.Webhook_workflow_job_completed_workflow_job.t}.
+
+@canonical Github_api.Webhook_workflow_job_completed_workflow_job_conclusion *)
+module Webhook_workflow_job_completed_workflow_job_conclusion : sig
+  type t =
+    | Success
+    | Failure
+    | Skipped
+    | Cancelled
+    | Action_required
+    | Neutral
+    | Timed_out
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The workflow job. Many [workflow_job] keys, such as [head_sha], [conclusion], and [started_at] are the same as those in a {{:#check_run} [check_run]} object.
+
+@canonical Github_api.Webhook_workflow_job_completed_workflow_job *)
+module Webhook_workflow_job_completed_workflow_job : sig
+  type t = {
+    check_run_url : string;
+    completed_at : string;
+    conclusion : Webhook_workflow_job_completed_workflow_job_conclusion.t;
+    created_at : string;  (** The time that the job created. *)
+    head_sha : string;
+    html_url : string;
+    id : int64;
+    labels : string option list;
+    name : string;
+    node_id : string;
+    run_attempt : int;
+    run_id : int64;
+    run_url : string;
+    runner_group_id : float option;
+    runner_group_name : string option;
+    runner_id : float option;
+    runner_name : string option;
+    started_at : string;
+    status : string;
+    head_branch : string option;  (** The name of the current branch. *)
+    workflow_name : string option;  (** The name of the workflow. *)
+    steps : Jsont.json option list;
+    url : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    check_run_url:string ->
+    completed_at:string ->
+    conclusion:Webhook_workflow_job_completed_workflow_job_conclusion.t ->
+    created_at:string ->
+    head_sha:string ->
+    html_url:string ->
+    id:int64 ->
+    labels:string option list ->
+    name:string ->
+    node_id:string ->
+    run_attempt:int ->
+    run_id:int64 ->
+    run_url:string ->
+    ?runner_group_id:float ->
+    ?runner_group_name:string ->
+    ?runner_id:float ->
+    ?runner_name:string ->
+    started_at:string ->
+    status:string ->
+    ?head_branch:string ->
+    ?workflow_name:string ->
+    steps:Jsont.json option list ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** @canonical Github_api.Webhook_workflow_job_completed *)
 module Webhook_workflow_job_completed : sig
   type t = {
@@ -15,8 +281,7 @@ module Webhook_workflow_job_completed : sig
     repository : Schemas_webhooks.Repository_webhooks.t;
         (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
     sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-    workflow_job :
-      Schemas_webhooks_8.Webhook_workflow_job_completed_workflow_job.t;
+    workflow_job : Webhook_workflow_job_completed_workflow_job.t;
     deployment : Schemas_a74f0318.Deployment.t option;
         (** A request for a specific ref(branch,sha,tag) to be deployed *)
   }
@@ -30,8 +295,7 @@ module Webhook_workflow_job_completed : sig
     ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
     repository:Schemas_webhooks.Repository_webhooks.t ->
     sender:Schemas_9dead1de.Simple_user.t ->
-    workflow_job:
-      Schemas_webhooks_8.Webhook_workflow_job_completed_workflow_job.t ->
+    workflow_job:Webhook_workflow_job_completed_workflow_job.t ->
     ?deployment:Schemas_a74f0318.Deployment.t ->
     unit ->
     t
@@ -1024,7 +1288,7 @@ module Webhook_workflow_run_in_progress_workflow_run_head_repository : sig
     name : string option;  (** The name of the repository. *)
     node_id : string;
     notifications_url : string;
-    owner : Schemas_webhooks_3.Webhooks_alert_dismisser.t option;
+    owner : Schemas_webhooks_4.Webhooks_alert_dismisser.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     pulls_url : string;
     releases_url : string;
@@ -1076,7 +1340,7 @@ module Webhook_workflow_run_in_progress_workflow_run_head_repository : sig
     ?name:string ->
     node_id:string ->
     notifications_url:string ->
-    ?owner:Schemas_webhooks_3.Webhooks_alert_dismisser.t ->
+    ?owner:Schemas_webhooks_4.Webhooks_alert_dismisser.t ->
     private_:bool ->
     pulls_url:string ->
     releases_url:string ->
@@ -1132,7 +1396,7 @@ module Webhook_workflow_run_in_progress_workflow_run_repository : sig
     name : string;  (** The name of the repository. *)
     node_id : string;
     notifications_url : string;
-    owner : Schemas_webhooks_3.Webhooks_alert_dismisser.t option;
+    owner : Schemas_webhooks_4.Webhooks_alert_dismisser.t option;
     private_ : bool;  (** Whether the repository is private or public. *)
     pulls_url : string;
     releases_url : string;
@@ -1184,7 +1448,7 @@ module Webhook_workflow_run_in_progress_workflow_run_repository : sig
     name:string ->
     node_id:string ->
     notifications_url:string ->
-    ?owner:Schemas_webhooks_3.Webhooks_alert_dismisser.t ->
+    ?owner:Schemas_webhooks_4.Webhooks_alert_dismisser.t ->
     private_:bool ->
     pulls_url:string ->
     releases_url:string ->
@@ -1228,7 +1492,7 @@ end
 @canonical Github_api.Webhook_workflow_run_in_progress_workflow_run *)
 module Webhook_workflow_run_in_progress_workflow_run : sig
   type t = {
-    actor : Schemas_webhooks_3.Webhooks_alert_dismisser.t option;
+    actor : Schemas_webhooks_4.Webhooks_alert_dismisser.t option;
     artifacts_url : string;
     cancel_url : string;
     check_suite_id : int64;
@@ -1264,7 +1528,7 @@ module Webhook_workflow_run_in_progress_workflow_run : sig
     run_number : int;
     run_started_at : Ptime.t option;
     status : Webhook_workflow_run_in_progress_workflow_run_status.t;
-    triggering_actor : Schemas_webhooks_3.Webhooks_alert_dismisser.t option;
+    triggering_actor : Schemas_webhooks_4.Webhooks_alert_dismisser.t option;
     updated_at : Ptime.t option;
     url : string;
     workflow_id : int64;
@@ -1275,7 +1539,7 @@ module Webhook_workflow_run_in_progress_workflow_run : sig
   (** JSON codec. *)
 
   val make :
-    ?actor:Schemas_webhooks_3.Webhooks_alert_dismisser.t ->
+    ?actor:Schemas_webhooks_4.Webhooks_alert_dismisser.t ->
     artifacts_url:string ->
     cancel_url:string ->
     check_suite_id:int64 ->
@@ -1309,7 +1573,7 @@ module Webhook_workflow_run_in_progress_workflow_run : sig
     run_number:int ->
     ?run_started_at:Ptime.t ->
     status:Webhook_workflow_run_in_progress_workflow_run_status.t ->
-    ?triggering_actor:Schemas_webhooks_3.Webhooks_alert_dismisser.t ->
+    ?triggering_actor:Schemas_webhooks_4.Webhooks_alert_dismisser.t ->
     ?updated_at:Ptime.t ->
     url:string ->
     workflow_id:int64 ->

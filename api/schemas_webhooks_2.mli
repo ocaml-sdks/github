@@ -2,6 +2,229 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
+(** @canonical Github_api.Webhook_delete *)
+module Webhook_delete : sig
+  type t = {
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    pusher_type : string;
+        (** The pusher type for the event. Can be either [user] or a deploy key. *)
+    ref : string;
+        (** The {{:https://docs.github.com/rest/git/refs#get-a-reference} [git ref]} resource. *)
+    ref_type : Schemas_webhooks.Webhook_delete_ref_type.t;
+        (** The type of Git ref object deleted in the repository. *)
+    repository : Schemas_webhooks.Repository_webhooks.t;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    pusher_type:string ->
+    ref:string ->
+    ref_type:Schemas_webhooks.Webhook_delete_ref_type.t ->
+    repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_dependabot_alert_assignees_changed *)
+module Webhook_dependabot_alert_assignees_changed : sig
+  type t = {
+    action : string;  (** Always ["assignees_changed"]: [make] sets it. *)
+    alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    repository : Schemas_webhooks.Repository_webhooks.t;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    alert:Schemas_cfc8bf20.Dependabot_alert.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_dependabot_alert_auto_dismissed *)
+module Webhook_dependabot_alert_auto_dismissed : sig
+  type t = {
+    action : string;  (** Always ["auto_dismissed"]: [make] sets it. *)
+    alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    repository : Schemas_webhooks.Repository_webhooks.t;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    alert:Schemas_cfc8bf20.Dependabot_alert.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_dependabot_alert_auto_reopened *)
+module Webhook_dependabot_alert_auto_reopened : sig
+  type t = {
+    action : string;  (** Always ["auto_reopened"]: [make] sets it. *)
+    alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    repository : Schemas_webhooks.Repository_webhooks.t;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    alert:Schemas_cfc8bf20.Dependabot_alert.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_dependabot_alert_created *)
+module Webhook_dependabot_alert_created : sig
+  type t = {
+    action : string;  (** Always ["created"]: [make] sets it. *)
+    alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    repository : Schemas_webhooks.Repository_webhooks.t;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    alert:Schemas_cfc8bf20.Dependabot_alert.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_dependabot_alert_dismissed *)
+module Webhook_dependabot_alert_dismissed : sig
+  type t = {
+    action : string;  (** Always ["dismissed"]: [make] sets it. *)
+    alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    repository : Schemas_webhooks.Repository_webhooks.t;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    alert:Schemas_cfc8bf20.Dependabot_alert.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_dependabot_alert_fixed *)
+module Webhook_dependabot_alert_fixed : sig
+  type t = {
+    action : string;  (** Always ["fixed"]: [make] sets it. *)
+    alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    repository : Schemas_webhooks.Repository_webhooks.t;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    alert:Schemas_cfc8bf20.Dependabot_alert.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** @canonical Github_api.Webhook_dependabot_alert_reintroduced *)
 module Webhook_dependabot_alert_reintroduced : sig
   type t = {
@@ -4096,231 +4319,6 @@ module Webhook_installation_created : sig
     ?repositories:Webhooks_repositories_item.t list ->
     ?repository:Schemas_webhooks.Repository_webhooks.t ->
     ?requester:Webhooks_user.t ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Github_api.Webhook_installation_deleted *)
-module Webhook_installation_deleted : sig
-  type t = {
-    action : string;  (** Always ["deleted"]: [make] sets it. *)
-    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
-        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
-    installation : Schemas_a1d62ef6.Installation.t;  (** Installation *)
-    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    repositories : Webhooks_repositories_item.t list option;
-        (** An array of repository objects that the installation can access. *)
-    repository : Schemas_webhooks.Repository_webhooks.t option;
-        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
-    requester : Jsont.json option;
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
-    installation:Schemas_a1d62ef6.Installation.t ->
-    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
-    ?repositories:Webhooks_repositories_item.t list ->
-    ?repository:Schemas_webhooks.Repository_webhooks.t ->
-    ?requester:Jsont.json ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Github_api.Webhook_installation_new_permissions_accepted *)
-module Webhook_installation_new_permissions_accepted : sig
-  type t = {
-    action : string;
-        (** Always ["new_permissions_accepted"]: [make] sets it. *)
-    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
-        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
-    installation : Schemas_a1d62ef6.Installation.t;  (** Installation *)
-    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    repositories : Webhooks_repositories_item.t list option;
-        (** An array of repository objects that the installation can access. *)
-    repository : Schemas_webhooks.Repository_webhooks.t option;
-        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
-    requester : Jsont.json option;
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
-    installation:Schemas_a1d62ef6.Installation.t ->
-    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
-    ?repositories:Webhooks_repositories_item.t list ->
-    ?repository:Schemas_webhooks.Repository_webhooks.t ->
-    ?requester:Jsont.json ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [repositories_removed] member of {!Github_api.Webhook_installation_repositories_added.t}.
-
-@canonical Github_api.Webhook_installation_repositories_added_repositories_removed_item *)
-module Webhook_installation_repositories_added_repositories_removed_item : sig
-  type t = {
-    full_name : string option;
-    id : int64 option;  (** Unique identifier of the repository *)
-    name : string option;  (** The name of the repository. *)
-    node_id : string option;
-    private_ : bool option;  (** Whether the repository is private or public. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?full_name:string ->
-    ?id:int64 ->
-    ?name:string ->
-    ?node_id:string ->
-    ?private_:bool ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Describe whether all repositories have been selected or there's a selection involved
-
-@canonical Github_api.Webhooks_repository_selection *)
-module Webhooks_repository_selection : sig
-  type t =
-    | All
-    | Selected
-    | Other of string
-        (** A value that was not known when these bindings were generated. *)
-
-  val to_string : t -> string
-  (** The JSON (and query string) representation. *)
-
-  val of_string : string -> t
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** @canonical Github_api.Webhook_installation_repositories_added *)
-module Webhook_installation_repositories_added : sig
-  type t = {
-    action : string;  (** Always ["added"]: [make] sets it. *)
-    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
-        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
-    installation : Schemas_a1d62ef6.Installation.t;  (** Installation *)
-    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    repositories_added : Webhooks_repositories_item.t list;
-        (** An array of repository objects, which were added to the installation. *)
-    repositories_removed :
-      Webhook_installation_repositories_added_repositories_removed_item.t list;
-        (** An array of repository objects, which were removed from the installation. When [repository_selection] changes from [all] to [selected], this array is empty. *)
-    repository : Schemas_webhooks.Repository_webhooks.t option;
-        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
-    repository_selection : Webhooks_repository_selection.t;
-        (** Describe whether all repositories have been selected or there's a selection involved *)
-    requester : Webhooks_user.t option;
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
-    installation:Schemas_a1d62ef6.Installation.t ->
-    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
-    repositories_added:Webhooks_repositories_item.t list ->
-    repositories_removed:
-      Webhook_installation_repositories_added_repositories_removed_item.t list ->
-    ?repository:Schemas_webhooks.Repository_webhooks.t ->
-    repository_selection:Webhooks_repository_selection.t ->
-    ?requester:Webhooks_user.t ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Github_api.Webhook_installation_repositories_removed *)
-module Webhook_installation_repositories_removed : sig
-  type t = {
-    action : string;  (** Always ["removed"]: [make] sets it. *)
-    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
-        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
-    installation : Schemas_a1d62ef6.Installation.t;  (** Installation *)
-    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    repositories_added : Webhooks_repositories_item.t list;
-        (** An array of repository objects, which were added to the installation. *)
-    repositories_removed : Webhooks_repositories_item.t list;
-        (** An array of repository objects, which were removed from the installation. When [repository_selection] changes from [all] to [selected], this array is empty. *)
-    repository : Schemas_webhooks.Repository_webhooks.t option;
-        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
-    repository_selection : Webhooks_repository_selection.t;
-        (** Describe whether all repositories have been selected or there's a selection involved *)
-    requester : Webhooks_user.t option;
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
-    installation:Schemas_a1d62ef6.Installation.t ->
-    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
-    repositories_added:Webhooks_repositories_item.t list ->
-    repositories_removed:Webhooks_repositories_item.t list ->
-    ?repository:Schemas_webhooks.Repository_webhooks.t ->
-    repository_selection:Webhooks_repository_selection.t ->
-    ?requester:Webhooks_user.t ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Github_api.Webhook_installation_suspend *)
-module Webhook_installation_suspend : sig
-  type t = {
-    action : string;  (** Always ["suspend"]: [make] sets it. *)
-    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
-        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
-    installation : Schemas_a1d62ef6.Installation.t;  (** Installation *)
-    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    repositories : Webhooks_repositories_item.t list option;
-        (** An array of repository objects that the installation can access. *)
-    repository : Schemas_webhooks.Repository_webhooks.t option;
-        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
-    requester : Jsont.json option;
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
-    installation:Schemas_a1d62ef6.Installation.t ->
-    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
-    ?repositories:Webhooks_repositories_item.t list ->
-    ?repository:Schemas_webhooks.Repository_webhooks.t ->
-    ?requester:Jsont.json ->
     sender:Schemas_9dead1de.Simple_user.t ->
     unit ->
     t

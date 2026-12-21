@@ -23,6 +23,10 @@ module Code_scanning_ai_scan_enablement_pr_scan =
 module Code_scanning_ai_scan_enablement_repository_scan =
   Schemas_code_scanning.Code_scanning_ai_scan_enablement_repository_scan
 
+module Code_scanning_ai_scan_enablement_scheduled_repository_scan =
+  Schemas_code_scanning
+  .Code_scanning_ai_scan_enablement_scheduled_repository_scan
+
 module Code_scanning_ai_scan_enablement_update =
   Schemas_code_scanning.Code_scanning_ai_scan_enablement_update
 
@@ -31,6 +35,10 @@ module Code_scanning_ai_scan_enablement_update_pr_scan =
 
 module Code_scanning_ai_scan_enablement_update_repository_scan =
   Schemas_code_scanning.Code_scanning_ai_scan_enablement_update_repository_scan
+
+module Code_scanning_ai_scan_enablement_update_scheduled_repository_scan =
+  Schemas_code_scanning
+  .Code_scanning_ai_scan_enablement_update_scheduled_repository_scan
 
 module Code_scanning_ai_scan_org_enablement_update =
   Schemas_code_scanning.Code_scanning_ai_scan_org_enablement_update
@@ -283,6 +291,20 @@ module Sort : sig
   (** JSON codec. *)
 end
 
+(** Request body of {!val-create_agentic_autofix}. *)
+module Create_agentic_autofix_body : sig
+  type t = {
+    alert_numbers : int64 list;
+        (** The numbers of the code scanning alerts to fix in a single agentic autofix session. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : alert_numbers:int64 list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Request body of {!val-update_alert}. *)
 module Update_alert_body : sig
   type t = {
@@ -482,6 +504,28 @@ OAuth app tokens and personal access tokens (classic) need the [security_events]
 @param severity If specified, only code scanning alerts with this severity will be returned.
 
 @param assignees Filter alerts by assignees. Provide a comma-separated list of user handles (e.g., [octocat] or [octocat,hubot]). Use [*] to list alerts with at least one assignee or [none] to list alerts with no assignees. *)
+
+val create_agentic_autofix :
+  owner:string ->
+  repo:string ->
+  body:Create_agentic_autofix_body.t ->
+  unit ->
+  unit Openapi_runtime.op
+(** Send code scanning alerts to agentic autofix.
+
+Starts a single agentic autofix session that attempts to fix all of the given code scanning alerts together, in the same way as selecting multiple alerts and assigning them to Copilot from the alert list. You can send up to 25 alerts in a single request.
+
+The session runs asynchronously. A successful response means that the session was queued, not that the alerts have been fixed.
+
+Users must have write access to the repository and permission to manage code scanning alerts. GitHub App tokens and fine-grained personal access tokens require write access to both the "Contents" and "Code scanning alerts" repository permissions.
+
+OAuth app tokens and personal access tokens (classic) need the [repo] scope to use this endpoint with private or public repositories, or the [public_repo] scope to use this endpoint with only public repositories.
+
+{b Request:} [POST /repos/{owner}/{repo}/code-scanning/agentic-autofixes]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive. *)
 
 val get_ai_scan_enablement :
   owner:string ->
