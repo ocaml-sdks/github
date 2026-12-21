@@ -46,6 +46,7 @@ module Check_run_conclusion = struct
     | Skipped
     | Timed_out
     | Action_required
+    | Stale
     | Other of string
 
   let of_string = function
@@ -56,6 +57,7 @@ module Check_run_conclusion = struct
     | "skipped" -> Skipped
     | "timed_out" -> Timed_out
     | "action_required" -> Action_required
+    | "stale" -> Stale
     | s -> Other s
 
   let to_string = function
@@ -66,6 +68,7 @@ module Check_run_conclusion = struct
     | Skipped -> "skipped"
     | Timed_out -> "timed_out"
     | Action_required -> "action_required"
+    | Stale -> "stale"
     | Other s -> s
 
   let jsont =

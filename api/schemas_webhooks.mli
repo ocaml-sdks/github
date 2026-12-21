@@ -3599,6 +3599,206 @@ module Webhook_code_scanning_alert_updated_assignment : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [tools] member of {!Github_api.Webhook_code_scanning_analysis_completed_code_scanning_analysis.t}.
+
+@canonical Github_api.Webhook_code_scanning_analysis_completed_code_scanning_analysis_tools_item *)
+module
+  Webhook_code_scanning_analysis_completed_code_scanning_analysis_tools_item : sig
+  type t = {
+    name : string;
+        (** The name of a tool represented in the uploaded SARIF file.
+
+Example: [CodeQL]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Information about the workflow run that uploaded the SARIF file. This property is omitted for uploads that did not originate from GitHub Actions.
+
+@canonical Github_api.Webhook_code_scanning_analysis_completed_code_scanning_analysis_workflow_run *)
+module
+  Webhook_code_scanning_analysis_completed_code_scanning_analysis_workflow_run : sig
+  type t = {
+    id : int64;
+        (** The identifier of the workflow run.
+
+Example: [18004209123]. *)
+    run_attempt : int;
+        (** The attempt number of the workflow run.
+
+Example: [2]. *)
+    workflow_id : int64 option;
+        (** The identifier of the workflow definition. This can be [null] if the workflow run is no longer available when the event is processed.
+
+Example: [161335]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : id:int64 -> run_attempt:int -> ?workflow_id:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Successful SARIF processing
+
+@canonical Github_api.Webhook_code_scanning_analysis_completed_code_scanning_analysis_Success *)
+module Webhook_code_scanning_analysis_completed_code_scanning_analysis_Success : sig
+  type t = {
+    analyses_url : string;
+        (** The URL for retrieving code scanning analyses associated with the SARIF upload.
+
+Example: [https://api.github.com/repos/octo-org/octo-repo/code-scanning/analyses?sarif_id=4f8c4b72-21de-4d98-a425-2d825750d4fa]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : analyses_url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Information about why processing failed.
+
+@canonical Github_api.Webhook_code_scanning_analysis_completed_code_scanning_analysis_Failure_failure *)
+module
+  Webhook_code_scanning_analysis_completed_code_scanning_analysis_Failure_failure : sig
+  type t = {
+    errors : string list option;
+        (** Sanitized error messages associated with the failed SARIF processing operation. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?errors:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Failed SARIF processing
+
+@canonical Github_api.Webhook_code_scanning_analysis_completed_code_scanning_analysis_Failure *)
+module Webhook_code_scanning_analysis_completed_code_scanning_analysis_Failure : sig
+  type t = {
+    failure :
+      Webhook_code_scanning_analysis_completed_code_scanning_analysis_Failure_failure
+      .t;
+        (** Information about why processing failed. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    failure:
+      Webhook_code_scanning_analysis_completed_code_scanning_analysis_Failure_failure
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The completed SARIF upload processing operation.
+
+@canonical Github_api.Webhook_code_scanning_analysis_completed_code_scanning_analysis *)
+module Webhook_code_scanning_analysis_completed_code_scanning_analysis : sig
+  type case =
+    | Success of
+        Webhook_code_scanning_analysis_completed_code_scanning_analysis_Success
+        .t
+    | Failure of
+        Webhook_code_scanning_analysis_completed_code_scanning_analysis_Failure
+        .t
+    | Other of Jsont.json
+        (** A [conclusion] that was not known when these bindings were generated: the
+            object's members other than the common ones, [conclusion] included. *)
+
+  type t = {
+    sarif_id : string;
+        (** The identifier of the uploaded SARIF file. Together with [repository.id], this value identifies the upload.
+
+Example: [4f8c4b72-21de-4d98-a425-2d825750d4fa]. *)
+    ref : string;
+        (** The full Git reference of the code analyzed by the uploaded SARIF file.
+
+Example: [refs/heads/main]. *)
+    commit_sha : string;
+        (** The SHA of the commit analyzed by the uploaded SARIF file.
+
+Example: [7f3a2e3fd5e1736ddf6f0da15db67c49c35a4921]. *)
+    tools :
+      Webhook_code_scanning_analysis_completed_code_scanning_analysis_tools_item
+      .t
+      list
+      option;
+        (** The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools. *)
+    workflow_run :
+      Webhook_code_scanning_analysis_completed_code_scanning_analysis_workflow_run
+      .t
+      option;
+        (** Information about the workflow run that uploaded the SARIF file. This property is omitted for uploads that did not originate from GitHub Actions. *)
+    conclusion : case;  (** The member [conclusion] selects the case. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    sarif_id:string ->
+    ref:string ->
+    commit_sha:string ->
+    ?tools:
+      Webhook_code_scanning_analysis_completed_code_scanning_analysis_tools_item
+      .t
+      list ->
+    ?workflow_run:
+      Webhook_code_scanning_analysis_completed_code_scanning_analysis_workflow_run
+      .t ->
+    conclusion:case ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_code_scanning_analysis_completed *)
+module Webhook_code_scanning_analysis_completed : sig
+  type t = {
+    action : string;  (** Always ["completed"]: [make] sets it. *)
+    code_scanning_analysis :
+      Webhook_code_scanning_analysis_completed_code_scanning_analysis.t;
+        (** The completed SARIF upload processing operation. *)
+    repository : Repository_webhooks.t option;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    enterprise : Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    installation : Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    sender : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    code_scanning_analysis:
+      Webhook_code_scanning_analysis_completed_code_scanning_analysis.t ->
+    ?repository:Repository_webhooks.t ->
+    ?enterprise:Enterprise_webhooks.t ->
+    ?installation:Simple_installation.t ->
+    ?organization:Organization_simple_webhooks.t ->
+    ?sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** The commit comment resource.
 
 @canonical Github_api.Webhook_commit_comment_created_comment *)
@@ -3926,227 +4126,4 @@ module Webhook_delete_ref_type : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-end
-
-(** @canonical Github_api.Webhook_delete *)
-module Webhook_delete : sig
-  type t = {
-    enterprise : Enterprise_webhooks.t option;
-        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
-    installation : Simple_installation.t option;
-        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
-    organization : Organization_simple_webhooks.t option;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    pusher_type : string;
-        (** The pusher type for the event. Can be either [user] or a deploy key. *)
-    ref : string;
-        (** The {{:https://docs.github.com/rest/git/refs#get-a-reference} [git ref]} resource. *)
-    ref_type : Webhook_delete_ref_type.t;
-        (** The type of Git ref object deleted in the repository. *)
-    repository : Repository_webhooks.t;
-        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?enterprise:Enterprise_webhooks.t ->
-    ?installation:Simple_installation.t ->
-    ?organization:Organization_simple_webhooks.t ->
-    pusher_type:string ->
-    ref:string ->
-    ref_type:Webhook_delete_ref_type.t ->
-    repository:Repository_webhooks.t ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Github_api.Webhook_dependabot_alert_assignees_changed *)
-module Webhook_dependabot_alert_assignees_changed : sig
-  type t = {
-    action : string;  (** Always ["assignees_changed"]: [make] sets it. *)
-    alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
-    installation : Simple_installation.t option;
-        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
-    organization : Organization_simple_webhooks.t option;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    enterprise : Enterprise_webhooks.t option;
-        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
-    repository : Repository_webhooks.t;
-        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    alert:Schemas_cfc8bf20.Dependabot_alert.t ->
-    ?installation:Simple_installation.t ->
-    ?organization:Organization_simple_webhooks.t ->
-    ?enterprise:Enterprise_webhooks.t ->
-    repository:Repository_webhooks.t ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Github_api.Webhook_dependabot_alert_auto_dismissed *)
-module Webhook_dependabot_alert_auto_dismissed : sig
-  type t = {
-    action : string;  (** Always ["auto_dismissed"]: [make] sets it. *)
-    alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
-    installation : Simple_installation.t option;
-        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
-    organization : Organization_simple_webhooks.t option;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    enterprise : Enterprise_webhooks.t option;
-        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
-    repository : Repository_webhooks.t;
-        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    alert:Schemas_cfc8bf20.Dependabot_alert.t ->
-    ?installation:Simple_installation.t ->
-    ?organization:Organization_simple_webhooks.t ->
-    ?enterprise:Enterprise_webhooks.t ->
-    repository:Repository_webhooks.t ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Github_api.Webhook_dependabot_alert_auto_reopened *)
-module Webhook_dependabot_alert_auto_reopened : sig
-  type t = {
-    action : string;  (** Always ["auto_reopened"]: [make] sets it. *)
-    alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
-    installation : Simple_installation.t option;
-        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
-    organization : Organization_simple_webhooks.t option;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    enterprise : Enterprise_webhooks.t option;
-        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
-    repository : Repository_webhooks.t;
-        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    alert:Schemas_cfc8bf20.Dependabot_alert.t ->
-    ?installation:Simple_installation.t ->
-    ?organization:Organization_simple_webhooks.t ->
-    ?enterprise:Enterprise_webhooks.t ->
-    repository:Repository_webhooks.t ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Github_api.Webhook_dependabot_alert_created *)
-module Webhook_dependabot_alert_created : sig
-  type t = {
-    action : string;  (** Always ["created"]: [make] sets it. *)
-    alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
-    installation : Simple_installation.t option;
-        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
-    organization : Organization_simple_webhooks.t option;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    enterprise : Enterprise_webhooks.t option;
-        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
-    repository : Repository_webhooks.t;
-        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    alert:Schemas_cfc8bf20.Dependabot_alert.t ->
-    ?installation:Simple_installation.t ->
-    ?organization:Organization_simple_webhooks.t ->
-    ?enterprise:Enterprise_webhooks.t ->
-    repository:Repository_webhooks.t ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Github_api.Webhook_dependabot_alert_dismissed *)
-module Webhook_dependabot_alert_dismissed : sig
-  type t = {
-    action : string;  (** Always ["dismissed"]: [make] sets it. *)
-    alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
-    installation : Simple_installation.t option;
-        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
-    organization : Organization_simple_webhooks.t option;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    enterprise : Enterprise_webhooks.t option;
-        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
-    repository : Repository_webhooks.t;
-        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    alert:Schemas_cfc8bf20.Dependabot_alert.t ->
-    ?installation:Simple_installation.t ->
-    ?organization:Organization_simple_webhooks.t ->
-    ?enterprise:Enterprise_webhooks.t ->
-    repository:Repository_webhooks.t ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** @canonical Github_api.Webhook_dependabot_alert_fixed *)
-module Webhook_dependabot_alert_fixed : sig
-  type t = {
-    action : string;  (** Always ["fixed"]: [make] sets it. *)
-    alert : Schemas_cfc8bf20.Dependabot_alert.t;  (** A Dependabot alert. *)
-    installation : Simple_installation.t option;
-        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
-    organization : Organization_simple_webhooks.t option;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    enterprise : Enterprise_webhooks.t option;
-        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
-    repository : Repository_webhooks.t;
-        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    alert:Schemas_cfc8bf20.Dependabot_alert.t ->
-    ?installation:Simple_installation.t ->
-    ?organization:Organization_simple_webhooks.t ->
-    ?enterprise:Enterprise_webhooks.t ->
-    repository:Repository_webhooks.t ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
 end

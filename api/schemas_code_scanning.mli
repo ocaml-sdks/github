@@ -507,6 +507,25 @@ module Code_scanning_ai_scan_enablement_repository_scan : sig
   (** JSON codec. *)
 end
 
+(** Whether the default branch is rescanned with AI Scan on a weekly schedule. Each scan uses AI credits.
+
+@canonical Github_api.Code_scanning_ai_scan_enablement_scheduled_repository_scan *)
+module Code_scanning_ai_scan_enablement_scheduled_repository_scan : sig
+  type t =
+    | Enabled
+    | Disabled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** AI Scan enablement for a repository.
 
 @canonical Github_api.Code_scanning_ai_scan_enablement *)
@@ -516,6 +535,9 @@ module Code_scanning_ai_scan_enablement : sig
         (** Whether AI Scan on pull requests is enabled for the repository. *)
     repository_scan : Code_scanning_ai_scan_enablement_repository_scan.t option;
         (** Whether the full repository AI Scan is enabled for the repository. *)
+    scheduled_repository_scan :
+      Code_scanning_ai_scan_enablement_scheduled_repository_scan.t option;
+        (** Whether the default branch is rescanned with AI Scan on a weekly schedule. Each scan uses AI credits. *)
   }
 
   val jsont : t Jsont.t
@@ -524,6 +546,8 @@ module Code_scanning_ai_scan_enablement : sig
   val make :
     pr_scan:Code_scanning_ai_scan_enablement_pr_scan.t ->
     ?repository_scan:Code_scanning_ai_scan_enablement_repository_scan.t ->
+    ?scheduled_repository_scan:
+      Code_scanning_ai_scan_enablement_scheduled_repository_scan.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -567,6 +591,25 @@ module Code_scanning_ai_scan_enablement_update_repository_scan : sig
   (** JSON codec. *)
 end
 
+(** Whether to enable or disable rescanning the default branch with AI Scan on a weekly schedule. Each scan uses AI credits. To enable scheduled scans, AI Scan for repositories ([repository_scan]) must already be enabled, or be enabled in the same request.
+
+@canonical Github_api.Code_scanning_ai_scan_enablement_update_scheduled_repository_scan *)
+module Code_scanning_ai_scan_enablement_update_scheduled_repository_scan : sig
+  type t =
+    | Enabled
+    | Disabled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** AI Scan enablement update for a repository.
 
 @canonical Github_api.Code_scanning_ai_scan_enablement_update *)
@@ -577,6 +620,9 @@ module Code_scanning_ai_scan_enablement_update : sig
     repository_scan :
       Code_scanning_ai_scan_enablement_update_repository_scan.t option;
         (** Whether to enable or disable the full repository AI Scan for the repository. *)
+    scheduled_repository_scan :
+      Code_scanning_ai_scan_enablement_update_scheduled_repository_scan.t option;
+        (** Whether to enable or disable rescanning the default branch with AI Scan on a weekly schedule. Each scan uses AI credits. To enable scheduled scans, AI Scan for repositories ([repository_scan]) must already be enabled, or be enabled in the same request. *)
   }
 
   val jsont : t Jsont.t
@@ -585,6 +631,8 @@ module Code_scanning_ai_scan_enablement_update : sig
   val make :
     ?pr_scan:Code_scanning_ai_scan_enablement_update_pr_scan.t ->
     ?repository_scan:Code_scanning_ai_scan_enablement_update_repository_scan.t ->
+    ?scheduled_repository_scan:
+      Code_scanning_ai_scan_enablement_update_scheduled_repository_scan.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

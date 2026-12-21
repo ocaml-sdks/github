@@ -634,6 +634,8 @@ module Dependabot_alert_reachability_reason = struct
     | Reachable_vulnerable_function_called
     | Unreachable_vulnerable_function_not_called
     | Potentially_reachable_unresolved_dynamic_call
+    | Potentially_reachable_vulnerability_not_reviewable
+    | Potentially_reachable_minified_files_function
     | Other of string
 
   let of_string = function
@@ -660,6 +662,10 @@ module Dependabot_alert_reachability_reason = struct
         Unreachable_vulnerable_function_not_called
     | "potentially_reachable_unresolved_dynamic_call" ->
         Potentially_reachable_unresolved_dynamic_call
+    | "potentially_reachable_vulnerability_not_reviewable" ->
+        Potentially_reachable_vulnerability_not_reviewable
+    | "potentially_reachable_minified_files_function" ->
+        Potentially_reachable_minified_files_function
     | s -> Other s
 
   let to_string = function
@@ -686,6 +692,10 @@ module Dependabot_alert_reachability_reason = struct
         "unreachable_vulnerable_function_not_called"
     | Potentially_reachable_unresolved_dynamic_call ->
         "potentially_reachable_unresolved_dynamic_call"
+    | Potentially_reachable_vulnerability_not_reviewable ->
+        "potentially_reachable_vulnerability_not_reviewable"
+    | Potentially_reachable_minified_files_function ->
+        "potentially_reachable_minified_files_function"
     | Other s -> s
 
   let jsont =

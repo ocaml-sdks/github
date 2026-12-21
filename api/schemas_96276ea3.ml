@@ -485,6 +485,160 @@ module Secret_scanning_location_actions_log = struct
     }
 end
 
+module Secret_scanning_custom_pattern_bulk_dry_run_status_status = struct
+  type t =
+    | Pending
+    | In_progress
+    | Completed
+    | Failed
+    | Cancelled
+    | Other of string
+
+  let of_string = function
+    | "pending" -> Pending
+    | "in_progress" -> In_progress
+    | "completed" -> Completed
+    | "failed" -> Failed
+    | "cancelled" -> Cancelled
+    | s -> Other s
+
+  let to_string = function
+    | Pending -> "pending"
+    | In_progress -> "in_progress"
+    | Completed -> "completed"
+    | Failed -> "failed"
+    | Cancelled -> "cancelled"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Secret_scanning_custom_pattern_bulk_dry_run_status_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
+end
+
+module Secret_scanning_custom_pattern_dry_run_result_status = struct
+  type t =
+    | Pending
+    | In_progress
+    | Completed
+    | Failed
+    | Cancelled
+    | Other of string
+
+  let of_string = function
+    | "pending" -> Pending
+    | "in_progress" -> In_progress
+    | "completed" -> Completed
+    | "failed" -> Failed
+    | "cancelled" -> Cancelled
+    | s -> Other s
+
+  let to_string = function
+    | Pending -> "pending"
+    | In_progress -> "in_progress"
+    | Completed -> "completed"
+    | Failed -> "failed"
+    | Cancelled -> "cancelled"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map ~kind:"Secret_scanning_custom_pattern_dry_run_result_status"
+           ~dec:of_string ~enc:to_string Jsont.string))
+end
+
+module Secret_scanning_custom_pattern_dry_run_result = struct
+  type t = {
+    id : int64;
+    name : string;
+    custom_pattern_version : string option;
+    status : Secret_scanning_custom_pattern_dry_run_result_status.t;
+    match_count : int;
+    reason : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Secret_scanning_custom_pattern_dry_run_result"
+           (fun id name custom_pattern_version status match_count reason ->
+             { id; name; custom_pattern_version; status; match_count; reason })
+        |> Jsont.Object.mem "id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.id)
+        |> Jsont.Object.mem "name" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+        |> Jsont.Object.mem "custom_pattern_version" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+               r.custom_pattern_version)
+        |> Jsont.Object.mem "status"
+             Secret_scanning_custom_pattern_dry_run_result_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "match_count" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.match_count)
+        |> Jsont.Object.mem "reason" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reason)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~id ~name ?custom_pattern_version ~status ~match_count ?reason () =
+    { id; name; custom_pattern_version; status; match_count; reason }
+end
+
+module Secret_scanning_custom_pattern_bulk_dry_run_status = struct
+  type t = {
+    dry_run_id : int64;
+    status : Secret_scanning_custom_pattern_bulk_dry_run_status_status.t;
+    total_repos : int;
+    started_at : Ptime.t option;
+    finished_at : Ptime.t option;
+    patterns : Secret_scanning_custom_pattern_dry_run_result.t list;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Secret_scanning_custom_pattern_bulk_dry_run_status"
+           (fun dry_run_id status total_repos started_at finished_at patterns ->
+             {
+               dry_run_id;
+               status;
+               total_repos;
+               started_at;
+               finished_at;
+               patterns;
+             })
+        |> Jsont.Object.mem "dry_run_id"
+             (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
+             ~enc:(fun (r : t) -> r.dry_run_id)
+        |> Jsont.Object.mem "status"
+             Secret_scanning_custom_pattern_bulk_dry_run_status_status.jsont
+             ~enc:(fun (r : t) -> r.status)
+        |> Jsont.Object.mem "total_repos" (Openapi_runtime.lenient 0 Jsont.int)
+             ~dec_absent:0 ~enc:(fun (r : t) -> r.total_repos)
+        |> Jsont.Object.mem "started_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.started_at)
+        |> Jsont.Object.mem "finished_at"
+             (Openapi_runtime.optional Openapi_runtime.date_time)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.finished_at)
+        |> Jsont.Object.mem "patterns"
+             (Openapi_runtime.lenient []
+                (Jsont.list Secret_scanning_custom_pattern_dry_run_result.jsont))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.patterns)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~dry_run_id ~status ~total_repos ?started_at ?finished_at ~patterns
+      () =
+    { dry_run_id; status; total_repos; started_at; finished_at; patterns }
+end
+
 module Secret_scanning_alert_metadata_item = struct
   type t = { key : string; value : string }
 

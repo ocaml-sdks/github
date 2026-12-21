@@ -23,6 +23,20 @@ module Link = Schemas_c6322d4f.Link
 module Milestone = Schemas_f2679e2f.Milestone
 module Milestone_state = Schemas_f2679e2f.Milestone_state
 module Pull_request = Schemas_d8b0f170.Pull_request
+module Pull_request_artifact = Schemas_pulls.Pull_request_artifact
+
+module Pull_request_artifact_creator =
+  Schemas_pulls.Pull_request_artifact_creator
+
+module Pull_request_artifact_updated_by_actor =
+  Schemas_pulls.Pull_request_artifact_updated_by_actor
+
+module Pull_request_artifact_version =
+  Schemas_pulls.Pull_request_artifact_version
+
+module Pull_request_artifact_version_actor =
+  Schemas_pulls.Pull_request_artifact_version_actor
+
 module Pull_request_base = Schemas_d8b0f170.Pull_request_base
 module Pull_request_labels_item = Schemas_d8b0f170.Pull_request_labels_item
 module Pull_request_links = Schemas_c6322d4f.Pull_request_links
@@ -331,6 +345,84 @@ module Update_body : sig
     ?maintainer_can_modify:bool ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response of {!val-get_pull_request_artifact}. *)
+module Get_pull_request_artifact_response : sig
+  type t = {
+    artifact : Pull_request_artifact.t;
+    versions : Pull_request_artifact_version.t list;
+        (** The artifact's retained versions, ordered from newest to oldest. *)
+    has_next_page : bool;
+        (** Whether another page of retained versions is available. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    artifact:Pull_request_artifact.t ->
+    versions:Pull_request_artifact_version.t list ->
+    has_next_page:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The immutable artifact type. Omission defaults to generic on both creation and update. HTML artifacts require embedded_html on every create or update request. *)
+module Create_or_update_pull_request_artifact_body_type : sig
+  type t =
+    | Generic
+    | Embedded_html
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Request body of {!val-create_or_update_pull_request_artifact}. *)
+module Create_or_update_pull_request_artifact_body : sig
+  type t = {
+    type_ : Create_or_update_pull_request_artifact_body_type.t option;
+        (** The immutable artifact type. Omission defaults to generic on both creation and update. HTML artifacts require embedded_html on every create or update request. *)
+    body : string;
+        (** The artifact content in Markdown, or HTML source for embedded_html artifacts. *)
+    commit_oid : string option;
+        (** An optional commit association for the written version. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?type_:Create_or_update_pull_request_artifact_body_type.t ->
+    body:string ->
+    ?commit_oid:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-update_pull_request_artifact}. *)
+module Update_pull_request_artifact_body : sig
+  type t = {
+    body : string option;
+        (** The new artifact content in Markdown, or HTML source for embedded_html artifacts. *)
+    commit_oid : string option;
+        (** A commit association for the new version. When omitted, the new version keeps the previous version's commit association. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?body:string -> ?commit_oid:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1126,6 +1218,149 @@ This endpoint supports the following custom media types. For more information, s
 @param repo The name of the repository without the [.git] extension. The name is not case sensitive.
 
 @param pull_number The number that identifies the pull request. *)
+
+val list_pull_request_artifacts :
+  owner:string ->
+  repo:string ->
+  pull_number:int ->
+  ?commit_oid:string ->
+  ?page:int ->
+  ?per_page:int ->
+  unit ->
+  Pull_request_artifact.t list Openapi_runtime.op
+(** List pull request artifacts.
+
+{b Note:} This endpoint is in public preview and is subject to change.
+
+Lists artifacts attached to a pull request. Authentication is required, including for public repositories. Results are paginated using the [page] and [per_page] parameters and [Link] headers.
+
+By default, returns the newest retained version of each artifact matching the pull request's current head commit. If an artifact has no matching version, returns its newest retained version without a commit association instead. Artifacts with neither are omitted. Both timestamps describe the selected version. Use [all] to select the newest retained version of each artifact regardless of commit.
+
+{b Request:} [GET /repos/{owner}/{repo}/pulls/{pull_number}/artifacts]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param pull_number The number that identifies the pull request.
+
+@param commit_oid [current] (the default) selects the pull request's current head commit. A full commit object ID selects that commit's newest retained version of each artifact, falling back to its newest retained version without a commit association when there is no match. Artifacts with neither are omitted. [all] disables filtering, including artifacts without a commit association.
+
+@param page The page number of the results to fetch. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}."
+
+@param per_page The number of results per page (max 100). For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
+
+val get_pull_request_artifact :
+  owner:string ->
+  repo:string ->
+  pull_number:int ->
+  identifier:string ->
+  ?page:int ->
+  ?per_page:int ->
+  unit ->
+  Get_pull_request_artifact_response.t Openapi_runtime.op
+(** Get a pull request artifact.
+
+{b Note:} This endpoint is in public preview and is subject to change.
+
+Gets any artifact on a pull request by its number, along with a page of its retained versions ordered from newest to oldest. Authentication is required, including for public repositories. Artifacts can only be fetched by number: a value that is not made up only of digits returns [404].
+
+{b Request:} [GET /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param pull_number The number that identifies the pull request.
+
+@param identifier The artifact number or name within the pull request. A value made up only of ASCII digits is an artifact number, and any other value is an artifact name. Each operation describes which forms it accepts.
+
+Names must start with a letter or number, end with a letter, number, or combining mark, and contain only letters, numbers, combining marks, spaces, periods, hyphens, and underscores. Names can be at most 231 characters long.
+
+@param page The page number of the results to fetch. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}."
+
+@param per_page The number of results per page (max 100). For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
+
+val create_or_update_pull_request_artifact :
+  owner:string ->
+  repo:string ->
+  pull_number:int ->
+  identifier:string ->
+  body:Create_or_update_pull_request_artifact_body.t ->
+  unit ->
+  Pull_request_artifact.t Openapi_runtime.op
+(** Create or update a pull request artifact.
+
+{b Note:} This endpoint is in public preview and is subject to change.
+
+Creates or updates the authenticated caller's artifact with the given name on a pull request. Authentication and permission to write pull request artifacts are required. Artifacts can only be created or replaced by name: a value made up only of digits returns [422].
+
+Set [type] to [embedded_html] and provide HTML source in [body] to create or update an HTML artifact. An omitted type defaults to [generic] on both creation and update. The type cannot be changed; omitting it when updating an HTML artifact returns a conflict.
+
+{b Request:} [PUT /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param pull_number The number that identifies the pull request.
+
+@param identifier The artifact number or name within the pull request. A value made up only of ASCII digits is an artifact number, and any other value is an artifact name. Each operation describes which forms it accepts.
+
+Names must start with a letter or number, end with a letter, number, or combining mark, and contain only letters, numbers, combining marks, spaces, periods, hyphens, and underscores. Names can be at most 231 characters long. *)
+
+val update_pull_request_artifact :
+  owner:string ->
+  repo:string ->
+  pull_number:int ->
+  identifier:string ->
+  body:Update_pull_request_artifact_body.t ->
+  unit ->
+  Pull_request_artifact.t Openapi_runtime.op
+(** Update a pull request artifact.
+
+{b Note:} This endpoint is in public preview and is subject to change.
+
+Updates the content or commit association of any artifact on a pull request by its number, or of the authenticated caller's own artifact by its exact name. Each update adds a new version. The caller must have write access. The artifact's name and type cannot be changed.
+
+When updating by name, returns [404] if no artifact matches both the name and creator, or [409] without updating anything if multiple artifacts match.
+
+{b Request:} [PATCH /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param pull_number The number that identifies the pull request.
+
+@param identifier The artifact number or name within the pull request. A value made up only of ASCII digits is an artifact number, and any other value is an artifact name. Each operation describes which forms it accepts.
+
+Names must start with a letter or number, end with a letter, number, or combining mark, and contain only letters, numbers, combining marks, spaces, periods, hyphens, and underscores. Names can be at most 231 characters long. *)
+
+val delete_pull_request_artifact :
+  owner:string ->
+  repo:string ->
+  pull_number:int ->
+  identifier:string ->
+  unit ->
+  unit Openapi_runtime.op
+(** Delete a pull request artifact.
+
+{b Note:} This endpoint is in public preview and is subject to change.
+
+Deletes any artifact on a pull request by its number, or the authenticated caller's own artifact by its exact name. The caller must have write access. When deleting by name, returns [404] if no artifact matches both the name and creator, or [409] without deleting anything if multiple artifacts match.
+
+{b Request:} [DELETE /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param pull_number The number that identifies the pull request.
+
+@param identifier The artifact number or name within the pull request. A value made up only of ASCII digits is an artifact number, and any other value is an artifact name. Each operation describes which forms it accepts.
+
+Names must start with a letter or number, end with a letter, number, or combining mark, and contain only letters, numbers, combining marks, spaces, periods, hyphens, and underscores. Names can be at most 231 characters long. *)
 
 val list_review_comments :
   owner:string ->
