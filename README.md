@@ -24,10 +24,12 @@ The generators, the runtime and the runners are separate projects,
 ## Getting started
 
 The packages are not released yet. Pin them from this repository, from
-openapi-gen and from graphql-gen:
+openapi-gen and graphql-gen, and from navette, whose `navette-kit`
+openapi-gen's runtime uses:
 
 <!-- $MDX skip -->
 ```sh
+opam pin add -n navette-kit.0.1 git+https://github.com/ocaml-sdks/navette.git
 opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git
 opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git
 opam pin add -n git+https://github.com/ocaml-sdks/github.git
@@ -379,7 +381,7 @@ for each package, and every module of the bindings.
 | `github-graphql` | `Github_graphql`, the GraphQL API: a module per type, for graphql-select's typed queries |
 | `github-api-lwt` | `Github_lwt`, which sends REST operations and GraphQL queries with Lwt. Link one of openapi-lwt's backends: `openapi-lwt-curl`, `openapi-lwt-cohttp` or, in JavaScript, `openapi-lwt-js` |
 | `github-api-eio` | `Github_eio`, the same with Eio |
-| `github-api-async` | `Github_async`, the same with Async |
+| `github-api-async` | `Github_async`, the same with Async. Link openapi-async's backend, `openapi-async-curl` |
 | `github-app` | `Github_app`, for GitHub Apps: JWTs, and installation tokens as credentials for the clients; `Github_oauth` (`github-app.oauth`), GitHub's endpoints for user tokens |
 | `github-webhooks` | `Github_webhooks`, for webhooks: the signature check, and the events with their payloads |
 

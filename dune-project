@@ -39,7 +39,7 @@
 (package
  (name github-api-async)
  (synopsis "Run GitHub's REST and GraphQL operations with Async")
- (description "openapi-async (libcurl) with GitHub's base URL, API version, credentials, retry rules and pacing, for REST operations and GraphQL queries.")
+ (description "openapi-async with GitHub's base URL, API version, credentials, retry rules and pacing, for REST operations and GraphQL queries. A program links openapi-async's backend too: openapi-async-curl, with libcurl.")
  (tags (github async))
  (depends (ocaml (>= 5.1)) dune (github-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-async (>= 0.1.0)) (graphql-select-openapi (>= 0.1.0))))
 

@@ -21,7 +21,10 @@ permissions:
 
 # The same commits as in ci.yml.
 env:
-  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#dd7d8011b2b63dac168102333414c2d49629f72a
+  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#951d0c0a4acb628be089f53a879d8fe93b10cf80
+  # navette-kit, which openapi-runtime depends on, is not on opam
+  # either: pinned at a commit, as the version 0.1 that it asks for.
+  NAVETTE_KIT: git+https://github.com/ocaml-sdks/navette.git#8d679b129b5ed3a31637a7dc789bb6cb89d4b86b
   GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#479fb50077dc096eedaac25c3e5e588a8c77d60f
 
 jobs:
@@ -35,6 +38,7 @@ jobs:
       # What gen/update-spec.sh needs: the generators, openapi-gen-diff, and
       # the formatter.
       - run: opam pin add -n "$OPENAPI_GEN"
+      - run: opam pin add -n --yes navette-kit.0.1 "$NAVETTE_KIT"
       - run: opam pin add -n "$GRAPHQL_GEN"
       - run: opam install dune openapi-gen graphql-gen yojson ocamlformat.0.30.0
       - id: update

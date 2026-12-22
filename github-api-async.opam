@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Run GitHub's REST and GraphQL operations with Async"
 description:
-  "openapi-async (libcurl) with GitHub's base URL, API version, credentials, retry rules and pacing, for REST operations and GraphQL queries."
+  "openapi-async with GitHub's base URL, API version, credentials, retry rules and pacing, for REST operations and GraphQL queries. A program links openapi-async's backend too: openapi-async-curl, with libcurl."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
