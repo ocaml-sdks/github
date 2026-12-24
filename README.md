@@ -24,16 +24,18 @@ The generators, the runtime and the runners are separate projects,
 ## Getting started
 
 The packages are not released yet. Pin them from this repository, from
-openapi-gen and graphql-gen, and from navette, whose `navette-kit`
-openapi-gen's runtime uses:
+openapi-gen and graphql-gen, and from navette, whose httpc sends the
+requests:
 
 <!-- $MDX skip -->
 ```sh
-opam pin add -n navette-kit.0.1 git+https://github.com/ocaml-sdks/navette.git
+for p in navette-kit navette-wire httpc httpd navette-lwt navette-eio navette-async; do
+  opam pin add -n $p.0.1 git+https://github.com/ocaml-sdks/navette.git
+done
 opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git
 opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git
 opam pin add -n git+https://github.com/ocaml-sdks/github.git
-opam install github-api-lwt openapi-lwt-curl
+opam install github-api-lwt
 ```
 
 ### Calling the REST API
@@ -45,7 +47,7 @@ Its `dune` file:
 ```dune
 (executable
  (name main)
- (libraries github-api github-api-lwt openapi-lwt-curl lwt.unix))
+ (libraries github-api github-api-lwt lwt.unix))
 ```
 
 and `main.ml`:
@@ -60,8 +62,8 @@ let () =
 ```
 
 `Github_api.Repos.get` describes the request, and `Github_lwt.run`
-sends it and decodes the response, a `Github_api.Full_repository.t`. `openapi-lwt-curl` sends requests with
-libcurl.
+sends it and decodes the response, a `Github_api.Full_repository.t`, with httpc, openapi-lwt's
+default HTTP client.
 
 This client has no token. GitHub serves public data without one, 60
 requests an hour. With a token, the limit is 5,000 an hour, and private
@@ -190,11 +192,13 @@ or no: here a `bool`, where a 404 means no.
 `Github_eio` and `Github_async`, in the packages `github-api-eio` and
 `github-api-async`, have the same functions as `Github_lwt`. With Eio, a
 function returns its result directly, and a client also takes a
-connection, made from the Eio environment's network and clock:
+connection context, made from a switch, which holds its connections, and
+the Eio environment's network and clock:
 
 ```ocaml
 let stars env ~owner ~repo =
-  let conn = Github_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+  Eio.Switch.run @@ fun sw ->
+  let conn = Github_eio.make ~sw ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
   let client = Github_eio.Client.make (Openapi_runner.Headers []) conn in
   let r = Github_eio.run client (Github_api.Repos.get ~owner ~repo ()) in
   r.stargazers_count
@@ -379,9 +383,9 @@ for each package, and every module of the bindings.
 |---|---|
 | `github-api` | `Github_api`, the REST API: a module per group of operations, and a type with a jsont codec for each schema |
 | `github-graphql` | `Github_graphql`, the GraphQL API: a module per type, for graphql-select's typed queries |
-| `github-api-lwt` | `Github_lwt`, which sends REST operations and GraphQL queries with Lwt. Link one of openapi-lwt's backends: `openapi-lwt-curl`, `openapi-lwt-cohttp` or, in JavaScript, `openapi-lwt-js` |
+| `github-api-lwt` | `Github_lwt`, which sends REST operations and GraphQL queries with Lwt. Natively, they go through httpc; in JavaScript, link `openapi-lwt-js` |
 | `github-api-eio` | `Github_eio`, the same with Eio |
-| `github-api-async` | `Github_async`, the same with Async. Link openapi-async's backend, `openapi-async-curl` |
+| `github-api-async` | `Github_async`, the same with Async |
 | `github-app` | `Github_app`, for GitHub Apps: JWTs, and installation tokens as credentials for the clients; `Github_oauth` (`github-app.oauth`), GitHub's endpoints for user tokens |
 | `github-webhooks` | `Github_webhooks`, for webhooks: the signature check, and the events with their payloads |
 

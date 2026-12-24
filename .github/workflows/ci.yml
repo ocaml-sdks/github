@@ -11,10 +11,11 @@ on:
 # bumped with the code that needs it, so that their pushes do not break
 # this build.
 env:
-  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#951d0c0a4acb628be089f53a879d8fe93b10cf80
-  # navette-kit, which openapi-runtime depends on, is not on opam
-  # either: pinned at a commit, as the version 0.1 that it asks for.
-  NAVETTE_KIT: git+https://github.com/ocaml-sdks/navette.git#8d679b129b5ed3a31637a7dc789bb6cb89d4b86b
+  OPENAPI_GEN: git+https://github.com/ocaml-sdks/openapi-gen.git#6500e74e1eb2d4e3d7faf2043a581631e4a426bb
+  # navette's packages, which openapi-gen's runtime and runners depend on,
+  # are not on opam either: pinned at a commit, as the version 0.1 that
+  # they ask for.
+  NAVETTE_KIT: git+https://github.com/ocaml-sdks/navette.git#cfa5d2721f63fee231a308793e2e1016c93c007a
   GRAPHQL_GEN: git+https://github.com/ocaml-sdks/graphql-gen.git#479fb50077dc096eedaac25c3e5e588a8c77d60f
   PACKAGES: ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam ./github-api-eio.opam ./github-api-async.opam ./github-app.opam ./github-webhooks.opam
 
@@ -26,16 +27,17 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "$OPENAPI_GEN"
-      - run: opam pin add -n --yes navette-kit.0.1 "$NAVETTE_KIT"
+      - run: |
+          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" "$NAVETTE_KIT"
+          done
       - run: opam pin add -n "$GRAPHQL_GEN"
       - run: opam install --deps-only --with-test $PACKAGES
       # Not dependencies of a package: gen/gen-api.sh needs the generators and
-      # ocamlformat; the examples link the curl backend and the OAuth
-      # listener, and need mdx; the README's WebCrypto signer is
-      # type-checked too.
-      - run: opam install openapi-gen graphql-gen ocamlformat.0.30.0 openapi-lwt-curl openapi-oauth2-loopback openapi-jwt-webcrypto mdx
+      # ocamlformat; the examples link the OAuth listener, and need mdx;
+      # the README's WebCrypto signer is type-checked too.
+      - run: opam install openapi-gen graphql-gen ocamlformat.0.30.0 openapi-oauth2-loopback openapi-jwt-webcrypto mdx
       # The opam files (generated from dune-project) as opam-repository
       # checks them.
       - run: opam lint *.opam
@@ -81,7 +83,10 @@ jobs:
         with:
           ocaml-compiler: "5.4"
       - run: opam pin add -n "$OPENAPI_GEN"
-      - run: opam pin add -n --yes navette-kit.0.1 "$NAVETTE_KIT"
+      - run: |
+          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" "$NAVETTE_KIT"
+          done
       - run: opam pin add -n "$GRAPHQL_GEN"
       - run: opam install --deps-only --with-test ./github-api.opam ./github-api-lwt.opam ./github-app.opam ./github-webhooks.opam
       - run: opam install js_of_ocaml-compiler openapi-jwt-webcrypto openapi-lwt-js
@@ -107,9 +112,11 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "4.14"
-      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "$OPENAPI_GEN"
-      - run: opam pin add -n --yes navette-kit.0.1 "$NAVETTE_KIT"
+      - run: |
+          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" "$NAVETTE_KIT"
+          done
       - run: opam pin add -n "$GRAPHQL_GEN"
       - run: opam install --deps-only --with-test ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam ./github-app.opam ./github-webhooks.opam
       - run: opam exec -- dune build -p github-api,github-graphql,github-api-lwt,github-app,github-webhooks @install
@@ -124,9 +131,11 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "$OPENAPI_GEN"
-      - run: opam pin add -n --yes navette-kit.0.1 "$NAVETTE_KIT"
+      - run: |
+          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" "$NAVETTE_KIT"
+          done
       - run: opam pin add -n "$GRAPHQL_GEN"
       - run: opam install $PACKAGES
 
@@ -143,9 +152,11 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      - run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - run: opam pin add -n "$OPENAPI_GEN"
-      - run: opam pin add -n --yes navette-kit.0.1 "$NAVETTE_KIT"
+      - run: |
+          for p in navette-kit navette-wire httpc httpd navette-eio navette-lwt navette-async; do
+            opam pin add -n --yes "$p.0.1" "$NAVETTE_KIT"
+          done
       - run: opam pin add -n "$GRAPHQL_GEN"
       - run: opam install --deps-only $PACKAGES
       - run: opam list --installed --columns=name,version

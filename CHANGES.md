@@ -41,8 +41,11 @@ First release.
   (four requests at once, one mutation a second). A client without a
   token reads public data.
 - A codec is built when it is first used, so that a program in
-  JavaScript or WebAssembly links only the codecs that it uses. A
-  program with Async links openapi-async's backend, `openapi-async-curl`.
+  JavaScript or WebAssembly links only the codecs that it uses.
+- The runners send their requests with httpc (ocaml-sdks/navette), which
+  is openapi-gen's default: a native program needs no backend of its own.
+  With Eio, `Github_eio.make` takes a switch, which holds the
+  connections.
 - `github-app`: GitHub Apps. `Github_app.jwt` writes the app's JSON Web
   Token, signed with its private key by a function: openapi-gen's
   `openapi-jwt` natively, `openapi-jwt-webcrypto` in JavaScript and
