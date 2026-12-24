@@ -46,6 +46,9 @@ First release.
   is openapi-gen's default: a native program needs no backend of its own.
   With Eio, `Github_eio.make` takes a switch, which holds the
   connections.
+  Plain http only goes to this machine and its local link, unless the
+  client is made with `~allow_http:true`, as for a mock server on
+  another host.
 - `github-app`: GitHub Apps. `Github_app.jwt` writes the app's JSON Web
   Token, signed with its private key by a function: openapi-gen's
   `openapi-jwt` natively, `openapi-jwt-webcrypto` in JavaScript and
