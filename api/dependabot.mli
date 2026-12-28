@@ -77,6 +77,9 @@ module Dependabot_alert_state = Schemas_cfc8bf20.Dependabot_alert_state
 module Dependabot_alert_with_repository =
   Schemas_dependabot.Dependabot_alert_with_repository
 
+module Dependabot_multi_ecosystem_group_update =
+  Schemas_dependabot.Dependabot_multi_ecosystem_group_update
+
 module Dependabot_public_key = Schemas_dependabot.Dependabot_public_key
 
 module Dependabot_repository_access_details =
@@ -98,6 +101,17 @@ module Dependabot_runner_settings_update_runner_type =
   Schemas_dependabot.Dependabot_runner_settings_update_runner_type
 
 module Dependabot_secret = Schemas_dependabot.Dependabot_secret
+module Dependabot_update_job = Schemas_dependabot.Dependabot_update_job
+
+module Dependabot_update_job_errors_item =
+  Schemas_dependabot.Dependabot_update_job_errors_item
+
+module Dependabot_update_job_status =
+  Schemas_dependabot.Dependabot_update_job_status
+
+module Dependabot_update_job_trigger =
+  Schemas_dependabot.Dependabot_update_job_trigger
+
 module Empty_object = Schemas_a044a305.Empty_object
 
 module Fork_event_forkee_pull_request_creation_policy =
@@ -481,6 +495,29 @@ module Create_or_update_repo_secret_body : sig
   (** JSON codec. *)
 
   val make : ?encrypted_value:string -> ?key_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-trigger_version_update}. *)
+module Trigger_version_update_body : sig
+  type t = {
+    package_ecosystem : string;
+        (** The entry's [package-ecosystem] in [dependabot.yml], for example [npm] or [github-actions]. *)
+    directory : string;
+        (** A directory the entry covers, through its [directory] or [directories]. Use [/] for the repository root. *)
+    target_branch : string option;
+        (** The entry's [target-branch]. Defaults to the repository's default branch. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    package_ecosystem:string ->
+    directory:string ->
+    ?target_branch:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1209,3 +1246,69 @@ OAuth app tokens and personal access tokens (classic) need the [repo] scope to u
 @param repo The name of the repository without the [.git] extension. The name is not case sensitive.
 
 @param secret_name The name of the secret. *)
+
+val trigger_version_update :
+  owner:string ->
+  repo:string ->
+  body:Trigger_version_update_body.t ->
+  unit ->
+  Dependabot_update_job.t Openapi_runtime.op
+(** Trigger a Dependabot version update.
+
+Starts a Dependabot version update for one [dependabot.yml] entry, identified by its package ecosystem, a directory it covers, and its target branch. The job checks every directory of the entry.
+
+If the entry's latest version update job is unfinished or started in the last minute, that job is returned instead of starting a new one.
+
+Entries that belong to a multi-ecosystem group can't be updated on their own. Use "{{:https://docs.github.com/rest/dependabot/updates#trigger-dependabot-version-updates-for-a-multi-ecosystem-group} Trigger Dependabot version updates for a multi-ecosystem group}" instead.
+
+OAuth app tokens and personal access tokens (classic) need the [repo] scope to use this endpoint, or the [public_repo] scope for a public repository.
+
+{b Request:} [POST /repos/{owner}/{repo}/dependabot/updates]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive. *)
+
+val trigger_multi_ecosystem_group_update :
+  owner:string ->
+  repo:string ->
+  group_name:string ->
+  unit ->
+  Dependabot_multi_ecosystem_group_update.t Openapi_runtime.op
+(** Trigger Dependabot version updates for a multi-ecosystem group.
+
+Starts Dependabot version updates for every member of a multi-ecosystem group in [dependabot.yml], together, so the group's combined pull request is created or updated.
+
+If the group's latest jobs are unfinished or started in the last minute, those jobs are returned instead of starting new ones.
+
+OAuth app tokens and personal access tokens (classic) need the [repo] scope to use this endpoint, or the [public_repo] scope for a public repository.
+
+{b Request:} [POST /repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param group_name The name of the multi-ecosystem group, as set under [multi-ecosystem-groups] in [dependabot.yml]. *)
+
+val get_update_job :
+  owner:string ->
+  repo:string ->
+  update_job_id:int64 ->
+  unit ->
+  Dependabot_update_job.t Openapi_runtime.op
+(** Get a Dependabot version update job.
+
+Gets the status of a Dependabot version update job, the pull requests it published, and what it ran against.
+
+Requires write access to the repository, the same as the job's page on GitHub.
+
+OAuth app tokens and personal access tokens (classic) need the [repo] scope to use this endpoint, or the [public_repo] scope for a public repository.
+
+{b Request:} [GET /repos/{owner}/{repo}/dependabot/updates/{update_job_id}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param update_job_id The ID of the Dependabot version update job. You can find this at the end of the URL for the job on GitHub, or in the [job_id] field of the job. *)

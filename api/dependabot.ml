@@ -75,6 +75,9 @@ module Dependabot_alert_state = Schemas_cfc8bf20.Dependabot_alert_state
 module Dependabot_alert_with_repository =
   Schemas_dependabot.Dependabot_alert_with_repository
 
+module Dependabot_multi_ecosystem_group_update =
+  Schemas_dependabot.Dependabot_multi_ecosystem_group_update
+
 module Dependabot_public_key = Schemas_dependabot.Dependabot_public_key
 
 module Dependabot_repository_access_details =
@@ -96,6 +99,17 @@ module Dependabot_runner_settings_update_runner_type =
   Schemas_dependabot.Dependabot_runner_settings_update_runner_type
 
 module Dependabot_secret = Schemas_dependabot.Dependabot_secret
+module Dependabot_update_job = Schemas_dependabot.Dependabot_update_job
+
+module Dependabot_update_job_errors_item =
+  Schemas_dependabot.Dependabot_update_job_errors_item
+
+module Dependabot_update_job_status =
+  Schemas_dependabot.Dependabot_update_job_status
+
+module Dependabot_update_job_trigger =
+  Schemas_dependabot.Dependabot_update_job_trigger
+
 module Empty_object = Schemas_a044a305.Empty_object
 
 module Fork_event_forkee_pull_request_creation_policy =
@@ -597,6 +611,34 @@ module Create_or_update_repo_secret_body = struct
   let make ?encrypted_value ?key_id () = { encrypted_value; key_id }
 end
 
+module Trigger_version_update_body = struct
+  type t = {
+    package_ecosystem : string;
+    directory : string;
+    target_branch : string option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Trigger_version_update_body"
+           (fun package_ecosystem directory target_branch ->
+             { package_ecosystem; directory; target_branch })
+        |> Jsont.Object.mem "package_ecosystem"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.package_ecosystem)
+        |> Jsont.Object.mem "directory"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.directory)
+        |> Jsont.Object.mem "target_branch" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.target_branch)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~package_ecosystem ~directory ?target_branch () =
+    { package_ecosystem; directory; target_branch }
+end
+
 let list_alerts_for_enterprise ~enterprise ?classification ?state ?severity
     ?ecosystem ?package ?epss_percentage ?has ?assignee ?scope ?relationship
     ?sort ?direction ?before ?after ?per_page () =
@@ -1096,3 +1138,46 @@ let delete_repo_secret ~owner ~repo ~secret_name () =
            Openapi_runtime.path_segment (Stdlib.Fun.id secret_name);
          ])
     ~response:Openapi_runtime.Empty ()
+
+let trigger_version_update ~owner ~repo ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/dependabot/updates";
+         ])
+    ~body:(Openapi_runtime.Json_body (Trigger_version_update_body.jsont, body))
+    ~response:(Openapi_runtime.Json Dependabot_update_job.jsont) ()
+
+let trigger_multi_ecosystem_group_update ~owner ~repo ~group_name () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/dependabot/updates/multi-ecosystem-groups/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id group_name);
+         ])
+    ~response:
+      (Openapi_runtime.Json Dependabot_multi_ecosystem_group_update.jsont) ()
+
+let get_update_job ~owner ~repo ~update_job_id () =
+  Openapi_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/repos/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id owner);
+           "/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id repo);
+           "/dependabot/updates/";
+           Openapi_runtime.path_segment (Stdlib.Int64.to_string update_job_id);
+         ])
+    ~response:(Openapi_runtime.Json Dependabot_update_job.jsont) ()

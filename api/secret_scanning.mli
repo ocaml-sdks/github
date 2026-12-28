@@ -15,6 +15,9 @@ module Secret_scanning_alert_metadata_item =
 module Secret_scanning_alert_resolution =
   Schemas_secret_scanning.Secret_scanning_alert_resolution
 
+module Secret_scanning_alert_resolution_response =
+  Schemas_secret_scanning.Secret_scanning_alert_resolution_response
+
 module Secret_scanning_alert_state =
   Schemas_secret_scanning.Secret_scanning_alert_state
 
@@ -27,6 +30,18 @@ module Secret_scanning_alert_with_metadata =
 module Secret_scanning_custom_pattern =
   Schemas_secret_scanning.Secret_scanning_custom_pattern
 
+module Secret_scanning_custom_pattern_bulk_dry_run_status =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_bulk_dry_run_status
+
+module Secret_scanning_custom_pattern_bulk_dry_run_status_status =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_bulk_dry_run_status_status
+
+module Secret_scanning_custom_pattern_dry_run_result =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_dry_run_result
+
+module Secret_scanning_custom_pattern_dry_run_result_status =
+  Schemas_96276ea3.Secret_scanning_custom_pattern_dry_run_result_status
+
 module Secret_scanning_custom_pattern_state =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_state
 
@@ -36,11 +51,21 @@ module Secret_scanning_custom_pattern_to_create =
 module Secret_scanning_custom_pattern_to_delete =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_to_delete
 
+module Secret_scanning_custom_pattern_to_dry_run =
+  Schemas_secret_scanning.Secret_scanning_custom_pattern_to_dry_run
+
 module Secret_scanning_custom_pattern_to_update =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_to_update
 
 module Secret_scanning_custom_pattern_with_dry_run =
   Schemas_secret_scanning.Secret_scanning_custom_pattern_with_dry_run
+
+module Secret_scanning_custom_pattern_with_dry_run_dry_run =
+  Schemas_secret_scanning.Secret_scanning_custom_pattern_with_dry_run_dry_run
+
+module Secret_scanning_custom_pattern_with_dry_run_dry_run_status =
+  Schemas_secret_scanning
+  .Secret_scanning_custom_pattern_with_dry_run_dry_run_status
 
 module Secret_scanning_first_detected_location =
   Schemas_secret_scanning.Secret_scanning_first_detected_location
@@ -213,6 +238,26 @@ module Push_protection : sig
   (** JSON codec. *)
 end
 
+(** Type of the [dry_run_status] parameter of {!val-list_org_custom_patterns} and {!val-list_repo_custom_patterns}. *)
+module Dry_run_status : sig
+  type t =
+    | Pending
+    | In_progress
+    | Completed
+    | Failed
+    | Cancelled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [sort] parameter of {!val-list_org_custom_patterns} and {!val-list_repo_custom_patterns}. *)
 module List_sort : sig
   type t =
@@ -297,6 +342,56 @@ module Bulk_delete_org_custom_patterns_body : sig
       Bulk_delete_org_custom_patterns_body_post_delete_action.t ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-bulk_dry_run_org_custom_patterns}. *)
+module Bulk_dry_run_org_custom_patterns_body : sig
+  type t = {
+    patterns : Secret_scanning_custom_pattern_to_dry_run.t list;
+        (** The list of custom patterns to dry run (maximum 100). *)
+    selected_repository_ids : int64 list option;
+        (** The IDs of the repositories to dry run the patterns against (minimum 1, maximum 10). If omitted, the dry run covers all repositories in the organization. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    patterns:Secret_scanning_custom_pattern_to_dry_run.t list ->
+    ?selected_repository_ids:int64 list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response of {!val-bulk_dry_run_org_custom_patterns}. *)
+module Bulk_dry_run_org_custom_patterns_response : sig
+  type t = {
+    dry_run_id : int64;  (** The ID of the dry run that was started. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : dry_run_id:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response of {!val-cancel_bulk_dry_run_org_custom_patterns}. *)
+module Cancel_bulk_dry_run_org_custom_patterns_response : sig
+  type t = {
+    dry_run_id : int64;  (** The ID of the dry run that is being cancelled. *)
+    status : string;
+        (** The status of the dry run. Always [cancelling].
+
+Always ["cancelling"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : dry_run_id:int64 -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -400,10 +495,10 @@ module Update_org_pattern_configs_body : sig
     provider_pattern_settings :
       Update_org_pattern_configs_body_provider_pattern_settings_item.t list
       option;
-        (** Pattern settings for provider patterns. *)
+        (** Settings for provider patterns. [token_type] and [push_protection_setting] are required for each pattern. *)
     custom_pattern_settings :
       Update_org_pattern_configs_body_custom_pattern_settings_item.t list option;
-        (** Pattern settings for custom patterns. *)
+        (** Settings for custom patterns. [token_type], [push_protection_setting], and a non-empty [custom_pattern_version] are required for each pattern. *)
   }
 
   val jsont : t Jsont.t
@@ -500,6 +595,39 @@ module Bulk_delete_repo_custom_patterns_body =
   Bulk_delete_org_custom_patterns_body
 (** Request body of {!val-bulk_delete_repo_custom_patterns}. *)
 
+(** Request body of {!val-bulk_dry_run_repo_custom_patterns}. *)
+module Bulk_dry_run_repo_custom_patterns_body : sig
+  type t = {
+    patterns : Secret_scanning_custom_pattern_to_dry_run.t list;
+        (** The list of custom patterns to dry run (maximum 100). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    patterns:Secret_scanning_custom_pattern_to_dry_run.t list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response of {!val-bulk_dry_run_repo_custom_patterns}. *)
+module Bulk_dry_run_repo_custom_patterns_response : sig
+  type t = {
+    dry_run_id : int64;
+        (** The ID of the repository dry-run scan that was started. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : dry_run_id:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Cancel_bulk_dry_run_repo_custom_patterns_response =
+  Cancel_bulk_dry_run_org_custom_patterns_response
+(** Response of {!val-cancel_bulk_dry_run_repo_custom_patterns}. *)
+
 (** Request body of {!val-create_push_protection_bypass}. *)
 module Create_push_protection_bypass_body : sig
   type t = {
@@ -570,7 +698,7 @@ OAuth app tokens and personal access tokens (classic) need the [repo] or [securi
 
 @param providers A comma-separated list of provider slugs to filter by. Provider slugs use lowercase with underscores (e.g., [github_secret_scanning], [clojars]). You can find the provider slug in the [provider_slug] field of each alert. Cannot be combined with the [exclude_providers] parameter.
 
-@param resolution A comma-separated list of resolutions. Only secret scanning alerts with one of these resolutions are listed. Valid resolutions are [false_positive], [wont_fix], [revoked], [pattern_edited], [pattern_deleted] or [used_in_tests].
+@param resolution A comma-separated list of resolutions. Only secret scanning alerts with one of these resolutions are listed. Valid resolutions are [false_positive], [wont_fix], [revoked], [used_in_tests], [pattern_edited], [pattern_deleted], or [hidden_by_config].
 
 @param assignee Filters alerts by assignee. Use [*] to get all assigned alerts, [none] to get all unassigned alerts, or a GitHub username to get alerts assigned to a specific user.
 
@@ -604,6 +732,7 @@ val list_org_custom_patterns :
   org:string ->
   ?state:List_state.t ->
   ?push_protection:Push_protection.t ->
+  ?dry_run_status:Dry_run_status.t ->
   ?sort:List_sort.t ->
   ?direction:Direction.t ->
   ?before:string ->
@@ -624,6 +753,8 @@ Personal access tokens (classic) need the [read:org] scope to use this endpoint.
 @param state Filter custom patterns by state. When absent, returns patterns in all states.
 
 @param push_protection Filter custom patterns by whether push protection is enabled. When absent, returns patterns regardless of push protection status.
+
+@param dry_run_status Filter custom patterns by the status of their dry run. When absent, returns patterns regardless of dry run status.
 
 @param sort The property to sort the results by.
 
@@ -662,6 +793,59 @@ Personal access tokens (classic) need the [write:org] scope to use this endpoint
 {b Request:} [DELETE /orgs/{org}/secret-scanning/custom-patterns]
 
 @param org The organization name. The name is not case sensitive. *)
+
+val bulk_dry_run_org_custom_patterns :
+  org:string ->
+  body:Bulk_dry_run_org_custom_patterns_body.t ->
+  unit ->
+  Bulk_dry_run_org_custom_patterns_response.t Openapi_runtime.op
+(** Bulk dry run organization custom patterns.
+
+Starts a dry run for several unpublished secret scanning custom patterns in an organization. The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started.
+
+If [selected_repository_ids] is omitted, the dry run covers all repositories in the organization. Repositories that do not belong to the organization, or that do not have secret scanning enabled, are ignored.
+
+Personal access tokens (classic) need the [write:org] scope to use this endpoint.
+
+{b Request:} [POST /orgs/{org}/secret-scanning/custom-patterns/dry-runs]
+
+@param org The organization name. The name is not case sensitive. *)
+
+val get_bulk_dry_run_org_custom_patterns :
+  org:string ->
+  dry_run_id:int64 ->
+  unit ->
+  Secret_scanning_custom_pattern_bulk_dry_run_status.t Openapi_runtime.op
+(** Get bulk dry run status for organization custom patterns.
+
+Gets the status of a bulk dry run of secret scanning custom patterns in an organization, as well as the dry run result for each custom pattern in the run.
+
+Personal access tokens (classic) need the [read:org] scope to use this endpoint.
+
+{b Request:} [GET /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}]
+
+@param org The organization name. The name is not case sensitive.
+
+@param dry_run_id The ID of the dry run, as returned when the dry run was started. *)
+
+val cancel_bulk_dry_run_org_custom_patterns :
+  org:string ->
+  dry_run_id:int64 ->
+  unit ->
+  Cancel_bulk_dry_run_org_custom_patterns_response.t Openapi_runtime.op
+(** Cancel bulk dry run for organization custom patterns.
+
+Cancels a bulk dry run of secret scanning custom patterns in an organization. Cancellation is asynchronous: the response has a [status] of [cancelling] while the dry run is being stopped.
+
+A dry run that has already completed or been cancelled cannot be cancelled.
+
+Personal access tokens (classic) need the [write:org] scope to use this endpoint.
+
+{b Request:} [DELETE /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}]
+
+@param org The organization name. The name is not case sensitive.
+
+@param dry_run_id The ID of the dry run, as returned when the dry run was started. *)
 
 val update_org_custom_pattern :
   org:string ->
@@ -704,6 +888,10 @@ val update_org_pattern_configs :
 
 Updates the secret scanning pattern configurations for an organization.
 
+At least one of [provider_pattern_settings] or [custom_pattern_settings] must be a non-empty array.
+
+Omit [pattern_config_version] when creating a configuration. When updating an existing configuration, provide its current [pattern_config_version].
+
 Personal access tokens (classic) need the [write:org] scope to use this endpoint.
 
 {b Request:} [PATCH /orgs/{org}/secret-scanning/pattern-configurations]
@@ -739,7 +927,7 @@ val list_alerts_for_repo :
 
 Lists secret scanning alerts for an eligible repository, from newest to oldest.
 
-The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
 OAuth app tokens and personal access tokens (classic) need the [repo] or [security_events] scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the [public_repo] scope instead.
 
@@ -759,7 +947,7 @@ OAuth app tokens and personal access tokens (classic) need the [repo] or [securi
 
 @param providers A comma-separated list of provider slugs to filter by. Provider slugs use lowercase with underscores (e.g., [github_secret_scanning], [clojars]). You can find the provider slug in the [provider_slug] field of each alert. Cannot be combined with the [exclude_providers] parameter.
 
-@param resolution A comma-separated list of resolutions. Only secret scanning alerts with one of these resolutions are listed. Valid resolutions are [false_positive], [wont_fix], [revoked], [pattern_edited], [pattern_deleted] or [used_in_tests].
+@param resolution A comma-separated list of resolutions. Only secret scanning alerts with one of these resolutions are listed. Valid resolutions are [false_positive], [wont_fix], [revoked], [used_in_tests], [pattern_edited], [pattern_deleted], or [hidden_by_config].
 
 @param assignee Filters alerts by assignee. Use [*] to get all assigned alerts, [none] to get all unassigned alerts, or a GitHub username to get alerts assigned to a specific user.
 
@@ -800,7 +988,7 @@ val get_alert :
 
 Gets a single secret scanning alert detected in an eligible repository.
 
-The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
 OAuth app tokens and personal access tokens (classic) need the [repo] or [security_events] scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the [public_repo] scope instead.
 
@@ -827,7 +1015,9 @@ Updates the status of a secret scanning alert in an eligible repository.
 
 You can also use this endpoint to assign or unassign an alert to a user who has write access to the repository.
 
-The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+The response omits [metadata]. To retrieve available metadata, use {{:https://docs.github.com/rest/secret-scanning/secret-scanning#get-a-secret-scanning-alert} Get a secret scanning alert}.
+
+The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view and resolve secret scanning alerts.
 
 OAuth app tokens and personal access tokens (classic) need the [repo] or [security_events] scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the [public_repo] scope instead.
 
@@ -853,7 +1043,7 @@ val list_locations_for_alert :
 
 Lists all locations for a given secret scanning alert for an eligible repository.
 
-The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
 OAuth app tokens and personal access tokens (classic) need the [repo] or [security_events] scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the [public_repo] scope instead.
 
@@ -874,6 +1064,7 @@ val list_repo_custom_patterns :
   repo:string ->
   ?state:List_state.t ->
   ?push_protection:Push_protection.t ->
+  ?dry_run_status:Dry_run_status.t ->
   ?sort:List_sort.t ->
   ?direction:Direction.t ->
   ?before:string ->
@@ -898,6 +1089,8 @@ Fine-grained access tokens require the [administration:write] repository permiss
 @param state Filter custom patterns by state. When absent, returns patterns in all states.
 
 @param push_protection Filter custom patterns by whether push protection is enabled. When absent, returns patterns regardless of push protection status.
+
+@param dry_run_status Filter custom patterns by the status of their dry run. When absent, returns patterns regardless of dry run status.
 
 @param sort The property to sort the results by.
 
@@ -946,6 +1139,72 @@ Fine-grained access tokens require the [administration:write] repository permiss
 @param owner The account owner of the repository. The name is not case sensitive.
 
 @param repo The name of the repository without the [.git] extension. The name is not case sensitive. *)
+
+val bulk_dry_run_repo_custom_patterns :
+  owner:string ->
+  repo:string ->
+  body:Bulk_dry_run_repo_custom_patterns_body.t ->
+  unit ->
+  Bulk_dry_run_repo_custom_patterns_response.t Openapi_runtime.op
+(** Bulk dry run repository custom patterns.
+
+Starts a dry run for several unpublished secret scanning custom patterns in a repository. The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started.
+
+OAuth app tokens and personal access tokens (classic) need the [repo] scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the [public_repo] scope instead.
+
+Fine-grained access tokens require the [administration:write] repository permission.
+
+{b Request:} [POST /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive. *)
+
+val get_bulk_dry_run_repo_custom_patterns :
+  owner:string ->
+  repo:string ->
+  dry_run_id:int64 ->
+  unit ->
+  Secret_scanning_custom_pattern_bulk_dry_run_status.t Openapi_runtime.op
+(** Get bulk dry run status for repository custom patterns.
+
+Gets the status of a bulk dry run of secret scanning custom patterns in a repository, as well as the dry run result for each custom pattern in the run.
+
+OAuth app tokens and personal access tokens (classic) need the [repo] scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the [public_repo] scope instead.
+
+Fine-grained access tokens require the [administration:write] repository permission.
+
+{b Request:} [GET /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param dry_run_id The ID of the dry run, as returned when the dry run was started. *)
+
+val cancel_bulk_dry_run_repo_custom_patterns :
+  owner:string ->
+  repo:string ->
+  dry_run_id:int64 ->
+  unit ->
+  Cancel_bulk_dry_run_repo_custom_patterns_response.t Openapi_runtime.op
+(** Cancel bulk dry run for repository custom patterns.
+
+Cancels a bulk dry run of secret scanning custom patterns in a repository. Cancellation is asynchronous: the response has a [status] of [cancelling] while the dry run is being stopped.
+
+A dry run that has already completed or been cancelled cannot be cancelled.
+
+OAuth app tokens and personal access tokens (classic) need the [repo] scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the [public_repo] scope instead.
+
+Fine-grained access tokens require the [administration:write] repository permission.
+
+{b Request:} [DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}]
+
+@param owner The account owner of the repository. The name is not case sensitive.
+
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param dry_run_id The ID of the dry run, as returned when the dry run was started. *)
 
 val update_repo_custom_pattern :
   owner:string ->
@@ -998,6 +1257,8 @@ val get_scan_history :
 (** Get secret scanning scan history for a repository.
 
 Lists the latest default incremental and backfill scans by type for a repository.
+
+Each custom pattern backfill appears as a single entry in [custom_pattern_backfill_scans] with [type] set to [mixed]. Its status covers all scanned content types.
 
 {b Note:} This endpoint requires {{:https://docs.github.com/get-started/learning-about-github/about-github-advanced-security} GitHub Advanced Security}.
 

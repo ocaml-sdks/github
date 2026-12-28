@@ -2,6 +2,497 @@
 
 [@@@warning "-30"]
 
+module Webhook_delete = struct
+  type t = {
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+    installation : Schemas_webhooks.Simple_installation.t option;
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+    pusher_type : string;
+    ref : string;
+    ref_type : Schemas_webhooks.Webhook_delete_ref_type.t;
+    repository : Schemas_webhooks.Repository_webhooks.t;
+    sender : Schemas_9dead1de.Simple_user.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_delete"
+           (fun
+             enterprise
+             installation
+             organization
+             pusher_type
+             ref
+             ref_type
+             repository
+             sender
+           ->
+             {
+               enterprise;
+               installation;
+               organization;
+               pusher_type;
+               ref;
+               ref_type;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "pusher_type"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.pusher_type)
+        |> Jsont.Object.mem "ref" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.ref)
+        |> Jsont.Object.mem "ref_type"
+             Schemas_webhooks.Webhook_delete_ref_type.jsont ~enc:(fun (r : t) ->
+               r.ref_type)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?enterprise ?installation ?organization ~pusher_type ~ref ~ref_type
+      ~repository ~sender () =
+    {
+      enterprise;
+      installation;
+      organization;
+      pusher_type;
+      ref;
+      ref_type;
+      repository;
+      sender;
+    }
+end
+
+module Webhook_dependabot_alert_assignees_changed = struct
+  type t = {
+    action : string;
+    alert : Schemas_cfc8bf20.Dependabot_alert.t;
+    installation : Schemas_webhooks.Simple_installation.t option;
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+    repository : Schemas_webhooks.Repository_webhooks.t;
+    sender : Schemas_9dead1de.Simple_user.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_dependabot_alert_assignees_changed"
+           (fun
+             action
+             alert
+             installation
+             organization
+             enterprise
+             repository
+             sender
+           ->
+             {
+               action;
+               alert;
+               installation;
+               organization;
+               enterprise;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "alert" Schemas_cfc8bf20.Dependabot_alert.jsont
+             ~enc:(fun (r : t) -> r.alert)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~alert ?installation ?organization ?enterprise ~repository ~sender ()
+      =
+    {
+      action = "assignees_changed";
+      alert;
+      installation;
+      organization;
+      enterprise;
+      repository;
+      sender;
+    }
+end
+
+module Webhook_dependabot_alert_auto_dismissed = struct
+  type t = {
+    action : string;
+    alert : Schemas_cfc8bf20.Dependabot_alert.t;
+    installation : Schemas_webhooks.Simple_installation.t option;
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+    repository : Schemas_webhooks.Repository_webhooks.t;
+    sender : Schemas_9dead1de.Simple_user.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_dependabot_alert_auto_dismissed"
+           (fun
+             action
+             alert
+             installation
+             organization
+             enterprise
+             repository
+             sender
+           ->
+             {
+               action;
+               alert;
+               installation;
+               organization;
+               enterprise;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "alert" Schemas_cfc8bf20.Dependabot_alert.jsont
+             ~enc:(fun (r : t) -> r.alert)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~alert ?installation ?organization ?enterprise ~repository ~sender ()
+      =
+    {
+      action = "auto_dismissed";
+      alert;
+      installation;
+      organization;
+      enterprise;
+      repository;
+      sender;
+    }
+end
+
+module Webhook_dependabot_alert_auto_reopened = struct
+  type t = {
+    action : string;
+    alert : Schemas_cfc8bf20.Dependabot_alert.t;
+    installation : Schemas_webhooks.Simple_installation.t option;
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+    repository : Schemas_webhooks.Repository_webhooks.t;
+    sender : Schemas_9dead1de.Simple_user.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_dependabot_alert_auto_reopened"
+           (fun
+             action
+             alert
+             installation
+             organization
+             enterprise
+             repository
+             sender
+           ->
+             {
+               action;
+               alert;
+               installation;
+               organization;
+               enterprise;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "alert" Schemas_cfc8bf20.Dependabot_alert.jsont
+             ~enc:(fun (r : t) -> r.alert)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~alert ?installation ?organization ?enterprise ~repository ~sender ()
+      =
+    {
+      action = "auto_reopened";
+      alert;
+      installation;
+      organization;
+      enterprise;
+      repository;
+      sender;
+    }
+end
+
+module Webhook_dependabot_alert_created = struct
+  type t = {
+    action : string;
+    alert : Schemas_cfc8bf20.Dependabot_alert.t;
+    installation : Schemas_webhooks.Simple_installation.t option;
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+    repository : Schemas_webhooks.Repository_webhooks.t;
+    sender : Schemas_9dead1de.Simple_user.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_dependabot_alert_created"
+           (fun
+             action
+             alert
+             installation
+             organization
+             enterprise
+             repository
+             sender
+           ->
+             {
+               action;
+               alert;
+               installation;
+               organization;
+               enterprise;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "alert" Schemas_cfc8bf20.Dependabot_alert.jsont
+             ~enc:(fun (r : t) -> r.alert)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~alert ?installation ?organization ?enterprise ~repository ~sender ()
+      =
+    {
+      action = "created";
+      alert;
+      installation;
+      organization;
+      enterprise;
+      repository;
+      sender;
+    }
+end
+
+module Webhook_dependabot_alert_dismissed = struct
+  type t = {
+    action : string;
+    alert : Schemas_cfc8bf20.Dependabot_alert.t;
+    installation : Schemas_webhooks.Simple_installation.t option;
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+    repository : Schemas_webhooks.Repository_webhooks.t;
+    sender : Schemas_9dead1de.Simple_user.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_dependabot_alert_dismissed"
+           (fun
+             action
+             alert
+             installation
+             organization
+             enterprise
+             repository
+             sender
+           ->
+             {
+               action;
+               alert;
+               installation;
+               organization;
+               enterprise;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "alert" Schemas_cfc8bf20.Dependabot_alert.jsont
+             ~enc:(fun (r : t) -> r.alert)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~alert ?installation ?organization ?enterprise ~repository ~sender ()
+      =
+    {
+      action = "dismissed";
+      alert;
+      installation;
+      organization;
+      enterprise;
+      repository;
+      sender;
+    }
+end
+
+module Webhook_dependabot_alert_fixed = struct
+  type t = {
+    action : string;
+    alert : Schemas_cfc8bf20.Dependabot_alert.t;
+    installation : Schemas_webhooks.Simple_installation.t option;
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+    repository : Schemas_webhooks.Repository_webhooks.t;
+    sender : Schemas_9dead1de.Simple_user.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_dependabot_alert_fixed"
+           (fun
+             action
+             alert
+             installation
+             organization
+             enterprise
+             repository
+             sender
+           ->
+             {
+               action;
+               alert;
+               installation;
+               organization;
+               enterprise;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "alert" Schemas_cfc8bf20.Dependabot_alert.jsont
+             ~enc:(fun (r : t) -> r.alert)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~alert ?installation ?organization ?enterprise ~repository ~sender ()
+      =
+    {
+      action = "fixed";
+      alert;
+      installation;
+      organization;
+      enterprise;
+      repository;
+      sender;
+    }
+end
+
 module Webhook_dependabot_alert_reintroduced = struct
   type t = {
     action : string;
@@ -9806,487 +10297,6 @@ module Webhook_installation_created = struct
       ?requester ~sender () =
     {
       action = "created";
-      enterprise;
-      installation;
-      organization;
-      repositories;
-      repository;
-      requester;
-      sender;
-    }
-end
-
-module Webhook_installation_deleted = struct
-  type t = {
-    action : string;
-    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
-    installation : Schemas_a1d62ef6.Installation.t;
-    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
-    repositories : Webhooks_repositories_item.t list option;
-    repository : Schemas_webhooks.Repository_webhooks.t option;
-    requester : Jsont.json option;
-    sender : Schemas_9dead1de.Simple_user.t;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Webhook_installation_deleted"
-           (fun
-             action
-             enterprise
-             installation
-             organization
-             repositories
-             repository
-             requester
-             sender
-           ->
-             {
-               action;
-               enterprise;
-               installation;
-               organization;
-               repositories;
-               repository;
-               requester;
-               sender;
-             })
-        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-        |> Jsont.Object.mem "enterprise"
-             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.enterprise)
-        |> Jsont.Object.mem "installation" Schemas_a1d62ef6.Installation.jsont
-             ~enc:(fun (r : t) -> r.installation)
-        |> Jsont.Object.mem "organization"
-             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.organization)
-        |> Jsont.Object.mem "repositories"
-             (Jsont.option (Jsont.list Webhooks_repositories_item.jsont))
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.repositories)
-        |> Jsont.Object.mem "repository"
-             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.repository)
-        |> Jsont.Object.mem "requester" (Jsont.option Jsont.json)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.requester)
-        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-             ~enc:(fun (r : t) -> r.sender)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?enterprise ~installation ?organization ?repositories ?repository
-      ?requester ~sender () =
-    {
-      action = "deleted";
-      enterprise;
-      installation;
-      organization;
-      repositories;
-      repository;
-      requester;
-      sender;
-    }
-end
-
-module Webhook_installation_new_permissions_accepted = struct
-  type t = {
-    action : string;
-    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
-    installation : Schemas_a1d62ef6.Installation.t;
-    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
-    repositories : Webhooks_repositories_item.t list option;
-    repository : Schemas_webhooks.Repository_webhooks.t option;
-    requester : Jsont.json option;
-    sender : Schemas_9dead1de.Simple_user.t;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Webhook_installation_new_permissions_accepted"
-           (fun
-             action
-             enterprise
-             installation
-             organization
-             repositories
-             repository
-             requester
-             sender
-           ->
-             {
-               action;
-               enterprise;
-               installation;
-               organization;
-               repositories;
-               repository;
-               requester;
-               sender;
-             })
-        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-        |> Jsont.Object.mem "enterprise"
-             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.enterprise)
-        |> Jsont.Object.mem "installation" Schemas_a1d62ef6.Installation.jsont
-             ~enc:(fun (r : t) -> r.installation)
-        |> Jsont.Object.mem "organization"
-             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.organization)
-        |> Jsont.Object.mem "repositories"
-             (Jsont.option (Jsont.list Webhooks_repositories_item.jsont))
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.repositories)
-        |> Jsont.Object.mem "repository"
-             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.repository)
-        |> Jsont.Object.mem "requester" (Jsont.option Jsont.json)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.requester)
-        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-             ~enc:(fun (r : t) -> r.sender)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?enterprise ~installation ?organization ?repositories ?repository
-      ?requester ~sender () =
-    {
-      action = "new_permissions_accepted";
-      enterprise;
-      installation;
-      organization;
-      repositories;
-      repository;
-      requester;
-      sender;
-    }
-end
-
-module Webhook_installation_repositories_added_repositories_removed_item =
-struct
-  type t = {
-    full_name : string option;
-    id : int64 option;
-    name : string option;
-    node_id : string option;
-    private_ : bool option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Webhook_installation_repositories_added_repositories_removed_item"
-           (fun full_name id name node_id private_ ->
-             { full_name; id; name; node_id; private_ })
-        |> Jsont.Object.mem "full_name" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.full_name)
-        |> Jsont.Object.mem "id" (Jsont.option Openapi_runtime.int64)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.id)
-        |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.name)
-        |> Jsont.Object.mem "node_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.node_id)
-        |> Jsont.Object.mem "private" (Jsont.option Jsont.bool)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.private_)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?full_name ?id ?name ?node_id ?private_ () =
-    { full_name; id; name; node_id; private_ }
-end
-
-module Webhooks_repository_selection = struct
-  type t = All | Selected | Other of string
-
-  let of_string = function
-    | "all" -> All
-    | "selected" -> Selected
-    | s -> Other s
-
-  let to_string = function
-    | All -> "all"
-    | Selected -> "selected"
-    | Other s -> s
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.map ~kind:"Webhooks_repository_selection" ~dec:of_string
-           ~enc:to_string Jsont.string))
-end
-
-module Webhook_installation_repositories_added = struct
-  type t = {
-    action : string;
-    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
-    installation : Schemas_a1d62ef6.Installation.t;
-    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
-    repositories_added : Webhooks_repositories_item.t list;
-    repositories_removed :
-      Webhook_installation_repositories_added_repositories_removed_item.t list;
-    repository : Schemas_webhooks.Repository_webhooks.t option;
-    repository_selection : Webhooks_repository_selection.t;
-    requester : Webhooks_user.t option;
-    sender : Schemas_9dead1de.Simple_user.t;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Webhook_installation_repositories_added"
-           (fun
-             action
-             enterprise
-             installation
-             organization
-             repositories_added
-             repositories_removed
-             repository
-             repository_selection
-             requester
-             sender
-           ->
-             {
-               action;
-               enterprise;
-               installation;
-               organization;
-               repositories_added;
-               repositories_removed;
-               repository;
-               repository_selection;
-               requester;
-               sender;
-             })
-        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-        |> Jsont.Object.mem "enterprise"
-             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.enterprise)
-        |> Jsont.Object.mem "installation" Schemas_a1d62ef6.Installation.jsont
-             ~enc:(fun (r : t) -> r.installation)
-        |> Jsont.Object.mem "organization"
-             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.organization)
-        |> Jsont.Object.mem "repositories_added"
-             (Openapi_runtime.lenient []
-                (Jsont.list Webhooks_repositories_item.jsont))
-             ~dec_absent:[]
-             ~enc:(fun (r : t) -> r.repositories_added)
-        |> Jsont.Object.mem "repositories_removed"
-             (Openapi_runtime.lenient []
-                (Jsont.list
-                   Webhook_installation_repositories_added_repositories_removed_item
-                   .jsont))
-             ~dec_absent:[]
-             ~enc:(fun (r : t) -> r.repositories_removed)
-        |> Jsont.Object.mem "repository"
-             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.repository)
-        |> Jsont.Object.mem "repository_selection"
-             Webhooks_repository_selection.jsont ~enc:(fun (r : t) ->
-               r.repository_selection)
-        |> Jsont.Object.mem "requester" (Jsont.option Webhooks_user.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.requester)
-        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-             ~enc:(fun (r : t) -> r.sender)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?enterprise ~installation ?organization ~repositories_added
-      ~repositories_removed ?repository ~repository_selection ?requester ~sender
-      () =
-    {
-      action = "added";
-      enterprise;
-      installation;
-      organization;
-      repositories_added;
-      repositories_removed;
-      repository;
-      repository_selection;
-      requester;
-      sender;
-    }
-end
-
-module Webhook_installation_repositories_removed = struct
-  type t = {
-    action : string;
-    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
-    installation : Schemas_a1d62ef6.Installation.t;
-    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
-    repositories_added : Webhooks_repositories_item.t list;
-    repositories_removed : Webhooks_repositories_item.t list;
-    repository : Schemas_webhooks.Repository_webhooks.t option;
-    repository_selection : Webhooks_repository_selection.t;
-    requester : Webhooks_user.t option;
-    sender : Schemas_9dead1de.Simple_user.t;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Webhook_installation_repositories_removed"
-           (fun
-             action
-             enterprise
-             installation
-             organization
-             repositories_added
-             repositories_removed
-             repository
-             repository_selection
-             requester
-             sender
-           ->
-             {
-               action;
-               enterprise;
-               installation;
-               organization;
-               repositories_added;
-               repositories_removed;
-               repository;
-               repository_selection;
-               requester;
-               sender;
-             })
-        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-        |> Jsont.Object.mem "enterprise"
-             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.enterprise)
-        |> Jsont.Object.mem "installation" Schemas_a1d62ef6.Installation.jsont
-             ~enc:(fun (r : t) -> r.installation)
-        |> Jsont.Object.mem "organization"
-             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.organization)
-        |> Jsont.Object.mem "repositories_added"
-             (Openapi_runtime.lenient []
-                (Jsont.list Webhooks_repositories_item.jsont))
-             ~dec_absent:[]
-             ~enc:(fun (r : t) -> r.repositories_added)
-        |> Jsont.Object.mem "repositories_removed"
-             (Openapi_runtime.lenient []
-                (Jsont.list Webhooks_repositories_item.jsont))
-             ~dec_absent:[]
-             ~enc:(fun (r : t) -> r.repositories_removed)
-        |> Jsont.Object.mem "repository"
-             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.repository)
-        |> Jsont.Object.mem "repository_selection"
-             Webhooks_repository_selection.jsont ~enc:(fun (r : t) ->
-               r.repository_selection)
-        |> Jsont.Object.mem "requester" (Jsont.option Webhooks_user.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.requester)
-        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-             ~enc:(fun (r : t) -> r.sender)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?enterprise ~installation ?organization ~repositories_added
-      ~repositories_removed ?repository ~repository_selection ?requester ~sender
-      () =
-    {
-      action = "removed";
-      enterprise;
-      installation;
-      organization;
-      repositories_added;
-      repositories_removed;
-      repository;
-      repository_selection;
-      requester;
-      sender;
-    }
-end
-
-module Webhook_installation_suspend = struct
-  type t = {
-    action : string;
-    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
-    installation : Schemas_a1d62ef6.Installation.t;
-    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
-    repositories : Webhooks_repositories_item.t list option;
-    repository : Schemas_webhooks.Repository_webhooks.t option;
-    requester : Jsont.json option;
-    sender : Schemas_9dead1de.Simple_user.t;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Webhook_installation_suspend"
-           (fun
-             action
-             enterprise
-             installation
-             organization
-             repositories
-             repository
-             requester
-             sender
-           ->
-             {
-               action;
-               enterprise;
-               installation;
-               organization;
-               repositories;
-               repository;
-               requester;
-               sender;
-             })
-        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-        |> Jsont.Object.mem "enterprise"
-             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.enterprise)
-        |> Jsont.Object.mem "installation" Schemas_a1d62ef6.Installation.jsont
-             ~enc:(fun (r : t) -> r.installation)
-        |> Jsont.Object.mem "organization"
-             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.organization)
-        |> Jsont.Object.mem "repositories"
-             (Jsont.option (Jsont.list Webhooks_repositories_item.jsont))
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.repositories)
-        |> Jsont.Object.mem "repository"
-             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.repository)
-        |> Jsont.Object.mem "requester" (Jsont.option Jsont.json)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.requester)
-        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-             ~enc:(fun (r : t) -> r.sender)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?enterprise ~installation ?organization ?repositories ?repository
-      ?requester ~sender () =
-    {
-      action = "suspend";
       enterprise;
       installation;
       organization;

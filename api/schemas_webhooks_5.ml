@@ -2,6 +2,353 @@
 
 [@@@warning "-30"]
 
+module Webhook_milestone_deleted = struct
+  type t = {
+    action : string;
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+    installation : Schemas_webhooks.Simple_installation.t option;
+    milestone : Schemas_webhooks_3.Webhooks_milestone.t;
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+    repository : Schemas_webhooks.Repository_webhooks.t;
+    sender : Schemas_9dead1de.Simple_user.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_deleted"
+           (fun
+             action
+             enterprise
+             installation
+             milestone
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               milestone;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "milestone"
+             Schemas_webhooks_3.Webhooks_milestone.jsont ~enc:(fun (r : t) ->
+               r.milestone)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?enterprise ?installation ~milestone ?organization ~repository
+      ~sender () =
+    {
+      action = "deleted";
+      enterprise;
+      installation;
+      milestone;
+      organization;
+      repository;
+      sender;
+    }
+end
+
+module Webhook_milestone_edited_changes_due_on = struct
+  type t = { from : string }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_edited_changes_due_on"
+           (fun from -> { from })
+        |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~from () = { from }
+end
+
+module Webhook_milestone_edited_changes_title = struct
+  type t = { from : string }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_edited_changes_title"
+           (fun from -> { from })
+        |> Jsont.Object.mem "from" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.from)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~from () = { from }
+end
+
+module Webhook_milestone_edited_changes = struct
+  type t = {
+    description :
+      Schemas_webhooks_4.Webhook_team_edited_changes_description.t option;
+    due_on : Webhook_milestone_edited_changes_due_on.t option;
+    title : Webhook_milestone_edited_changes_title.t option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_edited_changes"
+           (fun description due_on title -> { description; due_on; title })
+        |> Jsont.Object.mem "description"
+             (Jsont.option
+                Schemas_webhooks_4.Webhook_team_edited_changes_description.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.description)
+        |> Jsont.Object.mem "due_on"
+             (Jsont.option Webhook_milestone_edited_changes_due_on.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.due_on)
+        |> Jsont.Object.mem "title"
+             (Jsont.option Webhook_milestone_edited_changes_title.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.title)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?description ?due_on ?title () = { description; due_on; title }
+end
+
+module Webhook_milestone_edited = struct
+  type t = {
+    action : string;
+    changes : Webhook_milestone_edited_changes.t;
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+    installation : Schemas_webhooks.Simple_installation.t option;
+    milestone : Schemas_webhooks_3.Webhooks_milestone.t;
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+    repository : Schemas_webhooks.Repository_webhooks.t;
+    sender : Schemas_9dead1de.Simple_user.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_edited"
+           (fun
+             action
+             changes
+             enterprise
+             installation
+             milestone
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               changes;
+               enterprise;
+               installation;
+               milestone;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "changes" Webhook_milestone_edited_changes.jsont
+             ~enc:(fun (r : t) -> r.changes)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "milestone"
+             Schemas_webhooks_3.Webhooks_milestone.jsont ~enc:(fun (r : t) ->
+               r.milestone)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~changes ?enterprise ?installation ~milestone ?organization
+      ~repository ~sender () =
+    {
+      action = "edited";
+      changes;
+      enterprise;
+      installation;
+      milestone;
+      organization;
+      repository;
+      sender;
+    }
+end
+
+module Webhook_milestone_opened = struct
+  type t = {
+    action : string;
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+    installation : Schemas_webhooks.Simple_installation.t option;
+    milestone : Schemas_webhooks_4.Webhooks_milestone_3.t;
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+    repository : Schemas_webhooks.Repository_webhooks.t;
+    sender : Schemas_9dead1de.Simple_user.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_milestone_opened"
+           (fun
+             action
+             enterprise
+             installation
+             milestone
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               enterprise;
+               installation;
+               milestone;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "milestone"
+             Schemas_webhooks_4.Webhooks_milestone_3.jsont ~enc:(fun (r : t) ->
+               r.milestone)
+        |> Jsont.Object.mem "organization"
+             (Jsont.option Schemas_webhooks.Organization_simple_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             Schemas_webhooks.Repository_webhooks.jsont ~enc:(fun (r : t) ->
+               r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?enterprise ?installation ~milestone ?organization ~repository
+      ~sender () =
+    {
+      action = "opened";
+      enterprise;
+      installation;
+      milestone;
+      organization;
+      repository;
+      sender;
+    }
+end
+
+module Webhook_org_block_blocked = struct
+  type t = {
+    action : string;
+    blocked_user : Schemas_webhooks_2.Webhooks_user.t option;
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+    installation : Schemas_webhooks.Simple_installation.t option;
+    organization : Schemas_webhooks.Organization_simple_webhooks.t;
+    repository : Schemas_webhooks.Repository_webhooks.t option;
+    sender : Schemas_9dead1de.Simple_user.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Webhook_org_block_blocked"
+           (fun
+             action
+             blocked_user
+             enterprise
+             installation
+             organization
+             repository
+             sender
+           ->
+             {
+               action;
+               blocked_user;
+               enterprise;
+               installation;
+               organization;
+               repository;
+               sender;
+             })
+        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
+        |> Jsont.Object.mem "blocked_user"
+             (Jsont.option Schemas_webhooks_2.Webhooks_user.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.blocked_user)
+        |> Jsont.Object.mem "enterprise"
+             (Jsont.option Schemas_webhooks.Enterprise_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.enterprise)
+        |> Jsont.Object.mem "installation"
+             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.installation)
+        |> Jsont.Object.mem "organization"
+             Schemas_webhooks.Organization_simple_webhooks.jsont
+             ~enc:(fun (r : t) -> r.organization)
+        |> Jsont.Object.mem "repository"
+             (Jsont.option Schemas_webhooks.Repository_webhooks.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.repository)
+        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
+             ~enc:(fun (r : t) -> r.sender)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?blocked_user ?enterprise ?installation ~organization ?repository
+      ~sender () =
+    {
+      action = "blocked";
+      blocked_user;
+      enterprise;
+      installation;
+      organization;
+      repository;
+      sender;
+    }
+end
+
 module Webhook_org_block_unblocked = struct
   type t = {
     action : string;
@@ -5790,278 +6137,4 @@ module Projects_v2_iteration_setting = struct
 
   let make ~id ~title ?title_html ?duration ?start_date ?completed () =
     { id; title; title_html; duration; start_date; completed }
-end
-
-module Webhook_projects_v2_item_edited_changes_with_field_value_field_value_to =
-struct
-  type t =
-    | String of string
-    | Int of int64
-    | Projects_v2_single_select_option of Projects_v2_single_select_option.t
-    | Projects_v2_iteration_setting of Projects_v2_iteration_setting.t
-    | Other of Jsont.json
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (let dec =
-           Openapi_runtime.Untagged.decode
-             ~other:(fun j -> Other j)
-             [
-               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.String
-                 Jsont.string (fun x -> String x);
-               Openapi_runtime.Untagged.case Openapi_runtime.Untagged.Integer
-                 Openapi_runtime.int64 (fun x -> Int x);
-               Openapi_runtime.Untagged.case
-                 (Openapi_runtime.Untagged.Object
-                    ([ "id"; "name"; "color"; "description" ], [ "id"; "name" ]))
-                 Projects_v2_single_select_option.jsont
-                 (fun x -> Projects_v2_single_select_option x);
-               Openapi_runtime.Untagged.case
-                 (Openapi_runtime.Untagged.Object
-                    ( [
-                        "id";
-                        "title";
-                        "title_html";
-                        "duration";
-                        "start_date";
-                        "completed";
-                      ],
-                      [ "id"; "title" ] ))
-                 Projects_v2_iteration_setting.jsont
-                 (fun x -> Projects_v2_iteration_setting x);
-             ]
-         in
-         let enc = function
-           | String x -> Openapi_runtime.Untagged.encode Jsont.string x
-           | Int x -> Openapi_runtime.Untagged.encode Openapi_runtime.int64 x
-           | Projects_v2_single_select_option x ->
-               Openapi_runtime.Untagged.encode
-                 Projects_v2_single_select_option.jsont x
-           | Projects_v2_iteration_setting x ->
-               Openapi_runtime.Untagged.encode
-                 Projects_v2_iteration_setting.jsont x
-           | Other j -> j
-         in
-         Jsont.map
-           ~kind:
-             "Webhook_projects_v2_item_edited_changes_with_field_value_field_value_to"
-           ~dec ~enc Jsont.json))
-end
-
-module Webhook_projects_v2_item_edited_changes_with_field_value_field_value =
-struct
-  type t = {
-    field_node_id : string option;
-    field_type : string option;
-    field_name : string option;
-    project_number : int option;
-    from :
-      Webhook_projects_v2_item_edited_changes_with_field_value_field_value_to.t
-      option;
-    to_ :
-      Webhook_projects_v2_item_edited_changes_with_field_value_field_value_to.t
-      option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:
-             "Webhook_projects_v2_item_edited_changes_with_field_value_field_value"
-           (fun field_node_id field_type field_name project_number from to_ ->
-             {
-               field_node_id;
-               field_type;
-               field_name;
-               project_number;
-               from;
-               to_;
-             })
-        |> Jsont.Object.mem "field_node_id" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.field_node_id)
-        |> Jsont.Object.mem "field_type" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.field_type)
-        |> Jsont.Object.mem "field_name" (Jsont.option Jsont.string)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.field_name)
-        |> Jsont.Object.mem "project_number" (Jsont.option Jsont.int)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.project_number)
-        |> Jsont.Object.mem "from"
-             (Jsont.option
-                Webhook_projects_v2_item_edited_changes_with_field_value_field_value_to
-                .jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.from)
-        |> Jsont.Object.mem "to"
-             (Jsont.option
-                Webhook_projects_v2_item_edited_changes_with_field_value_field_value_to
-                .jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.to_)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?field_node_id ?field_type ?field_name ?project_number ?from ?to_ ()
-      =
-    { field_node_id; field_type; field_name; project_number; from; to_ }
-end
-
-module Webhook_projects_v2_item_edited_changes_with_field_value = struct
-  type t = {
-    field_value :
-      Webhook_projects_v2_item_edited_changes_with_field_value_field_value.t;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Webhook_projects_v2_item_edited_changes_with_field_value"
-           (fun field_value -> { field_value })
-        |> Jsont.Object.mem "field_value"
-             Webhook_projects_v2_item_edited_changes_with_field_value_field_value
-             .jsont ~enc:(fun (r : t) -> r.field_value)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~field_value () = { field_value }
-end
-
-module Webhook_projects_v2_item_edited_changes_with_body = struct
-  type t = {
-    body : Schemas_webhooks_4.Webhook_member_edited_changes_permission.t;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map
-           ~kind:"Webhook_projects_v2_item_edited_changes_with_body"
-           (fun body -> { body })
-        |> Jsont.Object.mem "body"
-             Schemas_webhooks_4.Webhook_member_edited_changes_permission.jsont
-             ~enc:(fun (r : t) -> r.body)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ~body () = { body }
-end
-
-module Webhook_projects_v2_item_edited_changes = struct
-  type t =
-    | With_field_value of
-        Webhook_projects_v2_item_edited_changes_with_field_value.t
-    | With_body of Webhook_projects_v2_item_edited_changes_with_body.t
-    | Other of Jsont.json
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (let dec =
-           Openapi_runtime.Untagged.decode
-             ~other:(fun j -> Other j)
-             [
-               Openapi_runtime.Untagged.case
-                 (Openapi_runtime.Untagged.Object
-                    ([ "field_value" ], [ "field_value" ]))
-                 Webhook_projects_v2_item_edited_changes_with_field_value.jsont
-                 (fun x -> With_field_value x);
-               Openapi_runtime.Untagged.case
-                 (Openapi_runtime.Untagged.Object ([ "body" ], [ "body" ]))
-                 Webhook_projects_v2_item_edited_changes_with_body.jsont
-                 (fun x -> With_body x);
-             ]
-         in
-         let enc = function
-           | With_field_value x ->
-               Openapi_runtime.Untagged.encode
-                 Webhook_projects_v2_item_edited_changes_with_field_value.jsont
-                 x
-           | With_body x ->
-               Openapi_runtime.Untagged.encode
-                 Webhook_projects_v2_item_edited_changes_with_body.jsont x
-           | Other j -> j
-         in
-         Jsont.map ~kind:"Webhook_projects_v2_item_edited_changes" ~dec ~enc
-           Jsont.json))
-end
-
-module Webhook_projects_v2_item_edited = struct
-  type t = {
-    action : string;
-    changes : Webhook_projects_v2_item_edited_changes.t option;
-    installation : Schemas_webhooks.Simple_installation.t option;
-    organization : Schemas_webhooks.Organization_simple_webhooks.t;
-    projects_v2_item : Projects_v2_item.t;
-    sender : Schemas_9dead1de.Simple_user.t;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Webhook_projects_v2_item_edited"
-           (fun
-             action changes installation organization projects_v2_item sender ->
-             {
-               action;
-               changes;
-               installation;
-               organization;
-               projects_v2_item;
-               sender;
-             })
-        |> Jsont.Object.mem "action" (Openapi_runtime.lenient "" Jsont.string)
-             ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
-        |> Jsont.Object.mem "changes"
-             (Jsont.option Webhook_projects_v2_item_edited_changes.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.changes)
-        |> Jsont.Object.mem "installation"
-             (Jsont.option Schemas_webhooks.Simple_installation.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.installation)
-        |> Jsont.Object.mem "organization"
-             Schemas_webhooks.Organization_simple_webhooks.jsont
-             ~enc:(fun (r : t) -> r.organization)
-        |> Jsont.Object.mem "projects_v2_item" Projects_v2_item.jsont
-             ~enc:(fun (r : t) -> r.projects_v2_item)
-        |> Jsont.Object.mem "sender" Schemas_9dead1de.Simple_user.jsont
-             ~enc:(fun (r : t) -> r.sender)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?changes ?installation ~organization ~projects_v2_item ~sender () =
-    {
-      action = "edited";
-      changes;
-      installation;
-      organization;
-      projects_v2_item;
-      sender;
-    }
-end
-
-module Webhook_projects_v2_item_reordered_changes = struct
-  type t = {
-    previous_projects_v2_item_node_id :
-      Schemas_webhooks_4.Webhook_member_edited_changes_permission.t option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Webhook_projects_v2_item_reordered_changes"
-           (fun previous_projects_v2_item_node_id ->
-             { previous_projects_v2_item_node_id })
-        |> Jsont.Object.mem "previous_projects_v2_item_node_id"
-             (Jsont.option
-                Schemas_webhooks_4.Webhook_member_edited_changes_permission
-                .jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.previous_projects_v2_item_node_id)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?previous_projects_v2_item_node_id () =
-    { previous_projects_v2_item_node_id }
 end

@@ -3668,6 +3668,17 @@ module Per : sig
   (** JSON codec. *)
 end
 
+(** Type of the [custom_properties] member of {!Transfer_body.t}. *)
+module Transfer_body_custom_properties_value : sig
+  type t =
+    | String of string
+    | List of string list
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Request body of {!val-transfer}. *)
 module Transfer_body : sig
   type t = {
@@ -3675,6 +3686,11 @@ module Transfer_body : sig
         (** The username or organization name the repository will be transferred to. *)
     new_name : string option;
         (** The new name to be given to the repository. *)
+    custom_properties :
+      Transfer_body_custom_properties_value.t option
+      Openapi_runtime.String_map.t
+      option;
+        (** Custom property values to set when the transfer does not require approval from the new owner. The keys are custom property names, and the values are the corresponding custom property values. *)
     team_ids : int64 list option;
         (** ID of the team or teams to add to the repository. Teams can only be added to organization-owned repositories. *)
   }
@@ -3683,7 +3699,14 @@ module Transfer_body : sig
   (** JSON codec. *)
 
   val make :
-    new_owner:string -> ?new_name:string -> ?team_ids:int64 list -> unit -> t
+    new_owner:string ->
+    ?new_name:string ->
+    ?custom_properties:
+      Transfer_body_custom_properties_value.t option
+      Openapi_runtime.String_map.t ->
+    ?team_ids:int64 list ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -3953,6 +3976,8 @@ Lists repositories for the specified organization.
 
 {b Note:} In order to see the [security_and_analysis] block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see "{{:https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization} Managing security managers in your organization}."
 
+On this endpoint, the "Organization administration" organization permission (read) also grants access to the [security_and_analysis] block for repositories accessible to the token. This organization permission does not grant access to the setting on the single-repository endpoint. For permission details, see "{{:https://docs.github.com/rest/repos/repos#get-a-repository} Get a repository}."
+
 {b Request:} [GET /orgs/{org}/repos]
 
 @param org The organization name. The name is not case sensitive.
@@ -4150,6 +4175,7 @@ When present and non-empty, [temp_clone_token] is a temporary credential for rea
 
 {ul
 {- In order to see the [security_and_analysis] block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see "{{:https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization} Managing security managers in your organization}."}
+{- For GitHub Apps and fine-grained personal access tokens, the "Administration" repository permission (read) grants access to these settings. User tokens also require the user to have access to the repository's security settings. The "Code scanning alerts" permission alone does not grant access.}
 {- To view merge-related settings, you must have the [contents:read] and [contents:write] permissions.}}
 
 {b Request:} [GET /repos/{owner}/{repo}]
@@ -7044,7 +7070,7 @@ Create a fork for the authenticated user.
 
 {b Note:} Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact {{:https://support.github.com/contact?tags=dotcom-rest-api} GitHub Support}.
 
-{b Note:} Although this endpoint works with GitHub Apps, the GitHub App must be installed on the destination account with access to all repositories and on the source account with access to the source repository.
+{b Note:} Although this endpoint works with GitHub Apps, a GitHub App can only fork a repository into another account if the source repository is public. The GitHub App must be installed on the destination account with access to all repositories. With an organization installation access token, the fork is created in the organization where the GitHub App is installed, and the [organization] parameter is ignored. Enterprise installations with access to all organizations must specify an [organization] to choose a covered destination.
 
 {b Request:} [POST /repos/{owner}/{repo}/forks]
 
@@ -7749,7 +7775,7 @@ val list_planning_statuses :
   Planning_status.t list Openapi_runtime.op
 (** List planning statuses for a repository.
 
-Lists the selectable planning statuses available. Planning statuses are returned in deterministic display order: Backlog, Todo, In progress, In review, Done, Not planned, and Duplicate. Clients should expect new keys to be added. Returns [404 Not Found] when issue statuses aren't available in the repository.
+Lists the selectable planning statuses available. Planning statuses are returned in deterministic display order: Draft, Backlog, Todo, In progress, In review, Done, Not planned, and Duplicate. Clients should expect new keys to be added. Returns [404 Not Found] when issue statuses aren't available in the repository.
 
 {b Note:} Issue statuses are in public preview and subject to change.
 

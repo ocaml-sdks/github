@@ -80,6 +80,15 @@ module Code_scanning_alert : sig
         (** An action that these bindings do not know, with its payload. *)
 end
 
+(** The actions of the [code_scanning_analysis] event. *)
+module Code_scanning_analysis : sig
+  type t =
+    | Completed of Github_api.Webhook_code_scanning_analysis_completed.t
+        (** Processing of an uploaded SARIF file completed successfully or with processing errors. *)
+    | Other of Jsont.json
+        (** An action that these bindings do not know, with its payload. *)
+end
+
 (** The actions of the [commit_comment] event. *)
 module Commit_comment : sig
   type t =
@@ -859,6 +868,16 @@ module Secret_scanning_alert_location : sig
         (** An action that these bindings do not know, with its payload. *)
 end
 
+(** The actions of the [secret_scanning_custom_pattern] event. *)
+module Secret_scanning_custom_pattern : sig
+  type t =
+    | Bulk_dry_run_completed of
+        Github_api.Webhook_secret_scanning_custom_pattern_bulk_dry_run_completed
+        .t  (** A bulk dry run of secret scanning custom patterns completed. *)
+    | Other of Jsont.json
+        (** An action that these bindings do not know, with its payload. *)
+end
+
 (** The actions of the [secret_scanning_scan] event. *)
 module Secret_scanning_scan : sig
   type t =
@@ -995,6 +1014,8 @@ type t =
   | Check_suite of Check_suite.t  (** The [check_suite] event. *)
   | Code_scanning_alert of Code_scanning_alert.t
       (** The [code_scanning_alert] event. *)
+  | Code_scanning_analysis of Code_scanning_analysis.t
+      (** The [code_scanning_analysis] event. *)
   | Commit_comment of Commit_comment.t  (** The [commit_comment] event. *)
   | Create of Github_api.Webhook_create.t
   | Custom_property of Custom_property.t  (** The [custom_property] event. *)
@@ -1073,6 +1094,8 @@ type t =
       (** The [secret_scanning_alert] event. *)
   | Secret_scanning_alert_location of Secret_scanning_alert_location.t
       (** The [secret_scanning_alert_location] event. *)
+  | Secret_scanning_custom_pattern of Secret_scanning_custom_pattern.t
+      (** The [secret_scanning_custom_pattern] event. *)
   | Secret_scanning_scan of Secret_scanning_scan.t
       (** The [secret_scanning_scan] event. *)
   | Security_advisory of Security_advisory.t
@@ -1121,6 +1144,7 @@ module Decoder : sig
   val check_run : decoder
   val check_suite : decoder
   val code_scanning_alert : decoder
+  val code_scanning_analysis : decoder
   val commit_comment : decoder
   val create : decoder
   val custom_property : decoder
@@ -1179,6 +1203,7 @@ module Decoder : sig
   val repository_vulnerability_alert : decoder
   val secret_scanning_alert : decoder
   val secret_scanning_alert_location : decoder
+  val secret_scanning_custom_pattern : decoder
   val secret_scanning_scan : decoder
   val security_advisory : decoder
   val security_and_analysis : decoder

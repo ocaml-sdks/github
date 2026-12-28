@@ -860,7 +860,7 @@ module Repository_rule_code_scanning : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The lowest severity level at which code quality reviews need to be resolved before commits can be merged.
+(** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity.
 
 @canonical Github_api.Repository_rule_code_quality_parameters_severity *)
 module Repository_rule_code_quality_parameters_severity : sig
@@ -887,7 +887,7 @@ end
 module Repository_rule_code_quality_parameters : sig
   type t = {
     severity : Repository_rule_code_quality_parameters_severity.t;
-        (** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. *)
+        (** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. *)
   }
 
   val jsont : t Jsont.t
@@ -898,7 +898,7 @@ module Repository_rule_code_quality_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.
+(** Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.
 
 @canonical Github_api.Repository_rule_code_quality *)
 module Repository_rule_code_quality : sig
@@ -929,7 +929,7 @@ module Repository_rule_code_coverage_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.
+(** Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.
 
 @canonical Github_api.Repository_rule_code_coverage *)
 module Repository_rule_code_coverage : sig

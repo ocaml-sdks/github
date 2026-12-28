@@ -400,7 +400,7 @@ module Create_body : sig
     title : string;  (** The title of the issue. *)
     body : string option;  (** The contents of the issue. *)
     status : string option;
-        (** The initial status of the issue. Can be [Backlog], [Todo], [In progress], or [In review]. If omitted, the issue starts in [Backlog]. If you do not have permission to set the status, the supplied value is ignored and the issue starts in [Backlog]. Cannot be [null] or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.
+        (** The initial status of the issue. Can be [Draft], [Backlog], [Todo], [In progress], or [In review]. If omitted, the issue starts in [Backlog]. If you do not have permission to set the status, the supplied value is ignored and the issue starts in [Backlog]. Cannot be [null] or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.
 
 Example: [In progress]. *)
     milestone : int option;
@@ -753,7 +753,7 @@ module Update_body : sig
     state : Update_body_state.t option;
         (** The open or closed state of the issue. *)
     status : string option;
-        (** The status to give the issue. Can be [Backlog], [Todo], [In progress], [In review], [Done], [Not planned], or [Duplicate]. If omitted, the current status is preserved unless [state] or [state_reason] changes. Setting a status also updates [state] and [state_reason] as needed. If provided, [state] and [state_reason] must be consistent with the requested status. Changing the status to [Duplicate] requires [duplicate_issue_id]. Cannot be [null] or an empty string. The status and other applied field changes are saved together. If the status cannot be saved, those field changes are rolled back. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.
+        (** The status to give the issue. Can be [Draft], [Backlog], [Todo], [In progress], [In review], [Done], [Not planned], or [Duplicate]. If omitted, the current status is preserved unless [state] or [state_reason] changes. Setting a status also updates [state] and [state_reason] as needed. If provided, [state] and [state_reason] must be consistent with the requested status. Changing the status to [Duplicate] requires [duplicate_issue_id]. Cannot be [null] or an empty string. The status and other applied field changes are saved together. If the status cannot be saved, those field changes are rolled back. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.
 
 Example: [In progress]. *)
     state_reason : Update_body_state_reason.t option option;
@@ -2614,7 +2614,7 @@ This endpoint can be used without authentication for public repositories. Unauth
 
 @param artifact_number The artifact number within the issue.
 
-@param per_page The number of results per page (max 100). For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}."
+@param per_page The number of artifact versions per page (max 100). If omitted, the artifact service chooses the page size.
 
 @param page The page number of the results to fetch. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
 
