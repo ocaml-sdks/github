@@ -11,12 +11,10 @@
 ; - oauth_check: a GitHub App's user tokens (APP_CLIENT_ID): the device
 ;   flow, refreshes, the credentials provider, and with
 ;   APP_CLIENT_SECRET, the web flow. Interactive.
-; Each file says how to run it. Dev profile only, and only when
-; cohttp-lwt-unix is installed: no package depends on it.
+; Each file says how to run it. Dev profile only.
 (executables
  (names token_check write_check webhook_check app_check oauth_check)
  (enabled_if (= %{profile} dev))
- (optional)
  (libraries github_api github_graphql github_lwt github_app openapi-jwt github_webhooks github_oauth openapi-oauth2
   openapi-oauth2-loopback graphql-select graphql-select-openapi
-  openapi-runtime openapi-runtime.runner lwt lwt.unix threads.posix ptime cohttp cohttp-lwt cohttp-lwt-unix))
+  openapi-runtime openapi-runtime.runner lwt lwt.unix threads.posix ptime navette-lwt.httpd))

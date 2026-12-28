@@ -29,9 +29,14 @@ let secret =
 let deliveries = ref 0
 let received = Lwt_condition.create ()
 
-let callback _conn req body =
-  let* body = Cohttp_lwt.Body.to_string body in
-  let header = Cohttp.Header.get (Cohttp.Request.headers req) in
+let callback (req : Httpd_lwt.request) =
+  let* body = Httpd_lwt.Body.to_string ~max:25_000_000 req.body in
+  let body = Result.value body ~default:"" in
+  let header name =
+    List.find_map
+      (fun (n, v) -> if String.lowercase_ascii n = name then Some v else None)
+      req.headers
+  in
   let event = Option.value (header "x-github-event") ~default:"?" in
   let content_type = header "content-type" in
   let signed =
@@ -67,7 +72,7 @@ let callback _conn req body =
            (Github_webhooks.Event.error_message e));
   incr deliveries;
   Lwt_condition.broadcast received ();
-  Cohttp_lwt_unix.Server.respond_string ~status:`OK ~body:"ok" ()
+  Lwt.return (Httpd_lwt.response 200 (String "ok"))
 
 (* Waits until [n] deliveries have come, for at most [seconds]. *)
 let wait n seconds =
@@ -96,9 +101,14 @@ let set_state number state =
     (fun _ -> "done")
 
 let main () =
-  let server = Cohttp_lwt_unix.Server.make ~callback () in
-  Lwt.async (fun () ->
-      Cohttp_lwt_unix.Server.create ~mode:(`TCP (`Port 8080)) server);
+  let server = Httpd_lwt.create callback in
+  let sock = Lwt_unix.socket ~cloexec:true Unix.PF_INET Unix.SOCK_STREAM 0 in
+  Lwt_unix.setsockopt sock Unix.SO_REUSEADDR true;
+  let* () =
+    Lwt_unix.bind sock (Unix.ADDR_INET (Unix.inet_addr_loopback, 8080))
+  in
+  Lwt_unix.listen sock 128;
+  Lwt.async (fun () -> Httpd_lwt.listen server sock);
   let* hook =
     rest client "repos.create_webhook"
       (A.Repos.create_webhook ~owner ~repo
