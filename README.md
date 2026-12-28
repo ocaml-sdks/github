@@ -165,6 +165,13 @@ given to `Graphql.Client.make` as
 `~cost:(Graphql_select.Cost.github ~max:50_000 ())`, makes smaller
 requests.
 
+GraphQL queries have a budget of their own, 5,000 points an hour with a
+token, which GitHub reports in each response's headers. The GraphQL
+client keeps it (`Graphql.Client.budget`), and with
+`~wait_for_budget:600.`, a query waits up to ten minutes for the hour's
+budget to come back once it is spent, rather than fail. There is no wait
+by default.
+
 ### Errors
 
 A request that fails makes `run` fail with `Openapi_runner.Error`.

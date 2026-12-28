@@ -25,4 +25,7 @@ module Graphql : module type of Graphql_select_openapi.Make (Runner)
     [Graphql.query graphql query]. By default, the GraphQL client's
     [drain_all], [fetch] and [lookup] keep each request under GitHub's
     limit of 500,000 nodes, as [Graphql_select.Cost.github] counts them;
-    [Client.make ~cost] gives another rule. *)
+    [Client.make ~cost] gives another rule. With
+    [Client.make ~wait_for_budget:600.], a query waits up to ten minutes
+    for the hour's budget of points to come back once it is spent; there
+    is no wait by default. *)

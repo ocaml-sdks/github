@@ -130,7 +130,12 @@ module Fake = struct
     respond : Openapi_runner.http_request -> (int * string) Lwt.t;
   }
 
-  let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?base_url:_ c = c
+  let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?base_url:_
+      ?on_response:_ c =
+    c
+
+  let now () = 0.
+  let sleep _ _ = Io.return ()
 
   let run c op =
     let request =

@@ -32,6 +32,8 @@ First release.
   results in rounds, with the lookups of a round in one `nodes` field
   for each selection. These put no more nodes in a request than
   GitHub's limit of 500,000 allows, by `Graphql_select.Cost.github`.
+  With `~wait_for_budget`, a GraphQL client waits for the hour's budget
+  of points to come back rather than fail once it is spent.
   Interfaces and unions have type conditions on their object types and
   on the other interfaces that these implement, such as
   `Node.on_closable`.
