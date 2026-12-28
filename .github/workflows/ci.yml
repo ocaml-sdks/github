@@ -27,12 +27,12 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      - run: opam pin add -n "$OPENAPI_GEN"
+      - run: opam pin add -n --with-version=dev "$OPENAPI_GEN"
       - run: |
           for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "$NAVETTE_KIT"
           done
-      - run: opam pin add -n "$GRAPHQL_GEN"
+      - run: opam pin add -n --with-version=dev "$GRAPHQL_GEN"
       - run: opam install --deps-only --with-test $PACKAGES
       # Not dependencies of a package: gen/gen-api.sh needs the generators and
       # ocamlformat; the examples link the OAuth listener, and need mdx;
@@ -82,12 +82,12 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      - run: opam pin add -n "$OPENAPI_GEN"
+      - run: opam pin add -n --with-version=dev "$OPENAPI_GEN"
       - run: |
           for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "$NAVETTE_KIT"
           done
-      - run: opam pin add -n "$GRAPHQL_GEN"
+      - run: opam pin add -n --with-version=dev "$GRAPHQL_GEN"
       - run: opam install --deps-only --with-test ./github-api.opam ./github-api-lwt.opam ./github-app.opam ./github-webhooks.opam
       - run: opam install js_of_ocaml-compiler openapi-jwt-webcrypto openapi-lwt-js
       # Binaryen: wasm_of_ocaml needs version 119 or later, and Ubuntu 24.04
@@ -112,12 +112,12 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "4.14"
-      - run: opam pin add -n "$OPENAPI_GEN"
+      - run: opam pin add -n --with-version=dev "$OPENAPI_GEN"
       - run: |
           for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "$NAVETTE_KIT"
           done
-      - run: opam pin add -n "$GRAPHQL_GEN"
+      - run: opam pin add -n --with-version=dev "$GRAPHQL_GEN"
       - run: opam install --deps-only --with-test ./github-api.opam ./github-graphql.opam ./github-api-lwt.opam ./github-app.opam ./github-webhooks.opam
       - run: opam exec -- dune build -p github-api,github-graphql,github-api-lwt,github-app,github-webhooks @install
       - run: opam exec -- dune test test
@@ -131,12 +131,12 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      - run: opam pin add -n "$OPENAPI_GEN"
+      - run: opam pin add -n --with-version=dev "$OPENAPI_GEN"
       - run: |
           for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "$NAVETTE_KIT"
           done
-      - run: opam pin add -n "$GRAPHQL_GEN"
+      - run: opam pin add -n --with-version=dev "$GRAPHQL_GEN"
       - run: opam install $PACKAGES
 
   lower-bounds:
@@ -152,12 +152,12 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
-      - run: opam pin add -n "$OPENAPI_GEN"
+      - run: opam pin add -n --with-version=dev "$OPENAPI_GEN"
       - run: |
           for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "$NAVETTE_KIT"
           done
-      - run: opam pin add -n "$GRAPHQL_GEN"
+      - run: opam pin add -n --with-version=dev "$GRAPHQL_GEN"
       - run: opam install --deps-only $PACKAGES
       - run: opam list --installed --columns=name,version
       - run: opam exec -- dune build -p github-api,github-graphql,github-api-lwt,github-api-eio,github-api-async,github-app,github-webhooks @install

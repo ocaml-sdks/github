@@ -38,12 +38,12 @@ jobs:
           ocaml-compiler: "5.4"
       # What gen/update-spec.sh needs: the generators, openapi-gen-diff, and
       # the formatter.
-      - run: opam pin add -n "$OPENAPI_GEN"
+      - run: opam pin add -n --with-version=dev "$OPENAPI_GEN"
       - run: |
           for p in navette-kit navette-wire navette-httpc navette-httpd navette-eio navette-lwt navette-async; do
             opam pin add -n --yes "$p.0.1" "$NAVETTE_KIT"
           done
-      - run: opam pin add -n "$GRAPHQL_GEN"
+      - run: opam pin add -n --with-version=dev "$GRAPHQL_GEN"
       - run: opam install dune openapi-gen graphql-gen yojson ocamlformat.0.30.0
       - id: update
         env:
