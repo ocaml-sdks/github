@@ -201,7 +201,10 @@ end
 
 @canonical Github_api.Repository_rule_update *)
 module Repository_rule_update : sig
-  type t = { parameters : Repository_rule_update_parameters.t option }
+  type t = {
+    type_ : string;  (** Always ["update"]: [make] sets it. *)
+    parameters : Repository_rule_update_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -291,7 +294,10 @@ end
 
 @canonical Github_api.Repository_rule_merge_queue *)
 module Repository_rule_merge_queue : sig
-  type t = { parameters : Repository_rule_merge_queue_parameters.t option }
+  type t = {
+    type_ : string;  (** Always ["merge_queue"]: [make] sets it. *)
+    parameters : Repository_rule_merge_queue_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -321,6 +327,7 @@ end
 @canonical Github_api.Repository_rule_required_deployments *)
 module Repository_rule_required_deployments : sig
   type t = {
+    type_ : string;  (** Always ["required_deployments"]: [make] sets it. *)
     parameters : Repository_rule_required_deployments_parameters.t option;
   }
 
@@ -509,7 +516,10 @@ end
 
 @canonical Github_api.Repository_rule_pull_request *)
 module Repository_rule_pull_request : sig
-  type t = { parameters : Repository_rule_pull_request_parameters.t option }
+  type t = {
+    type_ : string;  (** Always ["pull_request"]: [make] sets it. *)
+    parameters : Repository_rule_pull_request_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -568,6 +578,7 @@ end
 @canonical Github_api.Repository_rule_required_status_checks *)
 module Repository_rule_required_status_checks : sig
   type t = {
+    type_ : string;  (** Always ["required_status_checks"]: [make] sets it. *)
     parameters : Repository_rule_required_status_checks_parameters.t option;
   }
 
@@ -630,7 +641,10 @@ end
 
 @canonical Github_api.Repository_rule_commit_message_pattern *)
 module Repository_rule_commit_message_pattern : sig
-  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
+  type t = {
+    type_ : string;  (** Always ["commit_message_pattern"]: [make] sets it. *)
+    parameters : Repository_rule_tag_name_pattern_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -644,7 +658,11 @@ end
 
 @canonical Github_api.Repository_rule_commit_author_email_pattern *)
 module Repository_rule_commit_author_email_pattern : sig
-  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
+  type t = {
+    type_ : string;
+        (** Always ["commit_author_email_pattern"]: [make] sets it. *)
+    parameters : Repository_rule_tag_name_pattern_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -658,7 +676,10 @@ end
 
 @canonical Github_api.Repository_rule_committer_email_pattern *)
 module Repository_rule_committer_email_pattern : sig
-  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
+  type t = {
+    type_ : string;  (** Always ["committer_email_pattern"]: [make] sets it. *)
+    parameters : Repository_rule_tag_name_pattern_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -672,7 +693,10 @@ end
 
 @canonical Github_api.Repository_rule_branch_name_pattern *)
 module Repository_rule_branch_name_pattern : sig
-  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
+  type t = {
+    type_ : string;  (** Always ["branch_name_pattern"]: [make] sets it. *)
+    parameters : Repository_rule_tag_name_pattern_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -686,7 +710,10 @@ end
 
 @canonical Github_api.Repository_rule_tag_name_pattern *)
 module Repository_rule_tag_name_pattern : sig
-  type t = { parameters : Repository_rule_tag_name_pattern_parameters.t option }
+  type t = {
+    type_ : string;  (** Always ["tag_name_pattern"]: [make] sets it. *)
+    parameters : Repository_rule_tag_name_pattern_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -748,7 +775,10 @@ end
 
 @canonical Github_api.Repository_rule_workflows *)
 module Repository_rule_workflows : sig
-  type t = { parameters : Repository_rule_workflows_parameters.t option }
+  type t = {
+    type_ : string;  (** Always ["workflows"]: [make] sets it. *)
+    parameters : Repository_rule_workflows_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -851,7 +881,10 @@ end
 
 @canonical Github_api.Repository_rule_code_scanning *)
 module Repository_rule_code_scanning : sig
-  type t = { parameters : Repository_rule_code_scanning_parameters.t option }
+  type t = {
+    type_ : string;  (** Always ["code_scanning"]: [make] sets it. *)
+    parameters : Repository_rule_code_scanning_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -902,7 +935,10 @@ end
 
 @canonical Github_api.Repository_rule_code_quality *)
 module Repository_rule_code_quality : sig
-  type t = { parameters : Repository_rule_code_quality_parameters.t option }
+  type t = {
+    type_ : string;  (** Always ["code_quality"]: [make] sets it. *)
+    parameters : Repository_rule_code_quality_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -933,7 +969,10 @@ end
 
 @canonical Github_api.Repository_rule_code_coverage *)
 module Repository_rule_code_coverage : sig
-  type t = { parameters : Repository_rule_code_coverage_parameters.t option }
+  type t = {
+    type_ : string;  (** Always ["code_coverage"]: [make] sets it. *)
+    parameters : Repository_rule_code_coverage_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -966,6 +1005,7 @@ end
 @canonical Github_api.Repository_rule_copilot_code_review *)
 module Repository_rule_copilot_code_review : sig
   type t = {
+    type_ : string;  (** Always ["copilot_code_review"]: [make] sets it. *)
     parameters : Repository_rule_copilot_code_review_parameters.t option;
   }
 
@@ -1004,6 +1044,7 @@ end
 @canonical Github_api.Repository_rule_file_path_restriction *)
 module Repository_rule_file_path_restriction : sig
   type t = {
+    type_ : string;  (** Always ["file_path_restriction"]: [make] sets it. *)
     parameters : Repository_rule_file_path_restriction_parameters.t option;
   }
 
@@ -1036,6 +1077,7 @@ end
 @canonical Github_api.Repository_rule_max_file_path_length *)
 module Repository_rule_max_file_path_length : sig
   type t = {
+    type_ : string;  (** Always ["max_file_path_length"]: [make] sets it. *)
     parameters : Repository_rule_max_file_path_length_parameters.t option;
   }
 
@@ -1068,6 +1110,8 @@ end
 @canonical Github_api.Repository_rule_file_extension_restriction *)
 module Repository_rule_file_extension_restriction : sig
   type t = {
+    type_ : string;
+        (** Always ["file_extension_restriction"]: [make] sets it. *)
     parameters : Repository_rule_file_extension_restriction_parameters.t option;
   }
 
@@ -1103,7 +1147,10 @@ end
 
 @canonical Github_api.Repository_rule_max_file_size *)
 module Repository_rule_max_file_size : sig
-  type t = { parameters : Repository_rule_max_file_size_parameters.t option }
+  type t = {
+    type_ : string;  (** Always ["max_file_size"]: [make] sets it. *)
+    parameters : Repository_rule_max_file_size_parameters.t option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -1116,44 +1163,56 @@ end
 
 @canonical Github_api.Repository_rule *)
 module Repository_rule : sig
-  type case =
-    | Creation
-    | Update of Repository_rule_update.t
-    | Deletion
-    | Required_linear_history
+  type t =
+    | Creation  (** [type = "creation"] *)
+    | Update of Repository_rule_update.t  (** [type = "update"] *)
+    | Deletion  (** [type = "deletion"] *)
+    | Required_linear_history  (** [type = "required_linear_history"] *)
     | Merge_queue of Repository_rule_merge_queue.t
+        (** [type = "merge_queue"] *)
     | Required_deployments of Repository_rule_required_deployments.t
-    | Required_signatures
+        (** [type = "required_deployments"] *)
+    | Required_signatures  (** [type = "required_signatures"] *)
     | Pull_request of Repository_rule_pull_request.t
+        (** [type = "pull_request"] *)
     | Required_status_checks of Repository_rule_required_status_checks.t
-    | Non_fast_forward
+        (** [type = "required_status_checks"] *)
+    | Non_fast_forward  (** [type = "non_fast_forward"] *)
     | Commit_message_pattern of Repository_rule_commit_message_pattern.t
+        (** [type = "commit_message_pattern"] *)
     | Commit_author_email_pattern of
         Repository_rule_commit_author_email_pattern.t
+        (** [type = "commit_author_email_pattern"] *)
     | Committer_email_pattern of Repository_rule_committer_email_pattern.t
+        (** [type = "committer_email_pattern"] *)
     | Branch_name_pattern of Repository_rule_branch_name_pattern.t
+        (** [type = "branch_name_pattern"] *)
     | Tag_name_pattern of Repository_rule_tag_name_pattern.t
-    | Workflows of Repository_rule_workflows.t
+        (** [type = "tag_name_pattern"] *)
+    | Workflows of Repository_rule_workflows.t  (** [type = "workflows"] *)
     | Code_scanning of Repository_rule_code_scanning.t
+        (** [type = "code_scanning"] *)
     | Code_quality of Repository_rule_code_quality.t
+        (** [type = "code_quality"] *)
     | Code_coverage of Repository_rule_code_coverage.t
+        (** [type = "code_coverage"] *)
     | Copilot_code_review of Repository_rule_copilot_code_review.t
-    | License_compliance_scanning
+        (** [type = "copilot_code_review"] *)
+    | License_compliance_scanning  (** [type = "license_compliance_scanning"] *)
     | File_path_restriction of Repository_rule_file_path_restriction.t
+        (** [type = "file_path_restriction"] *)
     | Max_file_path_length of Repository_rule_max_file_path_length.t
+        (** [type = "max_file_path_length"] *)
     | File_extension_restriction of Repository_rule_file_extension_restriction.t
+        (** [type = "file_extension_restriction"] *)
     | Max_file_size of Repository_rule_max_file_size.t
+        (** [type = "max_file_size"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** The target of the ruleset

@@ -10,14 +10,14 @@ module Copilot_space_base_role = Schemas_copilot_spaces.Copilot_space_base_role
 module Copilot_space_collaborator =
   Schemas_copilot_spaces.Copilot_space_collaborator
 
-module Copilot_space_collaborator_Team =
-  Schemas_copilot_spaces.Copilot_space_collaborator_Team
+module Copilot_space_collaborator_team =
+  Schemas_copilot_spaces.Copilot_space_collaborator_team
 
-module Copilot_space_collaborator_User =
-  Schemas_copilot_spaces.Copilot_space_collaborator_User
+module Copilot_space_collaborator_team_role =
+  Schemas_copilot_spaces.Copilot_space_collaborator_team_role
 
-module Copilot_space_collaborator_role =
-  Schemas_copilot_spaces.Copilot_space_collaborator_role
+module Copilot_space_collaborator_user =
+  Schemas_copilot_spaces.Copilot_space_collaborator_user
 
 module Copilot_space_owner = Schemas_copilot_spaces.Copilot_space_owner
 module Copilot_space_resource = Schemas_copilot_spaces.Copilot_space_resource

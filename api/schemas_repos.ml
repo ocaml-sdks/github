@@ -260,7 +260,7 @@ module Org_ruleset_conditions = struct
 end
 
 module Org_rules = struct
-  type case =
+  type t =
     | Creation
     | Update of Schemas_d9f6d092.Repository_rule_update.t
     | Deletion
@@ -294,249 +294,174 @@ module Org_rules = struct
         Schemas_d9f6d092.Repository_rule_copilot_code_review.t
     | Other of Jsont.json
 
-  type t = { type_ : case }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "creation";
-             "update";
-             "deletion";
-             "required_linear_history";
-             "required_deployments";
-             "required_signatures";
-             "pull_request";
-             "required_status_checks";
-             "non_fast_forward";
-             "commit_message_pattern";
-             "commit_author_email_pattern";
-             "committer_email_pattern";
-             "branch_name_pattern";
-             "tag_name_pattern";
-             "file_path_restriction";
-             "max_file_path_length";
-             "file_extension_restriction";
-             "max_file_size";
-             "workflows";
-             "code_scanning";
-             "copilot_code_review";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Creation =
-           Jsont.Object.Case.map (Stdlib.Option.Some "creation")
-             (Jsont.Object.map ~kind:"creation" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Creation)
-         in
-         let case_Update =
-           Jsont.Object.Case.map (Stdlib.Option.Some "update")
-             (object_codec Schemas_d9f6d092.Repository_rule_update.jsont)
-             ~dec:(fun x -> Update x)
-         in
-         let case_Deletion =
-           Jsont.Object.Case.map (Stdlib.Option.Some "deletion")
-             (Jsont.Object.map ~kind:"deletion" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Deletion)
-         in
-         let case_Required_linear_history =
-           Jsont.Object.Case.map (Stdlib.Option.Some "required_linear_history")
-             (Jsont.Object.map ~kind:"required_linear_history" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Required_linear_history)
-         in
-         let case_Required_deployments =
-           Jsont.Object.Case.map (Stdlib.Option.Some "required_deployments")
-             (object_codec
-                Schemas_d9f6d092.Repository_rule_required_deployments.jsont)
-             ~dec:(fun x -> Required_deployments x)
-         in
-         let case_Required_signatures =
-           Jsont.Object.Case.map (Stdlib.Option.Some "required_signatures")
-             (Jsont.Object.map ~kind:"required_signatures" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Required_signatures)
-         in
-         let case_Pull_request =
-           Jsont.Object.Case.map (Stdlib.Option.Some "pull_request")
-             (object_codec Schemas_d9f6d092.Repository_rule_pull_request.jsont)
-             ~dec:(fun x -> Pull_request x)
-         in
-         let case_Required_status_checks =
-           Jsont.Object.Case.map (Stdlib.Option.Some "required_status_checks")
-             (object_codec
-                Schemas_d9f6d092.Repository_rule_required_status_checks.jsont)
-             ~dec:(fun x -> Required_status_checks x)
-         in
-         let case_Non_fast_forward =
-           Jsont.Object.Case.map (Stdlib.Option.Some "non_fast_forward")
-             (Jsont.Object.map ~kind:"non_fast_forward" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Non_fast_forward)
-         in
-         let case_Commit_message_pattern =
-           Jsont.Object.Case.map (Stdlib.Option.Some "commit_message_pattern")
-             (object_codec
-                Schemas_d9f6d092.Repository_rule_commit_message_pattern.jsont)
-             ~dec:(fun x -> Commit_message_pattern x)
-         in
-         let case_Commit_author_email_pattern =
-           Jsont.Object.Case.map
-             (Stdlib.Option.Some "commit_author_email_pattern")
-             (object_codec
-                Schemas_d9f6d092.Repository_rule_commit_author_email_pattern
-                .jsont) ~dec:(fun x -> Commit_author_email_pattern x)
-         in
-         let case_Committer_email_pattern =
-           Jsont.Object.Case.map (Stdlib.Option.Some "committer_email_pattern")
-             (object_codec
-                Schemas_d9f6d092.Repository_rule_committer_email_pattern.jsont)
-             ~dec:(fun x -> Committer_email_pattern x)
-         in
-         let case_Branch_name_pattern =
-           Jsont.Object.Case.map (Stdlib.Option.Some "branch_name_pattern")
-             (object_codec
-                Schemas_d9f6d092.Repository_rule_branch_name_pattern.jsont)
-             ~dec:(fun x -> Branch_name_pattern x)
-         in
-         let case_Tag_name_pattern =
-           Jsont.Object.Case.map (Stdlib.Option.Some "tag_name_pattern")
-             (object_codec
-                Schemas_d9f6d092.Repository_rule_tag_name_pattern.jsont)
-             ~dec:(fun x -> Tag_name_pattern x)
-         in
-         let case_File_path_restriction =
-           Jsont.Object.Case.map (Stdlib.Option.Some "file_path_restriction")
-             (object_codec
-                Schemas_d9f6d092.Repository_rule_file_path_restriction.jsont)
-             ~dec:(fun x -> File_path_restriction x)
-         in
-         let case_Max_file_path_length =
-           Jsont.Object.Case.map (Stdlib.Option.Some "max_file_path_length")
-             (object_codec
-                Schemas_d9f6d092.Repository_rule_max_file_path_length.jsont)
-             ~dec:(fun x -> Max_file_path_length x)
-         in
-         let case_File_extension_restriction =
-           Jsont.Object.Case.map
-             (Stdlib.Option.Some "file_extension_restriction")
-             (object_codec
-                Schemas_d9f6d092.Repository_rule_file_extension_restriction
-                .jsont) ~dec:(fun x -> File_extension_restriction x)
-         in
-         let case_Max_file_size =
-           Jsont.Object.Case.map (Stdlib.Option.Some "max_file_size")
-             (object_codec Schemas_d9f6d092.Repository_rule_max_file_size.jsont)
-             ~dec:(fun x -> Max_file_size x)
-         in
-         let case_Workflows =
-           Jsont.Object.Case.map (Stdlib.Option.Some "workflows")
-             (object_codec Schemas_d9f6d092.Repository_rule_workflows.jsont)
-             ~dec:(fun x -> Workflows x)
-         in
-         let case_Code_scanning =
-           Jsont.Object.Case.map (Stdlib.Option.Some "code_scanning")
-             (object_codec Schemas_d9f6d092.Repository_rule_code_scanning.jsont)
-             ~dec:(fun x -> Code_scanning x)
-         in
-         let case_Copilot_code_review =
-           Jsont.Object.Case.map (Stdlib.Option.Some "copilot_code_review")
-             (object_codec
-                Schemas_d9f6d092.Repository_rule_copilot_code_review.jsont)
-             ~dec:(fun x -> Copilot_code_review x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Org_rules" (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Creation -> Jsont.Object.Case.value case_Creation ()
-                | Update x -> Jsont.Object.Case.value case_Update x
-                | Deletion -> Jsont.Object.Case.value case_Deletion ()
-                | Required_linear_history ->
-                    Jsont.Object.Case.value case_Required_linear_history ()
-                | Required_deployments x ->
-                    Jsont.Object.Case.value case_Required_deployments x
-                | Required_signatures ->
-                    Jsont.Object.Case.value case_Required_signatures ()
-                | Pull_request x -> Jsont.Object.Case.value case_Pull_request x
-                | Required_status_checks x ->
-                    Jsont.Object.Case.value case_Required_status_checks x
-                | Non_fast_forward ->
-                    Jsont.Object.Case.value case_Non_fast_forward ()
-                | Commit_message_pattern x ->
-                    Jsont.Object.Case.value case_Commit_message_pattern x
-                | Commit_author_email_pattern x ->
-                    Jsont.Object.Case.value case_Commit_author_email_pattern x
-                | Committer_email_pattern x ->
-                    Jsont.Object.Case.value case_Committer_email_pattern x
-                | Branch_name_pattern x ->
-                    Jsont.Object.Case.value case_Branch_name_pattern x
-                | Tag_name_pattern x ->
-                    Jsont.Object.Case.value case_Tag_name_pattern x
-                | File_path_restriction x ->
-                    Jsont.Object.Case.value case_File_path_restriction x
-                | Max_file_path_length x ->
-                    Jsont.Object.Case.value case_Max_file_path_length x
-                | File_extension_restriction x ->
-                    Jsont.Object.Case.value case_File_extension_restriction x
-                | Max_file_size x ->
-                    Jsont.Object.Case.value case_Max_file_size x
-                | Workflows x -> Jsont.Object.Case.value case_Workflows x
-                | Code_scanning x ->
-                    Jsont.Object.Case.value case_Code_scanning x
-                | Copilot_code_review x ->
-                    Jsont.Object.Case.value case_Copilot_code_review x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Openapi_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Creation;
-                  make case_Update;
-                  make case_Deletion;
-                  make case_Required_linear_history;
-                  make case_Required_deployments;
-                  make case_Required_signatures;
-                  make case_Pull_request;
-                  make case_Required_status_checks;
-                  make case_Non_fast_forward;
-                  make case_Commit_message_pattern;
-                  make case_Commit_author_email_pattern;
-                  make case_Committer_email_pattern;
-                  make case_Branch_name_pattern;
-                  make case_Tag_name_pattern;
-                  make case_File_path_restriction;
-                  make case_Max_file_path_length;
-                  make case_File_extension_restriction;
-                  make case_Max_file_size;
-                  make case_Workflows;
-                  make case_Code_scanning;
-                  make case_Copilot_code_review;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Openapi_runtime.Tagged.union ~kind:"Org_rules" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "creation" -> Creation
+             | Stdlib.Option.Some "update" ->
+                 Update
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_update.jsont j)
+             | Stdlib.Option.Some "deletion" -> Deletion
+             | Stdlib.Option.Some "required_linear_history" ->
+                 Required_linear_history
+             | Stdlib.Option.Some "required_deployments" ->
+                 Required_deployments
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_required_deployments
+                      .jsont j)
+             | Stdlib.Option.Some "required_signatures" -> Required_signatures
+             | Stdlib.Option.Some "pull_request" ->
+                 Pull_request
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_pull_request.jsont j)
+             | Stdlib.Option.Some "required_status_checks" ->
+                 Required_status_checks
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_required_status_checks
+                      .jsont j)
+             | Stdlib.Option.Some "non_fast_forward" -> Non_fast_forward
+             | Stdlib.Option.Some "commit_message_pattern" ->
+                 Commit_message_pattern
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_commit_message_pattern
+                      .jsont j)
+             | Stdlib.Option.Some "commit_author_email_pattern" ->
+                 Commit_author_email_pattern
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092
+                      .Repository_rule_commit_author_email_pattern
+                      .jsont j)
+             | Stdlib.Option.Some "committer_email_pattern" ->
+                 Committer_email_pattern
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_committer_email_pattern
+                      .jsont j)
+             | Stdlib.Option.Some "branch_name_pattern" ->
+                 Branch_name_pattern
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_branch_name_pattern.jsont
+                      j)
+             | Stdlib.Option.Some "tag_name_pattern" ->
+                 Tag_name_pattern
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_tag_name_pattern.jsont j)
+             | Stdlib.Option.Some "file_path_restriction" ->
+                 File_path_restriction
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_file_path_restriction
+                      .jsont j)
+             | Stdlib.Option.Some "max_file_path_length" ->
+                 Max_file_path_length
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_max_file_path_length
+                      .jsont j)
+             | Stdlib.Option.Some "file_extension_restriction" ->
+                 File_extension_restriction
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092
+                      .Repository_rule_file_extension_restriction
+                      .jsont j)
+             | Stdlib.Option.Some "max_file_size" ->
+                 Max_file_size
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_max_file_size.jsont j)
+             | Stdlib.Option.Some "workflows" ->
+                 Workflows
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_workflows.jsont j)
+             | Stdlib.Option.Some "code_scanning" ->
+                 Code_scanning
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_code_scanning.jsont j)
+             | Stdlib.Option.Some "copilot_code_review" ->
+                 Copilot_code_review
+                   (Openapi_runtime.Tagged.case
+                      Schemas_d9f6d092.Repository_rule_copilot_code_review.jsont
+                      j)
+             | _ -> Other j)
+           ~enc:(function
+             | Creation ->
+                 Openapi_runtime.Tagged.tag_only ~tag:"type" "creation"
+             | Update x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "update"
+                   Schemas_d9f6d092.Repository_rule_update.jsont x
+             | Deletion ->
+                 Openapi_runtime.Tagged.tag_only ~tag:"type" "deletion"
+             | Required_linear_history ->
+                 Openapi_runtime.Tagged.tag_only ~tag:"type"
+                   "required_linear_history"
+             | Required_deployments x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "required_deployments"
+                   Schemas_d9f6d092.Repository_rule_required_deployments.jsont x
+             | Required_signatures ->
+                 Openapi_runtime.Tagged.tag_only ~tag:"type"
+                   "required_signatures"
+             | Pull_request x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "pull_request"
+                   Schemas_d9f6d092.Repository_rule_pull_request.jsont x
+             | Required_status_checks x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "required_status_checks"
+                   Schemas_d9f6d092.Repository_rule_required_status_checks.jsont
+                   x
+             | Non_fast_forward ->
+                 Openapi_runtime.Tagged.tag_only ~tag:"type" "non_fast_forward"
+             | Commit_message_pattern x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "commit_message_pattern"
+                   Schemas_d9f6d092.Repository_rule_commit_message_pattern.jsont
+                   x
+             | Commit_author_email_pattern x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "commit_author_email_pattern"
+                   Schemas_d9f6d092.Repository_rule_commit_author_email_pattern
+                   .jsont x
+             | Committer_email_pattern x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "committer_email_pattern"
+                   Schemas_d9f6d092.Repository_rule_committer_email_pattern
+                   .jsont x
+             | Branch_name_pattern x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "branch_name_pattern"
+                   Schemas_d9f6d092.Repository_rule_branch_name_pattern.jsont x
+             | Tag_name_pattern x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "tag_name_pattern"
+                   Schemas_d9f6d092.Repository_rule_tag_name_pattern.jsont x
+             | File_path_restriction x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "file_path_restriction"
+                   Schemas_d9f6d092.Repository_rule_file_path_restriction.jsont
+                   x
+             | Max_file_path_length x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "max_file_path_length"
+                   Schemas_d9f6d092.Repository_rule_max_file_path_length.jsont x
+             | File_extension_restriction x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "file_extension_restriction"
+                   Schemas_d9f6d092.Repository_rule_file_extension_restriction
+                   .jsont x
+             | Max_file_size x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "max_file_size"
+                   Schemas_d9f6d092.Repository_rule_max_file_size.jsont x
+             | Workflows x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "workflows"
+                   Schemas_d9f6d092.Repository_rule_workflows.jsont x
+             | Code_scanning x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "code_scanning"
+                   Schemas_d9f6d092.Repository_rule_code_scanning.jsont x
+             | Copilot_code_review x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "copilot_code_review"
+                   Schemas_d9f6d092.Repository_rule_copilot_code_review.jsont x
+             | Other j -> j)))
 end
 
 module Rule_suite_result = struct

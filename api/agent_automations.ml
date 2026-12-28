@@ -2051,7 +2051,7 @@ module List_available_repo_automation_tools_response = struct
 end
 
 module
-  List_available_repo_automation_triggers_response_item_fields_item_schema_String =
+  List_available_repo_automation_triggers_response_item_fields_item_schema_string =
 struct
   type t = { enum : string list option; min_length : int option }
 
@@ -2060,7 +2060,7 @@ struct
       (lazy
         (Jsont.Object.map
            ~kind:
-             "List_available_repo_automation_triggers_response_item_fields_item_schema_String"
+             "List_available_repo_automation_triggers_response_item_fields_item_schema_string"
            (fun enum min_length -> { enum; min_length })
         |> Jsont.Object.mem "enum"
              (Jsont.option (Jsont.list Jsont.string))
@@ -2075,7 +2075,7 @@ struct
 end
 
 module
-  List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items =
+  List_available_repo_automation_triggers_response_item_fields_item_schema_array_items =
 struct
   type t = {
     type_ : string;
@@ -2088,7 +2088,7 @@ struct
       (lazy
         (Jsont.Object.map
            ~kind:
-             "List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items"
+             "List_available_repo_automation_triggers_response_item_fields_item_schema_array_items"
            (fun type_ enum min_length -> { type_; enum; min_length })
         |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
              ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -2105,11 +2105,11 @@ struct
 end
 
 module
-  List_available_repo_automation_triggers_response_item_fields_item_schema_Array =
+  List_available_repo_automation_triggers_response_item_fields_item_schema_array =
 struct
   type t = {
     items :
-      List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items
+      List_available_repo_automation_triggers_response_item_fields_item_schema_array_items
       .t;
     min_items : int option;
     max_items : int option;
@@ -2121,11 +2121,11 @@ struct
       (lazy
         (Jsont.Object.map
            ~kind:
-             "List_available_repo_automation_triggers_response_item_fields_item_schema_Array"
+             "List_available_repo_automation_triggers_response_item_fields_item_schema_array"
            (fun items min_items max_items unique_items ->
              { items; min_items; max_items; unique_items })
         |> Jsont.Object.mem "items"
-             List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items
+             List_available_repo_automation_triggers_response_item_fields_item_schema_array_items
              .jsont ~enc:(fun (r : t) -> r.items)
         |> Jsont.Object.mem "minItems" (Jsont.option Jsont.int)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2143,7 +2143,7 @@ struct
 end
 
 module
-  List_available_repo_automation_triggers_response_item_fields_item_schema_Integer =
+  List_available_repo_automation_triggers_response_item_fields_item_schema_integer =
 struct
   type t = {
     enum : int64 list option;
@@ -2156,7 +2156,7 @@ struct
       (lazy
         (Jsont.Object.map
            ~kind:
-             "List_available_repo_automation_triggers_response_item_fields_item_schema_Integer"
+             "List_available_repo_automation_triggers_response_item_fields_item_schema_integer"
            (fun enum minimum maximum -> { enum; minimum; maximum })
         |> Jsont.Object.mem "enum"
              (Jsont.option (Jsont.list Openapi_runtime.int64))
@@ -2175,83 +2175,57 @@ end
 
 module List_available_repo_automation_triggers_response_item_fields_item_schema =
 struct
-  type case =
+  type t =
     | String of
-        List_available_repo_automation_triggers_response_item_fields_item_schema_String
+        List_available_repo_automation_triggers_response_item_fields_item_schema_string
         .t
     | Array of
-        List_available_repo_automation_triggers_response_item_fields_item_schema_Array
+        List_available_repo_automation_triggers_response_item_fields_item_schema_array
         .t
     | Integer of
-        List_available_repo_automation_triggers_response_item_fields_item_schema_Integer
+        List_available_repo_automation_triggers_response_item_fields_item_schema_integer
         .t
     | Other of Jsont.json
-
-  type t = { type_ : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-         let known = [ "string"; "array"; "integer" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_String =
-           Jsont.Object.Case.map (Stdlib.Option.Some "string")
-             (object_codec
-                List_available_repo_automation_triggers_response_item_fields_item_schema_String
-                .jsont) ~dec:(fun x -> String x)
-         in
-         let case_Array =
-           Jsont.Object.Case.map (Stdlib.Option.Some "array")
-             (object_codec
-                List_available_repo_automation_triggers_response_item_fields_item_schema_Array
-                .jsont) ~dec:(fun x -> Array x)
-         in
-         let case_Integer =
-           Jsont.Object.Case.map (Stdlib.Option.Some "integer")
-             (object_codec
-                List_available_repo_automation_triggers_response_item_fields_item_schema_Integer
-                .jsont) ~dec:(fun x -> Integer x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map
+        (Openapi_runtime.Tagged.union
            ~kind:
              "List_available_repo_automation_triggers_response_item_fields_item_schema"
-           (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | String x -> Jsont.Object.Case.value case_String x
-                | Array x -> Jsont.Object.Case.value case_Array x
-                | Integer x -> Jsont.Object.Case.value case_Integer x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Openapi_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_String;
-                  make case_Array;
-                  make case_Integer;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "string" ->
+                 String
+                   (Openapi_runtime.Tagged.case
+                      List_available_repo_automation_triggers_response_item_fields_item_schema_string
+                      .jsont j)
+             | Stdlib.Option.Some "array" ->
+                 Array
+                   (Openapi_runtime.Tagged.case
+                      List_available_repo_automation_triggers_response_item_fields_item_schema_array
+                      .jsont j)
+             | Stdlib.Option.Some "integer" ->
+                 Integer
+                   (Openapi_runtime.Tagged.case
+                      List_available_repo_automation_triggers_response_item_fields_item_schema_integer
+                      .jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | String x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "string"
+                   List_available_repo_automation_triggers_response_item_fields_item_schema_string
+                   .jsont x
+             | Array x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "array"
+                   List_available_repo_automation_triggers_response_item_fields_item_schema_array
+                   .jsont x
+             | Integer x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "integer"
+                   List_available_repo_automation_triggers_response_item_fields_item_schema_integer
+                   .jsont x
+             | Other j -> j)))
 end
 
 module List_available_repo_automation_triggers_response_item_fields_item =

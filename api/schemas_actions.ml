@@ -1253,6 +1253,7 @@ end
 
 module Actions_rule_restrict_actions_actors = struct
   type t = {
+    type_ : string;
     parameters : Actions_rule_restrict_actions_actors_parameters.t option;
   }
 
@@ -1260,14 +1261,16 @@ module Actions_rule_restrict_actions_actors = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Actions_rule_restrict_actions_actors"
-           (fun parameters -> { parameters })
+           (fun type_ parameters -> { type_; parameters })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "parameters"
              (Jsont.option Actions_rule_restrict_actions_actors_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters () = { type_ = "restrict_actions_actors"; parameters }
 end
 
 module Actions_rule_restrict_action_events_parameters_allowed_events_item =
@@ -1423,6 +1426,7 @@ end
 
 module Actions_rule_restrict_action_events = struct
   type t = {
+    type_ : string;
     parameters : Actions_rule_restrict_action_events_parameters.t option;
   }
 
@@ -1430,92 +1434,53 @@ module Actions_rule_restrict_action_events = struct
     Jsont.rec'
       (lazy
         (Jsont.Object.map ~kind:"Actions_rule_restrict_action_events"
-           (fun parameters -> { parameters })
+           (fun type_ parameters -> { type_; parameters })
+        |> Jsont.Object.mem "type" (Openapi_runtime.lenient "" Jsont.string)
+             ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
         |> Jsont.Object.mem "parameters"
              (Jsont.option Actions_rule_restrict_action_events_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters () = { type_ = "restrict_action_events"; parameters }
 end
 
 module Actions_rule = struct
-  type case =
+  type t =
     | Restrict_actions_actors of Actions_rule_restrict_actions_actors.t
     | Restrict_action_events of Actions_rule_restrict_action_events.t
     | Require_lockfile
     | Other of Jsont.json
 
-  type t = { type_ : case }
-
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "restrict_actions_actors";
-             "restrict_action_events";
-             "require_lockfile";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Restrict_actions_actors =
-           Jsont.Object.Case.map (Stdlib.Option.Some "restrict_actions_actors")
-             (object_codec Actions_rule_restrict_actions_actors.jsont)
-             ~dec:(fun x -> Restrict_actions_actors x)
-         in
-         let case_Restrict_action_events =
-           Jsont.Object.Case.map (Stdlib.Option.Some "restrict_action_events")
-             (object_codec Actions_rule_restrict_action_events.jsont)
-             ~dec:(fun x -> Restrict_action_events x)
-         in
-         let case_Require_lockfile =
-           Jsont.Object.Case.map (Stdlib.Option.Some "require_lockfile")
-             (Jsont.Object.map ~kind:"require_lockfile" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Require_lockfile)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Actions_rule" (fun type_ -> { type_ })
-         |> Jsont.Object.case_mem "type"
-              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Restrict_actions_actors x ->
-                    Jsont.Object.Case.value case_Restrict_actions_actors x
-                | Restrict_action_events x ->
-                    Jsont.Object.Case.value case_Restrict_action_events x
-                | Require_lockfile ->
-                    Jsont.Object.Case.value case_Require_lockfile ()
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Openapi_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Restrict_actions_actors;
-                  make case_Restrict_action_events;
-                  make case_Require_lockfile;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
-
-  let make ~type_ () = { type_ }
+        (Openapi_runtime.Tagged.union ~kind:"Actions_rule" ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "restrict_actions_actors" ->
+                 Restrict_actions_actors
+                   (Openapi_runtime.Tagged.case
+                      Actions_rule_restrict_actions_actors.jsont j)
+             | Stdlib.Option.Some "restrict_action_events" ->
+                 Restrict_action_events
+                   (Openapi_runtime.Tagged.case
+                      Actions_rule_restrict_action_events.jsont j)
+             | Stdlib.Option.Some "require_lockfile" -> Require_lockfile
+             | _ -> Other j)
+           ~enc:(function
+             | Restrict_actions_actors x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "restrict_actions_actors"
+                   Actions_rule_restrict_actions_actors.jsont x
+             | Restrict_action_events x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "restrict_action_events"
+                   Actions_rule_restrict_action_events.jsont x
+             | Require_lockfile ->
+                 Openapi_runtime.Tagged.tag_only ~tag:"type" "require_lockfile"
+             | Other j -> j)))
 end
 
 module Actions_policy_source_type = struct

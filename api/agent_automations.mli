@@ -1186,9 +1186,9 @@ module List_available_repo_automation_tools_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "string"] in {!List_available_repo_automation_triggers_response_item_fields_item_schema.t}. *)
+(** The members of [type = "string"] in {!List_available_repo_automation_triggers_response_item_fields_item_schema.t}. *)
 module
-  List_available_repo_automation_triggers_response_item_fields_item_schema_String : sig
+  List_available_repo_automation_triggers_response_item_fields_item_schema_string : sig
   type t = {
     enum : string list option;  (** The allowed string values. *)
     min_length : int option;  (** The minimum accepted string length. *)
@@ -1201,9 +1201,9 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [items] member of {!List_available_repo_automation_triggers_response_item_fields_item_schema_Array.t}. *)
+(** Type of the [items] member of {!List_available_repo_automation_triggers_response_item_fields_item_schema_array.t}. *)
 module
-  List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items : sig
+  List_available_repo_automation_triggers_response_item_fields_item_schema_array_items : sig
   type t = {
     type_ : string;  (** Always ["string"]: [make] sets it. *)
     enum : string list option;  (** The allowed string item values. *)
@@ -1217,12 +1217,12 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "array"] in {!List_available_repo_automation_triggers_response_item_fields_item_schema.t}. *)
+(** The members of [type = "array"] in {!List_available_repo_automation_triggers_response_item_fields_item_schema.t}. *)
 module
-  List_available_repo_automation_triggers_response_item_fields_item_schema_Array : sig
+  List_available_repo_automation_triggers_response_item_fields_item_schema_array : sig
   type t = {
     items :
-      List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items
+      List_available_repo_automation_triggers_response_item_fields_item_schema_array_items
       .t;
     min_items : int option;  (** The minimum accepted number of array items. *)
     max_items : int option;  (** The maximum accepted number of array items. *)
@@ -1235,7 +1235,7 @@ module
 
   val make :
     items:
-      List_available_repo_automation_triggers_response_item_fields_item_schema_Array_items
+      List_available_repo_automation_triggers_response_item_fields_item_schema_array_items
       .t ->
     ?min_items:int ->
     ?max_items:int ->
@@ -1245,9 +1245,9 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "integer"] in {!List_available_repo_automation_triggers_response_item_fields_item_schema.t}. *)
+(** The members of [type = "integer"] in {!List_available_repo_automation_triggers_response_item_fields_item_schema.t}. *)
 module
-  List_available_repo_automation_triggers_response_item_fields_item_schema_Integer : sig
+  List_available_repo_automation_triggers_response_item_fields_item_schema_integer : sig
   type t = {
     enum : int64 list option;  (** The allowed integer values. *)
     minimum : int64 option;  (** The minimum accepted integer value. *)
@@ -1263,27 +1263,22 @@ end
 
 (** A JSON Schema fragment describing the expected structure of the field value. *)
 module List_available_repo_automation_triggers_response_item_fields_item_schema : sig
-  type case =
+  type t =
     | String of
-        List_available_repo_automation_triggers_response_item_fields_item_schema_String
-        .t
+        List_available_repo_automation_triggers_response_item_fields_item_schema_string
+        .t  (** [type = "string"] *)
     | Array of
-        List_available_repo_automation_triggers_response_item_fields_item_schema_Array
-        .t
+        List_available_repo_automation_triggers_response_item_fields_item_schema_array
+        .t  (** [type = "array"] *)
     | Integer of
-        List_available_repo_automation_triggers_response_item_fields_item_schema_Integer
-        .t
+        List_available_repo_automation_triggers_response_item_fields_item_schema_integer
+        .t  (** [type = "integer"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** A filter that can be configured when using a trigger in an automation. *)

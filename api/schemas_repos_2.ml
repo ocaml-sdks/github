@@ -1271,7 +1271,7 @@ module Release_notes_content = struct
   let make ~name ~body () = { name; body }
 end
 
-module Repository_rule_detailed_ruleset_source_type = struct
+module Repository_rule_detailed_update_ruleset_source_type = struct
   type t = Repository | Organization | Other of string
 
   let of_string = function
@@ -1287,107 +1287,305 @@ module Repository_rule_detailed_ruleset_source_type = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.map ~kind:"Repository_rule_detailed_ruleset_source_type"
+        (Jsont.map ~kind:"Repository_rule_detailed_update_ruleset_source_type"
            ~dec:of_string ~enc:to_string Jsont.string))
 end
 
-module Repository_rule_detailed_Update = struct
+module Repository_rule_detailed_creation = struct
   type t = {
-    parameters : Schemas_d9f6d092.Repository_rule_update_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Update"
-           (fun parameters -> { parameters })
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_creation"
+           (fun ruleset_source_type ruleset_source ruleset_id ->
+             { ruleset_source_type; ruleset_source; ruleset_id })
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { ruleset_source_type; ruleset_source; ruleset_id }
+end
+
+module Repository_rule_detailed_update = struct
+  type t = {
+    parameters : Schemas_d9f6d092.Repository_rule_update_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_update"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_update_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Merge_queue = struct
+module Repository_rule_detailed_deletion = struct
   type t = {
-    parameters :
-      Schemas_d9f6d092.Repository_rule_merge_queue_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Merge_queue"
-           (fun parameters -> { parameters })
-        |> Jsont.Object.mem "parameters"
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_deletion"
+           (fun ruleset_source_type ruleset_source ruleset_id ->
+             { ruleset_source_type; ruleset_source; ruleset_id })
+        |> Jsont.Object.mem "ruleset_source_type"
              (Jsont.option
-                Schemas_d9f6d092.Repository_rule_merge_queue_parameters.jsont)
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.parameters)
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Required_deployments = struct
+module Repository_rule_detailed_required_linear_history = struct
   type t = {
-    parameters :
-      Schemas_d9f6d092.Repository_rule_required_deployments_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Required_deployments"
-           (fun parameters -> { parameters })
-        |> Jsont.Object.mem "parameters"
-             (Jsont.option
-                Schemas_d9f6d092.Repository_rule_required_deployments_parameters
-                .jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.parameters)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_detailed_Pull_request = struct
-  type t = {
-    parameters :
-      Schemas_d9f6d092.Repository_rule_pull_request_parameters.t option;
-  }
-
-  let jsont =
-    Jsont.rec'
-      (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Pull_request"
-           (fun parameters -> { parameters })
-        |> Jsont.Object.mem "parameters"
-             (Jsont.option
-                Schemas_d9f6d092.Repository_rule_pull_request_parameters.jsont)
-             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-             ~enc:(fun (r : t) -> r.parameters)
-        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
-
-  let make ?parameters () = { parameters }
-end
-
-module Repository_rule_detailed_Required_status_checks = struct
-  type t = {
-    parameters :
-      Schemas_d9f6d092.Repository_rule_required_status_checks_parameters.t
-      option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"Repository_rule_detailed_Required_status_checks"
-           (fun parameters -> { parameters })
+           ~kind:"Repository_rule_detailed_required_linear_history"
+           (fun ruleset_source_type ruleset_source ruleset_id ->
+             { ruleset_source_type; ruleset_source; ruleset_id })
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { ruleset_source_type; ruleset_source; ruleset_id }
+end
+
+module Repository_rule_detailed_merge_queue = struct
+  type t = {
+    parameters :
+      Schemas_d9f6d092.Repository_rule_merge_queue_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_merge_queue"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option
+                Schemas_d9f6d092.Repository_rule_merge_queue_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
+end
+
+module Repository_rule_detailed_required_deployments = struct
+  type t = {
+    parameters :
+      Schemas_d9f6d092.Repository_rule_required_deployments_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_required_deployments"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option
+                Schemas_d9f6d092.Repository_rule_required_deployments_parameters
+                .jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
+end
+
+module Repository_rule_detailed_required_signatures = struct
+  type t = {
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_required_signatures"
+           (fun ruleset_source_type ruleset_source ruleset_id ->
+             { ruleset_source_type; ruleset_source; ruleset_id })
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { ruleset_source_type; ruleset_source; ruleset_id }
+end
+
+module Repository_rule_detailed_pull_request = struct
+  type t = {
+    parameters :
+      Schemas_d9f6d092.Repository_rule_pull_request_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_pull_request"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
+        |> Jsont.Object.mem "parameters"
+             (Jsont.option
+                Schemas_d9f6d092.Repository_rule_pull_request_parameters.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
+end
+
+module Repository_rule_detailed_required_status_checks = struct
+  type t = {
+    parameters :
+      Schemas_d9f6d092.Repository_rule_required_status_checks_parameters.t
+      option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Repository_rule_detailed_required_status_checks"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092
@@ -1395,240 +1593,490 @@ module Repository_rule_detailed_Required_status_checks = struct
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Commit_message_pattern = struct
+module Repository_rule_detailed_non_fast_forward = struct
+  type t = {
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_non_fast_forward"
+           (fun ruleset_source_type ruleset_source ruleset_id ->
+             { ruleset_source_type; ruleset_source; ruleset_id })
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { ruleset_source_type; ruleset_source; ruleset_id }
+end
+
+module Repository_rule_detailed_commit_message_pattern = struct
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"Repository_rule_detailed_Commit_message_pattern"
-           (fun parameters -> { parameters })
+           ~kind:"Repository_rule_detailed_commit_message_pattern"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Commit_author_email_pattern = struct
+module Repository_rule_detailed_commit_author_email_pattern = struct
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"Repository_rule_detailed_Commit_author_email_pattern"
-           (fun parameters -> { parameters })
+           ~kind:"Repository_rule_detailed_commit_author_email_pattern"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Committer_email_pattern = struct
+module Repository_rule_detailed_committer_email_pattern = struct
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"Repository_rule_detailed_Committer_email_pattern"
-           (fun parameters -> { parameters })
+           ~kind:"Repository_rule_detailed_committer_email_pattern"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Branch_name_pattern = struct
+module Repository_rule_detailed_branch_name_pattern = struct
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Branch_name_pattern"
-           (fun parameters -> { parameters })
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_branch_name_pattern"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Tag_name_pattern = struct
+module Repository_rule_detailed_tag_name_pattern = struct
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Tag_name_pattern"
-           (fun parameters -> { parameters })
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_tag_name_pattern"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Workflows = struct
+module Repository_rule_detailed_workflows = struct
   type t = {
     parameters : Schemas_d9f6d092.Repository_rule_workflows_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Workflows"
-           (fun parameters -> { parameters })
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_workflows"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_workflows_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Code_scanning = struct
+module Repository_rule_detailed_code_scanning = struct
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_code_scanning_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Code_scanning"
-           (fun parameters -> { parameters })
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_code_scanning"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_code_scanning_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Code_quality = struct
+module Repository_rule_detailed_code_quality = struct
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_code_quality_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Code_quality"
-           (fun parameters -> { parameters })
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_code_quality"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_code_quality_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Code_coverage = struct
+module Repository_rule_detailed_code_coverage = struct
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_code_coverage_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Code_coverage"
-           (fun parameters -> { parameters })
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_code_coverage"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_code_coverage_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Copilot_code_review = struct
+module Repository_rule_detailed_copilot_code_review = struct
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_copilot_code_review_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Copilot_code_review"
-           (fun parameters -> { parameters })
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_copilot_code_review"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_copilot_code_review_parameters
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_File_path_restriction = struct
+module Repository_rule_detailed_license_compliance_scanning = struct
   type t = {
-    parameters :
-      Schemas_d9f6d092.Repository_rule_file_path_restriction_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_File_path_restriction"
-           (fun parameters -> { parameters })
+        (Jsont.Object.map
+           ~kind:"Repository_rule_detailed_license_compliance_scanning"
+           (fun ruleset_source_type ruleset_source ruleset_id ->
+             { ruleset_source_type; ruleset_source; ruleset_id })
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { ruleset_source_type; ruleset_source; ruleset_id }
+end
+
+module Repository_rule_detailed_file_path_restriction = struct
+  type t = {
+    parameters :
+      Schemas_d9f6d092.Repository_rule_file_path_restriction_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_file_path_restriction"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092
@@ -1636,46 +2084,80 @@ module Repository_rule_detailed_File_path_restriction = struct
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Max_file_path_length = struct
+module Repository_rule_detailed_max_file_path_length = struct
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_max_file_path_length_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Max_file_path_length"
-           (fun parameters -> { parameters })
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_max_file_path_length"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_max_file_path_length_parameters
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_File_extension_restriction = struct
+module Repository_rule_detailed_file_extension_restriction = struct
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_file_extension_restriction_parameters.t
       option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
         (Jsont.Object.map
-           ~kind:"Repository_rule_detailed_File_extension_restriction"
-           (fun parameters -> { parameters })
+           ~kind:"Repository_rule_detailed_file_extension_restriction"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092
@@ -1683,355 +2165,373 @@ module Repository_rule_detailed_File_extension_restriction = struct
                 .jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
-module Repository_rule_detailed_Max_file_size = struct
+module Repository_rule_detailed_max_file_size = struct
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_max_file_size_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+    ruleset_source : string option;
+    ruleset_id : int64 option;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Repository_rule_detailed_Max_file_size"
-           (fun parameters -> { parameters })
+        (Jsont.Object.map ~kind:"Repository_rule_detailed_max_file_size"
+           (fun parameters ruleset_source_type ruleset_source ruleset_id ->
+             { parameters; ruleset_source_type; ruleset_source; ruleset_id })
         |> Jsont.Object.mem "parameters"
              (Jsont.option
                 Schemas_d9f6d092.Repository_rule_max_file_size_parameters.jsont)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.parameters)
+        |> Jsont.Object.mem "ruleset_source_type"
+             (Jsont.option
+                Repository_rule_detailed_update_ruleset_source_type.jsont)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source_type)
+        |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_source)
+        |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.ruleset_id)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ?parameters () = { parameters }
+  let make ?parameters ?ruleset_source_type ?ruleset_source ?ruleset_id () =
+    { parameters; ruleset_source_type; ruleset_source; ruleset_id }
 end
 
 module Repository_rule_detailed = struct
-  type case =
-    | Creation
-    | Update of Repository_rule_detailed_Update.t
-    | Deletion
-    | Required_linear_history
-    | Merge_queue of Repository_rule_detailed_Merge_queue.t
-    | Required_deployments of Repository_rule_detailed_Required_deployments.t
-    | Required_signatures
-    | Pull_request of Repository_rule_detailed_Pull_request.t
+  type t =
+    | Creation of Repository_rule_detailed_creation.t
+    | Update of Repository_rule_detailed_update.t
+    | Deletion of Repository_rule_detailed_deletion.t
+    | Required_linear_history of
+        Repository_rule_detailed_required_linear_history.t
+    | Merge_queue of Repository_rule_detailed_merge_queue.t
+    | Required_deployments of Repository_rule_detailed_required_deployments.t
+    | Required_signatures of Repository_rule_detailed_required_signatures.t
+    | Pull_request of Repository_rule_detailed_pull_request.t
     | Required_status_checks of
-        Repository_rule_detailed_Required_status_checks.t
-    | Non_fast_forward
+        Repository_rule_detailed_required_status_checks.t
+    | Non_fast_forward of Repository_rule_detailed_non_fast_forward.t
     | Commit_message_pattern of
-        Repository_rule_detailed_Commit_message_pattern.t
+        Repository_rule_detailed_commit_message_pattern.t
     | Commit_author_email_pattern of
-        Repository_rule_detailed_Commit_author_email_pattern.t
+        Repository_rule_detailed_commit_author_email_pattern.t
     | Committer_email_pattern of
-        Repository_rule_detailed_Committer_email_pattern.t
-    | Branch_name_pattern of Repository_rule_detailed_Branch_name_pattern.t
-    | Tag_name_pattern of Repository_rule_detailed_Tag_name_pattern.t
-    | Workflows of Repository_rule_detailed_Workflows.t
-    | Code_scanning of Repository_rule_detailed_Code_scanning.t
-    | Code_quality of Repository_rule_detailed_Code_quality.t
-    | Code_coverage of Repository_rule_detailed_Code_coverage.t
-    | Copilot_code_review of Repository_rule_detailed_Copilot_code_review.t
-    | License_compliance_scanning
-    | File_path_restriction of Repository_rule_detailed_File_path_restriction.t
-    | Max_file_path_length of Repository_rule_detailed_Max_file_path_length.t
+        Repository_rule_detailed_committer_email_pattern.t
+    | Branch_name_pattern of Repository_rule_detailed_branch_name_pattern.t
+    | Tag_name_pattern of Repository_rule_detailed_tag_name_pattern.t
+    | Workflows of Repository_rule_detailed_workflows.t
+    | Code_scanning of Repository_rule_detailed_code_scanning.t
+    | Code_quality of Repository_rule_detailed_code_quality.t
+    | Code_coverage of Repository_rule_detailed_code_coverage.t
+    | Copilot_code_review of Repository_rule_detailed_copilot_code_review.t
+    | License_compliance_scanning of
+        Repository_rule_detailed_license_compliance_scanning.t
+    | File_path_restriction of Repository_rule_detailed_file_path_restriction.t
+    | Max_file_path_length of Repository_rule_detailed_max_file_path_length.t
     | File_extension_restriction of
-        Repository_rule_detailed_File_extension_restriction.t
-    | Max_file_size of Repository_rule_detailed_Max_file_size.t
+        Repository_rule_detailed_file_extension_restriction.t
+    | Max_file_size of Repository_rule_detailed_max_file_size.t
     | Other of Jsont.json
-
-  type t = {
-    ruleset_source_type : Repository_rule_detailed_ruleset_source_type.t option;
-    ruleset_source : string option;
-    ruleset_id : int64 option;
-    type_ : case;
-  }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Openapi_runtime.Tagged.create ~name:"type" in
-         let known =
-           [
-             "creation";
-             "update";
-             "deletion";
-             "required_linear_history";
-             "merge_queue";
-             "required_deployments";
-             "required_signatures";
-             "pull_request";
-             "required_status_checks";
-             "non_fast_forward";
-             "commit_message_pattern";
-             "commit_author_email_pattern";
-             "committer_email_pattern";
-             "branch_name_pattern";
-             "tag_name_pattern";
-             "workflows";
-             "code_scanning";
-             "code_quality";
-             "code_coverage";
-             "copilot_code_review";
-             "license_compliance_scanning";
-             "file_path_restriction";
-             "max_file_path_length";
-             "file_extension_restriction";
-             "max_file_size";
-           ]
-         in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_Creation =
-           Jsont.Object.Case.map (Stdlib.Option.Some "creation")
-             (Jsont.Object.map ~kind:"creation" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Creation)
-         in
-         let case_Update =
-           Jsont.Object.Case.map (Stdlib.Option.Some "update")
-             (object_codec Repository_rule_detailed_Update.jsont) ~dec:(fun x ->
-               Update x)
-         in
-         let case_Deletion =
-           Jsont.Object.Case.map (Stdlib.Option.Some "deletion")
-             (Jsont.Object.map ~kind:"deletion" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Deletion)
-         in
-         let case_Required_linear_history =
-           Jsont.Object.Case.map (Stdlib.Option.Some "required_linear_history")
-             (Jsont.Object.map ~kind:"required_linear_history" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Required_linear_history)
-         in
-         let case_Merge_queue =
-           Jsont.Object.Case.map (Stdlib.Option.Some "merge_queue")
-             (object_codec Repository_rule_detailed_Merge_queue.jsont)
-             ~dec:(fun x -> Merge_queue x)
-         in
-         let case_Required_deployments =
-           Jsont.Object.Case.map (Stdlib.Option.Some "required_deployments")
-             (object_codec Repository_rule_detailed_Required_deployments.jsont)
-             ~dec:(fun x -> Required_deployments x)
-         in
-         let case_Required_signatures =
-           Jsont.Object.Case.map (Stdlib.Option.Some "required_signatures")
-             (Jsont.Object.map ~kind:"required_signatures" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Required_signatures)
-         in
-         let case_Pull_request =
-           Jsont.Object.Case.map (Stdlib.Option.Some "pull_request")
-             (object_codec Repository_rule_detailed_Pull_request.jsont)
-             ~dec:(fun x -> Pull_request x)
-         in
-         let case_Required_status_checks =
-           Jsont.Object.Case.map (Stdlib.Option.Some "required_status_checks")
-             (object_codec Repository_rule_detailed_Required_status_checks.jsont)
-             ~dec:(fun x -> Required_status_checks x)
-         in
-         let case_Non_fast_forward =
-           Jsont.Object.Case.map (Stdlib.Option.Some "non_fast_forward")
-             (Jsont.Object.map ~kind:"non_fast_forward" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> Non_fast_forward)
-         in
-         let case_Commit_message_pattern =
-           Jsont.Object.Case.map (Stdlib.Option.Some "commit_message_pattern")
-             (object_codec Repository_rule_detailed_Commit_message_pattern.jsont)
-             ~dec:(fun x -> Commit_message_pattern x)
-         in
-         let case_Commit_author_email_pattern =
-           Jsont.Object.Case.map
-             (Stdlib.Option.Some "commit_author_email_pattern")
-             (object_codec
-                Repository_rule_detailed_Commit_author_email_pattern.jsont)
-             ~dec:(fun x -> Commit_author_email_pattern x)
-         in
-         let case_Committer_email_pattern =
-           Jsont.Object.Case.map (Stdlib.Option.Some "committer_email_pattern")
-             (object_codec
-                Repository_rule_detailed_Committer_email_pattern.jsont)
-             ~dec:(fun x -> Committer_email_pattern x)
-         in
-         let case_Branch_name_pattern =
-           Jsont.Object.Case.map (Stdlib.Option.Some "branch_name_pattern")
-             (object_codec Repository_rule_detailed_Branch_name_pattern.jsont)
-             ~dec:(fun x -> Branch_name_pattern x)
-         in
-         let case_Tag_name_pattern =
-           Jsont.Object.Case.map (Stdlib.Option.Some "tag_name_pattern")
-             (object_codec Repository_rule_detailed_Tag_name_pattern.jsont)
-             ~dec:(fun x -> Tag_name_pattern x)
-         in
-         let case_Workflows =
-           Jsont.Object.Case.map (Stdlib.Option.Some "workflows")
-             (object_codec Repository_rule_detailed_Workflows.jsont)
-             ~dec:(fun x -> Workflows x)
-         in
-         let case_Code_scanning =
-           Jsont.Object.Case.map (Stdlib.Option.Some "code_scanning")
-             (object_codec Repository_rule_detailed_Code_scanning.jsont)
-             ~dec:(fun x -> Code_scanning x)
-         in
-         let case_Code_quality =
-           Jsont.Object.Case.map (Stdlib.Option.Some "code_quality")
-             (object_codec Repository_rule_detailed_Code_quality.jsont)
-             ~dec:(fun x -> Code_quality x)
-         in
-         let case_Code_coverage =
-           Jsont.Object.Case.map (Stdlib.Option.Some "code_coverage")
-             (object_codec Repository_rule_detailed_Code_coverage.jsont)
-             ~dec:(fun x -> Code_coverage x)
-         in
-         let case_Copilot_code_review =
-           Jsont.Object.Case.map (Stdlib.Option.Some "copilot_code_review")
-             (object_codec Repository_rule_detailed_Copilot_code_review.jsont)
-             ~dec:(fun x -> Copilot_code_review x)
-         in
-         let case_License_compliance_scanning =
-           Jsont.Object.Case.map
-             (Stdlib.Option.Some "license_compliance_scanning")
-             (Jsont.Object.map ~kind:"license_compliance_scanning" ()
-             |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
-             ~dec:(fun () -> License_compliance_scanning)
-         in
-         let case_File_path_restriction =
-           Jsont.Object.Case.map (Stdlib.Option.Some "file_path_restriction")
-             (object_codec Repository_rule_detailed_File_path_restriction.jsont)
-             ~dec:(fun x -> File_path_restriction x)
-         in
-         let case_Max_file_path_length =
-           Jsont.Object.Case.map (Stdlib.Option.Some "max_file_path_length")
-             (object_codec Repository_rule_detailed_Max_file_path_length.jsont)
-             ~dec:(fun x -> Max_file_path_length x)
-         in
-         let case_File_extension_restriction =
-           Jsont.Object.Case.map
-             (Stdlib.Option.Some "file_extension_restriction")
-             (object_codec
-                Repository_rule_detailed_File_extension_restriction.jsont)
-             ~dec:(fun x -> File_extension_restriction x)
-         in
-         let case_Max_file_size =
-           Jsont.Object.Case.map (Stdlib.Option.Some "max_file_size")
-             (object_codec Repository_rule_detailed_Max_file_size.jsont)
-             ~dec:(fun x -> Max_file_size x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Repository_rule_detailed"
-           (fun ruleset_source_type ruleset_source ruleset_id type_ ->
-             { ruleset_source_type; ruleset_source; ruleset_id; type_ })
-         |> Jsont.Object.mem "ruleset_source_type"
-              (Jsont.option Repository_rule_detailed_ruleset_source_type.jsont)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.ruleset_source_type)
-         |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.ruleset_source)
-         |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
-              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-              ~enc:(fun (r : t) -> r.ruleset_id)
-         |> Jsont.Object.case_mem "type"
-              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.type_)
-              ~enc_case:(function
-                | Creation -> Jsont.Object.Case.value case_Creation ()
-                | Update x -> Jsont.Object.Case.value case_Update x
-                | Deletion -> Jsont.Object.Case.value case_Deletion ()
-                | Required_linear_history ->
-                    Jsont.Object.Case.value case_Required_linear_history ()
-                | Merge_queue x -> Jsont.Object.Case.value case_Merge_queue x
-                | Required_deployments x ->
-                    Jsont.Object.Case.value case_Required_deployments x
-                | Required_signatures ->
-                    Jsont.Object.Case.value case_Required_signatures ()
-                | Pull_request x -> Jsont.Object.Case.value case_Pull_request x
-                | Required_status_checks x ->
-                    Jsont.Object.Case.value case_Required_status_checks x
-                | Non_fast_forward ->
-                    Jsont.Object.Case.value case_Non_fast_forward ()
-                | Commit_message_pattern x ->
-                    Jsont.Object.Case.value case_Commit_message_pattern x
-                | Commit_author_email_pattern x ->
-                    Jsont.Object.Case.value case_Commit_author_email_pattern x
-                | Committer_email_pattern x ->
-                    Jsont.Object.Case.value case_Committer_email_pattern x
-                | Branch_name_pattern x ->
-                    Jsont.Object.Case.value case_Branch_name_pattern x
-                | Tag_name_pattern x ->
-                    Jsont.Object.Case.value case_Tag_name_pattern x
-                | Workflows x -> Jsont.Object.Case.value case_Workflows x
-                | Code_scanning x ->
-                    Jsont.Object.Case.value case_Code_scanning x
-                | Code_quality x -> Jsont.Object.Case.value case_Code_quality x
-                | Code_coverage x ->
-                    Jsont.Object.Case.value case_Code_coverage x
-                | Copilot_code_review x ->
-                    Jsont.Object.Case.value case_Copilot_code_review x
-                | License_compliance_scanning ->
-                    Jsont.Object.Case.value case_License_compliance_scanning ()
-                | File_path_restriction x ->
-                    Jsont.Object.Case.value case_File_path_restriction x
-                | Max_file_path_length x ->
-                    Jsont.Object.Case.value case_Max_file_path_length x
-                | File_extension_restriction x ->
-                    Jsont.Object.Case.value case_File_extension_restriction x
-                | Max_file_size x ->
-                    Jsont.Object.Case.value case_Max_file_size x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Openapi_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [
-                  make case_Creation;
-                  make case_Update;
-                  make case_Deletion;
-                  make case_Required_linear_history;
-                  make case_Merge_queue;
-                  make case_Required_deployments;
-                  make case_Required_signatures;
-                  make case_Pull_request;
-                  make case_Required_status_checks;
-                  make case_Non_fast_forward;
-                  make case_Commit_message_pattern;
-                  make case_Commit_author_email_pattern;
-                  make case_Committer_email_pattern;
-                  make case_Branch_name_pattern;
-                  make case_Tag_name_pattern;
-                  make case_Workflows;
-                  make case_Code_scanning;
-                  make case_Code_quality;
-                  make case_Code_coverage;
-                  make case_Copilot_code_review;
-                  make case_License_compliance_scanning;
-                  make case_File_path_restriction;
-                  make case_Max_file_path_length;
-                  make case_File_extension_restriction;
-                  make case_Max_file_size;
-                  make case_other;
-                ]
-         |> Jsont.Object.finish))
+        (Openapi_runtime.Tagged.union ~kind:"Repository_rule_detailed"
+           ~tag:"type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "creation" ->
+                 Creation
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_creation.jsont j)
+             | Stdlib.Option.Some "update" ->
+                 Update
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_update.jsont j)
+             | Stdlib.Option.Some "deletion" ->
+                 Deletion
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_deletion.jsont j)
+             | Stdlib.Option.Some "required_linear_history" ->
+                 Required_linear_history
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_required_linear_history.jsont j)
+             | Stdlib.Option.Some "merge_queue" ->
+                 Merge_queue
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_merge_queue.jsont j)
+             | Stdlib.Option.Some "required_deployments" ->
+                 Required_deployments
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_required_deployments.jsont j)
+             | Stdlib.Option.Some "required_signatures" ->
+                 Required_signatures
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_required_signatures.jsont j)
+             | Stdlib.Option.Some "pull_request" ->
+                 Pull_request
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_pull_request.jsont j)
+             | Stdlib.Option.Some "required_status_checks" ->
+                 Required_status_checks
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_required_status_checks.jsont j)
+             | Stdlib.Option.Some "non_fast_forward" ->
+                 Non_fast_forward
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_non_fast_forward.jsont j)
+             | Stdlib.Option.Some "commit_message_pattern" ->
+                 Commit_message_pattern
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_commit_message_pattern.jsont j)
+             | Stdlib.Option.Some "commit_author_email_pattern" ->
+                 Commit_author_email_pattern
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_commit_author_email_pattern.jsont
+                      j)
+             | Stdlib.Option.Some "committer_email_pattern" ->
+                 Committer_email_pattern
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_committer_email_pattern.jsont j)
+             | Stdlib.Option.Some "branch_name_pattern" ->
+                 Branch_name_pattern
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_branch_name_pattern.jsont j)
+             | Stdlib.Option.Some "tag_name_pattern" ->
+                 Tag_name_pattern
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_tag_name_pattern.jsont j)
+             | Stdlib.Option.Some "workflows" ->
+                 Workflows
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_workflows.jsont j)
+             | Stdlib.Option.Some "code_scanning" ->
+                 Code_scanning
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_code_scanning.jsont j)
+             | Stdlib.Option.Some "code_quality" ->
+                 Code_quality
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_code_quality.jsont j)
+             | Stdlib.Option.Some "code_coverage" ->
+                 Code_coverage
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_code_coverage.jsont j)
+             | Stdlib.Option.Some "copilot_code_review" ->
+                 Copilot_code_review
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_copilot_code_review.jsont j)
+             | Stdlib.Option.Some "license_compliance_scanning" ->
+                 License_compliance_scanning
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_license_compliance_scanning.jsont
+                      j)
+             | Stdlib.Option.Some "file_path_restriction" ->
+                 File_path_restriction
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_file_path_restriction.jsont j)
+             | Stdlib.Option.Some "max_file_path_length" ->
+                 Max_file_path_length
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_max_file_path_length.jsont j)
+             | Stdlib.Option.Some "file_extension_restriction" ->
+                 File_extension_restriction
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_file_extension_restriction.jsont
+                      j)
+             | Stdlib.Option.Some "max_file_size" ->
+                 Max_file_size
+                   (Openapi_runtime.Tagged.case
+                      Repository_rule_detailed_max_file_size.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | Creation x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "creation"
+                   Repository_rule_detailed_creation.jsont x
+             | Update x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "update"
+                   Repository_rule_detailed_update.jsont x
+             | Deletion x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "deletion"
+                   Repository_rule_detailed_deletion.jsont x
+             | Required_linear_history x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "required_linear_history"
+                   Repository_rule_detailed_required_linear_history.jsont x
+             | Merge_queue x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "merge_queue"
+                   Repository_rule_detailed_merge_queue.jsont x
+             | Required_deployments x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "required_deployments"
+                   Repository_rule_detailed_required_deployments.jsont x
+             | Required_signatures x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "required_signatures"
+                   Repository_rule_detailed_required_signatures.jsont x
+             | Pull_request x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "pull_request"
+                   Repository_rule_detailed_pull_request.jsont x
+             | Required_status_checks x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "required_status_checks"
+                   Repository_rule_detailed_required_status_checks.jsont x
+             | Non_fast_forward x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "non_fast_forward"
+                   Repository_rule_detailed_non_fast_forward.jsont x
+             | Commit_message_pattern x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "commit_message_pattern"
+                   Repository_rule_detailed_commit_message_pattern.jsont x
+             | Commit_author_email_pattern x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "commit_author_email_pattern"
+                   Repository_rule_detailed_commit_author_email_pattern.jsont x
+             | Committer_email_pattern x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "committer_email_pattern"
+                   Repository_rule_detailed_committer_email_pattern.jsont x
+             | Branch_name_pattern x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "branch_name_pattern"
+                   Repository_rule_detailed_branch_name_pattern.jsont x
+             | Tag_name_pattern x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "tag_name_pattern"
+                   Repository_rule_detailed_tag_name_pattern.jsont x
+             | Workflows x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "workflows"
+                   Repository_rule_detailed_workflows.jsont x
+             | Code_scanning x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "code_scanning"
+                   Repository_rule_detailed_code_scanning.jsont x
+             | Code_quality x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "code_quality"
+                   Repository_rule_detailed_code_quality.jsont x
+             | Code_coverage x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "code_coverage"
+                   Repository_rule_detailed_code_coverage.jsont x
+             | Copilot_code_review x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "copilot_code_review"
+                   Repository_rule_detailed_copilot_code_review.jsont x
+             | License_compliance_scanning x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "license_compliance_scanning"
+                   Repository_rule_detailed_license_compliance_scanning.jsont x
+             | File_path_restriction x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "file_path_restriction"
+                   Repository_rule_detailed_file_path_restriction.jsont x
+             | Max_file_path_length x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "max_file_path_length"
+                   Repository_rule_detailed_max_file_path_length.jsont x
+             | File_extension_restriction x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type"
+                   "file_extension_restriction"
+                   Repository_rule_detailed_file_extension_restriction.jsont x
+             | Max_file_size x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"type" "max_file_size"
+                   Repository_rule_detailed_max_file_size.jsont x
+             | Other j -> j)))
 
-  let make ?ruleset_source_type ?ruleset_source ?ruleset_id ~type_ () =
-    { ruleset_source_type; ruleset_source; ruleset_id; type_ }
+  module Shared__ = struct
+    type t = { ruleset_source : string option; ruleset_id : int64 option }
+
+    let jsont =
+      Jsont.rec'
+        (lazy
+          (Jsont.Object.map ~kind:"Repository_rule_detailed"
+             (fun ruleset_source ruleset_id -> { ruleset_source; ruleset_id })
+          |> Jsont.Object.mem "ruleset_source" (Jsont.option Jsont.string)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.ruleset_source)
+          |> Jsont.Object.mem "ruleset_id" (Jsont.option Openapi_runtime.int64)
+               ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+               ~enc:(fun (r : t) -> r.ruleset_id)
+          |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+  end
+
+  let ruleset_source = function
+    | Creation x -> x.ruleset_source
+    | Update x -> x.ruleset_source
+    | Deletion x -> x.ruleset_source
+    | Required_linear_history x -> x.ruleset_source
+    | Merge_queue x -> x.ruleset_source
+    | Required_deployments x -> x.ruleset_source
+    | Required_signatures x -> x.ruleset_source
+    | Pull_request x -> x.ruleset_source
+    | Required_status_checks x -> x.ruleset_source
+    | Non_fast_forward x -> x.ruleset_source
+    | Commit_message_pattern x -> x.ruleset_source
+    | Commit_author_email_pattern x -> x.ruleset_source
+    | Committer_email_pattern x -> x.ruleset_source
+    | Branch_name_pattern x -> x.ruleset_source
+    | Tag_name_pattern x -> x.ruleset_source
+    | Workflows x -> x.ruleset_source
+    | Code_scanning x -> x.ruleset_source
+    | Code_quality x -> x.ruleset_source
+    | Code_coverage x -> x.ruleset_source
+    | Copilot_code_review x -> x.ruleset_source
+    | License_compliance_scanning x -> x.ruleset_source
+    | File_path_restriction x -> x.ruleset_source
+    | Max_file_path_length x -> x.ruleset_source
+    | File_extension_restriction x -> x.ruleset_source
+    | Max_file_size x -> x.ruleset_source
+    | Other j -> (Openapi_runtime.Tagged.case Shared__.jsont j).ruleset_source
+
+  let ruleset_id = function
+    | Creation x -> x.ruleset_id
+    | Update x -> x.ruleset_id
+    | Deletion x -> x.ruleset_id
+    | Required_linear_history x -> x.ruleset_id
+    | Merge_queue x -> x.ruleset_id
+    | Required_deployments x -> x.ruleset_id
+    | Required_signatures x -> x.ruleset_id
+    | Pull_request x -> x.ruleset_id
+    | Required_status_checks x -> x.ruleset_id
+    | Non_fast_forward x -> x.ruleset_id
+    | Commit_message_pattern x -> x.ruleset_id
+    | Commit_author_email_pattern x -> x.ruleset_id
+    | Committer_email_pattern x -> x.ruleset_id
+    | Branch_name_pattern x -> x.ruleset_id
+    | Tag_name_pattern x -> x.ruleset_id
+    | Workflows x -> x.ruleset_id
+    | Code_scanning x -> x.ruleset_id
+    | Code_quality x -> x.ruleset_id
+    | Code_coverage x -> x.ruleset_id
+    | Copilot_code_review x -> x.ruleset_id
+    | License_compliance_scanning x -> x.ruleset_id
+    | File_path_restriction x -> x.ruleset_id
+    | Max_file_path_length x -> x.ruleset_id
+    | File_extension_restriction x -> x.ruleset_id
+    | Max_file_size x -> x.ruleset_id
+    | Other j -> (Openapi_runtime.Tagged.case Shared__.jsont j).ruleset_id
 end
 
 module Commit_activity = struct

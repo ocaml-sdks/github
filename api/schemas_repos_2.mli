@@ -746,8 +746,8 @@ end
 
 (** The type of source for the ruleset that includes this rule.
 
-@canonical Github_api.Repository_rule_detailed_ruleset_source_type *)
-module Repository_rule_detailed_ruleset_source_type : sig
+@canonical Github_api.Repository_rule_detailed_update_ruleset_source_type *)
+module Repository_rule_detailed_update_ruleset_source_type : sig
   type t =
     | Repository
     | Organization
@@ -763,12 +763,45 @@ module Repository_rule_detailed_ruleset_source_type : sig
   (** JSON codec. *)
 end
 
+(** Only allow users with bypass permission to create matching refs.
+
+@canonical Github_api.Repository_rule_detailed_creation *)
+module Repository_rule_detailed_creation : sig
+  type t = {
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Only allow users with bypass permission to update matching refs.
 
-@canonical Github_api.Repository_rule_detailed_Update *)
-module Repository_rule_detailed_Update : sig
+@canonical Github_api.Repository_rule_detailed_update *)
+module Repository_rule_detailed_update : sig
   type t = {
     parameters : Schemas_d9f6d092.Repository_rule_update_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -776,6 +809,61 @@ module Repository_rule_detailed_Update : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_update_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Only allow users with bypass permissions to delete matching refs.
+
+@canonical Github_api.Repository_rule_detailed_deletion *)
+module Repository_rule_detailed_deletion : sig
+  type t = {
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Prevent merge commits from being pushed to matching refs.
+
+@canonical Github_api.Repository_rule_detailed_required_linear_history *)
+module Repository_rule_detailed_required_linear_history : sig
+  type t = {
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -783,11 +871,18 @@ end
 
 (** Merges must be performed via a merge queue.
 
-@canonical Github_api.Repository_rule_detailed_Merge_queue *)
-module Repository_rule_detailed_Merge_queue : sig
+@canonical Github_api.Repository_rule_detailed_merge_queue *)
+module Repository_rule_detailed_merge_queue : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_merge_queue_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -795,6 +890,9 @@ module Repository_rule_detailed_Merge_queue : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_merge_queue_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -802,11 +900,18 @@ end
 
 (** Choose which environments must be successfully deployed to before refs can be pushed into a ref that matches this rule.
 
-@canonical Github_api.Repository_rule_detailed_Required_deployments *)
-module Repository_rule_detailed_Required_deployments : sig
+@canonical Github_api.Repository_rule_detailed_required_deployments *)
+module Repository_rule_detailed_required_deployments : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_required_deployments_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -815,6 +920,35 @@ module Repository_rule_detailed_Required_deployments : sig
   val make :
     ?parameters:
       Schemas_d9f6d092.Repository_rule_required_deployments_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Commits pushed to matching refs must have verified signatures.
+
+@canonical Github_api.Repository_rule_detailed_required_signatures *)
+module Repository_rule_detailed_required_signatures : sig
+  type t = {
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -822,11 +956,18 @@ end
 
 (** Require all commits be made to a non-target branch and submitted via a pull request before they can be merged.
 
-@canonical Github_api.Repository_rule_detailed_Pull_request *)
-module Repository_rule_detailed_Pull_request : sig
+@canonical Github_api.Repository_rule_detailed_pull_request *)
+module Repository_rule_detailed_pull_request : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_pull_request_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -834,6 +975,9 @@ module Repository_rule_detailed_Pull_request : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_pull_request_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -841,12 +985,19 @@ end
 
 (** Choose which status checks must pass before the ref is updated. When enabled, commits must first be pushed to another ref where the checks pass.
 
-@canonical Github_api.Repository_rule_detailed_Required_status_checks *)
-module Repository_rule_detailed_Required_status_checks : sig
+@canonical Github_api.Repository_rule_detailed_required_status_checks *)
+module Repository_rule_detailed_required_status_checks : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_required_status_checks_parameters.t
       option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -855,6 +1006,35 @@ module Repository_rule_detailed_Required_status_checks : sig
   val make :
     ?parameters:
       Schemas_d9f6d092.Repository_rule_required_status_checks_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Prevent users with push access from force pushing to refs.
+
+@canonical Github_api.Repository_rule_detailed_non_fast_forward *)
+module Repository_rule_detailed_non_fast_forward : sig
+  type t = {
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -862,11 +1042,18 @@ end
 
 (** Parameters to be used for the commit_message_pattern rule
 
-@canonical Github_api.Repository_rule_detailed_Commit_message_pattern *)
-module Repository_rule_detailed_Commit_message_pattern : sig
+@canonical Github_api.Repository_rule_detailed_commit_message_pattern *)
+module Repository_rule_detailed_commit_message_pattern : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -874,6 +1061,9 @@ module Repository_rule_detailed_Commit_message_pattern : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -881,11 +1071,18 @@ end
 
 (** Parameters to be used for the commit_author_email_pattern rule
 
-@canonical Github_api.Repository_rule_detailed_Commit_author_email_pattern *)
-module Repository_rule_detailed_Commit_author_email_pattern : sig
+@canonical Github_api.Repository_rule_detailed_commit_author_email_pattern *)
+module Repository_rule_detailed_commit_author_email_pattern : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -893,6 +1090,9 @@ module Repository_rule_detailed_Commit_author_email_pattern : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -900,11 +1100,18 @@ end
 
 (** Parameters to be used for the committer_email_pattern rule
 
-@canonical Github_api.Repository_rule_detailed_Committer_email_pattern *)
-module Repository_rule_detailed_Committer_email_pattern : sig
+@canonical Github_api.Repository_rule_detailed_committer_email_pattern *)
+module Repository_rule_detailed_committer_email_pattern : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -912,6 +1119,9 @@ module Repository_rule_detailed_Committer_email_pattern : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -919,11 +1129,18 @@ end
 
 (** Parameters to be used for the branch_name_pattern rule
 
-@canonical Github_api.Repository_rule_detailed_Branch_name_pattern *)
-module Repository_rule_detailed_Branch_name_pattern : sig
+@canonical Github_api.Repository_rule_detailed_branch_name_pattern *)
+module Repository_rule_detailed_branch_name_pattern : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -931,6 +1148,9 @@ module Repository_rule_detailed_Branch_name_pattern : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -938,11 +1158,18 @@ end
 
 (** Parameters to be used for the tag_name_pattern rule
 
-@canonical Github_api.Repository_rule_detailed_Tag_name_pattern *)
-module Repository_rule_detailed_Tag_name_pattern : sig
+@canonical Github_api.Repository_rule_detailed_tag_name_pattern *)
+module Repository_rule_detailed_tag_name_pattern : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -950,6 +1177,9 @@ module Repository_rule_detailed_Tag_name_pattern : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_tag_name_pattern_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -957,10 +1187,17 @@ end
 
 (** Require all changes made to a targeted branch to pass the specified workflows before they can be merged.
 
-@canonical Github_api.Repository_rule_detailed_Workflows *)
-module Repository_rule_detailed_Workflows : sig
+@canonical Github_api.Repository_rule_detailed_workflows *)
+module Repository_rule_detailed_workflows : sig
   type t = {
     parameters : Schemas_d9f6d092.Repository_rule_workflows_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -968,6 +1205,9 @@ module Repository_rule_detailed_Workflows : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_workflows_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -975,11 +1215,18 @@ end
 
 (** Choose which tools must provide code scanning results before the reference is updated. When configured, code scanning must be enabled and have results for both the commit and the reference being updated.
 
-@canonical Github_api.Repository_rule_detailed_Code_scanning *)
-module Repository_rule_detailed_Code_scanning : sig
+@canonical Github_api.Repository_rule_detailed_code_scanning *)
+module Repository_rule_detailed_code_scanning : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_code_scanning_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -987,6 +1234,9 @@ module Repository_rule_detailed_Code_scanning : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_code_scanning_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -994,11 +1244,18 @@ end
 
 (** Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.
 
-@canonical Github_api.Repository_rule_detailed_Code_quality *)
-module Repository_rule_detailed_Code_quality : sig
+@canonical Github_api.Repository_rule_detailed_code_quality *)
+module Repository_rule_detailed_code_quality : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_code_quality_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -1006,6 +1263,9 @@ module Repository_rule_detailed_Code_quality : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_code_quality_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1013,11 +1273,18 @@ end
 
 (** Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.
 
-@canonical Github_api.Repository_rule_detailed_Code_coverage *)
-module Repository_rule_detailed_Code_coverage : sig
+@canonical Github_api.Repository_rule_detailed_code_coverage *)
+module Repository_rule_detailed_code_coverage : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_code_coverage_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -1025,6 +1292,9 @@ module Repository_rule_detailed_Code_coverage : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_code_coverage_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1032,11 +1302,18 @@ end
 
 (** Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and AI credits.
 
-@canonical Github_api.Repository_rule_detailed_Copilot_code_review *)
-module Repository_rule_detailed_Copilot_code_review : sig
+@canonical Github_api.Repository_rule_detailed_copilot_code_review *)
+module Repository_rule_detailed_copilot_code_review : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_copilot_code_review_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -1045,6 +1322,35 @@ module Repository_rule_detailed_Copilot_code_review : sig
   val make :
     ?parameters:
       Schemas_d9f6d092.Repository_rule_copilot_code_review_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Enforce any added or changed dependencies to comply with the organization's license policy.
+
+@canonical Github_api.Repository_rule_detailed_license_compliance_scanning *)
+module Repository_rule_detailed_license_compliance_scanning : sig
+  type t = {
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1052,11 +1358,18 @@ end
 
 (** Prevent commits that include changes in specified file and folder paths from being pushed to the commit graph. This includes absolute paths that contain file names.
 
-@canonical Github_api.Repository_rule_detailed_File_path_restriction *)
-module Repository_rule_detailed_File_path_restriction : sig
+@canonical Github_api.Repository_rule_detailed_file_path_restriction *)
+module Repository_rule_detailed_file_path_restriction : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_file_path_restriction_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -1065,6 +1378,9 @@ module Repository_rule_detailed_File_path_restriction : sig
   val make :
     ?parameters:
       Schemas_d9f6d092.Repository_rule_file_path_restriction_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1072,11 +1388,18 @@ end
 
 (** Prevent commits that include file paths that exceed the specified character limit from being pushed to the commit graph.
 
-@canonical Github_api.Repository_rule_detailed_Max_file_path_length *)
-module Repository_rule_detailed_Max_file_path_length : sig
+@canonical Github_api.Repository_rule_detailed_max_file_path_length *)
+module Repository_rule_detailed_max_file_path_length : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_max_file_path_length_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -1085,6 +1408,9 @@ module Repository_rule_detailed_Max_file_path_length : sig
   val make :
     ?parameters:
       Schemas_d9f6d092.Repository_rule_max_file_path_length_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1092,12 +1418,19 @@ end
 
 (** Prevent commits that include files with specified file extensions from being pushed to the commit graph.
 
-@canonical Github_api.Repository_rule_detailed_File_extension_restriction *)
-module Repository_rule_detailed_File_extension_restriction : sig
+@canonical Github_api.Repository_rule_detailed_file_extension_restriction *)
+module Repository_rule_detailed_file_extension_restriction : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_file_extension_restriction_parameters.t
       option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -1106,6 +1439,9 @@ module Repository_rule_detailed_File_extension_restriction : sig
   val make :
     ?parameters:
       Schemas_d9f6d092.Repository_rule_file_extension_restriction_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1113,11 +1449,18 @@ end
 
 (** Prevent commits with individual files that exceed the specified limit from being pushed to the commit graph.
 
-@canonical Github_api.Repository_rule_detailed_Max_file_size *)
-module Repository_rule_detailed_Max_file_size : sig
+@canonical Github_api.Repository_rule_detailed_max_file_size *)
+module Repository_rule_detailed_max_file_size : sig
   type t = {
     parameters :
       Schemas_d9f6d092.Repository_rule_max_file_size_parameters.t option;
+    ruleset_source_type :
+      Repository_rule_detailed_update_ruleset_source_type.t option;
+        (** The type of source for the ruleset that includes this rule. *)
+    ruleset_source : string option;
+        (** The name of the source of the ruleset that includes this rule. *)
+    ruleset_id : int64 option;
+        (** The ID of the ruleset that includes this rule. *)
   }
 
   val jsont : t Jsont.t
@@ -1125,6 +1468,9 @@ module Repository_rule_detailed_Max_file_size : sig
 
   val make :
     ?parameters:Schemas_d9f6d092.Repository_rule_max_file_size_parameters.t ->
+    ?ruleset_source_type:Repository_rule_detailed_update_ruleset_source_type.t ->
+    ?ruleset_source:string ->
+    ?ruleset_id:int64 ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1134,62 +1480,79 @@ end
 
 @canonical Github_api.Repository_rule_detailed *)
 module Repository_rule_detailed : sig
-  type case =
-    | Creation
-    | Update of Repository_rule_detailed_Update.t
-    | Deletion
-    | Required_linear_history
-    | Merge_queue of Repository_rule_detailed_Merge_queue.t
-    | Required_deployments of Repository_rule_detailed_Required_deployments.t
-    | Required_signatures
-    | Pull_request of Repository_rule_detailed_Pull_request.t
+  type t =
+    | Creation of Repository_rule_detailed_creation.t
+        (** [type = "creation"] *)
+    | Update of Repository_rule_detailed_update.t  (** [type = "update"] *)
+    | Deletion of Repository_rule_detailed_deletion.t
+        (** [type = "deletion"] *)
+    | Required_linear_history of
+        Repository_rule_detailed_required_linear_history.t
+        (** [type = "required_linear_history"] *)
+    | Merge_queue of Repository_rule_detailed_merge_queue.t
+        (** [type = "merge_queue"] *)
+    | Required_deployments of Repository_rule_detailed_required_deployments.t
+        (** [type = "required_deployments"] *)
+    | Required_signatures of Repository_rule_detailed_required_signatures.t
+        (** [type = "required_signatures"] *)
+    | Pull_request of Repository_rule_detailed_pull_request.t
+        (** [type = "pull_request"] *)
     | Required_status_checks of
-        Repository_rule_detailed_Required_status_checks.t
-    | Non_fast_forward
+        Repository_rule_detailed_required_status_checks.t
+        (** [type = "required_status_checks"] *)
+    | Non_fast_forward of Repository_rule_detailed_non_fast_forward.t
+        (** [type = "non_fast_forward"] *)
     | Commit_message_pattern of
-        Repository_rule_detailed_Commit_message_pattern.t
+        Repository_rule_detailed_commit_message_pattern.t
+        (** [type = "commit_message_pattern"] *)
     | Commit_author_email_pattern of
-        Repository_rule_detailed_Commit_author_email_pattern.t
+        Repository_rule_detailed_commit_author_email_pattern.t
+        (** [type = "commit_author_email_pattern"] *)
     | Committer_email_pattern of
-        Repository_rule_detailed_Committer_email_pattern.t
-    | Branch_name_pattern of Repository_rule_detailed_Branch_name_pattern.t
-    | Tag_name_pattern of Repository_rule_detailed_Tag_name_pattern.t
-    | Workflows of Repository_rule_detailed_Workflows.t
-    | Code_scanning of Repository_rule_detailed_Code_scanning.t
-    | Code_quality of Repository_rule_detailed_Code_quality.t
-    | Code_coverage of Repository_rule_detailed_Code_coverage.t
-    | Copilot_code_review of Repository_rule_detailed_Copilot_code_review.t
-    | License_compliance_scanning
-    | File_path_restriction of Repository_rule_detailed_File_path_restriction.t
-    | Max_file_path_length of Repository_rule_detailed_Max_file_path_length.t
+        Repository_rule_detailed_committer_email_pattern.t
+        (** [type = "committer_email_pattern"] *)
+    | Branch_name_pattern of Repository_rule_detailed_branch_name_pattern.t
+        (** [type = "branch_name_pattern"] *)
+    | Tag_name_pattern of Repository_rule_detailed_tag_name_pattern.t
+        (** [type = "tag_name_pattern"] *)
+    | Workflows of Repository_rule_detailed_workflows.t
+        (** [type = "workflows"] *)
+    | Code_scanning of Repository_rule_detailed_code_scanning.t
+        (** [type = "code_scanning"] *)
+    | Code_quality of Repository_rule_detailed_code_quality.t
+        (** [type = "code_quality"] *)
+    | Code_coverage of Repository_rule_detailed_code_coverage.t
+        (** [type = "code_coverage"] *)
+    | Copilot_code_review of Repository_rule_detailed_copilot_code_review.t
+        (** [type = "copilot_code_review"] *)
+    | License_compliance_scanning of
+        Repository_rule_detailed_license_compliance_scanning.t
+        (** [type = "license_compliance_scanning"] *)
+    | File_path_restriction of Repository_rule_detailed_file_path_restriction.t
+        (** [type = "file_path_restriction"] *)
+    | Max_file_path_length of Repository_rule_detailed_max_file_path_length.t
+        (** [type = "max_file_path_length"] *)
     | File_extension_restriction of
-        Repository_rule_detailed_File_extension_restriction.t
-    | Max_file_size of Repository_rule_detailed_Max_file_size.t
+        Repository_rule_detailed_file_extension_restriction.t
+        (** [type = "file_extension_restriction"] *)
+    | Max_file_size of Repository_rule_detailed_max_file_size.t
+        (** [type = "max_file_size"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = {
-    ruleset_source_type : Repository_rule_detailed_ruleset_source_type.t option;
-        (** The type of source for the ruleset that includes this rule. *)
-    ruleset_source : string option;
-        (** The name of the source of the ruleset that includes this rule. *)
-    ruleset_id : int64 option;
-        (** The ID of the ruleset that includes this rule. *)
-    type_ : case;  (** The member [type] selects the case. *)
-  }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?ruleset_source_type:Repository_rule_detailed_ruleset_source_type.t ->
-    ?ruleset_source:string ->
-    ?ruleset_id:int64 ->
-    type_:case ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
+  val ruleset_source : t -> string option
+  (** The member [ruleset_source], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The name of the source of the ruleset that includes this rule. *)
+
+  val ruleset_id : t -> int64 option
+  (** The member [ruleset_id], which every alternative has. For [Other j], it is decoded from [j]: raises [Jsont.Error] if it cannot be.
+
+The ID of the ruleset that includes this rule. *)
 end
 
 (** Commit Activity

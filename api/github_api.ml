@@ -1086,14 +1086,14 @@ module Copilot_space_resources_attributes_item =
 
 module Copilot_space = Schemas_copilot_spaces.Copilot_space
 
-module Copilot_space_collaborator_role =
-  Schemas_copilot_spaces.Copilot_space_collaborator_role
+module Copilot_space_collaborator_team_role =
+  Schemas_copilot_spaces.Copilot_space_collaborator_team_role
 
-module Copilot_space_collaborator_User =
-  Schemas_copilot_spaces.Copilot_space_collaborator_User
+module Copilot_space_collaborator_user =
+  Schemas_copilot_spaces.Copilot_space_collaborator_user
 
-module Copilot_space_collaborator_Team =
-  Schemas_copilot_spaces.Copilot_space_collaborator_Team
+module Copilot_space_collaborator_team =
+  Schemas_copilot_spaces.Copilot_space_collaborator_team
 
 module Copilot_space_collaborator =
   Schemas_copilot_spaces.Copilot_space_collaborator
@@ -2620,65 +2620,83 @@ module Review_comment_side = Schemas_pulls.Review_comment_side
 module Review_comment = Schemas_pulls.Review_comment
 module Release_notes_content = Schemas_repos_2.Release_notes_content
 
-module Repository_rule_detailed_ruleset_source_type =
-  Schemas_repos_2.Repository_rule_detailed_ruleset_source_type
+module Repository_rule_detailed_update_ruleset_source_type =
+  Schemas_repos_2.Repository_rule_detailed_update_ruleset_source_type
 
-module Repository_rule_detailed_Update =
-  Schemas_repos_2.Repository_rule_detailed_Update
+module Repository_rule_detailed_creation =
+  Schemas_repos_2.Repository_rule_detailed_creation
 
-module Repository_rule_detailed_Merge_queue =
-  Schemas_repos_2.Repository_rule_detailed_Merge_queue
+module Repository_rule_detailed_update =
+  Schemas_repos_2.Repository_rule_detailed_update
 
-module Repository_rule_detailed_Required_deployments =
-  Schemas_repos_2.Repository_rule_detailed_Required_deployments
+module Repository_rule_detailed_deletion =
+  Schemas_repos_2.Repository_rule_detailed_deletion
 
-module Repository_rule_detailed_Pull_request =
-  Schemas_repos_2.Repository_rule_detailed_Pull_request
+module Repository_rule_detailed_required_linear_history =
+  Schemas_repos_2.Repository_rule_detailed_required_linear_history
 
-module Repository_rule_detailed_Required_status_checks =
-  Schemas_repos_2.Repository_rule_detailed_Required_status_checks
+module Repository_rule_detailed_merge_queue =
+  Schemas_repos_2.Repository_rule_detailed_merge_queue
 
-module Repository_rule_detailed_Commit_message_pattern =
-  Schemas_repos_2.Repository_rule_detailed_Commit_message_pattern
+module Repository_rule_detailed_required_deployments =
+  Schemas_repos_2.Repository_rule_detailed_required_deployments
 
-module Repository_rule_detailed_Commit_author_email_pattern =
-  Schemas_repos_2.Repository_rule_detailed_Commit_author_email_pattern
+module Repository_rule_detailed_required_signatures =
+  Schemas_repos_2.Repository_rule_detailed_required_signatures
 
-module Repository_rule_detailed_Committer_email_pattern =
-  Schemas_repos_2.Repository_rule_detailed_Committer_email_pattern
+module Repository_rule_detailed_pull_request =
+  Schemas_repos_2.Repository_rule_detailed_pull_request
 
-module Repository_rule_detailed_Branch_name_pattern =
-  Schemas_repos_2.Repository_rule_detailed_Branch_name_pattern
+module Repository_rule_detailed_required_status_checks =
+  Schemas_repos_2.Repository_rule_detailed_required_status_checks
 
-module Repository_rule_detailed_Tag_name_pattern =
-  Schemas_repos_2.Repository_rule_detailed_Tag_name_pattern
+module Repository_rule_detailed_non_fast_forward =
+  Schemas_repos_2.Repository_rule_detailed_non_fast_forward
 
-module Repository_rule_detailed_Workflows =
-  Schemas_repos_2.Repository_rule_detailed_Workflows
+module Repository_rule_detailed_commit_message_pattern =
+  Schemas_repos_2.Repository_rule_detailed_commit_message_pattern
 
-module Repository_rule_detailed_Code_scanning =
-  Schemas_repos_2.Repository_rule_detailed_Code_scanning
+module Repository_rule_detailed_commit_author_email_pattern =
+  Schemas_repos_2.Repository_rule_detailed_commit_author_email_pattern
 
-module Repository_rule_detailed_Code_quality =
-  Schemas_repos_2.Repository_rule_detailed_Code_quality
+module Repository_rule_detailed_committer_email_pattern =
+  Schemas_repos_2.Repository_rule_detailed_committer_email_pattern
 
-module Repository_rule_detailed_Code_coverage =
-  Schemas_repos_2.Repository_rule_detailed_Code_coverage
+module Repository_rule_detailed_branch_name_pattern =
+  Schemas_repos_2.Repository_rule_detailed_branch_name_pattern
 
-module Repository_rule_detailed_Copilot_code_review =
-  Schemas_repos_2.Repository_rule_detailed_Copilot_code_review
+module Repository_rule_detailed_tag_name_pattern =
+  Schemas_repos_2.Repository_rule_detailed_tag_name_pattern
 
-module Repository_rule_detailed_File_path_restriction =
-  Schemas_repos_2.Repository_rule_detailed_File_path_restriction
+module Repository_rule_detailed_workflows =
+  Schemas_repos_2.Repository_rule_detailed_workflows
 
-module Repository_rule_detailed_Max_file_path_length =
-  Schemas_repos_2.Repository_rule_detailed_Max_file_path_length
+module Repository_rule_detailed_code_scanning =
+  Schemas_repos_2.Repository_rule_detailed_code_scanning
 
-module Repository_rule_detailed_File_extension_restriction =
-  Schemas_repos_2.Repository_rule_detailed_File_extension_restriction
+module Repository_rule_detailed_code_quality =
+  Schemas_repos_2.Repository_rule_detailed_code_quality
 
-module Repository_rule_detailed_Max_file_size =
-  Schemas_repos_2.Repository_rule_detailed_Max_file_size
+module Repository_rule_detailed_code_coverage =
+  Schemas_repos_2.Repository_rule_detailed_code_coverage
+
+module Repository_rule_detailed_copilot_code_review =
+  Schemas_repos_2.Repository_rule_detailed_copilot_code_review
+
+module Repository_rule_detailed_license_compliance_scanning =
+  Schemas_repos_2.Repository_rule_detailed_license_compliance_scanning
+
+module Repository_rule_detailed_file_path_restriction =
+  Schemas_repos_2.Repository_rule_detailed_file_path_restriction
+
+module Repository_rule_detailed_max_file_path_length =
+  Schemas_repos_2.Repository_rule_detailed_max_file_path_length
+
+module Repository_rule_detailed_file_extension_restriction =
+  Schemas_repos_2.Repository_rule_detailed_file_extension_restriction
+
+module Repository_rule_detailed_max_file_size =
+  Schemas_repos_2.Repository_rule_detailed_max_file_size
 
 module Repository_rule_detailed = Schemas_repos_2.Repository_rule_detailed
 module Secret_scanning_alert = Schemas_secret_scanning.Secret_scanning_alert

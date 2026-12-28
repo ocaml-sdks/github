@@ -442,7 +442,7 @@ module Copilot_space = struct
     }
 end
 
-module Copilot_space_collaborator_role = struct
+module Copilot_space_collaborator_team_role = struct
   type t = Reader | Writer | Admin | Other of string
 
   let of_string = function
@@ -460,11 +460,11 @@ module Copilot_space_collaborator_role = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.map ~kind:"Copilot_space_collaborator_role" ~dec:of_string
+        (Jsont.map ~kind:"Copilot_space_collaborator_team_role" ~dec:of_string
            ~enc:to_string Jsont.string))
 end
 
-module Copilot_space_collaborator_User = struct
+module Copilot_space_collaborator_user = struct
   type t = {
     name : string option;
     email : string option;
@@ -488,12 +488,13 @@ module Copilot_space_collaborator_User = struct
     site_admin : bool;
     starred_at : string option;
     user_view_type : string option;
+    role : Copilot_space_collaborator_team_role.t;
   }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Copilot_space_collaborator_User"
+        (Jsont.Object.map ~kind:"Copilot_space_collaborator_user"
            (fun
              name
              email
@@ -517,6 +518,7 @@ module Copilot_space_collaborator_User = struct
              site_admin
              starred_at
              user_view_type
+             role
            ->
              {
                name;
@@ -541,6 +543,7 @@ module Copilot_space_collaborator_User = struct
                site_admin;
                starred_at;
                user_view_type;
+               role;
              })
         |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -602,12 +605,15 @@ module Copilot_space_collaborator_User = struct
         |> Jsont.Object.mem "user_view_type" (Jsont.option Jsont.string)
              ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
              ~enc:(fun (r : t) -> r.user_view_type)
+        |> Jsont.Object.mem "role" Copilot_space_collaborator_team_role.jsont
+             ~enc:(fun (r : t) -> r.role)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
   let make ?name ?email ~login ~id ~node_id ~avatar_url ?gravatar_id ~url
       ~html_url ~followers_url ~following_url ~gists_url ~starred_url
       ~subscriptions_url ~organizations_url ~repos_url ~events_url
-      ~received_events_url ~type_ ~site_admin ?starred_at ?user_view_type () =
+      ~received_events_url ~type_ ~site_admin ?starred_at ?user_view_type ~role
+      () =
     {
       name;
       email;
@@ -631,11 +637,13 @@ module Copilot_space_collaborator_User = struct
       site_admin;
       starred_at;
       user_view_type;
+      role;
     }
 end
 
-module Copilot_space_collaborator_Team = struct
+module Copilot_space_collaborator_team = struct
   type t = {
+    role : Copilot_space_collaborator_team_role.t;
     id : int64;
     node_id : string;
     name : string;
@@ -655,8 +663,9 @@ module Copilot_space_collaborator_Team = struct
   let jsont =
     Jsont.rec'
       (lazy
-        (Jsont.Object.map ~kind:"Copilot_space_collaborator_Team"
+        (Jsont.Object.map ~kind:"Copilot_space_collaborator_team"
            (fun
+             role
              id
              node_id
              name
@@ -673,6 +682,7 @@ module Copilot_space_collaborator_Team = struct
              parent
            ->
              {
+               role;
                id;
                node_id;
                name;
@@ -688,6 +698,8 @@ module Copilot_space_collaborator_Team = struct
                organization_id;
                parent;
              })
+        |> Jsont.Object.mem "role" Copilot_space_collaborator_team_role.jsont
+             ~enc:(fun (r : t) -> r.role)
         |> Jsont.Object.mem "id"
              (Openapi_runtime.lenient 0L Openapi_runtime.int64) ~dec_absent:0L
              ~enc:(fun (r : t) -> r.id)
@@ -729,10 +741,11 @@ module Copilot_space_collaborator_Team = struct
              ~enc:(fun (r : t) -> r.parent)
         |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
 
-  let make ~id ~node_id ~name ~slug ?description ?privacy ?notification_setting
-      ?url ?html_url ?members_url ?repositories_url ?organization_id ?parent ()
-      =
+  let make ~role ~id ~node_id ~name ~slug ?description ?privacy
+      ?notification_setting ?url ?html_url ?members_url ?repositories_url
+      ?organization_id ?parent () =
     {
+      role;
       id;
       node_id;
       name;
@@ -751,62 +764,35 @@ module Copilot_space_collaborator_Team = struct
 end
 
 module Copilot_space_collaborator = struct
-  type case =
-    | User of Copilot_space_collaborator_User.t
-    | Team of Copilot_space_collaborator_Team.t
+  type t =
+    | User of Copilot_space_collaborator_user.t
+    | Team of Copilot_space_collaborator_team.t
     | Other of Jsont.json
-
-  type t = { role : Copilot_space_collaborator_role.t; actor_type : case }
 
   let jsont =
     Jsont.rec'
       (lazy
-        (let tagged = Openapi_runtime.Tagged.create ~name:"actor_type" in
-         let known = [ "User"; "Team" ] in
-         let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
-         let rec object_codec : type a. a Jsont.t -> a Jsont.t =
-          fun t ->
-           match Jsont.Repr.of_t t with
-           | Jsont.Repr.Rec l ->
-               object_codec (Jsont.Repr.unsafe_to_t (Stdlib.Lazy.force l))
-           | _ -> t
-         in
-         let case_User =
-           Jsont.Object.Case.map (Stdlib.Option.Some "User")
-             (object_codec Copilot_space_collaborator_User.jsont) ~dec:(fun x ->
-               User x)
-         in
-         let case_Team =
-           Jsont.Object.Case.map (Stdlib.Option.Some "Team")
-             (object_codec Copilot_space_collaborator_Team.jsont) ~dec:(fun x ->
-               Team x)
-         in
-         let case_other =
-           Jsont.Object.Case.map Stdlib.Option.None
-             (Jsont.Object.map Stdlib.Fun.id
-             |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
-             |> Jsont.Object.finish)
-             ~dec:(fun j -> Other (Openapi_runtime.Tagged.other tagged j))
-         in
-         Jsont.Object.map ~kind:"Copilot_space_collaborator"
-           (fun role actor_type -> { role; actor_type })
-         |> Jsont.Object.mem "role" Copilot_space_collaborator_role.jsont
-              ~enc:(fun (r : t) -> r.role)
-         |> Jsont.Object.case_mem "actor_type"
-              (Openapi_runtime.Tagged.opt_tag_jsont tagged ~known)
-              ~tag_compare
-              ~enc:(fun (r : t) -> r.actor_type)
-              ~enc_case:(function
-                | User x -> Jsont.Object.Case.value case_User x
-                | Team x -> Jsont.Object.Case.value case_Team x
-                | Other j ->
-                    Jsont.Object.Case.value case_other
-                      (Openapi_runtime.Tagged.encode_other tagged j))
-              Jsont.Object.Case.
-                [ make case_User; make case_Team; make case_other ]
-         |> Jsont.Object.finish))
-
-  let make ~role ~actor_type () = { role; actor_type }
+        (Openapi_runtime.Tagged.union ~kind:"Copilot_space_collaborator"
+           ~tag:"actor_type"
+           ~dec:(fun tag j ->
+             match tag with
+             | Stdlib.Option.Some "User" ->
+                 User
+                   (Openapi_runtime.Tagged.case
+                      Copilot_space_collaborator_user.jsont j)
+             | Stdlib.Option.Some "Team" ->
+                 Team
+                   (Openapi_runtime.Tagged.case
+                      Copilot_space_collaborator_team.jsont j)
+             | _ -> Other j)
+           ~enc:(function
+             | User x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"actor_type" "User"
+                   Copilot_space_collaborator_user.jsont x
+             | Team x ->
+                 Openapi_runtime.Tagged.encode_case ~tag:"actor_type" "Team"
+                   Copilot_space_collaborator_team.jsont x
+             | Other j -> j)))
 end
 
 module Copilot_space_resource_resource_type = struct

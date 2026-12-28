@@ -107,49 +107,60 @@ end
 
 @canonical Github_api.Org_rules *)
 module Org_rules : sig
-  type case =
-    | Creation
+  type t =
+    | Creation  (** [type = "creation"] *)
     | Update of Schemas_d9f6d092.Repository_rule_update.t
-    | Deletion
-    | Required_linear_history
+        (** [type = "update"] *)
+    | Deletion  (** [type = "deletion"] *)
+    | Required_linear_history  (** [type = "required_linear_history"] *)
     | Required_deployments of
         Schemas_d9f6d092.Repository_rule_required_deployments.t
-    | Required_signatures
+        (** [type = "required_deployments"] *)
+    | Required_signatures  (** [type = "required_signatures"] *)
     | Pull_request of Schemas_d9f6d092.Repository_rule_pull_request.t
+        (** [type = "pull_request"] *)
     | Required_status_checks of
         Schemas_d9f6d092.Repository_rule_required_status_checks.t
-    | Non_fast_forward
+        (** [type = "required_status_checks"] *)
+    | Non_fast_forward  (** [type = "non_fast_forward"] *)
     | Commit_message_pattern of
         Schemas_d9f6d092.Repository_rule_commit_message_pattern.t
+        (** [type = "commit_message_pattern"] *)
     | Commit_author_email_pattern of
         Schemas_d9f6d092.Repository_rule_commit_author_email_pattern.t
+        (** [type = "commit_author_email_pattern"] *)
     | Committer_email_pattern of
         Schemas_d9f6d092.Repository_rule_committer_email_pattern.t
+        (** [type = "committer_email_pattern"] *)
     | Branch_name_pattern of
         Schemas_d9f6d092.Repository_rule_branch_name_pattern.t
+        (** [type = "branch_name_pattern"] *)
     | Tag_name_pattern of Schemas_d9f6d092.Repository_rule_tag_name_pattern.t
+        (** [type = "tag_name_pattern"] *)
     | File_path_restriction of
         Schemas_d9f6d092.Repository_rule_file_path_restriction.t
+        (** [type = "file_path_restriction"] *)
     | Max_file_path_length of
         Schemas_d9f6d092.Repository_rule_max_file_path_length.t
+        (** [type = "max_file_path_length"] *)
     | File_extension_restriction of
         Schemas_d9f6d092.Repository_rule_file_extension_restriction.t
+        (** [type = "file_extension_restriction"] *)
     | Max_file_size of Schemas_d9f6d092.Repository_rule_max_file_size.t
+        (** [type = "max_file_size"] *)
     | Workflows of Schemas_d9f6d092.Repository_rule_workflows.t
+        (** [type = "workflows"] *)
     | Code_scanning of Schemas_d9f6d092.Repository_rule_code_scanning.t
+        (** [type = "code_scanning"] *)
     | Copilot_code_review of
         Schemas_d9f6d092.Repository_rule_copilot_code_review.t
+        (** [type = "copilot_code_review"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** The result of the rule evaluations for rules with the [active] enforcement status.

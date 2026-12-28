@@ -1018,6 +1018,7 @@ end
 @canonical Github_api.Actions_rule_restrict_actions_actors *)
 module Actions_rule_restrict_actions_actors : sig
   type t = {
+    type_ : string;  (** Always ["restrict_actions_actors"]: [make] sets it. *)
     parameters : Actions_rule_restrict_actions_actors_parameters.t option;
   }
 
@@ -1108,6 +1109,7 @@ end
 @canonical Github_api.Actions_rule_restrict_action_events *)
 module Actions_rule_restrict_action_events : sig
   type t = {
+    type_ : string;  (** Always ["restrict_action_events"]: [make] sets it. *)
     parameters : Actions_rule_restrict_action_events_parameters.t option;
   }
 
@@ -1123,21 +1125,18 @@ end
 
 @canonical Github_api.Actions_rule *)
 module Actions_rule : sig
-  type case =
+  type t =
     | Restrict_actions_actors of Actions_rule_restrict_actions_actors.t
+        (** [type = "restrict_actions_actors"] *)
     | Restrict_action_events of Actions_rule_restrict_action_events.t
-    | Require_lockfile
+        (** [type = "restrict_action_events"] *)
+    | Require_lockfile  (** [type = "require_lockfile"] *)
     | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
-
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+        (** An object whose [type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make : type_:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** The type of the source of the policy

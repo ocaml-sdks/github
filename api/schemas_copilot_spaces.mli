@@ -220,8 +220,8 @@ end
 
 (** The role granted to the collaborator
 
-@canonical Github_api.Copilot_space_collaborator_role *)
-module Copilot_space_collaborator_role : sig
+@canonical Github_api.Copilot_space_collaborator_team_role *)
+module Copilot_space_collaborator_team_role : sig
   type t =
     | Reader
     | Writer
@@ -240,8 +240,8 @@ end
 
 (** A GitHub user.
 
-@canonical Github_api.Copilot_space_collaborator_User *)
-module Copilot_space_collaborator_User : sig
+@canonical Github_api.Copilot_space_collaborator_user *)
+module Copilot_space_collaborator_user : sig
   type t = {
     name : string option;
     email : string option;
@@ -276,6 +276,8 @@ module Copilot_space_collaborator_User : sig
     site_admin : bool;
     starred_at : string option;  (** Example: ["2020-07-09T00:17:55Z"]. *)
     user_view_type : string option;  (** Example: [public]. *)
+    role : Copilot_space_collaborator_team_role.t;
+        (** The role granted to the collaborator *)
   }
 
   val jsont : t Jsont.t
@@ -304,16 +306,19 @@ module Copilot_space_collaborator_User : sig
     site_admin:bool ->
     ?starred_at:string ->
     ?user_view_type:string ->
+    role:Copilot_space_collaborator_team_role.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [actor_type = "Team"] in {!Github_api.Copilot_space_collaborator.t}.
+(** The members of [actor_type = "Team"] in {!Github_api.Copilot_space_collaborator.t}.
 
-@canonical Github_api.Copilot_space_collaborator_Team *)
-module Copilot_space_collaborator_Team : sig
+@canonical Github_api.Copilot_space_collaborator_team *)
+module Copilot_space_collaborator_team : sig
   type t = {
+    role : Copilot_space_collaborator_team_role.t;
+        (** The role granted to the collaborator *)
     id : int64;
     node_id : string;
     name : string;
@@ -334,6 +339,7 @@ module Copilot_space_collaborator_Team : sig
   (** JSON codec. *)
 
   val make :
+    role:Copilot_space_collaborator_team_role.t ->
     id:int64 ->
     node_id:string ->
     name:string ->
@@ -356,25 +362,15 @@ end
 
 @canonical Github_api.Copilot_space_collaborator *)
 module Copilot_space_collaborator : sig
-  type case =
-    | User of Copilot_space_collaborator_User.t
-    | Team of Copilot_space_collaborator_Team.t
+  type t =
+    | User of Copilot_space_collaborator_user.t  (** [actor_type = "User"] *)
+    | Team of Copilot_space_collaborator_team.t  (** [actor_type = "Team"] *)
     | Other of Jsont.json
-        (** A [actor_type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [actor_type] included. *)
-
-  type t = {
-    role : Copilot_space_collaborator_role.t;
-        (** The role granted to the collaborator *)
-    actor_type : case;  (** The member [actor_type] selects the case. *)
-  }
+        (** An object whose [actor_type] was not known when these bindings were
+            generated, whole. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-
-  val make :
-    role:Copilot_space_collaborator_role.t -> actor_type:case -> unit -> t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** The type of the resource.
