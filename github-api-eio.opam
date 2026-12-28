@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Run GitHub's REST and GraphQL operations with Eio"
 description:
-  "openapi-eio (cohttp-eio, with TLS from tls-eio) with GitHub's base URL, API version, credentials, retry rules and pacing, for REST operations and GraphQL queries."
+  "openapi-eio (httpc) with GitHub's base URL, API version, credentials, retry rules and pacing, for REST operations and GraphQL queries."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"

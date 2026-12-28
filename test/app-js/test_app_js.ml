@@ -21,11 +21,17 @@ module Fake = struct
     let map = Lwt.map
     let fail = Lwt.fail
     let catch = Lwt.catch
+
+    let protect f ~finally =
+      Lwt.finalize f (fun () ->
+          finally ();
+          Lwt.return_unit)
   end
 
   type client = unit
 
   let issued = ref 0
+  let with_ ?timeout:_ ?retry:_ ?headers:_ ?follow_redirects:_ ?base_url:_ c = c
 
   let run () op =
     let r =

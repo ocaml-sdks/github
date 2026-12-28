@@ -32,7 +32,7 @@
 (package
  (name github-api-eio)
  (synopsis "Run GitHub's REST and GraphQL operations with Eio")
- (description "openapi-eio (cohttp-eio, with TLS from tls-eio) with GitHub's base URL, API version, credentials, retry rules and pacing, for REST operations and GraphQL queries.")
+ (description "openapi-eio (httpc) with GitHub's base URL, API version, credentials, retry rules and pacing, for REST operations and GraphQL queries.")
  (tags (github eio))
  (depends (ocaml (>= 5.1)) dune (github-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-eio (>= 0.1.0)) (graphql-select-openapi (>= 0.1.0))))
 
