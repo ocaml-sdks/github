@@ -37,6 +37,7 @@ module Check_run_conclusion : sig
     | Skipped
     | Timed_out
     | Action_required
+    | Stale
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

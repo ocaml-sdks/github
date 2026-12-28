@@ -45,6 +45,10 @@ module Billing_usage_summary_report_user =
 module Budget = Schemas_billing.Budget
 module Budget_budget_alerting = Schemas_billing.Budget_budget_alerting
 module Budget_budget_scope = Schemas_billing.Budget_budget_scope
+
+module Budget_budget_thresholds_value =
+  Schemas_billing.Budget_budget_thresholds_value
+
 module Create_budget = Schemas_billing.Create_budget
 module Create_budget_budget = Schemas_billing.Create_budget_budget
 

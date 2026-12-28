@@ -280,3 +280,166 @@ Example: [MY_ARTIFACTORY_PASSWORD]. *)
     name:string -> ?created_at:Ptime.t -> ?updated_at:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
+
+(** The status of the job.
+
+@canonical Github_api.Dependabot_update_job_status *)
+module Dependabot_update_job_status : sig
+  type t =
+    | Queued
+    | In_progress
+    | Completed
+    | Completed_with_errors
+    | Failed
+    | Cancelled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** What started the job.
+
+@canonical Github_api.Dependabot_update_job_trigger *)
+module Dependabot_update_job_trigger : sig
+  type t =
+    | Api
+    | Schedule
+    | Button
+    | Config_change
+    | Unknown
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [errors] member of {!Github_api.Dependabot_update_job.t}.
+
+@canonical Github_api.Dependabot_update_job_errors_item *)
+module Dependabot_update_job_errors_item : sig
+  type t = {
+    type_ : string;
+        (** The type of error.
+
+Example: [dependency_file_not_found]. *)
+    message : string;
+        (** A description of the error.
+
+Example: [No package.json in /]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : type_:string -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A Dependabot version update job.
+
+@canonical Github_api.Dependabot_update_job *)
+module Dependabot_update_job : sig
+  type t = {
+    job_id : int64;  (** The ID of the job.
+
+Example: [9001]. *)
+    update_config_id : int64;
+        (** The ID of the [dependabot.yml] entry the job ran.
+
+Example: [42]. *)
+    status : Dependabot_update_job_status.t;
+        (** The status of the job.
+
+Example: [completed]. *)
+    finished_at : Ptime.t option;
+        (** The time the job finished, in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ].
+
+Example: [2026-10-30T16:02:11Z]. *)
+    trigger : Dependabot_update_job_trigger.t;
+        (** What started the job.
+
+Example: [api]. *)
+    package_ecosystem : string option;
+        (** The [package-ecosystem] of the [dependabot.yml] entry, for example [npm] or [github-actions].
+
+Example: [npm]. *)
+    directories : string list;
+        (** The directories the job checked.
+
+Example: [/]. *)
+    target_branch : string;
+        (** The branch the job checked.
+
+Example: [main]. *)
+    multi_ecosystem_group : string option;
+        (** The name of the multi-ecosystem group, if the job ran as part of a group run.
+
+Example: [null]. *)
+    pull_requests : int64 list;
+        (** Numbers of the pull requests the job published.
+
+Example: [412]. *)
+    errors : Dependabot_update_job_errors_item.t list;
+        (** Errors the job reported. *)
+    html_url : string;
+        (** The URL of the job's page on GitHub.
+
+Example: [https://github.com/octo-org/octo-repo/network/updates/9001]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    job_id:int64 ->
+    update_config_id:int64 ->
+    status:Dependabot_update_job_status.t ->
+    ?finished_at:Ptime.t ->
+    trigger:Dependabot_update_job_trigger.t ->
+    ?package_ecosystem:string ->
+    directories:string list ->
+    target_branch:string ->
+    ?multi_ecosystem_group:string ->
+    pull_requests:int64 list ->
+    errors:Dependabot_update_job_errors_item.t list ->
+    html_url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The Dependabot version update jobs for a multi-ecosystem group, one per member.
+
+@canonical Github_api.Dependabot_multi_ecosystem_group_update *)
+module Dependabot_multi_ecosystem_group_update : sig
+  type t = {
+    multi_ecosystem_group : string;
+        (** The name of the multi-ecosystem group.
+
+Example: [frontend]. *)
+    jobs : Dependabot_update_job.t list;  (** One job per member of the group. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    multi_ecosystem_group:string ->
+    jobs:Dependabot_update_job.t list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end

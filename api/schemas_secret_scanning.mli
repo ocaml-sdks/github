@@ -21,15 +21,18 @@ module Secret_scanning_alert_state : sig
   (** JSON codec. *)
 end
 
-(** {b Required when the [state] is [resolved].} The reason for resolving the alert.
+(** The reason the alert was resolved, or [null] if the alert is open. Only GitHub can set [pattern_edited], [pattern_deleted], or [hidden_by_config].
 
-@canonical Github_api.Secret_scanning_alert_resolution *)
-module Secret_scanning_alert_resolution : sig
+@canonical Github_api.Secret_scanning_alert_resolution_response *)
+module Secret_scanning_alert_resolution_response : sig
   type t =
     | False_positive
     | Wont_fix
     | Revoked
     | Used_in_tests
+    | Pattern_edited
+    | Pattern_deleted
+    | Hidden_by_config
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -109,8 +112,8 @@ module Organization_secret_scanning_alert : sig
         (** The REST API URL of the code locations for this alert. *)
     state : Secret_scanning_alert_state.t option;
         (** Sets the state of the secret scanning alert. You must provide [resolution] when you set the state to [resolved]. *)
-    resolution : Secret_scanning_alert_resolution.t option;
-        (** {b Required when the [state] is [resolved].} The reason for resolving the alert. *)
+    resolution : Secret_scanning_alert_resolution_response.t option;
+        (** The reason the alert was resolved, or [null] if the alert is open. Only GitHub can set [pattern_edited], [pattern_deleted], or [hidden_by_config]. *)
     resolved_at : Ptime.t option;
         (** The time that the alert was resolved in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     resolved_by : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
@@ -174,7 +177,7 @@ module Organization_secret_scanning_alert : sig
     ?html_url:string ->
     ?locations_url:string ->
     ?state:Secret_scanning_alert_state.t ->
-    ?resolution:Secret_scanning_alert_resolution.t ->
+    ?resolution:Secret_scanning_alert_resolution_response.t ->
     ?resolved_at:Ptime.t ->
     ?resolved_by:Schemas_9dead1de.Simple_user.t ->
     ?secret_type:string ->
@@ -225,6 +228,58 @@ module Secret_scanning_custom_pattern_state : sig
   (** JSON codec. *)
 end
 
+(** The status of the dry run.
+
+@canonical Github_api.Secret_scanning_custom_pattern_with_dry_run_dry_run_status *)
+module Secret_scanning_custom_pattern_with_dry_run_dry_run_status : sig
+  type t =
+    | Pending
+    | In_progress
+    | Completed
+    | Failed
+    | Cancelled
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The most recent dry run of the custom pattern. [null] if the custom pattern has no dry run.
+
+@canonical Github_api.Secret_scanning_custom_pattern_with_dry_run_dry_run *)
+module Secret_scanning_custom_pattern_with_dry_run_dry_run : sig
+  type t = {
+    dry_run_id : int64 option;
+        (** The ID of the bulk dry run this dry run belongs to. [null] if it was not part of a bulk dry run. *)
+    status : Secret_scanning_custom_pattern_with_dry_run_dry_run_status.t;
+        (** The status of the dry run. *)
+    match_count : int;  (** The number of matches the dry run found. *)
+    started_at : Ptime.t option;
+        (** The date and time the dry run started in ISO 8601 format. [null] if it has not started. *)
+    finished_at : Ptime.t option;
+        (** The date and time the dry run finished in ISO 8601 format. [null] if it has not finished. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?dry_run_id:int64 ->
+    status:Secret_scanning_custom_pattern_with_dry_run_dry_run_status.t ->
+    match_count:int ->
+    ?started_at:Ptime.t ->
+    ?finished_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** A custom pattern for secret scanning.
 
 @canonical Github_api.Secret_scanning_custom_pattern_with_dry_run *)
@@ -253,6 +308,8 @@ module Secret_scanning_custom_pattern_with_dry_run : sig
         (** The date and time the custom pattern was created in ISO 8601 format. *)
     updated_at : Ptime.t option;
         (** The date and time the custom pattern was last updated in ISO 8601 format. *)
+    dry_run : Secret_scanning_custom_pattern_with_dry_run_dry_run.t option;
+        (** The most recent dry run of the custom pattern. [null] if the custom pattern has no dry run. *)
   }
 
   val jsont : t Jsont.t
@@ -272,6 +329,7 @@ module Secret_scanning_custom_pattern_with_dry_run : sig
     ?custom_pattern_version:string ->
     ?created_at:Ptime.t ->
     ?updated_at:Ptime.t ->
+    ?dry_run:Secret_scanning_custom_pattern_with_dry_run_dry_run.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -380,6 +438,23 @@ module Secret_scanning_custom_pattern_to_delete : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** A custom pattern to dry run in a bulk operation.
+
+@canonical Github_api.Secret_scanning_custom_pattern_to_dry_run *)
+module Secret_scanning_custom_pattern_to_dry_run : sig
+  type t = {
+    pattern_id : int64;  (** The ID of the custom pattern to dry run. *)
+    custom_pattern_version : string option;
+        (** The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : pattern_id:int64 -> ?custom_pattern_version:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Fields to update on a custom pattern. At least one updatable field ([pattern], [start_delimiter], [end_delimiter], [must_match], or [must_not_match]) must also be provided. Only provided fields will be updated.
 
 @canonical Github_api.Secret_scanning_custom_pattern_to_update *)
@@ -414,11 +489,12 @@ module Secret_scanning_custom_pattern_to_update : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** The default push protection setting for this pattern.
+(** The default push protection setting for this pattern. Always [not-set] for custom patterns.
 
 @canonical Github_api.Secret_scanning_pattern_override_default_setting *)
 module Secret_scanning_pattern_override_default_setting : sig
   type t =
+    | Not_set
     | Disabled
     | Enabled
     | Other of string
@@ -487,15 +563,15 @@ module Secret_scanning_pattern_override : sig
     alert_total : int option;
         (** The total number of alerts generated by this pattern. *)
     alert_total_percentage : int option;
-        (** The percentage of all alerts that this pattern represents, rounded to the nearest integer. *)
+        (** The percentage of all alerts that this pattern represents, rounded down to an integer. *)
     false_positives : int option;
         (** The number of false positive alerts generated by this pattern. *)
     false_positive_rate : int option;
-        (** The percentage of alerts from this pattern that are false positives, rounded to the nearest integer. *)
+        (** The percentage of alerts from this pattern that are false positives, rounded down to an integer. *)
     bypass_rate : int option;
-        (** The percentage of blocks for this pattern that were bypassed, rounded to the nearest integer. *)
+        (** The percentage of blocks for this pattern that were bypassed, rounded down to an integer. *)
     default_setting : Secret_scanning_pattern_override_default_setting.t option;
-        (** The default push protection setting for this pattern. *)
+        (** The default push protection setting for this pattern. Always [not-set] for custom patterns. *)
     enterprise_setting :
       Secret_scanning_pattern_override_enterprise_setting.t option;
         (** The push protection setting for this pattern set at the enterprise level. Only present for partner patterns when the organization has a parent enterprise. *)
@@ -563,8 +639,8 @@ module Secret_scanning_alert : sig
         (** The REST API URL of the code locations for this alert. *)
     state : Secret_scanning_alert_state.t option;
         (** Sets the state of the secret scanning alert. You must provide [resolution] when you set the state to [resolved]. *)
-    resolution : Secret_scanning_alert_resolution.t option;
-        (** {b Required when the [state] is [resolved].} The reason for resolving the alert. *)
+    resolution : Secret_scanning_alert_resolution_response.t option;
+        (** The reason the alert was resolved, or [null] if the alert is open. Only GitHub can set [pattern_edited], [pattern_deleted], or [hidden_by_config]. *)
     resolved_at : Ptime.t option;
         (** The time that the alert was resolved in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     resolved_by : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
@@ -626,7 +702,7 @@ module Secret_scanning_alert : sig
     ?html_url:string ->
     ?locations_url:string ->
     ?state:Secret_scanning_alert_state.t ->
-    ?resolution:Secret_scanning_alert_resolution.t ->
+    ?resolution:Secret_scanning_alert_resolution_response.t ->
     ?resolved_at:Ptime.t ->
     ?resolved_by:Schemas_9dead1de.Simple_user.t ->
     ?resolution_comment:string ->
@@ -671,8 +747,8 @@ module Secret_scanning_alert_with_metadata : sig
         (** The REST API URL of the code locations for this alert. *)
     state : Secret_scanning_alert_state.t option;
         (** Sets the state of the secret scanning alert. You must provide [resolution] when you set the state to [resolved]. *)
-    resolution : Secret_scanning_alert_resolution.t option;
-        (** {b Required when the [state] is [resolved].} The reason for resolving the alert. *)
+    resolution : Secret_scanning_alert_resolution_response.t option;
+        (** The reason the alert was resolved, or [null] if the alert is open. Only GitHub can set [pattern_edited], [pattern_deleted], or [hidden_by_config]. *)
     resolved_at : Ptime.t option;
         (** The time that the alert was resolved in ISO 8601 format: [YYYY-MM-DDTHH:MM:SSZ]. *)
     resolved_by : Schemas_9dead1de.Simple_user.t option;  (** A GitHub user. *)
@@ -737,7 +813,7 @@ module Secret_scanning_alert_with_metadata : sig
     ?html_url:string ->
     ?locations_url:string ->
     ?state:Secret_scanning_alert_state.t ->
-    ?resolution:Secret_scanning_alert_resolution.t ->
+    ?resolution:Secret_scanning_alert_resolution_response.t ->
     ?resolved_at:Ptime.t ->
     ?resolved_by:Schemas_9dead1de.Simple_user.t ->
     ?resolution_comment:string ->
@@ -767,6 +843,27 @@ module Secret_scanning_alert_with_metadata : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** {b Required when the [state] is [resolved].} The reason for resolving the alert.
+
+@canonical Github_api.Secret_scanning_alert_resolution *)
+module Secret_scanning_alert_resolution : sig
+  type t =
+    | False_positive
+    | Wont_fix
+    | Revoked
+    | Used_in_tests
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** The reason for bypassing push protection.
@@ -816,7 +913,8 @@ end
 @canonical Github_api.Secret_scanning_scan *)
 module Secret_scanning_scan : sig
   type t = {
-    type_ : string option;  (** The type of scan *)
+    type_ : string option;
+        (** The type of content scanned: [git], [issues], [pull-requests], [discussions], [wiki], or [mixed]. *)
     status : string option;
         (** The state of the scan. Either "completed", "running", "pending", "failed", or "unknown".
 
@@ -847,7 +945,8 @@ end
 @canonical Github_api.Secret_scanning_scan_history_custom_pattern_backfill_scans_item *)
 module Secret_scanning_scan_history_custom_pattern_backfill_scans_item : sig
   type t = {
-    type_ : string option;  (** The type of scan *)
+    type_ : string option;
+        (** The type of content scanned: [git], [issues], [pull-requests], [discussions], [wiki], or [mixed]. *)
     status : string option;
         (** The state of the scan. Either "completed", "running", "pending", "failed", or "unknown".
 

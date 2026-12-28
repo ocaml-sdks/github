@@ -1006,14 +1006,17 @@ module List_installation_repos_for_authenticated_user_item =
 
     Each function returns an operation, which a runner sends. *)
 
-val get_authenticated : unit -> Integration.t Openapi_runtime.op
+val get_authenticated :
+  ?client_id:string -> unit -> Integration.t Openapi_runtime.op
 (** Get the authenticated app.
 
 Returns the GitHub App associated with the authentication credentials used. To see how many app installations are associated with this GitHub App, see the [installations_count] in the response. For more details about your app's installations, see the "{{:https://docs.github.com/rest/apps/apps#list-installations-for-the-authenticated-app} List installations for the authenticated app}" endpoint.
 
-You must use a {{:https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app} JWT} to access this endpoint.
+To access this endpoint, you must use a {{:https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app} JWT} or a federated credential. If you use a federated credential, you must also provide the [client_id] query parameter.
 
-{b Request:} [GET /app] *)
+{b Request:} [GET /app]
+
+@param client_id The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT. *)
 
 val create_from_manifest :
   code:string -> unit -> Create_from_manifest_response.t Openapi_runtime.op
@@ -1146,6 +1149,7 @@ You must use a {{:https://docs.github.com/apps/building-github-apps/authenticati
 
 val create_installation_access_token :
   installation_id:int64 ->
+  ?client_id:string ->
   body:Create_installation_access_token_body.t ->
   unit ->
   Installation_token.t Openapi_runtime.op
@@ -1159,11 +1163,13 @@ Optionally, you can use the [repositories] or [repository_ids] body parameters t
 
 Optionally, use the [permissions] body parameter to specify the permissions that the installation access token should have. If [permissions] is not specified, the installation access token will have all of the permissions that were granted to the app. The installation access token cannot be granted permissions that the app was not granted.
 
-You must use a {{:https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app} JWT} to access this endpoint.
+To access this endpoint, you must use a {{:https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app} JWT} or a federated credential. If you use a federated credential, you must also provide the [client_id] query parameter.
 
 {b Request:} [POST /app/installations/{installation_id}/access_tokens]
 
-@param installation_id The unique identifier of the installation. *)
+@param installation_id The unique identifier of the installation.
+
+@param client_id The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT. *)
 
 val suspend_installation :
   installation_id:int64 -> unit -> unit Openapi_runtime.op
@@ -1399,30 +1405,38 @@ GitHub Apps must use a {{:https://docs.github.com/apps/building-github-apps/auth
 @param page The page number of the results to fetch. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
 
 val get_org_installation :
-  org:string -> unit -> Installation.t Openapi_runtime.op
+  org:string -> ?client_id:string -> unit -> Installation.t Openapi_runtime.op
 (** Get an organization installation for the authenticated app.
 
 Enables an authenticated GitHub App to find the organization's installation information.
 
-You must use a {{:https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app} JWT} to access this endpoint.
+To access this endpoint, you must use a {{:https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app} JWT} or a federated credential. If you use a federated credential, you must also provide the [client_id] query parameter.
 
 {b Request:} [GET /orgs/{org}/installation]
 
-@param org The organization name. The name is not case sensitive. *)
+@param org The organization name. The name is not case sensitive.
+
+@param client_id The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT. *)
 
 val get_repo_installation :
-  owner:string -> repo:string -> unit -> Installation.t Openapi_runtime.op
+  owner:string ->
+  repo:string ->
+  ?client_id:string ->
+  unit ->
+  Installation.t Openapi_runtime.op
 (** Get a repository installation for the authenticated app.
 
 Enables an authenticated GitHub App to find the repository's installation information. The installation's account type will be either an organization or a user account, depending which account the repository belongs to.
 
-You must use a {{:https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app} JWT} to access this endpoint.
+To access this endpoint, you must use a {{:https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app} JWT} or a federated credential. If you use a federated credential, you must also provide the [client_id] query parameter.
 
 {b Request:} [GET /repos/{owner}/{repo}/installation]
 
 @param owner The account owner of the repository. The name is not case sensitive.
 
-@param repo The name of the repository without the [.git] extension. The name is not case sensitive. *)
+@param repo The name of the repository without the [.git] extension. The name is not case sensitive.
+
+@param client_id The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT. *)
 
 val list_installations_for_authenticated_user :
   ?per_page:int ->
@@ -1529,13 +1543,18 @@ Lists the active subscriptions for the authenticated user.
 @param page The page number of the results to fetch. For more information, see "{{:https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api} Using pagination in the REST API}." *)
 
 val get_user_installation :
-  username:string -> unit -> Installation.t Openapi_runtime.op
+  username:string ->
+  ?client_id:string ->
+  unit ->
+  Installation.t Openapi_runtime.op
 (** Get a user installation for the authenticated app.
 
 Enables an authenticated GitHub App to find the user’s installation information.
 
-You must use a {{:https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app} JWT} to access this endpoint.
+To access this endpoint, you must use a {{:https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app} JWT} or a federated credential. If you use a federated credential, you must also provide the [client_id] query parameter.
 
 {b Request:} [GET /users/{username}/installation]
 
-@param username The handle for the GitHub user account. *)
+@param username The handle for the GitHub user account.
+
+@param client_id The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT. *)

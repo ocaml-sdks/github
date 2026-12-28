@@ -292,6 +292,89 @@ module Remove_organizations_from_enterprise_coding_agent_policy_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The enterprise's Copilot in the cloud policy. *)
+module Set_enterprise_copilot_in_the_cloud_policy_body_policy_state : sig
+  type t =
+    | Enabled_for_all_orgs
+    | Disabled_for_all_orgs
+    | Configured_by_org_admins
+    | Enabled_for_selected_orgs
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Request body of {!val-set_enterprise_copilot_in_the_cloud_policy}. *)
+module Set_enterprise_copilot_in_the_cloud_policy_body : sig
+  type t = {
+    policy_state :
+      Set_enterprise_copilot_in_the_cloud_policy_body_policy_state.t;
+        (** The enterprise's Copilot in the cloud policy. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    policy_state:Set_enterprise_copilot_in_the_cloud_policy_body_policy_state.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [custom_properties] member of {!Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body.t}. *)
+module
+  Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body_custom_properties_item : sig
+  type t = {
+    property_name : string;  (** The custom property name. *)
+    values : string list;  (** Match any of these custom property values. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : property_name:string -> values:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-add_organizations_to_enterprise_copilot_in_the_cloud_policy}. *)
+module Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body : sig
+  type t = {
+    organizations : string list option;
+        (** Organization logins within this enterprise that have Copilot enabled. *)
+    custom_properties :
+      Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body_custom_properties_item
+      .t
+      list
+      option;
+        (** One-time filters; organizations matching any filter or login are selected. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?organizations:string list ->
+    ?custom_properties:
+      Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body_custom_properties_item
+      .t
+      list ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+module Remove_organizations_from_enterprise_copilot_in_the_cloud_policy_body =
+  Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body
+(** Request body of {!val-remove_organizations_from_enterprise_copilot_in_the_cloud_policy}. *)
+
 (** Request body of {!val-add_copilot_seats_for_teams}. *)
 module Add_copilot_seats_for_teams_body : sig
   type t = {
@@ -1004,6 +1087,61 @@ OAuth app tokens and personal access tokens (classic) need either the [manage_bi
 @param enterprise The slug version of the enterprise name.
 
 @param body The organizations to disable Copilot cloud agent for *)
+
+val set_enterprise_copilot_in_the_cloud_policy :
+  enterprise:string ->
+  body:Set_enterprise_copilot_in_the_cloud_policy_body.t ->
+  unit ->
+  unit Openapi_runtime.op
+(** Set the Copilot in the cloud policy for an enterprise.
+
+Sets the Copilot in the cloud policy for an enterprise.
+
+Enterprise owners and users with [write_enterprise_ai_controls] can set the policy.
+
+OAuth app tokens and personal access tokens (classic) need either the [admin:enterprise] or [copilot] scopes to use this endpoint. [manage_billing:copilot] alone is insufficient. Fine-grained personal access tokens are not supported. Policy changes propagate asynchronously.
+
+{b Request:} [PUT /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud]
+
+@param enterprise The slug version of the enterprise name. *)
+
+val add_organizations_to_enterprise_copilot_in_the_cloud_policy :
+  enterprise:string ->
+  body:Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body.t ->
+  unit ->
+  unit Openapi_runtime.op
+(** Add organizations to the enterprise Copilot in the cloud policy.
+
+Enables Copilot in the cloud for the specified organizations within the enterprise.
+
+The policy must be set to [enabled_for_selected_orgs]. Specify organization logins, custom-property filters, or both. Filters match explicitly stored values, not inherited defaults, and select organizations once without synchronizing future changes.
+
+Filters select only matching organizations that have Copilot enabled. Every listed organization login must belong to the enterprise and have Copilot enabled. If any listed organization is ineligible, the request returns [422] and changes no organizations. Enterprise owners and users with [write_enterprise_ai_controls] can use this endpoint.
+
+OAuth app tokens and personal access tokens (classic) need either the [admin:enterprise] or [copilot] scopes to use this endpoint. [manage_billing:copilot] alone is insufficient. Fine-grained personal access tokens are not supported. Audit log events and user settings cache updates are asynchronous.
+
+{b Request:} [POST /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations]
+
+@param enterprise The slug version of the enterprise name. *)
+
+val remove_organizations_from_enterprise_copilot_in_the_cloud_policy :
+  enterprise:string ->
+  body:Remove_organizations_from_enterprise_copilot_in_the_cloud_policy_body.t ->
+  unit ->
+  unit Openapi_runtime.op
+(** Remove organizations from the enterprise Copilot in the cloud policy.
+
+Disables Copilot in the cloud for the specified organizations within the enterprise.
+
+The policy must be set to [enabled_for_selected_orgs]. Specify organization logins, custom-property filters, or both. Filters match explicitly stored values, not inherited defaults, and select organizations once without synchronizing future changes.
+
+Filters select only matching organizations that have Copilot enabled. Every listed organization login must belong to the enterprise and have Copilot enabled. If any listed organization is ineligible, the request returns [422] and changes no organizations. Enterprise owners and users with [write_enterprise_ai_controls] can use this endpoint.
+
+OAuth app tokens and personal access tokens (classic) need either the [admin:enterprise] or [copilot] scopes to use this endpoint. [manage_billing:copilot] alone is insufficient. Fine-grained personal access tokens are not supported. Audit log events and user settings cache updates are asynchronous.
+
+{b Request:} [DELETE /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations]
+
+@param enterprise The slug version of the enterprise name. *)
 
 val get_copilot_organization_details :
   org:string -> unit -> Copilot_organization_details.t Openapi_runtime.op

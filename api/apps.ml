@@ -1605,9 +1605,12 @@ end
 module List_installation_repos_for_authenticated_user_item =
   List_repos_accessible_to_installation_item
 
-let get_authenticated () =
+let get_authenticated ?client_id () =
   Openapi_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/app" ])
+    ~query:
+      (Stdlib.List.concat
+         [ Openapi_runtime.Query.opt "client_id" Stdlib.Fun.id client_id ])
     ~response:(Openapi_runtime.Json Integration.jsont) ()
 
 let create_from_manifest ~code () =
@@ -1724,7 +1727,7 @@ let delete_installation ~installation_id () =
          ])
     ~response:Openapi_runtime.Empty ()
 
-let create_installation_access_token ~installation_id ~body () =
+let create_installation_access_token ~installation_id ?client_id ~body () =
   Openapi_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -1733,6 +1736,9 @@ let create_installation_access_token ~installation_id ~body () =
            Openapi_runtime.path_segment (Stdlib.Int64.to_string installation_id);
            "/access_tokens";
          ])
+    ~query:
+      (Stdlib.List.concat
+         [ Openapi_runtime.Query.opt "client_id" Stdlib.Fun.id client_id ])
     ~body:
       (Openapi_runtime.Json_body
          (Create_installation_access_token_body.jsont, body))
@@ -1973,7 +1979,7 @@ let list_accounts_for_plan_stubbed ~plan_id ?sort ?direction ?per_page ?page ()
       (Openapi_runtime.Link_page (Marketplace_purchase.jsont, Stdlib.Option.None))
     ()
 
-let get_org_installation ~org () =
+let get_org_installation ~org ?client_id () =
   Openapi_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1982,9 +1988,12 @@ let get_org_installation ~org () =
            Openapi_runtime.path_segment (Stdlib.Fun.id org);
            "/installation";
          ])
+    ~query:
+      (Stdlib.List.concat
+         [ Openapi_runtime.Query.opt "client_id" Stdlib.Fun.id client_id ])
     ~response:(Openapi_runtime.Json Installation.jsont) ()
 
-let get_repo_installation ~owner ~repo () =
+let get_repo_installation ~owner ~repo ?client_id () =
   Openapi_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1995,6 +2004,9 @@ let get_repo_installation ~owner ~repo () =
            Openapi_runtime.path_segment (Stdlib.Fun.id repo);
            "/installation";
          ])
+    ~query:
+      (Stdlib.List.concat
+         [ Openapi_runtime.Query.opt "client_id" Stdlib.Fun.id client_id ])
     ~response:(Openapi_runtime.Json Installation.jsont) ()
 
 let list_installations_for_authenticated_user ?per_page ?page () =
@@ -2115,7 +2127,7 @@ let list_subscriptions_for_authenticated_user_stubbed ?per_page ?page () =
          (User_marketplace_purchase.jsont, Stdlib.Option.None))
     ()
 
-let get_user_installation ~username () =
+let get_user_installation ~username ?client_id () =
   Openapi_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -2124,4 +2136,7 @@ let get_user_installation ~username () =
            Openapi_runtime.path_segment (Stdlib.Fun.id username);
            "/installation";
          ])
+    ~query:
+      (Stdlib.List.concat
+         [ Openapi_runtime.Query.opt "client_id" Stdlib.Fun.id client_id ])
     ~response:(Openapi_runtime.Json Installation.jsont) ()

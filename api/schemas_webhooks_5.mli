@@ -2,6 +2,191 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
+(** @canonical Github_api.Webhook_milestone_deleted *)
+module Webhook_milestone_deleted : sig
+  type t = {
+    action : string;  (** Always ["deleted"]: [make] sets it. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    milestone : Schemas_webhooks_3.Webhooks_milestone.t;
+        (** A collection of related issues and pull requests. *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    repository : Schemas_webhooks.Repository_webhooks.t;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    milestone:Schemas_webhooks_3.Webhooks_milestone.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [due_on] member of {!Github_api.Webhook_milestone_edited_changes.t}.
+
+@canonical Github_api.Webhook_milestone_edited_changes_due_on *)
+module Webhook_milestone_edited_changes_due_on : sig
+  type t = {
+    from : string;
+        (** The previous version of the due date if the action was [edited]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : from:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [title] member of {!Github_api.Webhook_milestone_edited_changes.t}.
+
+@canonical Github_api.Webhook_milestone_edited_changes_title *)
+module Webhook_milestone_edited_changes_title : sig
+  type t = {
+    from : string;
+        (** The previous version of the title if the action was [edited]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : from:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The changes to the milestone if the action was [edited].
+
+@canonical Github_api.Webhook_milestone_edited_changes *)
+module Webhook_milestone_edited_changes : sig
+  type t = {
+    description :
+      Schemas_webhooks_4.Webhook_team_edited_changes_description.t option;
+    due_on : Webhook_milestone_edited_changes_due_on.t option;
+    title : Webhook_milestone_edited_changes_title.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?description:Schemas_webhooks_4.Webhook_team_edited_changes_description.t ->
+    ?due_on:Webhook_milestone_edited_changes_due_on.t ->
+    ?title:Webhook_milestone_edited_changes_title.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_milestone_edited *)
+module Webhook_milestone_edited : sig
+  type t = {
+    action : string;  (** Always ["edited"]: [make] sets it. *)
+    changes : Webhook_milestone_edited_changes.t;
+        (** The changes to the milestone if the action was [edited]. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    milestone : Schemas_webhooks_3.Webhooks_milestone.t;
+        (** A collection of related issues and pull requests. *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    repository : Schemas_webhooks.Repository_webhooks.t;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    changes:Webhook_milestone_edited_changes.t ->
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    milestone:Schemas_webhooks_3.Webhooks_milestone.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_milestone_opened *)
+module Webhook_milestone_opened : sig
+  type t = {
+    action : string;  (** Always ["opened"]: [make] sets it. *)
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    milestone : Schemas_webhooks_4.Webhooks_milestone_3.t;
+        (** A collection of related issues and pull requests. *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t option;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    repository : Schemas_webhooks.Repository_webhooks.t;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    milestone:Schemas_webhooks_4.Webhooks_milestone_3.t ->
+    ?organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Webhook_org_block_blocked *)
+module Webhook_org_block_blocked : sig
+  type t = {
+    action : string;  (** Always ["blocked"]: [make] sets it. *)
+    blocked_user : Schemas_webhooks_2.Webhooks_user.t option;
+    enterprise : Schemas_webhooks.Enterprise_webhooks.t option;
+        (** An enterprise on GitHub. Webhook payloads contain the [enterprise] property when the webhook is configured on an enterprise account or an organization that's part of an enterprise account. For more information, see "{{:https://docs.github.com/admin/overview/about-enterprise-accounts} About enterprise accounts}." *)
+    installation : Schemas_webhooks.Simple_installation.t option;
+        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
+    organization : Schemas_webhooks.Organization_simple_webhooks.t;
+        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
+    repository : Schemas_webhooks.Repository_webhooks.t option;
+        (** The repository on GitHub where the event occurred. Webhook payloads contain the [repository] property when the event occurs from activity in a repository. *)
+    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?blocked_user:Schemas_webhooks_2.Webhooks_user.t ->
+    ?enterprise:Schemas_webhooks.Enterprise_webhooks.t ->
+    ?installation:Schemas_webhooks.Simple_installation.t ->
+    organization:Schemas_webhooks.Organization_simple_webhooks.t ->
+    ?repository:Schemas_webhooks.Repository_webhooks.t ->
+    sender:Schemas_9dead1de.Simple_user.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** @canonical Github_api.Webhook_org_block_unblocked *)
 module Webhook_org_block_unblocked : sig
   type t = {
@@ -2778,158 +2963,6 @@ module Projects_v2_iteration_setting : sig
     ?duration:float ->
     ?start_date:string ->
     ?completed:bool ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [from] member of {!Github_api.Webhook_projects_v2_item_edited_changes_with_field_value_field_value.t}.
-
-@canonical Github_api.Webhook_projects_v2_item_edited_changes_with_field_value_field_value_to *)
-module Webhook_projects_v2_item_edited_changes_with_field_value_field_value_to : sig
-  type t =
-    | String of string
-    | Int of int64
-    | Projects_v2_single_select_option of Projects_v2_single_select_option.t
-        (** An option for a single select field *)
-    | Projects_v2_iteration_setting of Projects_v2_iteration_setting.t
-        (** An iteration setting for an iteration field *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** Type of the [field_value] member of {!Github_api.Webhook_projects_v2_item_edited_changes_with_field_value.t}.
-
-@canonical Github_api.Webhook_projects_v2_item_edited_changes_with_field_value_field_value *)
-module Webhook_projects_v2_item_edited_changes_with_field_value_field_value : sig
-  type t = {
-    field_node_id : string option;
-    field_type : string option;
-    field_name : string option;
-    project_number : int option;
-    from :
-      Webhook_projects_v2_item_edited_changes_with_field_value_field_value_to.t
-      option;
-    to_ :
-      Webhook_projects_v2_item_edited_changes_with_field_value_field_value_to.t
-      option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?field_node_id:string ->
-    ?field_type:string ->
-    ?field_name:string ->
-    ?project_number:int ->
-    ?from:
-      Webhook_projects_v2_item_edited_changes_with_field_value_field_value_to.t ->
-    ?to_:
-      Webhook_projects_v2_item_edited_changes_with_field_value_field_value_to.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** An alternative of {!Github_api.Webhook_projects_v2_item_edited_changes.t}.
-
-@canonical Github_api.Webhook_projects_v2_item_edited_changes_with_field_value *)
-module Webhook_projects_v2_item_edited_changes_with_field_value : sig
-  type t = {
-    field_value :
-      Webhook_projects_v2_item_edited_changes_with_field_value_field_value.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    field_value:
-      Webhook_projects_v2_item_edited_changes_with_field_value_field_value.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** An alternative of {!Github_api.Webhook_projects_v2_item_edited_changes.t}.
-
-@canonical Github_api.Webhook_projects_v2_item_edited_changes_with_body *)
-module Webhook_projects_v2_item_edited_changes_with_body : sig
-  type t = {
-    body : Schemas_webhooks_4.Webhook_member_edited_changes_permission.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    body:Schemas_webhooks_4.Webhook_member_edited_changes_permission.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** The changes made to the item may involve modifications in the item's fields and draft issue body. It includes altered values for text, number, date, single select, and iteration fields, along with the GraphQL node ID of the changed field.
-
-@canonical Github_api.Webhook_projects_v2_item_edited_changes *)
-module Webhook_projects_v2_item_edited_changes : sig
-  type t =
-    | With_field_value of
-        Webhook_projects_v2_item_edited_changes_with_field_value.t
-    | With_body of Webhook_projects_v2_item_edited_changes_with_body.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** @canonical Github_api.Webhook_projects_v2_item_edited *)
-module Webhook_projects_v2_item_edited : sig
-  type t = {
-    action : string;  (** Always ["edited"]: [make] sets it. *)
-    changes : Webhook_projects_v2_item_edited_changes.t option;
-        (** The changes made to the item may involve modifications in the item's fields and draft issue body. It includes altered values for text, number, date, single select, and iteration fields, along with the GraphQL node ID of the changed field. *)
-    installation : Schemas_webhooks.Simple_installation.t option;
-        (** The GitHub App installation. Webhook payloads contain the [installation] property when the event is configured for and sent to a GitHub App. For more information, see "{{:https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps} Using webhooks with GitHub Apps}." *)
-    organization : Schemas_webhooks.Organization_simple_webhooks.t;
-        (** A GitHub organization. Webhook payloads contain the [organization] property when the webhook is configured for an organization, or when the event occurs from activity in a repository owned by an organization. *)
-    projects_v2_item : Projects_v2_item.t;
-        (** An item belonging to a project *)
-    sender : Schemas_9dead1de.Simple_user.t;  (** A GitHub user. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?changes:Webhook_projects_v2_item_edited_changes.t ->
-    ?installation:Schemas_webhooks.Simple_installation.t ->
-    organization:Schemas_webhooks.Organization_simple_webhooks.t ->
-    projects_v2_item:Projects_v2_item.t ->
-    sender:Schemas_9dead1de.Simple_user.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [changes] member of {!Github_api.Webhook_projects_v2_item_reordered.t}.
-
-@canonical Github_api.Webhook_projects_v2_item_reordered_changes *)
-module Webhook_projects_v2_item_reordered_changes : sig
-  type t = {
-    previous_projects_v2_item_node_id :
-      Schemas_webhooks_4.Webhook_member_edited_changes_permission.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?previous_projects_v2_item_node_id:
-      Schemas_webhooks_4.Webhook_member_edited_changes_permission.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

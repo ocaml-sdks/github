@@ -2,6 +2,131 @@
 
 (** Part of the schemas of GitHub's REST API: see {!Github_api}. *)
 
+(** The user or integration that created the artifact.
+
+@canonical Github_api.Pull_request_artifact_creator *)
+module Pull_request_artifact_creator : sig
+  type t = { login : string; id : int64 }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : login:string -> id:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The user or integration that wrote the returned version of the artifact.
+
+@canonical Github_api.Pull_request_artifact_updated_by_actor *)
+module Pull_request_artifact_updated_by_actor : sig
+  type t = { login : string; id : int64 }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : login:string -> id:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Pull_request_artifact *)
+module Pull_request_artifact : sig
+  type t = {
+    id : int64;  (** The globally unique identifier of the artifact. *)
+    number : int;  (** The artifact number within the pull request. *)
+    name : string;
+        (** The immutable artifact name.
+
+Example: [test-results]. *)
+    type_ : string;
+        (** The artifact type. HTML artifacts use embedded_html; Markdown artifacts use generic.
+
+Example: [generic]. *)
+    body : string;
+        (** The artifact content.
+
+Example: [## Results  All tests passed.]. *)
+    creator : Pull_request_artifact_creator.t;
+        (** The user or integration that created the artifact. *)
+    updated_by_actor : Pull_request_artifact_updated_by_actor.t option;
+        (** The user or integration that wrote the returned version of the artifact. *)
+    commit_oid : string option;
+        (** The commit object ID associated with the returned version, or null if the version has no commit association.
+
+Example: [6dcb09b5b57875f334f61aebed695e2e4193db5e]. *)
+    created_at : Ptime.t option;  (** The time the artifact was created. *)
+    updated_at : Ptime.t option;  (** The time the artifact was last updated. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    id:int64 ->
+    number:int ->
+    name:string ->
+    type_:string ->
+    body:string ->
+    creator:Pull_request_artifact_creator.t ->
+    ?updated_by_actor:Pull_request_artifact_updated_by_actor.t ->
+    ?commit_oid:string ->
+    ?created_at:Ptime.t ->
+    ?updated_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The user or integration that wrote this version.
+
+@canonical Github_api.Pull_request_artifact_version_actor *)
+module Pull_request_artifact_version_actor : sig
+  type t = { login : string; id : int64 }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : login:string -> id:int64 -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** @canonical Github_api.Pull_request_artifact_version *)
+module Pull_request_artifact_version : sig
+  type t = {
+    version : int;  (** The sequential version number.
+
+Example: [2]. *)
+    name : string;
+        (** The artifact name at this version.
+
+Example: [test-results]. *)
+    body : string;
+        (** The artifact content at this version.
+
+Example: [## Results  All tests passed.]. *)
+    commit_oid : string option;
+        (** The commit object ID associated with this version, or null if the version has no commit association.
+
+Example: [6dcb09b5b57875f334f61aebed695e2e4193db5e]. *)
+    actor : Pull_request_artifact_version_actor.t option;
+        (** The user or integration that wrote this version. *)
+    created_at : Ptime.t option;  (** The time this version was created. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    version:int ->
+    name:string ->
+    body:string ->
+    ?commit_oid:string ->
+    ?actor:Pull_request_artifact_version_actor.t ->
+    ?created_at:Ptime.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** A request for Copilot to review a pull request.
 
 @canonical Github_api.Copilot_code_review_request *)

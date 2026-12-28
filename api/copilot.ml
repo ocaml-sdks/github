@@ -332,6 +332,118 @@ module Remove_organizations_from_enterprise_coding_agent_policy_body = struct
     { organizations; custom_properties }
 end
 
+module Set_enterprise_copilot_in_the_cloud_policy_body_policy_state = struct
+  type t =
+    | Enabled_for_all_orgs
+    | Disabled_for_all_orgs
+    | Configured_by_org_admins
+    | Enabled_for_selected_orgs
+    | Other of string
+
+  let of_string = function
+    | "enabled_for_all_orgs" -> Enabled_for_all_orgs
+    | "disabled_for_all_orgs" -> Disabled_for_all_orgs
+    | "configured_by_org_admins" -> Configured_by_org_admins
+    | "enabled_for_selected_orgs" -> Enabled_for_selected_orgs
+    | s -> Other s
+
+  let to_string = function
+    | Enabled_for_all_orgs -> "enabled_for_all_orgs"
+    | Disabled_for_all_orgs -> "disabled_for_all_orgs"
+    | Configured_by_org_admins -> "configured_by_org_admins"
+    | Enabled_for_selected_orgs -> "enabled_for_selected_orgs"
+    | Other s -> s
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.map
+           ~kind:"Set_enterprise_copilot_in_the_cloud_policy_body_policy_state"
+           ~dec:of_string ~enc:to_string Jsont.string))
+end
+
+module Set_enterprise_copilot_in_the_cloud_policy_body = struct
+  type t = {
+    policy_state :
+      Set_enterprise_copilot_in_the_cloud_policy_body_policy_state.t;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:"Set_enterprise_copilot_in_the_cloud_policy_body"
+           (fun policy_state -> { policy_state })
+        |> Jsont.Object.mem "policy_state"
+             Set_enterprise_copilot_in_the_cloud_policy_body_policy_state.jsont
+             ~enc:(fun (r : t) -> r.policy_state)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~policy_state () = { policy_state }
+end
+
+module
+  Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body_custom_properties_item =
+struct
+  type t = { property_name : string; values : string list }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body_custom_properties_item"
+           (fun property_name values -> { property_name; values })
+        |> Jsont.Object.mem "property_name"
+             (Openapi_runtime.lenient "" Jsont.string) ~dec_absent:""
+             ~enc:(fun (r : t) -> r.property_name)
+        |> Jsont.Object.mem "values"
+             (Openapi_runtime.lenient [] (Jsont.list Jsont.string))
+             ~dec_absent:[]
+             ~enc:(fun (r : t) -> r.values)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ~property_name ~values () = { property_name; values }
+end
+
+module Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body = struct
+  type t = {
+    organizations : string list option;
+    custom_properties :
+      Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body_custom_properties_item
+      .t
+      list
+      option;
+  }
+
+  let jsont =
+    Jsont.rec'
+      (lazy
+        (Jsont.Object.map
+           ~kind:
+             "Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body"
+           (fun organizations custom_properties ->
+             { organizations; custom_properties })
+        |> Jsont.Object.mem "organizations"
+             (Jsont.option (Jsont.list Jsont.string))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.organizations)
+        |> Jsont.Object.mem "custom_properties"
+             (Jsont.option
+                (Jsont.list
+                   Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body_custom_properties_item
+                   .jsont))
+             ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+             ~enc:(fun (r : t) -> r.custom_properties)
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish))
+
+  let make ?organizations ?custom_properties () =
+    { organizations; custom_properties }
+end
+
+module Remove_organizations_from_enterprise_copilot_in_the_cloud_policy_body =
+  Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body
+
 module Add_copilot_seats_for_teams_body = struct
   type t = { selected_teams : string list }
 
@@ -1233,6 +1345,53 @@ let remove_organizations_from_enterprise_coding_agent_policy ~enterprise ~body
     ~body:
       (Openapi_runtime.Json_body
          ( Remove_organizations_from_enterprise_coding_agent_policy_body.jsont,
+           body ))
+    ~response:Openapi_runtime.Empty ()
+
+let set_enterprise_copilot_in_the_cloud_policy ~enterprise ~body () =
+  Openapi_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/enterprises/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id enterprise);
+           "/copilot/policies/copilot_in_the_cloud";
+         ])
+    ~body:
+      (Openapi_runtime.Json_body
+         (Set_enterprise_copilot_in_the_cloud_policy_body.jsont, body))
+    ~response:Openapi_runtime.Empty ()
+
+let add_organizations_to_enterprise_copilot_in_the_cloud_policy ~enterprise
+    ~body () =
+  Openapi_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/enterprises/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id enterprise);
+           "/copilot/policies/copilot_in_the_cloud/organizations";
+         ])
+    ~body:
+      (Openapi_runtime.Json_body
+         ( Add_organizations_to_enterprise_copilot_in_the_cloud_policy_body.jsont,
+           body ))
+    ~response:Openapi_runtime.Empty ()
+
+let remove_organizations_from_enterprise_copilot_in_the_cloud_policy ~enterprise
+    ~body () =
+  Openapi_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/enterprises/";
+           Openapi_runtime.path_segment (Stdlib.Fun.id enterprise);
+           "/copilot/policies/copilot_in_the_cloud/organizations";
+         ])
+    ~body:
+      (Openapi_runtime.Json_body
+         ( Remove_organizations_from_enterprise_copilot_in_the_cloud_policy_body
+           .jsont,
            body ))
     ~response:Openapi_runtime.Empty ()
 

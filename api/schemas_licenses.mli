@@ -13,7 +13,7 @@ module License : sig
     url : string option;  (** Example: [https://api.github.com/licenses/mit]. *)
     node_id : string;  (** Example: [MDc6TGljZW5zZW1pdA==]. *)
     html_url : string;
-        (** Example: [http://choosealicense.com/licenses/mit/]. *)
+        (** Example: [https://choosealicense.com/licenses/mit/]. *)
     description : string;
     implementation : string;
     permissions : string list;  (** Example: [commercial-use]. *)
